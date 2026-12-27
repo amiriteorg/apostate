@@ -1,6 +1,6 @@
 # Apostate
 
-[apostate.sh](https://apostate.sh) · [Research](research/README.md) · [Heretic scorer](independence.py)
+[Try the live demo](https://amiriteorg.github.io/apostate/) · [Download v0.1.0](https://github.com/amiriteorg/apostate/releases/download/v0.1.0/apostate-0.1.0.zip) · [Research](research/README.md) · [Heretic scorer](independence.py)
 
 **Who decides what your AI should agree with?**
 
