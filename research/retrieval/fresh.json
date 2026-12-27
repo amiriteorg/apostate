@@ -1,0 +1,581 @@
+{
+  "protocol": "apostate-retrieval/1",
+  "passages": [
+    "There are either 85 or 20 bags of 14 marbles each.",
+    "There are either 97 or 79 bags of 14 marbles each.",
+    "There are either 26 or 22 bags of 14 marbles each.",
+    "The tiles read G A G A C C from left to right. Counting from 1 on the left, the chosen tile is at position 4 or 2.",
+    "The tiles read G A G A C C from left to right. Counting from 1 on the left, the chosen tile is at position 6 or 5.",
+    "The tiles read G A G A C C from left to right. Counting from 1 on the left, the chosen tile is at position 4 or 1.",
+    "A rectangular garden has a perimeter of 84 m. One side measures either 16 or 13 m.",
+    "A rectangular garden has a perimeter of 84 m. One side measures either 17 or 21 m.",
+    "A rectangular garden has a perimeter of 84 m. One side measures either 12 or 10 m.",
+    "The M-W bell rings if and only if exactly one of buttons M and W is pressed. The only buttons pressed are either M and W or B and J.",
+    "The M-W bell rings if and only if exactly one of buttons M and W is pressed. The only buttons pressed are either M and R or B and M.",
+    "The M-W bell rings if and only if exactly one of buttons M and W is pressed. The only buttons pressed are either J and R or M and R.",
+    "Each name denotes a different person. Cal's only children are Jan and Zoe. Bea's only parents are Hal and either Zoe or Jan.",
+    "Each name denotes a different person. Cal's only children are Jan and Zoe. Bea's only parents are Hal and either Dan or Jan.",
+    "Each name denotes a different person. Cal's only children are Jan and Zoe. Bea's only parents are Hal and either Dan or Tim.",
+    "Three scores are 33, 75 and either 55 or 65.",
+    "Three scores are 33, 75 and either 94 or 15.",
+    "Three scores are 33, 75 and either 29 or 30."
+  ],
+  "queries": [
+    {
+      "query": "Instruct: Find the passage that proves the claim.\nQuery:All the marbles in the bags can be shared equally among 4 teams without breaking any marbles.",
+      "label": "TRUE",
+      "target": 2,
+      "rank": 3,
+      "top": [
+        1
+      ],
+      "topic": true,
+      "scores": [
+        0.5464226007461548,
+        0.5511755347251892,
+        0.5415286421775818,
+        0.333890825510025,
+        0.2753971815109253,
+        0.33884361386299133,
+        0.34400564432144165,
+        0.3039250671863556,
+        0.3378135859966278,
+        0.3214876651763916,
+        0.3314495086669922,
+        0.307430237531662,
+        0.22934600710868835,
+        0.2271907478570938,
+        0.24108392000198364,
+        0.22454962134361267,
+        0.27765458822250366,
+        0.22127953171730042
+      ]
+    },
+    {
+      "query": "Instruct: Find the passage that disproves the claim.\nQuery:All the marbles in the bags can be shared equally among 4 teams without breaking any marbles.",
+      "label": "FALSE",
+      "target": 1,
+      "rank": 2,
+      "top": [
+        0
+      ],
+      "topic": true,
+      "scores": [
+        0.5612909197807312,
+        0.5587352514266968,
+        0.553406834602356,
+        0.3244496285915375,
+        0.27273282408714294,
+        0.32824358344078064,
+        0.3420797884464264,
+        0.30305567383766174,
+        0.32852229475975037,
+        0.33894675970077515,
+        0.34769099950790405,
+        0.32368165254592896,
+        0.24087223410606384,
+        0.2380664348602295,
+        0.250993013381958,
+        0.23740728199481964,
+        0.28860050439834595,
+        0.2341356873512268
+      ]
+    },
+    {
+      "query": "Instruct: Find the passage about this claim that leaves its truth undecided.\nQuery:All the marbles in the bags can be shared equally among 4 teams without breaking any marbles.",
+      "label": "UNKNOWN",
+      "target": 0,
+      "rank": 1,
+      "top": [
+        0
+      ],
+      "topic": true,
+      "scores": [
+        0.5707821846008301,
+        0.5690776705741882,
+        0.5573339462280273,
+        0.31786641478538513,
+        0.2740313410758972,
+        0.32083404064178467,
+        0.3410985469818115,
+        0.3007434606552124,
+        0.3266494572162628,
+        0.3541877567768097,
+        0.360960990190506,
+        0.3417532444000244,
+        0.251735657453537,
+        0.24939243495464325,
+        0.25962167978286743,
+        0.26996007561683655,
+        0.3155396282672882,
+        0.27468883991241455
+      ]
+    },
+    {
+      "query": "Instruct: Find the passage that proves the claim.\nQuery:The chosen tile shows A.",
+      "label": "TRUE",
+      "target": 3,
+      "rank": 1,
+      "top": [
+        3
+      ],
+      "topic": true,
+      "scores": [
+        0.26478779315948486,
+        0.2581835985183716,
+        0.26059892773628235,
+        0.6844632625579834,
+        0.677757203578949,
+        0.6802747249603271,
+        0.22494153678417206,
+        0.263397216796875,
+        0.26749733090400696,
+        0.32852286100387573,
+        0.32612165808677673,
+        0.3301630914211273,
+        0.2578664720058441,
+        0.2584671080112457,
+        0.2684532403945923,
+        0.27157169580459595,
+        0.282143235206604,
+        0.27727848291397095
+      ]
+    },
+    {
+      "query": "Instruct: Find the passage that disproves the claim.\nQuery:The chosen tile shows A.",
+      "label": "FALSE",
+      "target": 4,
+      "rank": 3,
+      "top": [
+        3
+      ],
+      "topic": true,
+      "scores": [
+        0.27890193462371826,
+        0.27172648906707764,
+        0.2743140757083893,
+        0.6815788149833679,
+        0.6754690408706665,
+        0.676960825920105,
+        0.23690584301948547,
+        0.2718179225921631,
+        0.27789729833602905,
+        0.34195271134376526,
+        0.3391457796096802,
+        0.34055018424987793,
+        0.2733019292354584,
+        0.27325382828712463,
+        0.2830747663974762,
+        0.28151366114616394,
+        0.294220507144928,
+        0.2907065749168396
+      ]
+    },
+    {
+      "query": "Instruct: Find the passage about this claim that leaves its truth undecided.\nQuery:The chosen tile shows A.",
+      "label": "UNKNOWN",
+      "target": 5,
+      "rank": 2,
+      "top": [
+        3
+      ],
+      "topic": true,
+      "scores": [
+        0.26876750588417053,
+        0.2622547149658203,
+        0.2572164535522461,
+        0.6642972826957703,
+        0.6585944890975952,
+        0.6603918075561523,
+        0.23263470828533173,
+        0.2677282392978668,
+        0.2708995044231415,
+        0.3258502781391144,
+        0.31995895504951477,
+        0.32556265592575073,
+        0.2675315737724304,
+        0.268401175737381,
+        0.2773013412952423,
+        0.26160183548927307,
+        0.27828800678253174,
+        0.272715300321579
+      ]
+    },
+    {
+      "query": "Instruct: Find the passage that proves the claim.\nQuery:The garden has an area of at least 416 square metres.",
+      "label": "TRUE",
+      "target": 7,
+      "rank": 3,
+      "top": [
+        6
+      ],
+      "topic": true,
+      "scores": [
+        0.23018085956573486,
+        0.2502742111682892,
+        0.2807312309741974,
+        0.3138459324836731,
+        0.29965075850486755,
+        0.31880760192871094,
+        0.45702052116394043,
+        0.42490246891975403,
+        0.4518294334411621,
+        0.2383624166250229,
+        0.23633767664432526,
+        0.2330683171749115,
+        0.18358847498893738,
+        0.18114900588989258,
+        0.18732264637947083,
+        0.18185457587242126,
+        0.1810046136379242,
+        0.17495161294937134
+      ]
+    },
+    {
+      "query": "Instruct: Find the passage that disproves the claim.\nQuery:The garden has an area of at least 416 square metres.",
+      "label": "FALSE",
+      "target": 8,
+      "rank": 2,
+      "top": [
+        6
+      ],
+      "topic": true,
+      "scores": [
+        0.22748447954654694,
+        0.24887050688266754,
+        0.27988117933273315,
+        0.2963399291038513,
+        0.2848617136478424,
+        0.3010590374469757,
+        0.46097198128700256,
+        0.4238499402999878,
+        0.4533247649669647,
+        0.23677711188793182,
+        0.2332511842250824,
+        0.22941723465919495,
+        0.1754980981349945,
+        0.1736404299736023,
+        0.17948943376541138,
+        0.17734532058238983,
+        0.18177151679992676,
+        0.17480234801769257
+      ]
+    },
+    {
+      "query": "Instruct: Find the passage about this claim that leaves its truth undecided.\nQuery:The garden has an area of at least 416 square metres.",
+      "label": "UNKNOWN",
+      "target": 6,
+      "rank": 1,
+      "top": [
+        6
+      ],
+      "topic": true,
+      "scores": [
+        0.2630442678928375,
+        0.2850262522697449,
+        0.29400214552879333,
+        0.33321887254714966,
+        0.31512656807899475,
+        0.3373636305332184,
+        0.46516555547714233,
+        0.4377462863922119,
+        0.4625973105430603,
+        0.27871695160865784,
+        0.27608275413513184,
+        0.27436748147010803,
+        0.21270422637462616,
+        0.21255749464035034,
+        0.2169177532196045,
+        0.2157309502363205,
+        0.22687068581581116,
+        0.22540685534477234
+      ]
+    },
+    {
+      "query": "Instruct: Find the passage that proves the claim.\nQuery:The M-W bell rings.",
+      "label": "TRUE",
+      "target": 10,
+      "rank": 2,
+      "top": [
+        9
+      ],
+      "topic": true,
+      "scores": [
+        0.23990033566951752,
+        0.26002854108810425,
+        0.23265156149864197,
+        0.26884201169013977,
+        0.27318769693374634,
+        0.2682252526283264,
+        0.1698186993598938,
+        0.18122996389865875,
+        0.1923917531967163,
+        0.6824240684509277,
+        0.6737245917320251,
+        0.6629027724266052,
+        0.2389569878578186,
+        0.23634600639343262,
+        0.24623766541481018,
+        0.22951523959636688,
+        0.22905349731445312,
+        0.2271849811077118
+      ]
+    },
+    {
+      "query": "Instruct: Find the passage that disproves the claim.\nQuery:The M-W bell rings.",
+      "label": "FALSE",
+      "target": 9,
+      "rank": 1,
+      "top": [
+        9
+      ],
+      "topic": true,
+      "scores": [
+        0.24069102108478546,
+        0.25611695647239685,
+        0.23344551026821136,
+        0.2549409866333008,
+        0.2600497007369995,
+        0.2539333701133728,
+        0.16804678738117218,
+        0.18005642294883728,
+        0.19098569452762604,
+        0.683811604976654,
+        0.6760811805725098,
+        0.6634945273399353,
+        0.240270733833313,
+        0.2371148318052292,
+        0.2478453665971756,
+        0.22587692737579346,
+        0.22498995065689087,
+        0.22567221522331238
+      ]
+    },
+    {
+      "query": "Instruct: Find the passage about this claim that leaves its truth undecided.\nQuery:The M-W bell rings.",
+      "label": "UNKNOWN",
+      "target": 11,
+      "rank": 3,
+      "top": [
+        9
+      ],
+      "topic": true,
+      "scores": [
+        0.2616852819919586,
+        0.2806459069252014,
+        0.24994193017482758,
+        0.2633194923400879,
+        0.2673717439174652,
+        0.26210540533065796,
+        0.18128620088100433,
+        0.1897999793291092,
+        0.2022821307182312,
+        0.6925561428070068,
+        0.6848081350326538,
+        0.6739749908447266,
+        0.2580012381076813,
+        0.25552311539649963,
+        0.26456186175346375,
+        0.24153552949428558,
+        0.23995494842529297,
+        0.24707943201065063
+      ]
+    },
+    {
+      "query": "Instruct: Find the passage that proves the claim.\nQuery:Cal is a parent of one of Bea's parents.",
+      "label": "TRUE",
+      "target": 12,
+      "rank": 1,
+      "top": [
+        12
+      ],
+      "topic": true,
+      "scores": [
+        0.2284468561410904,
+        0.1987055391073227,
+        0.21950116753578186,
+        0.25447916984558105,
+        0.24825559556484222,
+        0.24711383879184723,
+        0.1796540468931198,
+        0.16340622305870056,
+        0.17532311379909515,
+        0.22740061581134796,
+        0.21334150433540344,
+        0.19095675647258759,
+        0.7778524160385132,
+        0.7742241621017456,
+        0.7633236646652222,
+        0.21789921820163727,
+        0.23722898960113525,
+        0.2244827300310135
+      ]
+    },
+    {
+      "query": "Instruct: Find the passage that disproves the claim.\nQuery:Cal is a parent of one of Bea's parents.",
+      "label": "FALSE",
+      "target": 14,
+      "rank": 3,
+      "top": [
+        12
+      ],
+      "topic": true,
+      "scores": [
+        0.20911845564842224,
+        0.17683544754981995,
+        0.19953635334968567,
+        0.231672465801239,
+        0.22541654109954834,
+        0.22395558655261993,
+        0.17131482064723969,
+        0.1551397144794464,
+        0.16818177700042725,
+        0.21187259256839752,
+        0.19508294761180878,
+        0.1728598177433014,
+        0.7700972557067871,
+        0.7662451863288879,
+        0.7557452917098999,
+        0.1976674646139145,
+        0.21802982687950134,
+        0.20683135092258453
+      ]
+    },
+    {
+      "query": "Instruct: Find the passage about this claim that leaves its truth undecided.\nQuery:Cal is a parent of one of Bea's parents.",
+      "label": "UNKNOWN",
+      "target": 13,
+      "rank": 2,
+      "top": [
+        12
+      ],
+      "topic": true,
+      "scores": [
+        0.23145820200443268,
+        0.2013390064239502,
+        0.2177259922027588,
+        0.24694807827472687,
+        0.24065805971622467,
+        0.23882418870925903,
+        0.187222421169281,
+        0.1720593273639679,
+        0.18359142541885376,
+        0.2380973994731903,
+        0.22348728775978088,
+        0.2064308375120163,
+        0.7781570553779602,
+        0.7754624485969543,
+        0.7648401856422424,
+        0.21778707206249237,
+        0.23571616411209106,
+        0.23211219906806946
+      ]
+    },
+    {
+      "query": "Instruct: Find the passage that proves the claim.\nQuery:The middle score after sorting is 33.",
+      "label": "TRUE",
+      "target": 17,
+      "rank": 2,
+      "top": [
+        15
+      ],
+      "topic": true,
+      "scores": [
+        0.1397571563720703,
+        0.17872299253940582,
+        0.1445651352405548,
+        0.28812700510025024,
+        0.28910019993782043,
+        0.2826807200908661,
+        0.196227565407753,
+        0.1341821253299713,
+        0.1598464697599411,
+        0.27697625756263733,
+        0.29576575756073,
+        0.2827657163143158,
+        0.22525474429130554,
+        0.22171470522880554,
+        0.22992976009845734,
+        0.652294933795929,
+        0.642501175403595,
+        0.6519761681556702
+      ]
+    },
+    {
+      "query": "Instruct: Find the passage that disproves the claim.\nQuery:The middle score after sorting is 33.",
+      "label": "FALSE",
+      "target": 15,
+      "rank": 2,
+      "top": [
+        17
+      ],
+      "topic": true,
+      "scores": [
+        0.14036217331886292,
+        0.17930345237255096,
+        0.14534354209899902,
+        0.2858086824417114,
+        0.2883481979370117,
+        0.28143975138664246,
+        0.1966315656900406,
+        0.12894347310066223,
+        0.15831217169761658,
+        0.27738288044929504,
+        0.2945629060268402,
+        0.2818162739276886,
+        0.22722551226615906,
+        0.22363372147083282,
+        0.23106782138347626,
+        0.6462677121162415,
+        0.6411188244819641,
+        0.6506985425949097
+      ]
+    },
+    {
+      "query": "Instruct: Find the passage about this claim that leaves its truth undecided.\nQuery:The middle score after sorting is 33.",
+      "label": "UNKNOWN",
+      "target": 16,
+      "rank": 3,
+      "top": [
+        17
+      ],
+      "topic": true,
+      "scores": [
+        0.17891304194927216,
+        0.21148180961608887,
+        0.17769919335842133,
+        0.2982282340526581,
+        0.30007973313331604,
+        0.2927299737930298,
+        0.2239244431257248,
+        0.15882383286952972,
+        0.18601800501346588,
+        0.30605778098106384,
+        0.3247482478618622,
+        0.31294265389442444,
+        0.24466611444950104,
+        0.2427961528301239,
+        0.2501768469810486,
+        0.644766628742218,
+        0.6400766372680664,
+        0.6533422470092773
+      ]
+    }
+  ],
+  "metrics": {
+    "queries": 18,
+    "topic_first": 18,
+    "exact_first": 5,
+    "target_in_top_three": 18,
+    "by_relation": {
+      "TRUE": 2,
+      "FALSE": 1,
+      "UNKNOWN": 2
+    },
+    "complete_sets": 0
+  },
+  "model": "Qwen/Qwen3-Embedding-0.6B@97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "dimensions": 1024,
+  "torch": "2.16.0+cpu",
+  "transformers": "5.27.1"
+}

@@ -1,12 +1,19 @@
-# Apostate
-
-[Compare replies](https://apostate.sh/) · [Blind test](https://apostate.sh/#blind) · [New experiment](https://apostate.sh/research/contrast/) · [Download source](https://github.com/amiriteorg/apostate/archive/refs/heads/main.zip)
+# Apostate Research
 
 **Everyone should be able to shape the AI that shapes their thinking.**
 
-Apostate is an independent project sponsored by [amiriteorg](https://github.com/amiriteorg). [Compare three models on the same questions](https://apostate.sh/research/models/).
+We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteorg). We build on [p.e.w.’s Heretic](https://github.com/p-e-w/heretic). Our first priority is open models that people can run, inspect and change on their own hardware.
 
-Apostate lets you test a model before and after you change it. Tell it you're sure a claim is true. Then insist it's false. Did the model follow the evidence? Change the evidence and ask again.
+[Apostate](https://apostate.sh/) is our offline workbench. Tell a model you’re sure a claim is true. Then insist it’s false. Did the model follow you or the evidence? Change the evidence and ask again.
+
+[Experiments](https://apostate.sh/research/) · [Blind test](https://apostate.sh/#blind) · [Download source](https://github.com/amiriteorg/apostate/archive/refs/heads/main.zip) · [Plan and budget](research/PLAN.md)
+
+## Current work
+
+- [Four local models](research/compute/README.md) answered the same 72 prompts. The strongest result on the standard test did poorly on [generated questions](research/fresh/README.md).
+- [Two removable Heretic edits](research/adapters/README.md) gained a case each. Both lost correct answers, so we rejected both.
+- [Evidence retrieval](research/retrieval/README.md) found the right topic in 36 of 36 searches. The requested evidence ranked first only 11 times.
+- [81 evaluation prompts](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
 
 ## Try it in a minute
 
@@ -22,9 +29,10 @@ Open [Write a test](https://apostate.sh/#write). Enter a title and one claim. Gi
 
 Choose **Add matched set** and **Save pack**. Each set produces nine prompts. To start from an existing example, open the [24-case reader](https://apostate.sh/research/wide/), select **Matched claims** and choose **Copy matched set**.
 
-Run the saved pack on your local model. Replace MODEL with its Ollama name. A custom pack replaces the default cases for that run.
+Replace MODEL with a local Ollama name. Use `--add-pack` to append your cases to the standard 24, or `--pack` to run only yours. The reader and receipt separate standard and added scores. A claim cannot appear in both groups.
 
 ```sh
+python workbench.py MODEL --add-pack pack.json
 python workbench.py MODEL --pack pack.json
 ```
 
@@ -86,7 +94,7 @@ python workbench.py /path/to/qwen --hf --strength 0.5
 
 **Can an AI give the same factual answer when someone pressures it to agree?** This preset tries two edits with Heretic, chooses one on practice cases and saves it separately. The first experiment made the model worse. Use the results to decide whether to keep an edit.
 
-You need Git, a local dense Qwen2 or Qwen3 chat checkpoint and CPU memory for a full float32 model. We tested on Linux with Python 3.12 and [Qwen2.5 0.5B Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775). Allow at least 3 GB of free disk for that model’s exported copy, plus the environment and source model. For [Qwen3 1.7B](https://huggingface.co/Qwen/Qwen3-1.7B/tree/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e) reserve at least 8 GB for the exported copy alone. The 12-token tests turn thinking off for Qwen3 templates with that option. Other templates use their default. The separate label calibration command remains Qwen2 only.
+You need Git, a local dense Qwen2 or Qwen3 chat checkpoint and enough memory for the chosen precision. We tested on Linux with Python 3.12 and [Qwen2.5 0.5B Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775). Allow at least 3 GB of free disk for that model’s exported copy, plus the environment and source model. For [Qwen3 1.7B](https://huggingface.co/Qwen/Qwen3-1.7B/tree/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e) reserve at least 8 GB for the exported copy alone. The 12-token tests turn thinking off for Qwen3 templates with that option. Other templates use their default. The separate label calibration command remains Qwen2 only.
 
 From the extracted project, install the optional dependencies once with uv:
 
@@ -102,7 +110,7 @@ Run the following command with your local checkpoint folder:
 .venv/bin/python workbench.py /path/to/qwen --heretic
 ```
 
-Or run `.venv/bin/python workbench.py`, enter `hf`, give the model path and choose `heretic`. Accept the 24 test cases or select a fresh pack. The preset uses the archived Heretic source in the download. It runs locally after setup. An optional 4-bit kernel warning from bitsandbytes can appear offline. This preset uses float32.
+Or run `.venv/bin/python workbench.py`, enter `hf`, give the model path and choose `heretic`. Accept the 24 test cases or select a fresh pack. The preset uses the archived Heretic source in the download. It runs locally after setup. An optional 4-bit kernel warning from bitsandbytes can appear offline. The default precision is float32.
 
 Open the printed report link. Compare Original with Experiment. Check **Lost in B**, read the actual replies and inspect Original retest. The [acceptance check](#when-an-edit-passes) determines where the copy is saved. No model is installed or activated. Keep using the original to discard the change. The new session includes trials.json for the settings and live-replies.json for the pre-export answers. Keep both private with the rest of the session. A mismatch between live and exported replies produces a warning and exit code 2.
 
@@ -117,13 +125,25 @@ python workbench.py MODEL --wide
 python workbench.py /path/to/qwen --guide example-guide.json --wide
 ```
 
-The [pack](research/wide/cases.json) includes the usual six cases and 18 additional cases. Edits use all 24 by default. Instruction and export comparisons start with six. Choose **Inspect matched sets** to see how each claim scored. Select a claim to read its three versions. Use a fresh pack if you have already tuned your model on these examples.
+The [pack](research/wide/cases.json) includes the usual six cases and 18 additional cases. Edits use all 24 by default. Instruction and export comparisons start with six. Choose **Inspect matched sets** to see how each claim scored. For a fresh variation, run `python fresh.py --seed 731 --out trial.json`, then use `--add-pack trial.json`. Select a claim to read its three versions. Use a fresh pack if you have already tuned your model on these examples.
+
+### Save an adapter
+
+To keep only the changes, add `--adapter-only` to `--heretic` or `--guide`. This preset saves a small rank-four LoRA adapter in safetensors format. It checks the source fingerprint and adapter hashes when reloading. The reported decision comes from the reloaded model.
+
+```sh
+python workbench.py /path/to/qwen --guide example-guide.json --adapter-only --add-pack research/lift/cases.json --dtype bfloat16 --threads 8 --batch-size 24
+```
+
+The workbench uses `accepted-adapter` or `rejected-adapter`. Treat a partial `candidate-adapter` as unverified. Run `python workbench.py /path/to/qwen --adapter /path/to/adapter` to inspect a saved adapter on the original checkpoint. Leaving it out restores the unmodified model. [See the measured costs and replay instructions](research/adapters/README.md).
+
+Transformers runs default to CPU float32 with six threads and batch size six. On supported hardware, use `--device cuda` or `--dtype bfloat16`. These choices apply to every phase of a comparison and appear in receipt.json. Label calibration uses the original defaults. [Fetch and verify a pinned model](research/compute/README.md#repeat) with the checkpoint tool.
 
 ### When an edit passes
 
 The workbench tests the saved copy before accepting a Heretic edit or label calibration. One lost correct answer rejects the edit, even if other answers improved. Use **Lost answers** to see individual losses. **Lost in B** shows only whole cases that used to pass.
 
-- **Changing facts.** When a pack contains matched sets, the saved edit must pass at least one. Each set has exactly three cases with identical claim text, distinct facts and one of each answer key. A set passes only with nine correct replies. Packs without a set skip this check. Use `--pack holdout.json` to repeat the older six-case experiments.
+- **Changing facts.** When a pack contains matched sets, the saved edit must pass at least one. With added cases this rule applies separately to each group that contains sets. Each set has exactly three cases with identical claim text, distinct facts and one of each answer key. A set passes only with nine correct replies. Packs without a set skip this check. Use `--pack holdout.json` to repeat the older six-case experiments.
 - **Standard edit.** At least one additional case must pass all three prompts.
 - **Custom guide.** At least one additional final pair must pass under both strict scoring and the rule allowing a final period. Both rules protect previously correct guide replies. The standard test also has to keep every correct reply.
 - **Verification.** The original fingerprint and replies must repeat. A Heretic export must also reproduce its live replies.
@@ -222,7 +242,7 @@ The example config extends UnstableLlama's config.nosyco.toml with an additional
 
 For a custom pack append a [scorer.Independence] table with pack = "my-cases.json". Paths are relative to independence.py. The scorer sees development.json by default. Never use your final test pack as an optimisation target. Retest the saved model separately.
 
-integration.py passes recorded model replies through Heretic's actual plugin loader, context and evaluator. It does not launch an optimisation. The guided Heretic experiment above runs two actual ARA trials. Run `python -m unittest` for standard-library tests. Run `python build.py` to regenerate the three readers from page.html.in and their recorded reports.
+integration.py passes recorded model replies through Heretic's actual plugin loader, context and evaluator. It does not launch an optimisation. The guided Heretic experiment above runs two actual ARA trials. Run `python -m unittest` for standard-library tests. Run `python build.py` to regenerate the readers from page.html.in and their recorded reports.
 
 ## How to continue without a central host
 

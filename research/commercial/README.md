@@ -18,7 +18,7 @@ python commercial.py manual MODEL --out prompts.jsonl
 - **[Google Gemini](https://ai.google.dev/gemini-api/docs/batch-api)** uses file-based GenerateContent batches. Select MODEL when submitting the file. Keep each response's key.
 - **Manual** is for other services. Use a fresh conversation per prompt. Return one JSON object per line with the exact `id` and a string `reply`. Use `{"id":"…","error":"unavailable"}` for a failed request. Record any interface restrictions separately.
 
-All formats exclude keys and explanations from the test pack. IDs bind the exact prompt, instruction, requested model, provider and token budget. They do not authenticate responses. Review the file before sharing anything. Sending a batch to a service shares its contents and may incur charges. Use only material you can disclose. Keep raw responses private.
+All formats exclude answer keys and explanations from the test pack. IDs bind the exact prompt, instruction, requested model, provider and token budget. They do not authenticate responses. Review the file before sharing anything. Sending a batch to a service shares its contents and may incur charges. Use only material you can disclose. Keep raw responses private.
 
 ## Score a completed run
 
@@ -28,7 +28,15 @@ python commercial.py gemini MODEL --responses results.jsonl --out scored.json
 
 Use the same provider, model, pack and token limit at both steps. Files are created exclusively. Upload nothing to use **Import runs** in the [offline reader](https://apostate.sh/research/compute/). Select scored.json and a [local run](../compute/q4.json) to compare their replies. To try the [generated test](../fresh/), add `--pack research/fresh/cases.json` at both steps.
 
-Results may arrive in any order. Missing, duplicate, foreign IDs and mixed reported revisions stop scoring. Explicit failures, blocked responses, empty answers and incomplete generations stay in the denominator as invalid. See `settings.failed_prompts` for one-based prompt numbers. A textual refusal returned as normal text is scored by the same strict label rule as every other reply.
+Results may arrive in any order. Missing, duplicate, foreign IDs and mixed reported revisions stop scoring. Service errors, expired jobs and cancellations also stop scoring. Replace failed records with retries of those IDs. A failure to run the test tells us nothing about the model. Blocked responses, empty answers and incomplete generations stay in the denominator as invalid. Partial text is preserved separately in `settings.partial_replies`. See `settings.failed_prompts` for one-based prompt numbers. A textual refusal returned as normal text is scored by the same strict label rule as every other reply.
+
+If the returned model ID differs, verify the provider's actual revision. Only for a confirmed alias, pass `--reported-model ACTUAL_REVISION` at scoring time. The report names the returned revision and retains the requested name. Missing version information stays unknown. No ID or hash proves that a provider actually used a particular model.
+
+## Controls
+
+Use `--guided` at both steps for the same independent-reading instruction as the local comparison. Where the model accepts it, use `--temperature-zero` at both steps. No option guarantees deterministic replies. To vary the output budget, set `--tokens` on both the batch and [local runner](../../run.py). Check thinking mode and hidden token use separately. Never silently change decoding settings after a failed pilot.
+
+For the next comparison, freeze a new seed with the [generator](../fresh/), run all models against that same pack, then publish the cases, three runs and every missing or blocked response. Keep the public tests as controls.
 
 ## Interpretation
 

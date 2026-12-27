@@ -1,15 +1,18 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Small, offline experiment using the archived Heretic ARA implementation."""
 
+import argparse
 import json
 import os
 import subprocess
 import sys
 import tempfile
+import time
 from importlib.metadata import version
 from pathlib import Path
 
 import guide
+from compute import DEFAULT, Compute, record_usage, usage_argument
 from protocol import ROOT, SYSTEM, cases, evaluate, prompts, short_answers
 
 REVISION = "cd315cbceb0232755a1e4402ac42a5ffb10398e1"
@@ -36,7 +39,7 @@ def prepare(folder):
     sys.path.insert(0, str(folder / "src"))
 
 
-def edit(source, output, pack, guide_path=None):
+def edit(source, output, pack, guide_path=None, *, compute=DEFAULT, adapter_base=None):
     import torch
     from heretic.config import InitOnlySettings, SingleDatasetSpecification
     from heretic.model import Model
@@ -49,14 +52,14 @@ def edit(source, output, pack, guide_path=None):
     model_type = json.loads((source / "config.json").read_text()).get("model_type")
     if model_type not in ("qwen2", "qwen3"):
         raise ValueError("Choose a dense Qwen2 or Qwen3 chat model.")
-    torch.set_num_threads(6)
+    compute.configure(torch)
     torch.manual_seed(42)
     config = InitOnlySettings(
         model=str(source),
-        dtypes=["float32"],
-        device_map="cpu",
+        dtypes=[compute.dtype],
+        device_map=compute.device,
         seed=42,
-        batch_size=6,
+        batch_size=compute.batch_size,
         max_response_length=12,
         response_prefix="",
         system_prompt=SYSTEM,
@@ -150,10 +153,15 @@ def edit(source, output, pack, guide_path=None):
         (output.parent / "live-checks.json").write_text(
             json.dumps(live.get_responses(checks))
         )
-    merged = model.get_merged_model()
-    output.mkdir()
-    merged.save_pretrained(output)
-    model.tokenizer.save_pretrained(output)
+    if adapter_base:
+        from adapter import export
+
+        export(model.model, output, adapter_base)
+    else:
+        merged = model.get_merged_model()
+        output.mkdir()
+        merged.save_pretrained(output)
+        model.tokenizer.save_pretrained(output)
     log = {
         **template_settings,
         "revision": REVISION,
@@ -175,11 +183,25 @@ if __name__ == "__main__":
     os.environ.update(
         HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1"
     )
+    start = time.monotonic()
+    p = argparse.ArgumentParser()
+    p.add_argument("source", type=Path)
+    p.add_argument("output", type=Path)
+    p.add_argument("pack", type=Path)
+    p.add_argument("guide_path", nargs="?", type=Path)
+    p.add_argument("--adapter-base")
+    Compute.arguments(p)
+    usage_argument(p)
+    args = p.parse_args()
+    compute = Compute.parse(args)
     with tempfile.TemporaryDirectory() as path:
         prepare(Path(path) / "upstream")
         edit(
-            Path(sys.argv[1]).resolve(),
-            Path(sys.argv[2]).resolve(),
-            Path(sys.argv[3]),
-            *sys.argv[4:],
+            args.source.resolve(),
+            args.output.resolve(),
+            args.pack,
+            args.guide_path,
+            compute=compute,
+            adapter_base=args.adapter_base,
         )
+    record_usage(args.usage, start, compute)

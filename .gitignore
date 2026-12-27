@@ -5,3 +5,9 @@ __pycache__/
 edited-copy/
 upstream/
 sessions/
+candidate-copy/
+rejected-copy/
+candidate-adapter/
+accepted-adapter/
+rejected-adapter/
+*.safetensors

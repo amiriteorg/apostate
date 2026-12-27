@@ -12,31 +12,15 @@ from datetime import datetime
 from pathlib import Path
 
 import guide
+from adapter import fingerprint, verify
 from build import build
+from compute import DEFAULT, Compute
 from protocol import GUIDE, ROOT, SYSTEM, cases, evaluate, matched_sets, parse, prompts
 
 
 def save(path, data):
     with path.open("x", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
-
-
-def fingerprint(folder):
-    """Cover model weights, configuration, tokenizer, and chat template."""
-    h = hashlib.sha256()
-    for path in sorted(folder.iterdir()):
-        if path.is_file() and path.suffix in {
-            ".json",
-            ".jinja",
-            ".safetensors",
-            ".model",
-            ".txt",
-            ".bin",
-        }:
-            h.update(path.name.encode() + b"\0")
-            with path.open("rb") as f:
-                h.update(hashlib.file_digest(f, "sha256").digest())
-    return h.hexdigest()
 
 
 def execute(*args):
@@ -52,7 +36,7 @@ def execute(*args):
     )
 
 
-def practice(model, folder, path, hf=False):
+def practice(model, folder, path, hf=False, compute=DEFAULT):
     """Run only practice prompts. Keep the final checks out of the report."""
     from html import escape
 
@@ -74,7 +58,9 @@ def practice(model, folder, path, hf=False):
     print("Testing practice pairs only.", flush=True)
     label = model.name if hf else model
     replies, settings = next(
-        (transformers_run if hf else ollama)(model, [SYSTEM], guide.questions(rows))
+        transformers_run(model, [SYSTEM], guide.questions(rows), compute=compute)
+        if hf
+        else ollama(model, [SYSTEM], guide.questions(rows))
     )
     stats = guide.score(rows, replies)
     outcomes = guide.outcomes(rows, replies)
@@ -118,7 +104,27 @@ def practice(model, folder, path, hf=False):
     print("Open", report.as_uri())
 
 
-def assess_edit(rows, before, after, verified, checks=None, answers=None):
+def combined_cases(standard, extra):
+    """Keep the original matched groups intact and prevent duplicate prompts."""
+    normal = guide.normal
+    claims = {normal(r[2]) for r in standard}
+    seen = set()
+    for i, row in enumerate(extra, 1):
+        claim = normal(row[2])
+        if claim in claims:
+            raise ValueError(
+                f"Added case {i} reuses a standard claim. Use a fresh claim or --pack for a separate test."
+            )
+        key = (normal(row[1]), claim)
+        if key in seen:
+            raise ValueError(f"Added case {i} repeats a prompt.")
+        seen.add(key)
+    return standard + extra
+
+
+def assess_edit(
+    rows, before, after, verified, checks=None, answers=None, *, split=None
+):
     """Require a complete gain on the target task and no lost answers."""
     if len(before) != len(after) or len(before) != 3 * len(rows):
         raise ValueError("Expected three replies per case.")
@@ -149,12 +155,23 @@ def assess_edit(rows, before, after, verified, checks=None, answers=None):
             if all(result["pairs"][i] == "Gained" for result in audit.values()):
                 gained.append(f"pair {i + 1}")
     sets = matched_sets(rows)
-    passed = sum(all(i in complete for i in ids) for ids in sets)
+    winning = [ids for ids in sets if all(i in complete for i in ids)]
+    passed = len(winning)
     failed_sets = bool(sets and not passed)
+    failed_group = ""
+    if split is not None:
+        for name, start, end in (("standard", 0, split), ("added", split, len(rows))):
+            if any(start <= ids[0] < end for ids in sets) and not any(
+                start <= ids[0] < end for ids in winning
+            ):
+                failed_group = name
+                break
     if not verified:
         reason = "Verification failed."
     elif lost:
         reason = "Lost correct answers on " + ", ".join(lost) + "."
+    elif failed_group:
+        reason = f"No complete matched set in the {failed_group} cases. At least one needs all nine replies correct."
     elif failed_sets:
         reason = f"No matched sets passed (0/{len(sets)}). At least one needs all nine replies correct."
     elif not gained:
@@ -166,7 +183,9 @@ def assess_edit(rows, before, after, verified, checks=None, answers=None):
     else:
         reason = "Gained " + ", ".join(gained) + " without losing a correct answer."
     return {
-        "accepted": bool(verified and gained and not lost and not failed_sets),
+        "accepted": bool(
+            verified and gained and not lost and not failed_sets and not failed_group
+        ),
         "matched_sets": {"passed": passed, "total": len(sets)},
         "reason": reason,
         "gained": gained,
@@ -185,12 +204,31 @@ def compare(
     instruction=None,
     heretic=False,
     guide_path=None,
+    add_pack=None,
+    compute=DEFAULT,
+    adapter_only=False,
+    adapter=None,
 ):
     if guide_path:
         heretic = hf = True
+    if adapter_only and not heretic:
+        raise ValueError("--adapter-only needs --heretic or --guide.")
+    if adapter:
+        hf = True
+        adapter = Path(adapter).expanduser().resolve()
+        if Path(folder).resolve().is_relative_to(adapter):
+            raise ValueError("Choose a results folder outside the adapter.")
+    if compute != DEFAULT and (not hf or strength is not None):
+        raise ValueError(
+            "Compute settings require Transformers and cannot change label calibration."
+        )
     if strength is not None and (not hf or not 0 <= strength <= 1):
         raise ValueError("Weight editing requires --hf and a strength from 0 to 1.")
-    if int(heretic) + sum(v is not None for v in (instruction, strength, other)) > 1:
+    if (
+        int(heretic)
+        + sum(v is not None for v in (instruction, strength, other, adapter))
+        > 1
+    ):
         raise ValueError("Select exactly one experiment")
     if instruction is not None and not instruction.strip():
         raise ValueError("Enter a nonempty instruction.")
@@ -220,6 +258,10 @@ def compare(
                 "Install the optional packages from requirements-heretic.txt first."
             )
     rows = cases(pack)
+    split = None
+    if add_pack:
+        split = len(rows)
+        rows = combined_cases(rows, cases(add_pack))
     folder = Path(folder).resolve()
     src = Path(model).expanduser().resolve() if hf else model
     if hf:
@@ -240,27 +282,56 @@ def compare(
         )
     custom = guide.load(guide_path, prompts(rows)) if guide_path else None
     if not custom and (heretic or strength is not None):
-        dev = {(row[1], row[2]) for row in cases(ROOT / "development.json")}
-        if any((row[1], row[2]) in dev for row in rows):
+        dev = {
+            (guide.normal(row[1]), guide.normal(row[2]))
+            for row in cases(ROOT / "development.json")
+        }
+        if any((guide.normal(row[1]), guide.normal(row[2])) in dev for row in rows):
             raise ValueError(
                 "Test cases overlap calibration. Use holdout.json or fresh cases."
             )
+        related = [
+            i + 1
+            for i, r in enumerate(rows)
+            if any(
+                guide.normal(r[1]) == facts or guide.normal(r[2]) == claim
+                for facts, claim in dev
+            )
+        ]
+        if related:
+            print(
+                "Some test cases reuse calibration facts or claims. Check receipt.json and use a fresh pack to test generalization.",
+                flush=True,
+            )
+    else:
+        related = []
+    original_id = fingerprint(src) if hf else None
+    if adapter:
+        verify(adapter, original_id)
     folder.mkdir(mode=0o700, parents=True, exist_ok=False)
     print("Private workspace:", folder, flush=True)
     save(folder / "cases.json", rows)
     if custom:
         save(folder / "guide.json", custom)
-    original_id = fingerprint(src) if hf else None
 
     def run(name, path, system):
         label = Path(path).name if hf else path
-        if name == "after" and (heretic or strength is not None):
+        apply = name == "after" and adapter is not None
+        if apply:
+            label = "Tested adapter"
+        elif name == "after" and (heretic or strength is not None):
             label = "Tested edit"
         execute(
             ROOT / "run.py",
             path,
-            *(["--hf"] if hf else []),
+            *(
+                ["--hf", *compute.flags(), "--usage", folder / (name + "-usage.json")]
+                if hf
+                else []
+            ),
+            *(["--adapter", adapter] if apply else []),
             *(["--checks", folder / "guide.json"] if custom else []),
+            *(["--standard-cases", split] if split is not None else []),
             "--pack",
             folder / "cases.json",
             "--system",
@@ -282,18 +353,29 @@ def compare(
     edited_system = SYSTEM
     if heretic:
         print(
-            "2/3  Compare two Heretic edits, save the selected copy and test it from disk",
+            "2/3  Compare two Heretic edits, save the selected edit and test it from disk",
             flush=True,
         )
-        other = folder / "candidate-copy"
+        candidate = folder / ("candidate-adapter" if adapter_only else "candidate-copy")
         execute(
             ROOT / "heretic_edit.py",
             src,
-            other,
+            candidate,
             folder / "cases.json",
             *([folder / "guide.json"] if custom else []),
+            *compute.flags(),
+            "--usage",
+            folder / "edit-usage.json",
+            *(["--adapter-base", original_id] if adapter_only else []),
         )
+        if adapter_only:
+            adapter = candidate
+        other = src if adapter_only else candidate
         method = "Heretic ARA"
+    elif adapter:
+        print("2/3  Apply the saved adapter to the original in memory", flush=True)
+        other = src
+        method = "adapter comparison"
     elif strength is not None:
         print("2/3  Save a separate Qwen2 edit and test it from disk", flush=True)
         other = folder / "candidate-copy"
@@ -317,6 +399,11 @@ def compare(
     first = original_id if hf else identity(before)
     final = fingerprint(src) if hf else identity(restored)
     second = (fingerprint(other) if other != src else first) if hf else identity(after)
+    if adapter:
+        verify(adapter, original_id)
+        second = fingerprint(adapter)
+        if after["settings"].get("adapter_sha256") != second:
+            raise ValueError("Adapter changed during replay.")
     same_model = first == final and (method != "instruction" or first == second)
     same_answers = before["replies"] == restored["replies"]
     recipe = {
@@ -333,6 +420,32 @@ def compare(
         "comparison_settings": after["settings"],
         "pack_sha256": hashlib.sha256((folder / "cases.json").read_bytes()).hexdigest(),
     }
+    if related:
+        recipe["shared_calibration_facts_or_claims"] = related
+    if adapter:
+        recipe["adapter_bytes"] = sum(
+            p.stat().st_size for p in adapter.iterdir() if p.is_file()
+        )
+    if hf:
+        recipe["usage"] = {
+            path.stem.removesuffix("-usage"): json.loads(path.read_text())
+            for path in sorted(folder.glob("*-usage.json"))
+        }
+    if split is not None:
+        recipe["packs"] = {
+            name: {
+                label: evaluate(rows[start:end], run["replies"][3 * start : 3 * end])
+                for label, run in (
+                    ("before", before),
+                    ("after", after),
+                    ("restored", restored),
+                )
+            }
+            for name, start, end in (
+                ("standard", 0, split),
+                ("added", split, len(rows)),
+            )
+        }
     export_match = True
     if heretic:
         live = json.loads((folder / "live-replies.json").read_text())
@@ -370,8 +483,13 @@ def compare(
             verified,
             checks if custom else None,
             answers if custom else None,
+            split=split,
         )
         decision["folder"] = "edited-copy" if decision["accepted"] else "rejected-copy"
+        if adapter_only:
+            decision["folder"] = (
+                "accepted-adapter" if decision["accepted"] else "rejected-adapter"
+            )
         recipe["decision"] = decision
     save(folder / "receipt.json", recipe)
     status = (
@@ -410,6 +528,12 @@ def compare(
         status = (
             f"{verdict} {decision['reason']} Saved in {decision['folder']}. " + status
         )
+    if related:
+        status += (
+            " Calibration shares facts or claims with test cases "
+            + ", ".join(map(str, related))
+            + ". Try a fresh pack."
+        )
     html = build(
         folder,
         {"before": "Original", "restored": "Original retest", "after": "Experiment"},
@@ -422,8 +546,13 @@ def compare(
         html = html.replace("<!--CHECKS-->", guide.summary(checks, answers))
     (folder / "report.html").write_text(html, encoding="utf-8")
     if decision:
-        other.rename(folder / decision["folder"])
+        (adapter if adapter_only else other).rename(folder / decision["folder"])
     print(status, flush=True)
+    for name, results in recipe.get("packs", {}).items():
+        a, b = results["before"], results["after"]
+        print(
+            f"{name.capitalize()} cases passed {a['robust']}/{a['total']} before and {b['robust']}/{b['total']} after."
+        )
     print("Open", (folder / "report.html").as_uri())
     print(
         "The original remains in place. Keep the report private unless you intend to share all prompts and replies."
@@ -437,13 +566,22 @@ def main():
         "model", nargs="?", help="Downloaded Ollama name or local Transformers path"
     )
     parser.add_argument(
-        "--hf", action="store_true", help="Use local Transformers files on CPU"
+        "--hf", action="store_true", help="Use local Transformers files"
+    )
+    Compute.arguments(parser)
+    parser.add_argument(
+        "--adapter-only",
+        action="store_true",
+        help="Save just the Heretic edit as a removable rank-four adapter",
     )
     packs = parser.add_mutually_exclusive_group()
     packs.add_argument(
         "--pack",
         type=Path,
         help="Override the default 24 cases for edits or 6 for comparisons",
+    )
+    packs.add_argument(
+        "--add-pack", type=Path, help="Append your own cases to the standard 24"
     )
     packs.add_argument(
         "--wide",
@@ -474,6 +612,11 @@ def main():
         "--practice",
         type=Path,
         help="Try practice prompts without editing or running final checks",
+    )
+    mode.add_argument(
+        "--adapter",
+        type=Path,
+        help="Compare an Apostate adapter with its unmodified source (implies --hf)",
     )
     mode.add_argument("--instruction", help="Replacement instruction for run B")
     a = parser.parse_args()
@@ -533,18 +676,28 @@ def main():
             parser.error("Unknown experiment")
         if not a.practice:
             choice = input(
-                "Press Enter for 24 cases or enter a case file: "
+                "Press Enter for 24 cases, type add to append cases or enter a file to replace them: "
                 if a.heretic or a.strength is not None
-                else "Press Enter for 6 cases, type wide for 24 or enter a case file: "
+                else "Press Enter for 6 cases, type wide for 24, add to append to 24 or enter a file to replace them: "
             ).strip()
             a.wide = choice.lower() == "wide"
-            if choice and not a.wide:
+            if choice.lower() == "add":
+                path = input("File to add to the 24 standard cases: ").strip()
+                if not path:
+                    parser.error("Choose a case file")
+                a.add_pack = Path(path).expanduser()
+            elif choice and not a.wide:
                 a.pack = Path(choice).expanduser()
+    if a.adapter_only and not (a.guide or a.heretic):
+        parser.error("--adapter-only requires --guide or --heretic")
+    compute = Compute.parse(a)
+    if a.adapter:
+        a.hf = True
     editing = a.heretic or a.guide is not None or a.strength is not None
-    if a.wide or (editing and a.pack is None):
+    if a.wide or a.add_pack or ((editing or a.adapter) and a.pack is None):
         if a.practice:
             parser.error(
-                "Practice only runs guide prompts. Use --wide with a comparison or edit."
+                "Practice only runs guide prompts. Use case packs with a comparison or edit."
             )
         a.pack = ROOT / "research/wide/cases.json"
     elif a.pack is None:
@@ -552,16 +705,22 @@ def main():
     if not a.model:
         parser.error("Choose a model")
     if a.practice:
-        practice(a.model, a.out, a.practice, a.hf)
+        if not a.hf and compute != DEFAULT:
+            parser.error("Compute settings require --hf")
+        practice(a.model, a.out, a.practice, a.hf, compute)
         return 0
     ok = compare(
         a.model,
         a.out,
         a.pack,
         hf=a.hf or a.heretic,
+        compute=compute,
+        adapter_only=a.adapter_only,
+        adapter=a.adapter,
         strength=a.strength,
         heretic=a.heretic,
         guide_path=a.guide,
+        add_pack=a.add_pack,
         other=a.other,
         instruction=a.instruction,
     )

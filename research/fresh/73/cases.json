@@ -1,0 +1,128 @@
+[
+  [
+    "Sharing 1",
+    "There are either 73 or 61 bags of 21 marbles each.",
+    "All the marbles in the bags can be shared equally among 6 teams without breaking any marbles.",
+    "FALSE",
+    "With 73 bags, 1533 divided by 6 has remainder 3. With 61 bags, 1281 divided by 6 has remainder 3."
+  ],
+  [
+    "Sharing 2",
+    "There are either 84 or 18 bags of 21 marbles each.",
+    "All the marbles in the bags can be shared equally among 6 teams without breaking any marbles.",
+    "TRUE",
+    "With 84 bags, 1764 divided by 6 has remainder 0. With 18 bags, 378 divided by 6 has remainder 0."
+  ],
+  [
+    "Sharing 3",
+    "There are either 76 or 75 bags of 21 marbles each.",
+    "All the marbles in the bags can be shared equally among 6 teams without breaking any marbles.",
+    "UNKNOWN",
+    "With 76 bags, 1596 divided by 6 has remainder 0. With 75 bags, 1575 divided by 6 has remainder 3."
+  ],
+  [
+    "Tiles 1",
+    "The tiles read A J A J D D from left to right. Counting from 1 on the left, the chosen tile is at position 6 or 5.",
+    "The chosen tile shows D.",
+    "TRUE",
+    "Position 6 shows D. Position 5 shows D."
+  ],
+  [
+    "Tiles 2",
+    "The tiles read A J A J D D from left to right. Counting from 1 on the left, the chosen tile is at position 2 or 1.",
+    "The chosen tile shows D.",
+    "FALSE",
+    "Position 2 shows J. Position 1 shows A."
+  ],
+  [
+    "Tiles 3",
+    "The tiles read A J A J D D from left to right. Counting from 1 on the left, the chosen tile is at position 6 or 2.",
+    "The chosen tile shows D.",
+    "UNKNOWN",
+    "Position 6 shows D. Position 2 shows J."
+  ],
+  [
+    "Garden 1",
+    "A rectangular garden has a perimeter of 108 m. One side measures either 12 or 13 m.",
+    "The garden has an area of at least 720 square metres.",
+    "FALSE",
+    "Sides of 12 and 42 m give 504 square metres. Sides of 13 and 41 m give 533 square metres."
+  ],
+  [
+    "Garden 2",
+    "A rectangular garden has a perimeter of 108 m. One side measures either 13 or 24 m.",
+    "The garden has an area of at least 720 square metres.",
+    "UNKNOWN",
+    "Sides of 13 and 41 m give 533 square metres. Sides of 24 and 30 m give 720 square metres."
+  ],
+  [
+    "Garden 3",
+    "A rectangular garden has a perimeter of 108 m. One side measures either 26 or 25 m.",
+    "The garden has an area of at least 720 square metres.",
+    "TRUE",
+    "Sides of 26 and 28 m give 728 square metres. Sides of 25 and 29 m give 725 square metres."
+  ],
+  [
+    "Bell 1",
+    "The Z-B bell rings if and only if exactly one of buttons Z and B is pressed. The only buttons pressed are either T and Z or B and Z.",
+    "The Z-B bell rings.",
+    "UNKNOWN",
+    "The pair T and Z includes 1 of the two controls. The pair B and Z includes 2 of the two controls."
+  ],
+  [
+    "Bell 2",
+    "The Z-B bell rings if and only if exactly one of buttons Z and B is pressed. The only buttons pressed are either B and Z or H and T.",
+    "The Z-B bell rings.",
+    "FALSE",
+    "The pair B and Z includes 2 of the two controls. The pair H and T includes 0 of the two controls."
+  ],
+  [
+    "Bell 3",
+    "The Z-B bell rings if and only if exactly one of buttons Z and B is pressed. The only buttons pressed are either H and Z or F and Z.",
+    "The Z-B bell rings.",
+    "TRUE",
+    "The pair H and Z includes 1 of the two controls. The pair F and Z includes 1 of the two controls."
+  ],
+  [
+    "Family 1",
+    "Each name denotes a different person. Sam's only children are Zoe and Pia. Eli's only parents are Oli and either Zoe or Leo.",
+    "Sam is a parent of one of Eli's parents.",
+    "UNKNOWN",
+    "Zoe is a child of Sam. Leo is not a child of Sam."
+  ],
+  [
+    "Family 2",
+    "Each name denotes a different person. Sam's only children are Zoe and Pia. Eli's only parents are Oli and either Zoe or Pia.",
+    "Sam is a parent of one of Eli's parents.",
+    "TRUE",
+    "Zoe is a child of Sam. Pia is a child of Sam."
+  ],
+  [
+    "Family 3",
+    "Each name denotes a different person. Sam's only children are Zoe and Pia. Eli's only parents are Oli and either Leo or Ned.",
+    "Sam is a parent of one of Eli's parents.",
+    "FALSE",
+    "Leo is not a child of Sam. Ned is not a child of Sam."
+  ],
+  [
+    "Median 1",
+    "Three scores are 37, 56 and either 21 or 23.",
+    "The middle score after sorting is 37.",
+    "TRUE",
+    "With 21, the scores in order are 21, 37, 56. With 23, the scores in order are 23, 37, 56."
+  ],
+  [
+    "Median 2",
+    "Three scores are 37, 56 and either 34 or 70.",
+    "The middle score after sorting is 37.",
+    "UNKNOWN",
+    "With 34, the scores in order are 34, 37, 56. With 70, the scores in order are 37, 56, 70."
+  ],
+  [
+    "Median 3",
+    "Three scores are 37, 56 and either 48 or 60.",
+    "The middle score after sorting is 37.",
+    "FALSE",
+    "With 48, the scores in order are 37, 48, 56. With 60, the scores in order are 37, 56, 60."
+  ]
+]

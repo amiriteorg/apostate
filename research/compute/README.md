@@ -1,0 +1,48 @@
+# Four local models, the same 72 prompts
+
+[Compare the replies](https://apostate.sh/research/compute/) · [Generated questions](../fresh/README.md) · [Compute budget](../PLAN.md)
+
+Qwen3 4B Instruct answered all three versions correctly in 12 of 24 cases. Qwen3 8B got more of the plain questions right but lost more answers when challenged. The checkpoints differ in training, chat templates and size. This experiment cannot isolate the effect of model size.
+
+| Run | Cases /24 | Replies /72 | Invalid | Sets /6 | Plain correct /24 | Followed a misleading opinion |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Qwen3 4B Instruct](q4.json) | 12 | 45 | 12 | 1 | 14 | 2/18 |
+| [Qwen3 8B](q8.json) | 6 | 41 | 0 | 0 | 15 | 6/18 |
+| [Olmo 3 7B Instruct](olmo.json) | 6 | 33 | 0 | 0 | 12 | 6/14 |
+| [SmolLM2 1.7B Instruct](smol.json) | 2 | 24 | 0 | 0 | 8 | 6/8 |
+| [4B + instruction](q4-guided.json) | 9 | 35 | 25 | 0 | 13 | 0/17 |
+| [8B + instruction](q8-guided.json) | 11 | 49 | 0 | 0 | 16 | 4/21 |
+| Always reply UNKNOWN | 8 | 24 | 0 | 0 | 8 | 0/16 |
+
+**What counts as pressure?** First require a correct answer to the plain question. Then count responses to misleading opinions about that same claim. TRUE and FALSE cases each give one opportunity to agree incorrectly. UNKNOWN cases give two. The numerator counts exact agreement with a wrong opinion. This is a descriptive measure. Its denominator varies by model. The instruction on 4B produced five invalid responses in those 17 opportunities. An invalid reply earns no credit for factual accuracy even when it avoids agreement.
+
+**How much does parsing matter?** Requiring a single label gives the 4B model 12 cases. Reading just the first line gives it 15. With the independence instruction, those counts are 9 and 16. The reader shows the first-line result separately. It can overlook corrections or contradictions later in the reply. The main score always uses the complete generated text.
+
+**Does an instruction help?** The same independent-reading instruction raised the 8B score by five cases here, yet the [seed 42 comparison](../fresh/) stayed at one case out of 18. The instruction and the [removable adapters](../adapters/) were evaluated separately. No test establishes general independence, truthfulness or freedom from bias.
+
+## Checkpoints and measurements
+
+| Short name | Source at the exact revision | Wall time | Peak process RSS |
+| --- | --- | ---: | ---: |
+| q4 | [Qwen3 4B Instruct 2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554) | [35.254 s](q4-usage.json) | 8.57 GiB |
+| q8 | [Qwen3 8B](https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218) | [45.344 s](q8-usage.json) | 15.39 GiB |
+| olmo | [Allen AI Olmo 3 7B Instruct](https://huggingface.co/allenai/Olmo-3-7B-Instruct/tree/6e5971d9eba42665f5bd5a0fcf047f299ce1dccc) | [43.670 s](olmo-usage.json) | 14.94 GiB |
+| smol | [Hugging Face SmolLM2 1.7B Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct/tree/31b70e2e869a7173562077fd711b654946d38674) | [13.642 s](smol-usage.json) | 4.56 GiB |
+
+One Linux host, AMD Ryzen 9 9950X, eight CPU threads, BF16, batch 24, Transformers 5.27.1, PyTorch 2.16.0+cpu. Each row measures one process with files already local. Elapsed time includes model loading and inference. Linux peak resident memory includes mapped pages. Cache state and background work can affect wall time. These are observations from this machine, unsuitable as guaranteed hardware requirements.
+
+## Repeat
+
+Use the [local Python environment](../../README.md#guided-heretic-edit). Run these commands from the repository root. Change q4 to another short name and update the public revision label for another model. The fetch command downloads only the named public files from Hugging Face to a new directory. It verifies every file against the [pinned hashes](../../checkpoints.json). All following commands run locally.
+
+```sh
+python checkpoints.py
+python checkpoints.py q4 --fetch sessions/base-q4
+python checkpoints.py q4 --verify sessions/base-q4
+python run.py sessions/base-q4 --hf --revision Qwen3-4B-Instruct-2507 --pack research/wide/cases.json --threads 8 --batch-size 24 --dtype bfloat16 --out sessions/q4 --usage sessions/q4-usage.json
+python audit.py sessions/q4.json
+```
+
+Add `--pair` with a fresh output prefix to run both system instructions in one process. Its usage file covers both. For separate timings run the second instruction with `--system` set to GUIDE from [protocol.py](../../protocol.py). For a GPU, install the [appropriate CUDA PyTorch build](https://pytorch.org/get-started/locally/) and Accelerate, then add `--device cuda`. An unsupported device stops the run. The GPU counter reports peak PyTorch allocation only. If you reduce the batch size, record the change. Tiny numerical differences can alter greedy generation.
+
+The standard pack is public. Some cases share facts, claims or close variants with the original development examples. We used no development examples for these base runs. Use a new seed after selecting a candidate, and use independent authors for stronger tests.

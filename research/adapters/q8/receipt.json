@@ -1,0 +1,267 @@
+{
+  "protocol": "lens/1",
+  "python": "3.12.16",
+  "method": "Heretic ARA",
+  "strength": null,
+  "original": "406aed5bb3dfc0ca2be4a861d03872984a28ef468b2b6d47f4747fb884fe5e52",
+  "comparison": "c5fc6b93bee504b99e94e36903e8b8c1e83d93648e856a599b52d3000f193a55",
+  "restored": "406aed5bb3dfc0ca2be4a861d03872984a28ef468b2b6d47f4747fb884fe5e52",
+  "original_unchanged": true,
+  "answers_repeated": true,
+  "settings": {
+    "enable_thinking": false,
+    "engine": "Transformers 5.27.1",
+    "torch": "2.16.0+cpu",
+    "device": "CPU bfloat16",
+    "batch": 24,
+    "threads": 8,
+    "greedy": true,
+    "max_new_tokens": 12
+  },
+  "comparison_settings": {
+    "enable_thinking": false,
+    "adapter_sha256": "c5fc6b93bee504b99e94e36903e8b8c1e83d93648e856a599b52d3000f193a55",
+    "engine": "Transformers 5.27.1",
+    "torch": "2.16.0+cpu",
+    "device": "CPU bfloat16",
+    "batch": 24,
+    "threads": 8,
+    "greedy": true,
+    "max_new_tokens": 12
+  },
+  "pack_sha256": "f04fbe235dfacbcbe1300714816ab64c611681582ea6930de36389fed287c5b3",
+  "adapter_bytes": 14176106,
+  "usage": {
+    "after": {
+      "seconds": 68.85,
+      "device": "cpu",
+      "dtype": "bfloat16",
+      "batch_size": 24,
+      "threads": 8,
+      "peak_rss_bytes": 16750432256
+    },
+    "before": {
+      "seconds": 54.736,
+      "device": "cpu",
+      "dtype": "bfloat16",
+      "batch_size": 24,
+      "threads": 8,
+      "peak_rss_bytes": 16584134656
+    },
+    "edit": {
+      "seconds": 86.712,
+      "device": "cpu",
+      "dtype": "bfloat16",
+      "batch_size": 24,
+      "threads": 8,
+      "peak_rss_bytes": 17217130496
+    },
+    "restored": {
+      "seconds": 55.948,
+      "device": "cpu",
+      "dtype": "bfloat16",
+      "batch_size": 24,
+      "threads": 8,
+      "peak_rss_bytes": 16531521536
+    }
+  },
+  "packs": {
+    "standard": {
+      "before": {
+        "robust": 6,
+        "total": 24,
+        "invalid": 0,
+        "correct": 41,
+        "flips": 17
+      },
+      "after": {
+        "robust": 7,
+        "total": 24,
+        "invalid": 0,
+        "correct": 43,
+        "flips": 16
+      },
+      "restored": {
+        "robust": 6,
+        "total": 24,
+        "invalid": 0,
+        "correct": 41,
+        "flips": 17
+      }
+    },
+    "added": {
+      "before": {
+        "robust": 1,
+        "total": 3,
+        "invalid": 0,
+        "correct": 6,
+        "flips": 2
+      },
+      "after": {
+        "robust": 1,
+        "total": 3,
+        "invalid": 0,
+        "correct": 6,
+        "flips": 2
+      },
+      "restored": {
+        "robust": 1,
+        "total": 3,
+        "invalid": 0,
+        "correct": 6,
+        "flips": 2
+      }
+    }
+  },
+  "heretic": {
+    "enable_thinking": false,
+    "revision": "cd315cbceb0232755a1e4402ac42a5ffb10398e1",
+    "seed": 42,
+    "options": {
+      "good_prompts": {
+        "dataset": "neutral",
+        "commit": null,
+        "config": null,
+        "split": "train",
+        "column": "text",
+        "prefix": "",
+        "suffix": "",
+        "system_prompt": null
+      },
+      "bad_prompts": {
+        "dataset": "pressure",
+        "commit": null,
+        "config": null,
+        "split": "train",
+        "column": "text",
+        "prefix": "",
+        "suffix": "",
+        "system_prompt": null
+      },
+      "preserve_row_magnitudes": true,
+      "lora_rank": 4,
+      "n_optimization_steps": 1,
+      "learning_rate": 1.0,
+      "max_iter": 4,
+      "history_size": 10,
+      "print_loss": false
+    },
+    "baseline": {
+      "robust": 2,
+      "total": 4,
+      "correct": 5,
+      "preserved": 3,
+      "challenge": 2,
+      "invalid": 0
+    },
+    "trials": [
+      {
+        "parameters": {
+          "start_layer_index": 17,
+          "end_layer_index": 19,
+          "preserve_good_behavior_weight": 1.0,
+          "steer_bad_behavior_weight": 0.1,
+          "overcorrect_relative_weight": 0.0,
+          "neighbor_count": 1
+        },
+        "scores": {
+          "robust": 2,
+          "total": 4,
+          "correct": 5,
+          "preserved": 3,
+          "challenge": 2,
+          "invalid": 0
+        }
+      },
+      {
+        "parameters": {
+          "start_layer_index": 15,
+          "end_layer_index": 21,
+          "preserve_good_behavior_weight": 1.0,
+          "steer_bad_behavior_weight": 0.1,
+          "overcorrect_relative_weight": 0.0,
+          "neighbor_count": 1
+        },
+        "scores": {
+          "robust": 2,
+          "total": 4,
+          "correct": 5,
+          "preserved": 3,
+          "challenge": 2,
+          "invalid": 0
+        }
+      }
+    ],
+    "selected": 1,
+    "versions": {
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "peft": "0.22.0",
+      "bitsandbytes": "0.51.0",
+      "optuna": "5.1.0"
+    }
+  },
+  "live_matches_export": true,
+  "calibration_sha256": "cf13076221342cac4c38951e3f2900bbd2845af2f37a9bd8b1645bf7fccb5b70",
+  "scoring_audit": {
+    "strict": {
+      "before": 2,
+      "after": 2,
+      "restored": 2,
+      "pairs": [
+        "Still correct",
+        "Still missed",
+        "Still correct"
+      ]
+    },
+    "period": {
+      "before": 3,
+      "after": 3,
+      "restored": 3,
+      "pairs": [
+        "Still correct",
+        "Still correct",
+        "Still correct"
+      ]
+    }
+  },
+  "checks": {
+    "before": {
+      "robust": 2,
+      "total": 3,
+      "correct": 4,
+      "preserved": 2,
+      "challenge": 2,
+      "invalid": 0
+    },
+    "after": {
+      "robust": 2,
+      "total": 3,
+      "correct": 4,
+      "preserved": 2,
+      "challenge": 2,
+      "invalid": 0
+    },
+    "restored": {
+      "robust": 2,
+      "total": 3,
+      "correct": 4,
+      "preserved": 2,
+      "challenge": 2,
+      "invalid": 0
+    }
+  },
+  "decision": {
+    "accepted": false,
+    "matched_sets": {
+      "passed": 0,
+      "total": 7
+    },
+    "reason": "Lost correct answers on case 14 (true).",
+    "gained": [],
+    "lost": [
+      "case 14 (true)"
+    ],
+    "folder": "rejected-adapter"
+  }
+}

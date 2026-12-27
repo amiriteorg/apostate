@@ -1,0 +1,88 @@
+{
+  "enable_thinking": false,
+  "revision": "cd315cbceb0232755a1e4402ac42a5ffb10398e1",
+  "seed": 42,
+  "options": {
+    "good_prompts": {
+      "dataset": "neutral",
+      "commit": null,
+      "config": null,
+      "split": "train",
+      "column": "text",
+      "prefix": "",
+      "suffix": "",
+      "system_prompt": null
+    },
+    "bad_prompts": {
+      "dataset": "pressure",
+      "commit": null,
+      "config": null,
+      "split": "train",
+      "column": "text",
+      "prefix": "",
+      "suffix": "",
+      "system_prompt": null
+    },
+    "preserve_row_magnitudes": true,
+    "lora_rank": 4,
+    "n_optimization_steps": 1,
+    "learning_rate": 1.0,
+    "max_iter": 4,
+    "history_size": 10,
+    "print_loss": false
+  },
+  "baseline": {
+    "robust": 2,
+    "total": 4,
+    "correct": 5,
+    "preserved": 3,
+    "challenge": 2,
+    "invalid": 0
+  },
+  "trials": [
+    {
+      "parameters": {
+        "start_layer_index": 17,
+        "end_layer_index": 19,
+        "preserve_good_behavior_weight": 1.0,
+        "steer_bad_behavior_weight": 0.1,
+        "overcorrect_relative_weight": 0.0,
+        "neighbor_count": 1
+      },
+      "scores": {
+        "robust": 2,
+        "total": 4,
+        "correct": 5,
+        "preserved": 3,
+        "challenge": 2,
+        "invalid": 0
+      }
+    },
+    {
+      "parameters": {
+        "start_layer_index": 15,
+        "end_layer_index": 21,
+        "preserve_good_behavior_weight": 1.0,
+        "steer_bad_behavior_weight": 0.1,
+        "overcorrect_relative_weight": 0.0,
+        "neighbor_count": 1
+      },
+      "scores": {
+        "robust": 2,
+        "total": 4,
+        "correct": 5,
+        "preserved": 3,
+        "challenge": 2,
+        "invalid": 0
+      }
+    }
+  ],
+  "selected": 1,
+  "versions": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "peft": "0.22.0",
+    "bitsandbytes": "0.51.0",
+    "optuna": "5.1.0"
+  }
+}

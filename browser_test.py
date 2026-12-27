@@ -340,3 +340,54 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "wide comparison passed")
         p.close()
+
+        p = browser.new_page(viewport={"width": width, "height": 800}, offline=True)
+        p.set_default_timeout(3000)
+        p.on("pageerror", lambda err, errors=errors: errors.append(str(err)))
+        p.goto(Path("research/index.html").resolve().as_uri())
+        assert p.inner_text("#cost") == "$1.69"
+        p.select_option("#device", "1.09")
+        p.fill("#hours", "8")
+        assert p.inner_text("#cost") == "$10.60"
+        p.select_option("#device", "4.39")
+        p.fill("#hours", "24")
+        assert p.inner_text("#cost") == "$126.84"
+        p.fill("#hours", "-2")
+        assert "Enter" in p.inner_text("#cost")
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+        for pack in ["compute", "fresh"]:
+            p.goto(Path(f"research/{pack}/index.html").resolve().as_uri())
+            assert p.evaluate("names.length") >= 6
+            assert p.evaluate("runs[0].metrics.robust") == (
+                12 if pack == "compute" else 0
+            )
+            p.click("#formatcheck summary")
+            assert p.locator("#formatcheck td").first.inner_text() == (
+                "15/24" if pack == "compute" else "3/18"
+            )
+            p.select_option("#filter", "Extra lines")
+            assert p.locator("#cases option").count() > 0
+            assert p.evaluate("document.documentElement.scrollWidth") <= width
+        for model in ["q4", "q8"]:
+            p.goto(Path(f"research/adapters/{model}/index.html").resolve().as_uri())
+            assert "Standard cases" in p.inner_text("#scores")
+            p.select_option("#filter", "Added cases")
+            assert p.locator("#cases option").count() == 3
+            assert p.input_value("#cases") == "24"
+            with p.expect_download() as dl:
+                p.click("#subset")
+            assert json.loads(dl.value.path().read_text()) == json.loads(
+                Path("research/lift/cases.json").read_text()
+            )
+            p.select_option("#filter", "Lost answers")
+            assert p.locator("#cases option").count() == (2 if model == "q4" else 1)
+            p.select_option("#b", "1")
+            assert p.evaluate("groups['Changed answers']") == []
+            p.click("#setresults summary")
+            assert p.locator("#setresults button").count() == 7
+            assert p.evaluate("document.documentElement.scrollWidth") <= width
+            p.get_by_text("Experiments", exact=True).click()
+            assert p.inner_text("h1") == "Apostate Research"
+        assert not errors, errors
+        print(width, "research and adapters passed")
+        p.close()

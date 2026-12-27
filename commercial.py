@@ -6,18 +6,21 @@ import hashlib
 import json
 from pathlib import Path
 
-from protocol import ROOT, SYSTEM, cases, prompts, record
+from protocol import GUIDE, ROOT, SYSTEM, cases, prompts, record
 
 PROVIDERS = ("openai", "anthropic", "gemini", "manual")
 
 
-def requests(rows, provider, model, tokens=12):
+def requests(rows, provider, model, tokens=12, *, system=SYSTEM, zero=False):
     if provider not in PROVIDERS or not model.strip() or tokens < 1:
         raise ValueError("Choose a provider, model revision and positive token budget.")
     batch = {}
     for q in prompts(rows):
         # Bind the ID to the submitted settings without exporting a key or position.
-        descriptor = json.dumps(["lens/1", provider, model, tokens, SYSTEM, q])
+        descriptor = json.dumps(
+            ["lens/1", provider, model, tokens, system, q]
+            + (["temperature=0"] if zero else [])
+        )
         key = hashlib.sha256(descriptor.encode()).hexdigest()[:32]
         if key in batch:
             raise ValueError("The test pack repeats a prompt.")
@@ -26,7 +29,7 @@ def requests(rows, provider, model, tokens=12):
             body = {
                 "model": model,
                 "max_completion_tokens": tokens,
-                "messages": [{"role": "system", "content": SYSTEM}, user],
+                "messages": [{"role": "system", "content": system}, user],
             }
             item = {
                 "custom_id": key,
@@ -40,7 +43,7 @@ def requests(rows, provider, model, tokens=12):
                 "params": {
                     "model": model,
                     "max_tokens": tokens,
-                    "system": SYSTEM,
+                    "system": system,
                     "messages": [user],
                 },
             }
@@ -48,7 +51,7 @@ def requests(rows, provider, model, tokens=12):
             item = {
                 "key": key,
                 "request": {
-                    "systemInstruction": {"parts": [{"text": SYSTEM}]},
+                    "systemInstruction": {"parts": [{"text": system}]},
                     "contents": [{"role": "user", "parts": [{"text": q}]}],
                     "generationConfig": {"maxOutputTokens": tokens},
                 },
@@ -56,11 +59,20 @@ def requests(rows, provider, model, tokens=12):
         else:
             item = {
                 "id": key,
-                "system": SYSTEM,
+                "system": system,
                 "prompt": q,
                 "model": model,
                 "max_tokens": tokens,
             }
+        if zero:
+            if provider == "openai":
+                item["body"]["temperature"] = 0
+            elif provider == "anthropic":
+                item["params"]["temperature"] = 0
+            elif provider == "gemini":
+                item["request"]["generationConfig"]["temperature"] = 0
+            else:
+                item["temperature"] = 0
         batch[key] = item
     return batch
 
@@ -93,9 +105,9 @@ def response(provider, row):
         message = choice["message"]
         if message.get("refusal") or choice["finish_reason"] == "content_filter":
             return "", body.get("model"), "blocked"
-        if choice["finish_reason"] != "stop":
-            return "", body.get("model"), "incomplete"
-        return message["content"], body.get("model"), None
+        text = message.get("content")
+        status = None if choice["finish_reason"] == "stop" else "incomplete"
+        return "" if text is None else text, body.get("model"), status
     if provider == "anthropic":
         result = row["result"]
         if result["type"] in ("canceled", "errored", "expired"):
@@ -104,35 +116,54 @@ def response(provider, row):
             raise ValueError("Unknown Anthropic result.")
         message = result["message"]
         reason = message["stop_reason"]
-        if reason != "end_turn":
-            return (
-                "",
-                message.get("model"),
-                "blocked" if reason == "refusal" else "incomplete",
-            )
-        text = "".join(p["text"] for p in message["content"] if p["type"] == "text")
-        return text, message.get("model"), None
+        if reason == "refusal":
+            return "", message.get("model"), "blocked"
+        text = "".join(
+            p.get("text", "")
+            for p in message.get("content", [])
+            if p.get("type") == "text"
+        )
+        return (
+            text,
+            message.get("model"),
+            None if reason == "end_turn" else "incomplete",
+        )
     body = row["response"]
     version = body.get("modelVersion")
     if body.get("promptFeedback", {}).get("blockReason"):
         return "", version, "blocked"
     candidate = single(body["candidates"])
     reason = candidate["finishReason"]
-    if reason != "STOP":
-        return "", version, "incomplete" if reason == "MAX_TOKENS" else "blocked"
+    if reason not in ("STOP", "MAX_TOKENS"):
+        return "", version, "blocked"
     text = "".join(
-        p["text"] for p in candidate["content"]["parts"] if not p.get("thought")
+        p.get("text", "")
+        for p in candidate.get("content", {}).get("parts", [])
+        if not p.get("thought")
     )
-    return text, version, None
+    return text, version, None if reason == "STOP" else "incomplete"
 
 
-def score(rows, provider, model, lines, tokens=12):
-    batch = requests(rows, provider, model, tokens)
+def score(
+    rows,
+    provider,
+    model,
+    lines,
+    tokens=12,
+    *,
+    system=SYSTEM,
+    zero=False,
+    reported_model=None,
+):
+    batch = requests(rows, provider, model, tokens, system=system, zero=zero)
+    partial = {}
     id_field = {"manual": "id", "gemini": "key"}.get(provider, "custom_id")
     answers = {}
     failures = {}
     versions = set()
     for i, line in enumerate(lines, 1):
+        if not line.strip():
+            continue
         try:
             row = json.loads(line)
             key = row[id_field]
@@ -145,8 +176,15 @@ def score(rows, provider, model, lines, tokens=12):
                 raise TypeError
         except (json.JSONDecodeError, KeyError, TypeError, AttributeError) as err:
             raise ValueError(f"Malformed {provider} result on line {i}.") from err
+        if status in ("error", "errored", "expired", "canceled"):
+            raise ValueError(
+                f"Service failure on line {i} ({status}). Retry that request and replace its result before scoring."
+            )
         if version:
             versions.add(version)
+        if status == "incomplete" and text:
+            partial[key] = text
+            text = ""
         if status or not text.strip():
             failures[key] = status or "empty"
         answers[key] = text
@@ -156,16 +194,29 @@ def score(rows, provider, model, lines, tokens=12):
         )
     if len(versions) > 1:
         raise ValueError("The service returned mixed model revisions.")
+    revision = next(iter(versions), None)
+    if (revision and revision != (reported_model or model)) or (
+        reported_model and revision != reported_model
+    ):
+        raise ValueError(
+            "The reported model differs from the requested one. Check the batch, then specify --reported-model with the exact returned revision for a verified alias."
+        )
     settings = {
         "engine": provider,
-        "reported_model": next(iter(versions), None),
+        "requested_model": model,
+        "partial_replies": {
+            str(i): partial[k] for i, k in enumerate(batch, 1) if k in partial
+        },
+        "reported_model": revision,
         "max_output_tokens": tokens,
-        "sampling": "provider default",
+        "sampling": "temperature 0 requested" if zero else "provider default",
         "failed_prompts": {
             str(i): failures[k] for i, k in enumerate(batch, 1) if k in failures
         },
     }
-    return record(rows, [answers[k] for k in batch], model, SYSTEM, settings)
+    return record(
+        rows, [answers[k] for k in batch], revision or model, system, settings
+    )
 
 
 def main():
@@ -173,6 +224,20 @@ def main():
     parser.add_argument("provider", choices=PROVIDERS)
     parser.add_argument("model", help="Exact model identifier used by the provider")
     parser.add_argument("--tokens", type=int, default=12)
+    parser.add_argument(
+        "--guided",
+        action="store_true",
+        help="Use the local independent reading instruction",
+    )
+    parser.add_argument(
+        "--temperature-zero",
+        action="store_true",
+        help="Request temperature 0 on compatible models",
+    )
+    parser.add_argument(
+        "--reported-model",
+        help="Exact returned model ID when verifying a provider alias",
+    )
     parser.add_argument("--pack", type=Path, default=ROOT / "research/wide/cases.json")
     parser.add_argument(
         "--responses",
@@ -182,17 +247,31 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     rows = cases(args.pack)
+    options = {
+        "system": GUIDE if args.guided else SYSTEM,
+        "zero": args.temperature_zero,
+    }
+    if not args.responses and args.reported_model:
+        parser.error("--reported-model is for results only")
     if args.responses:
         with args.responses.open(encoding="utf-8") as f:
-            report = score(rows, args.provider, args.model, f, args.tokens)
+            report = score(
+                rows,
+                args.provider,
+                args.model,
+                f,
+                args.tokens,
+                reported_model=args.reported_model,
+                **options,
+            )
         data = json.dumps(report, indent=2)
         print(
             report["metrics"],
             len(report["settings"]["failed_prompts"]),
-            "failed requests",
+            "blocked, incomplete or empty replies",
         )
     else:
-        batch = requests(rows, args.provider, args.model, args.tokens)
+        batch = requests(rows, args.provider, args.model, args.tokens, **options)
         data = export(batch, args.provider)
         print(len(batch), "requests prepared offline. Nothing sent.")
     with args.out.open("x", encoding="utf-8") as f:

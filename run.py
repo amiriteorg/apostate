@@ -13,7 +13,9 @@ from compute import DEFAULT, Compute, record_usage, usage_argument
 from protocol import GUIDE, ROOT, SYSTEM, cases, prompts, record, short_answers
 
 
-def hf(path, systems, questions, checks=(), *, compute=DEFAULT, adapter=None):
+def hf(
+    path, systems, questions, checks=(), *, compute=DEFAULT, adapter=None, tokens=12
+):
     os.environ.update(
         HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1"
     )
@@ -64,7 +66,7 @@ def hf(path, systems, questions, checks=(), *, compute=DEFAULT, adapter=None):
                 with torch.inference_mode():
                     out = model.generate(
                         **inputs,
-                        max_new_tokens=12,
+                        max_new_tokens=tokens,
                         do_sample=False,
                         pad_token_id=tok.pad_token_id,
                     )
@@ -84,12 +86,12 @@ def hf(path, systems, questions, checks=(), *, compute=DEFAULT, adapter=None):
                 "batch": batch,
                 "threads": compute.threads,
                 "greedy": True,
-                "max_new_tokens": 12,
+                "max_new_tokens": tokens,
             },
         )
 
 
-def ollama(name, systems, questions):
+def ollama(name, systems, questions, *, tokens=12):
     if "cloud" in name.lower():
         raise ValueError("Use a downloaded local model")
     base = "http://127.0.0.1:11434/api/"
@@ -97,7 +99,7 @@ def ollama(name, systems, questions):
     tag = next((m for m in models if m["name"] in (name, name + ":latest")), None)
     if not tag or tag.get("remote_host"):
         raise ValueError("Select a local model from ollama list")
-    opts = {"temperature": 0, "num_predict": 12, "seed": 42}
+    opts = {"temperature": 0, "num_predict": tokens, "seed": 42}
     for system in systems:
         outputs = []
         for q in questions:
@@ -148,7 +150,12 @@ if __name__ == "__main__":
     p.add_argument(
         "--pair", action="store_true", help="Also run independent-reading instruction"
     )
+    p.add_argument(
+        "--tokens", type=int, default=12, help="Maximum new tokens per reply"
+    )
     a = p.parse_args()
+    if a.tokens < 1:
+        p.error("Use a positive token limit.")
     compute = Compute.parse(a)
     if not a.hf and (compute != DEFAULT or a.adapter or a.usage):
         p.error("Compute and adapter options require --hf")
@@ -162,9 +169,17 @@ if __name__ == "__main__":
         check_rows = guide.load(a.checks)["check"]
         checks = guide.questions(check_rows)
     for i, (answers, settings) in enumerate(
-        hf(a.model, systems, tests, checks, compute=compute, adapter=a.adapter)
+        hf(
+            a.model,
+            systems,
+            tests,
+            checks,
+            compute=compute,
+            adapter=a.adapter,
+            tokens=a.tokens,
+        )
         if a.hf
-        else ollama(a.model, systems, tests)
+        else ollama(a.model, systems, tests, tokens=a.tokens)
     ):
         if a.checks:
             with open(a.out + "-checks.json", "x") as f:

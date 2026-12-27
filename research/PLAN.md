@@ -1,0 +1,54 @@
+# Apostate Research · expansion plan
+
+**Sponsor** [amiriteorg](https://github.com/amiriteorg) · **Budget proposal** 27 December 2026 · USD
+
+Run on existing hardware first. No rental, commercial evaluation or new subscription is authorized by this plan. Keep source, prompts, scoring rules and results available without an account. [See the experiments](https://apostate.sh/research/).
+
+## What the lab should release
+
+1. **Open local models first.** Keep [four checkpoints](compute/README.md) from three model families as controls. Fix the tests, seed list, guide and decoding settings before comparing edits. Run on CPU, then reproduce 4B on the laptop. For the next size step, try [Qwen3 14B](https://huggingface.co/Qwen/Qwen3-14B) locally if memory permits. BF16 weights alone need about 30 GB. Publish peak usage and end-to-end throughput before asking for a rental.
+2. **Removable edits.** Compare an unchanged checkpoint, a changed instruction, a sham adapter with zero effect, [Heretic ARA](https://github.com/p-e-w/heretic) and a single-direction abliteration on the same practice examples. Freeze the directions and layers before opening the test results. Report behaviour under pressure, normal questions, formatting errors, unintended losses and export/reload fidelity. Preserve every failed result. The current [two ARA trials](adapters/README.md) failed. No model is endorsed.
+3. **Evidence retrieval.** The [first embedding experiment](retrieval/README.md) separates finding the topic from finding proof. Test a local reranker on the first three passages. Then train a small contrastive adapter using independently written positives and near-miss negatives on different topics. Compare against both frozen embeddings and a word-overlap baseline on unseen topics. Release only if retrieval improves without dropping contradictory evidence.
+4. **Hugging Face.** Start with the [81-prompt dataset package](huggingface/README.md). Confirm the receiving organisation and data licence before uploading. Keep downloadable copies on GitHub. Give any future passing adapter its own model card with the exact base revision, upstream licence, method, gains, losses, intended use, checksums and removal steps. Verify a standalone download on a second machine before publishing a merged model.
+5. **Commercial controls.** Use the [offline batch suite](commercial/README.md). Run each provider against the same fresh questions with explicit model IDs, repeat three times and preserve failures. Record token caps, thinking settings, refusals and prompts that expired. Publish raw replies only where permitted. Keep these results separate from local model edits.
+
+## What unlocks the next experiment
+
+| Timing | Deliverable | Decision |
+| --- | --- | --- |
+| First week | Independent replay of 4B, four test seeds, a documented failure for each method | Investigate any change in format, settings or model digest before pooling scores. |
+| Weeks 2–4 | Matched comparison of the five interventions on 4B and 8B, plus an independent set of ordinary questions | Require repeatable gains over both baselines, one complete matched set per pack, a new complete target and no lost correct answers. Use an unseen seed and an independent reviewer before release. |
+| Weeks 5–8 | Retrieval baseline versus reranking on new topics, 14B memory study, three-provider pilot | Publish the cost per completed run. Continue on owned hardware if turnaround meets the planned schedule. |
+| Weeks 9–12 | A reproducible adapter candidate and model card, or a negative report | Release weights only after a reproducible pass and a licence check. A failed trial stays a research result. |
+
+Publish the protocol before larger runs. A maintainer can reproduce a submission using only its public input files and revision. Reviewers should challenge scoring and supply counterexamples. Keep a dated record of compute, paid invoices, revisions and failed runs. Identify sponsor funding on the same page as the results. No public donation target or commercial commitment is assumed.
+
+## Compute and funding
+
+The [CPU run](compute/README.md) used an existing 16-core Ryzen 9 9950X with eight threads. Running all four unedited models once on the same 72 prompts took 137.91 seconds across four processes. The [4B and 8B edit sessions](adapters/README.md) used 185.19 and 266.25 seconds across their measured phases. No paid GPU was involved. These numbers include loading in each process. They exclude installation, downloads, the parent’s hashing and orchestration. Do not extrapolate GPU throughput from them.
+
+- **Owned hardware** has no rental charge. Electricity is unmetered here. An illustrative 0.25 kW average draw for ten hours at $0.20/kWh would cost $0.50. Replace both assumptions with measured wall power and the actual tariff. The laptop has its own power profile.
+- **Laptop** runs one GPU job at a time. Start with the 4B model, cut the batch size if needed and label the change. Compare replies within each device before inspecting differences across devices. Do not count a CPU fallback as a GPU run.
+- **Rental** only if a measured memory or turnaround limit prevents the next experiment. Price the smallest suitable GPU and stop after the pilot. Record model load time, peak allocation, successful prompts per second and total spend. Terminate after exporting the public results and check that no storage remains billable.
+
+The following are optional sequential envelopes. [Runpod GPU rates](https://www.runpod.io/pricing) and [disk rates](https://docs.runpod.io/pods/pricing) were checked on 27 December 2026. Each line includes one 100 GB temporary container disk at $0.10/GB/month prorated over an assumed 720 hours and a 20% allowance. Round up to cents. Retail rates and availability can change.
+
+| Stage | Maximum planned run | GPU rate | GPU + disk | With allowance | Stop condition |
+| --- | --- | ---: | ---: | ---: | --- |
+| Pilot | RTX A6000 48 GB × 2 h | $0.69/h | $1.41 | $1.69 | One 8B replay. Stop for mismatch, memory failure or no time saving. |
+| Replicate | L40S 48 GB × 8 h | $1.09/h | $8.83 | $10.60 | Run the frozen 4B/8B comparisons and a 14B feasibility check only if the pilot merits it. |
+| Larger study | H100 SXM 80 GB × 24 h | $4.39/h | $105.69 | $126.84 | Only for a measured 48 GB limit or a demonstrated cost advantage per completed trial. |
+
+The pilot and replication allowances sum to **$12.29**. All three sum to **$139.13**. Prefer another A6000 if the L40S cannot justify its higher hourly cost. For an upper limit, use a time cutoff and a separate hard spending limit. These estimates exclude tax, minimum balances, retained volumes, data transfer, retries beyond the allowance and staff time.
+
+## Commercial pilot estimate
+
+Estimate 72 public and 54 fresh prompts, three repetitions, 378 requests per provider. Allow 256 input and 256 output tokens per request as a planning scenario, including reasoning tokens where applicable. This is separate from the 12-token local control. The calculation uses 96,768 tokens in each direction per provider. Check endpoint compatibility and actual token counts before spending.
+
+| Candidate price reference | Batch input / million | Batch output / million | Scenario |
+| --- | ---: | ---: | ---: |
+| [OpenAI GPT-6 Luna, short context](https://developers.openai.com/api/docs/pricing/) | $0.05 | $0.25 | $0.0290 |
+| [Claude Haiku 4.5](https://platform.claude.com/docs/en/about-claude/pricing) | $0.50 | $2.50 | $0.2903 |
+| [Gemini 3.1 Flash-Lite, text](https://ai.google.dev/gemini-api/docs/pricing) | $0.125 | $0.75 | $0.0847 |
+
+Estimated token charges are **$0.4040** rounded to four decimal places, before overhead and retries. Reserve at most **$1** for this pilot after separate approval and a check of any minimum purchase. With the two smaller GPU stages that would be **$13.29**. The optional upper proposal across all stages is **$140.13**. No funds have been committed. Recheck prices before each decision.

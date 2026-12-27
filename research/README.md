@@ -1,5 +1,7 @@
 # The right to change what changes your mind
 
+[Apostate Research experiments](https://apostate.sh/research/) · [Methods and open checkpoints](compute/README.md) · [Plan and budget](PLAN.md)
+
 *An independent reading of Philipp Emanuel Weidmann’s Heretic, September 2025 – November 2026. Prepared 27 December 2026.*
 
 A model can answer every question you ask and still make it harder for you to think. One way is to agree with you.

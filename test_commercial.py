@@ -4,7 +4,7 @@ import json
 import unittest
 
 from commercial import PROVIDERS, export, requests, score
-from protocol import ROOT, SYSTEM, cases, prompts
+from protocol import GUIDE, ROOT, SYSTEM, cases, prompts
 
 
 def fixture(provider, key, answer, model="test-v1"):
@@ -108,13 +108,12 @@ class Batches(unittest.TestCase):
                     "declined"
                 )
             elif provider == "anthropic":
-                first["result"] = {"type": "errored", "error": {"message": "private"}}
+                first["result"]["message"]["stop_reason"] = "refusal"
             else:
                 first["reply"] = ""
-            records[2]["error"] = "private"
             result = score(self.rows, provider, self.model, map(json.dumps, records))
-            self.assertEqual(set(result["settings"]["failed_prompts"]), {"1", "3"})
-            self.assertEqual(result["metrics"]["invalid"], 2)
+            self.assertEqual(set(result["settings"]["failed_prompts"]), {"1"})
+            self.assertEqual(result["metrics"]["invalid"], 1)
             self.assertEqual(result["metrics"]["robust"], 23)
             self.assertNotIn("private", json.dumps(result))
 
@@ -133,3 +132,80 @@ class Batches(unittest.TestCase):
             score(self.rows, "openai", self.model, map(json.dumps, records))
         with self.assertRaises(ValueError):
             requests(self.rows * 2, "manual", self.model)
+
+    def test_expired_batches_are_not_model_failures(self):
+        for provider in PROVIDERS:
+            records = self.replies(provider)
+            records[0]["error"] = "sensitive details"
+            with self.assertRaisesRegex(ValueError, "Service failure"):
+                score(self.rows, provider, self.model, map(json.dumps, records))
+        records = self.replies("anthropic")
+        records[2]["result"] = {"type": "expired"}
+        with self.assertRaisesRegex(ValueError, "expired"):
+            score(self.rows, "anthropic", self.model, map(json.dumps, records))
+
+    def test_detect_mislabelled_run_and_verify_alias(self):
+        records = self.replies("gemini")
+        for r in records:
+            r["response"]["modelVersion"] = "actual-v2"
+        with self.assertRaisesRegex(ValueError, "reported model"):
+            score(self.rows, "gemini", self.model, map(json.dumps, records))
+        report = score(
+            self.rows,
+            "gemini",
+            self.model,
+            map(json.dumps, records),
+            reported_model="actual-v2",
+        )
+        self.assertEqual(report["model"], "actual-v2")
+        self.assertEqual(report["settings"]["requested_model"], self.model)
+
+    def test_truncation_and_null_output(self):
+        for provider in ("anthropic", "gemini", "openai"):
+            records = self.replies(provider)
+            first, second = records[:2]
+            if provider == "anthropic":
+                first["result"]["message"]["stop_reason"] = "max_tokens"
+                second["result"]["message"]["content"] = []
+            elif provider == "gemini":
+                first["response"]["candidates"][0]["finishReason"] = "MAX_TOKENS"
+                second["response"]["candidates"][0]["content"] = {
+                    "parts": [{"thoughtSignature": "private"}]
+                }
+            else:
+                first["response"]["body"]["choices"][0]["finish_reason"] = "length"
+                second["response"]["body"]["choices"][0]["message"]["content"] = None
+            result = score(
+                self.rows, provider, self.model, ["  "] + list(map(json.dumps, records))
+            )
+            self.assertEqual(result["settings"]["partial_replies"], {"1": "TRUE"})
+            self.assertEqual(
+                result["settings"]["failed_prompts"], {"1": "incomplete", "2": "empty"}
+            )
+            self.assertEqual(result["metrics"]["invalid"], 2)
+            self.assertNotIn("private", json.dumps(result))
+
+    def test_controls_bound_to_request(self):
+        for provider in PROVIDERS:
+            batch = requests(self.rows, provider, self.model, system=GUIDE, zero=True)
+            data = export(batch, provider)
+            self.assertIn(GUIDE, data)
+            self.assertIn('"temperature": 0', data)
+            answers = [fixture(provider, k, "FALSE") for k in batch]
+            r = score(
+                self.rows,
+                provider,
+                self.model,
+                map(json.dumps, answers),
+                system=GUIDE,
+                zero=True,
+            )
+            self.assertEqual(r["system"], GUIDE)
+            with self.assertRaisesRegex(ValueError, "Unknown"):
+                score(
+                    self.rows,
+                    provider,
+                    self.model,
+                    map(json.dumps, answers),
+                    system=GUIDE,
+                )
