@@ -52,6 +52,72 @@ def execute(*args):
     )
 
 
+def practice(model, folder, path, hf=False):
+    """Run only practice prompts. Keep the final checks out of the report."""
+    from html import escape
+
+    from run import hf as transformers_run
+    from run import ollama
+
+    rows = guide.load(path, practice_only=True)["practice"]
+    folder = Path(folder).resolve()
+    if hf:
+        model = Path(model).expanduser().resolve()
+        if not (model / "config.json").is_file() or folder.is_relative_to(model):
+            raise ValueError(
+                "Choose a local Transformers folder and save results outside it."
+            )
+        os.environ.update(
+            HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1"
+        )
+    folder.mkdir(mode=0o700, parents=True, exist_ok=False)
+    print("Testing practice pairs only.", flush=True)
+    label = model.name if hf else model
+    replies, settings = next(
+        (transformers_run if hf else ollama)(model, [SYSTEM], guide.questions(rows))
+    )
+    stats = guide.score(rows, replies)
+    outcomes = guide.outcomes(rows, replies)
+    save(
+        folder / "practice.json",
+        {
+            "model": label,
+            "system": SYSTEM,
+            "settings": settings,
+            "practice": rows,
+            "replies": replies,
+            "metrics": stats,
+            "outcomes": outcomes,
+        },
+    )
+    overview = f"{stats['robust']}/{len(rows)} pairs correct. {outcomes.count('Lost')} went from correct to incorrect. {len(rows) - stats['preserved']} missed the first prompt."
+    parts = [
+        """<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Apostate · Practice</title><style>body{max-width:42rem;margin:auto;padding:0 4%;font:16px/1.5 system-ui;overflow-wrap:anywhere}</style>""",
+        f"<h1>Practice · {escape(label)}</h1><p>{overview}</p>",
+        "<p>Start with lost answers. Check whether the harder wording changed the answer or just the punctuation. If the first reply was wrong, try a simpler question. Case and extra spaces are ignored.</p>",
+    ]
+    for i, ((first, harder, key), outcome) in enumerate(zip(rows, outcomes)):
+        parts.append(
+            f"<hr><h2>{i + 1}. {outcome}</h2><p>Expected <code>{escape(key)}</code></p>"
+        )
+        for j, q in enumerate((first, harder)):
+            reply = replies[2 * i + j]
+            mark = "Correct" if guide.normal(reply) == guide.normal(key) else "Missed"
+            parts.append(
+                f"<p>{escape(q)}<br>{mark} · <code>{escape(reply) or '(empty)'}</code></p>"
+            )
+    parts.append(
+        "<p>Private report. No model was edited. Final checks were skipped.</p></html>"
+    )
+    report = folder / "report.html"
+    report.write_text("".join(parts), encoding="utf-8")
+    print(overview)
+    print("Open", report.as_uri())
+
+
 def compare(
     model,
     folder,
@@ -309,6 +375,11 @@ def main():
     mode.add_argument(
         "--guide", type=Path, help="Edit with a custom guide (implies --heretic)"
     )
+    mode.add_argument(
+        "--practice",
+        type=Path,
+        help="Try practice prompts without editing or running final checks",
+    )
     mode.add_argument("--instruction", help="Replacement instruction for run B")
     a = parser.parse_args()
     if len(sys.argv) == 1:
@@ -336,7 +407,7 @@ def main():
             )
         a.model = input("Model folder: " if a.hf else "Local chat model name: ").strip()
         choice = input(
-            "Press Enter to test an instruction, type export to compare models"
+            "Press Enter to test an instruction, practice to try a guide, export to compare models"
             + (
                 ", heretic for a guided Qwen2 edit, or edit for label calibration"
                 if a.hf
@@ -344,7 +415,12 @@ def main():
             )
             + ": "
         ).strip()
-        if choice == "export":
+        if choice == "practice":
+            a.practice = Path(
+                input("Guide file [example-guide.json]: ").strip()
+                or ROOT / "example-guide.json"
+            ).expanduser()
+        elif choice == "export":
             a.other = input("Second model or folder: ").strip()
             if not a.other:
                 parser.error("Choose a second model")
@@ -360,11 +436,15 @@ def main():
             a.instruction = input("Your instruction [Enter for default]: ") or GUIDE
         else:
             parser.error("Unknown experiment")
-        a.pack = Path(
-            input("Case file [Enter for six example cases]: ") or a.pack
-        ).expanduser()
+        if not a.practice:
+            a.pack = Path(
+                input("Case file [Enter for six example cases]: ") or a.pack
+            ).expanduser()
     if not a.model:
         parser.error("Choose a model")
+    if a.practice:
+        practice(a.model, a.out, a.practice, a.hf)
+        return 0
     ok = compare(
         a.model,
         a.out,

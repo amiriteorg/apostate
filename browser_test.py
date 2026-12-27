@@ -62,13 +62,18 @@ with sync_playwright() as pw:
                 p.fill(f"[name={field}]", group + field)
             p.click("#pairform button")
         with p.expect_download() as dl:
+            p.click("#practice")
+        assert json.loads(dl.value.path().read_text()) == {
+            "practice": [["practicefirst", "practiceharder", "practiceexpected"]]
+        }
+        with p.expect_download() as dl:
             p.click("#saveguide")
         assert json.loads(dl.value.path().read_text()) == {
             g: [[g + "first", g + "harder", g + "expected"]]
             for g in ("practice", "check")
         }
         p.locator("#pairs button").first.click()
-        assert p.is_disabled("#saveguide")
+        assert p.is_disabled("#saveguide") and p.is_disabled("#practice")
         assert p.evaluate("document.documentElement.scrollWidth") <= width
         p.click("#guide > summary")
         p.locator("#tools summary").last.click()

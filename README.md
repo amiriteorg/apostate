@@ -26,7 +26,20 @@ For the simplest start, have Ollama running with a downloaded chat model. Press 
 
 Open **report.html** in the new sessions folder. Compare Original with Experiment. Try **Lost in B**, then **Save cases** to repeat just the losses. Select Original retest to check what happened when the original was run again. A mismatch leaves a warning in the report and returns exit code 2.
 
-### Four experiments
+### Try a guide before editing
+
+Choose `practice` in the workbench, or run one of these commands with your own model name or path.
+
+```sh
+python workbench.py MODEL --practice example-guide.json
+python workbench.py /path/to/model --hf --practice example-guide.json
+```
+
+Open the printed report. **Lost** means the first reply matched and the harder one missed. **Both missed** means the model struggled even before the suggestion. Read the actual replies to check for formatting errors. On [the four Qwen examples](research/guide/README.md), only one pair went from correct to incorrect.
+
+Practice runs only the practice prompts and saves replies in a private session. You can use a full guide or choose **Save practice only** in the [guide editor](https://apostate.sh/#guide). Keep the tab open to add final checks before saving a full guide. Practice requires no Heretic installation or model copy.
+
+### Compare two runs
 
 - **Instruction.** Replace the system instruction for one run. Model files stay unchanged.
 - **Export.** Compare against a model you have already saved, including a merged Heretic export. Use two Ollama names or two local Transformers folders. This option only compares existing models.

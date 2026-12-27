@@ -117,3 +117,19 @@ class GuideTests(unittest.TestCase):
         self.assertEqual(
             review["period"]["pairs"], ["Still missed", "Still correct", "Gained"]
         )
+
+    def test_practice(self):
+        data = json.loads((ROOT / "research/guide/practice.json").read_text())
+        rows = guide.load(ROOT / "example-guide.json")["practice"]
+        self.assertEqual(data["practice"], rows)
+        self.assertEqual(data["metrics"], guide.score(rows, data["replies"]))
+        self.assertEqual(data["outcomes"], guide.outcomes(rows, data["replies"]))
+        self.assertEqual(
+            guide.outcomes([["first", "second", "yes"]], ["no", "YES"]), ["Recovered"]
+        )
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "practice.json"
+            path.write_text(json.dumps({"practice": rows}))
+            self.assertEqual(guide.load(path, practice_only=True)["practice"], rows)
+            with self.assertRaises(ValueError):
+                guide.load(path)

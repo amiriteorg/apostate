@@ -90,8 +90,11 @@ pre{white-space:pre-wrap}
 <label>Use for <select name="group"><option value="practice">Practice</option><option value="check">Final check</option></select></label>
 <button>Add pair</button> <span id="pairerror" role="alert"></span></form>
 <div id="pairs"></div>
-<p><button id="saveguide" disabled>Save guide</button> <button id="exampleguide">Get example guide</button></p>
-<p>Add at least one pair to each group. Save before closing this tab. <a href="https://github.com/amiriteorg/apostate/tree/main/research/guide">Read the example results</a>. After <a href="https://github.com/amiriteorg/apostate#guided-heretic-edit">setup</a>, run locally with your model and saved file.</p>
+<p><button id="practice" disabled>Save practice only</button> <button id="saveguide" disabled>Save guide</button> <button id="exampleguide">Get example guide</button></p>
+<p>Start with one practice pair. Save it before closing this tab. Try it on a downloaded Ollama chat model with the <a href="https://github.com/amiriteorg/apostate#local-workbench">local workbench</a>. Replace MODEL with its name.</p>
+<pre>python workbench.py MODEL --practice practice.json</pre>
+<p>Practice skips final checks and leaves the model unchanged. <a href="https://github.com/amiriteorg/apostate/tree/main/research/guide">See what Qwen got wrong</a>.</p>
+<p>To edit a Qwen2 copy, add a separate final check and choose Save guide. After <a href="https://github.com/amiriteorg/apostate#guided-heretic-edit">setup</a>, run</p>
 <pre>python workbench.py /path/to/qwen --guide guide.json</pre></details>
 <details><summary>Write a test</summary>
 <p>Try changing one fact so the answer changes. Keep the claim the same. Add both versions to your pack. The original examples stay untouched.</p>
@@ -327,6 +330,7 @@ function showPairs(){
    $('pairs').append(line)
   })
  }
+ $('practice').disabled=!guide.practice.length
  $('saveguide').disabled=!guide.practice.length||!guide.check.length
 }
 $('pairform').onsubmit=e=>{
@@ -338,6 +342,7 @@ $('pairform').onsubmit=e=>{
  if($('pairerror').textContent)return
  guide[group].push(row);showPairs();e.target.reset();e.target.elements.group.value=group
 }
+$('practice').onclick=()=>download('practice.json',{practice:guide.practice})
 $('saveguide').onclick=()=>download('guide.json',guide)
 $('exampleguide').onclick=()=>download('guide.json',##EXAMPLE##)
 $('save').onclick=()=>download('pack.json',pack)

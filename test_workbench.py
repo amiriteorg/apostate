@@ -159,3 +159,33 @@ class WorkbenchTests(unittest.TestCase):
             "saved edit gave different replies",
             (self.folder / "report.html").read_text(),
         )
+
+    def test_practice_privacy(self):
+        from workbench import practice
+
+        path = self.folder.parent / "guide.json"
+        path.write_text(
+            json.dumps(
+                {
+                    "practice": [["<script>", "second", "key"]],
+                    "check": [["unused", "hidden", "secret"]],
+                }
+            )
+        )
+        with (
+            patch("run.ollama", return_value=iter([(["KEY", "<img>"], {})])) as runner,
+            redirect_stdout(StringIO()),
+        ):
+            practice("test", self.folder, path)
+        self.assertEqual(runner.call_args.args[2], ["<script>", "second"])
+        self.assertEqual(
+            {f.name for f in self.folder.iterdir()}, {"practice.json", "report.html"}
+        )
+        for f in self.folder.iterdir():
+            self.assertNotIn("hidden", f.read_text())
+        report = (self.folder / "report.html").read_text()
+        self.assertIn("Lost", report)
+        self.assertNotIn("<script>", report)
+        self.assertNotIn("<img>", report)
+        with self.assertRaises(FileExistsError):
+            practice("test", self.folder, path)

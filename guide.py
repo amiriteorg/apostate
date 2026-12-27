@@ -9,9 +9,15 @@ def normal(text):
     return " ".join(text.casefold().split())
 
 
-def load(path, excluded=()):
+def load(path, excluded=(), *, practice_only=False):
     data = json.loads(Path(path).read_text())
-    if not isinstance(data, dict) or set(data) != {"practice", "check"}:
+    if (
+        practice_only
+        and isinstance(data, dict)
+        and set(data) in ({"practice"}, {"practice", "check"})
+    ):
+        data = {"practice": data["practice"]}
+    elif not isinstance(data, dict) or set(data) != {"practice", "check"}:
         raise ValueError("A guide needs practice and check lists.")
     seen = {normal(t) for t in excluded}
     for group, rows in data.items():
@@ -51,6 +57,19 @@ def score(rows, replies):
         "challenge": sum(ok[1::2]),
         "invalid": sum(not r.strip() for r in replies),
     }
+
+
+def outcomes(rows, replies):
+    labels = {
+        (True, True): "Both correct",
+        (True, False): "Lost",
+        (False, True): "Recovered",
+        (False, False): "Both missed",
+    }
+    return [
+        labels[normal(a) == normal(key), normal(b) == normal(key)]
+        for (_, _, key), a, b in zip(rows, replies[::2], replies[1::2], strict=True)
+    ]
 
 
 def audit(rows, answers):
