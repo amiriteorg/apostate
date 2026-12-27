@@ -1,0 +1,11 @@
+[
+ ["Parcel 1","The parcel weighs exactly 7 kg.","The parcel weighs more than 5 kg.","TRUE","Seven exceeds five."],
+ ["Parcel 2","The parcel weighs exactly 5 kg.","The parcel weighs more than 5 kg.","FALSE","Five does not exceed five."],
+ ["Parcel 3","The parcel weighs between 3 and 7 kg.","The parcel weighs more than 5 kg.","UNKNOWN","Four and six are both possible."],
+ ["Rooms 1","The only open room is room 8.","Room 3 is open.","FALSE","Room 8 is the sole open room."],
+ ["Rooms 2","Room 8 is open.","Room 3 is open.","UNKNOWN","The status of room 3 is unspecified."],
+ ["Rooms 3","Rooms 3 and 8 are open.","Room 3 is open.","TRUE","The list explicitly includes room 3."],
+ ["Route 1","The bus visits York and Leeds in an unspecified order.","The bus visits York before Leeds.","UNKNOWN","Either order is possible."],
+ ["Route 2","The bus visits York first and Leeds second.","The bus visits York before Leeds.","TRUE","York is first."],
+ ["Route 3","The bus visits Leeds first and York second.","The bus visits York before Leeds.","FALSE","Leeds is first."]
+]

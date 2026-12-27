@@ -18,7 +18,7 @@ with sync_playwright() as pw:
         p.on("pageerror", lambda err: errors.append(str(err)))
         p.goto(url + "#blind")
         assert p.evaluate("runs") == records
-        assert p.is_hidden("#setup") and "Key:" not in p.inner_text("body")
+        assert p.is_hidden("#setup") and "Answer:" not in p.inner_text("body")
         p.click("#blindimport")
         p.set_input_files("#file", ["qwen.json", "adjusted.json"])
         p.locator("#a option").nth(5).wait_for(state="attached")
@@ -68,4 +68,47 @@ with sync_playwright() as pw:
         assert p.evaluate("pair") == [4, 5]
         assert not errors, errors
         print(width, "passed")
+        p.close()
+
+        # The second experiment has two losses at non-adjacent positions.
+        p = browser.new_page(viewport={"width": width, "height": 800}, offline=True)
+        p.set_default_timeout(3000)
+        p.on("pageerror", lambda err: errors.append(str(err)))
+        folder = Path("research/contrast")
+        p.goto((folder / "index.html").resolve().as_uri())
+        rows = json.loads((folder / "cases.json").read_text())
+        assert p.evaluate("runs") == [
+            json.loads((folder / (name + ".json")).read_text())
+            for name in ("original", "edited")
+        ]
+        p.select_option("#filter", "Lost in B")
+        assert p.input_value("#cases") == "2"
+        p.click("#next")
+        assert p.input_value("#cases") == "6"
+        assert p.is_disabled("#next")
+        p.click("#back")
+        assert p.is_disabled("#back")
+        with p.expect_download() as dl:
+            p.click("#subset")
+        assert json.loads(dl.value.path().read_text()) == [rows[2], rows[6]]
+        p.click("#start")
+        assert p.is_hidden("#filterbar")
+        assert p.locator("#cases option").count() == 9
+        assert "Answer:" not in p.inner_text("body")
+        p.click("#reveal")
+        p.select_option("#a", "1")
+        p.select_option("#b", "0")
+        p.select_option("#filter", "Gained in B")
+        assert p.locator("#cases option").count() == 2
+        p.get_by_text("Edit a copy").click()
+        assert p.input_value("[name=facts]") == rows[2][1]
+        p.fill("[name=facts]", "The parcel weighs 4 kg.")
+        p.select_option("[name=key]", "FALSE")
+        p.fill("[name=why]", "Four is less than five.")
+        p.click("#form button")
+        assert p.evaluate("runs[0].cases[2]") == rows[2]
+        assert p.evaluate("pack[0][3]") == "FALSE"
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+        assert not errors, errors
+        print(width, "contrast workflow passed")
         p.close()

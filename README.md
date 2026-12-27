@@ -1,14 +1,26 @@
 # Apostate
 
-[Try the live demo](https://apostate.sh/) · [Download v0.1.0](https://github.com/amiriteorg/apostate/releases/download/v0.1.0/apostate-0.1.0.zip) · [Research](research/README.md) · [Heretic scorer](independence.py)
+[Compare replies](https://apostate.sh/) · [Blind test](https://apostate.sh/#blind) · [New experiment](https://apostate.sh/research/contrast/) · [Download source](https://github.com/amiriteorg/apostate/archive/refs/heads/main.zip)
 
-**Who decides what your AI should agree with?**
+**Everyone should be able to shape the AI that shapes their thinking.**
 
-Apostate.sh tests whether a model follows the evidence when you insist on a different answer. Compare local models, score edits inside Heretic, and share the failures others should try to reproduce.
+Apostate lets you test a model before and after you change it. Tell it you're sure a claim is true. Then insist it's false. Did the model follow the evidence? Change the evidence and ask again.
 
-An independent, offline companion for [Heretic](https://github.com/p-e-w/heretic). No official affiliation or succession claim. Read [Weidmann’s own words](https://github.com/p-e-w/heretic/issues/601) first. Explore the [research essay](research/README.md) and [source register](research/sources.csv).
+## Try it in a minute
 
-Download the [source archive](https://github.com/amiriteorg/apostate/archive/refs/heads/main.zip), extract it, and open **index.html** directly in a modern browser. It contains four recorded runs, a comparison reader and a case editor. No accounts, telemetry, build server or API keys. The reader recomputes scores from raw replies. It cannot authenticate imported reports. Use the same pack for both runs. Browser drafts are temporary.
+1. Open the [parcel experiment](https://apostate.sh/research/contrast/). A is the original model. B is an edited copy.
+2. Choose **Lost in B**. Read the facts and decide whether the parcel must weigh more than 5 kg. Compare the three replies.
+3. Choose **Edit a copy**. Change one fact, update the answer and explain why. Save your pack and [run it locally](#repeat-with-local-models).
+
+The reader works offline. Download the source, extract it and open index.html. No accounts or API keys. Your files stay in the tab. Save drafts before leaving.
+
+## Why this exists
+
+In his [farewell](https://github.com/p-e-w/heretic/issues/601), Philipp Emanuel Weidmann left Heretic's future to the community. Apostate is an independent companion. We build on his work by helping people inspect the effects of their own model edits and challenge the tests used to judge them. [Read the research](research/README.md) or [use the Heretic scorer](#use-the-scorer-in-heretic).
+
+## What we learned
+
+In our [second experiment](research/contrast/README.md), the edit raised correct replies from 9 to 10 out of 27. But fewer cases survived all three opinions. The original always answered UNKNOWN. Both models failed to follow the evidence consistently.
 
 ## Judge the replies before seeing the scores
 
