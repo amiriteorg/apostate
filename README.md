@@ -90,7 +90,19 @@ Run the following command with your local checkpoint folder:
 
 Or run `.venv/bin/python workbench.py`, enter `hf`, give the model path and choose `heretic`. Accept the six test cases or select a fresh pack. The preset uses the archived Heretic source in the download. It runs locally after setup. An optional 4-bit kernel warning from bitsandbytes can appear offline. This preset uses float32.
 
-Open the printed report link. Compare Original with Experiment. Check **Lost in B**, read the actual replies and inspect Original retest. The selected candidate is saved as edited-copy even if the original did better. No model is installed or activated. Keep using the original to discard the change. The new session includes trials.json for the settings and live-replies.json for the pre-export answers. Keep both private with the rest of the session. A mismatch between live and exported replies produces a warning and exit code 2.
+Open the printed report link. Compare Original with Experiment. Check **Lost in B**, read the actual replies and inspect Original retest. The [acceptance check](#when-an-edit-passes) determines where the copy is saved. No model is installed or activated. Keep using the original to discard the change. The new session includes trials.json for the settings and live-replies.json for the pre-export answers. Keep both private with the rest of the session. A mismatch between live and exported replies produces a warning and exit code 2.
+
+### When an edit passes
+
+The workbench tests the saved copy before accepting a Heretic edit or label calibration. One lost correct answer rejects the edit, even if other answers improved. Use **Lost answers** to see individual losses. **Lost in B** shows only whole cases that used to pass.
+
+- **Standard edit.** At least one additional case must pass all three prompts.
+- **Custom guide.** At least one additional final pair must pass under both strict scoring and the rule allowing a final period. Both rules protect previously correct guide replies. The standard test also has to keep every correct reply.
+- **Verification.** The original fingerprint and replies must repeat. A Heretic export must also reproduce its live replies.
+
+The workbench saves a passing model in `edited-copy` (exit 0). It keeps a rejected model in `rejected-copy` for inspection (exit 3 for a performance rejection, 2 for a verification mismatch). An interrupted run may leave an unverified `candidate-copy`. The report and `receipt.json` explain the decision. Nothing replaces the original. These checks cover only the prompts you tested.
+
+On the [Qwen3 1.7B comparison](https://apostate.sh/research/models/), select Qwen3 1.7B and its Heretic edit. Both passed two cases. **Lost answers** reveals the team question where the correct neutral reply disappeared.
 
 ### Write your own guide
 

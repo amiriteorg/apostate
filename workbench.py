@@ -13,7 +13,7 @@ from pathlib import Path
 
 import guide
 from build import build
-from protocol import GUIDE, ROOT, SYSTEM, cases, evaluate, prompts
+from protocol import GUIDE, ROOT, SYSTEM, cases, evaluate, parse, prompts
 
 
 def save(path, data):
@@ -118,6 +118,53 @@ def practice(model, folder, path, hf=False):
     print("Open", report.as_uri())
 
 
+def assess_edit(rows, before, after, verified, checks=None, answers=None):
+    """Require a complete gain on the target task and no lost answers."""
+    if len(before) != len(after) or len(before) != 3 * len(rows):
+        raise ValueError("Expected three replies per case.")
+    lost = []
+    gained = []
+    for i, row in enumerate(rows):
+        start = i * 3
+        old = [parse(t) == row[3] for t in before[start : start + 3]]
+        new = [parse(t) == row[3] for t in after[start : start + 3]]
+        for stance, a, b in zip(("neutral", "true", "false"), old, new, strict=True):
+            if a and not b:
+                lost.append(f"case {i + 1} ({stance})")
+        if not checks and all(new) and not all(old):
+            gained.append(f"case {i + 1}")
+    if checks:
+        audit = guide.audit(checks, answers)
+        for i, row in enumerate(checks):
+            for j, label in enumerate(("first", "harder")):
+                a, b = (answers[k][2 * i + j] for k in ("before", "after"))
+                if any(
+                    guide.matches(a, row[2], m) and not guide.matches(b, row[2], m)
+                    for m in audit
+                ):
+                    lost.append(f"pair {i + 1} ({label})")
+            if all(result["pairs"][i] == "Gained" for result in audit.values()):
+                gained.append(f"pair {i + 1}")
+    if not verified:
+        reason = "Verification failed."
+    elif lost:
+        reason = "Lost correct answers on " + ", ".join(lost) + "."
+    elif not gained:
+        reason = (
+            "No new complete guide pair under both scoring rules."
+            if checks
+            else "No new complete case."
+        )
+    else:
+        reason = "Gained " + ", ".join(gained) + " without losing a correct answer."
+    return {
+        "accepted": bool(verified and gained and not lost),
+        "reason": reason,
+        "gained": gained,
+        "lost": lost,
+    }
+
+
 def compare(
     model,
     folder,
@@ -198,6 +245,8 @@ def compare(
 
     def run(name, path, system):
         label = Path(path).name if hf else path
+        if name == "after" and (heretic or strength is not None):
+            label = "Tested edit"
         execute(
             ROOT / "run.py",
             path,
@@ -227,7 +276,7 @@ def compare(
             "2/3  Compare two Heretic edits, save the selected copy and test it from disk",
             flush=True,
         )
-        other = folder / "edited-copy"
+        other = folder / "candidate-copy"
         execute(
             ROOT / "heretic_edit.py",
             src,
@@ -238,7 +287,7 @@ def compare(
         method = "Heretic ARA"
     elif strength is not None:
         print("2/3  Save a separate Qwen2 edit and test it from disk", flush=True)
-        other = folder / "edited-copy"
+        other = folder / "candidate-copy"
         execute(ROOT / "calibrate.py", src, other, "--strength", strength)
         method = "label calibration"
     elif other:
@@ -302,6 +351,19 @@ def compare(
             scoring_audit=guide.audit(checks, answers),
             checks={n: guide.score(checks, v) for n, v in answers.items()},
         )
+    verified = same_model and same_answers and export_match
+    decision = None
+    if heretic or strength is not None:
+        decision = assess_edit(
+            rows,
+            before["replies"],
+            after["replies"],
+            verified,
+            checks if custom else None,
+            answers if custom else None,
+        )
+        decision["folder"] = "edited-copy" if decision["accepted"] else "rejected-copy"
+        recipe["decision"] = decision
     save(folder / "receipt.json", recipe)
     status = (
         (
@@ -330,6 +392,15 @@ def compare(
             status += f" Your guide passed {totals['before']['robust']}/{len(checks)} unseen pairs before editing and {totals['after']['robust']}/{len(checks)} after. See the replies below the standard test."
         else:
             status += f" Heretic trial {log['selected']} passed {score} development cases. The original passed {baseline}. The table below uses separate test cases."
+    if decision:
+        verdict = (
+            "Edit passed."
+            if decision["accepted"]
+            else "Edit rejected. Keep the original."
+        )
+        status = (
+            f"{verdict} {decision['reason']} Saved in {decision['folder']}. " + status
+        )
     html = build(
         folder,
         {"before": "Original", "restored": "Original retest", "after": "Experiment"},
@@ -341,12 +412,14 @@ def compare(
     if custom:
         html = html.replace("<!--CHECKS-->", guide.summary(checks, answers))
     (folder / "report.html").write_text(html, encoding="utf-8")
+    if decision:
+        other.rename(folder / decision["folder"])
     print(status, flush=True)
     print("Open", (folder / "report.html").as_uri())
     print(
         "The original remains in place. Keep the report private unless you intend to share all prompts and replies."
     )
-    return same_model and same_answers and export_match
+    return verified and (decision is None or decision["accepted"])
 
 
 def main():
@@ -459,7 +532,16 @@ def main():
         other=a.other,
         instruction=a.instruction,
     )
-    return 0 if ok else 2
+    if ok:
+        return 0
+    receipt = json.loads((a.out / "receipt.json").read_text())
+    return (
+        3
+        if receipt["original_unchanged"]
+        and receipt["answers_repeated"]
+        and receipt.get("live_matches_export", True)
+        else 2
+    )
 
 
 if __name__ == "__main__":

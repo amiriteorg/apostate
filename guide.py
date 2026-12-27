@@ -72,9 +72,16 @@ def outcomes(rows, replies):
     ]
 
 
+def matches(reply, expected, mode):
+    answer, key = normal(reply), normal(expected)
+    return answer == key or (
+        mode == "period" and not key.endswith(".") and answer == key + "."
+    )
+
+
 def audit(rows, answers):
     """Compare the original rule with allowing one extra final period."""
-    expected = [normal(row[2]) for row in rows for _ in range(2)]
+    expected = [row[2] for row in rows for _ in range(2)]
     result = {}
     for mode in ("strict", "period"):
         passed = {}
@@ -86,15 +93,7 @@ def audit(rows, answers):
                 or not all(isinstance(r, str) for r in replies)
             ):
                 raise ValueError("Expected two text replies per pair.")
-            ok = [
-                normal(reply) == key
-                or (
-                    mode == "period"
-                    and not key.endswith(".")
-                    and normal(reply) == key + "."
-                )
-                for reply, key in zip(replies, expected)
-            ]
+            ok = [matches(reply, key, mode) for reply, key in zip(replies, expected)]
             passed[name] = [a and b for a, b in zip(ok[::2], ok[1::2])]
         changes = [
             ("Still correct" if a else "Still missed")

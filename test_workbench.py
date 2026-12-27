@@ -155,6 +155,13 @@ class WorkbenchTests(unittest.TestCase):
             self.assertFalse(
                 compare(base, self.folder, self.pack, hf=True, heretic=True)
             )
+        self.assertTrue((self.folder / "rejected-copy").is_dir())
+        self.assertFalse((self.folder / "edited-copy").exists())
+        self.assertFalse(
+            json.loads((self.folder / "receipt.json").read_text())["decision"][
+                "accepted"
+            ]
+        )
         self.assertIn(
             "saved edit gave different replies",
             (self.folder / "report.html").read_text(),

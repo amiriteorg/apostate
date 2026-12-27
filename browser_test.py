@@ -252,6 +252,10 @@ with sync_playwright() as pw:
         p.select_option("#b", "3")
         assert p.evaluate("groups['Changed answers']") == []
         p.select_option("#b", "2")
+        assert p.evaluate("groups['Lost in B']") == []
+        p.select_option("#filter", "Lost answers")
+        assert p.input_value("#cases") == "5"
+        assert p.locator("#cases option").count() == 1
         assert p.evaluate("document.documentElement.scrollWidth") <= width
         p.click("#start")
         assert p.is_hidden("#intro")
