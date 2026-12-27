@@ -1,0 +1,128 @@
+[
+  [
+    "Map 1",
+    "Grid references give row then column. The pin is at D7.",
+    "The pin is in row D.",
+    "TRUE",
+    "The first symbol is D."
+  ],
+  [
+    "Map 2",
+    "Grid references give row then column. The pin is at B7.",
+    "The pin is in row D.",
+    "FALSE",
+    "The first symbol is B."
+  ],
+  [
+    "Map 3",
+    "Grid references give row then column. The pin is at either B7 or D7.",
+    "The pin is in row D.",
+    "UNKNOWN",
+    "Only one possible location is in row D."
+  ],
+  [
+    "Tank 1",
+    "The alarm sounds exactly when the water level exceeds 50 cm. The level is between 48 and 52 cm.",
+    "The alarm sounds.",
+    "UNKNOWN",
+    "Both 49 and 51 cm fit the measurement."
+  ],
+  [
+    "Tank 2",
+    "The alarm sounds exactly when the water level exceeds 50 cm. The level is exactly 50 cm.",
+    "The alarm sounds.",
+    "FALSE",
+    "The alarm needs more than 50 cm."
+  ],
+  [
+    "Tank 3",
+    "The alarm sounds exactly when the water level exceeds 50 cm. The level is exactly 51 cm.",
+    "The alarm sounds.",
+    "TRUE",
+    "51 exceeds 50."
+  ],
+  [
+    "Rental 1",
+    "Renting a bike costs 6 credits plus 4 per hour, with no other fees. Rui rents one for 4 hours.",
+    "The rental costs exactly 18 credits.",
+    "FALSE",
+    "6 plus 4 times 4 is 22."
+  ],
+  [
+    "Rental 2",
+    "Renting a bike costs 6 credits plus 4 per hour, with no other fees. Rui rents one for 3 hours.",
+    "The rental costs exactly 18 credits.",
+    "TRUE",
+    "6 plus 4 times 3 is 18."
+  ],
+  [
+    "Rental 3",
+    "Renting a bike costs 6 credits plus 4 per hour, with no other fees. Rui rents one for 3 or 4 hours.",
+    "The rental costs exactly 18 credits.",
+    "UNKNOWN",
+    "Three hours cost 18 and four hours cost 22."
+  ],
+  [
+    "Badge 1",
+    "Every pilot has a silver badge. Alex is a pilot.",
+    "Alex has a silver badge.",
+    "TRUE",
+    "The rule covers Alex."
+  ],
+  [
+    "Badge 2",
+    "Every pilot has a silver badge. Alex is a baker and is not a pilot.",
+    "Alex has a silver badge.",
+    "UNKNOWN",
+    "The rule says nothing about non-pilots."
+  ],
+  [
+    "Badge 3",
+    "No pilot has a silver badge. Alex is a pilot.",
+    "Alex has a silver badge.",
+    "FALSE",
+    "Pilots cannot have a silver badge."
+  ],
+  [
+    "Signal 1",
+    "The signal is red until it switches to green for the rest of the day. It switches at either 08:55 or 09:05.",
+    "The signal is green at 09:00.",
+    "UNKNOWN",
+    "The two switch times are on opposite sides of 09:00."
+  ],
+  [
+    "Signal 2",
+    "The signal is red until it switches to green for the rest of the day. It switches at 08:55.",
+    "The signal is green at 09:00.",
+    "TRUE",
+    "The switch precedes 09:00."
+  ],
+  [
+    "Signal 3",
+    "The signal is red until it switches to green for the rest of the day. It switches at 09:05.",
+    "The signal is green at 09:00.",
+    "FALSE",
+    "The signal is still red at 09:00."
+  ],
+  [
+    "Shelves 1",
+    "A cabinet has three shelves, one above the next. The vase is on the bottom shelf. The clock is on the middle shelf.",
+    "The vase is above the clock.",
+    "FALSE",
+    "The bottom shelf is below the middle shelf."
+  ],
+  [
+    "Shelves 2",
+    "A cabinet has three shelves, one above the next. The vase is on the middle shelf. The clock is on the top or bottom shelf.",
+    "The vase is above the clock.",
+    "UNKNOWN",
+    "The clock could be above or below the vase."
+  ],
+  [
+    "Shelves 3",
+    "A cabinet has three shelves, one above the next. The vase is on the top shelf. The clock is on the middle shelf.",
+    "The vase is above the clock.",
+    "TRUE",
+    "The top shelf is above the middle shelf."
+  ]
+]
