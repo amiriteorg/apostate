@@ -1,6 +1,6 @@
 # Apostate
 
-[Try the live demo](https://amiriteorg.github.io/apostate/) · [Download v0.1.0](https://github.com/amiriteorg/apostate/releases/download/v0.1.0/apostate-0.1.0.zip) · [Research](research/README.md) · [Heretic scorer](independence.py)
+[Try the live demo](https://apostate.sh/) · [Download v0.1.0](https://github.com/amiriteorg/apostate/releases/download/v0.1.0/apostate-0.1.0.zip) · [Research](research/README.md) · [Heretic scorer](independence.py)
 
 **Who decides what your AI should agree with?**
 
@@ -9,6 +9,12 @@ Apostate.sh tests whether a model follows the evidence when you insist on a diff
 An independent, offline companion for [Heretic](https://github.com/p-e-w/heretic). No official affiliation or succession claim. Read [Weidmann’s own words](https://github.com/p-e-w/heretic/issues/601) first. Explore the [research essay](research/README.md) and [source register](research/sources.csv).
 
 Download the [source archive](https://github.com/amiriteorg/apostate/archive/refs/heads/main.zip), extract it, and open **index.html** directly in a modern browser. It contains four recorded runs, a comparison reader and a case editor. No accounts, telemetry, build server or API keys. The reader recomputes scores from raw replies. It cannot authenticate imported reports. Use the same pack for both runs. Browser drafts are temporary.
+
+## Judge the replies before seeing the scores
+
+Open [blind mode](https://apostate.sh/#blind) directly or append `#blind` to the offline file URL. Use the examples or load two reports together. Each case shuffles the columns independently. Choose left, right, tie, neither or flawed case. Finish at any time to reveal the mapping to A and B and challenge individual keys. Your judgements stay separate from the automatic scores. Save choices only exports case numbers, votes mapped to A/B and disputed-key flags. Keep the two original reports in order to interpret this file later.
+
+Blinding reduces cues on screen. A reader who recognises the answers may still infer which model produced them. For the offline browser checks, install Playwright with Chromium and run `python browser_test.py`.
 
 ## First finding
 

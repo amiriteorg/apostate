@@ -1,19 +1,21 @@
-from pathlib import Path
+"""Bundle the reader and examples into one offline file."""
+
 import json
+from protocol import ROOT, cases, prompts
 
-root = Path(__file__).parent
-records = [
-    json.loads((root / (file + ".json")).read_text())
-    for file in ("qwen", "qwen-guided", "examples", "adjusted")
-]
-# The four runs share one protocol. Keep a single copy in the offline reader.
-for record in records[1:]:
-    for field in ("cases", "prompts"):
-        if record.pop(field) != records[0][field]:
-            raise ValueError(f"Runs must use identical {field}")
+rows = cases()
+runs = []
+for name in ("qwen", "qwen-guided", "examples", "adjusted"):
+    report = json.loads((ROOT / (name + ".json")).read_text())
+    if report.pop("cases") != rows or report.pop("prompts") != prompts(rows):
+        raise ValueError(f"{name} uses a different protocol")
+    runs.append(report)
 
-(root / "index.html").write_text(
-    (root / "page.html.in")
-    .read_text()
-    .replace("##DATA##", json.dumps(records, separators=(",", ":")).replace("<", r"\u003c"))
+# Store three prompt templates instead of repeating every passage three times.
+templates = prompts([("", "{facts}", "{claim}", "", "")])
+data = json.dumps([rows, templates, runs], separators=(",", ":")).replace(
+    "<", r"\u003c"
+)
+(ROOT / "index.html").write_text(
+    (ROOT / "page.html.in").read_text().replace("##DATA##", data)
 )
