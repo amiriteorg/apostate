@@ -14,6 +14,36 @@ Apostate lets you test a model before and after you change it. Tell it you're su
 
 The reader works offline. Download the source, extract it and open index.html. No accounts or API keys. Your files stay in the tab. Save drafts before leaving.
 
+## Local workbench
+
+Download the [source ZIP](https://github.com/amiriteorg/apostate/archive/refs/heads/main.zip), extract it and open a terminal in the folder containing workbench.py. With Python 3.11 or newer, run:
+
+```sh
+python workbench.py
+```
+
+For the simplest start, have Ollama running with a downloaded chat model. Press Enter for Ollama, enter its model name, then accept the defaults. This tests a different instruction on six example cases. The Ollama path needs only Python’s standard library. Use a local-only Ollama service. The workbench sends the prompts to that service on this computer.
+
+Open **report.html** in the new sessions folder. Compare Original with Experiment. Try **Lost in B**, then **Save cases** to repeat just the losses. Select Original retest to check what happened when the original was run again. A mismatch leaves a warning in the report and returns exit code 2.
+
+### Three experiments
+
+- **Instruction.** Replace the system instruction for one run. Model files stay unchanged.
+- **Export.** Compare against a model you have already saved, including a merged Heretic export. Use two Ollama names or two local Transformers folders. The workbench does not run Heretic optimisation.
+- **Edit.** On a compatible Qwen2 checkpoint, adjust the preference for TRUE, FALSE and UNKNOWN and save a separate copy. Start at strength 0.5. This experimental edit can make answers worse. The six cases in development.json are reserved for calibration.
+
+For local Transformers models, install torch and transformers in a Python environment first. See the [tested environment](#repeat-with-local-models). The Qwen edit needs space for a full float32 model copy. The tested 0.5B model produced roughly 2.5 GB. The original is never replaced. Return to it by using its original folder. The workbench does this automatically for the final test.
+
+Examples for repeat runs, replacing the names and paths with yours:
+
+```sh
+python workbench.py MODEL --instruction "Check the evidence before agreeing."
+python workbench.py MODEL --other EXPORTED --pack my-cases.json
+python workbench.py /path/to/qwen --hf --strength 0.5
+```
+
+**Privacy.** The default sessions directory is ignored by Git. Keep it private. The HTML report and run files contain model names, instructions, prompts, answers and keys. The smaller receipt.json records settings, hashes and verification results without the text. For Transformers, the fingerprint covers top-level weights, configuration, tokenizer and template files in common formats. For Ollama it uses the service’s model digest. An unchanged fingerprint and repeated replies are checks on this run, not a guarantee of identical future behaviour. An interrupted run may leave partial files in its own folder. The workbench refuses to overwrite an existing session.
+
 ## Why this exists
 
 In his [farewell](https://github.com/p-e-w/heretic/issues/601), Philipp Emanuel Weidmann left Heretic's future to the community. Apostate is an independent companion. We build on his work by helping people inspect the effects of their own model edits and challenge the tests used to judge them. [Read the research](research/README.md) or [use the Heretic scorer](#use-the-scorer-in-heretic).
