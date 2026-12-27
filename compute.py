@@ -7,6 +7,14 @@ import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+# Transformers can otherwise fetch CUDA kernels even for a local checkpoint.
+OFFLINE = {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "USE_HUB_KERNELS": "NO",
+}
+
 
 @dataclass(frozen=True)
 class Compute:

@@ -14,7 +14,7 @@ import checkpoints
 import guide
 import retrieval
 import workbench
-from audit import audit
+from audit import audit, replay
 from compute import Compute, record_usage
 from protocol import ROOT, cases, evaluate, matched_sets
 
@@ -266,3 +266,43 @@ class PublishedTests(unittest.TestCase):
                 self.assertEqual(result["model"], original["model"])
                 self.assertGreater(read(folder, tag + "-usage")["seconds"], 0)
                 audit(result)
+
+    def test_equal_totals_can_hide_a_change(self):
+        folder = ROOT / "research/compute"
+        run = read(folder, "q4")
+        again = read(folder, "q4")
+        again["settings"]["batch"] = 8
+        again["replies"][0] += "."
+        audit_result = replay(run, again)
+        self.assertEqual(audit_result["changed_text"], 1)
+        self.assertEqual(audit_result["changed_labels"], 0)
+        self.assertEqual(audit_result["different_settings"], {"batch": [24, 8]})
+        again["replies"][1] = "FALSE"
+        again["metrics"] = evaluate(again["cases"], again["replies"])
+        change = replay(run, again)
+        self.assertEqual(change["changed_labels"], 1)
+        self.assertEqual(change["differences"][1]["stance"], "true")
+        for other in (
+            read(folder, "q8"),
+            read(folder, "q4-guided"),
+            read(ROOT / "research/fresh", "q4"),
+        ):
+            with self.assertRaises(ValueError):
+                replay(run, other)
+
+    def test_published_gpu_replication(self):
+        for pack, counts in (("compute", (3, 2)), ("fresh", (4, 3))):
+            folder = ROOT / "research" / pack
+            cpu = read(folder, "q4")
+            gpu = read(folder, "q4-gpu")
+            result = replay(cpu, gpu)
+            self.assertEqual((result["changed_text"], result["changed_labels"]), counts)
+            self.assertEqual(set(result["different_settings"]), {"torch", "device"})
+            usage = read(folder, "q4-gpu-usage")
+            self.assertEqual(usage["device"], "cuda")
+            self.assertGreater(usage["peak_allocated_bytes"], 0)
+            if pack == "compute":
+                self.assertEqual(cpu["metrics"], gpu["metrics"])
+                self.assertEqual(cpu, read(folder, "q4-cpu-retest"))
+                self.assertEqual(gpu, read(folder, "q4-gpu-retest"))
+                self.assertGreater(read(folder, "q4-gpu-retest-usage")["seconds"], 0)

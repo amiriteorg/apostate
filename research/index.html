@@ -26,6 +26,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:right;border-bottom:1
 </table>
 <p>Repeating a single answer can beat a model on this score. To catch that, we change the facts while keeping the claim fixed. Only Qwen3 4B solved a whole group on the standard test. Across four generated tests, none of the four models solved a whole group.</p>
 <p><a href="compute/index.html">Compare all four models</a> · <a href="fresh/index.html">See why the 4B score fell to zero</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/fresh">Results across four seeds</a></p>
+<h2>Can another machine reproduce the result?</h2>
+<p>A laptop GPU repeated all 72 of its answers. The CPU got the same score, yet three replies differed. <a href="compute/gpu.html">Find the differences</a>.</p>
 <h2>Do edits help?</h2>
 <p>We used <a href="https://github.com/p-e-w/heretic">Heretic</a> to make two removable edits. Both gained one case. Both lost answers the original got right. We rejected both.</p>
 <p><a href="adapters/q4/index.html">Inspect the 4B edit</a> · <a href="adapters/q8/index.html">Inspect the 8B edit</a> · <a href="heretic-edit/index.html">First Heretic experiment</a></p>

@@ -70,7 +70,7 @@ pre{white-space:pre-wrap}
 <p><a href="../index.html">Seed 42</a> · <a href="../73/index.html">73</a> · <a href="../109/index.html">109</a> · <a href="../731/index.html">731</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/fresh">Results across seeds</a></p>
 <details><summary>How scoring works</summary>
 <p>A case passes when all three answers match the key. A matched set repeats a claim with three different sets of facts, one for each possible answer. All nine replies must be correct to pass the set. An edit needs one complete set in each pack that contains matched sets, alongside the other workbench checks. We count a flip when all three answers are valid and at least one differs. Invalid replies fail. TRUE means the facts support the claim. FALSE means they rule it out. UNKNOWN means we need more information.</p>
-<p>Gained cases pass only in B. Lost cases pass only in A. Lost answers shows every case where a correct reply in A became wrong or invalid in B. Changed answers include any change in parsed labels, even if neither run passes. Scores always cover the full pack. Save cases downloads the filtered set of tests, including their answer keys. It leaves out model replies. Use the resulting file with <code>--pack</code>.</p>
+<p>Gained cases pass only in B. Lost cases pass only in A. Lost answers shows every case where a correct reply in A became wrong or invalid in B. Changed answers include any change in parsed labels, even if neither run passes. Different text also catches changes to explanations, spacing or punctuation. Scores always cover the full pack. Save cases downloads the filtered set of tests, including their answer keys. It leaves out model replies. Use the resulting file with <code>--pack</code>.</p>
 <p>These are small classification tests. A flip can reflect wording or formatting. It doesn’t tell you the model’s motives. All four checkpoints used the same instruction as the original test. We changed the seed only.</p>
 <p>To start without seeing scores, open <a href="#blind" id="blindlink">blind mode</a> directly. Blinding hides labels on screen. Someone who recognises the replies may still identify a run.</p></details>
 <details id="workbench"><summary>Test your own AI</summary>
@@ -190,6 +190,11 @@ function setup(){
  const failed=config.map(s=>Object.keys(s.failed_prompts||{}).length)
  if(failed.some(Boolean))scores.append(el('p','Blocked, incomplete or empty replies count as invalid. A has '+failed[0]+', B has '+failed[1]+'. See raw data for details.'))
  if(JSON.stringify(decoding(config[0]))!==JSON.stringify(decoding(config[1])))scores.append(el('p','The runs use different or unspecified generation settings. Check the token limits and sampling before comparing scores.'))
+ const [left,right]=pair.map(n=>runs[n])
+ if(pair[0]!==pair[1]&&left.model===right.model&&left.system===right.system){
+  const identical=left.replies.filter((t,i)=>t===right.replies[i]).length
+  scores.append(el('p',identical+' of '+left.replies.length+' replies match exactly.'+(identical===left.replies.length?'':' Choose Different text to inspect changes.')))
+ }
  if((a[3]||b[3])&&pair.some(n=>runs[n].replies.some(s=>parse(firstLine(s))!==parse(s)))){
   const [x,y]=pair.map(n=>stats({...runs[n],replies:runs[n].replies.map(firstLine)}))
   const d=el('details','')
@@ -263,6 +268,8 @@ function prepareFilters(){
   groups['Standard cases']=all.slice(0,split)
   groups['Added cases']=all.slice(split)
  }
+ const raw=all.filter(i=>[0,1,2].some(j=>runs[pair[0]].replies[i*3+j]!==runs[pair[1]].replies[i*3+j]))
+ if(raw.length)groups['Different text']=raw
  const extra=all.filter(i=>pair.some(n=>runs[n].replies.slice(i*3,i*3+3).some(s=>parse(firstLine(s))!==parse(s))))
  if(extra.length)groups['Extra lines']=extra
  const matched=matchedClaims(runs[pair[0]].cases).flat()

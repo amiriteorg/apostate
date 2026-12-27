@@ -9,16 +9,14 @@ import urllib.request
 from pathlib import Path
 
 import guide
-from compute import DEFAULT, Compute, record_usage, usage_argument
+from compute import DEFAULT, OFFLINE, Compute, record_usage, usage_argument
 from protocol import GUIDE, ROOT, SYSTEM, cases, prompts, record, short_answers
 
 
 def hf(
     path, systems, questions, checks=(), *, compute=DEFAULT, adapter=None, tokens=12
 ):
-    os.environ.update(
-        HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1"
-    )
+    os.environ.update(OFFLINE)
     import torch
     import transformers
 

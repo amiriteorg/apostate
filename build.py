@@ -143,8 +143,11 @@ if __name__ == "__main__":
             "olmo": "Olmo 3 7B",
             "q4-guided": "4B + instruction",
             "q8-guided": "8B + instruction",
+            "q4-gpu": "4B · laptop GPU",
+            **({"q4-gpu-retest": "4B · GPU repeat"} if pack == "compute" else {}),
             "q8": "Qwen3 8B",
         }
+        link += ' · <a href="../compute/gpu.html">CPU and laptop GPU</a>'
         if pack == "fresh":
             link += " · More seeds " + " · ".join(
                 f'<a href="{seed}/index.html">{seed}</a>' for seed in (73, 109, 731)
@@ -204,3 +207,20 @@ if __name__ == "__main__":
             ),
             encoding="utf-8",
         )
+
+    folder = ROOT / "research/compute"
+    (folder / "gpu.html").write_text(
+        build(
+            folder,
+            {
+                "q4": "4B · CPU",
+                "q4-gpu-retest": "4B · GPU repeat",
+                "q4-gpu": "4B · laptop GPU",
+            },
+            '<a href="index.html">All local models</a> · <a href="../fresh/index.html">Generated questions</a> · <a href="https://github.com/amiriteorg/apostate/blob/main/research/compute/GPU.md">Timing and method</a>',
+            "The checkpoint, system message, decoding limit and batch size were the same. The OS, processor and PyTorch build differed. We cannot isolate the effect of the GPU.",
+            "Same score, same replies?",
+            "Qwen3 4B Instruct passed 12 of 24 cases on both machines. Three replies differed. Choose Different text to find them, or select the GPU repeat in A to check all 72 answers.",
+        ),
+        encoding="utf-8",
+    )

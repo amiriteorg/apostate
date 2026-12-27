@@ -46,3 +46,15 @@ python audit.py sessions/q4.json
 Add `--pair` with a fresh output prefix to run both system instructions in one process. Its usage file covers both. For separate timings run the second instruction with `--system` set to GUIDE from [protocol.py](../../protocol.py). For a GPU, install the [appropriate CUDA PyTorch build](https://pytorch.org/get-started/locally/) and Accelerate, then add `--device cuda`. An unsupported device stops the run. The GPU counter reports peak PyTorch allocation only. If you reduce the batch size, record the change. Tiny numerical differences can alter greedy generation.
 
 The standard pack is public. Some cases share facts, claims or close variants with the original development examples. We used no development examples for these base runs. Use a new seed after selecting a candidate, and use independent authors for stronger tests.
+
+## Check a replay
+
+[Compare the CPU with the RTX 5070 Ti Laptop GPU](https://apostate.sh/research/compute/gpu.html) · [Hardware and timing](GPU.md)
+
+Equal scores can hide different answers. Compare two runs of the same model, instruction and test to check for exact changes or a change in the parsed label. The workbench's [original 4B run](../adapters/q4/before.json) and [retest](../adapters/q4/restored.json) provide a working example.
+
+```sh
+python audit.py --replay research/adapters/q4/before.json research/adapters/q4/restored.json
+```
+
+The report lists changed settings and one-based prompt and case numbers without quoting either reply. The reader's **Different text** filter also catches punctuation and changes to text that failed parsing. **Changed answers** compares parsed labels only. The same displayed name cannot establish that two model files are identical. Check the source files separately with `checkpoints.py --verify`.

@@ -12,7 +12,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 import guide
-from compute import DEFAULT, Compute, record_usage, usage_argument
+from compute import DEFAULT, OFFLINE, Compute, record_usage, usage_argument
 from protocol import ROOT, SYSTEM, cases, evaluate, prompts, short_answers
 
 REVISION = "cd315cbceb0232755a1e4402ac42a5ffb10398e1"
@@ -40,6 +40,7 @@ def prepare(folder):
 
 
 def edit(source, output, pack, guide_path=None, *, compute=DEFAULT, adapter_base=None):
+    os.environ.update(OFFLINE)
     import torch
     from heretic.config import InitOnlySettings, SingleDatasetSpecification
     from heretic.model import Model
@@ -180,9 +181,6 @@ def edit(source, output, pack, guide_path=None, *, compute=DEFAULT, adapter_base
 
 
 if __name__ == "__main__":
-    os.environ.update(
-        HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1"
-    )
     start = time.monotonic()
     p = argparse.ArgumentParser()
     p.add_argument("source", type=Path)

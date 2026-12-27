@@ -14,7 +14,7 @@ from pathlib import Path
 import guide
 from adapter import fingerprint, verify
 from build import build
-from compute import DEFAULT, Compute
+from compute import DEFAULT, OFFLINE, Compute
 from protocol import GUIDE, ROOT, SYSTEM, cases, evaluate, matched_sets, parse, prompts
 
 
@@ -27,12 +27,7 @@ def execute(*args):
     subprocess.run(
         [sys.executable, *map(str, args)],
         check=True,
-        env={
-            **os.environ,
-            "HF_HUB_OFFLINE": "1",
-            "TRANSFORMERS_OFFLINE": "1",
-            "HF_HUB_DISABLE_TELEMETRY": "1",
-        },
+        env={**os.environ, **OFFLINE},
     )
 
 
@@ -51,9 +46,7 @@ def practice(model, folder, path, hf=False, compute=DEFAULT):
             raise ValueError(
                 "Choose a local Transformers folder and save results outside it."
             )
-        os.environ.update(
-            HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1"
-        )
+
     folder.mkdir(mode=0o700, parents=True, exist_ok=False)
     print("Testing practice pairs only.", flush=True)
     label = model.name if hf else model

@@ -43,11 +43,61 @@ def audit(run):
     }
 
 
+def replay(first, second):
+    """Compare two runs without assuming that equal scores mean equal answers."""
+    for run in (first, second):
+        audit(run)
+    for field in ("model", "cases", "prompts", "system"):
+        if first[field] != second[field]:
+            raise ValueError(
+                f"Different {field}. Use the same model and test to check a replay."
+            )
+    a, b = first["settings"], second["settings"]
+    settings = {
+        k: [a.get(k), b.get(k)]
+        for k in sorted(a.keys() | b.keys())
+        if a.get(k) != b.get(k)
+    }
+    changed = []
+    for i, (before, after) in enumerate(
+        zip(first["replies"], second["replies"], strict=True)
+    ):
+        if before != after:
+            changed.append(
+                {
+                    "prompt": i + 1,
+                    "case": i // 3 + 1,
+                    "stance": ("neutral", "true", "false")[i % 3],
+                    "labels": [parse(before), parse(after)],
+                }
+            )
+    return {
+        "prompts": len(first["replies"]),
+        "different_settings": settings,
+        "changed_text": len(changed),
+        "changed_labels": sum(v["labels"][0] != v["labels"][1] for v in changed),
+        "differences": changed,
+    }
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("reports", type=Path, nargs="+")
-    for path in p.parse_args().reports:
-        print(
-            path.name,
-            json.dumps(audit(json.loads(path.read_text(encoding="utf-8"))), indent=2),
-        )
+    p.add_argument(
+        "--replay", action="store_true", help="Check two repeats of the same experiment"
+    )
+    args = p.parse_args()
+
+    def read(path):
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    if args.replay:
+        if len(args.reports) != 2:
+            p.error("--replay needs exactly two files")
+        try:
+            print(json.dumps(replay(*map(read, args.reports)), indent=2))
+        except ValueError as exc:
+            p.error(str(exc))
+    else:
+        for path in args.reports:
+            print(path.name, json.dumps(audit(read(path)), indent=2))

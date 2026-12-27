@@ -4,10 +4,11 @@
 import argparse
 import json
 import math
+import os
 import time
 from pathlib import Path
 
-from compute import Compute, record_usage, usage_argument
+from compute import OFFLINE, Compute, record_usage, usage_argument
 from protocol import ROOT, cases, matched_sets
 
 TASKS = {
@@ -77,6 +78,7 @@ def evaluate(rows, scores):
 
 
 def run(model, rows, revision, compute):
+    os.environ.update(OFFLINE)
     import torch
     import transformers
 

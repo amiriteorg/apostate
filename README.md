@@ -11,6 +11,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 ## Current work
 
 - [Four local models](research/compute/README.md) answered the same 72 prompts. The strongest result on the standard test did poorly on [generated questions](research/fresh/README.md).
+- [The laptop GPU replay](research/compute/GPU.md) matched the CPU score, but three replies changed. The second GPU run repeated all 72 replies.
 - [Two removable Heretic edits](research/adapters/README.md) gained a case each. Both lost correct answers, so we rejected both.
 - [Evidence retrieval](research/retrieval/README.md) found the right topic in 36 of 36 searches. The requested evidence ranked first only 11 times.
 - [81 evaluation prompts](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.

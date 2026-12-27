@@ -383,6 +383,12 @@ with sync_playwright() as pw:
             assert p.locator("#cases option").count() == (2 if model == "q4" else 1)
             p.select_option("#b", "1")
             assert p.evaluate("groups['Changed answers']") == []
+            assert "81 of 81 replies match exactly." in p.inner_text("#scores")
+            p.evaluate("""() => {runs[1].replies[0]+=' ';setup()}""")
+            assert "80 of 81 replies match exactly." in p.inner_text("#scores")
+            assert p.evaluate("groups['Changed answers']") == []
+            p.select_option("#filter", "Different text")
+            assert p.locator("#cases option").count() == 1
             p.click("#setresults summary")
             assert p.locator("#setresults button").count() == 7
             assert p.evaluate("document.documentElement.scrollWidth") <= width
@@ -390,4 +396,20 @@ with sync_playwright() as pw:
             assert p.inner_text("h1") == "Apostate Research"
         assert not errors, errors
         print(width, "research and adapters passed")
+        p.close()
+
+        p = browser.new_page(viewport={"width": width, "height": 800}, offline=True)
+        p.set_default_timeout(3000)
+        p.on("pageerror", lambda err, errors=errors: errors.append(str(err)))
+        p.goto(Path("research/compute/gpu.html").resolve().as_uri())
+        assert "69 of 72 replies match exactly." in p.inner_text("#scores")
+        p.select_option("#filter", "Different text")
+        assert p.locator("#cases option").count() == 3
+        p.select_option("#filter", "Changed answers")
+        assert p.locator("#cases option").count() == 2
+        p.select_option("#a", "1")
+        assert "72 of 72 replies match exactly." in p.inner_text("#scores")
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+        assert not errors, errors
+        print(width, "laptop replay passed")
         p.close()
