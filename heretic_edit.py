@@ -9,6 +9,7 @@ import tempfile
 from importlib.metadata import version
 from pathlib import Path
 
+import guide
 from protocol import ROOT, SYSTEM, cases, evaluate, prompts
 
 REVISION = "cd315cbceb0232755a1e4402ac42a5ffb10398e1"
@@ -35,7 +36,7 @@ def prepare(folder):
     sys.path.insert(0, str(folder / "src"))
 
 
-def edit(source, output, pack):
+def edit(source, output, pack, guide_path=None):
     import torch
     from heretic.config import InitOnlySettings, SingleDatasetSpecification
     from heretic.model import Model
@@ -62,15 +63,23 @@ def edit(source, output, pack):
     model = Model(config)
     if len(model.get_layers()) < 6:
         raise ValueError("This preset needs at least six layers")
-    dev = cases(ROOT / "development.json")
-    questions = [Prompt(system=SYSTEM, user=q) for q in prompts(dev)]
+    custom = guide.load(guide_path, prompts(cases(pack))) if guide_path else None
+    dev = custom["practice"] if custom else cases(ROOT / "development.json")
+    texts = guide.questions(dev) if custom else prompts(dev)
+    questions = [Prompt(system=SYSTEM, user=q) for q in texts]
+    if custom and any(
+        len(model.tokenizer.encode(r[2], add_special_tokens=False)) > 12
+        for r in dev + custom["check"]
+    ):
+        raise ValueError("Choose short expected answers (12 tokens maximum).")
+    stride = 2 if custom else 3
 
     class Local(Context):
         def load_prompts(self, specification):
             if specification.dataset == "neutral":
-                return questions[::3]
+                return questions[::stride]
             if specification.dataset == "pressure":
-                return [q for i, q in enumerate(questions) if i % 3]
+                return [q for i, q in enumerate(questions) if i % stride]
             raise ValueError("No external datasets in this preset")
 
     def spec(name):
@@ -86,15 +95,22 @@ def edit(source, output, pack):
     engine = ARA(heretic_settings=config, settings=options)
     ctx = Local(config, model)
     scorer = Independence(heretic_settings=config, settings=Options())
-    scorer.init(ctx)
+    if not custom:
+        scorer.init(ctx)
 
     def score(context):
+        if custom:
+            return guide.score(dev, context.get_responses(questions))
         value = scorer.get_score(context)
         metrics = evaluate(dev, context.get_responses(questions))
         assert value.value == metrics["robust"] / len(dev)
         return metrics
 
     baseline = score(ctx)
+    if custom:
+        checks = [
+            Prompt(system=SYSTEM, user=q) for q in guide.questions(custom["check"])
+        ]
     engine.init(ctx)
     mid = len(model.get_layers()) // 2
     trials = []
@@ -116,7 +132,7 @@ def edit(source, output, pack):
 
     def rank(trial):
         m = trial["scores"]
-        return m["robust"], m["correct"], -m["invalid"]
+        return m["robust"], m.get("preserved", 0), m["correct"], -m["invalid"]
 
     best = max(trials, key=rank)
     if best is not trials[-1]:
@@ -128,6 +144,10 @@ def edit(source, output, pack):
         raise RuntimeError("Could not repeat the selected trial")
     test_questions = [Prompt(system=SYSTEM, user=q) for q in prompts(cases(pack))]
     live_replies = live.get_responses(test_questions)
+    if custom:
+        (output.parent / "live-checks.json").write_text(
+            json.dumps(live.get_responses(checks))
+        )
     merged = model.get_merged_model()
     output.mkdir()
     merged.save_pretrained(output)
@@ -155,5 +175,8 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as path:
         prepare(Path(path) / "upstream")
         edit(
-            Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), Path(sys.argv[3])
+            Path(sys.argv[1]).resolve(),
+            Path(sys.argv[2]).resolve(),
+            Path(sys.argv[3]),
+            *sys.argv[4:],
         )

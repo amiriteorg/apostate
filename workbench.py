@@ -11,6 +11,7 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+import guide
 from build import build
 from protocol import GUIDE, ROOT, SYSTEM, cases, evaluate, prompts
 
@@ -61,7 +62,10 @@ def compare(
     other=None,
     instruction=None,
     heretic=False,
+    guide_path=None,
 ):
+    if guide_path:
+        heretic = hf = True
     if strength is not None and (not hf or not 0 <= strength <= 1):
         raise ValueError("Weight editing requires --hf and a strength from 0 to 1.")
     if int(heretic) + sum(v is not None for v in (instruction, strength, other)) > 1:
@@ -109,7 +113,8 @@ def compare(
         and json.loads((src / "config.json").read_text()).get("model_type") != "qwen2"
     ):
         raise ValueError("The Heretic preset currently requires a Qwen2 checkpoint.")
-    if heretic or strength is not None:
+    custom = guide.load(guide_path, prompts(rows)) if guide_path else None
+    if not custom and (heretic or strength is not None):
         dev = {(row[1], row[2]) for row in cases(ROOT / "development.json")}
         if any((row[1], row[2]) in dev for row in rows):
             raise ValueError(
@@ -118,6 +123,8 @@ def compare(
     folder.mkdir(mode=0o700, parents=True, exist_ok=False)
     print("Private workspace:", folder, flush=True)
     save(folder / "cases.json", rows)
+    if custom:
+        save(folder / "guide.json", custom)
     original_id = fingerprint(src) if hf else None
 
     def run(name, path, system):
@@ -126,6 +133,7 @@ def compare(
             ROOT / "run.py",
             path,
             *(["--hf"] if hf else []),
+            *(["--checks", folder / "guide.json"] if custom else []),
             "--pack",
             folder / "cases.json",
             "--system",
@@ -151,7 +159,13 @@ def compare(
             flush=True,
         )
         other = folder / "edited-copy"
-        execute(ROOT / "heretic_edit.py", src, other, folder / "cases.json")
+        execute(
+            ROOT / "heretic_edit.py",
+            src,
+            other,
+            folder / "cases.json",
+            *([folder / "guide.json"] if custom else []),
+        )
         method = "Heretic ARA"
     elif strength is not None:
         print("2/3  Save a separate Qwen2 edit and test it from disk", flush=True)
@@ -200,8 +214,24 @@ def compare(
         recipe["live_matches_export"] = export_match
     if heretic or strength is not None:
         recipe["calibration_sha256"] = hashlib.sha256(
-            (ROOT / "development.json").read_bytes()
+            (
+                (folder / "guide.json") if custom else (ROOT / "development.json")
+            ).read_bytes()
         ).hexdigest()
+    if custom:
+        checks = custom["check"]
+        answers = {
+            n: json.loads((folder / (n + "-checks.json")).read_text())
+            for n in ("before", "after", "restored")
+        }
+        live_checks = json.loads((folder / "live-checks.json").read_text())
+        export_match = export_match and live_checks == answers["after"]
+        same_answers = same_answers and answers["before"] == answers["restored"]
+        recipe.update(
+            answers_repeated=same_answers,
+            live_matches_export=export_match,
+            checks={n: guide.score(checks, v) for n, v in answers.items()},
+        )
     save(folder / "receipt.json", recipe)
     status = (
         (
@@ -225,7 +255,11 @@ def compare(
         log = recipe["heretic"]
         score = log["trials"][log["selected"] - 1]["scores"]["robust"]
         baseline = log["baseline"]["robust"]
-        status += f" Heretic trial {log['selected']} passed {score} development cases. The original passed {baseline}. The table below uses separate test cases."
+        if custom:
+            totals = recipe["checks"]
+            status += f" Your guide passed {totals['before']['robust']}/{len(checks)} unseen pairs before editing and {totals['after']['robust']}/{len(checks)} after. See the replies below the standard test."
+        else:
+            status += f" Heretic trial {log['selected']} passed {score} development cases. The original passed {baseline}. The table below uses separate test cases."
     html = build(
         folder,
         {"before": "Original", "restored": "Original retest", "after": "Experiment"},
@@ -234,6 +268,8 @@ def compare(
         "What changed?",
         status,
     )
+    if custom:
+        html = html.replace("<!--CHECKS-->", guide.summary(checks, answers))
     (folder / "report.html").write_text(html, encoding="utf-8")
     print(status, flush=True)
     print("Open", (folder / "report.html").as_uri())
@@ -268,6 +304,9 @@ def main():
         "--heretic",
         action="store_true",
         help="Try two Heretic ARA edits on a local Qwen2 copy (implies --hf)",
+    )
+    mode.add_argument(
+        "--guide", type=Path, help="Edit with a custom guide (implies --heretic)"
     )
     mode.add_argument("--instruction", help="Replacement instruction for run B")
     a = parser.parse_args()
@@ -310,6 +349,9 @@ def main():
                 parser.error("Choose a second model")
         elif choice == "heretic" and a.hf:
             a.heretic = True
+            path = input("Guide JSON [Enter for default]: ").strip()
+            if path:
+                a.guide = Path(path).expanduser()
         elif choice == "edit" and a.hf:
             a.strength = float(input("Strength 0–1 [0.5]: ") or "0.5")
         elif not choice:
@@ -329,6 +371,7 @@ def main():
         hf=a.hf or a.heretic,
         strength=a.strength,
         heretic=a.heretic,
+        guide_path=a.guide,
         other=a.other,
         instruction=a.instruction,
     )

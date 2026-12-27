@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+
 from playwright.sync_api import sync_playwright
 
 url = Path("index.html").resolve().as_uri()
@@ -15,7 +16,7 @@ with sync_playwright() as pw:
         p = browser.new_page(viewport={"width": width, "height": 800}, offline=True)
         p.set_default_timeout(3000)
         errors = []
-        p.on("pageerror", lambda err: errors.append(str(err)))
+        p.on("pageerror", lambda err, errors=errors: errors.append(str(err)))
         p.goto(url + "#blind")
         assert p.evaluate("runs") == records
         assert p.is_hidden("#setup") and "Answer:" not in p.inner_text("body")
@@ -36,11 +37,27 @@ with sync_playwright() as pw:
         assert saved == {
             "version": 1,
             "choices": [
-                dict(case=i + 1, choice=x, dispute=i == 0)
+                {"case": i + 1, "choice": x, "dispute": i == 0}
                 for i, x in enumerate(expected)
             ],
         }
         assert p.evaluate("document.documentElement.scrollWidth") <= width
+        p.click("#guide summary")
+        for group in ("practice", "check"):
+            p.select_option("[name=group]", group)
+            for field in ("first", "harder", "expected"):
+                p.fill(f"[name={field}]", group + field)
+            p.click("#pairform button")
+        with p.expect_download() as dl:
+            p.click("#saveguide")
+        assert json.loads(dl.value.path().read_text()) == {
+            g: [[g + "first", g + "harder", g + "expected"]]
+            for g in ("practice", "check")
+        }
+        p.locator("#pairs button").first.click()
+        assert p.is_disabled("#saveguide")
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+        p.click("#guide summary")
         p.locator("#tools summary").last.click()
         for name in ["title", "facts", "claim", "why"]:
             p.fill(f"[name={name}]", name)
@@ -58,11 +75,11 @@ with sync_playwright() as pw:
         broken["prompts"][0] = "unrelated"
         p.set_input_files(
             "#file",
-            dict(
-                name="broken.json",
-                mimeType="application/json",
-                buffer=json.dumps(broken).encode(),
-            ),
+            {
+                "name": "broken.json",
+                "mimeType": "application/json",
+                "buffer": json.dumps(broken).encode(),
+            },
         )
         p.get_by_text("The recorded prompts do not match", exact=False).wait_for()
         assert p.evaluate("pair") == [4, 5]
@@ -73,7 +90,7 @@ with sync_playwright() as pw:
         # The second experiment has two losses at non-adjacent positions.
         p = browser.new_page(viewport={"width": width, "height": 800}, offline=True)
         p.set_default_timeout(3000)
-        p.on("pageerror", lambda err: errors.append(str(err)))
+        p.on("pageerror", lambda err, errors=errors: errors.append(str(err)))
         folder = Path("research/contrast")
         p.goto((folder / "index.html").resolve().as_uri())
         rows = json.loads((folder / "cases.json").read_text())
@@ -117,7 +134,7 @@ with sync_playwright() as pw:
         folder = Path("research/heretic-edit")
         p = browser.new_page(viewport={"width": width, "height": 800}, offline=True)
         p.set_default_timeout(3000)
-        p.on("pageerror", lambda err: errors.append(str(err)))
+        p.on("pageerror", lambda err, errors=errors: errors.append(str(err)))
         p.goto((folder / "index.html").resolve().as_uri())
         assert p.evaluate("runs") == [
             json.loads((folder / (n + ".json")).read_text())

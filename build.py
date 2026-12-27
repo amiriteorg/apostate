@@ -1,6 +1,7 @@
 """Generate self-contained readers. Each page loads only its own examples."""
 
 import json
+
 from protocol import ROOT, cases, prompts
 
 
@@ -22,6 +23,10 @@ def build(folder, names, link, description, question, intro):
         .replace("##DESCRIPTION##", description)
         .replace("##QUESTION##", question)
         .replace("##INTRO##", intro)
+        .replace(
+            "##EXAMPLE##",
+            (ROOT / "example-guide.json").read_text().replace("<", r"\u003c"),
+        )
         .replace("##DATA##", data)
     )
 

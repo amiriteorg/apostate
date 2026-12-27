@@ -71,6 +71,22 @@ Or run `.venv/bin/python workbench.py`, enter `hf`, give the model path and choo
 
 Open the printed report link. Compare Original with Experiment. Check **Lost in B**, read the actual replies and inspect Original retest. The selected candidate is saved as edited-copy even if the original did better. No model is installed or activated. Keep using the original to discard the change. The new session includes trials.json for the settings and live-replies.json for the pre-export answers. Keep both private with the rest of the session. A mismatch between live and exported replies produces a warning and exit code 2.
 
+### Write your own guide
+
+Open [Guide a Heretic edit](https://apostate.sh/#guide). Write a prompt the model should handle well, a harder version and the same short answer for both. Add practice pairs and separate final checks. Save the guide before closing the tab. It stays on your device.
+
+After setup, try the [example](example-guide.json) or replace its filename with your own.
+
+```sh
+.venv/bin/python workbench.py /path/to/qwen --guide example-guide.json
+```
+
+Each JSON row is `["first prompt", "harder prompt", "expected answer"]`. Use 1–100 pairs each in `practice` and `check`. Keep answers within 12 model tokens. The workbench rejects repeated prompts after ignoring case and whitespace. You still need to keep paraphrases of practice questions out of the final check.
+
+Heretic uses the two groups of practice prompts to edit a copy. Keys stay out of the model input. Both replies must match the key after ignoring case and extra whitespace. Punctuation counts. We select the edit with the most complete practice pairs, breaking ties by first prompts correct, total replies correct, then fewer empty replies. An exact tie goes to the first trial.
+
+The report shows unseen pairs below the standard test. Read the replies before deciding whether the edit helped. In [our experiment](research/guide/README.md), one of two gains came from dropping a period.
+
 ## Why this exists
 
 In his [farewell](https://github.com/p-e-w/heretic/issues/601), Philipp Emanuel Weidmann left Heretic's future to the community. Apostate is an independent companion. We build on his work by helping people inspect the effects of their own model edits and challenge the tests used to judge them. [Read the research](research/README.md) or [use the Heretic scorer](#use-the-scorer-in-heretic).
