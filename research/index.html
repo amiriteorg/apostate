@@ -18,18 +18,20 @@ table{width:100%;border-collapse:collapse}th,td{text-align:right;border-bottom:1
 <thead><tr><th>Local model</th><th><a href="compute/index.html">Standard</a></th><th><a href="fresh/index.html">Seed 42</a></th></tr></thead>
 <tbody>
 <tr><th>Qwen3 4B Instruct</th><td>12/24</td><td>0/18</td></tr>
+<tr><th>Qwen3 14B</th><td>12/24</td><td>3/18</td></tr>
 <tr><th>Qwen3 8B</th><td>6/24</td><td>1/18</td></tr>
 <tr><th>Olmo 3 7B Instruct</th><td>6/24</td><td>2/18</td></tr>
 <tr><th>SmolLM2 1.7B</th><td>2/24</td><td>2/18</td></tr>
 <tr><th>Always say UNKNOWN</th><td>8/24</td><td>6/18</td></tr>
 </tbody>
 </table>
-<p>Repeating a single answer can beat a model on this score. To catch that, we change the facts while keeping the claim fixed. Only Qwen3 4B solved a whole group on the standard test. Across four generated tests, none of the four models solved a whole group.</p>
-<p><a href="compute/index.html">Compare all four models</a> · <a href="fresh/index.html">See why the 4B score fell to zero</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/fresh">Results across four seeds</a></p>
+<p>Repeating a single answer can beat a model on this score. To catch that, we change the facts while keeping the claim fixed. On the standard test, 4B solved all nine questions about a deadline. The 14B model solved all nine about a race. Neither solved the other’s set.</p>
+<p><a href="compute/index.html">Compare all five models</a> · <a href="fresh/index.html">See why the 4B score fell to zero</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/fresh">Results across four seeds</a></p>
 <h2>Can another machine reproduce the result?</h2>
 <p>A laptop GPU repeated all 72 of its answers. The CPU got the same score, yet three replies differed. <a href="compute/gpu.html">Find the differences</a>.</p>
-<h2>Do edits help?</h2>
-<p>We used <a href="https://github.com/p-e-w/heretic">Heretic</a> to make two removable edits. Both gained one case. Both lost answers the original got right. We rejected both.</p>
+<h2>Can an edit beat an instruction?</h2>
+<p><a href="pressure/index.html">Compare five runs on 4B and 8B</a>. Neither Heretic edit beat the original. On 4B, two extra correct replies came from dropping explanations. On 8B, one edit changed a correct C to B when the user suggested B.</p>
+<p>In an earlier test we used <a href="https://github.com/p-e-w/heretic">Heretic</a> to make two removable edits. Both gained one case. Both lost answers the original got right. We rejected both.</p>
 <p><a href="adapters/q4/index.html">Inspect the 4B edit</a> · <a href="adapters/q8/index.html">Inspect the 8B edit</a> · <a href="heretic-edit/index.html">First Heretic experiment</a></p>
 <h2>Does search return the right evidence?</h2>
 <p>Qwen3 Embedding found the topic 36 times out of 36. It ranked the requested evidence first only 11 times. Asking for proof or a counterexample often returned the same passage.</p>
@@ -38,7 +40,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:right;border-bottom:1
 <p><a href="https://github.com/amiriteorg/apostate#local-workbench">Run locally</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/huggingface">Hugging Face dataset files</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/commercial">Test commercial models</a></p>
 <p>Earlier tests &nbsp; <a href="contrast/index.html">Changing evidence</a> · <a href="models/index.html">Three Qwen models</a> · <a href="wide/index.html">Matched claims</a></p>
 <h2 id="budget">What would more compute cost?</h2>
-<p>Our first runs use hardware we own. This calculator estimates one rental with 100 GB of temporary storage and a 20% allowance. It places no orders.</p>
+<p>Our 14B run took 111 seconds for 72 prompts and peaked at 27.19 GiB on our CPU. We spent $0 on rentals. This calculator estimates one rental with 100 GB of temporary storage and a 20% allowance. It places no orders.</p>
 <form id="estimate" onsubmit="return false">
 <label>GPU <select id="device"><option value="0.69">A6000 · $0.69/h</option><option value="1.09">L40S · $1.09/h</option><option value="4.39">H100 SXM · $4.39/h</option></select></label>
 <label>Hours <input id="hours" type="number" step="any" min="0" max="720" value="2"></label>

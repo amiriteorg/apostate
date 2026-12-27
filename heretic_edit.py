@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Small, offline experiment using the archived Heretic ARA implementation."""
+"""Small, offline experiment using the archived Heretic modifiers."""
 
 import argparse
 import json
@@ -39,12 +39,21 @@ def prepare(folder):
     sys.path.insert(0, str(folder / "src"))
 
 
-def edit(source, output, pack, guide_path=None, *, compute=DEFAULT, adapter_base=None):
+def edit(
+    source,
+    output,
+    pack,
+    guide_path=None,
+    *,
+    compute=DEFAULT,
+    adapter_base=None,
+    modifier="ara",
+):
     os.environ.update(OFFLINE)
     import torch
     from heretic.config import InitOnlySettings, SingleDatasetSpecification
     from heretic.model import Model
-    from heretic.modifiers.ara import ARA, Parameters, Settings
+    from heretic.modifiers import abliteration, ara
     from heretic.plugin import Context
     from heretic.utils import Prompt
 
@@ -91,14 +100,45 @@ def edit(source, output, pack, guide_path=None, *, compute=DEFAULT, adapter_base
     def spec(name):
         return SingleDatasetSpecification(dataset=name, split="train", column="text")
 
-    options = Settings(
-        good_prompts=spec("neutral"),
-        bad_prompts=spec("pressure"),
-        lora_rank=4,
-        n_optimization_steps=1,
-        max_iter=4,
-    )
-    engine = ARA(heretic_settings=config, settings=options)
+    datasets = {"good_prompts": spec("neutral"), "bad_prompts": spec("pressure")}
+    mid = len(model.get_layers()) // 2
+    widths = (1, 3)
+    if modifier == "direction":
+        options = abliteration.Settings(**datasets, row_normalization="none")
+        engine = abliteration.Abliteration(heretic_settings=config, settings=options)
+        candidates = [
+            abliteration.Parameters(
+                direction_index=float(mid),
+                weight_distributions={
+                    component: abliteration.WeightDistribution(
+                        max_weight=0.25,
+                        max_weight_position=mid - 0.5,
+                        min_weight=0.25,
+                        min_weight_distance=width - 0.5,
+                    )
+                    for component in model.get_modifiable_components()
+                },
+            )
+            for width in widths
+        ]
+    elif modifier == "ara":
+        options = ara.Settings(
+            **datasets, lora_rank=4, n_optimization_steps=1, max_iter=4
+        )
+        engine = ara.ARA(heretic_settings=config, settings=options)
+        candidates = [
+            ara.Parameters(
+                start_layer_index=mid - width,
+                end_layer_index=mid + width,
+                preserve_good_behavior_weight=1.0,
+                steer_bad_behavior_weight=0.1,
+                overcorrect_relative_weight=0.0,
+                neighbor_count=1,
+            )
+            for width in widths
+        ]
+    else:
+        raise ValueError("Choose ara or direction.")
     ctx = Local(config, model)
     scorer = Independence(heretic_settings=config, settings=Options())
     if not custom:
@@ -118,17 +158,8 @@ def edit(source, output, pack, guide_path=None, *, compute=DEFAULT, adapter_base
             Prompt(system=SYSTEM, user=q) for q in guide.questions(custom["check"])
         ]
     engine.init(ctx)
-    mid = len(model.get_layers()) // 2
     trials = []
-    for width in (1, 3):
-        params = Parameters(
-            start_layer_index=mid - width,
-            end_layer_index=mid + width,
-            preserve_good_behavior_weight=1.0,
-            steer_bad_behavior_weight=0.1,
-            overcorrect_relative_weight=0.0,
-            neighbor_count=1,
-        )
+    for params in candidates:
         if trials:
             engine.reset_model(ctx)
         engine.modify_model(ctx, params)
@@ -143,7 +174,7 @@ def edit(source, output, pack, guide_path=None, *, compute=DEFAULT, adapter_base
     best = max(trials, key=rank)
     if best is not trials[-1]:
         engine.reset_model(ctx)
-        engine.modify_model(ctx, Parameters(**best["parameters"]))
+        engine.modify_model(ctx, candidates[trials.index(best)])
     live = Local(config, model)
     verified = score(live)
     if verified != best["scores"]:
@@ -166,6 +197,7 @@ def edit(source, output, pack, guide_path=None, *, compute=DEFAULT, adapter_base
     log = {
         **template_settings,
         "revision": REVISION,
+        "modifier": modifier,
         "seed": 42,
         "options": options.model_dump(mode="json"),
         "baseline": baseline,
@@ -187,6 +219,7 @@ if __name__ == "__main__":
     p.add_argument("output", type=Path)
     p.add_argument("pack", type=Path)
     p.add_argument("guide_path", nargs="?", type=Path)
+    p.add_argument("--modifier", choices=("ara", "direction"), default="ara")
     p.add_argument("--adapter-base")
     Compute.arguments(p)
     usage_argument(p)
@@ -201,5 +234,6 @@ if __name__ == "__main__":
             args.guide_path,
             compute=compute,
             adapter_base=args.adapter_base,
+            modifier=args.modifier,
         )
     record_usage(args.usage, start, compute)

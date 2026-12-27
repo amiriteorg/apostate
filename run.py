@@ -14,8 +14,18 @@ from protocol import GUIDE, ROOT, SYSTEM, cases, prompts, record, short_answers
 
 
 def hf(
-    path, systems, questions, checks=(), *, compute=DEFAULT, adapter=None, tokens=12
+    path,
+    systems,
+    questions,
+    checks=(),
+    *,
+    compute=DEFAULT,
+    adapter=None,
+    tokens=12,
+    zero=False,
 ):
+    if zero and adapter is None:
+        raise ValueError("The zero control requires an adapter.")
     os.environ.update(OFFLINE)
     import torch
     import transformers
@@ -40,7 +50,9 @@ def hf(
         **({"device_map": "cuda:0"} if compute.device == "cuda" else {}),
     ).eval()
     if adapter is not None:
-        model = attach(model, adapter)
+        model = attach(model, adapter, zero=zero)
+        if zero:
+            metadata["zero_update"] = True
     template_settings = short_answers(tok, model.config.model_type)
     for system in systems:
         outputs = []

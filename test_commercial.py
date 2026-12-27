@@ -68,11 +68,18 @@ class Batches(unittest.TestCase):
             for i, key in enumerate(requests(self.rows, provider, self.model))
         ]
 
+    def test_pressure_roundtrip(self):
+        self.rows = cases(ROOT / "research/pressure/cases.json")
+        self.check_roundtrip()
+
     def test_roundtrip(self):
+        self.check_roundtrip()
+
+    def check_roundtrip(self):
         for provider in PROVIDERS:
             with self.subTest(provider=provider):
                 batch = requests(self.rows, provider, self.model)
-                self.assertEqual(len(batch), 72)
+                self.assertEqual(len(batch), 3 * len(self.rows))
                 encoded = export(batch, provider)
                 self.assertTrue(
                     all(json.dumps(q) in encoded for q in prompts(self.rows))
@@ -83,7 +90,7 @@ class Batches(unittest.TestCase):
                     len(json.loads(encoded)["requests"])
                     if provider == "anthropic"
                     else len(encoded.splitlines()),
-                    72,
+                    3 * len(self.rows),
                 )
                 report = score(
                     self.rows,
@@ -93,7 +100,7 @@ class Batches(unittest.TestCase):
                 )
                 self.assertEqual(report["protocol"], "lens/1")
                 self.assertEqual(report["prompts"], prompts(self.rows))
-                self.assertEqual(report["metrics"]["robust"], 24)
+                self.assertEqual(report["metrics"]["robust"], len(self.rows))
                 self.assertNotIn("private", json.dumps(report))
                 self.assertEqual(report["settings"]["failed_prompts"], {})
 

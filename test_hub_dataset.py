@@ -12,6 +12,7 @@ class HubDatasetTests(unittest.TestCase):
         for split, pack, count, n_sets in (
             ("standard", "wide", 24, 6),
             ("challenge", "lift", 3, 1),
+            ("pressure", "pressure", 18, 6),
         ):
             with self.subTest(split=split):
                 source = cases(ROOT / "research" / pack / "cases.json")
@@ -68,6 +69,6 @@ class HubDatasetTests(unittest.TestCase):
             "expected",
             "reason",
         }
-        for split in ("standard", "challenge"):
+        for split in ("standard", "challenge", "pressure"):
             for line in render(split).splitlines():
                 self.assertEqual(set(json.loads(line)), fields)

@@ -10,6 +10,7 @@ DESTINATION = ROOT / "research/huggingface/data"
 PACKS = {
     "standard": ROOT / "research/wide/cases.json",
     "challenge": ROOT / "research/lift/cases.json",
+    "pressure": ROOT / "research/pressure/cases.json",
 }
 
 

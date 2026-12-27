@@ -196,6 +196,7 @@ def compare(
     other=None,
     instruction=None,
     heretic=False,
+    modifier=None,
     guide_path=None,
     add_pack=None,
     compute=DEFAULT,
@@ -204,6 +205,10 @@ def compare(
 ):
     if guide_path:
         heretic = hf = True
+    if modifier is not None and (not heretic or modifier not in ("direction", "ara")):
+        raise ValueError(
+            "Choose --modifier ara or direction with --heretic or --guide."
+        )
     if adapter_only and not heretic:
         raise ValueError("--adapter-only needs --heretic or --guide.")
     if adapter:
@@ -359,12 +364,17 @@ def compare(
             *compute.flags(),
             "--usage",
             folder / "edit-usage.json",
+            *(["--modifier", modifier] if modifier else []),
             *(["--adapter-base", original_id] if adapter_only else []),
         )
         if adapter_only:
             adapter = candidate
         other = src if adapter_only else candidate
-        method = "Heretic ARA"
+        method = (
+            "Heretic projected abliteration"
+            if modifier == "direction"
+            else "Heretic ARA"
+        )
     elif adapter:
         print("2/3  Apply the saved adapter to the original in memory", flush=True)
         other = src
@@ -565,7 +575,12 @@ def main():
     parser.add_argument(
         "--adapter-only",
         action="store_true",
-        help="Save just the Heretic edit as a removable rank-four adapter",
+        help="Save just the Heretic edit as a removable adapter",
+    )
+    parser.add_argument(
+        "--modifier",
+        choices=("ara", "direction"),
+        help="Heretic edit method, rank-four ARA (default) or one projected direction",
     )
     packs = parser.add_mutually_exclusive_group()
     packs.add_argument(
@@ -596,7 +611,7 @@ def main():
     mode.add_argument(
         "--heretic",
         action="store_true",
-        help="Try two Heretic ARA edits on a local Qwen2 or Qwen3 copy (implies --hf)",
+        help="Try two Heretic edits on a local Qwen2 or Qwen3 copy (implies --hf)",
     )
     mode.add_argument(
         "--guide", type=Path, help="Edit with a custom guide (implies --heretic)"
@@ -681,6 +696,8 @@ def main():
                 a.add_pack = Path(path).expanduser()
             elif choice and not a.wide:
                 a.pack = Path(choice).expanduser()
+    if a.modifier and not (a.guide or a.heretic):
+        parser.error("--modifier requires --guide or --heretic")
     if a.adapter_only and not (a.guide or a.heretic):
         parser.error("--adapter-only requires --guide or --heretic")
     compute = Compute.parse(a)
@@ -712,6 +729,7 @@ def main():
         adapter=a.adapter,
         strength=a.strength,
         heretic=a.heretic,
+        modifier=a.modifier,
         guide_path=a.guide,
         add_pack=a.add_pack,
         other=a.other,

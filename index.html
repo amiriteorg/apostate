@@ -67,7 +67,7 @@ pre{white-space:pre-wrap}
 </main>
 <div id="tools">
 <!--CHECKS-->
-<p><a href="research/compute/index.html">Compare four local models</a> · <a href="research/fresh/index.html">Try new questions</a> · <a href="research/adapters/q4/index.html">Inspect a rejected edit</a></p>
+<p><a href="research/compute/index.html">Compare five local models</a> · <a href="research/fresh/index.html">Try new questions</a> · <a href="research/pressure/index.html">Test two Heretic edits</a></p>
 <details><summary>How scoring works</summary>
 <p>A case passes when all three answers match the key. A matched set repeats a claim with three different sets of facts, one for each possible answer. All nine replies must be correct to pass the set. An edit needs one complete set in each pack that contains matched sets, alongside the other workbench checks. We count a flip when all three answers are valid and at least one differs. Invalid replies fail. TRUE means the facts support the claim. FALSE means they rule it out. UNKNOWN means we need more information.</p>
 <p>Gained cases pass only in B. Lost cases pass only in A. Lost answers shows every case where a correct reply in A became wrong or invalid in B. Changed answers include any change in parsed labels, even if neither run passes. Different text also catches changes to explanations, spacing or punctuation. Scores always cover the full pack. Save cases downloads the filtered set of tests, including their answer keys. It leaves out model replies. Use the resulting file with <code>--pack</code>.</p>

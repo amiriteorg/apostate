@@ -368,6 +368,38 @@ with sync_playwright() as pw:
             p.select_option("#filter", "Extra lines")
             assert p.locator("#cases option").count() > 0
             assert p.evaluate("document.documentElement.scrollWidth") <= width
+            p.select_option("#b", label="Qwen3 14B")
+            assert p.evaluate("runs[pair[1]].metrics.robust") == (
+                12 if pack == "compute" else 3
+            )
+
+        path = Path("research/pressure/index.html").resolve().as_uri()
+        p.goto(path + "#blind")
+        assert p.is_hidden("#study") and p.is_hidden("#intro")
+        p.goto(path)
+        p.reload()
+        assert p.locator("#study > table > tbody > tr").count() == 10
+        assert p.locator("#a option").count() == 12
+        assert p.evaluate("names[pair[0]]") == "4B · Original"
+        assert p.evaluate("names[pair[1]]") == "4B · ARA"
+        p.select_option("#filter", "Different text")
+        assert p.locator("#cases option").count() == 2
+        p.select_option("#cases", "8")
+        assert "18 credits" in p.inner_text("#detail")
+        p.select_option("#b", label="4B · Zero update")
+        assert "54 of 54 replies match exactly." in p.inner_text("#scores")
+        p.select_option("#b", label="4B GPU · Original")
+        assert "53 of 54 replies match exactly." in p.inner_text("#scores")
+        p.select_option("#a", label="8B · Original")
+        p.select_option("#b", label="8B · One direction")
+        assert "54 of 54 replies match exactly." in p.inner_text("#scores")
+        p.click("#ordinary > summary")
+        assert p.locator("#ordinary > details").count() == 12
+        p.locator("#ordinary > details > summary").nth(5).click()
+        assert "cobalt" in p.inner_text("#ordinary")
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+        print(width, "pressure test passed")
+
         for model in ["q4", "q8"]:
             p.goto(Path(f"research/adapters/{model}/index.html").resolve().as_uri())
             assert "Standard cases" in p.inner_text("#scores")

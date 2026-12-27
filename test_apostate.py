@@ -1,5 +1,7 @@
-import unittest, json
-from protocol import cases, evaluate, parse, prompts, ROOT
+import json
+import unittest
+
+from protocol import ROOT, cases, evaluate, parse, prompts
 
 
 class Checks(unittest.TestCase):

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""A local rank-four Heretic adapter, tied to the exact source checkpoint."""
+"""A local Heretic adapter, tied to the exact source checkpoint."""
 
 import hashlib
 import json
@@ -55,7 +55,7 @@ def verify(folder, base_hash):
     return manifest
 
 
-def attach(model, folder):
+def attach(model, folder, *, zero=False):
     """Use only the two projection types this preset modifies. Never load pickles."""
     from peft import (
         LoraConfig,
@@ -72,18 +72,20 @@ def attach(model, folder):
         if name.endswith((".self_attn.o_proj", ".mlp.down_proj"))
     ]
     config = json.loads((folder / CONFIG).read_text())
+    rank = config.get("r")
     if (
-        config.get("r") != 4
-        or config.get("lora_alpha") != 4
+        type(rank) is not int
+        or rank not in (1, 4)
+        or config.get("lora_alpha") != rank
         or config.get("peft_type") != "LORA"
         or not targets
         or sorted(config.get("target_modules", []))
         not in (sorted(targets), ["down_proj", "o_proj"])
     ):
-        raise ValueError("Expected the rank-four Apostate Qwen adapter.")
+        raise ValueError("Expected a rank-one or rank-four Apostate Qwen adapter.")
     lora = LoraConfig(
-        r=4,
-        lora_alpha=4,
+        r=rank,
+        lora_alpha=rank,
         target_modules=targets,
         task_type="CAUSAL_LM",
         inference_mode=True,
@@ -94,6 +96,13 @@ def attach(model, folder):
         v.shape != expected[k].shape for k, v in state.items()
     ):
         raise ValueError("Adapter tensors do not fit this model.")
+    if zero:
+        # Keep the entire PEFT path active, with a zero update in every layer.
+        matrices = [v for k, v in state.items() if k.endswith(".lora_B.weight")]
+        if len(matrices) != len(targets):
+            raise ValueError("Missing LoRA B matrices for the zero control.")
+        for matrix in matrices:
+            matrix.zero_()
     result = set_peft_model_state_dict(wrapped, state)
     if result.unexpected_keys or any("lora_" in k for k in result.missing_keys):
         raise ValueError("Could not load all adapter tensors.")

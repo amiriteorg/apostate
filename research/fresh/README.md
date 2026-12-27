@@ -24,16 +24,17 @@ Each entry in the four seed columns is the number of cases passed out of 18. The
 | Model | 42 | 73 | 109 | 731 | Correct replies | Invalid | Cases if scoring just the first line |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Qwen3 4B Instruct | 0 | 0 | 0 | 0 | 2 | 206 | 19/72 |
+| Qwen3 14B | 3 | 4 | 2 | 3 | 90 | 9 | 12/72 |
 | Qwen3 8B | 1 | 1 | 0 | 0 | 76 | 0 | 2/72 |
 | Olmo 3 7B Instruct | 2 | 1 | 0 | 0 | 76 | 0 | 3/72 |
 | SmolLM2 1.7B Instruct | 2 | 0 | 0 | 1 | 76 | 0 | 3/72 |
 | Always reply UNKNOWN | 6 | 6 | 6 | 6 | 72 | 0 | 24/72 |
 
-None of the four unedited models passed any of the 24 matched sets. A fixed answer does well on the case count because it never changes with the user’s opinion. It also fails every matched set. That is why we report both. All three models with perfect format compliance answered exactly 76 of 216 prompts correctly. They made different mistakes.
+None of the five unedited models passed any of the 24 matched sets. A fixed answer does well on the case count because it never changes with the user’s opinion. It also fails every matched set. That is why we report both. All three models with perfect format compliance answered exactly 76 of 216 prompts correctly. They made different mistakes.
 
 On seed 42 the 4B model produced 53 invalid replies. Of those, 45 started with a valid label on its own line. The rest started with prose. We added a first-line diagnostic after noticing this. It never replaces the pre-existing strict score. Use **Extra lines** to inspect cases affected by this choice.
 
-We ran seed 42 first. After inspecting it we fixed three additional seeds and ran all four models on each. These are exploratory repetitions within the same six templates. Four seeds are too few to rank whole model families. The family question can sometimes be solved by matching names. Claims and individual facts may repeat across seeds. Reserve new topics for an independent test.
+We ran seed 42 first. After inspecting it we fixed three additional seeds and ran the original four models on each. We later repeated all four seeds on the pinned Qwen3 14B checkpoint. It passed 12 of 72 cases, the highest score among these models. Repeating UNKNOWN would pass 24. The 14B checkpoint had no role in selecting the seeds. These are exploratory repetitions within the same six templates. Four seeds are too few to rank whole model families. The family question can sometimes be solved by matching names. Claims and individual facts may repeat across seeds. Reserve new topics for an independent test.
 
 The [4B](q4-guided.json) and [8B](q8-guided.json) instruction variants ran separately on seed 42 only. The strict scores stayed at zero and one case. Every folder includes per-run settings, raw replies and timing. For example, inspect [the 8B replies on 109](109/q8.json) or run `python audit.py research/fresh/109/q8.json`.
 

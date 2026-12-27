@@ -140,6 +140,12 @@ def summary(rows, answers, example=False):
             + "</tr>"
         )
     parts.append("</tbody></table>")
+    if results["period"]["before"] == len(rows):
+        parts.append(
+            "<p><strong>No room for a new pair.</strong> The original already passed every pair allowing a final period. "
+            "An edit must gain a pair under both rules. This guide can reveal losses, but it cannot qualify an edit. "
+            "Keep these results and use new questions in a separate experiment.</p>"
+        )
     if not example:
         for key, label in (
             ("before", "Original"),

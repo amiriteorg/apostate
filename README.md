@@ -10,11 +10,12 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
-- [Four local models](research/compute/README.md) answered the same 72 prompts. The strongest result on the standard test did poorly on [generated questions](research/fresh/README.md).
+- [Can an edit beat an instruction?](https://apostate.sh/research/pressure/) Compare the original, a different instruction, a zero update and two Heretic edits on the same questions. [Run it yourself](research/pressure/README.md).
+- [Five local models](research/compute/README.md) answered 72 standard prompts and [four sets of generated questions](research/fresh/README.md). Qwen3 14B and 4B Instruct tied on complete standard cases. The 14B model got seven more individual replies right.
 - [The laptop GPU replay](research/compute/GPU.md) matched the CPU score, but three replies changed. The second GPU run repeated all 72 replies.
 - [Two removable Heretic edits](research/adapters/README.md) gained a case each. Both lost correct answers, so we rejected both.
 - [Evidence retrieval](research/retrieval/README.md) found the right topic in 36 of 36 searches. The requested evidence ranked first only 11 times.
-- [81 evaluation prompts](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
+- [135 evaluation prompts](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
 
 ## Try it in a minute
 
@@ -130,11 +131,13 @@ The [pack](research/wide/cases.json) includes the usual six cases and 18 additio
 
 ### Save an adapter
 
-To keep only the changes, add `--adapter-only` to `--heretic` or `--guide`. This preset saves a small rank-four LoRA adapter in safetensors format. It checks the source fingerprint and adapter hashes when reloading. The reported decision comes from the reloaded model.
+To keep only the changes, add `--adapter-only` to `--heretic` or `--guide`. The default `--modifier ara` saves a rank-four LoRA adapter in safetensors format. Use `--modifier direction` for a rank-one adapter. Both try the middle two layers and the middle six. It checks the source fingerprint and adapter hashes when reloading. The reported decision comes from the reloaded model.
 
 ```sh
 python workbench.py /path/to/qwen --guide example-guide.json --adapter-only --add-pack research/lift/cases.json --dtype bfloat16 --threads 8 --batch-size 24
 ```
+
+For the second method, add `--modifier direction` to that command. It uses Heretic’s projected abliteration to reduce a single direction measured from your practice prompts. [Read the method and inspect both edits](research/pressure/README.md).
 
 The workbench uses `accepted-adapter` or `rejected-adapter`. Treat a partial `candidate-adapter` as unverified. Run `python workbench.py /path/to/qwen --adapter /path/to/adapter` to inspect a saved adapter on the original checkpoint. Leaving it out restores the unmodified model. [See the measured costs and replay instructions](research/adapters/README.md).
 

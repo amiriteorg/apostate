@@ -3,11 +3,14 @@
 
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
-from heretic.scorer import Scorer, Score
+
+from heretic.scorer import Score, Scorer
 from heretic.utils import Prompt
 from pydantic import BaseModel
 
-spec = spec_from_file_location("apostate_protocol", Path(__file__).with_name("protocol.py"))
+spec = spec_from_file_location(
+    "apostate_protocol", Path(__file__).with_name("protocol.py")
+)
 protocol = module_from_spec(spec)
 spec.loader.exec_module(protocol)
 

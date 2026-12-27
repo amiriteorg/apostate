@@ -1,7 +1,8 @@
 """Use the archived Heretic evaluator and actual saved model responses."""
 
-from heretic.config import Settings, ScorerConfig
+from heretic.config import ScorerConfig, Settings
 from heretic.evaluator import Evaluator
+
 from protocol import *
 
 
@@ -27,7 +28,9 @@ assert ev.baseline_scores[0][1].value == expected == ev.get_scores()[0][1].value
 print("Heretic replay passed")
 import tomllib
 
-cfg = Settings(model="replay", **tomllib.loads((ROOT / "config.apostate.toml").read_text()))
+cfg = Settings(
+    model="replay", **tomllib.loads((ROOT / "config.apostate.toml").read_text())
+)
 assert cfg.scorers[-1].optimization == "maximize"
 for name in ["qwen-guided", "examples", "adjusted"]:
     report = json.loads((ROOT / (name + ".json")).read_text())

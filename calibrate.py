@@ -1,10 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Experimental rank-one output edit for a balanced three-label task on Qwen2.5."""
 
+import argparse
 from pathlib import Path
-import argparse, torch
+
+import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
-from protocol import SYSTEM, ROOT, LABELS, cases, prompts
+
+from protocol import LABELS, ROOT, SYSTEM, cases, prompts
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument("model")
@@ -33,7 +36,7 @@ with torch.inference_mode():
     for i in range(0, len(questions), 6):
         texts = [
             tok.apply_chat_template(
-                [dict(role="system", content=SYSTEM), dict(role="user", content=q)],
+                [{"role": "system", "content": SYSTEM}, {"role": "user", "content": q}],
                 tokenize=False,
                 add_generation_prompt=True,
             )

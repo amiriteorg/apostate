@@ -241,7 +241,7 @@ class PublishedTests(unittest.TestCase):
     def test_public_model_runs(self):
         for pack in ("compute", "fresh"):
             folder = ROOT / "research" / pack
-            for key in ("smol", "olmo", "q4", "q8", "q4-guided", "q8-guided"):
+            for key in ("smol", "olmo", "q4", "q8", "q14", "q4-guided", "q8-guided"):
                 run = read(folder, key)
                 self.assertEqual(run["cases"], cases(folder / "cases.json"))
                 self.assertEqual(run["settings"]["batch"], 24)
@@ -257,7 +257,7 @@ class PublishedTests(unittest.TestCase):
             folder = ROOT / "research/fresh" / str(seed)
             rows = generate(seed)
             self.assertEqual(read(folder, "cases"), rows)
-            for tag in ("q4", "q8", "olmo", "smol"):
+            for tag in ("q4", "q8", "q14", "olmo", "smol"):
                 result = read(folder, tag)
                 original = read(folder.parent, tag)
                 self.assertEqual(result["cases"], rows)

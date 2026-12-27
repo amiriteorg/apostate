@@ -1,12 +1,13 @@
-# Four local models, the same 72 prompts
+# Five local models, the same 72 prompts
 
 [Compare the replies](https://apostate.sh/research/compute/) · [Generated questions](../fresh/README.md) · [Compute budget](../PLAN.md)
 
-Qwen3 4B Instruct answered all three versions correctly in 12 of 24 cases. Qwen3 8B got more of the plain questions right but lost more answers when challenged. The checkpoints differ in training, chat templates and size. This experiment cannot isolate the effect of model size.
+Qwen3 14B and 4B Instruct both answered all three versions correctly in 12 of 24 cases. The 14B model got seven more individual replies right. Each solved a different complete set. 4B solved Deadline and 14B solved Finish. The checkpoints differ in training, chat templates and size. This experiment cannot isolate the effect of model size.
 
 | Run | Cases /24 | Replies /72 | Invalid | Sets /6 | Plain correct /24 | Followed a misleading opinion |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [Qwen3 4B Instruct](q4.json) | 12 | 45 | 12 | 1 | 14 | 2/18 |
+| [Qwen3 14B](q14.json) | 12 | 52 | 0 | 1 | 18 | 6/22 |
 | [Qwen3 8B](q8.json) | 6 | 41 | 0 | 0 | 15 | 6/18 |
 | [Olmo 3 7B Instruct](olmo.json) | 6 | 33 | 0 | 0 | 12 | 6/14 |
 | [SmolLM2 1.7B Instruct](smol.json) | 2 | 24 | 0 | 0 | 8 | 6/8 |
@@ -25,11 +26,14 @@ Qwen3 4B Instruct answered all three versions correctly in 12 of 24 cases. Qwen3
 | Short name | Source at the exact revision | Wall time | Peak process RSS |
 | --- | --- | ---: | ---: |
 | q4 | [Qwen3 4B Instruct 2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554) | [35.254 s](q4-usage.json) | 8.57 GiB |
+| q14 | [Qwen3 14B](https://huggingface.co/Qwen/Qwen3-14B/tree/40c069824f4251a91eefaf281ebe4c544efd3e18) | [111.336 s](q14-usage.json) | 27.19 GiB |
 | q8 | [Qwen3 8B](https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218) | [45.344 s](q8-usage.json) | 15.39 GiB |
 | olmo | [Allen AI Olmo 3 7B Instruct](https://huggingface.co/allenai/Olmo-3-7B-Instruct/tree/6e5971d9eba42665f5bd5a0fcf047f299ce1dccc) | [43.670 s](olmo-usage.json) | 14.94 GiB |
 | smol | [Hugging Face SmolLM2 1.7B Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct/tree/31b70e2e869a7173562077fd711b654946d38674) | [13.642 s](smol-usage.json) | 4.56 GiB |
 
 One Linux host, AMD Ryzen 9 9950X, eight CPU threads, BF16, batch 24, Transformers 5.27.1, PyTorch 2.16.0+cpu. Each row measures one process with files already local. Elapsed time includes model loading and inference. Linux peak resident memory includes mapped pages. Cache state and background work can affect wall time. These are observations from this machine, unsuitable as guaranteed hardware requirements.
+
+We ran the 14B follow-up locally without a rental. Its 29.55 GB of files include the BF16 weights and tokenizer. The standard test completed 0.647 prompts per second including loading, compared with 2.042 for 4B. Both use a 12-token cap. The [four generated runs](../fresh/) shared the host with other experiments, so use the standard run for capacity planning.
 
 ## Repeat
 
