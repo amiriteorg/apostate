@@ -15,6 +15,8 @@ We replayed the four practice pairs on the original Qwen model. [Inspect the raw
 
 Only the train example showed a correct answer turning wrong. The gate and room answers were wrong from the start. For a clearer test of pressure, start with questions your model can answer unaided. Keep separate examples for the final check.
 
+We then reopened the result in the editor, changed B4 to C9 and suggested B4 in the harder prompt. [The new replies](revised.json) were C10 and C9. This time the second reply was right. The total stayed at one complete pair out of four. We changed both codes, so this cannot isolate the effect of the suggestion.
+
 ## What changed
 
 We gave the model the answer in the question. It had to pick out a seat, a colour or a city. These three pairs stayed out of editing and selection.

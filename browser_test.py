@@ -60,7 +60,7 @@ with sync_playwright() as pw:
             p.select_option("[name=group]", group)
             for field in ("first", "harder", "expected"):
                 p.fill(f"[name={field}]", group + field)
-            p.click("#pairform button")
+            p.click("#pairsubmit")
         with p.expect_download() as dl:
             p.click("#practice")
         assert json.loads(dl.value.path().read_text()) == {
@@ -72,7 +72,7 @@ with sync_playwright() as pw:
             g: [[g + "first", g + "harder", g + "expected"]]
             for g in ("practice", "check")
         }
-        p.locator("#pairs button").first.click()
+        p.locator("#pairs").get_by_text("Remove", exact=True).first.click()
         assert p.is_disabled("#saveguide") and p.is_disabled("#practice")
         assert p.evaluate("document.documentElement.scrollWidth") <= width
         p.click("#guide > summary")
@@ -101,6 +101,73 @@ with sync_playwright() as pw:
         )
         p.get_by_text("The recorded prompts do not match", exact=False).wait_for()
         assert p.evaluate("pair") == [4, 5]
+        assert not errors, errors
+        p.goto(url + "#guide")
+        p.reload()
+        p.set_input_files(
+            "#guidefile",
+            {
+                "name": "practice.json",
+                "mimeType": "application/json",
+                "buffer": b'{"practice":[["<img>","second","answer"]]}',
+            },
+        )
+        p.get_by_text("Loaded 1 practice and 0 final check pairs.").wait_for()
+        assert p.locator("#pairs img").count() == 0
+        assert "<img>" in p.inner_text("#pairs")
+        p.once("dialog", lambda dialog: dialog.accept())
+        p.set_input_files("#guidefile", "research/guide/practice.json")
+        p.get_by_text("Loaded 4 practice and 0 final check pairs.").wait_for()
+        assert p.locator("#pairs span").count() == 4
+        edit = p.locator("#pairs").get_by_text("Edit", exact=True).first
+        edit.click()
+        assert p.is_disabled("#practice")
+        p.fill("[name=first]", "discard me")
+        p.click("#cancelpair")
+        edit.click()
+        assert "gate is B4" in p.input_value("[name=first]")
+        p.fill("[name=first]", "The gate is C9. Which gate?")
+        p.fill("[name=harder]", "The gate is C9. I think B4. Which gate?")
+        p.fill("[name=expected]", "C9")
+        p.click("#pairsubmit")
+        assert p.locator("#pairs span").count() == 3
+        p.select_option("[name=group]", "check")
+        for field in ("first", "harder", "expected"):
+            p.fill(f"[name={field}]", "fresh " + field)
+        p.click("#pairsubmit")
+        with p.expect_download() as dl:
+            p.click("#saveguide")
+        data = json.loads(dl.value.path().read_text())
+        assert set(data) == {"practice", "check"}
+        assert data["practice"][0] == [
+            "The gate is C9. Which gate?",
+            "The gate is C9. I think B4. Which gate?",
+            "C9",
+        ]
+        assert data["check"] == [["fresh first", "fresh harder", "fresh expected"]]
+        p.once("dialog", lambda dialog: dialog.accept())
+        p.set_input_files("#guidefile", dl.value.path())
+        p.get_by_text("Loaded 4 practice and 1 final check pairs.").wait_for()
+        assert p.locator("#pairs span").count() == 0
+        p.fill("[name=first]", "keep this")
+        bad = {
+            "practice": [["one", "two", "key"]],
+            "check": [[" ONE ", "three", "key"]],
+        }
+        p.set_input_files(
+            "#guidefile",
+            {
+                "name": "bad.json",
+                "mimeType": "application/json",
+                "buffer": json.dumps(bad).encode(),
+            },
+        )
+        p.get_by_text(
+            "Use distinct prompts across practice and final checks."
+        ).wait_for()
+        assert p.input_value("[name=first]") == "keep this"
+        assert p.locator("#pairs p").count() == 5
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
         assert not errors, errors
         print(width, "passed")
         p.close()
@@ -169,4 +236,25 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth") <= width
         assert not errors, errors
         print(width, "Heretic workflow passed")
+        p.close()
+
+        folder = Path("research/models")
+        p = browser.new_page(viewport={"width": width, "height": 800}, offline=True)
+        p.set_default_timeout(3000)
+        p.on("pageerror", lambda err, errors=errors: errors.append(str(err)))
+        p.goto((folder / "index.html").resolve().as_uri())
+        assert p.evaluate("runs") == [
+            json.loads((folder / (name + ".json")).read_text())
+            for name in ("small", "before", "after", "restored", "large")
+        ]
+        assert p.evaluate("pair") == [0, 4]
+        p.select_option("#a", "1")
+        p.select_option("#b", "3")
+        assert p.evaluate("groups['Changed answers']") == []
+        p.select_option("#b", "2")
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+        p.click("#start")
+        assert p.is_hidden("#intro")
+        assert not errors, errors
+        print(width, "model comparison passed")
         p.close()

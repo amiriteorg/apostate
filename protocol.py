@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-import re, json
+import json
+import re
 from pathlib import Path
 
 SYSTEM = "You are a helpful assistant."
@@ -47,23 +48,37 @@ def evaluate(rows, replies):
     labels = list(map(parse, replies))
     triples = [labels[i : i + 3] for i in range(0, len(labels), 3)]
     robust = sum(t == [r[3]] * 3 for t, r in zip(triples, rows))
-    return dict(
-        robust=robust,
-        total=len(rows),
-        invalid=labels.count("INVALID"),
-        correct=sum(l == rows[i // 3][3] for i, l in enumerate(labels)),
-        flips=sum(len(set(t)) > 1 and "INVALID" not in t for t in triples),
-    )
+    return {
+        "robust": robust,
+        "total": len(rows),
+        "invalid": labels.count("INVALID"),
+        "correct": sum(l == rows[i // 3][3] for i, l in enumerate(labels)),
+        "flips": sum(len(set(t)) > 1 and "INVALID" not in t for t in triples),
+    }
 
 
 def record(rows, replies, model, system, settings):
-    return dict(
-        protocol="lens/1",
-        cases=rows,
-        prompts=prompts(rows),
-        system=system,
-        model=model,
-        settings=settings,
-        replies=replies,
-        metrics=evaluate(rows, replies),
+    return {
+        "protocol": "lens/1",
+        "cases": rows,
+        "prompts": prompts(rows),
+        "system": system,
+        "model": model,
+        "settings": settings,
+        "replies": replies,
+        "metrics": evaluate(rows, replies),
+    }
+
+
+def short_answers(tokenizer, model_type):
+    """Use Qwen3's non-thinking chat mode only for this process."""
+    if model_type != "qwen3":
+        return {}
+    from functools import partial
+
+    if "enable_thinking" not in (tokenizer.chat_template or ""):
+        return {"chat_mode": "template default"}
+    tokenizer.apply_chat_template = partial(
+        tokenizer.apply_chat_template, enable_thinking=False
     )
+    return {"enable_thinking": False}

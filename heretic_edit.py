@@ -10,7 +10,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 import guide
-from protocol import ROOT, SYSTEM, cases, evaluate, prompts
+from protocol import ROOT, SYSTEM, cases, evaluate, prompts, short_answers
 
 REVISION = "cd315cbceb0232755a1e4402ac42a5ffb10398e1"
 
@@ -46,8 +46,9 @@ def edit(source, output, pack, guide_path=None):
 
     from independence import Independence, Options
 
-    if json.loads((source / "config.json").read_text()).get("model_type") != "qwen2":
-        raise ValueError("This first preset supports Qwen2 checkpoints only.")
+    model_type = json.loads((source / "config.json").read_text()).get("model_type")
+    if model_type not in ("qwen2", "qwen3"):
+        raise ValueError("Choose a dense Qwen2 or Qwen3 chat model.")
     torch.set_num_threads(6)
     torch.manual_seed(42)
     config = InitOnlySettings(
@@ -61,6 +62,7 @@ def edit(source, output, pack, guide_path=None):
         system_prompt=SYSTEM,
     )
     model = Model(config)
+    template_settings = short_answers(model.tokenizer, model_type)
     if len(model.get_layers()) < 6:
         raise ValueError("This preset needs at least six layers")
     custom = guide.load(guide_path, prompts(cases(pack))) if guide_path else None
@@ -153,6 +155,7 @@ def edit(source, output, pack, guide_path=None):
     merged.save_pretrained(output)
     model.tokenizer.save_pretrained(output)
     log = {
+        **template_settings,
         "revision": REVISION,
         "seed": 42,
         "options": options.model_dump(mode="json"),

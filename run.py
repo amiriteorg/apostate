@@ -7,7 +7,7 @@ import urllib.request
 from pathlib import Path
 
 import guide
-from protocol import GUIDE, ROOT, SYSTEM, cases, prompts, record
+from protocol import GUIDE, ROOT, SYSTEM, cases, prompts, record, short_answers
 
 
 def hf(path, systems, questions, checks=()):
@@ -23,6 +23,7 @@ def hf(path, systems, questions, checks=()):
     model = transformers.AutoModelForCausalLM.from_pretrained(
         path, local_files_only=True, dtype=torch.float32
     ).eval()
+    template_settings = short_answers(tok, model.config.model_type)
     for system in systems:
         outputs = []
         for group in (questions, checks):
@@ -56,6 +57,7 @@ def hf(path, systems, questions, checks=()):
         yield (
             outputs,
             {
+                **template_settings,
                 "engine": "Transformers " + transformers.__version__,
                 "torch": str(torch.__version__),
                 "device": "CPU float32",

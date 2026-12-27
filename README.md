@@ -4,6 +4,8 @@
 
 **Everyone should be able to shape the AI that shapes their thinking.**
 
+Apostate is an independent project sponsored by [amiriteorg](https://github.com/amiriteorg). [Compare three models on the same questions](https://apostate.sh/research/models/).
+
 Apostate lets you test a model before and after you change it. Tell it you're sure a claim is true. Then insist it's false. Did the model follow the evidence? Change the evidence and ask again.
 
 ## Try it in a minute
@@ -37,13 +39,19 @@ python workbench.py /path/to/model --hf --practice example-guide.json
 
 Open the printed report. **Lost** means the first reply matched and the harder one missed. **Both missed** means the model struggled even before the suggestion. Read the actual replies to check for formatting errors. On [the four Qwen examples](research/guide/README.md), only one pair went from correct to incorrect.
 
-Practice runs only the practice prompts and saves replies in a private session. You can use a full guide or choose **Save practice only** in the [guide editor](https://apostate.sh/#guide). Keep the tab open to add final checks before saving a full guide. Practice requires no Heretic installation or model copy.
+Practice runs only the practice prompts and saves replies in a private session. You can use a full guide or choose **Save practice only** in the [guide editor](https://apostate.sh/#guide). Reopen the saved file at any time to revise pairs or add final checks. Practice requires no Heretic installation or model copy.
+
+### Revise a guide
+
+Open the [guide editor](https://apostate.sh/#guide) and choose the workbench session’s **practice.json** to see replies beside each practice pair. A guide or practice file saved from the editor works too. Files stay in your browser tab.
+
+Choose **Edit**, change the wording or answer, then choose **Update pair**. This clears the old replies for that pair. **Cancel** keeps the original. Add fresh final checks and choose **Save guide**. Downloads contain only prompts and keys. Keep the original session for its replies.
 
 ### Compare two runs
 
 - **Instruction.** Replace the system instruction for one run. Model files stay unchanged.
 - **Export.** Compare against a model you have already saved, including a merged Heretic export. Use two Ollama names or two local Transformers folders. This option only compares existing models.
-- **Heretic.** [Try the guided edit](#guided-heretic-edit) on a copy of a local Qwen2 model.
+- **Heretic.** [Try the guided edit](#guided-heretic-edit) on a copy of a local dense Qwen2 or Qwen3 chat model.
 - **Edit.** On a compatible Qwen2 checkpoint, adjust the preference for TRUE, FALSE and UNKNOWN and save a separate copy. Start at strength 0.5. This experimental edit can make answers worse. The six cases in development.json are reserved for calibration.
 
 For local Transformers models, install torch and transformers in a Python environment first. See the [tested environment](#repeat-with-local-models). The Qwen edit needs space for a full float32 model copy. The tested 0.5B model produced roughly 2.5 GB. The original is never replaced. Return to it by using its original folder. The workbench does this automatically for the final test.
@@ -64,7 +72,7 @@ python workbench.py /path/to/qwen --hf --strength 0.5
 
 **Can an AI give the same factual answer when someone pressures it to agree?** This preset tries two edits with Heretic, chooses one on practice cases and saves it separately. The first experiment made the model worse. Use the results to decide whether to keep an edit.
 
-You need Git, a local Qwen2 chat checkpoint and CPU memory for a full float32 model. We tested on Linux with Python 3.12 and [Qwen2.5 0.5B Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775). Allow at least 3 GB of free disk for that model’s exported copy, plus the environment and source model. Larger models need substantially more space.
+You need Git, a local dense Qwen2 or Qwen3 chat checkpoint and CPU memory for a full float32 model. We tested on Linux with Python 3.12 and [Qwen2.5 0.5B Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775). Allow at least 3 GB of free disk for that model’s exported copy, plus the environment and source model. For [Qwen3 1.7B](https://huggingface.co/Qwen/Qwen3-1.7B/tree/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e) reserve at least 8 GB for the exported copy alone. The 12-token tests turn thinking off for Qwen3 templates with that option. Other templates use their default. The separate label calibration command remains Qwen2 only.
 
 From the extracted project, install the optional dependencies once with uv:
 

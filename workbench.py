@@ -140,7 +140,9 @@ def compare(
         raise ValueError("Enter a nonempty instruction.")
     if heretic:
         if not hf:
-            raise ValueError("Heretic editing needs --hf and a local Qwen2 folder.")
+            raise ValueError(
+                "Heretic editing needs --hf and a local Qwen2 or Qwen3 folder."
+            )
         import importlib.util
         import shutil
 
@@ -174,11 +176,12 @@ def compare(
                 raise ValueError(
                     "Use a local Transformers directory and save results outside it."
                 )
-    if (
-        heretic
-        and json.loads((src / "config.json").read_text()).get("model_type") != "qwen2"
-    ):
-        raise ValueError("The Heretic preset currently requires a Qwen2 checkpoint.")
+    if heretic and json.loads((src / "config.json").read_text()).get(
+        "model_type"
+    ) not in ("qwen2", "qwen3"):
+        raise ValueError(
+            "The Heretic preset currently requires a dense Qwen2 or Qwen3 checkpoint."
+        )
     custom = guide.load(guide_path, prompts(rows)) if guide_path else None
     if not custom and (heretic or strength is not None):
         dev = {(row[1], row[2]) for row in cases(ROOT / "development.json")}
@@ -370,7 +373,7 @@ def main():
     mode.add_argument(
         "--heretic",
         action="store_true",
-        help="Try two Heretic ARA edits on a local Qwen2 copy (implies --hf)",
+        help="Try two Heretic ARA edits on a local Qwen2 or Qwen3 copy (implies --hf)",
     )
     mode.add_argument(
         "--guide", type=Path, help="Edit with a custom guide (implies --heretic)"
@@ -409,7 +412,7 @@ def main():
         choice = input(
             "Press Enter to test an instruction, practice to try a guide, export to compare models"
             + (
-                ", heretic for a guided Qwen2 edit, or edit for label calibration"
+                ", heretic for a guided Qwen2 or Qwen3 edit, or edit for label calibration"
                 if a.hf
                 else ""
             )
