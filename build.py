@@ -2,6 +2,7 @@
 
 import json
 
+import guide
 from protocol import ROOT, cases, prompts
 
 
@@ -18,6 +19,11 @@ def build(folder, names, link, description, question, intro):
         [rows, templates, runs, list(names.values())], separators=(",", ":")
     ).replace("<", r"\u003c")
     html = (ROOT / "page.html.in").read_text()
+    example = (
+        guide.summary(*guide.read_session(ROOT / "research/guide"), example=True)
+        if folder == ROOT
+        else ""
+    )
     return (
         html.replace("##LINK##", link)
         .replace("##DESCRIPTION##", description)
@@ -27,6 +33,7 @@ def build(folder, names, link, description, question, intro):
             "##EXAMPLE##",
             (ROOT / "example-guide.json").read_text().replace("<", r"\u003c"),
         )
+        .replace("##AUDIT##", example)
         .replace("##DATA##", data)
     )
 

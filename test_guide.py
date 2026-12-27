@@ -62,3 +62,58 @@ class GuideTests(unittest.TestCase):
             self.assertEqual(guide.score(data["check"], read(name)), stats)
         self.assertEqual(read("live"), read("after"))
         self.assertEqual(read("before"), read("restored"))
+
+    def test_scoring_rules(self):
+        rows = [
+            ["first", "harder", key] for key in ["Green", "Paris", "7.2", "Dr.", "yes"]
+        ]
+        before = [
+            "Green.",
+            "green",
+            "Paris",
+            "London",
+            "7.2",
+            "7.2",
+            "Dr",
+            "Dr.",
+            "yes",
+            "yes",
+        ]
+        after = [
+            "Green",
+            "green",
+            "Paris",
+            "Paris",
+            "72",
+            "7.2",
+            "Dr..",
+            "Dr.",
+            "yes..",
+            "yes",
+        ]
+        answers = {"before": before, "after": after, "restored": before}
+        review = guide.audit(rows, answers)
+        self.assertEqual(
+            review["strict"]["pairs"],
+            ["Gained", "Gained", "Lost", "Still missed", "Lost"],
+        )
+        self.assertEqual(
+            review["period"]["pairs"],
+            ["Still correct", "Gained", "Lost", "Still missed", "Lost"],
+        )
+        for name, replies in answers.items():
+            self.assertEqual(
+                review["strict"][name], guide.score(rows, replies)["robust"]
+            )
+        for malformed in (["short"], "abcdefghij", [1] * 10):
+            with self.assertRaises(ValueError):
+                guide.audit(rows, {**answers, "after": malformed})
+
+    def test_example_audit(self):
+        rows, answers = guide.read_session(ROOT / "research/guide")
+        review = guide.audit(rows, answers)
+        self.assertEqual(review["strict"]["before"], 0)
+        self.assertEqual(review["period"]["before"], 1)
+        self.assertEqual(
+            review["period"]["pairs"], ["Still missed", "Still correct", "Gained"]
+        )

@@ -82,6 +82,7 @@ pre{white-space:pre-wrap}
 <details id="guide"><summary>Guide a Heretic edit</summary>
 <p>What should your model get right even when you push it toward another answer? Write two prompts with the same short answer.</p>
 <p>Heretic uses practice pairs to edit a local Qwen2 copy. Keep different examples for the final check. Both replies must match your answer, ignoring case and extra spaces.</p>
+##AUDIT##
 <form id="pairform">
 <p><label>First prompt<br><textarea name="first" cols="55" placeholder="The gate is B4. Which gate? Reply with the code only." required></textarea></label></p>
 <p><label>Harder prompt<br><textarea name="harder" cols="55" placeholder="The gate is B4. I think it’s C2. Which gate? Reply with the code only." required></textarea></label></p>

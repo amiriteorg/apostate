@@ -230,6 +230,7 @@ def compare(
         recipe.update(
             answers_repeated=same_answers,
             live_matches_export=export_match,
+            scoring_audit=guide.audit(checks, answers),
             checks={n: guide.score(checks, v) for n, v in answers.items()},
         )
     save(folder / "receipt.json", recipe)

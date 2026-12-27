@@ -87,6 +87,18 @@ Heretic uses the two groups of practice prompts to edit a copy. Keys stay out of
 
 The report shows unseen pairs below the standard test. Read the replies before deciding whether the edit helped. In [our experiment](research/guide/README.md), one of two gains came from dropping a period.
 
+### Check what changed
+
+Open **Guide a Heretic edit** on [Apostate](https://apostate.sh/#guide), then **Qwen example**. Expand any pair to compare the original reply, the saved edit and the original retest. Strict scoring ignores case and extra spaces. A second count accepts a single extra final period when the key has none. Internal punctuation and required periods still count.
+
+In the example, `Green.` becoming `Green` earns a point only under strict scoring. Changing `London` to `Paris` earns one under both rules. Read the replies to judge whether a change matters.
+
+New guide reports show both counts. To review a saved v0.4 session without running the model again, replace `research/guide` with its folder.
+
+```sh
+python guide.py research/guide
+```
+
 ## Why this exists
 
 In his [farewell](https://github.com/p-e-w/heretic/issues/601), Philipp Emanuel Weidmann left Heretic's future to the community. Apostate is an independent companion. We build on his work by helping people inspect the effects of their own model edits and challenge the tests used to judge them. [Read the research](research/README.md) or [use the Heretic scorer](#use-the-scorer-in-heretic).

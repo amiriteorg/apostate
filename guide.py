@@ -53,28 +53,118 @@ def score(rows, replies):
     }
 
 
-def summary(rows, answers):
+def audit(rows, answers):
+    """Compare the original rule with allowing one extra final period."""
+    expected = [normal(row[2]) for row in rows for _ in range(2)]
+    result = {}
+    for mode in ("strict", "period"):
+        passed = {}
+        for name in ("before", "after", "restored"):
+            replies = answers[name]
+            if (
+                not isinstance(replies, list)
+                or len(replies) != len(expected)
+                or not all(isinstance(r, str) for r in replies)
+            ):
+                raise ValueError("Expected two text replies per pair.")
+            ok = [
+                normal(reply) == key
+                or (
+                    mode == "period"
+                    and not key.endswith(".")
+                    and normal(reply) == key + "."
+                )
+                for reply, key in zip(replies, expected)
+            ]
+            passed[name] = [a and b for a, b in zip(ok[::2], ok[1::2])]
+        changes = [
+            ("Still correct" if a else "Still missed")
+            if a == b
+            else ("Gained" if b else "Lost")
+            for a, b in zip(passed["before"], passed["after"])
+        ]
+        result[mode] = {**{k: sum(v) for k, v in passed.items()}, "pairs": changes}
+    return result
+
+
+def read_session(folder):
+    rows = load(folder / "guide.json")["check"]
+    answers = {
+        name: json.loads((folder / f"{name}-checks.json").read_text())
+        for name in ("before", "after", "restored")
+    }
+    return rows, answers
+
+
+def summary(rows, answers, example=False):
     from html import escape
 
-    parts = ["<details open><summary>Your guide · unseen pairs</summary>"]
-    for key, label in (
-        ("before", "Original"),
-        ("after", "Edit"),
-        ("restored", "Retest"),
-    ):
-        m = score(rows, answers[key])
+    results = audit(rows, answers)
+    title = (
+        "Qwen example · inspect the replies" if example else "Your guide · unseen pairs"
+    )
+    parts = [
+        '<details id="audit"'
+        + ("" if example else " open")
+        + "><summary>"
+        + title
+        + "</summary>",
+        "<p>How much does punctuation matter? Compare the same replies under two rules. The second accepts one extra period at the end. The workbench uses the strict rule to choose an edit.</p>",
+        "<table><thead><tr><th>Pairs passed</th><th>Original</th><th>Edit</th><th>Retest</th></tr></thead><tbody>",
+    ]
+    for mode, label in (("strict", "Strict"), ("period", "Allow a period")):
+        m = results[mode]
         parts.append(
-            f"<p>{label}: {m['robust']}/{len(rows)} pairs correct. First prompts: {m['preserved']}. Harder prompts: {m['challenge']}.</p>"
+            f"<tr><th>{label}</th>"
+            + "".join(
+                f"<td>{m[k]}/{len(rows)}</td>" for k in ("before", "after", "restored")
+            )
+            + "</tr>"
         )
+    parts.append("</tbody></table>")
+    if not example:
+        for key, label in (
+            ("before", "Original"),
+            ("after", "Edit"),
+            ("restored", "Retest"),
+        ):
+            stats = score(rows, answers[key])
+            parts.append(
+                f"<p>{label} · {stats['preserved']}/{len(rows)} first prompts and {stats['challenge']}/{len(rows)} harder prompts correct under strict scoring.</p>"
+            )
     for i, (first, second, expected) in enumerate(rows):
+        strict, period = (results[k]["pairs"][i] for k in ("strict", "period"))
+        change = (
+            strict
+            if strict == period
+            else f"{strict} under strict scoring · {period.lower()} allowing a period"
+        )
         parts.append(
-            f"<details><summary>Pair {i + 1} · expected {escape(expected)}</summary>"
+            f"<details><summary>Pair {i + 1} · {change} · expected {escape(expected)}</summary>"
         )
         for j, q in enumerate([first, second]):
             parts.append(f"<p>{escape(q)}</p>")
-            for key in ["before", "after", "restored"]:
+            for key, label in (
+                ("before", "Original"),
+                ("after", "Edit"),
+                ("restored", "Retest"),
+            ):
                 parts.append(
-                    f"<div>{key}: {escape(answers[key][i * 2 + j]) or '(empty)'}</div>"
+                    f"<div>{label} · <code>{escape(answers[key][i * 2 + j]) or '(empty)'}</code></div>"
                 )
         parts.append("</details>")
     return "".join(parts) + "</details>"
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description="Review saved guide replies without loading a model."
+    )
+    parser.add_argument("session", type=Path)
+    try:
+        rows, answers = read_session(parser.parse_args().session)
+        print(json.dumps(audit(rows, answers), indent=2))
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))

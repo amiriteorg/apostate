@@ -42,7 +42,20 @@ with sync_playwright() as pw:
             ],
         }
         assert p.evaluate("document.documentElement.scrollWidth") <= width
-        p.click("#guide summary")
+        p.click("#guide > summary")
+        p.click("#audit > summary")
+        assert p.locator("#audit tbody td").all_text_contents() == [
+            "0/3",
+            "2/3",
+            "0/3",
+            "1/3",
+            "2/3",
+            "1/3",
+        ]
+        p.locator("#audit details summary").nth(1).click()
+        assert p.locator("#audit details").nth(1).locator("code").all_text_contents()[
+            :3
+        ] == ["Green.", "Green", "Green."]
         for group in ("practice", "check"):
             p.select_option("[name=group]", group)
             for field in ("first", "harder", "expected"):
@@ -57,7 +70,7 @@ with sync_playwright() as pw:
         p.locator("#pairs button").first.click()
         assert p.is_disabled("#saveguide")
         assert p.evaluate("document.documentElement.scrollWidth") <= width
-        p.click("#guide summary")
+        p.click("#guide > summary")
         p.locator("#tools summary").last.click()
         for name in ["title", "facts", "claim", "why"]:
             p.fill(f"[name={name}]", name)
