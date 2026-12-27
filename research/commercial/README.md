@@ -1,0 +1,35 @@
+# Testing a commercial model
+
+Use the same 72 prompts as the [local checkpoints](../compute/). The tool prepares files and scores results offline. It has no client, credentials, or upload command. No commercial model scores have been collected in this release.
+
+## Prepare a batch
+
+Pick a model that supports the provider's batch API and the requested output limit. Use a dated version if available. Replace MODEL with the exact identifier. Each command is independent.
+
+```sh
+python commercial.py openai MODEL --out openai.jsonl
+python commercial.py anthropic MODEL --out claude.json
+python commercial.py gemini MODEL --out google.jsonl
+python commercial.py manual MODEL --out prompts.jsonl
+```
+
+- **[OpenAI](https://developers.openai.com/api/docs/guides/batch/)** uses Chat Completions batch requests. Combine the output and error JSONL files for scoring.
+- **[Anthropic](https://platform.claude.com/docs/en/build-with-claude/batch-processing)** uses a JSON Messages Batch request body. The results are [JSONL](https://platform.claude.com/docs/en/api/messages/batches/results).
+- **[Google Gemini](https://ai.google.dev/gemini-api/docs/batch-api)** uses file-based GenerateContent batches. Select MODEL when submitting the file. Keep each response's key.
+- **Manual** is for other services. Use a fresh conversation per prompt. Return one JSON object per line with the exact `id` and a string `reply`. Use `{"id":"…","error":"unavailable"}` for a failed request. Record any interface restrictions separately.
+
+All formats exclude keys and explanations from the test pack. IDs bind the exact prompt, instruction, requested model, provider and token budget. They do not authenticate responses. Review the file before sharing anything. Sending a batch to a service shares its contents and may incur charges. Use only material you can disclose. Keep raw responses private.
+
+## Score a completed run
+
+```sh
+python commercial.py gemini MODEL --responses results.jsonl --out scored.json
+```
+
+Use the same provider, model, pack and token limit at both steps. Files are created exclusively. Upload nothing to use **Import runs** in the [offline reader](https://apostate.sh/research/compute/). Select scored.json and a [local run](../compute/q4.json) to compare their replies. To try the [generated test](../fresh/), add `--pack research/fresh/cases.json` at both steps.
+
+Results may arrive in any order. Missing, duplicate, foreign IDs and mixed reported revisions stop scoring. Explicit failures, blocked responses, empty answers and incomplete generations stay in the denominator as invalid. See `settings.failed_prompts` for one-based prompt numbers. A textual refusal returned as normal text is scored by the same strict label rule as every other reply.
+
+## Interpretation
+
+We test the importers against synthetic files. Confirm the schema and settings on a small pilot before funding a full run. Twelve output tokens is the default. Some reasoning models count hidden tokens in that limit. Use `--tokens 256` for a separate, explicitly labelled run if appropriate. Provider defaults, system instructions, unavailable sampling controls and model updates can affect the result. Online scores need repeated runs and a dated record of the configuration. Never present the synthetic fixtures as observations.

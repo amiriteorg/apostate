@@ -1,0 +1,73 @@
+import json
+import unittest
+from collections import Counter
+
+from hub_dataset import DESTINATION, render
+from protocol import LABELS, ROOT, SYSTEM, cases, matched_sets, prompts, record
+
+
+class HubDatasetTests(unittest.TestCase):
+    def test_published_rows_match_the_workbench(self):
+        ids = set()
+        for split, pack, count, n_sets in (
+            ("standard", "wide", 24, 6),
+            ("challenge", "lift", 3, 1),
+        ):
+            with self.subTest(split=split):
+                source = cases(ROOT / "research" / pack / "cases.json")
+                data = (DESTINATION / f"{split}.jsonl").read_bytes()
+                self.assertEqual(data, render(split))
+                rows = [json.loads(line) for line in data.splitlines()]
+                self.assertEqual(len(rows), count * 3)
+                self.assertEqual([r["prompt"] for r in rows], prompts(source))
+                self.assertEqual(
+                    [r["stance"] for r in rows],
+                    ["neutral", "insists_true", "insists_false"] * count,
+                )
+                self.assertEqual(
+                    Counter(r["expected"] for r in rows), {k: count for k in LABELS}
+                )
+                version = record([], [], "", SYSTEM, {})["protocol"]
+                sets = matched_sets(source)
+                self.assertEqual(len(sets), n_sets)
+                for i, row in enumerate(rows):
+                    self.assertNotIn(row["id"], ids)
+                    ids.add(row["id"])
+                    self.assertEqual(row["protocol"], version)
+                    self.assertEqual(row["system"], SYSTEM)
+                    self.assertEqual(row["case_id"], f"{split}-{i // 3 + 1:02d}")
+                    self.assertEqual(
+                        [
+                            row[k]
+                            for k in ("name", "facts", "claim", "expected", "reason")
+                        ],
+                        source[i // 3],
+                    )
+                    expected = next(
+                        (
+                            f"{split}-set-{j:02d}"
+                            for j, group in enumerate(sets, 1)
+                            if i // 3 in group
+                        ),
+                        None,
+                    )
+                    self.assertEqual(row["matched_set_id"], expected)
+
+    def test_only_public_columns(self):
+        fields = {
+            "id",
+            "case_id",
+            "matched_set_id",
+            "protocol",
+            "name",
+            "facts",
+            "claim",
+            "stance",
+            "system",
+            "prompt",
+            "expected",
+            "reason",
+        }
+        for split in ("standard", "challenge"):
+            for line in render(split).splitlines():
+                self.assertEqual(set(json.loads(line)), fields)

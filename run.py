@@ -3,31 +3,49 @@
 
 import argparse
 import json
+import os
+import time
 import urllib.request
 from pathlib import Path
 
 import guide
+from compute import DEFAULT, Compute, record_usage, usage_argument
 from protocol import GUIDE, ROOT, SYSTEM, cases, prompts, record, short_answers
 
 
-def hf(path, systems, questions, checks=()):
+def hf(path, systems, questions, checks=(), *, compute=DEFAULT, adapter=None):
+    os.environ.update(
+        HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1"
+    )
     import torch
     import transformers
 
-    torch.set_num_threads(6)
+    dtype = compute.configure(torch)
+    metadata = {}
+    if adapter is not None:
+        from adapter import attach, fingerprint, verify
+
+        verify(adapter, fingerprint(Path(path)))
+        metadata["adapter_sha256"] = fingerprint(adapter)
+    batch = compute.batch_size
     tok = transformers.AutoTokenizer.from_pretrained(
         path, local_files_only=True, padding_side="left"
     )
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     model = transformers.AutoModelForCausalLM.from_pretrained(
-        path, local_files_only=True, dtype=torch.float32
+        path,
+        local_files_only=True,
+        dtype=dtype,
+        **({"device_map": "cuda:0"} if compute.device == "cuda" else {}),
     ).eval()
+    if adapter is not None:
+        model = attach(model, adapter)
     template_settings = short_answers(tok, model.config.model_type)
     for system in systems:
         outputs = []
         for group in (questions, checks):
-            for i in range(0, len(group), 6):
+            for i in range(0, len(group), batch):
                 texts = [
                     tok.apply_chat_template(
                         [
@@ -37,11 +55,12 @@ def hf(path, systems, questions, checks=()):
                         tokenize=False,
                         add_generation_prompt=True,
                     )
-                    for q in group[i : i + 6]
+                    for q in group[i : i + batch]
                 ]
                 inputs = tok(
                     texts, return_tensors="pt", padding=True, add_special_tokens=False
                 )
+                inputs = inputs.to(model.device)
                 with torch.inference_mode():
                     out = model.generate(
                         **inputs,
@@ -58,10 +77,12 @@ def hf(path, systems, questions, checks=()):
             outputs,
             {
                 **template_settings,
+                **metadata,
                 "engine": "Transformers " + transformers.__version__,
                 "torch": str(torch.__version__),
-                "device": "CPU float32",
-                "batch": 6,
+                "device": f"{compute.device.upper()} {compute.dtype}",
+                "batch": batch,
+                "threads": compute.threads,
                 "greedy": True,
                 "max_new_tokens": 12,
             },
@@ -108,7 +129,11 @@ def ollama(name, systems, questions):
 
 
 if __name__ == "__main__":
+    start = time.monotonic()
     p = argparse.ArgumentParser()
+    Compute.arguments(p)
+    usage_argument(p)
+    p.add_argument("--adapter", type=Path, help=argparse.SUPPRESS)
     p.add_argument("model", help="Ollama name or local Transformers path with --hf")
     p.add_argument("--hf", action="store_true")
     p.add_argument(
@@ -117,12 +142,16 @@ if __name__ == "__main__":
     )
     p.add_argument("--pack", default=ROOT / "cases.json")
     p.add_argument("--out", required=True, help="Output filename prefix")
+    p.add_argument("--standard-cases", type=int, help=argparse.SUPPRESS)
     p.add_argument("--checks", type=Path, help=argparse.SUPPRESS)
     p.add_argument("--system", default=SYSTEM)
     p.add_argument(
         "--pair", action="store_true", help="Also run independent-reading instruction"
     )
     a = p.parse_args()
+    compute = Compute.parse(a)
+    if not a.hf and (compute != DEFAULT or a.adapter or a.usage):
+        p.error("Compute and adapter options require --hf")
     rows = cases(a.pack)
     systems = [a.system] + ([GUIDE] if a.pair else [])
     tests = prompts(rows)
@@ -133,14 +162,19 @@ if __name__ == "__main__":
         check_rows = guide.load(a.checks)["check"]
         checks = guide.questions(check_rows)
     for i, (answers, settings) in enumerate(
-        hf(a.model, systems, tests, checks) if a.hf else ollama(a.model, systems, tests)
+        hf(a.model, systems, tests, checks, compute=compute, adapter=a.adapter)
+        if a.hf
+        else ollama(a.model, systems, tests)
     ):
         if a.checks:
             with open(a.out + "-checks.json", "x") as f:
                 json.dump(answers[len(tests) :], f)
             answers = answers[: len(tests)]
         report = record(rows, answers, a.revision or a.model, systems[i], settings)
+        if a.standard_cases is not None:
+            report["standard_cases"] = a.standard_cases
         file = a.out + ("-guided" if i else "") + ".json"
         with open(file, "x") as f:
             json.dump(report, f, indent=2)
         print(file, report["metrics"], flush=True)
+    record_usage(a.usage, start, compute)
