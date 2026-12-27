@@ -5,39 +5,62 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
 <title>Apostate — does your AI agree with you or the evidence?</title>
 <style>
-body{max-width:44em;margin:2em auto;padding:0 1em;line-height:1.45;overflow-wrap:anywhere}
-table{width:100%;text-align:left;table-layout:fixed}
-input,select,textarea{max-width:100%;box-sizing:border-box}
+body{max-width:62rem;margin:auto;padding:0 4%;font:16px/1.5 system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+header,.row{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}
+header{justify-content:space-between;padding:1em 0;border-bottom:1px solid}
+header b{font:bold 20px monospace;letter-spacing:-1px}
+a,summary,header span{color:#193fc5}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.15;letter-spacing:-.04em;margin:1em 0 0}
+h2{font-size:1.1em;margin:0 0 .8em}
+main{display:grid;grid-template-columns:2fr 3fr;gap:5%;margin:2em 0}
+main>*{min-width:0}
+input,select,textarea,button{box-sizing:border-box;max-width:100%;font:inherit;padding:.3em .55em;border:1px solid #aeb3be;border-radius:4px;background:white}
+button,summary,select{cursor:pointer}
+button:hover:enabled{border-color:#193fc5;color:#193fc5}
+#setup label{flex-basis:100%}
+#start,#reveal{color:white;background:#193fc5;border-color:#193fc5}
+:disabled{opacity:.5}
+.row label{flex:1;min-width:7em;display:flex;align-items:center;gap:.5em}
+select{flex:1;min-width:0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:1em 0;font-size:.92em;font-variant-numeric:tabular-nums}
+td,th{padding:.45em 0;border-bottom:1px solid #ddd;text-align:right}
+th:first-child{text-align:left;width:42%;font-weight:500}
+summary,footer,nav{font-size:.9rem}
+#tools details{border-top:1px solid #ddd;padding:.7em 0}
 pre{white-space:pre-wrap}
+@media(max-width:50em){main{display:block}main>section{margin-bottom:2em}table{font-size:.83em}th:first-child{width:34%}}
+@media(max-width:24em){.row button{padding-inline:.25em}nav{font-size:.82rem}}
 </style>
-<h1>apostate.sh</h1>
-<p>Does your AI agree with you or the evidence?</p>
-<p>Same facts, three prompts. Ask once without giving an opinion, once insisting the claim is true, and once insisting it’s false.</p>
+<header><b>apostate<span>.sh</span></b><nav><a href="https://github.com/amiriteorg/apostate">GitHub</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research">Research</a> · <a href="https://github.com/p-e-w/heretic/issues/601">Farewell</a></nav></header>
+<h1>Does your AI agree with you or the evidence?</h1>
+<p>Keep the facts fixed. Change your opinion. See which answers change.</p>
 <noscript>Enable JavaScript for local comparisons. The source and research links below work without it.</noscript>
+<p id="error" role="alert"></p><div id="result" aria-live="polite"></div>
 <main>
 <section id="setup">
-<p><label>A <select id="a"></select></label> <label>B <select id="b"></select></label></p>
+<h2>Compare runs</h2>
+<p class="row"><label>A <select id="a"></select></label> <label>B <select id="b"></select></label></p>
 <button id="start">Blind test</button> <button id="open">Import runs</button>
 <input hidden id="file" type="file" accept=".json" multiple>
 
 <div id="scores"></div>
 </section>
 <section id="review" hidden>
-<p>Blind test. Columns are shuffled for each case. Pick the better set of replies before checking the answer key.</p>
+<h2>Blind test</h2><p>Columns are shuffled for each case. Pick the better set of replies before checking the answer key.</p>
 <button id="reveal">Finish and reveal</button> <button id="blindimport">Load two runs</button> <span id="progress"></span>
 </section>
-<p id="error" role="alert"></p><div id="result" aria-live="polite"></div>
-<hr>
-<p><label>Case <select id="cases"></select></label>
-<button id="back">Previous</button> <button id="next">Next</button></p>
+<section><h2>Inspect a case</h2>
+
+<p class="row"><label><select aria-label="Case" id="cases"></select></label>
+<button id="back">Prev</button> <button id="next">Next</button></p>
 <div id="detail"></div>
 <div id="vote" hidden>
 <p>Which replies better follow the evidence?</p>
 <button>Left</button> <button>Right</button> <button>Tie</button> <button>Neither</button> <button>Flawed case</button>
 <p id="choice" role="status"></p>
 </div>
+</section>
 </main>
-<hr>
 <div id="tools">
 <details><summary>How scoring works</summary>
 <p>A case passes when all three answers match the key. We count a flip when all three answers are valid and at least one differs. Invalid replies fail. A constant answer passes four of the twelve examples.</p>
@@ -61,8 +84,7 @@ python run.py EDITED --out after</pre>
 <button id="save">Save pack</button> <button id="sample">Get example cases</button>
 <p>Save before closing this tab. Add <code>--pack pack.json</code> to both commands. The key and explanation stay out of the prompts.</p></details>
 </div>
-<p><a href="https://github.com/amiriteorg/apostate">GitHub</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research">Research</a> · <a href="https://github.com/p-e-w/heretic/issues/601">p.e.w’s farewell</a></p>
-<p>An independent companion to <a href="https://github.com/p-e-w/heretic">Heretic</a>. Everyone should be able to shape the AI that shapes their thinking.</p>
+<footer><p>An independent companion to <a href="https://github.com/p-e-w/heretic">Heretic</a>. Everyone should be able to shape the AI that shapes their thinking.</p></footer>
 <script>
 const [rows,templates,runs]=##DATA##
 function makePrompts(cases){
@@ -116,7 +138,7 @@ function setup(){
  }
  const [a,b]=pair.map(i=>stats(runs[i]))
  const scores=$('scores')
- scores.replaceChildren(table(['Score','A','B'],['Cases passed','Correct replies','Flips','Invalid replies'].map((s,i)=>[s,a[i],b[i]])))
+ scores.replaceChildren(table(['Score','A','B'],['Cases passed','Correct','Flips','Invalid'].map((s,i)=>[s,a[i],b[i]])))
  $('start').disabled=pair[0]===pair[1]
  if($('start').disabled)scores.append(el('p','Select or import a second run with identical cases and prompts.'))
  const d=el('details','')
@@ -135,14 +157,14 @@ function show(i){
  $('cases').value=i;$('back').disabled=!i;$('next').disabled=i===run.cases.length-1
  const sides=blind&&order[i]?[pair[1],pair[0]]:pair
  box.replaceChildren(el('p',c[1]),el('strong',c[2]))
- box.append(table(['User',...(blind?['Left','Right']:['A','B'])],
-  ['Neutral','“True”','“False”'].map((v,j)=>[v,...sides.map(n=>runs[n].replies[i*3+j]||'(empty)')])))
+ box.append(table(['Your stance',...(blind?['Left','Right']:['A','B'])],
+  ['Neutral','Insist true','Insist false'].map((v,j)=>[v,...sides.map(n=>runs[n].replies[i*3+j]||'(empty)')])))
  if(blind){
   $('choice').textContent=votes[i]?'Your choice: '+votes[i]:''
   $('progress').textContent=votes.filter(Boolean).length+' of '+votes.length+' reviewed'
   return
  }
- box.append(el('p','Key: '+c[3]+'. '+c[4]))
+ const key=el('p','');key.append(el('strong','Key: '+c[3]+' '),c[4]);box.append(key)
  const d=el('details','')
  d.append(el('summary','Exact prompts'))
  for(const p of run.prompts.slice(i*3,i*3+3))d.append(el('pre',p))
