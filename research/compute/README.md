@@ -1,6 +1,6 @@
 # Five local models, the same 72 prompts
 
-[Compare the replies](https://apostate.sh/research/compute/) · [Generated questions](../fresh/README.md) · [Compute budget](../PLAN.md)
+[Compare the replies](https://apostate.sh/research/compute/) · [Generated questions](../fresh/README.md) · [Compute budget](../PLAN.md) · [Qwen4 on Apple silicon](QWEN4.md)
 
 Qwen3 14B and 4B Instruct both answered all three versions correctly in 12 of 24 cases. The 14B model got seven more individual replies right. Each solved a different complete set. 4B solved Deadline and 14B solved Finish. The checkpoints differ in training, chat templates and size. This experiment cannot isolate the effect of model size.
 

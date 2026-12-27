@@ -7,7 +7,11 @@ from protocol import ROOT, cases, prompts
 
 
 def build(folder, names, link, description, question, intro, *, reports=None):
-    rows = cases(folder / "cases.json")
+    rows = (
+        cases(folder / "cases.json")
+        if reports is None
+        else reports[next(iter(names))]["cases"]
+    )
     runs = []
     for name in names:
         report = (

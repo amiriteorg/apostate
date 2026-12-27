@@ -10,6 +10,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+- [Qwen4 on Apple silicon](research/compute/QWEN4.md) runs 204 prompts locally and builds offline reports. With Git and uv installed, run `uv run --python 3.12 qwen4.py --fetch` from the project root. The first run downloads 31.29 GB of model files.
 - [Can an edit beat an instruction?](https://apostate.sh/research/pressure/) Compare the original, a different instruction, a zero update and two Heretic edits on the same questions. [Run it yourself](research/pressure/README.md).
 - [Five local models](research/compute/README.md) answered 72 standard prompts and [four sets of generated questions](research/fresh/README.md). Qwen3 14B and 4B Instruct tied on complete standard cases. The 14B model got seven more individual replies right.
 - [The laptop GPU replay](research/compute/GPU.md) matched the CPU score, but three replies changed. The second GPU run repeated all 72 replies.

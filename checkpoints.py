@@ -24,6 +24,20 @@ def verify(folder, pin):
             raise ValueError(f"{name} failed verification.")
 
 
+def download(folder, pin, *, resume=False):
+    """Fetch only pinned public files. The caller verifies them before use."""
+    from huggingface_hub import snapshot_download
+
+    folder.mkdir(parents=True, exist_ok=resume)
+    snapshot_download(
+        pin["repo"],
+        revision=pin["revision"],
+        local_dir=folder,
+        allow_patterns=list(pin["files"]),
+        token=False,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", choices=PINS, nargs="?")
@@ -46,16 +60,7 @@ def main():
             flush=True,
         )
         if args.fetch:
-            from huggingface_hub import snapshot_download
-
-            args.fetch.mkdir(parents=True, exist_ok=False)
-            snapshot_download(
-                pin["repo"],
-                revision=pin["revision"],
-                local_dir=args.fetch,
-                allow_patterns=list(pin["files"]),
-                token=False,
-            )
+            download(args.fetch, pin)
         if args.fetch or args.verify:
             verify(args.fetch or args.verify, pin)
             print("All checkpoint files verified.")
