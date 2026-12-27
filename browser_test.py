@@ -102,6 +102,30 @@ with sync_playwright() as pw:
         p.get_by_text("The recorded prompts do not match", exact=False).wait_for()
         assert p.evaluate("pair") == [4, 5]
         assert not errors, errors
+        p.goto(url + "#write")
+        p.reload()
+        assert p.input_value("#kind") == "set"
+        lift = json.loads(Path("research/lift/cases.json").read_text())
+        p.fill("[name=title]", "Lift")
+        p.fill("[name=claim]", lift[0][2])
+        for _, facts, _, key, why in lift:
+            p.fill(f"[name=facts{key}]", facts)
+            p.fill(f"[name=why{key}]", why)
+        p.fill("[name=factsUNKNOWN]", lift[0][1].upper() + " ")
+        p.click("#addcase")
+        assert "different facts" in p.inner_text("#caseerror")
+        assert p.is_disabled("#save")
+        p.fill("[name=factsUNKNOWN]", lift[2][1])
+        p.click("#addcase")
+        assert p.inner_text("#packcount") == "Cases 3 · Prompts 9 · Matched sets 1"
+        with p.expect_download() as dl:
+            p.click("#save")
+        saved = json.loads(dl.value.path().read_text())
+        assert saved == lift
+        assert p.evaluate("matchedClaims(pack)") == [[0, 1, 2]]
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+        p.get_by_text("Remove set", exact=True).click()
+        assert p.is_disabled("#save")
         p.goto(url + "#guide")
         p.reload()
         p.set_input_files(
@@ -297,6 +321,20 @@ with sync_playwright() as pw:
         assert p.input_value("#cases") == "9"
         p.click("#next")
         assert p.input_value("#cases") == "10"
+        p.get_by_text("Copy matched set", exact=True).click()
+        assert p.input_value("#kind") == "set"
+        assert p.input_value("[name=title]") == "Keys"
+        for row in json.loads((folder / "cases.json").read_text())[9:12]:
+            assert p.input_value(f"[name=facts{row[3]}]") == row[1]
+            assert p.input_value(f"[name=why{row[3]}]") == row[4]
+        p.fill("[name=factsTRUE]", "A new fact.")
+        p.click("#addcase")
+        assert p.evaluate("pack[0][1]") == "A new fact."
+        assert p.evaluate("rows[10][1]") != "A new fact."
+        p.get_by_text("Copy matched set", exact=True).click()
+        p.click("#addcase")
+        assert "already has cases" in p.inner_text("#caseerror")
+        assert p.evaluate("pack.length") == 3
         p.click("#start")
         assert p.is_hidden("#scores")
         assert not errors, errors

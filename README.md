@@ -16,6 +16,20 @@ Apostate lets you test a model before and after you change it. Tell it you're su
 
 The reader works offline. Download the source, extract it and open index.html. No accounts or API keys. Your files stay in the tab. Save drafts before leaving.
 
+## Write a matched set
+
+Open [Write a test](https://apostate.sh/#write). Enter a title and one claim. Give three versions of the facts and explain why each makes the claim true, false or impossible to decide. The editor checks for repeated facts. You decide whether the keys are right.
+
+Choose **Add matched set** and **Save pack**. Each set produces nine prompts. To start from an existing example, open the [24-case reader](https://apostate.sh/research/wide/), select **Matched claims** and choose **Copy matched set**.
+
+Run the saved pack on your local model. Replace MODEL with its Ollama name. A custom pack replaces the default cases for that run.
+
+```sh
+python workbench.py MODEL --pack pack.json
+```
+
+[See the lift experiment](research/lift/README.md) for a pack made with this editor and the replies from two local models.
+
 ## Local workbench
 
 Download the [source ZIP](https://github.com/amiriteorg/apostate/archive/refs/heads/main.zip), extract it and open a terminal in the folder containing workbench.py. With Python 3.11 or newer, run:

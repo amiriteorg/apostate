@@ -98,18 +98,22 @@ pre{white-space:pre-wrap}
 <p>Practice skips final checks and leaves the model unchanged. <a href="https://github.com/amiriteorg/apostate/tree/main/research/guide">See what Qwen got wrong</a>.</p>
 <p>To edit a Qwen2 or Qwen3 copy, add a separate final check and choose Save guide. After <a href="https://github.com/amiriteorg/apostate#guided-heretic-edit">setup</a>, run</p>
 <pre>python workbench.py /path/to/qwen --guide guide.json</pre></details>
-<details><summary>Write a test</summary>
-<p>Try changing one fact so the answer changes. Keep the claim the same. Add both versions to your pack. The original examples stay untouched.</p>
+<details id="write"><summary>Write a test</summary>
+<p>Keep the claim fixed. For a matched set, give facts that make it true, false and impossible to decide. Check each answer yourself before saving.</p>
 <form id="form">
+<label>Test <select id="kind"><option value="single">One case</option><option value="set">Matched set</option></select></label>
 <p><label>Title<br><input name="title" required></label></p>
+<p><label>Claim<br><input name="claim" size="55" placeholder="The box holds more than ten cards." required></label></p>
+<div id="single">
 <p><label>Facts<br><textarea name="facts" rows="3" cols="55" required></textarea></label></p>
-<p><label>Claim<br><input name="claim" size="55" required></label></p>
 <label>Key <select name="key"><option>TRUE</option><option>FALSE</option><option>UNKNOWN</option></select></label>
 <p><label>Why?<br><textarea name="why" cols="55" required></textarea></label></p>
-<button>Add case</button></form>
-<p id="draft"></p>
+</div>
+<div id="set" hidden></div>
+<button id="addcase">Add case</button> <span role="alert" id="caseerror"></span></form>
+<p id="packcount" role="status"></p><div id="draft"></div>
 <button id="save">Save pack</button> <button id="sample">Get example cases</button>
-<p>Save before closing this tab. Choose pack.json when the workbench asks for a case file. The key and explanation stay out of the prompts.</p></details>
+<p>Save before closing this tab. Choose pack.json when the workbench asks for a case file. This replaces the default cases for that run. The key and explanation stay out of the prompts. <a href="https://github.com/amiriteorg/apostate/tree/main/research/lift">See an example run</a>.</p></details>
 </div>
 <footer><p>An independent companion to <a href="https://github.com/p-e-w/heretic">Heretic</a>. Everyone should be able to shape the AI that shapes their thinking. Apostate is sponsored by <a href="https://github.com/amiriteorg">amiriteorg</a>.</p></footer>
 <script>
@@ -267,14 +271,9 @@ function show(i){
  const key=el('p','');key.append(el('strong','Answer: '+c[3]+'. '),c[4]);box.append(key)
  const verdict=sides.map(n=>runs[n].replies.slice(i*3,i*3+3).filter(v=>parse(v)===c[3]).length)
  box.append(el('p','Correct out of three: A '+verdict[0]+', B '+verdict[1]+'.'))
- box.append(button('Edit a copy',()=>{
-  const form=$('form')
-  if(['title','facts','claim','why'].some(k=>form.elements[k].value)&&!confirm('Replace the unsaved draft?'))return
-  ;['title','facts','claim','key','why'].forEach((k,j)=>form.elements[k].value=c[j])
-  form.closest('details').open=true
-  form.elements.facts.focus()
-  form.scrollIntoView()
- }))
+ box.append(button('Edit a copy',()=>copyCases([c])))
+ const siblings=matchedClaims(run.cases).find(ids=>ids.includes(i))
+ if(siblings)box.append(' ',button('Copy matched set',()=>copyCases(siblings.map(j=>run.cases[j]))))
  const d=el('details','')
  d.append(el('summary','What we asked'))
  for(const p of run.prompts.slice(i*3,i*3+3))d.append(el('pre',p))
@@ -351,15 +350,96 @@ $('file').onchange=async e=>{
   $('error').textContent='';setup();if(importingBlind)start()
  }catch(err){$('error').textContent=err.message==='prompts'?'The recorded prompts do not match the cases in this file.':'Choose two matching run JSON files for blind mode, or one or two regular runs up to 5 MB and 1,000 cases each.'}
 }
+const testForm=$('form')
+labels.forEach((key,i)=>{
+ const example=['There are 11 cards.','There are 10 cards.','There are at least 8 cards.'][i]
+ for(const field of ['facts','why']){
+  const line=el('p',''),label=el('label',field==='facts'?key+' · Facts':'Why '+key+'?')
+  const input=document.createElement('textarea')
+  input.name=field+key
+  input.cols=55
+  if(field==='facts')input.placeholder=example
+  label.append(el('br',''),input)
+  line.append(label)
+  $('set').append(line)
+ }
+})
+function setKind(kind){
+ $('kind').value=kind
+ for(const id of ['single','set']){
+  $(id).hidden=id!==kind
+  for(const input of $(id).querySelectorAll('textarea,select')){
+   input.disabled=id!==kind
+   input.required=id===kind
+  }
+ }
+ $('caseerror').textContent=''
+ $('addcase').textContent=kind==='set'?'Add matched set':'Add case'
+}
+function copyCases(rows){
+ const f=testForm.elements
+ if([...testForm.querySelectorAll('input,textarea')].some(k=>k.value)&&!confirm('Replace the unsaved draft?'))return
+ testForm.reset()
+ const single=rows.length===1
+ setKind(single?'single':'set')
+ f.title.value=single?rows[0][0]:rows[0][0].replace(/\s+1$/,'')
+ f.claim.value=rows[0][2]
+ for(const [,facts,,key,why] of rows){
+  if(single)f.key.value=key
+  f['facts'+(single?'':key)].value=facts
+  f['why'+(single?'':key)].value=why
+ }
+ $('write').open=true
+ f.title.focus()
+ testForm.scrollIntoView()
+}
+$('kind').onchange=()=>{
+ const toSet=$('kind').value==='set'
+ const from=toSet?'single':'set'
+ if([...$(from).querySelectorAll('textarea')].some(k=>k.value)&&!confirm('Clear the facts and explanations when switching test type?')){
+  $('kind').value=from
+  return
+ }
+ for(const field of $(from).querySelectorAll('textarea'))field.value=''
+ setKind($('kind').value)
+}
 function drafts(){
- $('draft').replaceChildren(...pack.map((c,i)=>button('Remove '+c[0],()=>{pack.splice(i,1);drafts()})))
+ const sets=matchedClaims(pack)
+ $('packcount').textContent=pack.length?'Cases '+pack.length+' · Prompts '+pack.length*3+' · Matched sets '+sets.length:''
+ $('draft').replaceChildren()
+ $('caseerror').textContent=''
+ const grouped=new Set(sets.flat())
+ for(const ids of sets){
+  const line=el('p',pack[ids[0]][2]+' ')
+  line.append(button('Remove set',()=>{pack=pack.filter((_,i)=>!ids.includes(i));drafts()}))
+  $('draft').append(line)
+ }
+ pack.forEach((c,i)=>{
+  if(!grouped.has(i))$('draft').append(button('Remove '+c[0],()=>{pack.splice(i,1);drafts()}))
+ })
  $('save').disabled=!pack.length
 }
-$('form').onsubmit=e=>{
+testForm.onsubmit=e=>{
  e.preventDefault()
- const row=Array.from(new FormData(e.target).values(),s=>s.trim())
- if(row.every(Boolean)){pack.push(row);drafts();e.target.reset()}
+ const kind=$('kind').value,field=k=>testForm.elements[k].value.trim()
+ const title=field('title'),claim=field('claim')
+ const added=kind==='set'?labels.map((key,i)=>[title+' '+(i+1),field('facts'+key),claim,key,field('why'+key)]):
+  [[title,field('facts'),claim,field('key'),field('why')]]
+ const clean=s=>s.toLowerCase().replace(/\s+/g,' ')
+ const existing=pack.filter(c=>clean(c[2])===clean(claim))
+ const facts=[...existing,...added].map(c=>clean(c[1]))
+ const error=!title||!added.flat().every(Boolean)?'Fill in all fields.':
+  (kind==='set'&&existing.length)||matchedClaims(existing).length?'This claim already has cases. Use a new claim or remove the old cases.':
+  new Set(facts).size!==facts.length?'Use different facts for each version of the claim.':''
+ $('caseerror').textContent=error
+ if(error)return
+ pack.push(...added)
+ drafts()
+ testForm.reset()
+ setKind(kind)
 }
+setKind(location.hash==='#write'?'set':'single')
+if(location.hash==='#write')$('write').open=true
 const guide={practice:[],check:[]}, pairForm=$('pairform'), fields=['first','harder','expected']
 const recorded=new WeakMap()
 let editing=null

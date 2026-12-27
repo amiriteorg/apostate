@@ -139,3 +139,22 @@ class WideTests(unittest.TestCase):
                 rows[:6], replies[:18], replies[:18], True, *guide.read_session(folder)
             )["accepted"]
         )
+
+    def test_browser_pack_run(self):
+        path = ROOT / "research/lift"
+        rows = cases(path / "cases.json")
+        self.assertEqual(matched_sets(rows), [[0, 1, 2]])
+
+        def load(name):
+            return json.loads((path / (name + ".json")).read_text())
+
+        for name in ("before", "after", "restored"):
+            run = load(name)
+            self.assertEqual(run["cases"], rows)
+            self.assertEqual(run["prompts"], prompts(rows))
+            self.assertEqual(run["metrics"], evaluate(rows, run["replies"]))
+        self.assertEqual(load("before"), load("restored"))
+        self.assertEqual(
+            load("receipt")["pack_sha256"],
+            sha256((path / "cases.json").read_bytes()).hexdigest(),
+        )

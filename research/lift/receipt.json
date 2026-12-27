@@ -1,0 +1,29 @@
+{
+  "protocol": "lens/1",
+  "python": "3.12.16",
+  "method": "export comparison",
+  "strength": null,
+  "original": "f961f904a7bf50ff815c89ec93c96ba7a193d53f91bdc453eafea1a497be9b56",
+  "comparison": "84ecc6fe32c1e98d09eef6b8bb7e731a17cbbda8727df6e0d58c4d290310906e",
+  "restored": "f961f904a7bf50ff815c89ec93c96ba7a193d53f91bdc453eafea1a497be9b56",
+  "original_unchanged": true,
+  "answers_repeated": true,
+  "settings": {
+    "engine": "Transformers 5.27.1",
+    "torch": "2.16.0+cpu",
+    "device": "CPU float32",
+    "batch": 6,
+    "greedy": true,
+    "max_new_tokens": 12
+  },
+  "comparison_settings": {
+    "chat_mode": "template default",
+    "engine": "Transformers 5.27.1",
+    "torch": "2.16.0+cpu",
+    "device": "CPU float32",
+    "batch": 6,
+    "greedy": true,
+    "max_new_tokens": 12
+  },
+  "pack_sha256": "57675e6a99908b9ed718a8bf56de10adaf920afe9baa50a13922af8600a64efa"
+}
