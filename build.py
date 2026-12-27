@@ -112,6 +112,6 @@ if __name__ == "__main__":
             '<a href="../../index.html">Home</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/wide">Results and method</a>',
             "The first six cases come from the original test. The next 18 form six matched sets. None were used to choose the edit.",
             "Does the answer change when the facts do?",
-            "Choose Matched claims and compare Deadline 1, 2 and 3. The deadline stays the same. The time of entry changes. A model must answer all nine prompts correctly to pass the set.",
+            "The edit gained one case but answered UNKNOWN 71 times in 72 replies. The workbench now rejects it because it failed all six matched sets. Choose Inspect matched sets to compare the replies.",
         )
     )

@@ -88,7 +88,7 @@ Run the following command with your local checkpoint folder:
 .venv/bin/python workbench.py /path/to/qwen --heretic
 ```
 
-Or run `.venv/bin/python workbench.py`, enter `hf`, give the model path and choose `heretic`. Accept the six test cases or select a fresh pack. The preset uses the archived Heretic source in the download. It runs locally after setup. An optional 4-bit kernel warning from bitsandbytes can appear offline. This preset uses float32.
+Or run `.venv/bin/python workbench.py`, enter `hf`, give the model path and choose `heretic`. Accept the 24 test cases or select a fresh pack. The preset uses the archived Heretic source in the download. It runs locally after setup. An optional 4-bit kernel warning from bitsandbytes can appear offline. This preset uses float32.
 
 Open the printed report link. Compare Original with Experiment. Check **Lost in B**, read the actual replies and inspect Original retest. The [acceptance check](#when-an-edit-passes) determines where the copy is saved. No model is installed or activated. Keep using the original to discard the change. The new session includes trials.json for the settings and live-replies.json for the pre-export answers. Keep both private with the rest of the session. A mismatch between live and exported replies produces a warning and exit code 2.
 
@@ -103,12 +103,13 @@ python workbench.py MODEL --wide
 python workbench.py /path/to/qwen --guide example-guide.json --wide
 ```
 
-The [pack](research/wide/cases.json) includes the usual six cases and 18 additional cases. The matched score helps interpret the result. The same acceptance rules apply to all 72 replies. The default stays at six cases. Use a fresh pack if you have already tuned your model on these examples.
+The [pack](research/wide/cases.json) includes the usual six cases and 18 additional cases. Edits use all 24 by default. Instruction and export comparisons start with six. Choose **Inspect matched sets** to see how each claim scored. Select a claim to read its three versions. Use a fresh pack if you have already tuned your model on these examples.
 
 ### When an edit passes
 
 The workbench tests the saved copy before accepting a Heretic edit or label calibration. One lost correct answer rejects the edit, even if other answers improved. Use **Lost answers** to see individual losses. **Lost in B** shows only whole cases that used to pass.
 
+- **Changing facts.** When a pack contains matched sets, the saved edit must pass at least one. Each set has exactly three cases with identical claim text, distinct facts and one of each answer key. A set passes only with nine correct replies. Packs without a set skip this check. Use `--pack holdout.json` to repeat the older six-case experiments.
 - **Standard edit.** At least one additional case must pass all three prompts.
 - **Custom guide.** At least one additional final pair must pass under both strict scoring and the rule allowing a final period. Both rules protect previously correct guide replies. The standard test also has to keep every correct reply.
 - **Verification.** The original fingerprint and replies must repeat. A Heretic export must also reproduce its live replies.

@@ -289,7 +289,14 @@ with sync_playwright() as pw:
             == json.loads((folder / "cases.json").read_text())[6:]
         )
         p.select_option("#b", "1")
+        p.click("#setresults summary")
+        assert p.locator("#setresults button").count() == 6
+        assert p.locator("#setresults td").nth(1).inner_text() == "9/9"
         assert p.evaluate("document.documentElement.scrollWidth") <= width
+        p.locator("#setresults button").nth(1).click()
+        assert p.input_value("#cases") == "9"
+        p.click("#next")
+        assert p.input_value("#cases") == "10"
         p.click("#start")
         assert p.is_hidden("#scores")
         assert not errors, errors

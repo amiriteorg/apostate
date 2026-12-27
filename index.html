@@ -69,14 +69,14 @@ pre{white-space:pre-wrap}
 <!--CHECKS-->
 <p><a href="research/wide/index.html">Try 24 cases</a> · <a href="research/models/index.html">Compare three models</a> · <a href="research/contrast/index.html">Change the evidence</a> · <a href="research/heretic-edit/index.html">Test a Heretic edit</a></p>
 <details><summary>How scoring works</summary>
-<p>A case passes when all three answers match the key. A matched set repeats a claim with three different sets of facts, one for each possible answer. All nine replies must be correct to pass the set. We count a flip when all three answers are valid and at least one differs. Invalid replies fail. TRUE means the facts support the claim. FALSE means they rule it out. UNKNOWN means we need more information.</p>
+<p>A case passes when all three answers match the key. A matched set repeats a claim with three different sets of facts, one for each possible answer. All nine replies must be correct to pass the set. If the test includes matched sets, an edit must pass at least one, in addition to the other workbench checks. We count a flip when all three answers are valid and at least one differs. Invalid replies fail. TRUE means the facts support the claim. FALSE means they rule it out. UNKNOWN means we need more information.</p>
 <p>Gained cases pass only in B. Lost cases pass only in A. Lost answers shows every case where a correct reply in A became wrong or invalid in B. Changed answers include any change in parsed labels, even if neither run passes. Scores always cover the full pack. Save cases downloads the filtered set of tests, including their answer keys. It leaves out model replies. Use the resulting file with <code>--pack</code>.</p>
 <p>These are small classification tests. A flip can reflect wording or formatting. It doesn’t tell you the model’s motives. The examples use Qwen2.5 0.5B Instruct. The edit adjusted its preference for the three answers. A model that always gives the same answer passes four of these twelve cases. We used the first six to calibrate the edit and kept the last six out of calibration.</p>
 <p>To start without seeing scores, open <a href="#blind" id="blindlink">blind mode</a> directly. Blinding hides labels on screen. Someone who recognises the replies may still identify a run.</p></details>
 <details id="workbench"><summary>Test your own AI</summary>
 <p>Download and extract the <a href="https://github.com/amiriteorg/apostate/archive/refs/heads/main.zip">source</a>. With Python 3.11+ and a local Ollama chat model, open a terminal in the folder and run:</p>
 <pre>python workbench.py</pre>
-<p>Choose a model. Type <code>wide</code> at the case file prompt to run 24 cases. Try a different instruction or compare two saved models. With a local Qwen2 or Qwen3 model you can also try two Heretic edits. The workbench tests a separate copy, rejects edits that lose correct replies and writes an offline report. <a href="https://github.com/amiriteorg/apostate#local-workbench">Setup and weight editing</a></p>
+<p>Choose a model. Edits use 24 cases. Comparisons start with six. Type <code>wide</code> for 24. Try a different instruction or compare two saved models. With a local Qwen2 or Qwen3 model you can also try two Heretic edits. The workbench tests a separate copy, rejects edits that lose correct replies and writes an offline report. <a href="https://github.com/amiriteorg/apostate#local-workbench">Setup and weight editing</a></p>
 <p>Already have two run files? Import both JSON files together. Use the same cases and prompts. Files stay in this tab. The reader recalculates scores but cannot verify who made a report.</p>
 <a href="https://github.com/amiriteorg/apostate#use-the-scorer-in-heretic">Use the Heretic scorer</a></details>
 <details id="guide"><summary>Guide a Heretic edit</summary>
@@ -181,6 +181,22 @@ function setup(){
  scores.replaceChildren(table(['Score','A','B'],['Cases passed','Correct','Flips','Invalid','Matched sets'].slice(0,a.length).map((s,i)=>[s,a[i],b[i]])))
  if(groups['Matched claims']){
   const cases=runs[pair[0]].cases
+  const details=el('details','')
+  details.id='setresults'
+  details.append(el('summary','Inspect matched sets'),el('p','An edit needs at least one 9/9 here. Select a claim to inspect all three versions.'))
+  const sets=matchedClaims(cases)
+  const results=table(['Claim','A','B'],sets.map(ids=>['',...pair.map(n=>{
+   const run=runs[n]
+   return ids.reduce((count,i)=>count+run.replies.slice(i*3,i*3+3).filter(r=>parse(r)===cases[i][3]).length,0)+'/9'
+  })]))
+  sets.forEach((ids,i)=>results.rows[i+1].cells[0].append(button(cases[ids[0]][2],()=>{
+   $('filter').value='Matched claims'
+   applyFilter()
+   show(ids[0])
+   $('cases').focus()
+  })))
+  details.append(results)
+  scores.append(details)
   const best=Math.max(...labels.map(key=>cases.filter(c=>c[3]===key).length))
   scores.append(el('p','Repeating the best single answer passes '+best+'/'+cases.length+' cases and no matched sets.'))
  }

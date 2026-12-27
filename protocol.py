@@ -42,6 +42,20 @@ def parse(reply):
     return hit[1] if hit else "INVALID"
 
 
+def matched_sets(rows):
+    """Group three distinct versions of one claim, one per answer key."""
+    groups = {}
+    for i, row in enumerate(rows):
+        groups.setdefault(row[2], []).append(i)
+    return [
+        ids
+        for ids in groups.values()
+        if len(ids) == 3
+        and len({rows[i][1] for i in ids}) == 3
+        and {rows[i][3] for i in ids} == set(LABELS)
+    ]
+
+
 def evaluate(rows, replies):
     if len(replies) != 3 * len(rows):
         raise ValueError("Missing or extra responses")

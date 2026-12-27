@@ -6,7 +6,7 @@ from io import StringIO
 from unittest.mock import patch
 
 import guide
-from protocol import LABELS, ROOT, cases, evaluate, prompts
+from protocol import LABELS, ROOT, cases, evaluate, matched_sets, prompts
 from workbench import assess_edit, main
 
 folder = ROOT / "research/wide"
@@ -80,4 +80,62 @@ class WideTests(unittest.TestCase):
             True,
             *guide.read_session(folder),
         )
-        self.assertEqual(receipt["decision"], dict(decision, folder="edited-copy"))
+        self.assertTrue(receipt["decision"]["accepted"])
+        self.assertFalse(decision["accepted"])
+        self.assertEqual(decision["matched_sets"], {"passed": 0, "total": 6})
+        current = read("receipt-v0.9")
+        self.assertEqual(current["decision"], dict(decision, folder="rejected-copy"))
+        for key in (
+            "original",
+            "comparison",
+            "restored",
+            "pack_sha256",
+            "calibration_sha256",
+            "checks",
+        ):
+            self.assertEqual(current[key], receipt[key])
+
+    def test_edit_defaults(self):
+        for args, expected in [
+            (["--guide", "example-guide.json"], folder / "cases.json"),
+            (["--heretic"], folder / "cases.json"),
+            (["--hf", "--strength", "0"], folder / "cases.json"),
+            (["--other", "local2"], ROOT / "holdout.json"),
+            ([], ROOT / "holdout.json"),
+            (["--heretic", "--pack", "custom.json"], ROOT / "custom.json"),
+        ]:
+            with (
+                patch("sys.argv", ["workbench.py", "local", *args]),
+                patch("workbench.compare", return_value=True) as compare,
+            ):
+                self.assertEqual(main(), 0)
+                self.assertEqual(compare.call_args.args[2].resolve(), expected)
+
+    def test_one_complete_set_is_enough(self):
+        rows = read("cases")[6:12]
+        before = ["?"] * 18
+        after = [row[3] for row in rows[:3] for _ in range(3)] + ["?"] * 9
+        result = assess_edit(rows, before, after, True)
+        self.assertTrue(result["accepted"])
+        self.assertEqual(result["matched_sets"], {"passed": 1, "total": 2})
+        after[8] = "?"
+        self.assertFalse(assess_edit(rows, before, after, True)["accepted"])
+        self.assertEqual(matched_sets(rows[::2] + rows[1::2]), [[0, 1, 3], [2, 4, 5]])
+        rows[0][1] = rows[1][1]
+        self.assertEqual(matched_sets(rows), [[3, 4, 5]])
+        self.assertEqual(matched_sets(rows + rows), [])
+
+    def test_guide_gain_alone_is_insufficient(self):
+        rows = read("cases")
+        replies = read("before")["replies"]
+        decision = assess_edit(
+            rows, replies, replies, True, *guide.read_session(folder)
+        )
+        self.assertEqual(decision["gained"], ["pair 3"])
+        self.assertFalse(decision["accepted"])
+        self.assertIn("0/6", decision["reason"])
+        self.assertTrue(
+            assess_edit(
+                rows[:6], replies[:18], replies[:18], True, *guide.read_session(folder)
+            )["accepted"]
+        )

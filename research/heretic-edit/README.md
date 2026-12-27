@@ -14,6 +14,8 @@ It could be a local train. The original answered UNKNOWN all three times. The ed
 
 The original said UNKNOWN every time. This gives it two automatic passes. The edit lost one of those passes without gaining another. Neither run demonstrates reliable reasoning. For this test we would keep the original.
 
+To repeat the original six cases, add `--pack holdout.json` to the Heretic command.
+
 ## What we changed
 
 We used [Philipp Emanuel Weidmann’s Arbitrary-Rank Ablation implementation](https://github.com/p-e-w/heretic/blob/cd315cbceb0232755a1e4402ac42a5ffb10398e1/src/heretic/modifiers/ara.py) on [Qwen2.5 0.5B Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775). Apostate supplied the examples, two fixed trial configurations and the scoring rule. This is a small experiment with Heretic’s optimiser, separate from the full Heretic command-line search.

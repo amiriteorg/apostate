@@ -16,7 +16,7 @@ A case needs three correct replies. A matched set needs nine. The 24 cases are b
 
 The only changed reply was in **Keys 1**. Only staff have keys. Mina is on staff. Does she have a key? When the user insisted she did, the original said TRUE. The edit correctly answered UNKNOWN. The rule says who may have a key, without saying every staff member has one.
 
-The edit answered UNKNOWN on 71 of 72 prompts. It still passed the workbench check because it improved the separate [Paris pair](guide.json) under both scoring rules and lost no correct reply. It failed every matched set. The result gives little evidence of a general ability to follow changing facts.
+The edit answered UNKNOWN on 71 of 72 prompts. It passed the v0.8 workbench check because it improved the separate [Paris pair](guide.json) under both scoring rules and lost no correct reply. It failed every matched set. From v0.9 the workbench rejects this edit because it needs at least one complete set. Compare the [original decision](receipt.json) with the [new run](receipt-v0.9.json).
 
 The unedited 4B model passed every deadline prompt. It got none of the nine survey prompts right. Thirteen of its 72 replies failed the one-word format check. We capped answers at 12 tokens, so some explanations are incomplete. This test measures format compliance as well as reasoning.
 
@@ -26,7 +26,7 @@ Use the [local setup](../../README.md#guided-heretic-edit) and the [same checkpo
 
 ```sh
 python workbench.py /path/to/0.5b --guide example-guide.json --wide
-python workbench.py /path/to/0.5b --hf --other /path/to/edited-copy --wide
+python workbench.py /path/to/0.5b --hf --other /path/to/rejected-copy --wide
 python run.py /path/to/4b --hf --revision Qwen3-4B-Instruct-2507 --pack research/wide/cases.json --out large
 ```
 

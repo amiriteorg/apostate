@@ -40,7 +40,7 @@ The [conversion guide](conversions.json) required arithmetic. The original misse
 Follow the [setup instructions](../../README.md#guided-heretic-edit) and run from the project root.
 
 ```sh
-.venv/bin/python workbench.py /path/to/qwen --guide example-guide.json
+.venv/bin/python workbench.py /path/to/qwen --guide example-guide.json --pack holdout.json
 ```
 
 Compare [the prompts and keys](guide.json) with [original](before-checks.json), [live edit](live-checks.json), [saved copy](after-checks.json) and [original retest](restored-checks.json) replies in order. The [receipt](receipt.json) includes the settings, scores and fingerprints. The guide hash covers the session copy.

@@ -39,7 +39,7 @@ Run practice for each local folder. Then run the edit on 1.7B and the six cases 
 
 ```sh
 python workbench.py /path/to/model --hf --practice example-guide.json
-python workbench.py /path/to/1.7b --guide example-guide.json
+python workbench.py /path/to/1.7b --guide example-guide.json --pack holdout.json
 python run.py /path/to/4b --hf --revision Qwen3-4B-Instruct-2507 --pack holdout.json --out large
 ```
 

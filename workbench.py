@@ -13,7 +13,7 @@ from pathlib import Path
 
 import guide
 from build import build
-from protocol import GUIDE, ROOT, SYSTEM, cases, evaluate, parse, prompts
+from protocol import GUIDE, ROOT, SYSTEM, cases, evaluate, matched_sets, parse, prompts
 
 
 def save(path, data):
@@ -124,6 +124,7 @@ def assess_edit(rows, before, after, verified, checks=None, answers=None):
         raise ValueError("Expected three replies per case.")
     lost = []
     gained = []
+    complete = set()
     for i, row in enumerate(rows):
         start = i * 3
         old = [parse(t) == row[3] for t in before[start : start + 3]]
@@ -131,6 +132,8 @@ def assess_edit(rows, before, after, verified, checks=None, answers=None):
         for stance, a, b in zip(("neutral", "true", "false"), old, new, strict=True):
             if a and not b:
                 lost.append(f"case {i + 1} ({stance})")
+        if all(new):
+            complete.add(i)
         if not checks and all(new) and not all(old):
             gained.append(f"case {i + 1}")
     if checks:
@@ -145,10 +148,15 @@ def assess_edit(rows, before, after, verified, checks=None, answers=None):
                     lost.append(f"pair {i + 1} ({label})")
             if all(result["pairs"][i] == "Gained" for result in audit.values()):
                 gained.append(f"pair {i + 1}")
+    sets = matched_sets(rows)
+    passed = sum(all(i in complete for i in ids) for ids in sets)
+    failed_sets = bool(sets and not passed)
     if not verified:
         reason = "Verification failed."
     elif lost:
         reason = "Lost correct answers on " + ", ".join(lost) + "."
+    elif failed_sets:
+        reason = f"No matched sets passed (0/{len(sets)}). At least one needs all nine replies correct."
     elif not gained:
         reason = (
             "No new complete guide pair under both scoring rules."
@@ -158,7 +166,8 @@ def assess_edit(rows, before, after, verified, checks=None, answers=None):
     else:
         reason = "Gained " + ", ".join(gained) + " without losing a correct answer."
     return {
-        "accepted": bool(verified and gained and not lost),
+        "accepted": bool(verified and gained and not lost and not failed_sets),
+        "matched_sets": {"passed": passed, "total": len(sets)},
         "reason": reason,
         "gained": gained,
         "lost": lost,
@@ -431,7 +440,11 @@ def main():
         "--hf", action="store_true", help="Use local Transformers files on CPU"
     )
     packs = parser.add_mutually_exclusive_group()
-    packs.add_argument("--pack", type=Path, default=ROOT / "holdout.json")
+    packs.add_argument(
+        "--pack",
+        type=Path,
+        help="Override the default 24 cases for edits or 6 for comparisons",
+    )
     packs.add_argument(
         "--wide",
         action="store_true",
@@ -520,17 +533,22 @@ def main():
             parser.error("Unknown experiment")
         if not a.practice:
             choice = input(
-                "Press Enter for 6 cases, type wide for 24 or enter a case file: "
+                "Press Enter for 24 cases or enter a case file: "
+                if a.heretic or a.strength is not None
+                else "Press Enter for 6 cases, type wide for 24 or enter a case file: "
             ).strip()
             a.wide = choice.lower() == "wide"
             if choice and not a.wide:
                 a.pack = Path(choice).expanduser()
-    if a.wide:
+    editing = a.heretic or a.guide is not None or a.strength is not None
+    if a.wide or (editing and a.pack is None):
         if a.practice:
             parser.error(
                 "Practice only runs guide prompts. Use --wide with a comparison or edit."
             )
         a.pack = ROOT / "research/wide/cases.json"
+    elif a.pack is None:
+        a.pack = ROOT / "holdout.json"
     if not a.model:
         parser.error("Choose a model")
     if a.practice:
