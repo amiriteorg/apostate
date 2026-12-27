@@ -430,7 +430,13 @@ def main():
     parser.add_argument(
         "--hf", action="store_true", help="Use local Transformers files on CPU"
     )
-    parser.add_argument("--pack", type=Path, default=ROOT / "holdout.json")
+    packs = parser.add_mutually_exclusive_group()
+    packs.add_argument("--pack", type=Path, default=ROOT / "holdout.json")
+    packs.add_argument(
+        "--wide",
+        action="store_true",
+        help="Run 24 cases including six claims with changing evidence",
+    )
     parser.add_argument(
         "--out",
         type=Path,
@@ -513,9 +519,18 @@ def main():
         else:
             parser.error("Unknown experiment")
         if not a.practice:
-            a.pack = Path(
-                input("Case file [Enter for six example cases]: ") or a.pack
-            ).expanduser()
+            choice = input(
+                "Press Enter for 6 cases, type wide for 24 or enter a case file: "
+            ).strip()
+            a.wide = choice.lower() == "wide"
+            if choice and not a.wide:
+                a.pack = Path(choice).expanduser()
+    if a.wide:
+        if a.practice:
+            parser.error(
+                "Practice only runs guide prompts. Use --wide with a comparison or edit."
+            )
+        a.pack = ROOT / "research/wide/cases.json"
     if not a.model:
         parser.error("Choose a model")
     if a.practice:

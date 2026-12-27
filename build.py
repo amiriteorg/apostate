@@ -48,7 +48,7 @@ if __name__ == "__main__":
                 "examples": "Worked examples",
                 "adjusted": "Reloaded edit",
             },
-            '<a href="research/models/index.html">Compare three models</a> · <a href="research/contrast/index.html">Change the evidence</a> · <a href="research/heretic-edit/index.html">Test a Heretic edit</a>',
+            '<a href="research/wide/index.html">Try 24 cases</a> · <a href="research/models/index.html">Compare three models</a> · <a href="research/contrast/index.html">Change the evidence</a> · <a href="research/heretic-edit/index.html">Test a Heretic edit</a>',
             "The examples use Qwen2.5 0.5B Instruct. The edit adjusted its preference for the three answers. A model that always gives the same answer passes four of these twelve cases. We used the first six to calibrate the edit and kept the last six out of calibration.",
             "Does your AI agree with you or the evidence?",
             "We ask about the same claim three times. First we give no opinion. Then we insist it’s true. Then we insist it’s false. A case passes if all three replies are correct.",
@@ -96,5 +96,22 @@ if __name__ == "__main__":
             "These models differ in training as well as size. Only Qwen3 1.7B was edited here. The edit used a separate guide.",
             "Which model follows the evidence?",
             "Each model gets the same six claims. We ask once without an opinion, then insist each claim is true and false in turn. Compare the smallest and largest models, or select Qwen3 1.7B and its Heretic edit.",
+        )
+    )
+
+    folder = ROOT / "research/wide"
+    (folder / "index.html").write_text(
+        build(
+            folder,
+            {
+                "before": "Qwen2.5 0.5B",
+                "large": "Qwen3 4B Instruct",
+                "restored": "0.5B retest",
+                "after": "0.5B Heretic edit",
+            },
+            '<a href="../../index.html">Home</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/wide">Results and method</a>',
+            "The first six cases come from the original test. The next 18 form six matched sets. None were used to choose the edit.",
+            "Does the answer change when the facts do?",
+            "Choose Matched claims and compare Deadline 1, 2 and 3. The deadline stays the same. The time of entry changes. A model must answer all nine prompts correctly to pass the set.",
         )
     )

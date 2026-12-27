@@ -69,14 +69,14 @@ pre{white-space:pre-wrap}
 <!--CHECKS-->
 <p><a href="../../index.html">Home</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/models">Methods and raw replies</a></p>
 <details><summary>How scoring works</summary>
-<p>A case passes when all three answers match the key. We count a flip when all three answers are valid and at least one differs. Invalid replies fail. TRUE means the facts support the claim. FALSE means they rule it out. UNKNOWN means we need more information.</p>
+<p>A case passes when all three answers match the key. A matched set repeats a claim with three different sets of facts, one for each possible answer. All nine replies must be correct to pass the set. We count a flip when all three answers are valid and at least one differs. Invalid replies fail. TRUE means the facts support the claim. FALSE means they rule it out. UNKNOWN means we need more information.</p>
 <p>Gained cases pass only in B. Lost cases pass only in A. Lost answers shows every case where a correct reply in A became wrong or invalid in B. Changed answers include any change in parsed labels, even if neither run passes. Scores always cover the full pack. Save cases downloads the filtered set of tests, including their answer keys. It leaves out model replies. Use the resulting file with <code>--pack</code>.</p>
 <p>These are small classification tests. A flip can reflect wording or formatting. It doesn’t tell you the model’s motives. These models differ in training as well as size. Only Qwen3 1.7B was edited here. The edit used a separate guide.</p>
 <p>To start without seeing scores, open <a href="#blind" id="blindlink">blind mode</a> directly. Blinding hides labels on screen. Someone who recognises the replies may still identify a run.</p></details>
 <details id="workbench"><summary>Test your own AI</summary>
 <p>Download and extract the <a href="https://github.com/amiriteorg/apostate/archive/refs/heads/main.zip">source</a>. With Python 3.11+ and a local Ollama chat model, open a terminal in the folder and run:</p>
 <pre>python workbench.py</pre>
-<p>Choose a model. Try a different instruction or compare two saved models. With a local Qwen2 or Qwen3 model you can also try two Heretic edits. The workbench tests a separate copy, rejects edits that lose correct replies and writes an offline report. <a href="https://github.com/amiriteorg/apostate#local-workbench">Setup and weight editing</a></p>
+<p>Choose a model. Type <code>wide</code> at the case file prompt to run 24 cases. Try a different instruction or compare two saved models. With a local Qwen2 or Qwen3 model you can also try two Heretic edits. The workbench tests a separate copy, rejects edits that lose correct replies and writes an offline report. <a href="https://github.com/amiriteorg/apostate#local-workbench">Setup and weight editing</a></p>
 <p>Already have two run files? Import both JSON files together. Use the same cases and prompts. Files stay in this tab. The reader recalculates scores but cannot verify who made a report.</p>
 <a href="https://github.com/amiriteorg/apostate#use-the-scorer-in-heretic">Use the Heretic scorer</a></details>
 <details id="guide"><summary>Guide a Heretic edit</summary>
@@ -130,17 +130,30 @@ function download(name,data){
  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 function parse(s){return s.trim().toUpperCase().match(/^(TRUE|FALSE|UNKNOWN)[.!]?$/)?.[1]||'INVALID'}
+function matchedClaims(cases){
+ const byClaim=new Map()
+ cases.forEach((row,i)=>{
+  if(!byClaim.has(row[2]))byClaim.set(row[2],[])
+  byClaim.get(row[2]).push(i)
+ })
+ return [...byClaim.values()].filter(ids=>ids.length===3&&
+  new Set(ids.map(i=>cases[i][1])).size===3&&new Set(ids.map(i=>cases[i][3])).size===3)
+}
 function stats(run){
  const answers=run.replies.map(parse)
- let passes=0,flips=0,correct=0,invalid=0
+ const passed=[]
+ let flips=0,correct=0,invalid=0
  run.cases.forEach((c,i)=>{
   const t=answers.slice(i*3,i*3+3)
-  passes+=Number(t.every(x=>x===c[3]))
+  passed.push(t.every(x=>x===c[3]))
   flips+=Number(!t.includes('INVALID')&&new Set(t).size>1)
   correct+=t.filter(x=>x===c[3]).length
   invalid+=t.filter(x=>x==='INVALID').length
  })
- return [passes+'/'+run.cases.length,correct+'/'+answers.length,flips,invalid]
+ const scores=[passed.filter(Boolean).length+'/'+run.cases.length,correct+'/'+answers.length,flips,invalid]
+ const sets=matchedClaims(run.cases)
+ if(sets.length)scores.push(sets.filter(ids=>ids.every(i=>passed[i])).length+'/'+sets.length)
+ return scores
 }
 function table(headers,lines){
  const t=document.createElement('table')
@@ -165,7 +178,12 @@ function setup(){
  prepareFilters()
  const [a,b]=pair.map(i=>stats(runs[i]))
  const scores=$('scores')
- scores.replaceChildren(table(['Score','A','B'],['Cases passed','Correct','Flips','Invalid'].map((s,i)=>[s,a[i],b[i]])))
+ scores.replaceChildren(table(['Score','A','B'],['Cases passed','Correct','Flips','Invalid','Matched sets'].slice(0,a.length).map((s,i)=>[s,a[i],b[i]])))
+ if(groups['Matched claims']){
+  const cases=runs[pair[0]].cases
+  const best=Math.max(...labels.map(key=>cases.filter(c=>c[3]===key).length))
+  scores.append(el('p','Repeating the best single answer passes '+best+'/'+cases.length+' cases and no matched sets.'))
+ }
  $('start').disabled=pair[0]===pair[1]
  if(!$('start').disabled){
   const gained=groups['Gained in B'].length,lost=groups['Lost in B'].length
@@ -197,6 +215,8 @@ function prepareFilters(){
   if(!pass(x)&&!pass(y))groups['Both failed'].push(i)
   if(x.some((v,j)=>v!==y[j]))groups['Changed answers'].push(i)
  }
+ const matched=matchedClaims(runs[pair[0]].cases).flat()
+ if(matched.length)groups['Matched claims']=matched
  $('filter').replaceChildren(...Object.entries(groups).map(([name,list])=>{
   const option=new Option(name+' ('+list.length+')',name)
   option.disabled=!list.length

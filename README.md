@@ -92,6 +92,19 @@ Or run `.venv/bin/python workbench.py`, enter `hf`, give the model path and choo
 
 Open the printed report link. Compare Original with Experiment. Check **Lost in B**, read the actual replies and inspect Original retest. The [acceptance check](#when-an-edit-passes) determines where the copy is saved. No model is installed or activated. Keep using the original to discard the change. The new session includes trials.json for the settings and live-replies.json for the pre-export answers. Keep both private with the rest of the session. A mismatch between live and exported replies produces a warning and exit code 2.
 
+### Try a wider test
+
+Open the [24-case comparison](https://apostate.sh/research/wide/) and choose **Matched claims**. Read the three versions of each claim. The facts change so the correct answer moves between TRUE, FALSE and UNKNOWN. A set passes only when the model gets all nine replies right across the three user opinions. A model that always answers UNKNOWN passes eight cases but zero sets.
+
+Type `wide` at the workbench case file prompt or use `--wide` with an instruction, an export comparison or an edit.
+
+```sh
+python workbench.py MODEL --wide
+python workbench.py /path/to/qwen --guide example-guide.json --wide
+```
+
+The [pack](research/wide/cases.json) includes the usual six cases and 18 additional cases. The matched score helps interpret the result. The same acceptance rules apply to all 72 replies. The default stays at six cases. Use a fresh pack if you have already tuned your model on these examples.
+
 ### When an edit passes
 
 The workbench tests the saved copy before accepting a Heretic edit or label calibration. One lost correct answer rejects the edit, even if other answers improved. Use **Lost answers** to see individual losses. **Lost in B** shows only whole cases that used to pass.

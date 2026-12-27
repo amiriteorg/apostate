@@ -262,3 +262,36 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "model comparison passed")
         p.close()
+
+        folder = Path("research/wide")
+        p = browser.new_page(viewport={"width": width, "height": 800}, offline=True)
+        p.set_default_timeout(3000)
+        p.on("pageerror", lambda err, errors=errors: errors.append(str(err)))
+        p.goto((folder / "index.html").resolve().as_uri())
+        assert p.evaluate("pair") == [0, 3]
+        assert "8/24 cases and no matched sets" in p.inner_text("#scores")
+        assert p.evaluate("stats(runs[0])[4]") == "0/6"
+        assert p.evaluate("stats(runs[3])[4]") == "0/6"
+        assert p.evaluate("stats(runs[1])[4]") == "1/6"
+        assert p.evaluate("""() => {
+            const replies=rows.flatMap(row=>Array(3).fill(row[3]))
+            const perfect=stats({cases:rows,replies})[4]
+            replies[18]='INVALID'
+            return [perfect,stats({cases:rows,replies})[4]]
+        }""") == ["6/6", "5/6"]
+        p.select_option("#filter", "Matched claims")
+        assert p.locator("#cases option").count() == 18
+        assert p.input_value("#cases") == "6"
+        with p.expect_download() as dl:
+            p.click("#subset")
+        assert (
+            json.loads(dl.value.path().read_text())
+            == json.loads((folder / "cases.json").read_text())[6:]
+        )
+        p.select_option("#b", "1")
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+        p.click("#start")
+        assert p.is_hidden("#scores")
+        assert not errors, errors
+        print(width, "wide comparison passed")
+        p.close()

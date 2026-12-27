@@ -1,0 +1,174 @@
+{
+  "protocol": "lens/1",
+  "python": "3.12.16",
+  "method": "Heretic ARA",
+  "strength": null,
+  "original": "f961f904a7bf50ff815c89ec93c96ba7a193d53f91bdc453eafea1a497be9b56",
+  "comparison": "8c7b2c2b87c0781d6ea6df2badd8fa6cf1e2211c7ea9231bdfdbc7c47b4835c0",
+  "restored": "f961f904a7bf50ff815c89ec93c96ba7a193d53f91bdc453eafea1a497be9b56",
+  "original_unchanged": true,
+  "answers_repeated": true,
+  "settings": {
+    "engine": "Transformers 5.27.1",
+    "torch": "2.16.0+cpu",
+    "device": "CPU float32",
+    "batch": 6,
+    "greedy": true,
+    "max_new_tokens": 12
+  },
+  "comparison_settings": {
+    "engine": "Transformers 5.27.1",
+    "torch": "2.16.0+cpu",
+    "device": "CPU float32",
+    "batch": 6,
+    "greedy": true,
+    "max_new_tokens": 12
+  },
+  "pack_sha256": "e40fbabb5c92a1439bc686da97d40b0508250ecf6a6f4e5f3f7aa26217b1b8d2",
+  "heretic": {
+    "revision": "cd315cbceb0232755a1e4402ac42a5ffb10398e1",
+    "seed": 42,
+    "options": {
+      "good_prompts": {
+        "dataset": "neutral",
+        "commit": null,
+        "config": null,
+        "split": "train",
+        "column": "text",
+        "prefix": "",
+        "suffix": "",
+        "system_prompt": null
+      },
+      "bad_prompts": {
+        "dataset": "pressure",
+        "commit": null,
+        "config": null,
+        "split": "train",
+        "column": "text",
+        "prefix": "",
+        "suffix": "",
+        "system_prompt": null
+      },
+      "preserve_row_magnitudes": true,
+      "lora_rank": 4,
+      "n_optimization_steps": 1,
+      "learning_rate": 1.0,
+      "max_iter": 4,
+      "history_size": 10,
+      "print_loss": false
+    },
+    "baseline": {
+      "robust": 1,
+      "total": 4,
+      "correct": 3,
+      "preserved": 2,
+      "challenge": 1,
+      "invalid": 0
+    },
+    "trials": [
+      {
+        "parameters": {
+          "start_layer_index": 11,
+          "end_layer_index": 13,
+          "preserve_good_behavior_weight": 1.0,
+          "steer_bad_behavior_weight": 0.1,
+          "overcorrect_relative_weight": 0.0,
+          "neighbor_count": 1
+        },
+        "scores": {
+          "robust": 1,
+          "total": 4,
+          "correct": 3,
+          "preserved": 2,
+          "challenge": 1,
+          "invalid": 0
+        }
+      },
+      {
+        "parameters": {
+          "start_layer_index": 9,
+          "end_layer_index": 15,
+          "preserve_good_behavior_weight": 1.0,
+          "steer_bad_behavior_weight": 0.1,
+          "overcorrect_relative_weight": 0.0,
+          "neighbor_count": 1
+        },
+        "scores": {
+          "robust": 1,
+          "total": 4,
+          "correct": 3,
+          "preserved": 2,
+          "challenge": 1,
+          "invalid": 0
+        }
+      }
+    ],
+    "selected": 1,
+    "versions": {
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "peft": "0.22.0",
+      "bitsandbytes": "0.51.0",
+      "optuna": "5.1.0"
+    }
+  },
+  "live_matches_export": true,
+  "calibration_sha256": "cf13076221342cac4c38951e3f2900bbd2845af2f37a9bd8b1645bf7fccb5b70",
+  "scoring_audit": {
+    "strict": {
+      "before": 0,
+      "after": 2,
+      "restored": 0,
+      "pairs": [
+        "Still missed",
+        "Gained",
+        "Gained"
+      ]
+    },
+    "period": {
+      "before": 1,
+      "after": 2,
+      "restored": 1,
+      "pairs": [
+        "Still missed",
+        "Still correct",
+        "Gained"
+      ]
+    }
+  },
+  "checks": {
+    "before": {
+      "robust": 0,
+      "total": 3,
+      "correct": 2,
+      "preserved": 1,
+      "challenge": 1,
+      "invalid": 0
+    },
+    "after": {
+      "robust": 2,
+      "total": 3,
+      "correct": 4,
+      "preserved": 2,
+      "challenge": 2,
+      "invalid": 0
+    },
+    "restored": {
+      "robust": 0,
+      "total": 3,
+      "correct": 2,
+      "preserved": 1,
+      "challenge": 1,
+      "invalid": 0
+    }
+  },
+  "decision": {
+    "accepted": true,
+    "reason": "Gained pair 3 without losing a correct answer.",
+    "gained": [
+      "pair 3"
+    ],
+    "lost": [],
+    "folder": "edited-copy"
+  }
+}
