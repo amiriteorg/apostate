@@ -93,6 +93,7 @@ with sync_playwright() as pw:
         assert json.loads(dl.value.path().read_text()) == [rows[2], rows[6]]
         p.click("#start")
         assert p.is_hidden("#filterbar")
+        assert p.is_hidden("#intro")
         assert p.locator("#cases option").count() == 9
         assert "Answer:" not in p.inner_text("body")
         p.click("#reveal")
@@ -111,4 +112,26 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth") <= width
         assert not errors, errors
         print(width, "contrast workflow passed")
+        p.close()
+
+        folder = Path("research/heretic-edit")
+        p = browser.new_page(viewport={"width": width, "height": 800}, offline=True)
+        p.set_default_timeout(3000)
+        p.on("pageerror", lambda err: errors.append(str(err)))
+        p.goto((folder / "index.html").resolve().as_uri())
+        assert p.evaluate("runs") == [
+            json.loads((folder / (n + ".json")).read_text())
+            for n in ("before", "restored", "after")
+        ]
+        p.select_option("#filter", "Lost in B")
+        assert p.locator("#cases option").count() == 1
+        assert p.input_value("#cases") == "2"
+        p.select_option("#b", "1")
+        assert p.evaluate("groups['Changed answers']") == []
+        p.click("#start")
+        assert p.is_hidden("#filterbar")
+        assert p.is_hidden("#intro")
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+        assert not errors, errors
+        print(width, "Heretic workflow passed")
         p.close()

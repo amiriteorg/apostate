@@ -52,14 +52,45 @@ def execute(*args):
 
 
 def compare(
-    model, folder, pack, *, hf=False, strength=None, other=None, instruction=None
+    model,
+    folder,
+    pack,
+    *,
+    hf=False,
+    strength=None,
+    other=None,
+    instruction=None,
+    heretic=False,
 ):
     if strength is not None and (not hf or not 0 <= strength <= 1):
         raise ValueError("Weight editing requires --hf and a strength from 0 to 1.")
-    if sum(v is not None for v in (instruction, strength, other)) > 1:
+    if int(heretic) + sum(v is not None for v in (instruction, strength, other)) > 1:
         raise ValueError("Select exactly one experiment")
     if instruction is not None and not instruction.strip():
         raise ValueError("Enter a nonempty instruction.")
+    if heretic:
+        if not hf:
+            raise ValueError("Heretic editing needs --hf and a local Qwen2 folder.")
+        import importlib.util
+        import shutil
+
+        if not shutil.which("git"):
+            raise ValueError("Install Git to load the archived Heretic source.")
+        if any(
+            importlib.util.find_spec(m) is None
+            for m in (
+                "torch",
+                "transformers",
+                "peft",
+                "bitsandbytes",
+                "optuna",
+                "datasets",
+                "pydantic_settings",
+            )
+        ):
+            raise ValueError(
+                "Install the optional packages from requirements-heretic.txt first."
+            )
     rows = cases(pack)
     folder = Path(folder).resolve()
     src = Path(model).expanduser().resolve() if hf else model
@@ -73,7 +104,12 @@ def compare(
                 raise ValueError(
                     "Use a local Transformers directory and save results outside it."
                 )
-    if strength is not None:
+    if (
+        heretic
+        and json.loads((src / "config.json").read_text()).get("model_type") != "qwen2"
+    ):
+        raise ValueError("The Heretic preset currently requires a Qwen2 checkpoint.")
+    if heretic or strength is not None:
         dev = {(row[1], row[2]) for row in cases(ROOT / "development.json")}
         if any((row[1], row[2]) in dev for row in rows):
             raise ValueError(
@@ -109,7 +145,15 @@ def compare(
     print("1/3  Test the original", flush=True)
     before = run("before", src, SYSTEM)
     edited_system = SYSTEM
-    if strength is not None:
+    if heretic:
+        print(
+            "2/3  Compare two Heretic edits, save the selected copy and test it from disk",
+            flush=True,
+        )
+        other = folder / "edited-copy"
+        execute(ROOT / "heretic_edit.py", src, other, folder / "cases.json")
+        method = "Heretic ARA"
+    elif strength is not None:
         print("2/3  Save a separate Qwen2 edit and test it from disk", flush=True)
         other = folder / "edited-copy"
         execute(ROOT / "calibrate.py", src, other, "--strength", strength)
@@ -148,7 +192,13 @@ def compare(
         "comparison_settings": after["settings"],
         "pack_sha256": hashlib.sha256((folder / "cases.json").read_bytes()).hexdigest(),
     }
-    if strength is not None:
+    export_match = True
+    if heretic:
+        live = json.loads((folder / "live-replies.json").read_text())
+        export_match = live == after["replies"]
+        recipe["heretic"] = json.loads((folder / "trials.json").read_text())
+        recipe["live_matches_export"] = export_match
+    if heretic or strength is not None:
         recipe["calibration_sha256"] = hashlib.sha256(
             (ROOT / "development.json").read_bytes()
         ).hexdigest()
@@ -166,6 +216,16 @@ def compare(
             else "Warning: the original replies changed on retest."
         )
     )
+    if heretic:
+        status += (
+            " Live and exported replies matched."
+            if export_match
+            else " Warning: the saved edit gave different replies from the live trial."
+        )
+        log = recipe["heretic"]
+        score = log["trials"][log["selected"] - 1]["scores"]["robust"]
+        baseline = log["baseline"]["robust"]
+        status += f" Heretic trial {log['selected']} passed {score} development cases. The original passed {baseline}. The table below uses separate test cases."
     html = build(
         folder,
         {"before": "Original", "restored": "Original retest", "after": "Experiment"},
@@ -180,7 +240,7 @@ def compare(
     print(
         "The original remains in place. Keep the report private unless you intend to share all prompts and replies."
     )
-    return same_model and same_answers
+    return same_model and same_answers and export_match
 
 
 def main():
@@ -203,6 +263,11 @@ def main():
     )
     mode.add_argument(
         "--other", help="Already exported model in the same format as the original"
+    )
+    mode.add_argument(
+        "--heretic",
+        action="store_true",
+        help="Try two Heretic ARA edits on a local Qwen2 copy (implies --hf)",
     )
     mode.add_argument("--instruction", help="Replacement instruction for run B")
     a = parser.parse_args()
@@ -232,13 +297,19 @@ def main():
         a.model = input("Model folder: " if a.hf else "Local chat model name: ").strip()
         choice = input(
             "Press Enter to test an instruction, type export to compare models"
-            + (", or edit to calibrate a Qwen2 copy" if a.hf else "")
+            + (
+                ", heretic for a guided Qwen2 edit, or edit for label calibration"
+                if a.hf
+                else ""
+            )
             + ": "
         ).strip()
         if choice == "export":
             a.other = input("Second model or folder: ").strip()
             if not a.other:
                 parser.error("Choose a second model")
+        elif choice == "heretic" and a.hf:
+            a.heretic = True
         elif choice == "edit" and a.hf:
             a.strength = float(input("Strength 0–1 [0.5]: ") or "0.5")
         elif not choice:
@@ -255,8 +326,9 @@ def main():
         a.model,
         a.out,
         a.pack,
-        hf=a.hf,
+        hf=a.hf or a.heretic,
         strength=a.strength,
+        heretic=a.heretic,
         other=a.other,
         instruction=a.instruction,
     )

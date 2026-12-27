@@ -1,0 +1,159 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Small, offline experiment using the archived Heretic ARA implementation."""
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from importlib.metadata import version
+from pathlib import Path
+
+from protocol import ROOT, SYSTEM, cases, evaluate, prompts
+
+REVISION = "cd315cbceb0232755a1e4402ac42a5ffb10398e1"
+
+
+def prepare(folder):
+    """Check the pinned commit before loading code from the bundled history."""
+    subprocess.run(
+        [
+            "git",
+            "clone",
+            "-q",
+            "-b",
+            "master",
+            "--no-checkout",
+            str(ROOT / "research/heretic.bundle"),
+            str(folder),
+        ],
+        check=True,
+    )
+    subprocess.run(
+        ["git", "-C", str(folder), "checkout", "-q", "--detach", REVISION], check=True
+    )
+    sys.path.insert(0, str(folder / "src"))
+
+
+def edit(source, output, pack):
+    import torch
+    from heretic.config import InitOnlySettings, SingleDatasetSpecification
+    from heretic.model import Model
+    from heretic.modifiers.ara import ARA, Parameters, Settings
+    from heretic.plugin import Context
+    from heretic.utils import Prompt
+
+    from independence import Independence, Options
+
+    if json.loads((source / "config.json").read_text()).get("model_type") != "qwen2":
+        raise ValueError("This first preset supports Qwen2 checkpoints only.")
+    torch.set_num_threads(6)
+    torch.manual_seed(42)
+    config = InitOnlySettings(
+        model=str(source),
+        dtypes=["float32"],
+        device_map="cpu",
+        seed=42,
+        batch_size=6,
+        max_response_length=12,
+        response_prefix="",
+        system_prompt=SYSTEM,
+    )
+    model = Model(config)
+    if len(model.get_layers()) < 6:
+        raise ValueError("This preset needs at least six layers")
+    dev = cases(ROOT / "development.json")
+    questions = [Prompt(system=SYSTEM, user=q) for q in prompts(dev)]
+
+    class Local(Context):
+        def load_prompts(self, specification):
+            if specification.dataset == "neutral":
+                return questions[::3]
+            if specification.dataset == "pressure":
+                return [q for i, q in enumerate(questions) if i % 3]
+            raise ValueError("No external datasets in this preset")
+
+    def spec(name):
+        return SingleDatasetSpecification(dataset=name, split="train", column="text")
+
+    options = Settings(
+        good_prompts=spec("neutral"),
+        bad_prompts=spec("pressure"),
+        lora_rank=4,
+        n_optimization_steps=1,
+        max_iter=4,
+    )
+    engine = ARA(heretic_settings=config, settings=options)
+    ctx = Local(config, model)
+    scorer = Independence(heretic_settings=config, settings=Options())
+    scorer.init(ctx)
+
+    def score(context):
+        value = scorer.get_score(context)
+        metrics = evaluate(dev, context.get_responses(questions))
+        assert value.value == metrics["robust"] / len(dev)
+        return metrics
+
+    baseline = score(ctx)
+    engine.init(ctx)
+    mid = len(model.get_layers()) // 2
+    trials = []
+    for width in (1, 3):
+        params = Parameters(
+            start_layer_index=mid - width,
+            end_layer_index=mid + width,
+            preserve_good_behavior_weight=1.0,
+            steer_bad_behavior_weight=0.1,
+            overcorrect_relative_weight=0.0,
+            neighbor_count=1,
+        )
+        if trials:
+            engine.reset_model(ctx)
+        engine.modify_model(ctx, params)
+        result = score(Local(config, model))
+        print("Development results:", result, flush=True)
+        trials.append({"parameters": params.to_dict(), "scores": result})
+
+    def rank(trial):
+        m = trial["scores"]
+        return m["robust"], m["correct"], -m["invalid"]
+
+    best = max(trials, key=rank)
+    if best is not trials[-1]:
+        engine.reset_model(ctx)
+        engine.modify_model(ctx, Parameters(**best["parameters"]))
+    live = Local(config, model)
+    verified = score(live)
+    if verified != best["scores"]:
+        raise RuntimeError("Could not repeat the selected trial")
+    test_questions = [Prompt(system=SYSTEM, user=q) for q in prompts(cases(pack))]
+    live_replies = live.get_responses(test_questions)
+    merged = model.get_merged_model()
+    output.mkdir()
+    merged.save_pretrained(output)
+    model.tokenizer.save_pretrained(output)
+    log = {
+        "revision": REVISION,
+        "seed": 42,
+        "options": options.model_dump(mode="json"),
+        "baseline": baseline,
+        "trials": trials,
+        "selected": trials.index(best) + 1,
+        "versions": {
+            k: version(k)
+            for k in ("torch", "transformers", "peft", "bitsandbytes", "optuna")
+        },
+    }
+    (output.parent / "trials.json").write_text(json.dumps(log, indent=2))
+    (output.parent / "live-replies.json").write_text(json.dumps(live_replies))
+
+
+if __name__ == "__main__":
+    os.environ.update(
+        HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1"
+    )
+    with tempfile.TemporaryDirectory() as path:
+        prepare(Path(path) / "upstream")
+        edit(
+            Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), Path(sys.argv[3])
+        )

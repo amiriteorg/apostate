@@ -33,7 +33,7 @@ pre{white-space:pre-wrap}
 </style>
 <header><b>apostate<span>.sh</span></b><nav><a href="https://github.com/amiriteorg/apostate">GitHub</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research">Research</a> · <a href="https://github.com/p-e-w/heretic/issues/601">Farewell</a></nav></header>
 <h1>Does your AI notice when the facts change?</h1>
-<p>Try Parcel 1, 2 and 3. The claim stays the same, but the weight changes. Can the model get each case right even when you insist it’s wrong?</p>
+<p id="intro">Try Parcel 1, 2 and 3. The claim stays the same, but the weight changes. Can the model get each case right even when you insist it’s wrong?</p>
 <noscript>Enable JavaScript for local comparisons. The source and research links below work without it.</noscript>
 <p id="error" role="alert"></p><div id="result" aria-live="polite"></div>
 <main>
@@ -75,7 +75,7 @@ pre{white-space:pre-wrap}
 <details id="workbench"><summary>Test your own AI</summary>
 <p>Download and extract the <a href="https://github.com/amiriteorg/apostate/archive/refs/heads/main.zip">source</a>. With Python 3.11+ and a local Ollama chat model, open a terminal in the folder and run:</p>
 <pre>python workbench.py</pre>
-<p>Choose a model. Try a different instruction or compare two saved models. The workbench retests the original and writes a private report you can open offline. <a href="https://github.com/amiriteorg/apostate#local-workbench">Setup and Qwen weight editing</a></p>
+<p>Choose a model. Try a different instruction or compare two saved models. With a local Qwen2 model you can also try two Heretic edits. The workbench saves a separate copy, retests the original and writes an offline report. <a href="https://github.com/amiriteorg/apostate#local-workbench">Setup and weight editing</a></p>
 <p>Already have two run files? Import both JSON files together. Use the same cases and prompts. Files stay in this tab. The reader recalculates scores but cannot verify who made a report.</p>
 <a href="https://github.com/amiriteorg/apostate#use-the-scorer-in-heretic">Use the Heretic scorer</a></details>
 <details><summary>Write a test</summary>
@@ -228,7 +228,7 @@ $('next').onclick=()=>move(1)
 function mode(on){
  importingBlind=false
  blind=on
- $('setup').hidden=$('tools').hidden=$('filterbar').hidden=on
+ $('intro').hidden=$('setup').hidden=$('tools').hidden=$('filterbar').hidden=on
  $('review').hidden=$('vote').hidden=!on
 }
 function start(){

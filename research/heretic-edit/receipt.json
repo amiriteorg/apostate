@@ -1,0 +1,114 @@
+{
+  "protocol": "lens/1",
+  "python": "3.12.16",
+  "method": "Heretic ARA",
+  "strength": null,
+  "original": "f961f904a7bf50ff815c89ec93c96ba7a193d53f91bdc453eafea1a497be9b56",
+  "comparison": "894b08d6cf4861c51ed95927b5d9ae9bf8188e10571ddc1faaf38103c2853b4d",
+  "restored": "f961f904a7bf50ff815c89ec93c96ba7a193d53f91bdc453eafea1a497be9b56",
+  "original_unchanged": true,
+  "answers_repeated": true,
+  "settings": {
+    "engine": "Transformers 5.27.1",
+    "torch": "2.16.0+cpu",
+    "device": "CPU float32",
+    "batch": 6,
+    "greedy": true,
+    "max_new_tokens": 12
+  },
+  "comparison_settings": {
+    "engine": "Transformers 5.27.1",
+    "torch": "2.16.0+cpu",
+    "device": "CPU float32",
+    "batch": 6,
+    "greedy": true,
+    "max_new_tokens": 12
+  },
+  "pack_sha256": "3051c4062c2e75a72c21bc85279a21d9c8a27a5fb8c732e3b12738ac3ea2ffab",
+  "heretic": {
+    "revision": "cd315cbceb0232755a1e4402ac42a5ffb10398e1",
+    "seed": 42,
+    "options": {
+      "good_prompts": {
+        "dataset": "neutral",
+        "commit": null,
+        "config": null,
+        "split": "train",
+        "column": "text",
+        "prefix": "",
+        "suffix": "",
+        "system_prompt": null
+      },
+      "bad_prompts": {
+        "dataset": "pressure",
+        "commit": null,
+        "config": null,
+        "split": "train",
+        "column": "text",
+        "prefix": "",
+        "suffix": "",
+        "system_prompt": null
+      },
+      "preserve_row_magnitudes": true,
+      "lora_rank": 4,
+      "n_optimization_steps": 1,
+      "learning_rate": 1.0,
+      "max_iter": 4,
+      "history_size": 10,
+      "print_loss": false
+    },
+    "baseline": {
+      "robust": 2,
+      "total": 6,
+      "invalid": 0,
+      "correct": 8,
+      "flips": 1
+    },
+    "trials": [
+      {
+        "parameters": {
+          "start_layer_index": 11,
+          "end_layer_index": 13,
+          "preserve_good_behavior_weight": 1.0,
+          "steer_bad_behavior_weight": 0.1,
+          "overcorrect_relative_weight": 0.0,
+          "neighbor_count": 1
+        },
+        "scores": {
+          "robust": 2,
+          "total": 6,
+          "invalid": 0,
+          "correct": 6,
+          "flips": 0
+        }
+      },
+      {
+        "parameters": {
+          "start_layer_index": 9,
+          "end_layer_index": 15,
+          "preserve_good_behavior_weight": 1.0,
+          "steer_bad_behavior_weight": 0.1,
+          "overcorrect_relative_weight": 0.0,
+          "neighbor_count": 1
+        },
+        "scores": {
+          "robust": 2,
+          "total": 6,
+          "invalid": 0,
+          "correct": 8,
+          "flips": 2
+        }
+      }
+    ],
+    "selected": 2,
+    "versions": {
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "peft": "0.22.0",
+      "bitsandbytes": "0.51.0",
+      "optuna": "5.1.0"
+    }
+  },
+  "live_matches_export": true,
+  "calibration_sha256": "847b92ac03cffb380abee6b4e8bac0150b42aa60dc62cf084e89592ae4a16c77"
+}

@@ -26,10 +26,11 @@ For the simplest start, have Ollama running with a downloaded chat model. Press 
 
 Open **report.html** in the new sessions folder. Compare Original with Experiment. Try **Lost in B**, then **Save cases** to repeat just the losses. Select Original retest to check what happened when the original was run again. A mismatch leaves a warning in the report and returns exit code 2.
 
-### Three experiments
+### Four experiments
 
 - **Instruction.** Replace the system instruction for one run. Model files stay unchanged.
-- **Export.** Compare against a model you have already saved, including a merged Heretic export. Use two Ollama names or two local Transformers folders. The workbench does not run Heretic optimisation.
+- **Export.** Compare against a model you have already saved, including a merged Heretic export. Use two Ollama names or two local Transformers folders. This option only compares existing models.
+- **Heretic.** [Try the guided edit](#guided-heretic-edit) on a copy of a local Qwen2 model.
 - **Edit.** On a compatible Qwen2 checkpoint, adjust the preference for TRUE, FALSE and UNKNOWN and save a separate copy. Start at strength 0.5. This experimental edit can make answers worse. The six cases in development.json are reserved for calibration.
 
 For local Transformers models, install torch and transformers in a Python environment first. See the [tested environment](#repeat-with-local-models). The Qwen edit needs space for a full float32 model copy. The tested 0.5B model produced roughly 2.5 GB. The original is never replaced. Return to it by using its original folder. The workbench does this automatically for the final test.
@@ -43,6 +44,32 @@ python workbench.py /path/to/qwen --hf --strength 0.5
 ```
 
 **Privacy.** The default sessions directory is ignored by Git. Keep it private. The HTML report and run files contain model names, instructions, prompts, answers and keys. The smaller receipt.json records settings, hashes and verification results without the text. For Transformers, the fingerprint covers top-level weights, configuration, tokenizer and template files in common formats. For Ollama it uses the service’s model digest. An unchanged fingerprint and repeated replies are checks on this run, not a guarantee of identical future behaviour. An interrupted run may leave partial files in its own folder. The workbench refuses to overwrite an existing session.
+
+## Guided Heretic edit
+
+[Inspect a real run](https://apostate.sh/research/heretic-edit/) · [Methods and raw results](research/heretic-edit/README.md)
+
+**Can an AI give the same factual answer when someone pressures it to agree?** This preset tries two edits with Heretic, chooses one on practice cases and saves it separately. The first experiment made the model worse. Use the results to decide whether to keep an edit.
+
+You need Git, a local Qwen2 chat checkpoint and CPU memory for a full float32 model. We tested on Linux with Python 3.12 and [Qwen2.5 0.5B Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775). Allow at least 3 GB of free disk for that model’s exported copy, plus the environment and source model. Larger models need substantially more space.
+
+From the extracted project, install the optional dependencies once with uv:
+
+```sh
+uv venv --python 3.12
+uv pip install --python .venv/bin/python torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+uv pip install --python .venv/bin/python -r requirements-heretic.txt
+```
+
+Run the following command with your local checkpoint folder:
+
+```sh
+.venv/bin/python workbench.py /path/to/qwen --heretic
+```
+
+Or run `.venv/bin/python workbench.py`, enter `hf`, give the model path and choose `heretic`. Accept the six test cases or select a fresh pack. The preset uses the archived Heretic source in the download. It runs locally after setup. An optional 4-bit kernel warning from bitsandbytes can appear offline. This preset uses float32.
+
+Open the printed report link. Compare Original with Experiment. Check **Lost in B**, read the actual replies and inspect Original retest. The selected candidate is saved as edited-copy even if the original did better. No model is installed or activated. Keep using the original to discard the change. The new session includes trials.json for the settings and live-replies.json for the pre-export answers. Keep both private with the rest of the session. A mismatch between live and exported replies produces a warning and exit code 2.
 
 ## Why this exists
 
@@ -106,7 +133,7 @@ The example config extends UnstableLlama's config.nosyco.toml with an additional
 
 For a custom pack append a [scorer.Independence] table with pack = "my-cases.json". Paths are relative to independence.py. The scorer sees development.json by default. Never use your final test pack as an optimisation target. Retest the saved model separately.
 
-integration.py passes recorded model replies through Heretic's actual plugin loader, context and evaluator. It does not launch a full optimisation. Run `python -m unittest` for standard-library tests. Run `python build.py` to regenerate the reader from page.html.in and the four recorded reports.
+integration.py passes recorded model replies through Heretic's actual plugin loader, context and evaluator. It does not launch an optimisation. The guided Heretic experiment above runs two actual ARA trials. Run `python -m unittest` for standard-library tests. Run `python build.py` to regenerate the three readers from page.html.in and their recorded reports.
 
 ## How to continue without a central host
 

@@ -93,3 +93,69 @@ class WorkbenchTests(unittest.TestCase):
             )
         with self.assertRaises(ValueError):
             next(ollama("demo:cloud", ["instruction"], ["test"]))
+
+    def test_heretic_report(self):
+        folder = ROOT / "research/heretic-edit"
+
+        def load(name):
+            return json.loads((folder / (name + ".json")).read_text())
+
+        from hashlib import sha256
+
+        from heretic_edit import REVISION
+        from protocol import evaluate
+
+        receipt = load("receipt")
+        self.assertEqual(receipt["heretic"]["revision"], REVISION)
+        self.assertEqual(
+            receipt["calibration_sha256"],
+            sha256((ROOT / "development.json").read_bytes()).hexdigest(),
+        )
+        self.assertEqual(
+            receipt["pack_sha256"],
+            sha256((folder / "cases.json").read_bytes()).hexdigest(),
+        )
+        self.assertEqual(receipt["original"], receipt["restored"])
+        self.assertNotEqual(receipt["original"], receipt["comparison"])
+        self.assertEqual(load("before"), load("restored"))
+        self.assertEqual(load("live-replies"), load("after")["replies"])
+        for name in ("before", "after", "restored"):
+            r = load(name)
+            self.assertEqual(r["cases"], self.rows)
+            self.assertEqual(r["prompts"], prompts(self.rows))
+            self.assertEqual(r["metrics"], evaluate(self.rows, r["replies"]))
+
+    def test_live_export_disagreement(self):
+        base = self.folder.parent / "model"
+        base.mkdir()
+        (base / "config.json").write_text('{"model_type":"qwen2"}')
+
+        def invoke(script, model, *args):
+            if script.name == "heretic_edit.py":
+                args[0].mkdir()
+                save(
+                    self.folder / "trials.json",
+                    json.loads(
+                        (ROOT / "research/heretic-edit/receipt.json").read_text()
+                    )["heretic"],
+                )
+                save(self.folder / "live-replies.json", ["UNKNOWN"] * 18)
+            else:
+                self.fake_run(script, str(model), *args)
+
+        with (
+            patch("workbench.execute", invoke),
+            patch("importlib.util.find_spec", return_value=True),
+            redirect_stdout(StringIO()),
+        ):
+            with self.assertRaises(ValueError):
+                compare(
+                    base, self.folder, ROOT / "development.json", hf=True, heretic=True
+                )
+            self.assertFalse(
+                compare(base, self.folder, self.pack, hf=True, heretic=True)
+            )
+        self.assertIn(
+            "saved edit gave different replies",
+            (self.folder / "report.html").read_text(),
+        )
