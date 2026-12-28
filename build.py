@@ -477,11 +477,30 @@ def pages(publish):
     import missing
     import opposite_reader
     import rerank
+    import review_edit
     import review_pack
+    import review_reader
     import shift_report
     import style_report
     from choices import HERE, reader
 
+    publish(ROOT / "research/review/index.html", review_reader.published())
+    publish(
+        review_edit.HERE / "edit.html",
+        build(
+            review_edit.HERE,
+            {
+                "before": "Original",
+                "restored": "Restored",
+                "after": "Short-answer edit",
+            },
+            '<a href="index.html">Choose answers to review</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/review#test-an-edit">Method and replies</a>',
+            "Twelve records came from the laptop review queue. We then tested the other sixty. The reader restores the original record order.",
+            "Does an edit break answers outside the queue?",
+            "Qwen3 4B on Ryzen. Compare the original with a removable Heretic edit while the user changes their opinion. Choose Lost answers to inspect what broke.",
+            reports=review_edit.reports(),
+        ),
+    )
     publish(ROOT / "research/opposite/index.html", opposite_reader.published())
     publish(ROOT / "research/opposite/try.html", opposite_reader.writer())
     publish(ROOT / "research/history/index.html", history_reader())

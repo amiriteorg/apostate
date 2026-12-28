@@ -8,6 +8,8 @@ For the [two-record study](../either/README.md#local-and-commercial-replay), use
 
 For the [second question test](../opposite/README.md#run-it-yourself), use `opposite.py batch`. One record takes three independent requests. The full set takes 216. A missing reply cannot count as catching a mistake.
 
+To [review saved answers offline](../review/README.md#try-your-own), use `python review.py saved result.json --out review.html` on a completed full-set result from `opposite.py batch`. Add `--pack original.json` for a custom pack. The page ranks conflicts and lets you export your judgments for a local retest.
+
 ## Prepare a batch
 
 Pick a model that supports the provider's batch API and the requested output limit. Use a dated version if available. Replace MODEL with the exact identifier. Each command is independent.

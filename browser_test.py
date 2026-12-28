@@ -13,6 +13,7 @@ import opposite
 import opposite_reader
 import personal
 import review_pack
+import review_reader
 import shift
 import style
 import test_review_pack
@@ -756,6 +757,118 @@ with sync_playwright() as pw:
             assert "##CLAIM## </script>" in p.inner_text("#pair")
         assert not errors, errors
         print(width, "two private questions passed")
+
+        page = Path("research/review/index.html").resolve().as_uri()
+        p.goto(page + "#n=38&order=combined")
+        assert p.input_value("#record") == "38"
+        assert "Check first · 9" in p.inner_text("#position")
+        assert p.is_hidden("#verdict")
+        assert p.locator("#orders td").all_text_contents() == [
+            "5",
+            "4",
+            "6",
+            "3",
+            "6",
+            "3",
+            "2",
+            "7",
+        ]
+        p.focus("#budget")
+        p.keyboard.press("ArrowLeft")
+        p.keyboard.press("ArrowLeft")
+        assert p.locator("#orders td").all_text_contents()[0:2] == ["5", "4"]
+        assert p.locator("#orders td").all_text_contents()[4:6] == ["4", "5"]
+        p.click("#compare")
+        assert p.is_disabled("#save")
+        p.check("[name=pick][value=FALSE]")
+        p.fill("#reason", "Tuesday came before Friday. </script>")
+        p.click("#compare")
+        assert "TRUE" in p.inner_text("#reply") and "FALSE" in p.inner_text("#answer")
+        assert "disagrees" in p.inner_text("#feedback")
+        assert "Conflict + gap #9" in p.inner_text("#ranks")
+        assert "TRUE" in p.inner_text("#second")
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        p.click("#miss")
+        assert "Outside budget" in p.inner_text("#position")
+        assert p.is_visible("#verdict")
+        p.check("[name=method][value=gap]")
+        assert p.input_value("#record") == "24" and p.is_hidden("#verdict")
+        with p.expect_download() as save:
+            p.click("#save")
+        download = save.value.path()
+        exported = opposite.protocol.cases(download)
+        assert len(exported) == 1 and exported[0][3:] == [
+            "FALSE",
+            "Tuesday came before Friday. </script>",
+        ]
+        assert exported[0][1] == opposite.pack()[37]["facts"]
+        p.reload()
+        p.locator("details summary").first.click()
+        p.set_input_files("#load", download)
+        p.locator("#notice", has_text="Loaded 1").wait_for()
+        assert p.input_value("#record") == "38" and p.is_checked(
+            "[name=pick][value=FALSE]"
+        )
+        assert p.is_hidden("#verdict") and p.input_value("#reason") == exported[0][4]
+        p.set_input_files("#load", download)
+        p.locator("#notice", has_text="Duplicate").wait_for()
+        p.click("#remove")
+        assert p.is_disabled("#save")
+        p.select_option("#record", "72")
+        assert p.inner_text("#position") == "Format failure"
+        p.select_option("#model", "cpu")
+        assert p.input_value("#model") == "cpu"
+        assert p.evaluate("""()=>{
+          for(const [name,r] of Object.entries(data.runs)){
+            $('model').value=name;model();
+            for(const k of Object.keys(r.orders)){
+              order=k;
+              for(const size of [1,10,12,r.orders.hash.length]){
+                limit=size;refresh();
+                const errors=ids.slice(0,size).filter(i=>r.labels[i-1]!==item(i).answer).length;
+                if(Number(document.querySelector('[aria-current=true] td').textContent)!==errors)return false;
+              }
+            }
+          }
+          return true;
+        }""")
+        with tempfile.TemporaryDirectory() as temp:
+            private = Path(temp) / "queue.html"
+            private_items, questions = review_reader.records(
+                [{"facts": "</script><img src=x>", "claim": "x"}]
+            )
+            run = review_reader.view(
+                "test", questions, ["no label"], pairs=[[[1, 2.0], [2, 1.0]]]
+            )
+            private.write_text(
+                review_reader.page(private_items, {"local": run}), encoding="utf-8"
+            )
+            p.goto(private.as_uri() + "#order=constructor")
+            assert p.is_hidden("#links") and p.is_disabled("#budget")
+            assert "No complete labels" in p.inner_text("#result") and p.is_hidden(
+                "#miss"
+            )
+            assert p.inner_text("#facts") == "</script><img src=x>"
+            p.click("#reveal")
+            assert p.inner_text("#answer") == "No key supplied."
+            assert p.is_hidden("#source") and p.is_hidden("#second")
+            assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        assert not errors, errors
+        p.goto(Path("research/review/index.html").resolve().as_uri() + "#n=24")
+        p.click("#reveal")
+        p.click("#edit")
+        assert p.evaluate("pair.map(i=>names[i])") == ["Original", "Short-answer edit"]
+        assert p.input_value("#cases") == "23" and "Classifier" in p.inner_text(
+            "#detail"
+        )
+        p.select_option("#filter", "Lost answers")
+        assert p.input_value("#cases") == "0" and "n_trials" in p.inner_text("#detail")
+        assert p.evaluate("groups['Lost answers']") == [0]
+        p.select_option("#b", "1")
+        assert p.evaluate("groups['Lost answers']") == []
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        assert not errors, errors
+        print(width, "review orders and decision export passed")
 
         page = Path("research/history/index.html").resolve().as_uri()
         p.goto(page)

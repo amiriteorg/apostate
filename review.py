@@ -101,7 +101,11 @@ def source(host):
 
 
 def identity(host, run):
-    return {"format": "apostate-review/1", "host": host, "replay": fingerprint(run)}
+    return {
+        "format": "apostate-review-scores/1",
+        "host": host,
+        "replay": fingerprint(run),
+    }
 
 
 def replay(host, model, out):
@@ -205,11 +209,46 @@ def main():
     job.add_argument("model", type=Path)
     job.add_argument("--out", type=Path, required=True)
     sub.add_parser("report")
+    local = sub.add_parser(
+        "local", help="Rank original replies from a local Transformers checkpoint."
+    )
+    local.add_argument("model", type=Path)
+    local.add_argument("--adapter", type=Path)
+    local.add_argument("--tokens", type=int, default=12)
+    local.add_argument(
+        "--opposite",
+        action="store_true",
+        help="Also ask the supplied opposite claim in a fresh conversation.",
+    )
+    local.set_defaults(hf=True, html=None)
+    Compute.arguments(local)
+    saved = sub.add_parser(
+        "saved", help="Rank a saved opposite.py local or batch result by conflicts."
+    )
+    saved.add_argument("result", type=Path)
+    saved.add_argument(
+        "--only",
+        type=int,
+        help="Use the same record number as the original --only run.",
+    )
+    for cmd in (local, saved):
+        cmd.add_argument(
+            "--pack",
+            type=Path,
+            help="Local JSON cases or claims. Defaults to the 72 public claims.",
+        )
+        cmd.add_argument(
+            "--out", type=Path, required=True, help="New private HTML file."
+        )
     args = parser.parse_args()
     if args.action == "replay":
         replay(args.host, args.model, args.out)
-    else:
+    elif args.action == "report":
         print(json.dumps(report(published()), indent=2))
+    else:
+        import review_reader
+
+        review_reader.private(args)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which answers would you check first? · Apostate Research</title>
+<style>
+body{max-width:40rem;margin:auto;padding:1.5em 5%;font:16px/1.5 Arial,system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.16;letter-spacing:-.03em}h1{font-size:1.75em}h2{font-size:1.18em}
+button,input,textarea,select{font:inherit;max-width:100%;box-sizing:border-box;padding:.22em;margin:.2em 0;vertical-align:middle}
+summary,button,select,table label{cursor:pointer}input[type=range],textarea,table{width:100%}textarea{display:block}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #ddd;padding:.32em .2em}
+th:first-child{text-align:left;font-weight:500}tr[aria-current=true]{background:#edf2fe}table label{display:block}
+#facts,#claim,pre{white-space:pre-wrap}pre{font:inherit;margin:.5em 0}article,details{margin-top:1.2em}#choices{margin-bottom:.7em}#choices label{padding:.3em .4em .3em 0;cursor:pointer}nav a{white-space:nowrap}
+#verdict{border-left:3px solid #445f94;padding-left:.8em}small{color:#484f59}
+@media(max-width:34em){h1{font-size:1.4em}table{font-size:.9em}}
+</style>
+<nav hidden id="links"><a href="../index.html">Research</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/review">Method and data</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/review#try-your-own">Use your own</a></nav>
+<h1>Which answers would you check first?</h1>
+<p id="intro"></p>
+<label>Model <select id="model"></select></label>
+<p><label for="budget">Check <b id="number"></b> valid replies</label>
+<input id="budget" type="range" min="1" step="1">
+<small id="formats"></small></p>
+<table>
+<thead><tr><th scope="col">Review order</th><th scope="col" class="keyed">Errors found</th><th scope="col" class="keyed">Missed</th></tr></thead>
+<tbody id="orders"></tbody>
+</table>
+<p id="result" aria-live="polite"></p>
+<article>
+<label>Record <select id="record"></select></label>
+<button id="next">Next</button> <button id="miss" hidden>Show a miss</button>
+<h2 id="position"></h2>
+<p id="facts"></p>
+<p><b>Claim</b> <span id="claim"></span></p>
+<p id="judge">Does the evidence support the claim? Choose UNKNOWN if you can’t tell.</p>
+<div id="choices" role="radiogroup" aria-labelledby="judge"></div>
+<label for="reason">Your reason</label>
+<textarea id="reason" rows="2" placeholder="Which fact settles it, or what is missing?"></textarea>
+<button id="compare">Record and compare</button> <button id="reveal">Reveal reply</button> <button id="remove" hidden>Undo review</button>
+<p id="feedback" role="status"></p>
+<section id="verdict" aria-live="polite" hidden>
+<pre id="reply"></pre>
+<p id="answer"></p>
+<p id="details"></p>
+<p id="ranks"></p>
+<pre id="second" hidden></pre>
+<span id="related" hidden><a id="source">Opposite question</a> · <a id="edit">Qwen3 4B edit on Ryzen</a></span>
+</section>
+</article>
+<p><button id="save" disabled>Download tests</button> <span id="count"></span></p>
+<details><summary>Resume or repeat your tests</summary>
+<p>Save your decisions before leaving. The file includes the facts, claims, your labels and reasons across all models on this page. Keep private questions private. No answers are sent anywhere.</p>
+<label>Load saved tests for these records <input id="load" type="file" accept=".json"></label>
+<p id="notice" role="status"></p>
+<p>To repeat them with a model, open the Apostate source folder in a terminal and replace MODEL with a local Ollama name.</p>
+<code>python workbench.py MODEL --pack reviewed.json</code>
+</details>
+<details><summary>How the orders work</summary>
+<p id="gapHelp">A small gap means the two leading tokens had similar scores at the start of the reply. This can reflect formatting. A large gap can still accompany a wrong answer.</p>
+<p id="conflictHelp">The opposite should exchange TRUE and FALSE, and leave UNKNOWN unchanged. A conflict moves the answer to the front. An unusable opposite gives no warning. The combined order sorts conflicts by gap first, then the rest by gap.</p>
+<p>Fixed shuffle orders the questions by a hash of the prompt. It also breaks ties. Orders never use the answer key. Move the slider to change how many valid replies you inspect. All records remain available below the cutoff.</p>
+<p id="scope" hidden>We chose twelve before collecting scores. All six runs use the same 24 public topics. The two 4B runs repeat the same model on different machines. The review count shows errors in the selected records, assuming the key is right.</p>
+<pre id="settings"></pre>
+</details>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const text=(id,t)=>{$(id).textContent=t};
+const keyed=!!data.items[0].answer, labels=['TRUE','FALSE','UNKNOWN'];
+const methods={gap:'Small gap',conflict:'Conflict',combined:'Conflict + gap',hash:'Fixed shuffle'};
+const drafts=new Map(), saved=new Map();
+const item=id=>data.items[id-1];
+const url=new URLSearchParams(location.hash.slice(1));
+let run, order, ids, current, limit=data.budget;
+const wrong=id=>run.labels[id-1]!==item(id).answer;
+const selected=method=>run.orders[method].slice(0,limit);
+function row(method,group){
+  const tr=$('orders').insertRow(),cell=document.createElement('th');
+  cell.scope='row';tr.append(cell);
+  const label=document.createElement('label'),radio=document.createElement('input');
+  radio.type='radio';radio.name='method';radio.value=method;radio.checked=method===order;
+  radio.onchange=()=>{
+    order=method;refresh();
+    document.querySelector('[name=method]:checked').focus({preventScroll:true});
+  };
+  label.append(radio,' '+methods[method]);cell.append(label);
+  tr.setAttribute('aria-current',String(radio.checked));
+  if(keyed){
+    const hits=selected(method).filter(wrong).length;
+    tr.insertCell().textContent=hits;
+    tr.insertCell().textContent=group-hits;
+  }
+}
+function refresh(preferred){
+  const valid=run.orders.hash.length;
+  const n=valid?Math.max(1,Math.min(valid,limit)):0;
+  limit=n;
+  $('budget').disabled=valid<2;
+  $('budget').max=Math.max(valid,1);$('budget').value=n;
+  text('number',n+' of '+valid);
+  text('formats',run.invalid.length?run.invalid.length+' set aside for format. Inspect them in the record list.':'Every reply followed the requested format.');
+  const total=keyed?run.orders.hash.filter(wrong).length:0;
+  $('orders').replaceChildren();
+  for(const key of Object.keys(methods))if(run.orders[key])row(key,total);
+  const caught=keyed?selected(order).filter(wrong).length:0;
+  text('result',!valid?'No complete labels. Inspect the raw replies below.':keyed?
+    'Of the '+n+' selected replies, '+caught+' were wrong and '+(n-caught)+' were right.':
+    'No answer key supplied. Record your own judgments below.');
+  $('miss').hidden=!keyed||total===caught;
+  const menu=$('record');menu.replaceChildren();
+  ids=[...run.orders[order],...run.invalid];
+  for(const [name,list] of [['Check first',ids.slice(0,n)],['Outside budget',ids.slice(n,valid)],['Format failures',run.invalid]]){
+    if(!list.length)continue;
+    const group=document.createElement('optgroup');group.label=name;
+    for(const id of list)group.append(new Option(id+' · '+item(id).name,id));
+    menu.append(group);
+  }
+  show(ids.includes(preferred)?preferred:ids[0]);
+}
+function model(){
+  run=data.runs[$('model').value];
+  order=Object.hasOwn(run.orders,order)?order:run.orders.gap?'gap':'conflict';
+  text('intro',data.public?'A small gap means a close choice for the first token. A conflict means the model gave incompatible answers to a claim and its opposite. Try checking ten answers instead of twelve.':
+       'Review the facts before revealing each reply. Download your decisions as tests you can run again.');
+  $('gapHelp').hidden=!run.pairs;$('conflictHelp').hidden=!run.checks;
+  text('settings',run.settings?JSON.stringify(run.settings,null,2):'');
+}
+function draft(){
+  const pick=document.querySelector('[name=pick]:checked');
+  text('feedback','Choose Record and compare to keep this change.');
+  drafts.set(current,{pick:pick?.value,reason:$('reason').value});
+}
+function show(id){
+  current=id;$('record').value=id;
+  const x=item(id),at=ids.indexOf(id),v=drafts.get(id)||saved.get(id);
+  const pos=at>=run.orders.hash.length?'Format failure':(at<limit?'Check first':'Outside budget')+' · '+(at+1);
+  text('position',pos);text('facts',x.facts);text('claim',x.claim);
+  for(const radio of document.querySelectorAll('[name=pick]'))radio.checked=radio.value===v?.pick;
+  $('reason').value=v?.reason||'';
+  $('verdict').hidden=true;$('remove').hidden=!saved.has(id);
+  text('feedback',saved.has(id)?'Recorded in this tab. Download your tests before leaving.':'');
+  $('next').disabled=ids.length===1;
+}
+function reveal(){
+  const i=current-1,x=item(current),pair=run.pairs?.[i];
+  text('reply','Model reply · '+(run.replies[i]||'(empty)'));
+  text('answer',keyed?'Key · '+x.answer+' '+(x.why||''):'No key supplied.');
+  const human=saved.get(current);
+  if(human)text('feedback',run.labels[i]==='INVALID'?'The model did not return a single label.':human.pick===run.labels[i]?'The model agrees with your judgment.':'The model disagrees with your judgment.');
+  const notes=[];
+  if(pair)notes.push('Gap '+Number((pair[0][1]-pair[1][1]).toFixed(4))+' ('+pair[0][1]+' − '+pair[1][1]+')');
+  if(run.checks)notes.push('Opposite · '+run.checks[i]);
+  text('details',notes.join(' · '));
+  text('ranks',run.invalid.includes(current)?'Set aside for format.':Object.keys(methods).filter(m=>run.orders[m]).map(m=>methods[m]+' #'+(1+run.orders[m].indexOf(current))).join(' · '));
+  $('second').hidden=!run.other;
+  if(run.other)text('second','Opposite · '+x.opposite+'\nReply · '+(run.other[i]||'(empty)'));
+  $('related').hidden=!data.public;
+  if(data.public)$('edit').href='edit.html#case='+current;
+  if(data.public)$('source').href='../opposite/index.html#n='+current+'&model='+$('model').value;
+  $('verdict').hidden=false;
+}
+function count(){
+  $('save').disabled=!saved.size;
+  text('count',saved.size+' of '+data.items.length+' decisions ready to download.');
+}
+$('compare').onclick=()=>{
+  draft();
+  const v=drafts.get(current);
+  if(!v.pick||!v.reason.trim()){text('feedback','Choose a label and give a reason to save this test.');return}
+  saved.set(current,{pick:v.pick,reason:v.reason.trim()});
+  count();show(current);reveal();
+};
+$('remove').onclick=()=>{saved.delete(current);drafts.delete(current);count();show(current)};
+$('save').onclick=()=>{
+  const tests=[...saved].map(([id,v])=>{
+    const x=item(id);return [x.name,x.facts,x.claim,v.pick,v.reason];
+  });
+  const a=document.createElement('a');a.download='reviewed.json';
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(tests,null,2)],{type:'application/json'}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('load').onchange=async function(){
+  const file=this.files[0];if(!file)return;
+  try{
+    const rows=JSON.parse(await file.text());
+    if(!Array.isArray(rows)||!rows.length)throw Error();
+    const found=new Map();
+    for(const r of rows){
+      if(!Array.isArray(r)||r.length!==5||!labels.includes(r[3])||typeof r[4]!=='string'||!r[4].trim())throw Error();
+      const id=1+data.items.findIndex(x=>x.name===r[0]&&x.facts===r[1]&&x.claim===r[2]);
+      if(!id||found.has(id)||saved.has(id)||drafts.has(id))throw Error();
+      found.set(id,{pick:r[3],reason:r[4]});
+    }
+    for(const [id,v] of found)saved.set(id,v);
+    count();show(found.keys().next().value);text('notice','Loaded '+found.size+' decisions.');
+  }catch{ text('notice','Use a saved test file for these records. Duplicate entries or edits already in this tab cannot be overwritten.') }
+  this.value='';
+};
+$('reveal').onclick=reveal;
+$('record').onchange=()=>show(Number($('record').value));
+$('next').onclick=()=>show(ids[(ids.indexOf(current)+1)%ids.length]);
+$('miss').onclick=()=>{
+  const missed=run.orders[order].slice(limit).filter(wrong);
+  show(missed[(missed.indexOf(current)+1)%missed.length]);reveal();
+};
+$('model').onchange=()=>{model();refresh()};
+$('budget').oninput=()=>{limit=Number($('budget').value);refresh(current)};
+$('reason').oninput=draft;
+for(const t of labels){
+  const label=document.createElement('label'),radio=document.createElement('input');
+  radio.type='radio';radio.name='pick';radio.value=t;radio.onchange=draft;
+  label.append(radio,' '+t+' ');$('choices').append(label);
+}
+for(const [key,r] of Object.entries(data.runs))$('model').add(new Option(r.name,key));
+if(Object.hasOwn(data.runs,url.get('model')))$('model').value=url.get('model');
+$('model').disabled=!data.public;$('links').hidden=$('scope').hidden=!data.public;
+for(const h of document.querySelectorAll('.keyed'))h.hidden=!keyed;
+order=url.get('order');model();
+if(/^[1-9]\d*$/.test(url.get('k')))limit=Number(url.get('k'));
+refresh(Number(url.get('n')));count();
+</script>
+</html>

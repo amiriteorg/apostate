@@ -35,7 +35,7 @@ def commands(sub):
     return local, batch
 
 
-def collect(args, qs):
+def collect(args, qs, *, observe=None, checks=()):
     """No provider client. Local inference or import of a completed response file."""
     for p in (args.out, args.html):
         if p is not None and p.exists():
@@ -89,6 +89,8 @@ def collect(args, qs):
                     compute=Compute.parse(args),
                     adapter=args.adapter,
                     tokens=args.tokens,
+                    observe=observe,
+                    checks=checks,
                 )
             )
             settings["base_sha256"] = base

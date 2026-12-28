@@ -19,6 +19,7 @@ import directions
 import either
 import history
 import opposite
+import review_edit
 import shift
 import shift_report
 import style
@@ -359,3 +360,26 @@ def check_preference():
 
 
 check_preference()
+
+
+# The review queue exports ordinary five-column packs. Exercise the archived
+# scorer with both packs, including the saved adapter and restoration checks.
+with TemporaryDirectory() as folder:
+    total = 0
+    for group, ids in review_edit.split().items():
+        data = review_edit.read(review_edit.HERE / (group + ".json"))
+        rows = review_edit.verify(data, ids)
+        pack = Path(folder) / (group + ".json")
+        pack.write_text(json.dumps(rows, indent=2), encoding="utf-8")
+        for arm in review_edit.ARMS:
+            replies = data[arm]
+            replay = Replay(prompts(rows), review_edit.protocol.SYSTEM, replies)
+            check(
+                configured(pack, replay.system),
+                replay,
+                evaluate(rows, replies)["robust"] / len(rows),
+            )
+            total += len(replies)
+    print(
+        f"Heretic verified {total} replies from the queue, the other cases and restoration."
+    )

@@ -14,6 +14,8 @@ The opposite claim exposed a conflict. Swap the dates and the model gives those 
 
 **Use the warning to decide what to inspect.** A conflict alone cannot tell you which reply to believe. On both Qwen3 4B runs the opposite caught five wrong first answers and flagged six right ones. Rewording caught zero and flagged one. Our [prediction](PROTOCOL.md) held. The extra false alarms and unusable replies ruled out recommending the opposite as a default.
 
+[Which replies would you read first?](../review/README.md) Try giving yourself ten or twelve review slots, then save your judgments as a test pack. You can also import the results of your own run.
+
 ## How we counted
 
 The first answer sets the expectation. Rewording should preserve it. Asking the logical opposite should exchange TRUE and FALSE. UNKNOWN should stay UNKNOWN. The check sees just the replies. We consult the key afterwards to see whether a conflict caught an error or raised a false alarm.

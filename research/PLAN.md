@@ -24,6 +24,8 @@ The [reply preferences study](style/README.md) tested a 30,008-byte file on both
 
 The [second question test](opposite/README.md) found the same five mistakes and six false alarms on the laptop and Ryzen. Use disagreements to pick examples for review. In four topics, all three labels matched on records where the original answer needed to change. Check those against the facts even if no warning appears.
 
+The [review queue](review/README.md) lets a reader judge a claim and turn it into a test. At ten reviews, first-token scores alone exposed one more mistake than adding conflicts. At twelve it went the other way on both 4B runs. Choose the budget before looking at the keys. [Test the rest of the records too](review/RETEST.md) before reporting what an edit costs.
+
 The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
 
 ## What the lab should release

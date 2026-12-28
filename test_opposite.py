@@ -197,6 +197,7 @@ class OppositeTest(unittest.TestCase):
         from unittest.mock import patch
 
         import commercial
+        import review
         from test_commercial import fixture
 
         for provider in commercial.PROVIDERS:
@@ -240,6 +241,24 @@ class OppositeTest(unittest.TestCase):
                 ):
                     o.main()
                 self.assertEqual(o.read(d / "result")["scores"]["all_three"], [1])
+                page = d / "review.html"
+                with patch(
+                    "sys.argv",
+                    [
+                        "review.py",
+                        "saved",
+                        str(d / "result"),
+                        "--only",
+                        "38",
+                        "--out",
+                        str(page),
+                    ],
+                ):
+                    review.main()
+                self.assertIn(
+                    '"checks":["consistent"]', page.read_text(encoding="utf-8")
+                )
+                self.assertIn('"conflict":[1]', page.read_text(encoding="utf-8"))
                 data.write_text("\n".join(lines[1:]))
                 with (
                     patch(
