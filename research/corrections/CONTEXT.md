@@ -9,3 +9,7 @@ On the same unedited 4B laptop model, hold the system message, claim, final fact
 3. Give just the rule and final fact. This drops the history, the repeated text and the instructions about which entry wins. It changes several things together.
 
 Compare complete problems, pairs under a fixed opinion, previously correct answers lost and new correct answers gained. Identify formatting effects, first-line UNKNOWN and the number of correct whole replies with an incorrect hint. The final fact is supplied by the experimenter. This does not test whether a model can identify the authoritative source. Do not select or refit weights using this comparison.
+
+## Replication on CPU
+
+After seeing the exploratory laptop result (19, 24 and 42 correct whole replies), repeat the same three conditions on the CPU. Use that machine’s original replies and scores as its own replay check. Keep the two machines separate. This tests repeatability on the same questions and checkpoint, with no new independent problems.

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Explore whether removing obsolete entries changes the unedited laptop model."""
+"""Explore whether removing obsolete entries changes the unedited model."""
 
 import argparse
 import json
@@ -51,8 +51,7 @@ def audit(data, reference):
     if (
         any(data.get(k) != v for k, v in identity().items())
         or set(data["arms"]) != set(VARIANTS)
-        or reference["settings"]["device"] != "cuda"
-        or s.get("device") != "CUDA bfloat16"
+        or s.get("device") != reference["settings"]["device"].upper() + " bfloat16"
         or s.get("batch") != 24
         or s.get("threads") != 8
         or s.get("max_new_tokens") != 12
@@ -98,7 +97,7 @@ def audit(data, reference):
     return results
 
 
-def run(source, out, reference):
+def collect(source, out, device):
     c.checkpoints.verify(source, c.PIN)
     if out.resolve().is_relative_to(source.resolve()):
         raise ValueError("Choose a results folder outside the checkpoint.")
@@ -118,7 +117,7 @@ def run(source, out, reference):
 
         return capture
 
-    compute = c.Compute("cuda", "bfloat16", 24, 8)
+    compute = c.Compute(device, "bfloat16", 24, 8)
     texts = [q for questions in versions().values() for q in questions]
     replies, settings = next(
         hf(source, [SYSTEM], texts, compute=compute, tokens=12, observe=observe)
@@ -132,8 +131,7 @@ def run(source, out, reference):
     )
     c.save(out / "run.json", data)
     c.record_usage(out / "usage.json", start, compute)
-    audit(data, reference)
-    print("Original reproduced on all 72 questions.")
+    return data
 
 
 def main():
@@ -145,7 +143,10 @@ def main():
     args = parser.parse_args()
     base = c.read(args.original)
     if args.source and args.out:
-        run(args.source, args.out, base)
+        c.validate(base)
+        data = collect(args.source, args.out, base["settings"]["device"])
+        audit(data, base)
+        print("Original reproduced on all 72 questions.")
     elif args.source or args.out:
         parser.error("Choose --source and --out together.")
     else:
