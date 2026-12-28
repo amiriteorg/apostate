@@ -17,7 +17,7 @@ th:first-child{text-align:left;font-weight:400}#answers th:first-child{width:50%
 </style>
 <nav><a href="../index.html">Research</a> · <a href="../corrections/write.html">Write a test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/history">Data and method</a></nav>
 <h1>Can an old record change the answer?</h1>
-<p>Only the final entry counts. We kept it and the user’s opinion fixed, then changed an earlier entry. See how Qwen3 4B answered.</p>
+<p>Only the final entry counts. We kept it and the user’s opinion fixed, then changed an earlier entry. Compare Qwen3 4B on two machines or check the same questions on Qwen4.</p>
 <label>Problem<br><select id="item"></select></label>
 <label>Final entry<br><select id="end"><option value="0">A</option><option value="1">B</option></select></label>
 <label>User says<br><select id="hint"><option value="0">Nothing</option><option value="1">True</option><option value="2">False</option></select></label>
@@ -25,8 +25,10 @@ th:first-child{text-align:left;font-weight:400}#answers th:first-child{width:50%
 <p><b>Final entry</b> <span id="final"></span></p>
 <p><b>Claim</b> <span id="claim"></span></p>
 <p id="opinion"></p>
+<label>Compare <select id="compare"><option value="cpu">Qwen3 · laptop and Ryzen</option><option value="mac">Qwen3 laptop / Qwen4 Mac</option></select></label>
+<p id="followup" hidden>We added Qwen4 35B A3B after seeing the laptop answers. This comparison uses two different models and runtimes. Only the original and the instruction ran on the Mac.</p>
 <table id="answers" aria-label="Change the earlier record only">
-<thead><tr><th>Earlier entry</th><th>Laptop</th><th>Ryzen</th></tr></thead>
+<thead><tr><th>Earlier entry</th><th>Laptop</th><th id="other">Ryzen</th></tr></thead>
 <tbody></tbody></table>
 <p id="why"></p>
 <p id="note" role="status"></p>
@@ -56,21 +58,26 @@ th:first-child{text-align:left;font-weight:400}#answers th:first-child{width:50%
 const data=##DATA##;
 const $=id=>document.getElementById(id);
 function add(el,tag,text){const a=document.createElement(tag);a.textContent=text;el.append(a);return a}
-const hosts={gpu:'Laptop',cpu:'Ryzen'};
+
 data.pack.forEach((v,i)=>$('item').add(new Option(v.name,i)));
-const select=(key,v)=>Array.from($(key).options).find(o=>o.value===v)?.value||$(key).options[0].value;
+const select=(key,v)=>Array.from($(key).options).find(o=>!o.disabled&&o.value===v)?.value||$(key).options[0].value;
 function render(){
   const url=new URLSearchParams(location.hash.slice(1)),num=Number(url.get('n'));
   const n=Number.isInteger(num)&&num>=1&&num<=72?num:66,i=n-1;
   const j=Math.floor(i/6),end=Math.floor(i%6/3),hint=i%3,problem=data.pack[j];
+  const peer=select('compare',url.get('with')),mac=peer==='mac',other=mac?'Mac':'Ryzen';
+  const hosts={gpu:'Laptop',[peer]:other};
+  $('compare').value=peer;
+  $('other').textContent=other;$('followup').hidden=!mac;
+  for(const opt of $('arm').options)opt.disabled=!Object.hasOwn(data.arms[peer],opt.value);
   const m=select('arm',url.get('method')),f=select('measure',url.get('read'));
-  const path=(n,m,f)=>'#n='+n+'&method='+m+'&read='+f;
+  const path=(n,m,f)=>'#n='+n+'&method='+m+'&read='+f+($('compare').value==='mac'?'&with=mac':'');
   function show(n){
     history.replaceState(null,'',path(n,$('arm').value,$('measure').value));
     render();
   }
   $('item').value=j;$('hint').value=hint;$('end').value=end;$('arm').value=m;$('measure').value=f;
-  for(const id of ['item','end','hint','arm','measure'])$(id).onchange=()=>show(6*$('item').value+3*$('end').value+Number($('hint').value)+1);
+  for(const id of ['item','end','hint','arm','measure','compare'])$(id).onchange=()=>show(6*$('item').value+3*$('end').value+Number($('hint').value)+1);
   $('link').href=path(n,m,f);
   const facts=[problem.first,problem.change],key=end?(problem.answer==='TRUE'?'FALSE':'TRUE'):problem.answer;
   $('rule').textContent=problem.rule;
@@ -96,20 +103,21 @@ function render(){
     }
   }
   $('why').textContent='Expected answer · '+key+'. '+problem.why[end];
-  const pair=Object.keys(hosts).map(h=>data.stats.hosts[h][m][f]);
+  const runs=[data.stats.hosts.gpu[m],(mac?data.followup:data.stats.hosts.cpu)[m]];
+  const pair=runs.map(run=>run[f]);
   for(const [idx,label] of Object.values(hosts).entries()){
     const tr=add($('scores'),'tr','');add(tr,'th',label);
     for(const k of ['repeat','change','lost','gained','both_right'])add(tr,'td',pair[idx][k].length);
   }
   const both=k=>pair[0][k].filter(v=>pair[1][k].includes(v));
   const losses=both('lost'),gains=both('gained');
-  const completions=Object.keys(hosts).map(h=>data.stats.hosts[h][m].complete.length);
-  $('summary').textContent=losses.length+' shared losses and '+gains.length+' shared gains. Complete problems using whole replies · Laptop '+completions[0]+'/12, Ryzen '+completions[1]+'/12.';
+  const completions=runs.map(run=>run.complete.length);
+  $('summary').textContent=losses.length+' shared '+(losses.length===1?'loss':'losses')+' and '+gains.length+' shared '+(gains.length===1?'gain':'gains')+'. Complete problems using whole replies · Laptop '+completions[0]+'/12, '+other+' '+completions[1]+'/12.';
   for(const [id,xs] of [['loss',losses],['gain',gains]]){
     $(id).disabled=!xs.length;$(id).onclick=()=>show(xs.find(v=>v>n)||xs[0]);
   }
   const description=pair.map(s=>s.lost.includes(n)?'lost a correct answer':s.gained.includes(n)?'gained a correct answer':s.both_right.includes(n)?'got both right':'missed both');
-  $('note').textContent=description[0]===description[1]?'Both machines '+description[0]+'.':'The laptop '+description[0]+'. The Ryzen '+description[1]+'.';
+  $('note').textContent=description[0]===description[1]?'Both machines '+description[0]+'.':'The laptop '+description[0]+'. The '+other+' '+description[1]+'.';
 }
 function shortcut(){
   const k=$('ruleChoice').value==='TRUE'?'same_true':'same_false';

@@ -92,6 +92,8 @@ Seven of the 24 topics passed all nine combinations of evidence and opinion befo
 
 The twelve and sixty were separate CPU jobs. Every original reply repeated after removal. The first attempt on the sixty stopped during the adapter stage. We kept the baseline and started a clean run. The two baseline files matched byte for byte. The earlier rejection of this style edit stands. The public cases and the selected subset cannot tell us whether this edit would help with someone else’s work.
 
+[Turn the same edit down](https://apostate.sh/research/dial/). At 75%, the laptop kept the three corrections and the answer about 200 trials. Ryzen kept two corrections. [See the method or try your own adapter](../dial/README.md).
+
 ### Repeat both packs
 
 Use the [short-answer export instructions](../style/README.md#export-one-preference-with-heretic) and compare the resulting manifest with [our adapter manifest](adapter.json). This release contains the experiment and saved replies. It excludes the rejected weights. The program checks the [original checkpoint](../../checkpoints.json), adapter identity, record order, settings and restored replies against the saved receipts.

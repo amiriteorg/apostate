@@ -26,6 +26,8 @@ The [second question test](opposite/README.md) found the same five mistakes and 
 
 The [review queue](review/README.md) lets a reader judge a claim and turn it into a test. At ten reviews, first-token scores alone exposed one more mistake than adding conflicts. At twelve it went the other way on both 4B runs. Choose the budget before looking at the keys. [Test the rest of the records too](review/RETEST.md) before reporting what an edit costs.
 
+The [strength test](dial/README.md) found a repair on the laptop that did not transfer to Ryzen at 75%. Each tested nonzero strength exchanged the same two complete cases on new comparisons. Keep those cases for regression tests. Use new questions to evaluate the next change. The [Mac follow-up](history/README.md#did-another-model-make-the-same-mistakes) reproduced three losses on a second model across two problems.
+
 The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
 
 ## What the lab should release

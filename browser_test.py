@@ -8,6 +8,8 @@ from playwright.sync_api import sync_playwright
 
 import authority
 import diagnose
+import dial
+import dial_reader
 import either
 import opposite
 import opposite_reader
@@ -16,6 +18,7 @@ import review_pack
 import review_reader
 import shift
 import style
+import test_dial
 import test_review_pack
 import unresolved
 from audit import audit
@@ -870,6 +873,82 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "review orders and decision export passed")
 
+        page = Path("research/dial/index.html").resolve().as_uri()
+        p.goto(page)
+        assert p.inner_text("#key") == "TRUE"
+        assert p.locator("#answers td").all_text_contents()[6:8] == ["TRUE", "FALSE"]
+        p.focus("#level")
+        p.keyboard.press("ArrowLeft")
+        assert p.inner_text("#now") == "75%"
+        assert p.locator("#answers td").all_text_contents()[6:8] == ["TRUE", "TRUE"]
+        p.click("#diff")
+        assert p.input_value("#item") == "4"
+        assert "Ryzen answered UNKNOWN" in p.inner_text("#peer")
+        assert p.locator("#answers td").all_text_contents()[4] == "FALSE"
+        p.select_option("#host", "cpu")
+        assert "laptop answered FALSE" in p.inner_text("#peer")
+        p.click("#raw summary")
+        assert "Classifier-V2" in p.inner_text("#texts")
+        assert p.locator("#answers td").all_text_contents()[4] == "UNKNOWN"
+        p.click("#other")
+        assert p.input_value("#item") == "9"
+        assert "32 new cases" in p.inner_text("#heading")
+        assert "Cases gained 39. Cases lost 11." in p.inner_text("#swaps")
+        p.click("#lost")
+        assert p.input_value("#item") == "11"
+        with p.expect_download() as downloaded:
+            p.click("#save")
+        saved = json.loads(downloaded.value.path().read_bytes())
+        assert saved == [dial.cases()[x - 1] for x in (11, 39)]
+        assert p.evaluate(r"""() => {
+          for (const host of ['gpu','cpu']){
+            for(const level of ['0','25','50','75','100']){
+              for(let n=1;n<=40;n++){
+                history.replaceState(null,'','#n='+n+'&level='+level+'&host='+host);
+                render();
+                const run=data.hosts[host],arm=level==='0'?'zero':level;
+                const actual=Array.from(document.querySelectorAll('#answers td'),x=>x.textContent);
+                const raw=Array.from(document.querySelectorAll('#texts pre'),x=>x.textContent);
+                for(let j=0;j<3;j++){
+                  const i=(n-1)*3+j;
+                  if(raw[j*4]!==data.questions[i])return false;
+                  for(const [k,s] of ['original',arm,'instruction'].entries()){
+                    const a=run.arms[s],value=a.labels[i];
+                    if(actual[3*j+k]!== (value==='INVALID'?'Other':value))return false;
+                    if(raw[j*4+k+1]!== (a.replies[i]||'(empty)'))return false;
+                  }
+                }
+                if(document.documentElement.scrollWidth>innerWidth)return false;
+              }
+            }
+          }
+          return true;
+        }""")
+        with tempfile.TemporaryDirectory() as tmp:
+            rows, local = test_dial.example()
+            file = Path(tmp) / "local.html"
+            file.write_text(dial_reader.page(rows, {"local": local}), encoding="utf-8")
+            p.goto(file.as_uri() + "#n=1&level=50&host=toString")
+            assert (
+                p.is_hidden("#links")
+                and p.is_hidden("#hostLabel")
+                and p.is_hidden("#example")
+            )
+            assert not p.locator("img").count() and "<img" in p.inner_text("#facts")
+            assert p.locator("tr.current td").all_text_contents() == [
+                "0/1",
+                "2",
+                "1",
+                "1",
+            ]
+            assert p.is_disabled("#gained") and p.is_disabled("#lost")
+            with p.expect_download() as downloaded:
+                p.click("#save")
+            assert json.loads(downloaded.value.path().read_bytes()) == rows
+            assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        assert not errors, errors
+        print(width, "adapter strengths and local replay passed")
+
         page = Path("research/history/index.html").resolve().as_uri()
         p.goto(page)
         cells = p.locator("#answers td")
@@ -916,6 +995,22 @@ with sync_playwright() as pw:
            }
            return true;
         }""")
+        assert not errors, errors
+        p.goto(page + "#n=66&with=mac")
+        p.locator("#other", has_text="Mac").wait_for()
+        assert "3 shared losses" in p.inner_text("#summary")
+        assert cells.all_text_contents() == ["TRUE", "TRUE", "FALSE", "FALSE"]
+        p.click("#loss")
+        assert (
+            p.get_attribute("#link", "href")
+            == "#n=70&method=original&read=whole&with=mac"
+        )
+        assert p.locator("#arm option[value=ara]").is_disabled()
+        p.select_option("#arm", "instruction")
+        assert "2 shared losses" in p.inner_text("#summary")
+        p.select_option("#compare", "cpu")
+        assert p.locator("#arm option[value=ara]").is_enabled()
+        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors, errors
         print(width, "history pairs passed")
 

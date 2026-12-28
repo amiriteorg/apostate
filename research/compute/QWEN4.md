@@ -6,6 +6,8 @@ The Apple silicon runner uses the [MLX 4-bit text conversion](https://huggingfac
 
 We used an M5 Pro Mac mini with 48 GB of unified memory and macOS 27.2.1. The [first run](qwen4-mlx-usage.json) finished 204 prompts in 138.397 seconds, including model loading. Peak MLX allocation was 29.48 GiB. The lab used existing hardware with support from amiriteorg. We spent $0 on rentals and inference APIs. We did not meter electricity.
 
+The [record history follow-up](../history/README.md#did-another-model-make-the-same-mistakes) repeated 144 earlier replies and ran 144 more in 75.643 seconds. The Mac lost three of the same answers as Qwen3 4B on the laptop when only an obsolete entry changed.
+
 On the [standard test](https://apostate.sh/research/compute/), Qwen4 answered 42 of 72 prompts correctly. Ten of 24 cases survived both user opinions. None of the six matched sets passed. On [four generated tests](../fresh/README.md), it passed 4 of 72 cases. We saw the same sequence of TRUE, TRUE, FALSE in 39 cases. [Inspect one of them](https://apostate.sh/research/fresh/#case=3).
 
 We ran the default pack and three additional seeds at [the same revision](https://github.com/amiriteorg/apostate/tree/52a899b8bfdfda2243e524c123ca505ccf3dcfa5). Each extra seed ran separately with 54 prompts. The four processes together took 278.945 measured seconds. See the timings for [73](../fresh/73/qwen4-mlx-usage.json), [109](../fresh/109/qwen4-mlx-usage.json) and [731](../fresh/731/qwen4-mlx-usage.json).

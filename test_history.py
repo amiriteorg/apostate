@@ -2,6 +2,7 @@
 import unittest
 
 import history as h
+import history_mac
 import protocol as p
 
 
@@ -75,6 +76,22 @@ class History(unittest.TestCase):
         report["hosts"]["gpu"]["ara"]["whole"]["lost"].pop()
         with self.assertRaises(AssertionError):
             verify(report)
+
+    def test_exploratory_mac(self):
+        raw = h.read(h.HERE / "mac.json")
+        results = history_mac.audit(raw)
+        self.assertEqual(set(results), {"original", "instruction"})
+        for reading in ("whole", "line", "choice"):
+            losses = results["original"][reading]["lost"]
+            self.assertEqual(losses, [4, 5, 19, 55, 66, 69, 70, 71])
+            laptop = h.audit(h.published()["gpu"], "gpu")
+            self.assertEqual(
+                sorted(set(losses) & set(laptop["original"][reading]["lost"])),
+                [66, 70, 71],
+            )
+        raw["arms"]["original"]["replay"]["logp"][0][0] += 1
+        with self.assertRaisesRegex(ValueError, "changed"):
+            history_mac.audit(raw)
 
     def test_controls(self):
         data = h.published()["cpu"]

@@ -115,7 +115,7 @@ def choose(stats):
 
     def passes(s):
         return all(
-            set((*FIX, LOSS)) <= set(x[s]["right"])
+            {*FIX, LOSS} <= set(x[s]["right"])
             and not any(i <= 24 for i in x[s]["right_lost"])
             for x in stats.values()
         )
@@ -202,6 +202,8 @@ def audit(data, host):
 
 
 def published():
+    if read(HERE / "cases.json") != cases():
+        raise ValueError("Cases differ from the frozen questions.")
     return {h: read(HERE / (h + ".json")) for h in ("cpu", "gpu")}
 
 
@@ -228,7 +230,10 @@ def scaled(source, dest, base, level):
         ):
             raise ValueError("Missing or invalid LoRA weights.")
         weights[name] = weights[name] * (int(level) / 100)
-        if not torch.isfinite(weights[name]).all():
+        if (
+            not torch.isfinite(weights[name]).all()
+            or not torch.isfinite(weights[name.replace(".lora_B.", ".lora_A.")]).all()
+        ):
             raise ValueError("Nonfinite weights.")
     dest.mkdir(mode=0o700)
     try:
@@ -400,11 +405,59 @@ def execute(args):
         private(out)
 
 
+def session(folder):
+    """Check that the completed run agrees with its inputs and saved conditions."""
+    rows = protocol.cases(folder / "cases.json")
+    data = read(folder / "run.json")
+    manifest = read(folder / "manifest.json")
+    if (
+        data["format"] != "apostate-dial/1"
+        or data["cases"] != fingerprint(rows)
+        or data["questions"] != fingerprint(protocol.prompts(rows))
+        or data["system"] != protocol.SYSTEM
+        or {k: v for k, v in data.items() if k != "arms"} != manifest["experiment"]
+    ):
+        raise ValueError("This run belongs to different inputs.")
+    for key in ORDER:
+        saved = read(folder / (key + ".json"))
+        if saved["answers"] != data["arms"][key] or saved["digest"] != fingerprint(
+            [manifest, key, saved["answers"]]
+        ):
+            raise ValueError("A saved answer or setting changed.")
+    compare(rows, data["arms"])
+    return rows, data
+
+
+def export(folder, source, level, dest):
+    """Only keep the exact copy tried in this completed run."""
+    _, data = session(folder)
+    if adapter.fingerprint(source) != data["adapter"]:
+        raise ValueError("Provide the original adapter for this run.")
+    if dest.resolve().is_relative_to(folder.resolve()):
+        raise ValueError("Keep the copy outside the session.")
+    expected = data["copies"][level]
+    if scaled(source, dest, data["base"], level) != expected:
+        shutil.rmtree(dest)
+        raise ValueError("This copy differs from the one tested.")
+    return expected
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("verify")
     sub.add_parser("report")
+    keep = sub.add_parser(
+        "export", help="Save an exact tested copy outside a completed session."
+    )
+    keep.add_argument("session", type=Path)
+    keep.add_argument("adapter", type=Path)
+    keep.add_argument("--percent", choices=STEPS, required=True)
+    keep.add_argument("--out", type=Path, required=True)
+    reader = sub.add_parser(
+        "read", help="Open a completed run offline by building its HTML file."
+    )
+    reader.add_argument("session", type=Path)
     job = sub.add_parser("study", help="Reproduce the two-machine study.")
     job.add_argument("host", choices=["cpu", "gpu"])
     job.set_defaults(pack=None, instruction=style.guide()["bare"])
@@ -427,6 +480,12 @@ def main():
             "prompts,",
             reference("cpu")["questions"],
         )
+    elif args.action == "export":
+        print(export(args.session, args.adapter, args.percent, args.out))
+    elif args.action == "read":
+        from dial_reader import private
+
+        private(args.session)
     elif args.action == "report":
         print(json.dumps(report(published()), indent=2))
     else:

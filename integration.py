@@ -15,6 +15,7 @@ from heretic.plugin import Context, load_plugin
 import authority
 import corrections
 import diagnose
+import dial
 import directions
 import either
 import history
@@ -383,3 +384,17 @@ with TemporaryDirectory() as folder:
     print(
         f"Heretic verified {total} replies from the queue, the other cases and restoration."
     )
+
+# Compare saved strengths through Heretic's own evaluation path.
+runs = dial.published()
+outcome = dial.report(runs)
+rows = dial.cases()
+total = 0
+for host, run in runs.items():
+    for method, arm in run["arms"].items():
+        system = run["instruction" if method == "instruction" else "system"]
+        replay = Replay(prompts(rows), system, arm["replies"])
+        count = len(outcome["hosts"][host][method]["complete"])
+        check(configured(dial.HERE / "cases.json", system), replay, count / len(rows))
+        total += len(arm["replies"])
+print(f"Heretic verified {total} replies across all adapter strengths and controls.")

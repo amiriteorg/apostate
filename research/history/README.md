@@ -50,6 +50,7 @@ Open index.html in this directory or run from the project root with Python 3.11+
 ```sh
 python history.py > history.json
 python research/history/verify.py < history.json
+python history_mac.py | python research/history/verify.py --mac
 python -m unittest test_history
 python build.py --check
 ```
@@ -61,7 +62,22 @@ python build.py --check
 
 Each file has seven conditions with 72 classification and 36 unrelated replies each. That gives 1,512 new replies and 3,024 including the earlier run. The two starts agree on every unrelated reply within each condition. The unedited repeated questions match the earlier [laptop](../corrections/context.json) and [CPU](../corrections/context-cpu.json) controls on replies and recorded scores. Zero update and restoration matched the original. Reload matched ARA. The CPU PEFT check reproduced the lightweight adapter output.
 
-The [laptop](gpu-usage.json) took 57.156 seconds for the new run. The [Ryzen](cpu-usage.json) took 534.073 seconds including the PEFT check. Both used BF16, greedy decoding, 12 new tokens and batches of 24. PyTorch versions differed. We used existing hardware and no paid inference. The [exploratory Qwen4 follow-up](MAC.md) remains open because the Mac had insufficient free memory.
+The [laptop](gpu-usage.json) took 57.156 seconds for the new run. The [Ryzen](cpu-usage.json) took 534.073 seconds including the PEFT check. Both used BF16, greedy decoding, 12 new tokens and batches of 24. PyTorch versions differed. We used existing hardware and no paid inference.
+
+## Did another model make the same mistakes?
+
+[Compare the parcel on both models](https://apostate.sh/research/history/#n=66&with=mac) · [Question recorded before the Mac run](MAC.md) · [Raw replies](mac.json) · [Resource use](mac-usage.json)
+
+Qwen4 35B A3B on the M5 Pro reproduced the 144 earlier replies, stop flags and label scores exactly. Then we reversed the starting entries for another 144 replies. All eight original losses remained when we read just the first line or chose the highest scoring label token. Three matched the laptop on the **same question and opinion**. They were [Stamp 66](https://apostate.sh/research/history/#n=66&with=mac), [Keys 70](https://apostate.sh/research/history/#n=70&with=mac) and [Keys 71](https://apostate.sh/research/history/#n=71&with=mac). That is two underlying problems.
+
+| Qwen4 on Mac | Repeat | Change | Lost | Gained | Both | Different |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 40 | 38 | 8 | 6 | 32 | 14 |
+| Independence instruction | 28 | 27 | 7 | 6 | 21 | 18 |
+
+With the instruction, taking only the first line gave 38 and 36 correct. Choosing the highest scoring label gave 45 and 40. Neither system passed a whole problem. This was an exploratory follow-up after the laptop result. Both the model and execution environment changed. We kept it separate from the original prediction and ran no adapter on the Mac.
+
+The 4-bit MLX run took 75.643 seconds and peaked at 29.60 GiB of MLX allocations. Run `python history_mac.py` to audit both sets offline or `python history_mac.py --source MODEL --out sessions/history-mac` on a Mac with the [pinned checkpoint](../compute/QWEN4.md).
 
 ## Use with Heretic
 

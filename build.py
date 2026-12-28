@@ -436,6 +436,7 @@ def diagnosis_reader():
 
 def history_reader():
     import history as h
+    import history_mac
 
     first, second = h.inputs()
     runs = h.published()
@@ -447,14 +448,24 @@ def history_reader():
         "stats": stats,
         "arms": {},
     }
+
+    def arm(a, b):
+        before, after = map(h.c.choices.readings, (a, b))
+        return {
+            **{k: h.align(before[k], after[k]) for k in before},
+            "text": h.align(a["replies"], b["replies"]),
+        }
+
     for host, record in runs.items():
         old = h.read(h.c.HERE / (host + ".json"))
-        arms = data["arms"][host] = {}
-        for name in h.METHODS:
-            a, b = [x["arms"][name] for x in (old, record)]
-            before, after = map(h.c.choices.readings, (a, b))
-            arms[name] = {k: h.align(before[k], after[k]) for k in before}
-            arms[name]["text"] = h.align(a["replies"], b["replies"])
+        data["arms"][host] = {
+            k: arm(old["arms"][k], record["arms"][k]) for k in h.METHODS
+        }
+    mac = h.read(h.HERE / "mac.json")
+    data["followup"] = history_mac.audit(mac)
+    data["arms"]["mac"] = {
+        k: arm(a["replay"], a["reversed"]) for k, a in mac["arms"].items()
+    }
     return (
         (ROOT / "history.html.in")
         .read_text(encoding="utf-8")
@@ -472,6 +483,7 @@ def pages(publish):
     import authority
     import corrections
     import diagnose
+    import dial_reader
     import directions
     import either_report
     import missing
@@ -484,6 +496,7 @@ def pages(publish):
     import style_report
     from choices import HERE, reader
 
+    publish(ROOT / "research/dial/index.html", dial_reader.published())
     publish(ROOT / "research/review/index.html", review_reader.published())
     publish(
         review_edit.HERE / "edit.html",

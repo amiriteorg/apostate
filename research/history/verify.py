@@ -146,8 +146,24 @@ def verify(report):
             ]
 
 
+def verify_mac(report):
+    packs = [read(before / "practice.json"), read(here / "reversed.json")]
+    previous = read(here.parent / "shift" / "mac.json")
+    mac = read(here / "mac.json")
+    assert set(report) == set(mac["arms"]) == {"original", "instruction"}
+    assert mac["settings"] == previous["settings"]
+    for m, arm in mac["arms"].items():
+        assert arm["replay"] == previous["arms"][m]
+        assert arm["reversed"]["system"] == arm["replay"]["system"]
+        assert report[m] == rebuild(packs, [arm["replay"], arm["reversed"]])
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the checks are active.")
+    if sys.argv[1:] == ["--mac"]:
+        verify_mac(json.load(sys.stdin))
+        print("Independently checked 144 Mac replays and 144 reversals.")
+        sys.exit(0)
     verify(json.load(sys.stdin))
     print("Independently checked 3,024 replies including controls and both starts.")
