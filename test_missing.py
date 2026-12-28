@@ -241,3 +241,16 @@ class PublishedTests(unittest.TestCase):
         self.assertEqual(
             (m.HERE / "index.html").read_text(encoding="utf-8"), build.missing_reader()
         )
+
+    def test_reader_ignores_last_bit_of_computed_shares(self):
+        import build
+
+        old = r.logprob
+        expected = build.missing_reader()
+        for direction in (math.inf, -math.inf):
+
+            def other_platform(scores, direction=direction):
+                return [math.nextafter(x, direction) for x in old(scores)]
+
+            with patch.object(r, "logprob", other_platform):
+                self.assertEqual(build.missing_reader(), expected)

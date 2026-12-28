@@ -100,7 +100,10 @@ function render(){
     $('sources').append(heading);
     rows[j].order.forEach((id,pos)=>{
       const item=document.createElement('p'), label=document.createElement('strong');
-      const share=100*Math.exp(rows[j].shares[pos]);
+      const logits=model.scores[rows[j].scoreIds[pos]];
+      const highest=Math.max(...logits);
+      const weights=logits.map(x=>Math.exp(x-highest));
+      const share=100*weights[j%2]/weights.reduce((a,b)=>a+b);
       label.textContent='Passage '+(id+1)+' · '+(share>99.9?'>99.9':share<.1?'<0.1':share.toFixed(1))+'% ';
       item.append(label,data.docs[id]);
       $('sources').append(item);

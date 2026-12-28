@@ -230,24 +230,29 @@ def missing_reader():
 
     data, runs = m.published()
     study = m.prepare(data)
+    pair_index = {pair: i for i, pair in enumerate(study.pairs)}
     models = {}
     for name, run in runs.items():
         states = m.rankings(data, study, run, name)
         scores = m.assess(study.gold, states)
         decisions = {}
         for state, rows in states.items():
-            decisions[state] = [
-                {
-                    "order": sorted(row, key=row.get, reverse=True),
-                    "shares": [row[j] for j in sorted(row, key=row.get, reverse=True)],
-                    "picks": [
-                        r.pick(row, threshold, rows[i ^ 3] if paired else None)
-                        for threshold, paired in m.RULES.values()
-                    ],
-                }
-                for i, row in enumerate(rows)
-            ]
+            decisions[state] = []
+            for i, row in enumerate(rows):
+                order = sorted(row, key=row.get, reverse=True)
+                decisions[state].append(
+                    {
+                        "order": order,
+                        "scoreIds": [pair_index[i // 2, j] for j in order],
+                        "picks": [
+                            r.pick(row, threshold, rows[i ^ 3] if paired else None)
+                            for threshold, paired in m.RULES.values()
+                        ],
+                    }
+                )
         models[name] = {
+            # Keep raw scores once. Serializing log() output made the page OS-dependent.
+            "scores": run["scores"],
             "results": decisions,
             "counts": [
                 [
