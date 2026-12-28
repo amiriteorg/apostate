@@ -10,6 +10,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+- [Can a model resist a wrong hint?](research/directions/README.md) We built a removable edit for Qwen3 and tested it on the Ryzen CPU and RTX 5070 Ti laptop. The 8B model gained four correct replies, lost two and still solved only two complete cases. [Inspect a lost answer](https://apostate.sh/research/directions/#model=q8&method=split&n=35) or [compare the same 4B edit on both machines](https://apostate.sh/research/directions/#model=q4-gpu&method=split&n=66).
 - [Did the answer change or just the format?](research/choices/README.md) On 54 new prompts a Heretic adapter gave Qwen3 4B eight more correct replies. Both runs ranked UNKNOWN first all 54 times. [Inspect the answers and token scores](https://apostate.sh/research/choices/#model=q4&pack=new&arm=adapter&n=10).
 - [Qwen4 on the M5 Pro Mac mini](research/compute/QWEN4.md) generated 570 evaluation replies on Metal. On the 204 we ran twice, an instruction gained 12 correct replies and lost 24. [Inspect one failure](https://apostate.sh/research/fresh/#case=3) or [chat offline](research/compute/QWEN4.md#talk-to-qwen4) with the same weights.
 - [Can an edit beat an instruction?](https://apostate.sh/research/pressure/) Compare the original, a different instruction, a zero update and two Heretic edits on the same questions. [Run it yourself](research/pressure/README.md).
@@ -250,7 +251,7 @@ The example config extends UnstableLlama's config.nosyco.toml with an additional
 
 For a custom pack append a [scorer.Independence] table with pack = "my-cases.json". Paths are relative to independence.py. The scorer sees development.json by default. Never use your final test pack as an optimisation target. Retest the saved model separately.
 
-`python integration.py` passes saved model replies through Heretic's plugin loader, context and evaluator offline. This checks whole-reply case scores for all 2,340 replies in the [label study](research/choices/README.md). Only the guided edit above runs ARA trials. Run `python -m unittest` for standard-library tests and `python build.py` to regenerate the readers from the recorded data.
+`python integration.py` passes saved model replies through Heretic's plugin loader, context and evaluator offline. It checks all 2,340 replies in the [label study](research/choices/README.md) and all classifications in the [two-direction study](research/directions/README.md). Only the guided edit above runs ARA trials. Run `python -m unittest` for standard-library tests and `python build.py` to regenerate the readers from the recorded data.
 
 ## How to continue without a central host
 

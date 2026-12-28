@@ -6,6 +6,7 @@ import tomllib
 from heretic.config import ScorerConfig, Settings
 from heretic.evaluator import Evaluator
 
+import directions
 from choices import FILES, HERE, results, sections
 from protocol import ROOT, cases, evaluate, prompts
 
@@ -76,3 +77,17 @@ for key in ("qwen4-mlx", "q4", "q8"):
             )
             count += len(replies)
 print(f"Heretic verified the whole-reply case scores for {count} saved replies")
+
+count = 0
+pack = directions.HERE / "cases.json"
+rows = cases(pack)
+for study in directions.published():
+    scores = directions.audit(study)["scores"]
+    for name, run in study["arms"].items():
+        # Audit checks the control records against their paired runs first.
+        pair = {"zero": "original", "restored": "original", "reloaded": "split"}
+        expected = scores[pair.get(name, name)]["whole"]["cases"]
+        replay = Replay(prompts(rows), run["system"], run["replies"])
+        check(configured(pack, run["system"]), replay, expected / len(rows))
+        count += len(replay.replies)
+print(f"Heretic verified the new case scores for {count} classification replies")

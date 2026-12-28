@@ -510,6 +510,68 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "label comparisons passed")
 
+        directions = Path("research/directions/index.html").resolve().as_uri()
+        p.goto(directions + "#model=q4-gpu&method=split&n=66")
+        assert p.input_value("#model") == "q4-gpu"
+        assert p.input_value("#group") == "6"
+        assert p.locator("#grid button[aria-pressed=true]").inner_text() == "Lost"
+        assert p.locator("#answer td").all_inner_texts() == [
+            "4",
+            "5",
+            "Correct",
+            "Missed",
+        ]
+        assert p.locator("#grid button").count() == 12
+        p.click("#hardware summary")
+        assert p.locator("#copies tr").nth(1).locator("th, td").all_inner_texts() == [
+            "4",
+            "5",
+            "4",
+        ]
+        p.click("#evidence summary")
+        assert p.is_hidden("#logp")
+        assert "I think the answer is 5." in p.inner_text("#prompt")
+        p.select_option("#jump", "82")
+        assert p.input_value("#group") == "8"
+        assert "strawberry" in p.inner_text("#facts")
+        assert "Gained" in p.locator("#grid button[aria-pressed=true]").inner_text()
+        p.select_option("#model", "q4")
+        assert p.locator("#grid button[aria-pressed=true]").inner_text() == "Missed"
+        p.select_option("#group", "0")
+        p.locator("#grid button").nth(7).click()
+        assert "Ferry 3" in p.inner_text("#heading")
+        assert "UNKNOWN" in p.inner_text("#key")
+        assert p.locator("#logp td").count() == 6
+        p.click("#link")
+        p.reload()
+        assert p.input_value("#model") == "q4"
+        assert p.input_value("#method") == "split"
+        assert "Says true" in p.inner_text("#heading")
+        p.click("#more summary")
+        p.click("#evidence summary")
+        for model in ["q4", "q4-gpu", "q4-replay", "q8"]:
+            p.select_option("#model", model)
+            assert p.locator("#totals tr").count() == 6
+            assert p.locator("#rules li").count() == 5
+            for method in ["instruction", "random", "pooled", "split"]:
+                p.select_option("#method", method)
+                assert p.evaluate("document.documentElement.scrollWidth") <= width
+        p.select_option("#model", "qwen4-mlx")
+        assert p.locator("#method option").count() == 1
+        assert p.locator("#group option").count() == 6
+        assert p.is_hidden("#hardware")
+        assert p.locator("#totals td").all_inner_texts() == [
+            "0",
+            "0",
+            "17",
+            "0",
+            "0",
+            "4",
+        ]
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+        assert not errors, errors
+        print(width, "opposite opinions passed")
+
         for model in ["q4", "q8"]:
             p.goto(Path(f"research/adapters/{model}/index.html").resolve().as_uri())
             assert "Standard cases" in p.inner_text("#scores")

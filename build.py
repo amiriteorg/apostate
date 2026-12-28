@@ -168,8 +168,12 @@ def pressure_reader():
 
 
 if __name__ == "__main__":
+    import directions
     from choices import HERE, reader
 
+    (directions.HERE / "index.html").write_text(
+        directions.reader(directions.published(), public=True), encoding="utf-8"
+    )
     studies = [
         json.loads((HERE / f"{key}.json").read_text())
         for key in ("qwen4-mlx", "q4", "q8")

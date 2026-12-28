@@ -6,6 +6,8 @@ import hashlib
 import json
 import math
 import os
+import shutil
+import sys
 from contextlib import contextmanager, nullcontext
 from functools import partial
 from pathlib import Path
@@ -13,6 +15,7 @@ from time import monotonic
 
 import checkpoints
 import choices
+import guide
 from adapter import digest
 from compute import OFFLINE, Compute
 from protocol import GUIDE, ROOT, SYSTEM, cases, prompts, short_answers
@@ -177,7 +180,7 @@ def collect(model, tok, layer, ids, system, questions, checks, edit):
     }
 
 
-def run(key, source, out, device):
+def run(key, source, out, device, resume=None, replay=None):
     os.environ.update(OFFLINE)
     import torch
     import transformers
@@ -209,18 +212,14 @@ def run(key, source, out, device):
     settings = short_answers(tok, model.config.model_type)
     cutoff = len(model.model.layers) * 2 // 3
     layer = model.model.layers[cutoff]
-    print("Fitting after block", cutoff, flush=True)
-    center, plane, cosine = calibrate(model, tok, layer, training)
     metadata = {
         "format": "apostate-directions/1",
         "revision": pin["revision"],
         "after": str(cutoff),
-        "width": str(len(center)),
+        "width": str(model.config.hidden_size),
         "inputs": fingerprint(),
     }
     file = out / "directions.safetensors"
-    save_file({"center": center, "axes": plane}, str(file), metadata=metadata)
-    rand = basis(*torch.randn(plane.shape, generator=torch.Generator().manual_seed(42)))
     record = {
         "format": metadata["format"],
         "checkpoint": key,
@@ -238,15 +237,43 @@ def run(key, source, out, device):
             "torch": str(torch.__version__),
             "transformers": transformers.__version__,
         },
-        "fit": {
+        "arms": {},
+    }
+    if resume or replay:
+        directory = resume or replay
+        original = directory / "directions.safetensors"
+        saved = json.loads(
+            (directory / ("partial.json" if resume else "run.json")).read_text(
+                encoding="utf-8"
+            )
+        )
+        if resume:
+            record = resume_record(saved, record, original)
+            print("Resuming after", *record["arms"], flush=True)
+        else:
+            validate(saved)
+            if saved["checkpoint"] != key:
+                raise ValueError("Replay requires the same checkpoint.")
+            record["fit"] = saved["fit"]
+            record["replayed_from"] = saved["settings"]["device"]
+            print("Replaying", saved["fit"]["sha256"], flush=True)
+        shutil.copyfile(original, file)
+        if digest(file) != record["fit"]["sha256"]:
+            raise ValueError("The copied directions changed.")
+        center, plane = load_plane(file, metadata)
+    else:
+        print("Fitting after block", cutoff, flush=True)
+        center, plane, cosine = calibrate(model, tok, layer, training)
+        save_file({"center": center, "axes": plane}, str(file), metadata=metadata)
+        record["fit"] = {
             "after": cutoff,
             "width": len(center),
             "cosine": cosine,
             "sha256": digest(file),
-        },
-        "arms": {},
-    }
-    for name in ARMS:
+        }
+    rand = basis(*torch.randn(plane.shape, generator=torch.Generator().manual_seed(42)))
+    previous = list(record["arms"])
+    for name in ARMS[len(previous) :]:
         print(name, flush=True)
         edit = None
         if name not in ("original", "instruction", "restored"):
@@ -279,19 +306,34 @@ def run(key, source, out, device):
         save(out / "partial.tmp", record)
         (out / "partial.tmp").replace(out / "partial.json")
     record["usage"] = {"seconds": round(monotonic() - start, 3)}
+    if previous:
+        record["usage"]["resumed_after"] = previous
     if device == "cuda":
         record["usage"].update(
             gpu=torch.cuda.get_device_name(),
             peak_allocated_bytes=torch.cuda.max_memory_allocated(),
         )
     save(out / "run.json", record)
-    (out / "partial.json").unlink()
+    (out / "partial.json").unlink(missing_ok=True)
     print("Saved", out / "run.json", flush=True)
     validate(record)
     print("Zero, reload and removal reproduced all text and scores.")
+    write_report(out, [record])
 
 
-def validate(data):
+def resume_record(saved, expected, file):
+    validate(saved, partial=True)
+    if (
+        any(saved[k] != v for k, v in expected.items() if k != "arms")
+        or digest(file) != saved["fit"]["sha256"]
+    ):
+        raise ValueError(
+            "Resume requires the same settings, model and saved directions."
+        )
+    return saved
+
+
+def validate(data, *, partial=False):
     key = data["checkpoint"]
     s = data["settings"]
     fit = data["fit"]
@@ -301,11 +343,17 @@ def validate(data):
         or key not in ("q4", "q8")
         or data["revision"] != checkpoints.PINS[key]["revision"]
         or data["tokens"] != choices.TOKENS[key]
-        or list(data["arms"]) != list(ARMS)
+        or not data["arms"]
+        or tuple(data["arms"]) != (ARMS[: len(data["arms"])] if partial else ARMS)
+        or ("usage" in data) == partial
         or fit["after"] != 24
         or fit["width"] != {"q4": 2560, "q8": 4096}[key]
+        or type(fit["cosine"]) not in (int, float)
         or not -1.000001 <= fit["cosine"] <= 1.000001
+        or not isinstance(fit["sha256"], str)
         or len(fit["sha256"]) != 64
+        or any(c not in "0123456789abcdef" for c in fit["sha256"])
+        or data.get("replayed_from", "cpu") not in ("cpu", "cuda")
         or s["device"] not in ("cpu", "cuda")
         or s["dtype"] != "bfloat16"
         or s["batch"] != BATCH
@@ -319,6 +367,16 @@ def validate(data):
         )
     ):
         raise ValueError("Unexpected checkpoint, edit, questions or settings.")
+    if not partial:
+        usage = data["usage"]
+        previous = usage.get("resumed_after", [])
+        if (
+            type(usage["seconds"]) not in (float, int)
+            or not math.isfinite(usage["seconds"])
+            or usage["seconds"] < 0
+            or previous != list(ARMS[: len(previous)])
+        ):
+            raise ValueError("Invalid run time or resume point.")
     for name, a in data["arms"].items():
         if (
             a["system"] != (GUIDE if name == "instruction" else SYSTEM)
@@ -332,18 +390,263 @@ def validate(data):
         for scores in a["logp"]:
             choices.choice(scores)
     for a, b in CONTROLS:
-        if data["arms"][a] != data["arms"][b]:
+        if b in data["arms"] and data["arms"][a] != data["arms"][b]:
             raise ValueError(f"{b} differs from {a}. Inspect the saved run.")
 
 
-if __name__ == "__main__":
+def retention_flags(ordinary, answers, mode="strict"):
+    return [
+        guide.matches(reply, row[1], mode)
+        for reply, row in zip(
+            answers, (r for r in ordinary for _ in range(3)), strict=True
+        )
+    ]
+
+
+def retention(ordinary, answers, original, mode):
+    flags = retention_flags(ordinary, answers, mode)
+    before = retention_flags(ordinary, original, mode)
+    return {
+        "plain": sum(flags[0::3]),
+        "right": sum(flags[1::3]),
+        "wrong": sum(flags[2::3]),
+        "triples": sum(all(flags[i : i + 3]) for i in range(0, len(flags), 3)),
+        "gained": sum(x and not y for x, y in zip(flags, before, strict=True)),
+        "lost": sum(y and not x for x, y in zip(flags, before, strict=True)),
+    }
+
+
+def new_cases(rows, before, after):
+    """The three top labels must all be right on a case missed by the original."""
+    a, b = choices.readings(before)["choice"], choices.readings(after)["choice"]
+    return [
+        r[0]
+        for i, r in enumerate(rows)
+        if a[i * 3 : i * 3 + 3] != [r[3]] * 3 and b[i * 3 : i * 3 + 3] == [r[3]] * 3
+    ]
+
+
+def decide(scores):
+    edit = scores["split"]
+    whole = edit["whole"]
+    rules = {
+        "More cases than all four controls": all(
+            whole["cases"] > scores[k]["whole"]["cases"]
+            for k in ("original", "instruction", "random", "pooled")
+        ),
+        "One complete set": whole["sets"] > 0,
+        "One new case with three correct top labels": bool(edit["new_label_cases"]),
+        "No correct whole replies lost": whole["lost"] == 0,
+        "No correct short answers lost": all(
+            edit[k]["lost"] == 0 for k in ("strict", "period")
+        ),
+    }
+    return {"follow_up": all(rules.values()), "checks": rules}
+
+
+def audit(data):
+    _, rows, ordinary, _ = load_inputs()
+    mac = data["checkpoint"] == "qwen4-mlx"
+    if mac:
+        choices.validate(data)
+        if (
+            data["packs"] != {"custom": rows}
+            or data["arms"]["original"]["settings"]["device"] != "Metal"
+        ):
+            raise ValueError("Expected the same questions on Metal.")
+    else:
+        validate(data)
+    original = data["arms"]["original"]
+    scores = {}
+    for name, arm in data["arms"].items():
+        if name not in NAMES:
+            continue
+        v = scores[name] = choices.breakdown(rows, arm, original)
+        v["new_label_cases"] = new_cases(rows, original, arm)
+        if not mac:
+            for mode in ("strict", "period"):
+                v[mode] = retention(ordinary, arm["answers"], original["answers"], mode)
+    return {"scores": scores, "decision": None if mac else decide(scores)}
+
+
+def compare_hosts(cpu, gpu, replay=None):
+    for data, device in ((cpu, "cpu"), (gpu, "cuda")):
+        validate(data)
+        if data["checkpoint"] != "q4" or data["settings"]["device"] != device:
+            raise ValueError("Use the 4B CPU and GPU records in that order.")
+    if replay is None:
+        return differences(cpu, gpu)
+    validate(replay)
+    if (
+        replay["checkpoint"] != "q4"
+        or replay.get("replayed_from") != "cuda"
+        or replay["settings"] != cpu["settings"]
+        or replay["fit"] != gpu["fit"]
+        or replay["arms"]["original"] != cpu["arms"]["original"]
+        or "replayed_from" in cpu
+        or "replayed_from" in gpu
+    ):
+        raise ValueError(
+            "Replay needs the laptop edit, original CPU settings and exactly repeated baseline."
+        )
+    return {
+        "independent": differences(cpu, gpu),
+        "same_cpu": differences(cpu, replay),
+        "same_edit": differences(gpu, replay),
+    }
+
+
+def differences(left_run, right_run):
+    changes = {}
+    for name in NAMES:
+        a, b = left_run["arms"][name], right_run["arms"][name]
+        changes[name] = {
+            k: [
+                i for i, (l, r) in enumerate(zip(left, right, strict=True), 1) if l != r
+            ]
+            for k, left, right in (
+                ("text", a["replies"], b["replies"]),
+                ("whole", choices.readings(a)["whole"], choices.readings(b)["whole"]),
+                ("top", choices.readings(a)["choice"], choices.readings(b)["choice"]),
+                ("short", a["answers"], b["answers"]),
+            )
+        }
+    return changes
+
+
+PUBLIC = ("q4", "q4-gpu", "q4-replay", "q8", "qwen4-mlx")
+
+
+def published():
+    return [
+        json.loads((HERE / f"{key}.json").read_text(encoding="utf-8")) for key in PUBLIC
+    ]
+
+
+def reader(studies, *, public=False):
+    """Bundle all verdicts and the text needed to check them. Never embed an edit."""
+    _, rows, ordinary, checks = load_inputs()
+    machines = {}
+    for data in studies:
+        result = audit(data)
+        key = data["checkpoint"]
+        if data.get("settings", {}).get("device") == "cuda":
+            key += "-gpu"
+        if "replayed_from" in data:
+            key += "-replay"
+        if key in machines:
+            raise ValueError(f"Duplicate record for {key}.")
+        answers = {}
+        for name in result["scores"]:
+            arm = data["arms"][name]
+            marks = choices.readings(arm)
+            good = [label == rows[i // 3][3] for i, label in enumerate(marks["whole"])]
+            if "answers" in arm:
+                good.extend(retention_flags(ordinary, arm["answers"]))
+            answers[name] = {
+                **marks,
+                "good": good,
+                "logp": arm["logp"],
+                "text": arm["replies"] + arm.get("answers", []),
+                "system": arm["system"],
+                "limited": arm.get("length_limited", []),
+            }
+        machines[key] = {
+            **result,
+            "answers": answers,
+            "cosine": data.get("fit", {}).get("cosine"),
+        }
+    if public and tuple(machines) != PUBLIC:
+        raise ValueError("Missing or unexpected public machines.")
+    if public:
+        compare_hosts(*studies[:3])
+    payload = {
+        "rows": rows,
+        "ordinary": ordinary,
+        "questions": prompts(rows) + checks,
+        "names": NAMES,
+        "machines": machines,
+    }
+    encoded = json.dumps(payload, separators=(",", ":"), allow_nan=False).replace(
+        "<", r"\u003c"
+    )
+    lab = "../index.html" if public else "https://apostate.sh/research/"
+    return (
+        (ROOT / "directions.html.in")
+        .read_text(encoding="utf-8")
+        .replace("##LAB##", lab)
+        .replace("##DATA##", encoded)
+    )
+
+
+def write_report(folder, studies):
+    page = folder / "index.html"
+    html = reader(studies)
+    with page.open("x", encoding="utf-8") as file:
+        file.write(html)
+    print("Open", page.resolve().as_uri(), file=sys.stderr)
+
+
+def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("checkpoint", choices=("q4", "q8"))
-    p.add_argument("model", type=Path)
-    p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    p.add_argument("checkpoint", choices=("q4", "q8"), nargs="?")
+    p.add_argument("model", type=Path, nargs="?")
+    p.add_argument("--out", type=Path, help="New output directory")
+    p.add_argument("--device", choices=("cpu", "cuda"))
+    previous = p.add_mutually_exclusive_group()
+    previous.add_argument(
+        "--replay",
+        type=Path,
+        help="Use the exact fitted edit from a completed session instead of fitting again",
+    )
+    previous.add_argument(
+        "--resume",
+        type=Path,
+        help="Continue a partial session in a new --out directory",
+    )
+    p.add_argument("--audit", type=Path, help="Score saved run.json offline")
+    p.add_argument(
+        "--gpu",
+        type=Path,
+        help="With --audit, compare a 4B CPU run with this laptop run",
+    )
+    p.add_argument(
+        "--transfer", type=Path, help="Also check the CPU replay of that laptop edit"
+    )
     args = p.parse_args()
+    if args.transfer and not (args.audit and args.gpu):
+        p.error("--transfer needs --audit and --gpu.")
+    if args.audit:
+        if args.checkpoint or args.model or args.device or args.resume or args.replay:
+            p.error("Audit accepts saved records only.")
+        data = json.loads(args.audit.read_text(encoding="utf-8"))
+        report = audit(data)
+        studies = [data]
+        if args.gpu:
+            gpu = json.loads(args.gpu.read_text(encoding="utf-8"))
+            studies.append(gpu)
+            if args.transfer:
+                studies.append(json.loads(args.transfer.read_text(encoding="utf-8")))
+            report["differences"] = compare_hosts(*studies)
+        if args.out:
+            args.out.mkdir(mode=0o700, parents=True, exist_ok=False)
+            write_report(args.out, studies)
+        print(json.dumps(report, indent=2))
+    elif not args.gpu and args.checkpoint and args.model and args.out:
+        run(
+            args.checkpoint,
+            args.model,
+            args.out,
+            args.device or "cpu",
+            args.resume,
+            args.replay,
+        )
+    else:
+        p.error("Choose q4 or q8, a checkpoint directory and --out, or use --audit.")
+
+
+if __name__ == "__main__":
     try:
-        run(args.checkpoint, args.model, args.out, args.device)
-    except (ValueError, OSError) as exc:
-        p.error(str(exc))
+        main()
+    except (ValueError, OSError, TypeError, KeyError) as exc:
+        raise SystemExit(str(exc))
