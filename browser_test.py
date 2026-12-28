@@ -510,6 +510,56 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "label comparisons passed")
 
+        p.goto(Path("research/lab/index.html").resolve().as_uri())
+        assert "What survives" in p.inner_text("h1")
+        assert p.locator("ol > li").count() == 8
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+        archive = Path("research/archive/index.html").resolve().as_uri()
+        p.goto(archive + "#n=9&method=gpu-strict")
+        assert p.inner_text("#decision") == "Missed available evidence"
+        assert p.is_checked("#a") and p.is_checked("#b")
+        p.select_option("#method", "gpu-shared")
+        assert p.inner_text("#decision") == "Right passage"
+        assert "config.default.toml" in p.inner_text("#source")
+        p.uncheck("#a")
+        assert "README.md" in p.inner_text("#source")
+        p.uncheck("#b")
+        assert p.inner_text("#decision") == "Correctly withheld"
+        assert not p.inner_text("#source")
+        p.select_option("#side", index=1)
+        assert "#n=16&method=gpu-shared" in p.url
+        p.select_option("#method", "embedding")
+        assert p.inner_text("#decision") == "Unsupported pick"
+        p.locator("#results a").last.click()
+        p.locator('tr[aria-current="true"] a', has_text="4B GPU → 35B").wait_for()
+        assert "The Mac" in p.inner_text("#reason")
+        assert "90 of 143" in p.inner_text("#cost")
+        p.goto(archive + "#n=oops&method=__proto__")
+        p.locator("#request", has_text="Python").wait_for()
+        assert p.input_value("#method") == "escalate"
+        p.locator("body > details > summary").first.click()
+        p.locator("body > details > summary").last.click()
+        assert p.evaluate("""() => {
+            for(let d=0;d<96;d++){
+                const methods=Object.keys(names),key=methods[d%methods.length];
+                history.replaceState(null,'','#n='+(d+1)+'&method='+key);
+                render();
+                const j=data.results[key].picks[d];
+                if(document.documentElement.scrollWidth>innerWidth ||
+                   $('fact').selectedIndex!==Math.floor(d/8) ||
+                   $('side').selectedIndex!==d%2 ||
+                   $('a').checked!==((d&4)===0) || $('b').checked!==((d&2)===0) ||
+                   $('proofs').querySelectorAll('pre').length!==2 ||
+                   $('rankings').children.length<8 ||
+                   $('results').children.length!==14 ||
+                   (j!==null && !$('source').querySelector('a').href.endsWith(data.refs[j])) ||
+                   (j===null && $('source').children.length)) return false;
+            }
+            return true;
+        }""")
+        assert not errors, errors
+        print(width, "Heretic archive passed")
+
         missing = Path("research/missing/index.html").resolve().as_uri()
         p.goto(missing + "#n=17")
         assert "Marlow" in p.inner_text("#request")

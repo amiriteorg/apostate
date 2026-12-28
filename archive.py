@@ -164,11 +164,10 @@ def claim_id(d):
 
 
 def select(row, other):
-    common = {j: min(row[j], other[j]) for j in row.keys() & other.keys()}
     return {
         "rank": r.pick(row)[0],
         "strict": r.pick(row, 0.5, other)[0],
-        "shared": r.pick(common, 0.5)[0] if common else None,
+        "shared": r.shared_pick(row, other, 0.5)[0],
     }
 
 

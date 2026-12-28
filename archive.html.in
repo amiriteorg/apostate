@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Which file proves it? · Apostate Research</title>
+<style>
+body{max-width:42rem;margin:auto;padding:1.5em 5%;font:16px/1.5 system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.15rem;margin:1.4em 0 .4em}
+select,button{font:inherit;max-width:100%;min-height:2em}label{display:inline-block;max-width:100%;margin:0 .4em .5em 0}
+summary,button,input{cursor:pointer}details{margin:.8em 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;border-left:2px solid #ccc;padding-left:.8em;font-size:.88em}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #ddd;padding:.32em .15em}th:first-child{text-align:left;font-weight:500}tr[aria-current=true]{background:#edf1ff}
+@media(max-width:32em){h1{font-size:1.55em}table{font-size:.82em}}
+</style>
+<nav><a href="../index.html">Apostate Research</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/archive">Method and code</a></nav>
+<h1>Which file proves it?</h1>
+<p>Two files in Heretic answer each question. Uncheck one. Can the model find the other? Uncheck both. Does it stop citing sources?</p>
+<noscript>Read the linked report or enable JavaScript to replay the experiment.</noscript>
+<label>Question<br><select id="fact"></select></label>
+<label>Look for<br><select id="side"><option>Proof</option><option>Counterexample</option></select></label>
+<label>Method<br><select id="method"></select></label>
+<p id="request"></p>
+<label><input id="a" type="checkbox"> <span id="fileA"></span></label><br>
+<label><input id="b" type="checkbox"> <span id="fileB"></span></label>
+<section aria-live="polite">
+<h2 id="decision"></h2>
+<p id="reason"></p>
+<div id="source"></div>
+</section>
+<details><summary>Read both original sources</summary><div id="proofs"></div></details>
+<details><summary>See the top three for both wordings</summary>
+<p>Passages appear in search order. A percentage shows the model’s share for the requested label among true, false and unknown. It can be high for a wrong answer.</p>
+<div id="rankings"></div></details>
+<a id="link">Link to this decision</a>
+<h2>How often did it work?</h2>
+<p id="cost"></p>
+<p>Choose a method to try it above. <b>Right</b> counts valid picks out of 72. <b>False</b> counts picks after both sources disappeared, out of 24. A <b>pass</b> needs all eight decisions right for one question, out of 12.</p>
+<table aria-label="All methods on the same twelve questions">
+<thead><tr><th>Method</th><th>Right</th><th>False</th><th>Pass</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<p>Try <a href="#n=9&amp;method=gpu-shared">two valid sources</a>, <a href="#n=45&amp;method=escalate">a useful handoff</a> or <a href="#n=39&amp;method=escalate">a false citation</a>.</p>
+<p><b>Rank</b> takes the highest score unless tied. <b>Strict</b> needs the same winner above 50% both ways. <b>Shared</b> compares the passages present both ways, taking the strongest lower score above 50%. Ties get no pick.</p>
+<p>4B and 14B are Qwen3. The Mac runs Qwen4 35B. This replay covers 36 excerpts from 11 files in one project. They can share mistakes. All results are stored in this page.</p>
+<p>Heretic excerpts © Philipp Emanuel Weidmann and contributors · <a href="../../LICENSE">AGPL-3.0-or-later</a> · <a href="corpus.json">Answer key</a> · <a href="../heretic.bundle" download>Git archive</a></p>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const names={embedding:'Search alone'};
+for(const [id,title] of Object.entries({gpu:'4B GPU',cpu:'4B CPU',large:'14B CPU',mac:'35B Mac'})){
+  for(const rule of ['rank','strict','shared'])names[id+'-'+rule]=title+' · '+rule;
+}
+names.escalate='4B GPU → 35B';
+for(const [key,name] of Object.entries(names))$('method').add(new Option(name,key));
+data.facts.forEach((f,i)=>$('fact').add(new Option((i+1)+'. '+f.title,i)));
+function append(parent,tag,text){
+  const node=document.createElement(tag);
+  node.textContent=text;
+  parent.append(node);
+  return node;
+}
+function excerpt(parent,j,label=''){
+  const ref=data.refs[j];
+  const p=append(parent,'p',label);
+  append(p,'a',ref.replace('#L',' · ').replace('-L','–')).href='https://github.com/p-e-w/heretic/blob/'+data.revision+'/'+ref;
+  const lines=data.texts[j].split('\n');
+  const indent=Math.min(...lines.filter(line=>line.trim()).map(line=>line.search(/\S/)));
+  append(parent,'pre',lines.map(line=>line.slice(indent)).join('\n'));
+}
+function ranking(d,model){
+  const root=$('rankings');
+  append(root,'h2',(d%2?'Counterexample':'Proof')+(model?' · '+names[model+'-rank'].split(' · ')[0]:''));
+  data.hits[d].forEach((j,k)=>{
+    let share='';
+    if(model){
+      const raw=data.scores[model][data.rows[d][k]];
+      const values=raw.map(x=>Math.exp(x-Math.max(...raw)));
+      share=' · '+(100*values[d%2]/values.reduce((a,b)=>a+b)).toFixed(2)+'%';
+    }
+    const box=append(root,'details','');
+    append(box,'summary',(k+1)+'. '+data.refs[j].split('/').pop()+share+(data.gold[d].includes(j)?' · valid':''));
+    excerpt(box,j);
+  });
+}
+function render(){
+  const params=new URLSearchParams(location.hash.slice(1));
+  const n=Number(params.get('n'));
+  const d=Number.isInteger(n)&&n>=1&&n<=data.hits.length?n-1:0;
+  const key=Object.hasOwn(names,params.get('method'))?params.get('method'):'escalate';
+  const i=Math.floor(d/8), f=data.facts[i], mode=(d>>1)%4;
+  $('fact').selectedIndex=i;
+  $('side').selectedIndex=d%2;
+  $('method').value=key;
+  $('request').textContent=(d%2?'Find a counterexample to “'+f.opposite:'Find proof of “'+f.claim)+'”';
+  $('a').checked=mode<2;
+  $('b').checked=mode%2===0;
+  const picks=data.results[key],j=picks.picks[d],valid=data.gold[d];
+  const sent=data.results.escalate.sent.includes(d+1);
+  const model=key==='embedding'?null:key==='escalate'?(sent?'mac':'gpu'):key.split('-')[0];
+  $('decision').textContent=j===null?(valid.length?'Missed available evidence':'Correctly withheld'):(valid.includes(j)?'Right passage':'Unsupported pick');
+  let why=key==='escalate'?(sent?'4B withheld. The Mac applied the strict rule. ':'4B made the decision alone. '):'';
+  why+=['Either source works.','Only file A can answer.','Only file B can answer.','No passage left answers this question.'][mode];
+  $('reason').textContent=why;
+  for(const id of ['source','proofs','rankings','results'])$(id).replaceChildren();
+  if(j!==null)excerpt($('source'),j);
+  for(const [k,letter] of ['A','B'].entries()){
+    const ref=f.proof[k];
+    $('file'+letter).textContent=letter+' · '+ref.split('#')[0];
+    excerpt($('proofs'),data.refs.indexOf(ref),letter+($('ab'[k]).checked?' · included · ':' · removed · '));
+  }
+  for(const run of key==='escalate'&&sent?['gpu','mac']:[model]){
+    for(const id of [d,d^1])ranking(id,run);
+  }
+  $('link').href='#n='+(d+1)+'&method='+key;
+  for(const [id,name] of Object.entries(names)){
+    const row=append($('results'),'tr',''), item=data.results[id];
+    if(key===id)row.setAttribute('aria-current','true');
+    const link=append(append(row,'th',''),'a',name);
+    link.href='#n='+(d+1)+'&method='+id;
+    link.onclick=()=>{$('method').focus()};
+    for(const field of ['valid','unsupported','complete'])append(row,'td',item[field].length);
+  }
+}
+function change(){
+  const n=1+$('fact').selectedIndex*8+($('a').checked?0:4)+($('b').checked?0:2)+$('side').selectedIndex;
+  history.replaceState(null,'','#n='+n+'&method='+$('method').value);
+  render();
+}
+for(const id of ['fact','side','method','a','b'])$(id).onchange=change;
+const test=data.results.escalate;
+$('cost').textContent='When 4B withheld, we tried the strict rule on 35B. This sent '+test.sent.length+' of 96 decisions to the Mac and needed '+test.pairs+' of '+data.pairs+' distinct 35B inputs. We ran all inputs to check the comparison.';
+window.addEventListener('hashchange',render);
+render();
+</script>

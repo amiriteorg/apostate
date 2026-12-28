@@ -280,12 +280,43 @@ def missing_reader():
     )
 
 
+def archive_reader():
+    """Make every decision inspectable without Git, a server or a model."""
+    import archive as a
+
+    data, runs = a.published()
+    study = a.prepare(data)
+    book = a.corpus()[0]
+    audit = a.audit(data, runs)
+    pairs = {pair: i for i, pair in enumerate(study.pairs)}
+    payload = {
+        "revision": book["revision"],
+        "facts": book["questions"],
+        "refs": study.refs,
+        "texts": [book["passages"][ref] for ref in study.refs],
+        "hits": study.hits,
+        "gold": study.gold,
+        "scores": {name: run["scores"] for name, run in runs.items()},
+        "rows": [
+            [pairs[a.claim_id(i), j] for j in hits] for i, hits in enumerate(study.hits)
+        ],
+        "results": audit["results"],
+        "pairs": len(study.pairs),
+    }
+    page = (ROOT / "archive.html.in").read_text(encoding="utf-8")
+    return page.replace(
+        "##DATA##", json.dumps(payload, separators=(",", ":")).replace("<", r"\u003c")
+    )
+
+
 if __name__ == "__main__":
+    import archive
     import directions
     import missing
     import rerank
     from choices import HERE, reader
 
+    (archive.HERE / "index.html").write_text(archive_reader(), encoding="utf-8")
     (missing.HERE / "index.html").write_text(missing_reader(), encoding="utf-8")
     (rerank.HERE / "index.html").write_text(rerank_reader(), encoding="utf-8")
 

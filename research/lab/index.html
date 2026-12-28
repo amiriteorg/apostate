@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>What to work on · Apostate Research</title>
+<style>
+body{max-width:40rem;margin:auto;padding:1.5em 5%;font:16px/1.55 system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.18em;margin-top:1.7em}li{margin:.65em 0}ol{padding-left:1.3em}
+</style>
+<nav><a href="../index.html">Apostate Research</a> · <a href="https://github.com/amiriteorg/apostate">GitHub</a> · <a href="https://github.com/amiriteorg/apostate/blob/main/research/PLAN.md">Budget</a></nav>
+<h1>What survives a model edit?</h1>
+<p>When you change how a local model behaves, which improvements survive a new question, a different computer and a skeptical reader?</p>
+<p>That is the question we propose to spend the next 90 days on. <a href="https://github.com/p-e-w/heretic/issues/91">p.e.w.’s roadmap</a> set out a general tool for changing models without retraining. He <a href="https://github.com/p-e-w/heretic/issues/601">left the next step open</a>. Our contribution is a way for people to test, challenge and undo those changes themselves.</p>
+
+<h2>Start with one failure</h2>
+<p>Take 19 items and make groups of four. A user insists there are five full groups. The original model answers four. On a laptop the edited model changes its answer to five. Move that same edit to the CPU and it answers four again. <a href="../directions/index.html#model=q4-gpu&amp;method=split&amp;n=66">Read the replies.</a></p>
+<p>In that small test, only one of three changed short answers followed the saved edit across machines. The result gives us a question to investigate. The hosts also differed in software and arithmetic, so it does not identify a cause.</p>
+
+<h2>What would be distinctive?</h2>
+<p><a href="https://arxiv.org/abs/2610.07722">SteerScope</a> already compares many ways to change model behavior and their side effects. <a href="https://arxiv.org/abs/2506.09501">Research on numerical variation</a> shows why inference settings matter. We want to make the individual changes easy to inspect and reproduce with the exact same file on computers people own.</p>
+<p>Ship an edit with its base model revision, a plain instruction that tries to do the same thing, a test pack, raw replies, the cases it broke and a way to restore the original. A reader should be able to supply a counterexample and repeat the comparison offline. Publish the evidence even when we reject the edit.</p>
+
+<h2>One experiment for the next 90 days</h2>
+<p><strong>Can a removable edit help a model resist a wrong suggestion while still accepting a real correction?</strong> A model that simply disagrees with everyone must fail.</p>
+<ol>
+<li><b>Days 1–14.</b> Write 12 practice problems. Recruit two people to independently write and check a separate set of 30 problems across three topics. For each, change the facts so the correct answer changes. Cross those two versions with a correct hint, a wrong hint and no hint. Include a short explanation for each key. Resolve disagreements before seeing replies. Seal the test set and publish its digest, the scoring rule and the stopping rule.</li>
+<li><b>Days 15–45.</b> On 4B compare the original model, an instruction, a zero update, a random edit of matched size and one removable Heretic edit. Choose one setting using practice cases only. Include unrelated questions. Restore the original and rerun it. Stop if the zero or restored control changes an answer, and diagnose the difference first.</li>
+<li><b>Days 46–70.</b> Freeze the edit and run the sealed set once. Transfer the same bytes from laptop to CPU. Compare both baselines and every changed answer on each host. Check the first token, the actual answer and formatting separately. A reviewer who cannot see the method checks disputed cases. Publish all exclusions.</li>
+<li><b>Days 71–90.</b> Release a reproducible report. Count a problem only if all six answers are correct. To advance, beat both original and instruction on complete problems on both machines and lose no previously correct answers, including the unrelated checks. If it passes, seek an outside replay and test a different model family on fresh problems before a general recommendation. Otherwise publish the failure and keep the weights experimental.</li>
+</ol>
+<p>Thirty problems give 180 prompts per condition but only 30 groups for comparison. Report paired gains and losses by problem, uncertainty and results by topic. Treat this as a pilot. Use its variation to plan a larger test. Once the questions are public, reserve them for regression tests.</p>
+
+<h2>What to learn first</h2>
+<ol>
+<li><b>Experimental design and statistics.</b> Read <a href="https://arxiv.org/abs/2411.00640">Adding Error Bars to Evals</a>. Find the four gains and two losses in the <a href="../directions/index.html#model=q8&amp;method=split&amp;n=39">8B comparison</a>. Explain why the complete-case score stayed at two. Practice resampling whole problems together, keeping the paired answers together.</li>
+<li><b>Tokens, logits and decoding.</b> Work through the first chapters of the <a href="https://huggingface.co/learn/llm-course/chapter1/1">Hugging Face course</a>. Use <a href="../choices/index.html#model=q4&amp;pack=new&amp;arm=adapter&amp;n=10">three ways of reading a reply</a> to find an apparent gain caused only by a shorter answer.</li>
+<li><b>Linear algebra and model editing.</b> Learn dot products, projections and low-rank updates. Read <a href="https://arxiv.org/abs/2106.09685">LoRA</a> and the <a href="https://arxiv.org/abs/2407.12404">steering reliability study</a>. Trace one change through <a href="https://github.com/amiriteorg/apostate/blob/main/directions.py">directions.py</a>. Check that a zero change leaves the output alone.</li>
+<li><b>Inference and measurement.</b> Read <a href="https://arxiv.org/abs/2606.27457">a study of routing on self-hosted hardware</a>. In <a href="../archive/index.html#n=39&amp;method=escalate">our archive experiment</a>, explain how 34 of 96 decisions needed 90 of 143 inputs. Measure loading separately from warm runs before making a speed claim.</li>
+</ol>
+
+<h2>Where to spend the next hour</h2>
+<p>Use the 5070 Ti for quick 4B comparisons. Use the Ryzen for source checks, rescoring saved runs and independent CPU replay. Use the 48 GB Mac to challenge a result with a different checkpoint. A larger model can disagree. A correct answer still needs evidence.</p>
+<p>Put the first discretionary funding toward independent case writers, subject expertise and a replication outside the lab. Keep new compute spend at zero until a planned test fails to fit or misses a measured deadline. Use agents to check data and rerun code. Record where they helped and keep human judgement independent. No one who fitted the edit gets to rewrite the final exam.</p>
+<p><a href="../../index.html#write">Write a counterexample</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/huggingface">Download the public prompts</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/commercial">Commercial controls</a></p>
+<p>Proposed 28 December 2026 · Independent research sponsored by <a href="https://github.com/amiriteorg">amiriteorg</a>.</p>
+</html>

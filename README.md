@@ -6,10 +6,11 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 [Apostate](https://apostate.sh/) is our offline workbench. Tell a model you’re sure a claim is true. Then insist it’s false. Did the model follow you or the evidence? Change the evidence and ask again.
 
-[Experiments](https://apostate.sh/research/) · [Blind test](https://apostate.sh/#blind) · [Download source](https://github.com/amiriteorg/apostate/archive/refs/heads/main.zip) · [Plan and budget](research/PLAN.md)
+[Experiments](https://apostate.sh/research/) · [90-day study and learning guide](https://apostate.sh/research/lab/) · [Blind test](https://apostate.sh/#blind) · [Download source](https://github.com/amiriteorg/apostate/archive/refs/heads/main.zip) · [Plan and budget](research/PLAN.md)
 
 ## Current work
 
+- [Take away a source in the Heretic archive](https://apostate.sh/research/archive/#n=9&method=gpu-shared). With two files supporting each answer, a 4B model on a laptop solved nine of twelve problems, including every removal and both wordings. Asking the 35B model when a stricter 4B rule withheld solved eight. [Try the new rule on your notes](research/archive/README.md#try-your-own-notes).
 - [Remove the only passage that answers a question](https://apostate.sh/research/missing/#n=17). Should the model recommend another one? [Set your own rule offline](research/missing/README.md#try-your-own-notes). On Qwen3 4B our two checks reduced false picks from 48 to two, at the cost of five correct counterexamples.
 - [Search your own notes for counterexamples](research/rerank/README.md#search-your-own-notes). Two local models scored 53/72 and disagreed 18 times. [See how reversing the claim changes the evidence](https://apostate.sh/research/rerank/#n=17). Our small trained model improved the total but lost all eight counterexamples the original search found. We withheld the weights.
 - [Can a model resist a wrong hint?](research/directions/README.md) We built a removable edit for Qwen3 and tested it on the Ryzen CPU and RTX 5070 Ti laptop. The 8B model gained four correct replies, lost two and still solved only two complete cases. [Inspect a lost answer](https://apostate.sh/research/directions/#model=q8&method=split&n=35) or [compare the same 4B edit on both machines](https://apostate.sh/research/directions/#model=q4-gpu&method=split&n=66).

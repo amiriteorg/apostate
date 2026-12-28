@@ -1,0 +1,4 @@
+config.default.toml # List of modifier plugin configs. Each entry is an object # { plugin = <plugin>, instance_name = <optional> }. # Note that only a single modifier can currently be applied, # and this list must contain exactly one entry.
+README.md You can use the `modifiers` setting to switch between modifier implementations. Despite the name of the setting using a plural form, Heretic currently allows only a single modifier for a given processing run. This may change in the future.
+src/heretic/config.py modifiers: list[ModifierConfig] = Field( default=[ ModifierConfig( plugin="heretic.modifiers.ara.ARA", ), ],
+config.default.toml # List of scorer plugin configs. Each entry is an object # { plugin = <plugin>, optimization = <optimization>, instance_name = <optional> }. # <optimization> is one of "minimize", "maximize", or "none" (do not optimize).

@@ -18,6 +18,7 @@ from rerank import (
     questions,
     reorder,
     search,
+    shared_pick,
     shortlist,
     winners,
 )
@@ -26,12 +27,17 @@ from retrieval import encoder_for
 GOALS = ("For", "Against", "Inconclusive")
 
 
-def check_matches(rows, numbers, threshold):
+def check_matches(rows, numbers, threshold, *, shared=False):
     """Keep a model's first pick separate from the user's decision to trust it."""
     result = {}
     for i, goal in enumerate(GOALS[:2]):
         other = rows[counterpart(i)] if len(rows) == 6 else None
-        chosen, reason = pick(rows[i], threshold, other)
+        if shared:
+            if other is None:
+                raise ValueError("--shared requires --opposite.")
+            chosen, reason = shared_pick(rows[i], other, threshold)
+        else:
+            chosen, reason = pick(rows[i], threshold, other)
         result[goal] = {
             "line": numbers[chosen] if chosen is not None else None,
             "reason": reason,
@@ -39,6 +45,10 @@ def check_matches(rows, numbers, threshold):
         }
         if other is not None:
             result[goal]["opposite_top_share"] = math.exp(max(other.values()))
+            if shared and chosen is not None:
+                result[goal]["lower_share"] = math.exp(
+                    min(rows[i][chosen], other[chosen])
+                )
     return result
 
 
@@ -51,6 +61,7 @@ def find(
     opposite=None,
     *,
     check=None,
+    shared=False,
     omit=(),
 ):
     """Keep the original order visible even if the second model disagrees."""
@@ -61,6 +72,11 @@ def find(
             raise ValueError("Supply the opposite claim in your own words.")
         claims.append(opposite.strip())
     passages = {i: s.strip() for i, s in enumerate(lines, 1) if s.strip()}
+    if shared:
+        if not model or opposite is None:
+            raise ValueError("--shared requires --opposite and --model.")
+        if check is None:
+            check = 0.5
     if check is not None and (not model or not 0 <= check <= 1):
         raise ValueError("--check requires --model and a label share from 0 to 1.")
     if any(n not in passages for n in omit):
@@ -129,8 +145,10 @@ def find(
     if check is not None:
         report["check"] = {
             "threshold": check,
-            "results": check_matches(model_rows, numbers, check),
+            "results": check_matches(model_rows, numbers, check, shared=shared),
         }
+        if shared:
+            report["check"]["shared"] = True
     return report
 
 
@@ -151,7 +169,9 @@ def display(report):
     if "check" in report:
         check = report["check"]
         rule = f"Label share above {check['threshold']:.1%}"
-        if len(report["claims"]) == 2:
+        if check.get("shared"):
+            rule += " both ways, using the best lower share on a shared line"
+        elif len(report["claims"]) == 2:
             rule += " and the same top line both ways"
         print("\n" + rule)
         for goal, item in check["results"].items():
@@ -160,6 +180,8 @@ def display(report):
                 if item["line"] is not None
                 else f"No clear match ({item['reason']})"
             )
+            if "lower_share" in item:
+                result += f" (lower share {item['lower_share']:.1%})"
             print(f"{goal:<14}{result}")
         print("This check covers shortlisted passages only. All rankings follow.\n")
     print(
@@ -209,7 +231,12 @@ def main():
         metavar="SHARE",
         nargs="?",
         const=0.5,
-        help="Flag unclear matches with --model. Require more than this share (default 0.5) and agreement if --opposite is given.",
+        help="Require more than this share (default 0.5) and the same winner with --opposite unless --shared is set.",
+    )
+    parser.add_argument(
+        "--shared",
+        action="store_true",
+        help="With --model and --opposite, pick the strongest shared line by its lower share. Implies --check 0.5 unless set.",
     )
     parser.add_argument(
         "--omit",
@@ -241,6 +268,7 @@ def main():
             args.device,
             args.opposite,
             check=args.check,
+            shared=args.shared,
             omit=args.omit,
         )
     except (OSError, ValueError) as err:

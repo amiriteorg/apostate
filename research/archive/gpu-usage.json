@@ -1,0 +1,9 @@
+{
+  "batch_size": 12,
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "peak_allocated_bytes": 8548446208,
+  "seconds": 16.187,
+  "threads": 8
+}

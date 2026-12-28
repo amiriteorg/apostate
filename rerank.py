@@ -324,6 +324,14 @@ def pick(row, threshold=None, other=None):
     return first[0], "selected"
 
 
+def shared_pick(row, other, threshold):
+    """Choose the best lower share on a passage both searches retrieved."""
+    common = {j: min(row[j], other[j]) for j in row.keys() & other.keys()}
+    if not common:
+        return None, "no shared passage"
+    return pick(common, threshold)
+
+
 def counterpart(i):
     """Keep the evidence fixed while negating the claim and reversing the goal."""
     offset = (4, 3, 5, 1, 0, 2)

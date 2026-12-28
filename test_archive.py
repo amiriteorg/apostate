@@ -116,3 +116,92 @@ class ArchiveTests(unittest.TestCase):
     def test_wrong_score_identity(self):
         with self.assertRaises(ValueError):
             a.audit(self.data, {"gpu": {"settings": {}}})
+
+
+class LocalSharedTests(unittest.TestCase):
+    def test_check_picks_a_lower_ranked_line_and_preserves_numbers(self):
+        import evidence
+
+        x = {0: -0.03, 1: -0.09, 2: -4}
+        y = {0: -0.5, 1: -0.06, 2: -0.05}
+        rows = [x, x, x, y, y, y]
+        nums = [2, 4, 6]
+        strict = evidence.check_matches(rows, nums, 0.5)
+        self.assertIsNone(strict["For"]["line"])
+        proposal = evidence.check_matches(rows, nums, 0.5, shared=True)
+        self.assertEqual(proposal["For"]["line"], 4)
+        self.assertEqual(proposal["Against"]["line"], 4)
+        self.assertAlmostEqual(proposal["For"]["lower_share"], math.exp(-0.09))
+
+    def test_no_silent_fallback_or_extra_inference(self):
+        import evidence
+
+        with self.assertRaisesRegex(ValueError, "opposite"):
+            evidence.find("claim", ["A"], "embed", "llm", shared=True)
+        self.assertEqual(
+            r.shared_pick({1: 0}, {2: 0}, 0.5), (None, "no shared passage")
+        )
+        with (
+            patch("evidence.checkpoints.verify"),
+            patch("evidence.encoder_for"),
+            patch("evidence.search", return_value=[[1.0]] * 6),
+            patch(
+                "evidence.hf_scores", return_value=([[10, 0, 0], [0, 10, 0]], {})
+            ) as call,
+        ):
+            report = evidence.find(
+                "claim",
+                ["discarded", "actual"],
+                "embed",
+                "model",
+                opposite="negation",
+                shared=True,
+                omit=[1],
+            )
+        call.assert_called_once()
+        self.assertEqual(report["check"]["results"]["For"]["line"], 2)
+        self.assertEqual(report["check"]["threshold"], 0.5)
+        self.assertIsNone(report["check"]["results"]["Against"]["line"])
+
+
+class ArchiveResults(unittest.TestCase):
+    def test_published_replay_and_machine_changes(self):
+        data, runs = a.published()
+        experiment = a.audit(data, runs)
+        self.assertEqual(experiment["missed_shortlist"], [])
+        self.assertEqual(experiment["unique_pairs"], 143)
+        methods = experiment["results"]
+        self.assertEqual(len(methods), 14)
+        self.assertEqual(methods["gpu-shared"], methods["cpu-shared"])
+        self.assertEqual(len(methods["gpu-shared"]["valid"]), 66)
+        self.assertEqual(len(methods["gpu-shared"]["complete"]), 9)
+        self.assertNotEqual(methods["gpu-strict"], methods["cpu-strict"])
+        self.assertNotIn("escalate", a.audit(data, {"gpu": runs["gpu"]})["results"])
+        follow = methods["escalate"]
+        self.assertEqual(follow["unsupported"], [39, 40, 95, 96])
+        self.assertEqual((len(follow["sent"]), follow["pairs"]), (34, 90))
+        self.assertFalse(follow["passes"])
+        self.assertEqual(
+            {name for name, passes in follow["checks"].items() if not passes},
+            {"no_more_unsupported", "under_half_pairs"},
+        )
+        study = a.prepare(data)
+        absent = {
+            (a.claim_id(d), j)
+            for d, gold in enumerate(study.gold)
+            if not gold and d + 1 in follow["sent"]
+            for j in study.hits[d]
+        }
+        self.assertEqual(len(absent), 72)
+        self.assertNotIn(
+            "escalate",
+            a.audit(data, {"cpu": runs["cpu"], "mac": runs["mac"]})["results"],
+        )
+
+    def test_reader(self):
+        import build
+
+        page = build.archive_reader()
+        self.assertEqual(page, (a.HERE / "index.html").read_text(encoding="utf-8"))
+        self.assertNotIn("##DATA##", page)
+        self.assertNotIn("<script src=", page)
