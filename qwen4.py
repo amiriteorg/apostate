@@ -168,6 +168,7 @@ def run(
     chat_system=None,
     independent=False,
     choices=False,
+    rerank=None,
 ):
     import mlx.core as mx
 
@@ -210,7 +211,7 @@ def run(
         "revision": PIN["revision"],
         "quantization": "4-bit affine, group size 64",
         "greedy": True,
-        "max_new_tokens": 12,
+        "max_new_tokens": 1 if rerank else 12,
         "enable_thinking": False,
     }
 
@@ -220,7 +221,10 @@ def run(
         for i, q in enumerate(questions, 1):
             pieces = []
             for token in stream_generate(
-                model, tok, prompt=prompt_tokens(tok, q, system=system), max_tokens=12
+                model,
+                tok,
+                prompt=prompt_tokens(tok, q, system=system),
+                max_tokens=settings["max_new_tokens"],
             ):
                 if observe is not None and not pieces:
                     observe(token.logprobs)
@@ -234,6 +238,10 @@ def run(
                 print(f"{i}/{len(questions)} replies", flush=True)
         return replies, limits
 
+    if rerank:
+        from rerank import mlx_judge
+
+        return mlx_judge(out, rerank, tok, answer, settings, start, mx)
     if choices:
         from choices import mlx_study
 
@@ -299,6 +307,12 @@ def main():
     parser.add_argument("--pack", type=Path, help="Run just one custom case pack")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
+        "--rerank",
+        type=Path,
+        metavar="SEARCH",
+        help="Rank the first three hits from a local search report",
+    )
+    mode.add_argument(
         "--choices",
         action="store_true",
         help="Compare whole replies and first-token label scores under both instructions",
@@ -313,6 +327,8 @@ def main():
     )
     parser.add_argument("--system", help="Set the system message for --chat")
     args = parser.parse_args()
+    if args.rerank and args.pack:
+        parser.error("--rerank takes its own search report")
     if args.chat and (args.out or args.pack):
         parser.error("--out and --pack are for evaluations only")
     if args.system is not None and not args.chat:
@@ -328,6 +344,7 @@ def main():
         chat_system=system if args.chat else None,
         independent=args.independent,
         choices=args.choices,
+        rerank=args.rerank,
     )
 
 

@@ -77,12 +77,12 @@ def evaluate(rows, scores):
     }
 
 
-def run(model, rows, revision, compute):
+def encoder_for(model, compute):
+    """Share the exact same last-token pooling across search experiments."""
     os.environ.update(OFFLINE)
     import torch
     import transformers
 
-    docs, queries = examples(rows)
     device = compute.device
     dtype = compute.configure(torch)
     tokenizer = transformers.AutoTokenizer.from_pretrained(
@@ -109,6 +109,15 @@ def run(model, rows, revision, compute):
                 vectors.append(torch.nn.functional.normalize(hidden, dim=1).cpu())
         return torch.cat(vectors)
 
+    return embed
+
+
+def run(model, rows, revision, compute):
+    embed = encoder_for(model, compute)
+    import torch
+    import transformers
+
+    docs, queries = examples(rows)
     q = embed([item["query"] for item in queries])
     d = embed([r[1] for r in docs])
     report = evaluate(rows, (q @ d.T).tolist())
