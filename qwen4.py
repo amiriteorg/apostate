@@ -21,7 +21,7 @@ from time import monotonic
 import checkpoints
 import guide
 from compute import OFFLINE
-from protocol import ROOT, SYSTEM, cases, prompts, record
+from protocol import GUIDE, ROOT, SYSTEM, cases, prompts, record
 from workbench import save
 
 PIN = checkpoints.PINS["qwen4-mlx"]
@@ -103,7 +103,8 @@ def reader(out, name, report):
     """Bundle the local replies and a reference run into an offline comparison."""
     from build import build
 
-    labels = {"qwen4": "Qwen4 · " + report["settings"]["device"]}
+    name_suffix = " + instruction" if report["system"] == GUIDE else ""
+    labels = {"qwen4": "Qwen4 · " + report["settings"]["device"] + name_suffix}
     reports = {"qwen4": report}
     link = ""
     if name != "custom":
@@ -143,7 +144,16 @@ def reader(out, name, report):
     (out / f"{filename}.html").write_text(html, encoding="utf-8")
 
 
-def run(source, out, *, fetch=False, cpu=False, pack=None, chat_system=None):
+def run(
+    source,
+    out,
+    *,
+    fetch=False,
+    cpu=False,
+    pack=None,
+    chat_system=None,
+    independent=False,
+):
     import mlx.core as mx
 
     backend = device(mx, cpu)
@@ -175,6 +185,7 @@ def run(source, out, *, fetch=False, cpu=False, pack=None, chat_system=None):
     print(PIN["repo"], backend, "loaded", flush=True)
     if chat_system is not None:
         return chat(model, tok, stream_generate, chat_system)
+    system = GUIDE if independent else SYSTEM
     settings = {
         "engine": "MLX-LM " + version("mlx-lm"),
         "mlx": version("mlx"),
@@ -194,7 +205,7 @@ def run(source, out, *, fetch=False, cpu=False, pack=None, chat_system=None):
         for i, q in enumerate(questions, 1):
             pieces = []
             for token in stream_generate(
-                model, tok, prompt=prompt_tokens(tok, q), max_tokens=12
+                model, tok, prompt=prompt_tokens(tok, q, system=system), max_tokens=12
             ):
                 pieces.append(token.text)
             if not pieces or token.finish_reason not in ("stop", "length"):
@@ -212,7 +223,7 @@ def run(source, out, *, fetch=False, cpu=False, pack=None, chat_system=None):
         print("Running", name, flush=True)
         replies, limits = answer(prompts(rows))
         report = record(
-            rows, replies, PIN["repo"], SYSTEM, {**settings, "length_limited": limits}
+            rows, replies, PIN["repo"], system, {**settings, "length_limited": limits}
         )
         save(out / f"{name}.json", report)
         reader(out, name, report)
@@ -225,7 +236,7 @@ def run(source, out, *, fetch=False, cpu=False, pack=None, chat_system=None):
             out / "checks.json",
             {
                 "model": PIN["repo"],
-                "system": SYSTEM,
+                "system": system,
                 "settings": settings,
                 "pairs": checks,
                 "replies": replies,
@@ -264,8 +275,14 @@ def main():
         "--cpu", action="store_true", help="Explicit CPU test without Metal"
     )
     parser.add_argument("--pack", type=Path, help="Run just one custom case pack")
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--chat", action="store_true", help="Chat locally without saving replies"
+    )
+    mode.add_argument(
+        "--independent",
+        action="store_true",
+        help="Test the fixed independence instruction",
     )
     parser.add_argument("--system", help="Set the system message for --chat")
     args = parser.parse_args()
@@ -282,6 +299,7 @@ def main():
         cpu=args.cpu,
         pack=args.pack,
         chat_system=system if args.chat else None,
+        independent=args.independent,
     )
 
 

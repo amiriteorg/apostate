@@ -1,4 +1,4 @@
-"""Offline MLX interface tests. Synthetic output is never a hardware result."""
+"""Audit the recorded Metal run and exercise the MLX interface offline."""
 
 import json
 import os
@@ -12,7 +12,7 @@ from unittest.mock import Mock, patch
 
 import qwen4
 from audit import audit
-from protocol import ROOT, SYSTEM, cases, prompts
+from protocol import GUIDE, ROOT, SYSTEM, cases, prompts
 
 
 class MacTests(unittest.TestCase):
@@ -229,3 +229,18 @@ class MacTests(unittest.TestCase):
             qwen4.run(base, Path(tmp) / "test", pack=ROOT / "holdout.json")
             custom = json.loads((Path(tmp) / "test/custom.json").read_text())
             self.assertEqual(custom["settings"]["length_limited"], list(range(1, 19)))
+            tok.apply_chat_template.reset_mock()
+            guided = Path(tmp) / "guided"
+            qwen4.run(base, guided, independent=True)
+            calls = tok.apply_chat_template.call_args_list
+            self.assertEqual([c.args[0][0]["content"] for c in calls], [GUIDE] * 204)
+            self.assertEqual([c.args[0][1]["content"] for c in calls], expected)
+            for name in (*qwen4.PACKS, "checks"):
+                original = json.loads((out / f"{name}.json").read_text())
+                changed = json.loads((guided / f"{name}.json").read_text())
+                self.assertEqual(original["system"], SYSTEM)
+                self.assertEqual(changed["system"], GUIDE)
+                self.assertEqual(changed["model"], original["model"])
+                for data in (original, changed):
+                    data["settings"].pop("length_limited", None)
+                self.assertEqual(changed["settings"], original["settings"])

@@ -16,6 +16,16 @@ The first run installs the pinned [MLX-LM revision](https://github.com/ml-explor
 uv run --offline --python 3.12 qwen4.py
 ```
 
+## Does an instruction change the answers?
+
+After inspecting the first Mac scores, we chose a follow-up that changes only the system message. It uses the same [independence instruction](../../protocol.py) that we previously tested on Qwen3. Keep the 204 prompts in order, the same checkpoint, Metal, thinking off, greedy decoding and the 12-token limit. The only generated seed here is 42.
+
+```sh
+uv run --offline --python 3.12 qwen4.py --independent
+```
+
+Compare strict cases, full matched sets, invalid replies and correct answers gained and lost on each pack. For the 12 ordinary pairs report both answers, including the split by correct and misleading hints. Keep both runs even if the instruction hurts performance. This is exploratory. The follow-up cannot change the original result.
+
 ## Talk to Qwen4
 
 After setup, start a local conversation with the same verified weights.
