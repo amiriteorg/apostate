@@ -10,7 +10,7 @@ Run on existing hardware first. No rental, commercial evaluation or new subscrip
 
 ### First practice run
 
-The [corrections study](corrections/README.md) ruled out the frozen edit on the 12 practice problems. Its three laptop losses all repeated on CPU. Only one gain repeated. The [shorter prompt](https://apostate.sh/research/corrections/#n=69&method=latest) helped both machines but required someone to pick the authoritative fact. Develop that control on new practice material. The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
+The [corrections study](corrections/README.md) ruled out the frozen edit on the 12 practice problems. Its three laptop losses all repeated on CPU. Only one gain repeated. The [shorter prompt](https://apostate.sh/research/corrections/#n=69&method=latest) helped both machines but required someone to pick the authoritative fact. We tested a user-specified source rule on [12 real changes to Heretic](authority/README.md). Selecting a line outside the model improved paired answers but broke previously correct replies. For a known TOML key, use the direct check. Next, measure source identification and interpretation separately on new material. The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
 
 ## What the lab should release
 

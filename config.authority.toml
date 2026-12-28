@@ -1,0 +1,8 @@
+# Log the public practice metric alongside an existing Heretic objective.
+# First create the local pack with python authority.py heretic --out sessions/authority.json
+scorers = [
+    { plugin = "independence.py:SourcePairs", optimization = "none" },
+]
+
+[scorer.SourcePairs]
+pack = "sessions/authority.json"

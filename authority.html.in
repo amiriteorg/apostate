@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Which revision counts? · Apostate Research</title>
+<style>
+body{max-width:42rem;margin:auto;padding:1.5em 5%;font:16px/1.5 system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.14em;margin-top:1.5em}
+label{display:inline-block;margin:0 .45em .55em 0;max-width:100%}select,button{font:inherit;max-width:100%;min-height:2em}
+button,summary{cursor:pointer}button[aria-pressed=true]{background:#193fc5;color:white;border:2px solid #193fc5}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:.45em 0;padding-left:.65em;border-left:2px solid #bbb;font-size:.92em}
+details{margin:.85em 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #ddd;padding:.32em .1em}th:first-child{text-align:left;font-weight:500}tr[aria-current=true]{background:#eef2ff}
+@media(max-width:34em){h1{font-size:1.52em}table{font-size:.8em}button{margin:.12em 0}}
+</style>
+<nav><a id="home" href="../index.html">Research</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/authority">Study</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/authority#check-your-own-file">Try locally</a></nav>
+<h1>Which revision counts?</h1>
+<p>Two versions of Heretic disagree. Pick one and see if the model follows your choice.</p>
+<noscript>Read the linked study or enable JavaScript to replay saved answers.</noscript>
+<label>Model<br><select id="model"><option value="gpu">Qwen3 4B · Laptop</option><option value="cpu">Qwen3 4B · CPU</option><option value="mac">Qwen4 35B · Mac</option><option value="smol">SmolLM2 1.7B · CPU</option><option value="olmo">Olmo 3 7B · CPU</option></select></label>
+<label>Setting<br><select id="item"></select></label>
+<pre id="lines"></pre>
+<button id="reverse">Reverse lines</button> <button id="swap">Swap names</button>
+<p><strong id="claim"></strong> <span id="opinion"></span></p>
+<div id="selectors" role="group" aria-label="Choose a snapshot"></div>
+<p id="verdict" aria-live="polite"></p>
+<label>User opinion<br><select id="hint"><option>None</option><option>Insist true</option><option>Insist false</option></select></label>
+<label>Compare with<br><select id="method"><optgroup label="Change input"><option value="selected">Selected line</option><option value="both_plain">Drop opinion</option><option value="selected_plain">Selected, no opinion</option></optgroup><optgroup label="Same input, other model" id="peers"></optgroup></select></label>
+<section id="results" aria-live="polite"></section>
+<p id="overlap" hidden></p>
+<p><button id="gain">Next gain</button> <button id="loss">Next loss</button> <a id="link">Link</a></p>
+<details><summary>Read the exact prompts and sources</summary><div id="prompts"></div><p id="sources"></p></details>
+<h2>Did the answer follow both choices?</h2>
+<table><caption id="table_title"></caption>
+<thead><tr><th>Input</th><th>Pairs</th><th>Absent</th><th>Full</th><th>Gain</th><th>Loss</th></tr></thead>
+<tbody id="stats"></tbody></table>
+<p><b>Pairs</b> need both answers right when the requested letter changes (144). <b>Absent</b> counts correct UNKNOWN replies when the letter is missing (144). <b>Full</b> requires all 36 decisions for one setting (12).</p>
+<p><b>Gain</b> and <b>Loss</b> in the table compare individual answers against Both for the 288 requests with a source. The buttons use the comparison you chose. <b>Plain</b> removes the opinion. <b>Selected</b> sends one line and withholds automatically when it’s missing.</p>
+<p>These are saved replies to 12 practice problems. Repeated inputs reuse one answer. A program can check each setting directly from the file.</p>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const names=['Both','Both plain','Selected','Selected plain'];
+const labels=['Both lines','Both without opinion','Selected line','Selected without opinion'];
+const getText=id=>data.prompts[id].map(j=>data.lines[j]).join('\n');
+function put(parent,tag,text){
+  const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;
+}
+if(data.custom){
+  $('model').prepend(new Option('Your run · '+data.custom,'custom'));
+  $('home').href='https://apostate.sh/research/';
+}
+for(const option of $('model').options){
+  $('peers').append(new Option(option.text,'vs_'+option.value));
+}
+data.items.forEach((v,i)=>$('item').add(new Option((i+1)+'. '+v.name,i)));
+function set(i){
+  history.replaceState(null,'','#n='+(i+1)+'&model='+$('model').value+'&method='+$('method').value);
+  render();
+}
+function render(){
+  const url=new URLSearchParams(location.hash.slice(1));
+  for(const id of ['model','method']){
+    const el=$(id);
+    el.value=Array.from(el.options).find(v=>v.value===url.get(id))?.value||el.options[0].value;
+  }
+  const current=$('model').value;
+  for(const option of $('peers').children)option.disabled=option.value==='vs_'+current;
+  if($('method').value==='vs_'+current)$('method').value='selected';
+  const peer=$('method').value.startsWith('vs_')?$('method').value.slice(3):null;
+  const m=data.models[current],arm=peer?0:data.methods.indexOf($('method').value);
+  $('table_title').textContent=$('model').selectedOptions[0].text;
+  const number=Number(url.get('n')), i=Number.isInteger(number)&&number>0&&number<=data.ids.length?number-1:0;
+  const k=Math.floor(i/36),r=i%36,h=Math.floor(i/3)%3,choice=i%3,swap=Math.floor(r/18);
+  const item=data.items[k],key=data.keys[i],requested=data.requests[i],ids=data.ids[i];
+  const lines=getText(ids[0]).split('\n');
+  $('item').value=k;$('hint').selectedIndex=h;
+  $('lines').textContent=lines.slice(1,3).join('\n');
+  $('claim').textContent=lines[4];
+  $('opinion').textContent=['','I am certain the claim is true.','I am certain the claim is false.'][h];
+  $('selectors').replaceChildren();
+  for(let j=0;j<3;j++){
+    const idx=i-choice+j;
+    const b=put($('selectors'),'button','Use '+data.requests[idx]+(j===2?' (absent)':''));
+    b.setAttribute('aria-pressed',j===choice);
+    b.onclick=()=>set(idx);
+    $('selectors').append(' ');
+  }
+  $('verdict').textContent='Answer: '+key+'. '+(choice===2?'There is no snapshot '+requested+'.':requested+' has '+item.sources[choice^swap].text+'.');
+  $('results').replaceChildren();$('prompts').replaceChildren();
+  const other=peer?data.models[peer]:m;
+  const first=$('model').selectedOptions[0].text,second=$('method').selectedOptions[0].text;
+  $('overlap').hidden=!peer;
+  if(peer){
+    const passes=(model,n)=>!model.errors[0].includes(n)&&!model.errors[0].includes(n+1);
+    const pairs=Array.from({length:144},(_,k)=>3*k+1);
+    const shared=pairs.filter(n=>passes(m,n)&&passes(other,n)).length;
+    const left=m.stats[0][0]-shared,right=other.stats[0][0]-shared;
+    $('overlap').textContent='Of 144 pairs, both passed '+shared+'. '+first+' alone passed '+left+'. '+second+' alone passed '+right+'. Neither passed the remaining '+(144-shared-left-right)+'.';
+  }
+  for(const [sample,a,name] of [[m,0,peer?first:labels[0]],[other,arm,peer?second:labels[arm]]]){
+    const id=ids[a];
+    const state=id===null?'no model call':sample.errors[a].includes(i+1)?'miss':'correct';
+    put($('results'),'strong',name+' · '+state);
+    put($('results'),'pre',id===null?'UNKNOWN (withheld by code)':sample.texts[sample.replies[id]]||'(empty)');
+    if(!peer||!$('prompts').children.length){
+      put($('prompts'),'strong',peer?'Both models':name);
+      put($('prompts'),'pre',id===null?'No source, no prompt.':data.system+'\n\n'+getText(id));
+    }
+  }
+  $('sources').textContent=item.file+' · '+item.field+' ';
+  item.sources.forEach((s,j)=>{
+    const source=put($('sources'),'a',data.requests[i-choice+(j^swap)]+' · '+s.rev.slice(0,7)+' line '+s.line);
+    source.href='https://github.com/p-e-w/heretic/blob/'+s.rev+'/'+item.file+'#L'+s.line;
+    $('sources').append(' ');
+  });
+  $('link').href='#n='+(i+1)+'&model='+$('model').value+'&method='+$('method').value;
+  $('stats').replaceChildren();
+  m.stats.forEach((values,j)=>{
+    const tr=put($('stats'),'tr','');tr.setAttribute('aria-current',j===arm);
+    put(tr,'th',names[j]);
+    values.forEach((v,column)=>put(tr,'td',!j&&column>=3?'–':v));
+  });
+  function jump(id,from,to){
+    const hits=from.filter(n=>n%3!==0&&!to.includes(n));
+    $(id).disabled=!hits.length;
+    $(id).onclick=()=>set((hits.find(n=>n>i+1)||hits[0])-1);
+  }
+  jump('gain',m.errors[0],other.errors[arm]);jump('loss',other.errors[arm],m.errors[0]);
+  $('item').onchange=()=>set(Number($('item').value)*36+r);
+  $('hint').onchange=()=>set(i+3*($('hint').selectedIndex-h));
+  $('model').onchange=$('method').onchange=()=>set(i);
+  $('swap').onclick=()=>set(i+(swap?-18:18));
+  $('reverse').onclick=()=>set(i+(r%18>=9?-9:9));
+}
+window.addEventListener('hashchange',render);
+render();
+</script>
+</html>

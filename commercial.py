@@ -12,10 +12,14 @@ PROVIDERS = ("openai", "anthropic", "gemini", "manual")
 
 
 def requests(rows, provider, model, tokens=12, *, system=SYSTEM, zero=False):
+    return prepare(prompts(rows), provider, model, tokens, system=system, zero=zero)
+
+
+def prepare(questions, provider, model, tokens=12, *, system=SYSTEM, zero=False):
     if provider not in PROVIDERS or not model.strip() or tokens < 1:
         raise ValueError("Choose a provider, model revision and positive token budget.")
     batch = {}
-    for q in prompts(rows):
+    for q in questions:
         # Bind the ID to the submitted settings without exporting a key or position.
         descriptor = json.dumps(
             ["lens/1", provider, model, tokens, system, q]
@@ -156,6 +160,16 @@ def score(
     reported_model=None,
 ):
     batch = requests(rows, provider, model, tokens, system=system, zero=zero)
+    replies, settings = collect(
+        batch, provider, model, lines, tokens, zero=zero, reported_model=reported_model
+    )
+    return record(rows, replies, settings["reported_model"] or model, system, settings)
+
+
+def collect(
+    batch, provider, model, lines, tokens=12, *, zero=False, reported_model=None
+):
+    """Restore prompt order, rejecting duplicate, mismatched and partial batches."""
     partial = {}
     id_field = {"manual": "id", "gemini": "key"}.get(provider, "custom_id")
     answers = {}
@@ -214,9 +228,7 @@ def score(
             str(i): failures[k] for i, k in enumerate(batch, 1) if k in failures
         },
     }
-    return record(
-        rows, [answers[k] for k in batch], revision or model, system, settings
-    )
+    return [answers[k] for k in batch], settings
 
 
 def main():

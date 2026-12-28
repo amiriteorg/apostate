@@ -357,14 +357,67 @@ def correction_reader():
     )
 
 
+def authority_reader(extra=None):
+    """Reuse identical prompt lines and replies to keep the reader small."""
+    import authority as a
+
+    items, rows, questions = a.pack()
+    lines = {}
+    methods = list(rows[0]["ids"])
+    payload = {
+        "items": items,
+        "methods": methods,
+        "requests": [r["selector"] for r in rows],
+        "keys": [r["key"] for r in rows],
+        "ids": [list(r["ids"].values()) for r in rows],
+        "prompts": [
+            [lines.setdefault(s, len(lines)) for s in q.split("\n")] for q in questions
+        ],
+        "lines": list(lines),
+        "system": a.SYSTEM,
+        "models": {},
+    }
+
+    def include(name, report, scores):
+        texts = {}
+        payload["models"][name] = {
+            "replies": [texts.setdefault(s, len(texts)) for s in report["replies"]],
+            "texts": list(texts),
+            "stats": [
+                [
+                    s["pairs"],
+                    s["missing"],
+                    len(s["complete"]),
+                    len(s["gained"]),
+                    len(s["lost"]),
+                ]
+                for s in scores.values()
+            ],
+            "errors": [s["missed"] for s in scores.values()],
+        }
+
+    for host in a.RUNS:
+        report = a.read(a.HERE / (host + ".json"))
+        include(host, report, a.audit(report, host))
+    if extra:
+        include("custom", extra, a.compare(rows, extra["replies"]))
+        payload["custom"] = extra["settings"]["requested_model"]
+    page = (ROOT / "authority.html.in").read_text(encoding="utf-8")
+    return page.replace(
+        "##DATA##", json.dumps(payload, separators=(",", ":")).replace("<", r"\u003c")
+    )
+
+
 if __name__ == "__main__":
     import archive
+    import authority
     import corrections
     import directions
     import missing
     import rerank
     from choices import HERE, reader
 
+    (authority.HERE / "index.html").write_text(authority_reader(), encoding="utf-8")
     (corrections.HERE / "index.html").write_text(correction_reader(), encoding="utf-8")
     (archive.HERE / "index.html").write_text(archive_reader(), encoding="utf-8")
     (missing.HERE / "index.html").write_text(missing_reader(), encoding="utf-8")

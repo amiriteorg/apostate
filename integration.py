@@ -2,10 +2,13 @@
 
 import json
 import tomllib
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from heretic.config import ScorerConfig, Settings
 from heretic.evaluator import Evaluator
 
+import authority
 import corrections
 import directions
 from choices import FILES, HERE, results, sections
@@ -117,3 +120,32 @@ check(settings, Replay(questions, arm["system"], answers), 1)
 answers[1] = "UNKNOWN"
 check(settings, Replay(questions, arm["system"], answers), 11 / 12)
 print(f"Heretic verified {replayed} correction replies and two positive controls")
+
+# Replay the exact prompts seen by the model, including every absent source.
+config = tomllib.loads((ROOT / "config.authority.toml").read_text())
+data = authority.heretic_pack()
+with TemporaryDirectory() as tmp:
+    path = Path(tmp) / "source.json"
+    path.write_text(json.dumps(data))
+    config["scorer"]["SourcePairs"]["pack"] = str(path)
+    settings = Settings(model="replay", **config)
+    rows = authority.pack()[1]
+    for host in authority.RUNS:
+        report = authority.read(authority.HERE / (host + ".json"))
+        metric = authority.audit(report, host)["both"]["pairs"]
+        replies = [report["replies"][r["ids"]["both"]] for r in rows]
+        check(
+            settings, Replay(data["prompts"], report["system"], replies), metric / 144
+        )
+    answers = data["keys"].copy()
+    check(settings, Replay(data["prompts"], authority.SYSTEM, answers), 1)
+    answers[1] = "UNKNOWN"
+    check(settings, Replay(data["prompts"], authority.SYSTEM, answers), 143 / 144)
+    check(
+        settings,
+        Replay(data["prompts"], authority.SYSTEM, ["UNKNOWN"] * len(answers)),
+        0,
+    )
+print(
+    f"Heretic verified {len(rows) * len(authority.RUNS)} source replies and three controls"
+)

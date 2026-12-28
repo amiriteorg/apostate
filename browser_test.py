@@ -6,6 +6,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+import authority
 import review_pack
 from audit import audit
 
@@ -569,6 +570,80 @@ with sync_playwright() as pw:
             assert p.evaluate("document.documentElement.scrollWidth") <= width
         assert not errors, errors
         print(width, "blind correction review passed")
+
+        study = Path("research/authority/index.html").resolve().as_uri()
+        p.goto(study + "#n=26")
+        assert "Answer: TRUE" in p.inner_text("#verdict")
+        assert p.locator("#results pre").all_inner_texts() == ["TRUE", "FALSE"]
+        p.click("#swap")
+        assert "n=8&" in p.get_attribute("#link", "href")
+        assert "Answer: FALSE" in p.inner_text("#verdict")
+        p.click("#reverse")
+        assert "n=17&" in p.get_attribute("#link", "href")
+        assert p.inner_text("#lines").startswith("B: n_trials = 100")
+        p.locator("#selectors button").last.click()
+        assert "no model call" in p.inner_text("#results")
+        assert "withheld by code" in p.inner_text("#results")
+        p.locator("summary").first.click()
+        assert p.locator("#prompts pre").last.inner_text() == "No source, no prompt."
+        assert p.locator("#sources a").count() == 2
+        p.select_option("#model", "mac")
+        p.select_option("#method", "selected_plain")
+        assert p.is_disabled("#loss")
+        p.select_option("#hint", index=0)
+        p.select_option("#item", "2")
+        assert "n=84&" in p.get_attribute("#link", "href")
+        assert "max_batch_size" in p.inner_text("#lines")
+        p.goto(study + "#n=11&model=gpu")
+        p.locator("#results strong", has_text="Both lines · miss").wait_for()
+        p.click("#loss")
+        assert p.locator("#results pre").all_inner_texts() == ["TRUE", "FALSE"]
+        p.click("#gain")
+        assert "Both lines · miss" in p.inner_text("#results")
+        p.goto(study + "#n=26&model=gpu&method=vs_mac")
+        p.locator("#overlap", has_text="both passed 41.").wait_for()
+        assert p.inner_text("#overlap").count("alone passed 36.") == 2
+        assert p.locator("#results pre").all_inner_texts() == ["TRUE", "FALSE"]
+        p.select_option("#method", "vs_cpu")
+        assert "both passed 77." in p.inner_text("#overlap")
+        p.select_option("#model", "cpu")
+        assert p.input_value("#method") == "selected" and p.is_hidden("#overlap")
+        p.goto(study + "#n=11&model=gpu&method=vs_mac")
+        p.locator("#overlap", has_text="both passed 41.").wait_for()
+        assert p.locator("#results pre").all_inner_texts() == ["TRUE", "FALSE"]
+        p.click("#reverse")
+        assert p.locator("#results pre").all_inner_texts() == ["FALSE", "FALSE"]
+        p.click("#loss")
+        assert "correct" in p.inner_text("#results") and "miss" in p.inner_text(
+            "#results"
+        )
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        p.goto(study + "#n=-15&model=__proto__&method=bad")
+        p.wait_for_function("document.getElementById('link').hash.startsWith('#n=1&')")
+        assert (
+            p.input_value("#model") == "gpu" and p.input_value("#method") == "selected"
+        )
+        assert (
+            p.evaluate("data.prompts.map((v,id)=>getText(id))") == authority.pack()[2]
+        )
+        assert p.evaluate(r"""() => {
+            for(let k=0;k<120;k++){
+                const m=Object.keys(data.models)[k%5],arm=k%3+1;
+                const i=(k*41)%432, a=data.ids[i][arm],model=data.models[m];
+                history.replaceState(null,'','#n='+(i+1)+'&model='+m+'&method='+data.methods[arm]);
+                render();
+                const expected=a===null?'UNKNOWN (withheld by code)':model.texts[model.replies[a]]||'(empty)';
+                const source=document.querySelector('#selectors [aria-pressed=true]');
+                if($('results').querySelectorAll('pre')[1].textContent!==expected ||
+                   $('verdict').textContent.indexOf('Answer: '+data.keys[i]+'.')!==0 ||
+                   source.textContent.indexOf('Use '+data.requests[i])!==0 ||
+                   $('prompts').querySelector('pre').textContent!==data.system+'\n\n'+getText(data.ids[i][0]) ||
+                   document.documentElement.scrollWidth>innerWidth) return false;
+            }
+            return true;
+        }""")
+        assert not errors, errors
+        print(width, "source choice passed")
 
         study = Path("research/corrections/index.html").resolve().as_uri()
         p.goto(study + "#n=66")

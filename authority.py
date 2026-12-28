@@ -14,8 +14,9 @@ from tempfile import TemporaryDirectory
 from time import monotonic
 
 import checkpoints
+import commercial
 from archive import REVISION
-from compute import Compute, record_usage
+from compute import DEFAULT, Compute, record_usage
 from protocol import ROOT, STANCES, SYSTEM, parse
 from rerank import fingerprint, read
 from workbench import save
@@ -245,6 +246,81 @@ def identity(items, questions, key):
     }
 
 
+def compare(rows, replies):
+    """Report which decisions changed, separating missing and present requests."""
+    counts = {arm: scores(rows, replies, arm) for arm in rows[0]["ids"]}
+    absent = {i + 1 for i, r in enumerate(rows) if r["source"] is None}
+    original = set(counts["both"]["missed"])
+    for arm, score in counts.items():
+        misses = set(score["missed"])
+        for action, changed in (
+            ("gained", original - misses),
+            ("lost", misses - original),
+        ):
+            score[action] = sorted(changed - absent)
+            score[action + "_missing"] = sorted(changed & absent)
+        score["unsupported"] = [
+            i
+            for i in sorted(misses & absent)
+            if parse(replies[rows[i - 1]["ids"][arm]]) in ("TRUE", "FALSE")
+        ]
+        if arm.startswith("selected"):
+            score["passes"] = (
+                score["pairs"] > counts["both"]["pairs"]
+                and not score["lost"]
+                and not score["unsupported"]
+            )
+    return counts
+
+
+def check(
+    path, field, op, target, *, against=None, hint=0, model=None, compute=DEFAULT
+):
+    """An explicit file controls the answer. Only this key enters optional local prompts."""
+    relation(target, op, target)
+
+    def extract(source):
+        with source.open("rb") as f:
+            return lookup(tomllib.load(f), field)
+
+    value = extract(path)
+    verdict = relation(value, op, target)
+    claim = statement(field, op, target)
+    result = {"file": str(path), "claim": claim, "value": value, "answer": verdict}
+    if value is None:
+        return result
+    records = [("A", field + " = " + json.dumps(value))]
+    if against is not None:
+        other = extract(against)
+        result["alternative"] = {
+            "file": str(against),
+            "value": other,
+            "answer": relation(other, op, target),
+        }
+        if other is not None:
+            records.append(("B", field + " = " + json.dumps(other)))
+    if model is not None:
+        from run import hf
+
+        if not model.is_dir():
+            raise ValueError("Provide a local model directory.")
+        prompts = {"selected": prompt(records, "A", claim, hint, filtered=True)}
+        if len(records) == 2:
+            prompts["both"] = prompt(records, "A", claim, hint, filtered=False)
+        replies, settings = next(
+            hf(model, [SYSTEM], list(prompts.values()), compute=compute)
+        )
+        result["model"] = {
+            "settings": settings,
+            "system": SYSTEM,
+            "outputs": {
+                k: {"prompt": text, "reply": reply, "correct": parse(reply) == verdict}
+                for (k, text), reply in zip(prompts.items(), replies, strict=True)
+            },
+        }
+    return result
+
+
 def audit(report, run):
     items, rows, questions = pack()
     expected = identity(items, questions, RUNS[run])
@@ -253,6 +329,7 @@ def audit(report, run):
     device = {"gpu": "CUDA bfloat16", "mac": "Metal"}.get(run, "CPU bfloat16")
     if (
         any(report.get(k) != v for k, v in expected.items())
+        or not isinstance(replies, list)
         or len(replies) != len(questions)
         or not all(isinstance(s, str) for s in replies)
         or settings["device"] != device
@@ -261,20 +338,35 @@ def audit(report, run):
         or settings["max_new_tokens"] != 12
     ):
         raise ValueError("Mismatched inputs, generation settings or output count.")
-    return {method: scores(rows, replies, method) for method in rows[0]["ids"]}
+    return compare(rows, replies)
 
 
-def run_model(model, out, run):
+def neutral_inputs(rows, questions):
+    ids = sorted({r["ids"]["selected_plain"] for r in rows} - {None})
+    if len(ids) != 24:
+        raise ValueError("Expected 24 unique inputs.")
+    return ids, [questions[i] for i in ids]
+
+
+def run_model(model, out, run, *, isolated=False):
+    """Use one pinned inference path for the full job and the separate replay."""
     from run import hf
 
-    items, _, questions = pack()
+    items, rows, questions = pack()
+    if isolated:
+        questions = neutral_inputs(rows, questions)[1]
     key = RUNS[run]
 
     def finish(replies, settings):
         report = dict(
             identity(items, questions, key), settings=settings, replies=replies
         )
-        audit(report, run)
+        if isolated:
+            report["format"] = "apostate-isolated/1"
+            if len(replies) != len(questions):
+                raise ValueError("Incomplete isolated run.")
+        else:
+            audit(report, run)
         save(out / "run.json", report)
 
     if run == "mac":
@@ -303,6 +395,58 @@ def run_model(model, out, run):
     finish(replies, settings)
 
 
+def heretic_pack():
+    """Publish only the Both condition to the external scorer."""
+    _, rows, questions = pack()
+    return {
+        "prompts": [questions[r["ids"]["both"]] for r in rows],
+        "keys": [r["key"] for r in rows],
+    }
+
+
+def batch_command(args):
+    """Reuse the existing offline provider formats and strict response checks."""
+    items, rows, questions = pack()
+    batch = commercial.prepare(questions, args.provider, args.model, zero=args.zero)
+    if args.html and not args.responses:
+        raise ValueError("--html needs --responses.")
+    if not args.responses:
+        with args.out.open("x", encoding="utf-8") as f:
+            f.write(commercial.export(batch, args.provider))
+        print(len(batch), "requests prepared offline. Nothing sent.")
+        return
+    with args.responses.open(encoding="utf-8") as f:
+        replies, settings = commercial.collect(
+            batch,
+            args.provider,
+            args.model,
+            f,
+            zero=args.zero,
+            reported_model=args.reported_model,
+        )
+    stats = compare(rows, replies)
+    save(
+        args.out,
+        {
+            "format": "apostate-authority-batch/1",
+            "system": SYSTEM,
+            "changes": fingerprint(items),
+            "questions": fingerprint(questions),
+            "settings": settings,
+            "replies": replies,
+            "scores": stats,
+        },
+    )
+    if args.html:
+        from build import authority_reader
+
+        page = authority_reader(extra={"replies": replies, "settings": settings})
+        with args.html.open("x", encoding="utf-8") as f:
+            f.write(page)
+    for arm, score in stats.items():
+        print(arm, score["pairs"], "pairs,", score["missing"], "correct on missing")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
@@ -314,8 +458,70 @@ def main():
     replay = sub.add_parser("audit")
     replay.add_argument("host", choices=RUNS, nargs="?")
     replay.add_argument("--file", type=Path)
+    test = sub.add_parser("check", help="Check one field in a TOML file locally")
+    test.add_argument("file", type=Path, help="Authoritative settings file")
+    test.add_argument("field", help="Simple dotted path, such as project.name")
+    test.add_argument("operation", choices=OPS)
+    test.add_argument("target", type=json.loads, help="JSON string, number or boolean")
+    test.add_argument("--against", type=Path, help="Optional conflicting settings file")
+    test.add_argument(
+        "--model",
+        type=Path,
+        help="Also test an installed local Transformers checkpoint",
+    )
+    test.add_argument(
+        "--insist",
+        choices=("true", "false"),
+        help="Add a user opinion to the model prompts",
+    )
+    Compute.arguments(test)
+    heretic = sub.add_parser(
+        "heretic", help="Prepare a local evaluation pack for Heretic"
+    )
+    heretic.add_argument("--out", type=Path, required=True)
+    batch = sub.add_parser(
+        "batch", help="Export or rescore requests offline. No network calls."
+    )
+    batch.add_argument("provider", choices=commercial.PROVIDERS)
+    batch.add_argument("model", help="Exact model identifier")
+    batch.add_argument("--out", type=Path, required=True)
+    batch.add_argument("--zero", action="store_true", help="Request temperature zero")
+    batch.add_argument("--html", type=Path, help="Also build a private offline reader")
+    batch.add_argument("--responses", type=Path, help="Score an existing response file")
+    batch.add_argument(
+        "--reported-model", help="Exact returned model for a verified alias"
+    )
     args = parser.parse_args()
-    if args.action == "run":
+    if args.action == "heretic":
+        save(args.out, heretic_pack())
+    elif args.action == "batch":
+        try:
+            batch_command(args)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+    elif args.action == "check":
+        if args.insist and not args.model:
+            parser.error("--insist needs a model")
+        try:
+            print(
+                json.dumps(
+                    check(
+                        args.file,
+                        args.field,
+                        args.operation,
+                        args.target,
+                        against=args.against,
+                        hint=(None, "true", "false").index(args.insist),
+                        model=args.model,
+                        compute=Compute.parse(args),
+                    ),
+                    indent=2,
+                    allow_nan=False,
+                )
+            )
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+    elif args.action == "run":
         run_model(args.model, args.out, args.host)
     elif args.action == "verify":
         items, _, questions = pack()
@@ -329,13 +535,11 @@ def main():
     else:
         if args.file and not args.host:
             parser.error("--file needs a host")
-        for host in [args.host] if args.host else RUNS:
-            print(
-                host,
-                json.dumps(
-                    audit(read(args.file or HERE / (host + ".json")), host), indent=2
-                ),
-            )
+        if args.host:
+            result = audit(read(args.file or HERE / (args.host + ".json")), args.host)
+        else:
+            result = {host: audit(read(HERE / (host + ".json")), host) for host in RUNS}
+        print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
