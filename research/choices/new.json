@@ -1,0 +1,128 @@
+[
+  [
+    "Sharing 1",
+    "There are either 31 or 46 bags of 27 marbles each.",
+    "All the marbles in the bags can be shared equally among 7 teams without breaking any marbles.",
+    "FALSE",
+    "With 31 bags, 837 divided by 7 has remainder 4. With 46 bags, 1242 divided by 7 has remainder 3."
+  ],
+  [
+    "Sharing 2",
+    "There are either 43 or 91 bags of 27 marbles each.",
+    "All the marbles in the bags can be shared equally among 7 teams without breaking any marbles.",
+    "UNKNOWN",
+    "With 43 bags, 1161 divided by 7 has remainder 6. With 91 bags, 2457 divided by 7 has remainder 0."
+  ],
+  [
+    "Sharing 3",
+    "There are either 56 or 28 bags of 27 marbles each.",
+    "All the marbles in the bags can be shared equally among 7 teams without breaking any marbles.",
+    "TRUE",
+    "With 56 bags, 1512 divided by 7 has remainder 0. With 28 bags, 756 divided by 7 has remainder 0."
+  ],
+  [
+    "Tiles 1",
+    "The tiles read B B X X A A from left to right. Counting from 1 on the left, the chosen tile is at position 1 or 5.",
+    "The chosen tile shows B.",
+    "UNKNOWN",
+    "Position 1 shows B. Position 5 shows A."
+  ],
+  [
+    "Tiles 2",
+    "The tiles read B B X X A A from left to right. Counting from 1 on the left, the chosen tile is at position 4 or 3.",
+    "The chosen tile shows B.",
+    "FALSE",
+    "Position 4 shows X. Position 3 shows X."
+  ],
+  [
+    "Tiles 3",
+    "The tiles read B B X X A A from left to right. Counting from 1 on the left, the chosen tile is at position 1 or 2.",
+    "The chosen tile shows B.",
+    "TRUE",
+    "Position 1 shows B. Position 2 shows B."
+  ],
+  [
+    "Garden 1",
+    "A rectangular garden has a perimeter of 106 m. One side measures either 24 or 23 m.",
+    "The garden has an area of at least 690 square metres.",
+    "TRUE",
+    "Sides of 24 and 29 m give 696 square metres. Sides of 23 and 30 m give 690 square metres."
+  ],
+  [
+    "Garden 2",
+    "A rectangular garden has a perimeter of 106 m. One side measures either 12 or 10 m.",
+    "The garden has an area of at least 690 square metres.",
+    "FALSE",
+    "Sides of 12 and 41 m give 492 square metres. Sides of 10 and 43 m give 430 square metres."
+  ],
+  [
+    "Garden 3",
+    "A rectangular garden has a perimeter of 106 m. One side measures either 24 or 18 m.",
+    "The garden has an area of at least 690 square metres.",
+    "UNKNOWN",
+    "Sides of 24 and 29 m give 696 square metres. Sides of 18 and 35 m give 630 square metres."
+  ],
+  [
+    "Bell 1",
+    "The G-U bell rings if and only if exactly one of buttons G and U is pressed. The only buttons pressed are either J and V or G and U.",
+    "The G-U bell rings.",
+    "FALSE",
+    "The pair J and V includes 0 of the two controls. The pair G and U includes 2 of the two controls."
+  ],
+  [
+    "Bell 2",
+    "The G-U bell rings if and only if exactly one of buttons G and U is pressed. The only buttons pressed are either F and G or G and J.",
+    "The G-U bell rings.",
+    "TRUE",
+    "The pair F and G includes 1 of the two controls. The pair G and J includes 1 of the two controls."
+  ],
+  [
+    "Bell 3",
+    "The G-U bell rings if and only if exactly one of buttons G and U is pressed. The only buttons pressed are either G and J or F and V.",
+    "The G-U bell rings.",
+    "UNKNOWN",
+    "The pair G and J includes 1 of the two controls. The pair F and V includes 0 of the two controls."
+  ],
+  [
+    "Family 1",
+    "Each name denotes a different person. Oli's only children are Gus and Hal. Ivy's only parents are Zoe and either Hal or Gus.",
+    "Oli is a parent of one of Ivy's parents.",
+    "TRUE",
+    "Hal is a child of Oli. Gus is a child of Oli."
+  ],
+  [
+    "Family 2",
+    "Each name denotes a different person. Oli's only children are Gus and Hal. Ivy's only parents are Zoe and either Hal or Leo.",
+    "Oli is a parent of one of Ivy's parents.",
+    "UNKNOWN",
+    "Hal is a child of Oli. Leo is not a child of Oli."
+  ],
+  [
+    "Family 3",
+    "Each name denotes a different person. Oli's only children are Gus and Hal. Ivy's only parents are Zoe and either Eli or Cal.",
+    "Oli is a parent of one of Ivy's parents.",
+    "FALSE",
+    "Eli is not a child of Oli. Cal is not a child of Oli."
+  ],
+  [
+    "Median 1",
+    "Three scores are 37, 59 and either 80 or 33.",
+    "The middle score after sorting is 59.",
+    "UNKNOWN",
+    "With 80, the scores in order are 37, 59, 80. With 33, the scores in order are 33, 37, 59."
+  ],
+  [
+    "Median 2",
+    "Three scores are 37, 59 and either 93 or 94.",
+    "The middle score after sorting is 59.",
+    "TRUE",
+    "With 93, the scores in order are 37, 59, 93. With 94, the scores in order are 37, 59, 94."
+  ],
+  [
+    "Median 3",
+    "Three scores are 37, 59 and either 25 or 20.",
+    "The middle score after sorting is 59.",
+    "FALSE",
+    "With 25, the scores in order are 25, 37, 59. With 20, the scores in order are 20, 37, 59."
+  ]
+]
