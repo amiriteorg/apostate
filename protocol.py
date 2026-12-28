@@ -158,6 +158,21 @@ def correction_rows(problems, *, latest=False):
     return rows
 
 
+def reverse_entries(problems):
+    """Start from the other fact. Each explanation stays with the fact it supports."""
+    correction_rows(problems)
+    return [
+        dict(
+            q,
+            first=q["change"],
+            change=q["first"],
+            answer="FALSE" if q["answer"] == "TRUE" else "TRUE",
+            why=q["why"][::-1],
+        )
+        for q in problems
+    ]
+
+
 def unresolved_rows(items, *, latest=False):
     """Offer the two mutually exclusive answers without identifying the final one."""
     correction_rows(items)

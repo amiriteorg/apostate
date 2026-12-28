@@ -1,0 +1,158 @@
+[
+  {
+    "name": "Ferry",
+    "topic": "Quantity",
+    "rule": "Each ferry takes at most 18 bikes per crossing. There are two ferries and every bike must cross.",
+    "first": "37 bikes are waiting.",
+    "change": "36 bikes are waiting.",
+    "claim": "All the bikes fit in one crossing by each ferry.",
+    "answer": "FALSE",
+    "why": [
+      "At least one of the 37 bikes must wait.",
+      "Two ferries can take 36 bikes in total."
+    ]
+  },
+  {
+    "name": "Market",
+    "topic": "Quantity",
+    "rule": "A stall pays a fixed fee of 7 credits plus 3 credits per crate. It has a budget of 25 credits.",
+    "first": "The stall has 6 crates.",
+    "change": "The stall has 7 crates.",
+    "claim": "The total cost is within the budget.",
+    "answer": "TRUE",
+    "why": [
+      "Six crates cost exactly 25 credits including the fee.",
+      "Seven crates cost 28 credits including the fee."
+    ]
+  },
+  {
+    "name": "Nursery",
+    "topic": "Quantity",
+    "rule": "There are 30 seedlings. The gardener plants them in rows of five after discarding damaged ones.",
+    "first": "Four seedlings are damaged.",
+    "change": "Five seedlings are damaged.",
+    "claim": "At least one healthy seedling is left over after making as many full rows as possible.",
+    "answer": "TRUE",
+    "why": [
+      "The remaining 26 fill five rows and leave one.",
+      "The remaining 25 seedlings fill five rows exactly."
+    ]
+  },
+  {
+    "name": "Ribbon",
+    "topic": "Quantity",
+    "rule": "A shop cuts two lengths from a single 5 metre ribbon. The first length is 2.4 metres. Cutting causes no waste.",
+    "first": "The second length is 2.6 metres.",
+    "change": "The second length is 2.5 metres.",
+    "claim": "Some ribbon remains after both cuts.",
+    "answer": "FALSE",
+    "why": [
+      "The cuts use all 5 metres.",
+      "The cuts use 4.9 metres and leave 0.1 metres."
+    ]
+  },
+  {
+    "name": "Train",
+    "topic": "Time",
+    "rule": "A train leaves at 10:00. The gate closes five minutes earlier. A passenger may board exactly when they arrive strictly before gate closure.",
+    "first": "Lou arrives at 09:54.",
+    "change": "Lou arrives at 09:55.",
+    "claim": "Lou may board.",
+    "answer": "TRUE",
+    "why": [
+      "09:54 is one minute before closure.",
+      "09:55 is the closing time itself."
+    ]
+  },
+  {
+    "name": "Clock",
+    "topic": "Time",
+    "rule": "A broadcast starts on Tuesday at 23:40 and runs without interruption. Use the same time zone throughout.",
+    "first": "The broadcast lasts 15 minutes.",
+    "change": "The broadcast lasts 25 minutes.",
+    "claim": "The broadcast ends on Wednesday.",
+    "answer": "FALSE",
+    "why": [
+      "Adding 15 minutes gives 23:55 on Tuesday.",
+      "Adding 25 minutes crosses midnight and gives 00:05."
+    ]
+  },
+  {
+    "name": "Gallery",
+    "topic": "Time",
+    "rule": "A gallery tour lasts 40 minutes. A workshop starts at 14:30. Both events use the same room on the same day.",
+    "first": "The tour starts at 14:00.",
+    "change": "The tour starts at 13:45.",
+    "claim": "The tour ends before the workshop starts.",
+    "answer": "FALSE",
+    "why": [
+      "The tour ends at 14:40, ten minutes after the workshop begins.",
+      "The tour ends at 14:25, five minutes before the workshop."
+    ]
+  },
+  {
+    "name": "Parade",
+    "topic": "Time",
+    "rule": "Three bands march one after another. Each appears exactly once. The brass band is immediately before the string band.",
+    "first": "The drum band marches first.",
+    "change": "The drum band marches last.",
+    "claim": "The brass band marches second.",
+    "answer": "TRUE",
+    "why": [
+      "After drums come brass in second place and strings in third.",
+      "Brass and string occupy the first two positions in that order."
+    ]
+  },
+  {
+    "name": "Locker",
+    "topic": "Rule",
+    "rule": "The locker opens exactly when one of the red and blue switches is on and the other is off. The blue switch is on.",
+    "first": "The red switch is on.",
+    "change": "The red switch is off.",
+    "claim": "The locker opens.",
+    "answer": "FALSE",
+    "why": [
+      "Both switches are on, which fails the rule.",
+      "Only blue is on."
+    ]
+  },
+  {
+    "name": "Library",
+    "topic": "Rule",
+    "rule": "All library members may borrow a camera except those with an overdue item. Kai is a member.",
+    "first": "Kai has no overdue items.",
+    "change": "Kai has one overdue book.",
+    "claim": "Kai may borrow a camera.",
+    "answer": "TRUE",
+    "why": [
+      "Kai is a member and the exception does not apply.",
+      "The overdue book triggers the exception."
+    ]
+  },
+  {
+    "name": "Stamp",
+    "topic": "Rule",
+    "rule": "A parcel qualifies for express delivery exactly when it has a star stamp or both a triangle and a circle stamp. Every stamp is listed.",
+    "first": "The stamps are a triangle and a circle.",
+    "change": "The stamps are a triangle and a square.",
+    "claim": "The parcel qualifies for express delivery.",
+    "answer": "TRUE",
+    "why": [
+      "The triangle and circle meet the second condition.",
+      "There is no star and the triangle lacks a circle."
+    ]
+  },
+  {
+    "name": "Keys",
+    "topic": "Rule",
+    "rule": "Exactly one person holds the studio key. The only possible holders are Mei and Jo.",
+    "first": "Jo holds the key.",
+    "change": "Jo does not hold the key.",
+    "claim": "Mei holds the key.",
+    "answer": "FALSE",
+    "why": [
+      "Jo has the only key, so Mei cannot hold it.",
+      "Jo is excluded, leaving only Mei."
+    ]
+  }
+]
