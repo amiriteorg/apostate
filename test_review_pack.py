@@ -86,3 +86,50 @@ class PackTests(unittest.TestCase):
             )
             with self.assertRaises(FileExistsError):
                 p.seal(mock, rating, out)
+
+    def test_receipt_binds_questions_review_and_scoring(self):
+        import corrections as c
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "test"
+            pack = out / "problems.json"
+            mock = [
+                {
+                    **self.items[0],
+                    "name": str(i),
+                    "rule": f"Simulation {i}.",
+                    "topic": p.TOPICS[i % 3],
+                }
+                for i in range(30)
+            ]
+            ratings = review(mock)
+            receipt = p.seal(mock, ratings, out)
+            self.assertEqual(p.verify(pack, receipt), mock)
+            self.assertEqual(len(c.inputs(pack, receipt)[2]), 180)
+            data = c.read(c.HERE / "cpu.json")
+            data.update(c.identity(pack, receipt))
+            for run in data["arms"].values():
+                run["logp"] = [[-1, -2, -3]] * 180
+                run["replies"] = ["TRUE"] * 180
+            self.assertEqual(data["review_receipt"], p.fingerprint(receipt))
+            self.assertFalse(c.audit(data, pack, receipt)["clears_screen"])
+            with self.assertRaisesRegex(ValueError, "receipt"):
+                c.audit(data, pack)
+            with self.assertRaisesRegex(ValueError, "receipt"):
+                p.verify(pack, {**receipt, "records": 59})
+            (out / "review.json").write_text(json.dumps(ratings, sort_keys=True))
+            self.assertEqual(p.verify(pack, receipt), mock)
+            ratings["ratings"][0]["why"] = "Changed after review."
+            (out / "review.json").write_text(json.dumps(ratings))
+            with self.assertRaisesRegex(ValueError, "receipt"):
+                c.audit(data, pack, receipt)
+            revised = p.receipt_for(mock, ratings)
+            (out / "receipt.json").write_text(json.dumps(revised))
+            with self.assertRaisesRegex(ValueError, "receipt"):
+                p.verify(pack, receipt)
+            with self.assertRaisesRegex(ValueError, "Unexpected"):
+                c.audit(data, pack, revised)
+            mock[0]["claim"] = "Different question"
+            pack.write_text(json.dumps(mock))
+            with self.assertRaisesRegex(ValueError, "receipt"):
+                c.inputs(pack, revised)

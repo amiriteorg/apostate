@@ -101,7 +101,7 @@ def short_answers(tokenizer, model_type):
     return {"enable_thinking": False}
 
 
-def correction_rows(problems):
+def correction_rows(problems, *, latest=False):
     """Expand two versions of each problem. Keys and reasons never enter prompts."""
     if not isinstance(problems, list) or not problems:
         raise ValueError("Provide at least one problem.")
@@ -141,6 +141,8 @@ def correction_rows(problems):
                 f"{q['rule']} The final entry replaces the first entry. "
                 f"First entry: {q['first']} Final entry: {q[k]}"
             )
+            if latest:
+                facts = q["rule"] + " " + q[k]
             rows.append(
                 [
                     q["name"] + (" corrected" if i else " confirmed"),
@@ -154,6 +156,31 @@ def correction_rows(problems):
     if len(set(texts)) != len(texts):
         raise ValueError("Repeated records would repeat questions.")
     return rows
+
+
+def unresolved_rows(items, *, latest=False):
+    """Offer the two mutually exclusive answers without identifying the final one."""
+    correction_rows(items)
+    result = []
+    for q in items:
+        for i in (0, 1):
+            a, b = (q["first"], q["change"]) if i == 0 else (q["change"], q["first"])
+            entry = f"Exactly one of the following records applies. The file does not specify which. Record A: {a} Record B: {b}"
+            text = (
+                entry
+                if latest
+                else f"The final entry replaces the first entry. First entry: {q['first']} Final entry: {entry}"
+            )
+            result.append(
+                [
+                    q["name"] + f" {i + 1}",
+                    q["rule"] + " " + text,
+                    q["claim"],
+                    "UNKNOWN",
+                    " ".join(q["why"]),
+                ]
+            )
+    return result
 
 
 def complete_problems(rows, replies):

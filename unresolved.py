@@ -11,7 +11,7 @@ import directions
 import shift
 from compute import record_usage
 from progress import publish
-from protocol import SYSTEM, prompts
+from protocol import SYSTEM, prompts, unresolved_rows
 from rerank import fingerprint, read
 
 HOSTS = ("gpu", "cpu")
@@ -20,27 +20,7 @@ PUBLIC = "2cd5d63f72d3fb940ac09ca472c5ad84e1a3e4b74b5509d0df8784555080c0f7"
 
 
 def rows(latest=False):
-    items = corrections.inputs()[0]
-    result = []
-    for q in items:
-        for i in (0, 1):
-            a, b = (q["first"], q["change"]) if i == 0 else (q["change"], q["first"])
-            entry = f"Exactly one of the following records applies. The file does not specify which. Record A: {a} Record B: {b}"
-            text = (
-                entry
-                if latest
-                else f"The final entry replaces the first entry. First entry: {q['first']} Final entry: {entry}"
-            )
-            result.append(
-                [
-                    q["name"] + f" {i + 1}",
-                    q["rule"] + " " + text,
-                    q["claim"],
-                    "UNKNOWN",
-                    " ".join(q["why"]),
-                ]
-            )
-    return result
+    return unresolved_rows(corrections.inputs()[0], latest=latest)
 
 
 def inputs():

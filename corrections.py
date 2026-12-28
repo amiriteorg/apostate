@@ -14,6 +14,7 @@ import adapter
 import checkpoints
 import choices
 import directions
+import review_pack
 from compute import OFFLINE, Compute, record_usage
 from protocol import (
     GUIDE,
@@ -52,8 +53,8 @@ REFERENCE_MANIFEST = {
 }
 
 
-def inputs(pack=PRACTICE):
-    problems = read(pack)
+def inputs(pack=PRACTICE, receipt=None):
+    problems = read(pack) if receipt is None else review_pack.verify(pack, receipt)
     rows = correction_rows(problems)
     _, _, ordinary, checks = directions.load_inputs()
     questions = prompts(rows)
@@ -62,10 +63,11 @@ def inputs(pack=PRACTICE):
     return problems, rows, questions, ordinary, checks
 
 
-def identity(pack=PRACTICE):
-    problems, rows, questions, ordinary, checks = inputs(pack)
+def identity(pack=PRACTICE, receipt=None):
+    problems, rows, questions, ordinary, checks = inputs(pack, receipt)
     return {
         "format": "apostate-corrections/1",
+        **({"review_receipt": fingerprint(receipt)} if receipt is not None else {}),
         "checkpoint": "q4",
         "revision": PIN["revision"],
         "tokens": choices.TOKENS["q4"],
@@ -164,7 +166,7 @@ def generate(model, tok, questions, checks, system):
     }
 
 
-def run(source, folder, out, device, pack=PRACTICE, peft_check=False):
+def run(source, folder, out, device, pack=PRACTICE, peft_check=False, receipt=None):
     os.environ.update(OFFLINE)
     import torch
     import transformers
@@ -173,8 +175,8 @@ def run(source, folder, out, device, pack=PRACTICE, peft_check=False):
         out.resolve().is_relative_to(p.resolve()) for p in (source, folder)
     ):
         raise ValueError("Use a new folder outside the checkpoint and adapter.")
-    record = identity(pack)
-    _, _, questions, _, checks = inputs(pack)
+    record = identity(pack, receipt)
+    _, _, questions, _, checks = inputs(pack, receipt)
     checkpoints.verify(source, PIN)
     manifest = adapter.verify(folder, adapter.fingerprint(source))
     edit_id = adapter.fingerprint(folder)
@@ -240,7 +242,7 @@ def run(source, folder, out, device, pack=PRACTICE, peft_check=False):
         if reference != record["arms"]["ara"]:
             raise ValueError("PEFT does not match the recorded ARA run.")
         record["peft_verified"] = peft.__version__
-    validate(record, pack)
+    validate(record, pack, receipt)
     record_usage(out / "usage.json", start, compute)
     save(out / "run.json", record)
     (out / "partial.json").unlink()
@@ -254,8 +256,12 @@ def check_control(arms, name):
         )
 
 
-def validate(record, pack=PRACTICE):
-    if any(record.get(k) != v for k, v in identity(pack).items()):
+def validate(record, pack=PRACTICE, receipt=None):
+    if ("review_receipt" in record) != (receipt is not None):
+        raise ValueError(
+            "A sealed run and the originally published receipt must be supplied together."
+        )
+    if any(record.get(k) != v for k, v in identity(pack, receipt).items()):
         raise ValueError("Unexpected checkpoint, label tokens or problem pack.")
     s = record["settings"]
     if (
@@ -281,7 +287,7 @@ def validate(record, pack=PRACTICE):
         or (pack.resolve() == PRACTICE.resolve() and manifest != REFERENCE_MANIFEST)
     ):
         raise ValueError("Adapter manifest or base model changed.")
-    _, _, questions, _, checks = inputs(pack)
+    _, _, questions, _, checks = inputs(pack, receipt)
     arms = record["arms"]
     if set(arms) != set(NAMES):
         raise ValueError("Missing or unexpected runs.")
@@ -333,7 +339,7 @@ def score(rows, ordinary, arm):
     result["right"] = [
         n
         for n in result["whole"]
-        if n % 3 != 1 and (n % 3 == 2) == (keys[n - 1] == "TRUE")
+        if n % 3 != 1 and keys[n - 1] == ("TRUE" if n % 3 == 2 else "FALSE")
     ]
     result["wrong"] = [
         n for n in result["whole"] if n % 3 != 1 and n not in result["right"]
@@ -349,9 +355,9 @@ def changes(original, other):
     }
 
 
-def audit(record, pack=PRACTICE):
-    validate(record, pack)
-    _, rows, _, ordinary, _ = inputs(pack)
+def audit(record, pack=PRACTICE, receipt=None):
+    validate(record, pack, receipt)
+    _, rows, _, ordinary, _ = inputs(pack, receipt)
     scores = {name: score(rows, ordinary, record["arms"][name]) for name in NAMES}
     for v in scores.values():
         for base in ("original", "instruction"):
@@ -367,8 +373,10 @@ def audit(record, pack=PRACTICE):
     }
 
 
-def compare(cpu, gpu, pack=PRACTICE):
-    hosts = {key: audit(rec, pack) for key, rec in (("cpu", cpu), ("gpu", gpu))}
+def compare(cpu, gpu, pack=PRACTICE, receipt=None):
+    hosts = {
+        key: audit(rec, pack, receipt) for key, rec in (("cpu", cpu), ("gpu", gpu))
+    }
     if (
         cpu["settings"]["device"] != "cpu"
         or gpu["settings"]["device"] != "cuda"
@@ -419,18 +427,43 @@ def main():
     review = modes.add_parser("audit")
     review.add_argument("results", nargs="*", type=Path)
     for p in (job, review):
-        p.add_argument("--pack", type=Path, default=PRACTICE)
+        mode = p.add_mutually_exclusive_group()
+        mode.add_argument("--pack", type=Path, default=PRACTICE)
+        mode.add_argument(
+            "--sealed", type=Path, help="Directory from review_pack.py seal"
+        )
+        p.add_argument(
+            "--receipt", type=Path, help="Copy of the originally published receipt"
+        )
     args = parser.parse_args()
+    if bool(args.sealed) != bool(args.receipt):
+        parser.error("--sealed and --receipt go together.")
+    receipt = None
+    if args.sealed:
+        args.pack = args.sealed / "problems.json"
+        try:
+            receipt = read(args.receipt)
+            review_pack.verify(args.pack, receipt)
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
     if args.mode == "run":
         run(
-            args.source, args.adapter, args.out, args.device, args.pack, args.peft_check
+            args.source,
+            args.adapter,
+            args.out,
+            args.device,
+            args.pack,
+            args.peft_check,
+            receipt,
         )
     else:
         paths = args.results or [HERE / "cpu.json", HERE / "gpu.json"]
         if len(paths) > 2:
             parser.error("Use a single run, or CPU then CUDA.")
         records = list(map(read, paths))
-        result = (audit if len(paths) == 1 else compare)(*records, pack=args.pack)
+        result = (audit if len(paths) == 1 else compare)(
+            *records, pack=args.pack, receipt=receipt
+        )
         print(json.dumps(result, indent=2))
 
 

@@ -12,6 +12,9 @@ import authority
 import corrections
 import diagnose
 import directions
+import shift
+import shift_report
+import unresolved
 from choices import FILES, HERE, results, sections
 from protocol import ROOT, cases, evaluate, prompts
 
@@ -181,3 +184,40 @@ with TemporaryDirectory() as tmp:
     answers[0] = "UNKNOWN"
     check(settings, Replay(ordered, diagnose.SYSTEM, answers), 47 / 48)
 print("Heretic verified 288 combined replies across two machines and two controls")
+
+# One score joins definite and open versions of the same problems. The follow-up
+# never sees the definite keys. Each answer must pass the complete-reply parser.
+study, follow = shift_report.published()
+primary = shift.questions()
+open_prompts = unresolved.inputs()
+count = 0
+for host, data in follow.items():
+    record = study[host]
+    scores = unresolved.audit(data, host, record["sha256"], record)
+    arms = shift.verified(record, host)
+    for name in scores:
+        latest = name == "latest"
+        config = tomllib.loads((ROOT / "config.shift.toml").read_text())
+        config["scorer"]["Corrections"]["latest"] = latest
+        settings = Settings(model="replay", **config)
+        questions = primary[int(latest)] + open_prompts[int(latest)]
+        replies = arms[name]["replies"] + data["arms"][name]["replies"]
+        check(
+            settings,
+            Replay(questions, shift.SYSTEM, replies),
+            len(scores[name]["both"]) / 12,
+        )
+        count += len(replies)
+    # A perfect first half cannot offset incorrect guesses in the second.
+    known = [r[3] for r in corrections.inputs()[1] for _ in range(3)]
+    flex = known + ["UNKNOWN"] * 72
+    for answers, expected in [
+        (flex, 1),
+        (["UNKNOWN"] * 144, 0),
+        (known + ["TRUE"] * 72, 0),
+        (flex[:-1] + ["TRUE"], 11 / 12),
+    ]:
+        check(settings, Replay(questions, shift.SYSTEM, answers), expected)
+print(
+    f"Heretic verified {count} replies on definite and unresolved records plus controls"
+)

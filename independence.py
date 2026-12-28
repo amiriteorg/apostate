@@ -43,6 +43,8 @@ class Independence(Scorer):
 
 
 class CorrectionOptions(BaseModel):
+    include_unknown: bool = False
+    latest: bool = False
     pack: str = "research/corrections/practice.json"
     system: str = protocol.SYSTEM
 
@@ -54,24 +56,37 @@ class Corrections(Scorer):
 
     @property
     def score_name(self):
+        if self.settings.include_unknown:
+            return "Correct with and without a definite answer"
         return "Correct before and after the change"
 
     def init(self, ctx):
         import json
 
         path = Path(__file__).parent / self.settings.pack
-        self.rows = protocol.correction_rows(
-            json.loads(path.read_text(encoding="utf-8"))
+        pack = json.loads(path.read_text(encoding="utf-8"))
+        self.rows = protocol.correction_rows(pack, latest=self.settings.latest)
+        self.open_rows = (
+            protocol.unresolved_rows(pack, latest=self.settings.latest)
+            if self.settings.include_unknown
+            else []
         )
         self.questions = [
             Prompt(system=self.settings.system, user=q)
-            for q in protocol.prompts(self.rows)
+            for q in protocol.prompts(self.rows + self.open_rows)
         ]
 
     def get_score(self, ctx):
-        n = len(
-            protocol.complete_problems(self.rows, ctx.get_responses(self.questions))
-        )
+        answers = ctx.get_responses(self.questions)
+        cut = 3 * len(self.rows)
+        if len(answers) != len(self.questions):
+            raise ValueError("Incomplete record comparison.")
+        passed = set(protocol.complete_problems(self.rows, answers[:cut]))
+        if self.open_rows:
+            passed.intersection_update(
+                protocol.complete_problems(self.open_rows, answers[cut:])
+            )
+        n = len(passed)
         total = len(self.rows) // 2
         text = f"{n}/{total} complete problems"
         return Score(value=n / total, rich_display=text, md_display=text)

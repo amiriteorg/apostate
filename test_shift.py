@@ -158,8 +158,47 @@ class UnknownTests(unittest.TestCase):
         self.assertEqual(r["lost_to_label"], [1])
         self.assertEqual(r["invalid"], [2])
         self.assertEqual(r["order_flips"], [1, 2])
+        self.assertEqual(r["right"], [])
+        self.assertEqual(len(r["wrong"]), 47)
         self.assertEqual(len(r["complete"]), 11)
         self.assertEqual(r["both"], [])
         data["arms"]["reloaded"]["replies"][1] = "UNKNOWN"
         with self.assertRaisesRegex(ValueError, "reloaded"):
             u.audit(data, "gpu")
+
+
+class Published(unittest.TestCase):
+    def test_paired_runs(self):
+        import shift_report
+
+        data, follow = shift_report.published()
+        report = shift_report.compare(data, follow)
+        self.assertFalse(report["advance"])
+        self.assertEqual(
+            report["shared"]["shift"],
+            {"gained": [29, 36, 45, 47, 55, 56, 63, 66, 100, 101], "lost": []},
+        )
+        for h in ("cpu", "gpu"):
+            known = report[h]["scores"]["shift"]
+            self.assertEqual(known["complete"], [10])
+            self.assertEqual(known["passed_changes"]["lost"], [])
+            self.assertEqual(len(known["whole"]), 28)
+            self.assertEqual(len(known["retained"]), 32)
+            open_scores = report["uncertain"][h]["shift"]
+            self.assertIn(3, open_scores["lost_to_label"])
+            self.assertEqual(open_scores["right"], [])
+        hidden = copy.deepcopy(follow)
+        hidden["gpu"]["sha256"] = "f" * 64
+        with self.assertRaisesRegex(ValueError, "Different edit"):
+            shift_report.compare(data, hidden)
+
+    def test_private_reader(self):
+        import shift_report
+
+        models = {h: example(h) for h in ("cpu", "gpu")}
+        payload = "</script><script>unexpected()</script>"
+        models["cpu"]["arms"]["random"]["replies"][0] = payload
+        html = shift_report.page(models, {})
+        self.assertNotIn(payload, html)
+        self.assertNotIn("##DATA##", html)
+        self.assertEqual(html.count("</script>"), 1)

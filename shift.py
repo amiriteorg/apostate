@@ -505,8 +505,11 @@ def main():
     elif args.file:
         parser.error("--file needs a host")
     else:
-        gpu, cpu, mac = (read(HERE / f"{host}.json") for host in HOSTS)
-        print(json.dumps({**compare(gpu, cpu), "mac": audit(mac, "mac")}, indent=2))
+        gpu, cpu = (read(HERE / f"{host}.json") for host in ("gpu", "cpu"))
+        result = compare(gpu, cpu)
+        if (HERE / "mac.json").exists():
+            result["mac"] = audit(read(HERE / "mac.json"), "mac")
+        print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

@@ -9,6 +9,8 @@ from playwright.sync_api import sync_playwright
 import authority
 import diagnose
 import review_pack
+import shift
+import unresolved
 from audit import audit
 
 url = Path("index.html").resolve().as_uri()
@@ -571,6 +573,66 @@ with sync_playwright() as pw:
             assert p.evaluate("document.documentElement.scrollWidth") <= width
         assert not errors, errors
         print(width, "blind correction review passed")
+
+        study = Path("research/shift/index.html").resolve().as_uri()
+        p.goto(study + "#n=3&host=gpu&open=1")
+        assert p.locator("#replies tr:nth-child(2) td").all_text_contents() == [
+            "FALSE",
+            "FALSE",
+            "Miss",
+        ]
+        assert "lost a correct" in p.inner_text("#note")
+        assert "loss" in p.inner_text("#note")
+        p.click("#gain")
+        assert p.get_attribute("#link", "href").startswith("#n=20&")
+        p.click("#loss")
+        p.select_option("#host", "cpu")
+        assert p.get_attribute("#link", "href") == "#n=3&host=cpu&method=shift&open=1"
+        p.click("#evidence")
+        p.select_option("#case", "9")
+        p.select_option("#hint", "1")
+        assert p.get_attribute("#link", "href") == "#n=56&host=cpu&method=shift"
+        assert "fixed this answer" in p.inner_text("#note")
+        p.select_option("#record", "3")
+        p.select_option("#method", "latest")
+        assert "say which" in p.inner_text("#final")
+        p.select_option("#case", "21")
+        assert p.is_hidden("#evidence") and p.is_disabled("#record")
+        p.locator("summary").first.click()
+        assert p.evaluate("data.prompts.map(q=>q.map(promptText))") == [
+            v + shift.questions()[2] for v in shift.questions()[:2]
+        ]
+        assert p.evaluate("data.ambiguous.map(q=>q.map(promptText))") == list(
+            unresolved.inputs()
+        )
+        assert p.evaluate(r"""() => {
+            for(const h of Object.keys(data.study)){
+              for(const open of [false,true]){
+                const arms=(open?data.uncertain:data.study)[h];
+                if(!arms)continue;
+                const methods=Object.keys(arms).filter(m=>m!=='original');
+                for(let i=0;i<arms.original.text.length;i++){
+                  const m=methods[i%methods.length];
+                  show(i+1,h,m,open);
+                  const idx=Object.keys(names).filter(k=>arms[k]).indexOf(m);
+                  const raw=$('raw').querySelectorAll('pre');
+                  if($('case').value!==String(i<72?Math.floor(i/6):12+Math.floor((i-72)/3)) ||
+                    $('hint').selectedIndex!==i%3 || $('method').value!==m ||
+                    raw[idx*2+1].textContent!==(data.texts[arms[m].text[i]]||'(empty)') ||
+                    raw[idx*2].textContent!==(m==='instruction'?data.guide:data.system)+'\n\n'+promptText((open?data.ambiguous:data.prompts)[+(m==='latest')][i]) ||
+                    $('replies').rows[idx].cells[3].textContent!==(arms[m].passed.includes(i+1)?'Right':'Miss') ||
+                    document.documentElement.scrollWidth>innerWidth) return false;
+                }
+              }
+            }
+            return true;
+        }""")
+        p.goto(study + "#n=-15&host=__proto__&method=invalid")
+        p.wait_for_function(
+            "document.getElementById('link').hash==='#n=56&host=gpu&method=shift'"
+        )
+        assert not errors, errors
+        print(width, "shift replay passed")
 
         study = (diagnose.HERE / "index.html").as_uri()
         p.goto(study + "#n=6")

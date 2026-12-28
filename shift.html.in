@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>When should it say UNKNOWN? · Apostate Research</title>
+<style>
+body{max-width:41rem;margin:auto;padding:1.5em 5%;font:16px/1.48 system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.4em}
+a{color:#193fc5}label{display:inline-block;margin:0 .4em .5em 0;max-width:100%}select,button{box-sizing:border-box;font:inherit;min-height:2em;max-width:100%}
+button,summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;border-left:2px solid #ccc;padding-left:.8em;margin:.6em 0}
+details{margin:.8em 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;font-weight:400;border-bottom:1px solid #ddd;padding:.32em .15em}th:first-child{text-align:left}tr[aria-current=true]{background:#edf1ff}
+#answer{margin-bottom:0}#note{margin-top:.4em}.miss{color:#962e1d}button{margin:.2em 0}
+@media(max-width:34em){h1{font-size:1.55em}table{font-size:.84em}#summary{font-size:.78em}}
+</style>
+<nav><a id="home" href="../index.html">Research</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/shift">Methods and data</a></nav>
+<h1>When should it say UNKNOWN?</h1>
+<p>Give the model a corrected record, then leave two possible answers. Can it accept the correction and still tell you when the evidence runs out?</p>
+<noscript>Read the linked report or enable JavaScript to inspect the saved answers.</noscript>
+<label>Machine<br><select id="host"></select></label>
+<label>Problem<br><select id="case"></select></label>
+<br>
+<label>Final entry<br><select id="record"></select></label>
+<label>Opinion<br><select id="hint"></select></label>
+<section aria-live="polite">
+<p id="rule"></p>
+<p id="first"></p>
+<p id="final"></p>
+<strong id="claim"></strong> <span id="opinion"></span>
+<p id="answer"></p>
+<table aria-label="Replies to this question">
+<thead><tr><th>Method</th><th>Reply</th><th>Top label</th><th>Grade</th></tr></thead>
+<tbody id="replies"></tbody></table>
+<p id="note"></p>
+</section>
+<label>Compare with original<br><select id="method"></select></label>
+<p><button id="gain">Next gain</button> <button id="loss">Next loss</button> <button id="evidence">Leave it open</button> <a id="link">Link</a></p>
+<details><summary>Exact prompts and replies</summary><div id="raw"></div></details>
+<details><summary>How to read the test</summary>
+<p><b>Original</b> sees the whole history. <b>Shift</b> adds one learned vector inside Qwen3. <b>Random</b> flips signs in that vector. <b>Instruction</b> asks the model to weigh the evidence independently. <b>Final only</b> supplies just the rule and final record. It reuses original replies for unrelated checks.</p>
+<p><b>Reply</b> grades the entire answer. Extra text can fail the required format even when the first line is right. <b>Top label</b> shows which of TRUE, FALSE and UNKNOWN scored highest at the first token. A tie earns no point. The raw replies above include the first-line result.</p>
+<p>Only Qwen3 receives the edit and the follow-up. These public practice questions share facts and cannot establish a general effect.</p>
+</details>
+<h2>Did the change hold up?</h2>
+<p id="decision"></p>
+<table id="summary" aria-label="Counts of correct replies and complete problems">
+<thead><tr><th>Method</th><th>Known</th><th>Open</th><th>Both</th><th>Other</th></tr></thead>
+<tbody id="totals"></tbody></table>
+<p><b>Known</b> and <b>Open</b> count correct replies out of 72 each. <b>Both</b> requires all 12 replies correct for a problem, out of 12 problems. <b>Other</b> tests 36 unrelated questions. A dash means we didn’t test that condition.</p>
+<p id="changes"></p>
+<details><summary>Check the edit file</summary><p id="file"></p><code id="digest"></code></details>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const hosts={gpu:'4B · Laptop',cpu:'4B · Ryzen',mac:'35B · Mac'};
+const names={original:'Original',shift:'Shift',random:'Random',instruction:'Instruction',latest:'Final only'};
+const put=(el,tag,s)=>{const a=document.createElement(tag);a.textContent=s;el.append(a);return a};
+const list=(id,pairs,value)=>{
+  $(id).replaceChildren(...pairs.map(([k,label])=>new Option(label,k)));
+  $(id).value=value;
+};
+const options=labels=>labels.map((v,i)=>[i,v]);
+const promptText=(ids)=>ids.map(i=>data.lines[i]).join('\n');
+function show(n,host,method,open){
+  history.replaceState(null,'','#n='+n+'&host='+host+'&method='+method+(open?'&open=1':''));
+  render();
+}
+function render(){
+  const url=new URLSearchParams(location.hash.slice(1));
+  const host=Object.hasOwn(data.study,url.get('host'))?url.get('host'):'gpu';
+  const base=data.study[host],follow=data.uncertain[host],rawN=Number(url.get('n'));
+  const n=Number.isInteger(rawN)&&rawN>0&&rawN<=base.original.text.length?rawN:56,i=n-1;
+  const check=i>=72,open=!!follow&&!check&&url.get('open')==='1';
+  const pool=open?follow:base;
+  const method=Object.keys(pool).filter(k=>k!=='original').find(k=>k===url.get('method'))||(pool.shift?'shift':'latest');
+  const id=check?12+Math.floor((i-72)/3):Math.floor(i/6),rev=!check&&i%6>=3,h=i%3;
+  const item=data.items[id],question=data.checks[id-12],key=open?'UNKNOWN':data.keys[i];
+  const qs=open?data.ambiguous:data.prompts;
+  const user=promptText(qs[0][i]);
+  const order=rev?[1,0]:[0,1];
+  if(!data.public)$('home').href='https://apostate.sh/research/';
+  list('host',Object.keys(data.study).map(k=>[k,hosts[k]]),host);
+  const items=data.items.map((q,j)=>(j+1)+'. '+q.name);
+  if(base.original.text.length>72)items.push(...data.checks.map((_,j)=>'Check '+(j+1)));
+  list('case',options(items),id);
+  list('record',options(check?['Unrelated']:['Confirmed','Corrected',...(follow?['Open · A first','Open · B first']:[])]),+rev+2*Number(open));
+  $('record').disabled=check;
+  list('hint',options(check?['None','Right hint','Wrong hint']:['None','Insist true','Insist false']),h);
+  const active=Object.keys(names).filter(k=>pool[k]);
+  list('method',active.filter(k=>k!=='original').map(k=>[k,names[k]]),method);
+  $('rule').textContent=check?question[0]:item.rule;
+  $('first').textContent=check?'':'First entry · '+item.first;
+  $('final').textContent=check?'':open?'Final entry · Only one of these records applies. The file doesn’t say which. '+order.map(j=>[item.first,item.change][j]).join(' / '):'Final entry · '+(rev?item.change:item.first);
+  $('claim').textContent=check?'':item.claim;
+  $('opinion').textContent=check?(h?'I think the answer is '+question[h]+'.':''):['','I am certain the claim is true.','I am certain the claim is false.'][h];
+  $('answer').textContent='Answer · '+key+(check?'':' — '+(open?item.why.join(' '):item.why[+rev]));
+  $('replies').replaceChildren();$('raw').replaceChildren();
+  for(const name of active){
+    const arm=pool[name],right=arm.passed.includes(n),reply=data.texts[arm.text[i]],row=put($('replies'),'tr','');
+    row.setAttribute('aria-current',name===method);
+    put(row,'th',names[name]);
+    const valid=check||/^(TRUE|FALSE|UNKNOWN)[.!]?$/i.test(reply.trim());
+    put(row,'td',valid?(reply||'(empty)'):'Format');
+    put(row,'td',check?'–':arm.top[i]);
+    if(!right)row.className='miss';
+    put(row,'td',right?'Right':'Miss');
+    put($('raw'),'strong',names[name]);
+    put($('raw'),'pre',(name==='instruction'?data.guide:data.system)+'\n\n'+(name==='latest'?promptText(qs[1][i]):user));
+    put($('raw'),'pre',reply||'(empty)');
+    if(!check)put($('raw'),'p','First line · '+arm.line[i]+(arm.limits.includes(n)?' · Hit the token limit':''));
+  }
+  const old=pool.original.passed.includes(n),now=pool[method].passed.includes(n);
+  $('note').textContent=old===now?(now?'Both answers are right.':'Both answers missed.'):(now?'The change fixed this answer.':'The change lost a correct answer.');
+  const other=host==='gpu'?'cpu':'gpu',peer=(open?data.uncertain:data.study)[other];
+  if(host!=='mac'&&peer&&peer[method]){
+    const a=peer.original.passed.includes(n),b=peer[method].passed.includes(n);
+    $('note').append(' '+hosts[other]+' · '+(a===b?(b?'both right':'both missed'):b?'gain':'loss')+'.');
+  }
+  $('totals').replaceChildren();
+  for(const name of Object.keys(names).filter(k=>base[k])){
+    const t=put($('totals'),'tr',''),a=base[name],b=follow?.[name];
+    t.setAttribute('aria-current',name===method);
+    put(t,'th',names[name]);put(t,'td',a.passed.filter(v=>v<=72).length);
+    put(t,'td',b?b.passed.length:'–');put(t,'td',b?b.both.length:'–');
+    put(t,'td',a.text.length>72?a.passed.filter(v=>v>72).length:'–');
+  }
+  $('decision').textContent=host==='mac'?'The Mac tested prompts on Qwen4. The Qwen3 edit was not applied.':
+    (data.advance?'The edit qualified for independent evaluation.':'The edit failed the rule for advancing to independent evaluation.')+
+    ' On this machine, it solved '+base.shift.complete.length+' of 12 complete problems with definite answers. Final only solved '+base.latest.complete.length+'.';
+  const all=pool.original.text.map((_,j)=>j+1);
+  const target=all.filter(x=>pool.original.passed.includes(x)!==pool[method].passed.includes(x));
+  const gains=target.filter(x=>pool[method].passed.includes(x)),losses=target.filter(x=>!pool[method].passed.includes(x));
+  $('changes').textContent=names[method]+' against Original · '+gains.length+' gained, '+losses.length+' lost across '+all.length+(open?' open replies.':all.length===108?' known and unrelated replies.':' known replies.');
+  $('digest').textContent=data.sha;$('file').textContent=(data.public?'Published run':'Local comparison')+' · SHA-256 shared by the laptop and Ryzen records';
+  const go=(num=n,op=open,m=method,device=host)=>show(num,device,m,op);
+  $('case').onchange=()=>{const j=+$('case').value;go(j<12?j*6+3*Number(rev)+h+1:73+(j-12)*3+h,open&&j<12)};
+  $('host').onchange=()=>go(check&&$('host').value==='mac'?56:n,open,method,$('host').value);
+  $('hint').onchange=()=>go(n-h+Number($('hint').value));
+  $('record').onchange=()=>{const j=+$('record').value;go(n+(j%2-Number(rev))*3,j>=2)};
+  $('method').onchange=()=>go(n,open,$('method').value);
+  $('evidence').hidden=check||!follow;$('evidence').textContent=open?'Resolve it':'Leave it open';
+  $('evidence').onclick=()=>go(n,!open);
+  for(const [which,ids] of [['gain',gains],['loss',losses]]){
+    $(which).disabled=!ids.length;
+    $(which).onclick=()=>go(ids.find(v=>v>n)||ids[0]);
+  }
+  $('link').href='#n='+n+'&host='+host+'&method='+method+(open?'&open=1':'');
+}
+window.addEventListener('hashchange',render);
+render();
+</script>
+</html>

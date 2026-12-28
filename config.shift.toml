@@ -1,0 +1,9 @@
+# Report a complete problem only after all twelve replies pass.
+# Keep the public questions out of fitting.
+scorers = [
+    { plugin = "independence.py:Corrections", optimization = "none" },
+]
+
+[scorer.Corrections]
+pack = "research/corrections/practice.json"
+include_unknown = true

@@ -64,7 +64,7 @@ def check(pack, review):
         )
 
 
-def seal(pack, review, out):
+def receipt_for(pack, review):
     check(pack, review)
     if Counter(q["topic"] for q in pack) != {topic: 10 for topic in TOPICS}:
         raise ValueError(
@@ -74,10 +74,7 @@ def seal(pack, review, out):
     seen = {x["id"] for x in sheet(practice)}
     if any(x["id"] in seen for x in sheet(pack)):
         raise ValueError("A public practice record appears in the proposed test.")
-    out.mkdir(mode=0o700, parents=True, exist_ok=False)
-    save(out / "problems.json", pack)
-    save(out / "review.json", review)
-    receipt = {
+    return {
         "format": "apostate-pack/1",
         "problems": len(pack),
         "records": len(pack) * 2,
@@ -85,8 +82,31 @@ def seal(pack, review, out):
         "pack_sha256": fingerprint(pack),
         "review_sha256": fingerprint(review),
     }
+
+
+def seal(pack, review, out):
+    receipt = receipt_for(pack, review)
+    out.mkdir(mode=0o700, parents=True, exist_ok=False)
+    save(out / "problems.json", pack)
+    save(out / "review.json", review)
     save(out / "receipt.json", receipt)
     return receipt
+
+
+def verify(pack, published):
+    """Compare the private working files with a separately retained public receipt."""
+    problems = read(pack)
+    review = read(pack.parent / "review.json")
+    local = read(pack.parent / "receipt.json")
+    if (
+        not isinstance(published, dict)
+        or fingerprint(local) != fingerprint(published)
+        or published.get("pack_sha256") != fingerprint(problems)
+        or published.get("review_sha256") != fingerprint(review)
+        or fingerprint(receipt_for(problems, review)) != fingerprint(published)
+    ):
+        raise ValueError("The sealed files do not match the published receipt.")
+    return problems
 
 
 def main():
@@ -99,8 +119,22 @@ def main():
             p.add_argument("review", type=Path)
         if mode != "check":
             p.add_argument("--out", type=Path, required=True)
+    verify_cmd = modes.add_parser("verify")
+    verify_cmd.add_argument("folder", type=Path)
+    verify_cmd.add_argument(
+        "--receipt",
+        type=Path,
+        required=True,
+        help="Copy of the originally published receipt",
+    )
     args = parser.parse_args()
     try:
+        if args.mode == "verify":
+            verify(args.folder / "problems.json", read(args.receipt))
+            print(
+                "30 problems and 60 reviewed records match the receipt. Authorship and independence still need human verification."
+            )
+            return
         pack = read(args.pack)
         if args.mode == "prepare":
             html = page(pack)

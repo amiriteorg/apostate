@@ -442,8 +442,13 @@ def pages(publish):
     import directions
     import missing
     import rerank
+    import shift_report
     from choices import HERE, reader
 
+    publish(
+        ROOT / "research/shift/index.html",
+        shift_report.page(*shift_report.published(), public=True),
+    )
     publish(diagnose.HERE / "index.html", diagnosis_reader())
     publish(authority.HERE / "index.html", authority_reader())
     publish(corrections.HERE / "index.html", correction_reader())

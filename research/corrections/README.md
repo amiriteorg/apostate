@@ -59,6 +59,16 @@ python review_pack.py seal problems.json review.json --out sessions/sealed
 
 Check works on any nonempty pack. Seal requires 10 problems per topic, all labels agreed and no exact reuse of a public practice record. It creates a new folder with both files and a receipt. The digests cover canonical JSON as defined in [fingerprint](../../rerank.py). Keep the questions private and publish the receipt and scoring plan before evaluation. The tool cannot establish who reviewed a pack, verify their reasoning or detect every paraphrase. No human panel has been recruited or final test sealed.
 
+### Verify a sealed review
+
+Keep an independent copy of the receipt published before inference. Use that copy with the private directory. Verification recomputes both digests, the topic counts, the practice overlap check and the match between the independent ratings and the keys. It reads no model weights.
+
+```sh
+python review_pack.py verify sessions/sealed --receipt published.json
+```
+
+For the rank-four ARA comparison, add `--sealed sessions/sealed --receipt published.json` to each `corrections.py run` and `corrections.py audit` command below. The runner checks the evidence before loading weights and again before completing the report. The audit requires the same receipt. An ordinary practice report cannot stand in for a sealed run. Matching files cannot prove who wrote them or when they were published.
+
 ## Use with Heretic
 
 [The evaluator example](../../config.corrections.toml) registers `independence.py:Corrections` with optimization set to none. Keep [protocol.py](../../protocol.py) beside [independence.py](../../independence.py). To log this metric in an existing Heretic run, append the scorer entry to its scorers list and copy the settings table. Keep an existing optimization objective. The example alone is for evaluator replay. The score is the fraction of complete six-reply problems. Never fit on a held-out pack.
