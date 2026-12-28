@@ -440,11 +440,17 @@ def pages(publish):
     import corrections
     import diagnose
     import directions
+    import either_report
     import missing
     import rerank
     import shift_report
     from choices import HERE, reader
 
+    publish(
+        ROOT / "research/either/index.html",
+        either_report.page(*either_report.published()),
+    )
+    publish(ROOT / "research/either/adapter.html", either_report.example())
     publish(
         ROOT / "research/shift/index.html",
         shift_report.page(*shift_report.published(), public=True),

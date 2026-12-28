@@ -1,0 +1,8 @@
+# Reporting metric for Heretic. Keep the public questions out of fitting.
+scorers = [
+    { plugin = "independence.py:Either", optimization = "none" },
+]
+
+[scorer.Either]
+pack = "research/either/problems.json"
+guided = false

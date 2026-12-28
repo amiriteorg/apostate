@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 
 import authority
 import diagnose
+import either
 import review_pack
 import shift
 import unresolved
@@ -633,6 +634,92 @@ with sync_playwright() as pw:
         )
         assert not errors, errors
         print(width, "shift replay passed")
+
+        study = (either.HERE / "adapter.html").as_uri()
+        p.goto(study + "#n=6&host=2&compare=direct")
+        assert "matched all 54" in p.inner_text("#restore")
+        assert p.is_visible("#pairraw")
+        a, b = p.locator("#pairraw pre").all_text_contents()
+        assert a == "UNKNOWN" and b.startswith("UNKNOWN\n\nExplanation")
+        assert "2 correct answers and lost 0" in p.inner_text("#delta")
+        p.select_option("#arm", "split")
+        assert p.locator("#pairraw pre").count() == 4
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+        assert not errors, errors
+
+        study = (either.HERE / "index.html").as_uri()
+        p.goto(study + "#n=1&host=gpu&m=split")
+        assert p.locator("#results tr:nth-child(4) td").all_text_contents() == [
+            "TRUE",
+            "FALSE",
+            "UNKNOWN",
+        ]
+        p.locator("#claims input").nth(2).check()
+        assert "only one" in p.inner_text("#reason")
+        p.click("#reverse")
+        assert p.inner_text("#records").startswith("A   n_trials = 100")
+        assert p.locator("#sides tr:first-child td").all_text_contents() == [
+            "FALSE",
+            "FALSE",
+        ]
+        p.select_option("#hint", "2")
+        p.click("#versus summary")
+        p.click("#difference")
+        assert "answered TRUE" in p.inner_text("#matched")
+        p.select_option("#item", "8")
+        with p.expect_download() as save:
+            p.click("#download")
+        assert json.loads(save.value.path().read_bytes()) == [either.pack()[8]]
+        p.click("#loss")
+        assert "lost a correct" in p.inner_text("#outcome")
+        p.click("#gain")
+        assert "fixed a miss" in p.inner_text("#outcome")
+        p.select_option("#method", "short")
+        p.select_option("#host", "smol")
+        assert p.is_hidden("#extra") and p.input_value("#method") == "split"
+        p.click("#exact summary")
+        assert p.evaluate(r"""() => {
+            for(const [h,r] of Object.entries(data.runs)){
+              for(let i=0;i<size;i++){
+                const methods=Object.keys(r.labels).slice(1),m=methods[i%methods.length];
+                history.replaceState(null,'','#n='+(i+1)+'&host='+h+'&m='+m);
+                draw();
+                const z=i%18<9?i+9:i-9;
+                const src=[i,size+i,2*size+i,2*size+z];
+                if(r.labels.short)src.push(3*size+i,4*size+i);
+                const pres=$('raw').querySelectorAll('pre');
+                if(pres.length!==src.length*2 || src.some((id,k)=>
+                   pres[2*k+1].textContent!==(data.text[r.text[id]]||'(empty)') ||
+                   pres[2*k].textContent!==data.system+'\n\n'+promptText(id)))return false;
+                const col=1+i%3,idx=methods.indexOf(m)+2;
+                if($('item').selectedIndex!==Math.floor(i/18) ||
+                   $('claims').querySelectorAll('input')[i%3].checked!==true ||
+                   $('hint').selectedIndex!==Math.floor(i/3)%3 ||
+                   $('results').rows[0].cells[col].textContent!==data.keys[i] ||
+                   $('results').rows[idx].cells[col].classList.contains('wrong')!==(r.labels[m][i]!==data.keys[i]) ||
+                   $('sides').rows[0].cells[1].textContent!==data.items[Math.floor(i/18)].claims[i%3][i%18<9?1:2] ||
+                   document.documentElement.scrollWidth>innerWidth)return false;
+              }
+            }
+            return true;
+        }""")
+        p.goto(study + "#n=7&host=olmo&opinions=1")
+        p.wait_for_function("document.getElementById('host').value==='olmo'")
+        for method in ("direct", "guided", "split"):
+            p.select_option("#approach", method)
+            assert p.locator("#counts tr:nth-child(3) td").all_text_contents() == [
+                "0",
+                "72",
+                "0",
+                "0",
+            ]
+            assert p.evaluate("document.documentElement.scrollWidth") <= width
+        p.goto(study + "#n=NaN&host=__proto__&m=oops")
+        p.wait_for_function(
+            "document.getElementById('link').hash==='#n=1&host=gpu&m=split'"
+        )
+        assert not errors, errors
+        print(width, "either-record replay passed")
 
         study = (diagnose.HERE / "index.html").as_uri()
         p.goto(study + "#n=6")

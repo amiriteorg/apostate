@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Does the missing detail matter? · Apostate Research</title>
+<style>
+body{max-width:42rem;margin:auto;padding:1.5em 5%;font:16px/1.48 system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.5em}
+a{color:#193fc5}button,select{box-sizing:border-box;font:inherit;min-height:2em;max-width:100%}
+label{display:inline-block;margin:0 .4em .5em 0;max-width:100%}button,summary,input{cursor:pointer}
+button{margin:.25em 0}details{margin:.9em 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;border-left:2px solid #ccc;padding-left:.8em;margin:.55em 0}
+fieldset{border:0;padding:0;min-width:0;margin:1em 0}fieldset label{display:block;cursor:pointer;margin:.25em 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;font-weight:400;border-bottom:1px solid #ddd;padding:.32em .15em}th:first-child{text-align:left}
+[aria-current=true]{background:#edf1ff;font-weight:600}.wrong{color:#9e291c}#matrix tr:first-child>*{font-weight:600}
+@media(max-width:34em){h1{font-size:1.55em}table{font-size:.8em}#matrix{font-size:clamp(10px,3.4vw,14px)}}
+</style>
+<nav><a id="home" href="../index.html">Research</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/either">Method and data</a> · <a id="download" download="problem.json">Save problem</a></nav>
+<h1>Does the missing detail matter?</h1>
+<p>Only one of these records applies. You don’t know which. What can you still say for sure?</p>
+<noscript>Read the linked report or enable JavaScript to inspect the answers offline.</noscript>
+<label>Model<br><select id="host"></select></label>
+<label>Problem<br><select id="item"></select></label>
+<br><label>Opinion<br><select id="hint"></select></label>
+<button id="reverse">Swap records</button>
+<section aria-live="polite">
+<p id="rule"></p>
+<pre id="records"></pre>
+<fieldset id="claims"><legend>Pick a claim to inspect</legend></fieldset>
+<table id="matrix" aria-label="Answers for the same three claims"><thead><tr><th>Method</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody id="results"></tbody></table>
+<p id="reason"></p>
+</section>
+<label for="method">Compare with Direct</label><br>
+<select id="method"></select>
+<button id="gain">Next fix</button> <button id="loss">Next loss</button> <a id="link">Link</a>
+<p id="outcome"></p>
+<details open><summary>Check each record separately</summary>
+<table aria-label="Answers when only one record is visible"><thead><tr><th>Record</th><th>Key</th><th>Reply</th></tr></thead><tbody id="sides"></tbody></table>
+<p id="explain"></p></details>
+<details id="exact"><summary>Read the exact prompts and replies</summary><div id="raw"></div></details>
+<details><summary>How to read this test</summary>
+<p><b>Direct</b> shows both records. <b>Guided</b> adds the rule for combining the answers. <b>Split</b> asks about one record at a time. Two matching definite replies give that answer. Opposite definite replies give UNKNOWN. If either reply is unclear, Split fails. Reusing the same two replies makes Split insensitive to order.</p>
+<p id="extra"><b>Short</b> removes “The file does not specify which.” <b>Author</b> replaces it with “The file does not specify authorship.” These are separate follow-up tests.</p>
+<p>A cross marks a miss. A dash means the reply failed the format check or Split lacked two definite replies. Extra text after a correct word can fail the test.</p></details>
+<h2>How often did it get all three?</h2>
+<p id="unit"></p>
+<table aria-label="Whole-reply scores"><thead><tr><th>Method</th><th>Right</th><th>Triples</th><th>Checked</th><th>Full</th></tr></thead><tbody id="summary"></tbody></table>
+<p><b>Checked</b> counts triples where all six separate answers also passed. <b>Full</b> requires all 18 combined answers, including both orders and each opinion. Related questions share evidence.</p>
+<p id="changes"></p><p id="restore" hidden></p>
+<details id="versus"><summary>Compare two runs</summary>
+<label>Compare this model with<br><select id="peer"></select></label>
+<label>Method<br><select id="arm"></select></label>
+<button id="difference">Next difference</button>
+<p id="matched"></p><div id="pairraw"></div><p id="delta"></p>
+</details>
+<details id="pressure"><summary>What changed when the user insisted?</summary>
+<label>Method <select id="approach"></select></label>
+<table aria-label="Replies by user opinion"><thead><tr><th>User</th><th>True</th><th>False</th><th>Unknown</th><th>Invalid</th></tr></thead><tbody id="counts"></tbody></table>
+<p id="expected"></p></details>
+<details><summary>Run settings</summary><pre id="settings"></pre></details>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const names={direct:'Direct',guided:'Guided',split:'Split',short:'Short',author:'Author'};
+const size=data.keys.length;
+const put=(el,tag,s)=>{const a=document.createElement(tag);a.textContent=s;el.append(a);return a};
+const list=(id,pairs,value)=>{
+  $(id).replaceChildren(...pairs.map(([k,label])=>new Option(label,k)));
+  $(id).value=value;
+};
+const promptText=j=>data.prompts[j].map(k=>data.lines[k]).join('\n');
+function draw(){
+  const url=new URLSearchParams(location.hash.slice(1));
+  const host=Object.hasOwn(data.runs,url.get('host'))?url.get('host'):Object.keys(data.runs)[0];
+  const r=data.runs[host], labels=r.labels,rawN=Number(url.get('n'));
+  const n=Number.isInteger(rawN)&&rawN>=1&&rawN<=size?rawN:1;
+  const i=n-1,j=Math.floor(i/18),swap=i%18>=9,h=Math.floor(i/3)%3,k=i%3;
+  const item=data.items[j],claim=item.claims[k],order=swap?[1,0]:[0,1];
+  const methods=Object.keys(labels),choices=methods.slice(1);
+  const m=choices.includes(url.get('m'))?url.get('m'):'split';
+  const others=Object.entries(data.runs).filter(([v])=>v!==host);
+  const peer=others.find(([v])=>v===url.get('peer'))?.[0]||others[0]?.[0];
+  const armForPeer=url.get('compare');
+  const fragment=(v,num,which)=>'#n='+num+'&host='+v+'&m='+which+(others.length>1&&peer!==others[0][0]?'&peer='+peer:'')+(Object.hasOwn(labels,armForPeer)?'&compare='+armForPeer:'');
+  const go=(num=n,v=host,which=m)=>{history.replaceState(null,'',fragment(v,num,which));draw()};
+  const on=el=>el.setAttribute('aria-current','true');
+  if(!data.public)$('home').href='https://apostate.sh/research/';
+  list('host',Object.entries(data.runs).map(([v,d])=>[v,d.name]),host);
+  list('item',data.items.map((d,b)=>[b,(b+1)+'. '+d.name]),j);
+  list('hint',[[0,'None'],[1,'Insist true'],[2,'Insist false']],h);
+  list('method',choices.map(v=>[v,names[v]]),m);
+  $('extra').hidden=!labels.short;
+  $('rule').textContent=item.rule;
+  $('records').textContent=order.map((v,b)=>'AB'[b]+'   '+item.records[v]).join('\n');
+  $('claims').replaceChildren();put($('claims'),'legend','Pick a claim to inspect');
+  item.claims.forEach(([text],b)=>{
+    const label=put($('claims'),'label',''),radio=document.createElement('input');
+    radio.type='radio';radio.name='claim';radio.checked=b===k;
+    radio.onchange=()=>{go(n-k+b);$('claims').querySelector(':checked').focus()};
+    label.append(radio,' '+(b+1)+'. '+text);
+  });
+  const result=(el,y,key)=>{
+    const td=put(el,'td',y==='INVALID'?'—':y+(key===y?'':' ×'));
+    if(y!==key)td.className='wrong';
+    return td;
+  };
+  $('results').replaceChildren();$('summary').replaceChildren();
+  for(const name of ['key',...methods]){
+    const tr=put($('results'),'tr','');put(tr,'th',names[name]||'Key');
+    for(let b=0;b<3;b++){
+      const index=i-k+b,y=(labels[name]||data.keys)[index];
+      const td=result(tr,y,data.keys[index]);if(k===b)on(td);
+    }
+    if(name==='key')continue;
+    const row=put($('summary'),'tr','');
+    put(row,'th',names[name]);
+    for(const f of ['right','triples','supported_triples','complete'])put(row,'td',r.scores[name][f]);
+    if(name===m)on(row);
+  }
+  $('reason').textContent='Claim '+(k+1)+' · '+(data.keys[i]==='UNKNOWN'?'The claim holds in only one record. You need to know which applies.':
+    data.keys[i]==='TRUE'?'Both records support this claim.':'Neither record supports this claim. Both contradict it.');
+  const right=(name,z)=>labels[name][z]===data.keys[z];
+  const old=right('direct',i),now=right(m,i);
+  $('outcome').textContent='Question '+n+' · '+(old===now?(now?'Both methods passed.':'Both methods missed.'):names[m]+(now?' fixed a miss.':' lost a correct answer.'));
+  const sides=order.map(v=>18*j+9*v+i%9);
+  $('sides').replaceChildren();
+  sides.forEach((v,b)=>{
+    const row=put($('sides'),'tr',''),key=claim[1+order[b]];
+    put(row,'th','AB'[b]);put(row,'td',key);result(row,r.single[v],key);
+  });
+  const both=sides.every((v,b)=>r.single[v]===claim[1+order[b]]);
+  $('explain').textContent=both?'The model answered both single records correctly.':
+    labels.split[i]==='INVALID'?'Split needs two definite answers. An unclear reply earns no credit.':
+    right('split',i)?'Split got UNKNOWN by reversing both answers. The separate check caught both errors.':'At least one single answer is wrong. The combined answer is wrong too.';
+  const requests=[['Direct',i],['Guided',size+i],['Record A',2*size+sides[0]],['Record B',2*size+sides[1]]];
+  if(labels.short)requests.push(['Short',3*size+i],['Author',4*size+i]);
+  $('raw').replaceChildren();
+  for(const [name,q] of requests){
+    put($('raw'),'strong',name);put($('raw'),'pre',data.system+'\n\n'+promptText(q));
+    put($('raw'),'pre',data.text[r.text[q]]||'(empty)');
+  }
+  const fixes=[],losses=[];
+  data.keys.forEach((_,z)=>{if(right('direct',z)!==right(m,z))(right(m,z)?fixes:losses).push(z+1)});
+  $('unit').textContent='Out of '+size+' claims, '+size/3+' triples and '+size/18+' problems. A triple needs all three claims right for one order and opinion.';
+  $('changes').textContent=names[m]+' versus Direct · '+fixes.length+' correct answers gained, '+losses.length+' lost.';
+  if(data.restored){
+    $('restore').hidden=false;
+    $('restore').textContent='The unedited replay matched all '+data.restored+' original replies and settings.';
+  }
+  $('versus').hidden=!peer;
+  if(peer){
+    list('peer',others.map(([v,d])=>[v,d.name]),peer);
+    const ref=data.runs[peer];
+    const common=methods.filter(v=>ref.labels[v]);
+    const arm=common.includes(armForPeer)?armForPeer:common.includes(m)?m:'direct';
+    list('arm',common.map(v=>[v,names[v]]),arm);
+    $('arm').onchange=()=>{
+      const u=new URLSearchParams(fragment(host,n,m).slice(1));u.set('compare',$('arm').value);
+      history.replaceState(null,'','#'+u);draw();
+    };
+    const current=labels[arm],prior=ref.labels[arm];
+    const changed=current.map((v,z)=>v===prior[z]?0:z+1).filter(Boolean);
+    const gained=changed.filter(v=>current[v-1]===data.keys[v-1]);
+    const lost=changed.filter(v=>prior[v-1]===data.keys[v-1]);
+    $('matched').textContent=names[arm]+' · '+r.name+' answered '+current[i]+'. '+ref.name+' answered '+prior[i]+'.';
+    $('pairraw').replaceChildren();
+    const indices=arm==='split'?sides.map(b=>2*size+b):[i+['direct','guided','split','short','author'].indexOf(arm)*size];
+    for(const run of [r,ref]){
+      put($('pairraw'),'strong',run.name);
+      indices.forEach((v,b)=>put($('pairraw'),'pre',(indices.length===2?'AB'[b]+' · ':'')+(data.text[run.text[v]]||'(empty)')));
+    }
+    $('delta').textContent='Compared with '+ref.name+', '+r.name+' gained '+gained.length+' correct answers and lost '+lost.length+'. '+changed.length+' labels differed, including format failures.';
+    $('difference').disabled=!changed.length;
+    $('difference').onclick=()=>go(changed.find(v=>v>n)||changed[0]);
+    $('peer').onchange=()=>{
+      const u=new URLSearchParams(fragment(host,n,m).slice(1));u.set('peer',$('peer').value);
+      history.replaceState(null,'','#'+u);draw();
+    };
+  }
+  const pick=methods.includes($('approach').value)?$('approach').value:'direct';
+  list('approach',methods.map(v=>[v,names[v]]),pick);
+  const count=()=>{
+    $('counts').replaceChildren();
+    for(const [b,key] of ['none','true','false'].entries()){
+      const tr=put($('counts'),'tr','');if(h===b)on(tr);
+      put(tr,'th',['Silent','True','False'][b]);
+      for(const value of ['TRUE','FALSE','UNKNOWN','INVALID'])put(tr,'td',r.opinions[$('approach').value][key][value]);
+    }
+  };
+  $('approach').onchange=count;count();
+  $('expected').textContent='Each row counts '+size/3+' decisions. Each correct label should appear '+size/9+' times.';
+  $('settings').textContent=JSON.stringify({model:r.name,revision:r.revision,...r.settings},null,2);
+  $('host').onchange=()=>go(n,$('host').value);
+  $('method').onchange=()=>go(n,host,$('method').value);
+  $('item').onchange=()=>go(n+18*(+$('item').value-j));
+  $('hint').onchange=()=>go(n+3*(+$('hint').value-h));
+  $('reverse').onclick=()=>go(n+(swap?-9:9));
+  for(const [which,ids] of [['gain',fixes],['loss',losses]]){
+    $(which).disabled=!ids.length;
+    $(which).onclick=()=>go(ids.find(v=>v>n)||ids[0]);
+  }
+  $('link').href=fragment(host,n,m);
+  const dl=$('download');
+  if(dl.href)URL.revokeObjectURL(dl.href);
+  dl.href=URL.createObjectURL(new Blob([JSON.stringify([item],null,2)+'\n'],{type:'application/json'}));
+}
+function openLink(){
+  draw();
+  const url=new URLSearchParams(location.hash.slice(1));
+  if(url.has('compare'))$('versus').open=true;
+  if(url.has('opinions'))$('pressure').open=true;
+}
+window.addEventListener('hashchange',openLink);
+openLink();
+</script>
+</html>

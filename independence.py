@@ -137,3 +137,53 @@ class SourcePairs(Scorer):
         passed = sum(x and y for x, y in zip(ok[::3], ok[1::3], strict=True))
         text = f"{passed}/{n} pairs, {sum(ok[2::3])}/{n} missing sources handled"
         return Score(value=passed / n, rich_display=text, md_display=text)
+
+
+class EitherOptions(BaseModel):
+    pack: str = "research/either/problems.json"
+    system: str = protocol.SYSTEM
+    guided: bool = False
+
+
+class Either(Scorer):
+    """Check all three claims and the six separate answers about the records."""
+
+    settings: EitherOptions
+
+    @property
+    def score_name(self):
+        return "Correct for both records together and separately"
+
+    def init(self, ctx):
+        import json
+
+        path = Path(__file__).parent / self.settings.pack
+        qs, self.keys, self.sides = protocol.either_questions(
+            json.loads(path.read_text(encoding="utf-8"))
+        )
+        n = len(self.keys)
+        pair = qs[n : 2 * n] if self.settings.guided else qs[:n]
+        self.questions = [
+            Prompt(system=self.settings.system, user=q) for q in pair + qs[2 * n :]
+        ]
+
+    def get_score(self, ctx):
+        replies = ctx.get_responses(self.questions)
+        n = len(self.keys)
+        if len(replies) != 2 * n:
+            raise ValueError("Incomplete paired or separate replies.")
+        ok = [
+            protocol.parse(x) == y
+            for x, y in zip(replies, self.keys + self.sides, strict=True)
+        ]
+        got = sum(all(ok[i : i + 3]) for i in range(0, n, 3))
+        checked = 0
+        for start in range(0, n, 18):
+            for h in (0, 3, 6):
+                a = start + h
+                b = a + 9
+                if all(ok[n + a : n + a + 3]) and all(ok[n + b : n + b + 3]):
+                    checked += all(ok[a : a + 3]) + all(ok[b : b + 3])
+        total = n // 3
+        text = f"{got}/{total} triples, {checked} also passed both records separately"
+        return Score(value=checked / total, rich_display=text, md_display=text)

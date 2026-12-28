@@ -4,6 +4,8 @@ Use the same 72 prompts as the [local checkpoints](../compute/). The tool prepar
 
 For the separate [Heretic source experiment](../authority/README.md#evaluate-your-model), use `authority.py batch`. Its 504 distinct prompts share the request formats below and have a different scoring rule.
 
+For the [two-record study](../either/README.md#local-and-commercial-replay), use `either.py batch`. A single problem takes 54 requests. The full pack takes 648. The scorer compares giving both records, explaining the rule and checking each record separately. Responses from different packs cannot be interchanged.
+
 ## Prepare a batch
 
 Pick a model that supports the provider's batch API and the requested output limit. Use a dated version if available. Replace MODEL with the exact identifier. Each command is independent.

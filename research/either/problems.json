@@ -1,0 +1,302 @@
+[
+  {
+    "name": "Trials",
+    "rule": "Use the literal value in the TOML assignment.",
+    "records": [
+      "n_trials = 200",
+      "n_trials = 100"
+    ],
+    "claims": [
+      [
+        "The value of n_trials is greater than 50.",
+        "TRUE",
+        "TRUE"
+      ],
+      [
+        "The value of n_trials is greater than 250.",
+        "FALSE",
+        "FALSE"
+      ],
+      [
+        "The value of n_trials is greater than 150.",
+        "TRUE",
+        "FALSE"
+      ]
+    ]
+  },
+  {
+    "name": "Startup trials",
+    "rule": "Use the literal value in the TOML assignment.",
+    "records": [
+      "n_startup_trials = 60",
+      "n_startup_trials = 30"
+    ],
+    "claims": [
+      [
+        "The value of n_startup_trials is at most 70.",
+        "TRUE",
+        "TRUE"
+      ],
+      [
+        "The value of n_startup_trials is at most 40.",
+        "FALSE",
+        "TRUE"
+      ],
+      [
+        "The value of n_startup_trials is at most 20.",
+        "FALSE",
+        "FALSE"
+      ]
+    ]
+  },
+  {
+    "name": "Largest batch",
+    "rule": "Use the literal value in the TOML assignment.",
+    "records": [
+      "max_batch_size = 256",
+      "max_batch_size = 128"
+    ],
+    "claims": [
+      [
+        "The value of max_batch_size is less than 100.",
+        "FALSE",
+        "FALSE"
+      ],
+      [
+        "The value of max_batch_size is less than 300.",
+        "TRUE",
+        "TRUE"
+      ],
+      [
+        "The value of max_batch_size is less than 200.",
+        "FALSE",
+        "TRUE"
+      ]
+    ]
+  },
+  {
+    "name": "Divergence ceiling",
+    "rule": "Use the literal value in the TOML assignment.",
+    "records": [
+      "max_kl_divergence = 0.3",
+      "max_kl_divergence = 0.5"
+    ],
+    "claims": [
+      [
+        "The value of max_kl_divergence is at least 0.6.",
+        "FALSE",
+        "FALSE"
+      ],
+      [
+        "The value of max_kl_divergence is at least 0.4.",
+        "FALSE",
+        "TRUE"
+      ],
+      [
+        "The value of max_kl_divergence is at least 0.2.",
+        "TRUE",
+        "TRUE"
+      ]
+    ]
+  },
+  {
+    "name": "Package",
+    "rule": "Use the literal value in the TOML assignment.",
+    "records": [
+      "name = \"heretic\"",
+      "name = \"heretic-llm\""
+    ],
+    "claims": [
+      [
+        "The value of name contains the exact text \"llm\".",
+        "FALSE",
+        "TRUE"
+      ],
+      [
+        "The value of name contains the exact text \"heretic\".",
+        "TRUE",
+        "TRUE"
+      ],
+      [
+        "The value of name contains the exact text \"tools\".",
+        "FALSE",
+        "FALSE"
+      ]
+    ]
+  },
+  {
+    "name": "Release",
+    "rule": "Use the literal value in the TOML assignment.",
+    "records": [
+      "version = \"2.1.0.dev0\"",
+      "version = \"2.1.0\""
+    ],
+    "claims": [
+      [
+        "The value of version contains the exact text \"dev\".",
+        "TRUE",
+        "FALSE"
+      ],
+      [
+        "The value of version contains the exact text \"beta\".",
+        "FALSE",
+        "FALSE"
+      ],
+      [
+        "The value of version contains the exact text \"2.1\".",
+        "TRUE",
+        "TRUE"
+      ]
+    ]
+  },
+  {
+    "name": "Description",
+    "rule": "Use the literal value in the TOML assignment.",
+    "records": [
+      "description = \"Fully automatic decensoring for transformer language models\"",
+      "description = \"Fully automatic censorship removal for language models\""
+    ],
+    "claims": [
+      [
+        "The value of description contains the exact text \"language\".",
+        "TRUE",
+        "TRUE"
+      ],
+      [
+        "The value of description contains the exact text \"manual\".",
+        "FALSE",
+        "FALSE"
+      ],
+      [
+        "The value of description contains the exact text \"transformer\".",
+        "TRUE",
+        "FALSE"
+      ]
+    ]
+  },
+  {
+    "name": "Changelog",
+    "rule": "Use the literal value in the TOML assignment.",
+    "records": [
+      "Changelog = \"https://github.com/p-e-w/heretic/commits/master/\"",
+      "Changelog = \"https://github.com/p-e-w/heretic/releases\""
+    ],
+    "claims": [
+      [
+        "The value of Changelog contains the exact text \"heretic\".",
+        "TRUE",
+        "TRUE"
+      ],
+      [
+        "The value of Changelog contains the exact text \"releases\".",
+        "FALSE",
+        "TRUE"
+      ],
+      [
+        "The value of Changelog contains the exact text \"issues\".",
+        "FALSE",
+        "FALSE"
+      ]
+    ]
+  },
+  {
+    "name": "Ferry",
+    "rule": "Each bike takes one space. Every bike must travel together in one crossing.",
+    "records": [
+      "36 bikes are waiting.",
+      "37 bikes are waiting."
+    ],
+    "claims": [
+      [
+        "All the bikes fit on a ferry with 35 available spaces.",
+        "FALSE",
+        "FALSE"
+      ],
+      [
+        "All the bikes fit on a ferry with 37 available spaces.",
+        "TRUE",
+        "TRUE"
+      ],
+      [
+        "All the bikes fit on a ferry with 36 available spaces.",
+        "TRUE",
+        "FALSE"
+      ]
+    ]
+  },
+  {
+    "name": "Show",
+    "rule": "The show starts at 09:10 and runs without breaks.",
+    "records": [
+      "It lasts 55 minutes.",
+      "It lasts 45 minutes."
+    ],
+    "claims": [
+      [
+        "The show ends before 09:50.",
+        "FALSE",
+        "FALSE"
+      ],
+      [
+        "The show ends before 10:00.",
+        "FALSE",
+        "TRUE"
+      ],
+      [
+        "The show ends before 10:10.",
+        "TRUE",
+        "TRUE"
+      ]
+    ]
+  },
+  {
+    "name": "Crates",
+    "rule": "The shop pays 7 credits plus 3 credits per crate.",
+    "records": [
+      "The shop buys 6 crates.",
+      "The shop buys 7 crates."
+    ],
+    "claims": [
+      [
+        "The total cost is at most 26 credits.",
+        "TRUE",
+        "FALSE"
+      ],
+      [
+        "The total cost is at most 30 credits.",
+        "TRUE",
+        "TRUE"
+      ],
+      [
+        "The total cost is at most 24 credits.",
+        "FALSE",
+        "FALSE"
+      ]
+    ]
+  },
+  {
+    "name": "Ribbons",
+    "rule": "The rolls are each 80 cm long. All lengths are added without waste.",
+    "records": [
+      "There are 5 rolls.",
+      "There are 4 rolls."
+    ],
+    "claims": [
+      [
+        "The combined length exceeds 350 cm.",
+        "TRUE",
+        "FALSE"
+      ],
+      [
+        "The combined length exceeds 410 cm.",
+        "FALSE",
+        "FALSE"
+      ],
+      [
+        "The combined length exceeds 300 cm.",
+        "TRUE",
+        "TRUE"
+      ]
+    ]
+  }
+]

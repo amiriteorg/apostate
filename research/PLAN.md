@@ -14,7 +14,9 @@ The [corrections study](corrections/README.md) ruled out the frozen edit on the 
 
 The [follow-up](diagnosis/README.md) found 27 combined questions that failed on both machines despite correct answers to each part separately. Check a change against these examples offline first. Keep a log of new errors as well as fixes. [Batch development runs and repeat only decisions worth publishing.](https://apostate.sh/research/lab/#speed)
 
-Our [first paired shift](shift/README.md) recovered ten of the same correct replies on the laptop and CPU, but solved one full problem against two for the shorter prompt. We rejected it. The follow-up exposed a shared loss when evidence was incomplete. A future candidate needs examples where keeping uncertainty is the right response. Use the [new reporting score](../config.shift.toml) on public practice before choosing any edit. Keep the separately planned human test and its decision rule intact.
+Our [first paired shift](shift/README.md) recovered ten of the same correct replies on the laptop and CPU, but solved one full problem against two for the shorter prompt. We rejected it. The follow-up exposed a shared loss when evidence was incomplete. A future candidate needs examples where keeping uncertainty is the right response. We found a shortcut in that test. All prompts offering alternatives required UNKNOWN.
+
+The [new comparison](either/README.md) changes only the claim to require all three answers. It also checks the two records independently. Use the [Heretic scorer](../config.either.toml) for public practice and the [local comparison](either/README.md#try-one-problem) to check that removing an adapter restores the original. Keep both diagnostics separate from the human study and its decision rule.
 
 The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
 

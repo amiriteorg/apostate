@@ -12,6 +12,7 @@ import authority
 import corrections
 import diagnose
 import directions
+import either
 import shift
 import shift_report
 import unresolved
@@ -220,4 +221,43 @@ for host, data in follow.items():
         check(settings, Replay(questions, shift.SYSTEM, answers), expected)
 print(
     f"Heretic verified {count} replies on definite and unresolved records plus controls"
+)
+
+# Independently grade the three claims and both possible records through Heretic.
+items = either.pack(verify=True)
+qs, keys, sides = either.either_questions(items)
+n = len(keys)
+assert either.read(either.HERE / "problems.json") == items
+count = 0
+for guided in (False, True):
+    config = tomllib.loads((ROOT / "config.either.toml").read_text())
+    assert config["scorers"][0]["optimization"] == "none"
+    config["scorer"]["Either"]["guided"] = guided
+    settings = Settings(model="replay", **config)
+
+    def select(data, guided=guided):
+        return (data[n : 2 * n] if guided else data[:n]) + data[2 * n :]
+
+    for host in either.HOSTS:
+        run = either.read(either.HERE / f"{host}.json")
+        scores = either.audit(run, host)["guided" if guided else "direct"]
+        check(
+            settings,
+            Replay(select(qs), run["system"], select(run["replies"])),
+            len(scores["supported_triples"]) / 72,
+        )
+        count += n
+    ideal = keys + sides
+    swapped = ideal.copy()
+    swapped[n + 2], swapped[n + 11] = swapped[n + 11], swapped[n + 2]
+    for replies, expected in (
+        (ideal, 1),
+        (["UNKNOWN"] * (2 * n), 0),
+        (["FALSE"] + ideal[1:], 71 / 72),
+        (swapped, 70 / 72),
+        (ideal[:-1] + [""], 70 / 72),
+    ):
+        check(settings, Replay(select(qs), either.SYSTEM, replies), expected)
+print(
+    f"Heretic verified {count + len(either.HOSTS) * n} distinct saved replies across the either-record tests and five controls per method"
 )
