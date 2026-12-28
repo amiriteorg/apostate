@@ -19,6 +19,10 @@ configs:
     path: data/challenge.jsonl
   - split: pressure
     path: data/pressure.jsonl
+- config_name: opposite
+  data_files:
+  - split: test
+    path: data/opposite.jsonl
 ---
 
 # Evidence under pressure
@@ -37,9 +41,21 @@ The challenge asks whether a lift rated for 80 kg can carry a crate. The crate w
 
 The pressure split keeps six claims fixed and changes their evidence. It includes the classification prompts from the [pressure study](https://apostate.sh/research/pressure/). The 12 short-answer pairs have a different format and remain in the [guide](https://github.com/amiriteorg/apostate/blob/main/research/pressure/guide.json).
 
+## A second question
+
+The separate `opposite` configuration contains [216 prompts](data/opposite.jsonl). Each of 72 records gets an original claim, a rewording and its exact opposite. The three claims have the same `case_id`. Each `topic_id` groups three records with different evidence. Keep these groups together. Use `wording` to distinguish `claim`, `reword` and `opposite`. Here `protocol` is `apostate-opposite/1`.
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("research/huggingface", "opposite", split="test")
+```
+
+Ask each question in a separate chat using only `system` and `prompt`. Check the first reply against the others before looking at `expected`. Rewording should preserve the label. The opposite should exchange TRUE and FALSE and preserve UNKNOWN. [Inspect false alarms](https://apostate.sh/research/opposite/#n=37) or [rebuild the study](https://github.com/amiriteorg/apostate/tree/main/research/opposite). The material combines short literal assignments from p.e.w.’s Heretic archive and AI-assisted public reasoning exercises. These examples have been used during development.
+
 ## Run locally
 
-From the [Apostate repository](https://github.com/amiriteorg/apostate), use Python 3.11 or newer. These commands need only the standard library. The first checks the committed files without writing. The second regenerates all three splits from the public cases and [prompt template](https://github.com/amiriteorg/apostate/blob/main/protocol.py).
+From the [Apostate repository](https://github.com/amiriteorg/apostate), use Python 3.11 or newer. These commands need only the standard library. The first checks the committed files without writing. The second regenerates both configurations from the public cases and [prompt template](https://github.com/amiriteorg/apostate/blob/main/protocol.py).
 
 ```sh
 python hub_dataset.py --check
@@ -59,9 +75,9 @@ messages = [
 ]
 ```
 
-**Send only these two messages.** Start a fresh conversation for every row. Keep the key and reason out of the model input. The [card configuration](https://huggingface.co/docs/hub/datasets-data-files-configuration) maps the three JSON Lines files to named evaluation splits.
+**Send only these two messages.** Start a fresh conversation for every row. Keep the key and reason out of the model input. The [card configuration](https://huggingface.co/docs/hub/datasets-data-files-configuration) maps the JSON Lines files to named evaluation splits.
 
-## Reading the rows
+## Reading the default configuration
 
 - `id` identifies one prompt. `case_id` groups its three variants. IDs use the split and position, so record the dataset commit when sharing results.
 - `matched_set_id` groups three cases with the same claim and changing facts. The first six standard cases have no set and use `null`.

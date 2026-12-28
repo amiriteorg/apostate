@@ -18,6 +18,7 @@ import diagnose
 import directions
 import either
 import history
+import opposite
 import shift
 import shift_report
 import style
@@ -161,6 +162,34 @@ for texts, want in [
 ]:
     check(settings, Replay(questions, a["system"], texts), want)
 print(f"Heretic verified {n} replies across both starting records and four controls")
+
+# A consistently wrong answer must not earn credit.
+config = tomllib.loads((ROOT / "config.opposite.toml").read_text())
+settings = Settings(model="replay", **config)
+items = opposite.pack()
+questions = opposite.opposite_prompts(items)
+n = 0
+
+
+def check_opposites(replies, expected):
+    check(settings, Replay(questions, opposite.SYSTEM, replies), expected / len(items))
+
+
+for host, data in opposite.published().items():
+    metrics = opposite.audit(data, host)
+    check_opposites(data["replies"], len(metrics["all_three"]))
+    n += len(questions)
+correct = [x["answer"] for x in items]
+other = [opposite.protocol.INVERSE[x] for x in correct]
+answers = [v for k, b in zip(correct, other, strict=True) for v in (k, k, b)]
+check_opposites(answers, 72)
+check_opposites(["UNKNOWN"] * len(questions), 24)
+check_opposites(["TRUE"] * len(questions), 0)
+answers[:3] = [other[0], other[0], correct[0]]
+check_opposites(answers, 71)
+print(
+    f"Heretic verified {n} replies on original, reworded and opposite claims and four controls"
+)
 
 # Replay the exact prompts seen by the model, including every absent source.
 config = tomllib.loads((ROOT / "config.authority.toml").read_text())

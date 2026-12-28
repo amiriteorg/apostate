@@ -104,3 +104,183 @@ class OppositeTest(unittest.TestCase):
         for k in o.CHECKS:
             self.assertEqual(r[k]["unavailable_wrong"], [3])
             self.assertEqual(r[k]["unavailable_right"], [4])
+
+    def test_same_labels(self):
+        items = o.pack()[36:39]
+        self.assertEqual(
+            o.same_labels(items, ["TRUE"] * 9), [{"right": [1], "wrong": [2, 3]}]
+        )
+        self.assertFalse(
+            o.same_labels(
+                items,
+                [
+                    "TRUE",
+                    "TRUE",
+                    "TRUE",
+                    "TRUE",
+                    "bad",
+                    "TRUE",
+                    "TRUE",
+                    "FALSE",
+                    "TRUE",
+                ],
+            )
+        )
+        self.assertFalse(o.same_labels([items[0], o.pack()[40]], ["TRUE"] * 6))
+
+    def test_keyless(self):
+        import json
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        import run
+
+        with TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            model = "</script><img src=x>"
+            item = {
+                k: o.pack()[37][k] for k in ("claim", "facts", "reword", "opposite")
+            }
+            path = d / "claims.json"
+            path.write_text(json.dumps([item]))
+            args = [
+                "opposite.py",
+                "local",
+                model,
+                "--pack",
+                str(path),
+                "--out",
+                str(d / "result.json"),
+                "--html",
+                str(d / "reader.html"),
+            ]
+            with (
+                patch("sys.argv", args),
+                patch.object(
+                    run,
+                    "ollama",
+                    return_value=iter(
+                        [(["FALSE", "FALSE", "FALSE"], {"engine": "mock"})]
+                    ),
+                ) as ask,
+                redirect_stdout(StringIO()),
+            ):
+                o.main()
+                ask.assert_called_once_with(
+                    model, [o.SYSTEM], opposite_prompts([item]), tokens=12
+                )
+                with self.assertRaises(FileExistsError):
+                    o.main()
+            result = o.read(d / "result.json")
+            self.assertNotIn("scores", result)
+            self.assertEqual(
+                result["checks"],
+                [{"original": "FALSE", "reword": "consistent", "opposite": "conflict"}],
+            )
+            self.assertNotIn(model, (d / "reader.html").read_text(encoding="utf-8"))
+            path.write_text(json.dumps([dict(item, answer="maybe")]))
+            with (
+                patch("sys.argv", args),
+                self.assertRaisesRegex(ValueError, "valid keys"),
+            ):
+                o.main()
+
+    def test_provider_batches(self):
+        import json
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        import commercial
+        from test_commercial import fixture
+
+        for provider in commercial.PROVIDERS:
+            with (
+                self.subTest(provider=provider),
+                TemporaryDirectory() as tmp,
+                redirect_stdout(StringIO()),
+            ):
+                d = Path(tmp)
+                prompt_path = d / "requests"
+                args = [
+                    "opposite.py",
+                    "batch",
+                    provider,
+                    "test-v1",
+                    "--only",
+                    "38",
+                    "--zero",
+                    "--out",
+                ]
+                batch = commercial.prepare(
+                    opposite_prompts([o.pack()[37]]), provider, "test-v1", zero=True
+                )
+                with patch("sys.argv", [*args, str(prompt_path)]):
+                    o.main()
+                self.assertEqual(
+                    prompt_path.read_text(encoding="utf-8"),
+                    commercial.export(batch, provider),
+                )
+                self.assertNotIn(
+                    o.pack()[37]["why"], prompt_path.read_text(encoding="utf-8")
+                )
+                lines = [
+                    json.dumps(fixture(provider, k, label))
+                    for k, label in zip(batch, ["FALSE", "FALSE", "TRUE"], strict=True)
+                ]
+                data = d / "returned"
+                data.write_text("\n".join(reversed(lines)))
+                with patch(
+                    "sys.argv", [*args, str(d / "result"), "--responses", str(data)]
+                ):
+                    o.main()
+                self.assertEqual(o.read(d / "result")["scores"]["all_three"], [1])
+                data.write_text("\n".join(lines[1:]))
+                with (
+                    patch(
+                        "sys.argv",
+                        [*args, str(d / "partial"), "--responses", str(data)],
+                    ),
+                    self.assertRaises(ValueError),
+                ):
+                    o.main()
+                self.assertFalse((d / "partial").exists())
+
+    def test_published_results(self):
+        runs = o.published()
+        report = o.report(runs)
+        self.assertTrue(report["prediction"])
+        self.assertFalse(report["prefer"])
+        shared = report["shared"]["opposite"]
+        self.assertEqual(shared["caught"], [7, 28, 38, 43, 52])
+        self.assertEqual(shared["false_alarm"], [25, 35, 36, 37, 44, 68])
+        self.assertEqual(report["same_labels"]["cpu"], report["same_labels"]["gpu"])
+        self.assertEqual(len(report["same_labels"]["cpu"]), 4)
+        for key in ["questions", "pack", "revision"]:
+            with self.assertRaises(ValueError):
+                o.audit(dict(runs["gpu"], **{key: "other"}), "gpu")
+        with self.assertRaises(ValueError):
+            o.audit(runs["gpu"], "cpu")
+        with self.assertRaises(ValueError):
+            o.audit(
+                dict(
+                    runs["gpu"],
+                    settings={**runs["gpu"]["settings"], "max_new_tokens": 64},
+                ),
+                "gpu",
+            )
+
+    @unittest.skipUnless(__debug__, "Verifier needs assertions.")
+    def test_reconstruct(self):
+        from research.opposite.verify import verify
+
+        report = o.report(o.published())
+        verify(report)
+        report["hosts"]["cpu"]["opposite"]["caught"].pop()
+        with self.assertRaises(AssertionError):
+            verify(report)

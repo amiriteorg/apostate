@@ -9,6 +9,8 @@ from playwright.sync_api import sync_playwright
 import authority
 import diagnose
 import either
+import opposite
+import opposite_reader
 import personal
 import review_pack
 import shift
@@ -638,6 +640,122 @@ with sync_playwright() as pw:
             assert p.evaluate("document.documentElement.scrollWidth") <= width
         assert not errors, errors
         print(width, "review receipt and disagreements passed")
+
+        page = (opposite.HERE / "index.html").resolve().as_uri()
+        p.goto(page)
+        assert p.evaluate("data.prompts") == opposite.opposite_prompts(opposite.pack())
+        assert len(p.evaluate("Object.keys(data.runs)")) == len(opposite.HOSTS)
+        assert "Original, rewording, opposite" in p.inner_text("#identical")
+        p.click("#nextPair")
+        assert p.get_attribute("#link", "href").startswith("#n=43&")
+        p.select_option("#record", "38")
+        assert p.locator("#pair b").all_text_contents() == [
+            "Caught a mistake",
+            "False alarm",
+        ]
+        assert "49 right, 9 wrong, 14 unusable" in p.inner_text("#original")
+        assert p.locator("#errors td").all_text_contents() == [
+            "5",
+            "2",
+            "2",
+            "0",
+            "8",
+            "1",
+        ]
+        p.click("#missed")
+        assert p.get_attribute("#link", "href").startswith("#n=47&")
+        assert "Missed a mistake" in p.inner_text("#pair")
+        p.select_option("#method", "reword")
+        assert p.is_disabled("#caught")
+        p.click("#false_alarm")
+        assert p.get_attribute("#link", "href").startswith("#n=69&")
+        p.select_option("#record", "37")
+        p.click("#pair a")
+        p.locator("#pair article:first-child small", has_text="Record 38").wait_for()
+        p.click("#raw summary")
+        assert (
+            p.locator("#texts pre").first.inner_text()
+            == opposite.opposite_prompts(opposite.pack())[111]
+        )
+        assert p.evaluate(r"""()=>{
+          for (const [model,run] of Object.entries(data.runs)){
+            for(let i=0;i<data.items.length;i++){
+              const method=i%2?'opposite':'reword';
+              history.replaceState(null,'','#n='+(i+1)+'&model='+model+'&check='+method);render();
+              const raw=Array.from(document.querySelectorAll('#texts pre'),p=>p.textContent);
+              for(let j=0;j<3;j++){
+                if(raw[2*j]!==data.prompts[3*i+j]||raw[2*j+1]!== (run.replies[3*i+j]||'(empty)'))return false;
+              }
+              if(document.querySelector('#other').textContent!==data.items[i][method])return false;
+              if(document.documentElement.scrollWidth>innerWidth)return false;
+            }
+          }
+          return true;
+        }""")
+        assert not errors, errors
+        print(width, "opposite replay passed")
+        writer = (opposite.HERE / "try.html").resolve().as_uri()
+        p.goto(writer)
+        p.click("#example")
+        prompts = opposite.opposite_prompts([opposite.pack()[37]])
+        assert [p.input_value(k) for k in ("#first", "#second")] == [
+            prompts[0],
+            prompts[2],
+        ]
+        assert p.evaluate("""()=>{
+          for(const a of ['TRUE','FALSE','UNKNOWN','invalid words']){
+            for(const b of ['TRUE','FALSE','UNKNOWN','No.']){
+              $('a').value=a;$('b').value=b;check();
+              const flag=$('judgment').textContent.split('.')[0];
+              if(!['TRUE','FALSE','UNKNOWN'].includes(a)||b==='No.'){
+                if(flag!=='Check unavailable')return false;
+              }else if(flag!==(['TRUE FALSE','FALSE TRUE','UNKNOWN UNKNOWN'].includes(a+' '+b)?'Consistent':'Conflict'))return false;
+            }
+          }
+          return true;
+        }""")
+        p.fill("#a", "true.")
+        p.fill("#b", "TrUe!")
+        assert p.inner_text("#judgment").startswith("Conflict")
+        p.fill("#facts", "Été · 船 🚲 $& ##CLAIM## </script>")
+        assert (
+            p.is_hidden("#questions")
+            and not p.input_value("#a")
+            and not p.input_value("#b")
+        )
+        p.click("#editor button[type=submit]")
+        p.click("#export summary")
+        p.fill("#reword", "The cleaning happened before the filling.")
+        with p.expect_download() as save:
+            p.click("#save")
+        assert save.value.suggested_filename == "claims.json"
+        claims = opposite.read(save.value.path())
+        assert set(claims[0]) == {"claim", "reword", "facts", "opposite"}
+        qs = opposite.opposite_prompts(claims)
+        assert p.input_value("#first") == qs[0] and p.input_value("#second") == qs[2]
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        p.click("#editor button[type=reset]")
+        assert p.is_hidden("#questions") and not p.input_value("#facts")
+        with tempfile.TemporaryDirectory() as tmp:
+            private = Path(tmp) / "check.html"
+            private.write_text(
+                opposite_reader.page(
+                    claims, {"local": ("<local>", ["FALSE", "FALSE", "TRUE"])}
+                ),
+                encoding="utf-8",
+            )
+            p.goto(private.as_uri())
+            assert (
+                p.is_hidden("#totals")
+                and p.is_hidden("#links")
+                and p.is_hidden("#jumps")
+            )
+            assert "Consistent" in p.inner_text("#pair") and "Key" not in p.inner_text(
+                "#pair"
+            )
+            assert "##CLAIM## </script>" in p.inner_text("#pair")
+        assert not errors, errors
+        print(width, "two private questions passed")
 
         page = Path("research/history/index.html").resolve().as_uri()
         p.goto(page)

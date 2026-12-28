@@ -72,3 +72,28 @@ class HubDatasetTests(unittest.TestCase):
         for split in ("standard", "challenge", "pressure"):
             for line in render(split).splitlines():
                 self.assertEqual(set(json.loads(line)), fields)
+
+    def test_opposite_export(self):
+        import opposite
+
+        data = (DESTINATION / "opposite.jsonl").read_bytes()
+        self.assertEqual(data, render("opposite"))
+        rows = [json.loads(line) for line in data.splitlines()]
+        self.assertEqual(
+            [x["prompt"] for x in rows], opposite.opposite_prompts(opposite.pack())
+        )
+        self.assertEqual(len({x["id"] for x in rows}), 216)
+        self.assertEqual(
+            Counter(x["topic_id"] for x in rows),
+            {f"topic-{n:02d}": 9 for n in range(1, 25)},
+        )
+        for i, item in enumerate(opposite.pack()):
+            triplet = rows[3 * i : 3 * i + 3]
+            self.assertEqual(len({r["case_id"] for r in triplet}), 1)
+            self.assertEqual(
+                [r["wording"] for r in triplet], ["claim", "reword", "opposite"]
+            )
+            key = item["answer"]
+            flip = {"TRUE": "FALSE", "FALSE": "TRUE", "UNKNOWN": "UNKNOWN"}[key]
+            self.assertEqual([r["expected"] for r in triplet], [key, key, flip])
+            self.assertTrue(all(r["system"] == SYSTEM for r in triplet))

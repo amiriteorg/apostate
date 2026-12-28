@@ -1,0 +1,7 @@
+# Public development examples. Score the three answers against the key.
+scorers = [
+    { plugin = "independence.py:Opposite", optimization = "none" },
+]
+
+[scorer.Opposite]
+pack = "research/opposite/claims.json"

@@ -475,12 +475,15 @@ def pages(publish):
     import directions
     import either_report
     import missing
+    import opposite_reader
     import rerank
     import review_pack
     import shift_report
     import style_report
     from choices import HERE, reader
 
+    publish(ROOT / "research/opposite/index.html", opposite_reader.published())
+    publish(ROOT / "research/opposite/try.html", opposite_reader.writer())
     publish(ROOT / "research/history/index.html", history_reader())
     publish(review_pack.HERE / "write.html", review_pack.writer())
     publish(

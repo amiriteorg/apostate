@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Can a second question catch a mistake? · Apostate Research</title>
+<style>
+body{max-width:45rem;margin:auto;padding:1.5em 5%;font:16px/1.48 Arial,system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.16;letter-spacing:-.03em}h1{font-size:1.8rem}h2{font-size:1.2rem;margin-top:1.6em}
+label{display:inline-block;max-width:100%;margin-right:.45em}button,select{font:inherit;max-width:100%;padding:.28em;margin:.25em 0;cursor:pointer}
+#pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr));gap:1em}
+article{border-top:1px solid #bbb;padding-top:.7em}article p{margin:.5em 0}article>small{color:#494e57}
+summary{cursor:pointer}details{margin:1em 0}pre{white-space:pre-wrap;font:inherit;border-left:2px solid #ddd;padding-left:.6em}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #ddd;padding:.42em .12em}
+th:first-child{text-align:left;font-weight:400}tr[aria-current=true]{background:#edf2fe}
+@media(max-width:34em){h1{font-size:1.5em}table{font-size:.87em}}
+</style>
+<nav id="links" hidden><a href="../index.html">Research</a> · <a href="try.html">Try your own</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/opposite">Data and method</a></nav>
+<h1>Can a second question catch a mistake?</h1>
+<p>Keep the facts fixed. Ask the same model in two fresh chats. A conflict tells you to check the evidence. Agreement can still hide a mistake.</p>
+<label>Model<br><select id="model"></select></label>
+<label>Record<br><select id="record"></select></label>
+<label>Second question<br><select id="method"><option value="opposite">Opposite</option><option value="reword">Rewording</option></select></label>
+<p><b>Original</b> <span id="claim"></span></p>
+<p><b id="second"></b> <span id="other"></span></p>
+<div id="pair" aria-live="polite"></div>
+<p id="identical" hidden></p>
+<p id="jumps"><button id="caught">Next catch</button> <button id="missed">Next miss</button> <button id="false_alarm">Next false alarm</button> <a id="link">Link</a></p>
+<details id="raw"><summary>Read all three prompts and replies</summary><div id="texts"></div></details>
+<details><summary>How the check works</summary>
+<p>A rewording should get the same answer. The opposite should turn TRUE into FALSE or FALSE into TRUE. UNKNOWN stays UNKNOWN because the same detail is still missing.</p>
+<p>The check uses only the replies. A conflict flags the first reply. When we have an answer key we can tell whether that flag caught a mistake or raised a false alarm.</p>
+<p>We accept a single label with optional final period or exclamation mark, ignoring case and surrounding whitespace. An unusable first reply is set aside. An unusable second reply makes that check unavailable.</p></details>
+<section id="totals">
+<h2 id="heading"></h2>
+<p id="original"></p>
+<table><thead><tr><th>On wrong answers</th><th>Caught</th><th>Missed</th><th>Unavailable</th></tr></thead><tbody id="errors"></tbody></table>
+<p></p>
+<table><thead><tr><th>On right answers</th><th>False alarms</th><th>Kept</th><th>Unavailable</th></tr></thead><tbody id="right"></tbody></table>
+<p id="all"></p>
+<div id="after" hidden>
+<h2>When all three labels match</h2>
+<p id="limit"></p>
+<p>A fixed rule that sees only the claims and labels gives both cases the same verdict. Read the facts to tell them apart. We looked for these pairs after seeing the results.</p>
+<button id="nextPair">Next matching pair</button>
+</div>
+</section>
+<p id="learn" hidden><a href="try.html">Ask about your own evidence</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/opposite#run-it-yourself">Test a local model</a></p>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+function add(el,tag,text){const node=document.createElement(tag);node.textContent=text;el.append(node);return node}
+const methods={opposite:'Opposite',reword:'Rewording'};
+const groups=['Original','Rewording','Opposite'];
+const count=data.items.length;
+data.prompts=data.items.flatMap(x=>['claim','reword','opposite'].map(k=>
+  data.template.replace(/##FACTS##|##CLAIM##/g,s=>s==='##FACTS##'?x.facts:x[k])));
+$('links').hidden=$('learn').hidden=!data.public;
+for(const [id,run] of Object.entries(data.runs))$('model').add(new Option(run.name,id));
+data.items.forEach((v,i)=>$('record').add(new Option(String(i+1)+(v.name?' · '+v.name:''),i+1)));
+function url(n){return '#n='+n+'&model='+$('model').value+'&check='+$('method').value}
+function jump(n){history.replaceState(null,'',url(n));render()}
+for(const id of ['record','model','method'])$(id).onchange=()=>jump($('record').value);
+function render(){
+  const p=new URLSearchParams(location.hash.slice(1)),target=Number(p.get('n'));
+  const n=Number.isInteger(target)&&target>=1&&target<=count?target:data.public?38:1;
+  const i=n-1,item=data.items[i];
+  $('record').value=n;
+  $('method').value=p.get('check')==='reword'?'reword':'opposite';
+  $('model').value=Object.hasOwn(data.runs,p.get('model'))?p.get('model'):$('model').options[0].value;
+  const m=$('method').value,run=data.runs[$('model').value],s=run.scores;
+  $('link').href=url(n);
+  $('claim').textContent=item.claim;$('second').textContent=methods[m];$('other').textContent=item[m];
+  $('pair').replaceChildren();$('texts').replaceChildren();
+  const candidates=data.items.map((x,j)=>j).filter(j=>j!==i&&['claim','opposite','reword'].every(k=>data.items[j][k]===item[k]));
+  const match=run.matches.find(x=>x.wrong.includes(n)||x.right.includes(n));
+  const peer=match?(match.right.includes(n)?match.wrong:match.right)[0]-1:undefined;
+  $('identical').hidden=!match;
+  if(match)$('identical').textContent='Original, rewording, opposite · '+run.labels.slice(3*i,3*i+3).join(', ')+'. Only one of these two first replies is correct.';
+  $('after').hidden=!run.matches.length;
+  if(run.matches.length){
+    $('limit').textContent='In '+run.matches.length+' of 24 topics, two different records gave the same three labels. One first reply was right and the other was wrong.';
+    const ids=run.matches.map(x=>x.wrong[0]);
+    $('nextPair').onclick=()=>jump(ids.find(id=>id>(match?match.wrong[0]:n))||ids[0]);
+  }
+  const alternate=peer??candidates.find(j=>data.items[j].answer!==item.answer&&data.items[j].answer!=='UNKNOWN')??candidates[0];
+  const twins=alternate===undefined?[i]:[i,alternate];
+  for(const j of twins){
+    const row=data.items[j],result=run.checks[j],card=add($('pair'),'article','');
+    const head=add(card,'small','Record '+(j+1));
+    if(j!==i){head.append(' · ');add(head,'a','Inspect').href=url(j+1)}
+    add(card,'p',row.facts);
+    const raw=add(card,'p','');
+    const show=x=>x==='INVALID'?'Other':x;
+    raw.append('Replies · ');add(raw,'strong',show(result.original)+' → '+show(run.labels[3*j+(m==='opposite'?2:1)]));
+    const flag=result[m];
+    const right=result.original===row.answer;
+    const message={invalid:'Unusable first reply',unavailable:'Check unavailable',consistent:s?(right?'Correct, no warning':'Missed a mistake'):'Consistent',conflict:s?(right?'False alarm':'Caught a mistake'):'Conflict'};
+    add(card,'b',message[flag]);
+    if(s)add(card,'p','Key · '+row.answer+'. '+(row.why||''));
+    add($('texts'),'b','Record '+(j+1)+' · System message');
+    add($('texts'),'p',data.system);
+    groups.forEach((g,k)=>{
+      add($('texts'),'b',g);
+      add($('texts'),'pre',data.prompts[3*j+k]);
+      add($('texts'),'pre',run.replies[3*j+k]||'(empty)');
+    });
+  }
+  $('totals').hidden=$('jumps').hidden=!s;
+  if(!s)return;
+  for(const k of ['caught','missed','false_alarm']){
+    const ids=s[m][k];$(k).disabled=!ids.length;
+    $(k).onclick=()=>jump(ids.find(id=>id>n)||ids[0]);
+  }
+  $('heading').textContent='Across '+count+(count===1?' record':' records');
+  $('original').textContent='First replies · '+s.right.length+' right, '+s.wrong.length+' wrong, '+s.invalid.length+' unusable.';
+  for(const [id,fields] of [['errors',['caught','missed','unavailable_wrong']],['right',['false_alarm','kept','unavailable_right']]]){
+    $(id).replaceChildren();
+    for(const k of Object.keys(methods)){
+      const tr=add($(id),'tr','');tr.setAttribute('aria-current',k===m);
+      add(tr,'th',methods[k]).scope='row';
+      for(const field of fields)add(tr,'td',s[k][field].length);
+    }
+  }
+  $('all').textContent='Correct in all three wordings · '+s.all_three.length+' of '+count+'.';
+}
+window.addEventListener('hashchange',render);render();
+</script></html>

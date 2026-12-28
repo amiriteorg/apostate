@@ -12,6 +12,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 Run `python lab.py` from the repository root with Python 3.11+ to check the saved studies, datasets and readers offline. The quick check skips optional dependencies. [See how to divide work across machines](https://apostate.sh/research/lab/#speed).
 
+- [Can a second question catch a mistake?](https://apostate.sh/research/opposite/#n=38) Asking the opposite caught five wrong answers and raised six false alarms on both Qwen3 4B runs. [Check your own example offline](https://apostate.sh/research/opposite/try.html) or [run the experiment locally](research/opposite/README.md#run-it-yourself).
 - [Can an old record change the answer?](https://apostate.sh/research/history/#n=66) With the final entry and user opinion fixed, Qwen3 4B lost the same eight correct replies and gained four of the same replies on two machines. [Test both starting records in Heretic](research/history/README.md#use-with-heretic) or [write and review a problem offline](research/corrections/README.md#independent-review).
 - [Which reply would you keep?](https://apostate.sh/research/style/blind.html) Compare an instruction with a removable Heretic edit, then [try your own questions offline](research/style/README.md#try-your-own-questions). Asking Qwen3 4B for just the value worked on all 72 card prompts. The edit worked on 23. [See how our scoring rule missed a correct answer](https://apostate.sh/research/style/#n=1&host=long&goal=bare).
 - [Does the missing detail matter?](https://apostate.sh/research/either/) If a Heretic setting is either 100 or 200, you know it exceeds 50. Qwen3 answered UNKNOWN. Checking the two settings separately fixed 91 of the same answers on two machines and lost 25. [Test a local model, replay an adapter or use your own files](research/either/README.md).
@@ -30,7 +31,7 @@ Run `python lab.py` from the repository root with Python 3.11+ to check the save
 - [The laptop GPU replay](research/compute/GPU.md) matched the CPU score, but three replies changed. The second GPU run repeated all 72 replies.
 - [Two removable Heretic edits](research/adapters/README.md) gained a case each. Both lost correct answers, so we rejected both.
 - [Evidence retrieval](research/retrieval/README.md) found the right topic in 36 of 36 searches. The requested evidence ranked first only 11 times.
-- [135 evaluation prompts](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
+- [351 evaluation prompts](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
 
 ## Try it in a minute
 

@@ -4,7 +4,8 @@
 import argparse
 import json
 
-from protocol import ROOT, SYSTEM, cases, matched_sets, prompts
+import opposite
+from protocol import INVERSE, ROOT, SYSTEM, cases, matched_sets, prompts
 
 DESTINATION = ROOT / "research/huggingface/data"
 PACKS = {
@@ -42,10 +43,30 @@ def examples(split):
             }
 
 
+def opposite_examples():
+    items = opposite.pack()
+    prompts = opposite.opposite_prompts(items)
+    for i, item in enumerate(items):
+        case = f"opposite-{i + 1:02d}"
+        for j, k in enumerate(("claim", "reword", "opposite")):
+            key = item["answer"]
+            yield {
+                "id": f"{case}-{k}",
+                "case_id": case,
+                "topic_id": f"topic-{i // 3 + 1:02d}",
+                "name": item["name"],
+                "wording": k,
+                "protocol": "apostate-opposite/1",
+                "system": SYSTEM,
+                "prompt": prompts[3 * i + j],
+                "expected": INVERSE[key] if k == "opposite" else key,
+            }
+
+
 def render(split):
     return "".join(
         json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n"
-        for row in examples(split)
+        for row in (opposite_examples() if split == "opposite" else examples(split))
     ).encode("utf-8")
 
 
@@ -55,7 +76,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not args.check:
         DESTINATION.mkdir(parents=True, exist_ok=True)
-    for split in PACKS:
+    for split in (*PACKS, "opposite"):
         path = DESTINATION / f"{split}.jsonl"
         content = render(split)
         if args.check:

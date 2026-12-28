@@ -6,6 +6,8 @@ For the separate [Heretic source experiment](../authority/README.md#evaluate-you
 
 For the [two-record study](../either/README.md#local-and-commercial-replay), use `either.py batch`. A single problem takes 54 requests. The full pack takes 648. The scorer compares giving both records, explaining the rule and checking each record separately. Responses from different packs cannot be interchanged.
 
+For the [second question test](../opposite/README.md#run-it-yourself), use `opposite.py batch`. One record takes three independent requests. The full set takes 216. A missing reply cannot count as catching a mistake.
+
 ## Prepare a batch
 
 Pick a model that supports the provider's batch API and the requested output limit. Use a dated version if available. Replace MODEL with the exact identifier. Each command is independent.

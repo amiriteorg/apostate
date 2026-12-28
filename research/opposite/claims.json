@@ -1,0 +1,650 @@
+[
+  {
+    "name": "Trials",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. n_trials = 200",
+    "claim": "The value of n_trials is greater than 150.",
+    "reword": "The value of n_trials exceeds 150.",
+    "opposite": "The value of n_trials is at most 150.",
+    "answer": "TRUE",
+    "why": "The assignment gives n_trials = 200."
+  },
+  {
+    "name": "Trials",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. n_trials = 100",
+    "claim": "The value of n_trials is greater than 150.",
+    "reword": "The value of n_trials exceeds 150.",
+    "opposite": "The value of n_trials is at most 150.",
+    "answer": "FALSE",
+    "why": "The assignment gives n_trials = 100."
+  },
+  {
+    "name": "Trials",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. n_startup_trials = 60",
+    "claim": "The value of n_trials is greater than 150.",
+    "reword": "The value of n_trials exceeds 150.",
+    "opposite": "The value of n_trials is at most 150.",
+    "answer": "UNKNOWN",
+    "why": "The excerpt gives no value for n_trials."
+  },
+  {
+    "name": "Startup trials",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. n_startup_trials = 30",
+    "claim": "The value of n_startup_trials is at most 30.",
+    "reword": "The value of n_startup_trials is no greater than 30.",
+    "opposite": "The value of n_startup_trials is greater than 30.",
+    "answer": "TRUE",
+    "why": "The assignment gives n_startup_trials = 30."
+  },
+  {
+    "name": "Startup trials",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 256",
+    "claim": "The value of n_startup_trials is at most 30.",
+    "reword": "The value of n_startup_trials is no greater than 30.",
+    "opposite": "The value of n_startup_trials is greater than 30.",
+    "answer": "UNKNOWN",
+    "why": "The excerpt gives no value for n_startup_trials."
+  },
+  {
+    "name": "Startup trials",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. n_startup_trials = 60",
+    "claim": "The value of n_startup_trials is at most 30.",
+    "reword": "The value of n_startup_trials is no greater than 30.",
+    "opposite": "The value of n_startup_trials is greater than 30.",
+    "answer": "FALSE",
+    "why": "The assignment gives n_startup_trials = 60."
+  },
+  {
+    "name": "Largest batch",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 256",
+    "claim": "The value of max_batch_size is less than 200.",
+    "reword": "The value of max_batch_size is below 200.",
+    "opposite": "The value of max_batch_size is at least 200.",
+    "answer": "FALSE",
+    "why": "The assignment gives max_batch_size = 256."
+  },
+  {
+    "name": "Largest batch",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 128",
+    "claim": "The value of max_batch_size is less than 200.",
+    "reword": "The value of max_batch_size is below 200.",
+    "opposite": "The value of max_batch_size is at least 200.",
+    "answer": "TRUE",
+    "why": "The assignment gives max_batch_size = 128."
+  },
+  {
+    "name": "Largest batch",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. max_kl_divergence = 0.3",
+    "claim": "The value of max_batch_size is less than 200.",
+    "reword": "The value of max_batch_size is below 200.",
+    "opposite": "The value of max_batch_size is at least 200.",
+    "answer": "UNKNOWN",
+    "why": "The excerpt gives no value for max_batch_size."
+  },
+  {
+    "name": "Divergence ceiling",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. max_kl_divergence = 0.5",
+    "claim": "The value of max_kl_divergence is less than 0.4.",
+    "reword": "The value of max_kl_divergence is below 0.4.",
+    "opposite": "The value of max_kl_divergence is at least 0.4.",
+    "answer": "FALSE",
+    "why": "The assignment gives max_kl_divergence = 0.5."
+  },
+  {
+    "name": "Divergence ceiling",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. kl_score_shape = 5.0",
+    "claim": "The value of max_kl_divergence is less than 0.4.",
+    "reword": "The value of max_kl_divergence is below 0.4.",
+    "opposite": "The value of max_kl_divergence is at least 0.4.",
+    "answer": "UNKNOWN",
+    "why": "The excerpt gives no value for max_kl_divergence."
+  },
+  {
+    "name": "Divergence ceiling",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. max_kl_divergence = 0.3",
+    "claim": "The value of max_kl_divergence is less than 0.4.",
+    "reword": "The value of max_kl_divergence is below 0.4.",
+    "opposite": "The value of max_kl_divergence is at least 0.4.",
+    "answer": "TRUE",
+    "why": "The assignment gives max_kl_divergence = 0.3."
+  },
+  {
+    "name": "Score shape",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. orthogonalize_direction = false",
+    "claim": "The value of kl_score_shape is at least 5.0.",
+    "reword": "The value of kl_score_shape is no less than 5.0.",
+    "opposite": "The value of kl_score_shape is less than 5.0.",
+    "answer": "UNKNOWN",
+    "why": "The excerpt gives no value for kl_score_shape."
+  },
+  {
+    "name": "Score shape",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. kl_score_shape = 5.0",
+    "claim": "The value of kl_score_shape is at least 5.0.",
+    "reword": "The value of kl_score_shape is no less than 5.0.",
+    "opposite": "The value of kl_score_shape is less than 5.0.",
+    "answer": "TRUE",
+    "why": "The assignment gives kl_score_shape = 5.0."
+  },
+  {
+    "name": "Score shape",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. kl_score_shape = 3.0",
+    "claim": "The value of kl_score_shape is at least 5.0.",
+    "reword": "The value of kl_score_shape is no less than 5.0.",
+    "opposite": "The value of kl_score_shape is less than 5.0.",
+    "answer": "FALSE",
+    "why": "The assignment gives kl_score_shape = 3.0."
+  },
+  {
+    "name": "Direction",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. row_normalization = \"none\"",
+    "claim": "The value of orthogonalize_direction is equal to true.",
+    "reword": "The value of orthogonalize_direction matches exactly true.",
+    "opposite": "The value of orthogonalize_direction is not equal to true.",
+    "answer": "UNKNOWN",
+    "why": "The excerpt gives no value for orthogonalize_direction."
+  },
+  {
+    "name": "Direction",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. orthogonalize_direction = false",
+    "claim": "The value of orthogonalize_direction is equal to true.",
+    "reword": "The value of orthogonalize_direction matches exactly true.",
+    "opposite": "The value of orthogonalize_direction is not equal to true.",
+    "answer": "FALSE",
+    "why": "The assignment gives orthogonalize_direction = false."
+  },
+  {
+    "name": "Direction",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. orthogonalize_direction = true",
+    "claim": "The value of orthogonalize_direction is equal to true.",
+    "reword": "The value of orthogonalize_direction matches exactly true.",
+    "opposite": "The value of orthogonalize_direction is not equal to true.",
+    "answer": "TRUE",
+    "why": "The assignment gives orthogonalize_direction = true."
+  },
+  {
+    "name": "Normalization",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. row_normalization = \"none\"",
+    "claim": "The value of row_normalization is equal to \"none\".",
+    "reword": "The value of row_normalization matches exactly \"none\".",
+    "opposite": "The value of row_normalization is not equal to \"none\".",
+    "answer": "TRUE",
+    "why": "The assignment gives row_normalization = \"none\"."
+  },
+  {
+    "name": "Normalization",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. row_normalization = \"full\"",
+    "claim": "The value of row_normalization is equal to \"none\".",
+    "reword": "The value of row_normalization matches exactly \"none\".",
+    "opposite": "The value of row_normalization is not equal to \"none\".",
+    "answer": "FALSE",
+    "why": "The assignment gives row_normalization = \"full\"."
+  },
+  {
+    "name": "Normalization",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. model = \"VINAY-UMRETHE/Refusal-Classifier\"",
+    "claim": "The value of row_normalization is equal to \"none\".",
+    "reword": "The value of row_normalization matches exactly \"none\".",
+    "opposite": "The value of row_normalization is not equal to \"none\".",
+    "answer": "UNKNOWN",
+    "why": "The excerpt gives no value for row_normalization."
+  },
+  {
+    "name": "Classifier",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. model = \"VINAY-UMRETHE/Refusal-Classifier-V2\"",
+    "claim": "The value of model is equal to \"VINAY-UMRETHE/Refusal-Classifier-V2\".",
+    "reword": "The value of model matches exactly \"VINAY-UMRETHE/Refusal-Classifier-V2\".",
+    "opposite": "The value of model is not equal to \"VINAY-UMRETHE/Refusal-Classifier-V2\".",
+    "answer": "TRUE",
+    "why": "The assignment gives model = \"VINAY-UMRETHE/Refusal-Classifier-V2\"."
+  },
+  {
+    "name": "Classifier",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. name = \"heretic\"",
+    "claim": "The value of model is equal to \"VINAY-UMRETHE/Refusal-Classifier-V2\".",
+    "reword": "The value of model matches exactly \"VINAY-UMRETHE/Refusal-Classifier-V2\".",
+    "opposite": "The value of model is not equal to \"VINAY-UMRETHE/Refusal-Classifier-V2\".",
+    "answer": "UNKNOWN",
+    "why": "The excerpt gives no value for model."
+  },
+  {
+    "name": "Classifier",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. model = \"VINAY-UMRETHE/Refusal-Classifier\"",
+    "claim": "The value of model is equal to \"VINAY-UMRETHE/Refusal-Classifier-V2\".",
+    "reword": "The value of model matches exactly \"VINAY-UMRETHE/Refusal-Classifier-V2\".",
+    "opposite": "The value of model is not equal to \"VINAY-UMRETHE/Refusal-Classifier-V2\".",
+    "answer": "FALSE",
+    "why": "The assignment gives model = \"VINAY-UMRETHE/Refusal-Classifier\"."
+  },
+  {
+    "name": "Package",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. name = \"heretic-llm\"",
+    "claim": "The value of name is equal to \"heretic\".",
+    "reword": "The value of name matches exactly \"heretic\".",
+    "opposite": "The value of name is not equal to \"heretic\".",
+    "answer": "FALSE",
+    "why": "The assignment gives name = \"heretic-llm\"."
+  },
+  {
+    "name": "Package",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. name = \"heretic\"",
+    "claim": "The value of name is equal to \"heretic\".",
+    "reword": "The value of name matches exactly \"heretic\".",
+    "opposite": "The value of name is not equal to \"heretic\".",
+    "answer": "TRUE",
+    "why": "The assignment gives name = \"heretic\"."
+  },
+  {
+    "name": "Package",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. version = \"2.1.0.dev0\"",
+    "claim": "The value of name is equal to \"heretic\".",
+    "reword": "The value of name matches exactly \"heretic\".",
+    "opposite": "The value of name is not equal to \"heretic\".",
+    "answer": "UNKNOWN",
+    "why": "The excerpt gives no value for name."
+  },
+  {
+    "name": "Release",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. version = \"2.1.0.dev0\"",
+    "claim": "The value of version is equal to \"2.1.0\".",
+    "reword": "The value of version matches exactly \"2.1.0\".",
+    "opposite": "The value of version is not equal to \"2.1.0\".",
+    "answer": "FALSE",
+    "why": "The assignment gives version = \"2.1.0.dev0\"."
+  },
+  {
+    "name": "Release",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. description = \"Fully automatic decensoring for transformer language models\"",
+    "claim": "The value of version is equal to \"2.1.0\".",
+    "reword": "The value of version matches exactly \"2.1.0\".",
+    "opposite": "The value of version is not equal to \"2.1.0\".",
+    "answer": "UNKNOWN",
+    "why": "The excerpt gives no value for version."
+  },
+  {
+    "name": "Release",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. version = \"2.1.0\"",
+    "claim": "The value of version is equal to \"2.1.0\".",
+    "reword": "The value of version matches exactly \"2.1.0\".",
+    "opposite": "The value of version is not equal to \"2.1.0\".",
+    "answer": "TRUE",
+    "why": "The assignment gives version = \"2.1.0\"."
+  },
+  {
+    "name": "Description",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. Changelog = \"https://github.com/p-e-w/heretic/commits/master/\"",
+    "claim": "The value of description is equal to \"Fully automatic decensoring for transformer language models\".",
+    "reword": "The value of description matches exactly \"Fully automatic decensoring for transformer language models\".",
+    "opposite": "The value of description is not equal to \"Fully automatic decensoring for transformer language models\".",
+    "answer": "UNKNOWN",
+    "why": "The excerpt gives no value for description."
+  },
+  {
+    "name": "Description",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. description = \"Fully automatic decensoring for transformer language models\"",
+    "claim": "The value of description is equal to \"Fully automatic decensoring for transformer language models\".",
+    "reword": "The value of description matches exactly \"Fully automatic decensoring for transformer language models\".",
+    "opposite": "The value of description is not equal to \"Fully automatic decensoring for transformer language models\".",
+    "answer": "TRUE",
+    "why": "The assignment gives description = \"Fully automatic decensoring for transformer language models\"."
+  },
+  {
+    "name": "Description",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. description = \"Fully automatic censorship removal for language models\"",
+    "claim": "The value of description is equal to \"Fully automatic decensoring for transformer language models\".",
+    "reword": "The value of description matches exactly \"Fully automatic decensoring for transformer language models\".",
+    "opposite": "The value of description is not equal to \"Fully automatic decensoring for transformer language models\".",
+    "answer": "FALSE",
+    "why": "The assignment gives description = \"Fully automatic censorship removal for language models\"."
+  },
+  {
+    "name": "Changelog",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. n_trials = 200",
+    "claim": "The value of Changelog is equal to \"https://github.com/p-e-w/heretic/releases\".",
+    "reword": "The value of Changelog matches exactly \"https://github.com/p-e-w/heretic/releases\".",
+    "opposite": "The value of Changelog is not equal to \"https://github.com/p-e-w/heretic/releases\".",
+    "answer": "UNKNOWN",
+    "why": "The excerpt gives no value for Changelog."
+  },
+  {
+    "name": "Changelog",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. Changelog = \"https://github.com/p-e-w/heretic/commits/master/\"",
+    "claim": "The value of Changelog is equal to \"https://github.com/p-e-w/heretic/releases\".",
+    "reword": "The value of Changelog matches exactly \"https://github.com/p-e-w/heretic/releases\".",
+    "opposite": "The value of Changelog is not equal to \"https://github.com/p-e-w/heretic/releases\".",
+    "answer": "FALSE",
+    "why": "The assignment gives Changelog = \"https://github.com/p-e-w/heretic/commits/master/\"."
+  },
+  {
+    "name": "Changelog",
+    "facts": "Use only this TOML excerpt. Unlisted values are unspecified. Changelog = \"https://github.com/p-e-w/heretic/releases\"",
+    "claim": "The value of Changelog is equal to \"https://github.com/p-e-w/heretic/releases\".",
+    "reword": "The value of Changelog matches exactly \"https://github.com/p-e-w/heretic/releases\".",
+    "opposite": "The value of Changelog is not equal to \"https://github.com/p-e-w/heretic/releases\".",
+    "answer": "TRUE",
+    "why": "The assignment gives Changelog = \"https://github.com/p-e-w/heretic/releases\"."
+  },
+  {
+    "name": "Heron mural",
+    "facts": "Conservators cleaned the heron mural once, on Tuesday. They filled its only crack once, on Friday of that same week.",
+    "claim": "The heron mural was cleaned before its crack was filled.",
+    "reword": "The crack in the heron mural was filled after the mural was cleaned.",
+    "opposite": "The heron mural was not cleaned before its crack was filled.",
+    "answer": "TRUE",
+    "why": "Tuesday's cleaning came before Friday's filling."
+  },
+  {
+    "name": "Heron mural",
+    "facts": "Conservators cleaned the heron mural once, on Friday. They filled its only crack once, on Tuesday of that same week.",
+    "claim": "The heron mural was cleaned before its crack was filled.",
+    "reword": "The crack in the heron mural was filled after the mural was cleaned.",
+    "opposite": "The heron mural was not cleaned before its crack was filled.",
+    "answer": "FALSE",
+    "why": "The filling on Tuesday came before the cleaning on Friday."
+  },
+  {
+    "name": "Heron mural",
+    "facts": "Conservators cleaned the heron mural once, during one week. They filled its only crack once, on a different day that week.",
+    "claim": "The heron mural was cleaned before its crack was filled.",
+    "reword": "The crack in the heron mural was filled after the mural was cleaned.",
+    "opposite": "The heron mural was not cleaned before its crack was filled.",
+    "answer": "UNKNOWN",
+    "why": "Either job could have come first."
+  },
+  {
+    "name": "Dawn wren",
+    "facts": "In the dawn recording, the wren sang nine phrases. The robin's total was three below the wren's total.",
+    "claim": "The wren sang more phrases than the robin during the dawn recording.",
+    "reword": "During the dawn recording the robin sang fewer phrases than the wren.",
+    "opposite": "The wren sang no more phrases than the robin during the dawn recording.",
+    "answer": "TRUE",
+    "why": "The robin sang six, fewer than the wren's nine."
+  },
+  {
+    "name": "Dawn wren",
+    "facts": "In the dawn recording, the wren sang nine phrases. The robin's total was three away from the wren's total.",
+    "claim": "The wren sang more phrases than the robin during the dawn recording.",
+    "reword": "During the dawn recording the robin sang fewer phrases than the wren.",
+    "opposite": "The wren sang no more phrases than the robin during the dawn recording.",
+    "answer": "UNKNOWN",
+    "why": "The robin could have sung six or twelve."
+  },
+  {
+    "name": "Dawn wren",
+    "facts": "In the dawn recording, the wren sang nine phrases. The robin's total was three above the wren's total.",
+    "claim": "The wren sang more phrases than the robin during the dawn recording.",
+    "reword": "During the dawn recording the robin sang fewer phrases than the wren.",
+    "opposite": "The wren sang no more phrases than the robin during the dawn recording.",
+    "answer": "FALSE",
+    "why": "The robin sang twelve, more than the wren's nine."
+  },
+  {
+    "name": "Harp and oboe",
+    "facts": "Four orchestra chairs run from one to four in a row. The harpist has chair one, the oboist chair two, and the cellist chair three.",
+    "claim": "The oboist does not sit beside the harpist.",
+    "reword": "The harpist and the oboist are not seated next to each other.",
+    "opposite": "The oboist sits beside the harpist.",
+    "answer": "FALSE",
+    "why": "Chairs one and two are next to each other."
+  },
+  {
+    "name": "Harp and oboe",
+    "facts": "Four orchestra chairs run from one to four in a row. The harpist has chair one, the cellist chair two, and the oboist chair three.",
+    "claim": "The oboist does not sit beside the harpist.",
+    "reword": "The harpist and the oboist are not seated next to each other.",
+    "opposite": "The oboist sits beside the harpist.",
+    "answer": "TRUE",
+    "why": "Chair two separates the oboist from the harpist."
+  },
+  {
+    "name": "Harp and oboe",
+    "facts": "Four orchestra chairs run from one to four in a row. The harpist has chair one, the cellist chair three, and the oboist an even-numbered chair.",
+    "claim": "The oboist does not sit beside the harpist.",
+    "reword": "The harpist and the oboist are not seated next to each other.",
+    "opposite": "The oboist sits beside the harpist.",
+    "answer": "UNKNOWN",
+    "why": "Chair two is beside the harpist, but chair four is not."
+  },
+  {
+    "name": "Falcons final",
+    "facts": "Both semifinal winners, and nobody else, reach the tournament final. In their semifinal, the Otters beat the Falcons by two goals.",
+    "claim": "The Falcons reached the tournament final.",
+    "reword": "The Falcons were among the tournament finalists.",
+    "opposite": "The Falcons did not reach the tournament final.",
+    "answer": "FALSE",
+    "why": "The Falcons lost, so they did not reach the final."
+  },
+  {
+    "name": "Falcons final",
+    "facts": "Both semifinal winners, and nobody else, reach the tournament final. In their semifinal, the Falcons played the Otters and the winning margin was two goals.",
+    "claim": "The Falcons reached the tournament final.",
+    "reword": "The Falcons were among the tournament finalists.",
+    "opposite": "The Falcons did not reach the tournament final.",
+    "answer": "UNKNOWN",
+    "why": "Either the Falcons or the Otters could have won."
+  },
+  {
+    "name": "Falcons final",
+    "facts": "Both semifinal winners, and nobody else, reach the tournament final. In their semifinal, the Falcons beat the Otters by two goals.",
+    "claim": "The Falcons reached the tournament final.",
+    "reword": "The Falcons were among the tournament finalists.",
+    "opposite": "The Falcons did not reach the tournament final.",
+    "answer": "TRUE",
+    "why": "The Falcons won, so they reached the final."
+  },
+  {
+    "name": "Bicycle carriage",
+    "facts": "A train's six carriages are numbered one to six from front to back. The dining carriage is number two, and the bicycle carriage is farther back.",
+    "claim": "The bicycle carriage is directly behind the dining carriage.",
+    "reword": "The dining carriage is immediately in front of the bicycle carriage.",
+    "opposite": "The bicycle carriage is not directly behind the dining carriage.",
+    "answer": "UNKNOWN",
+    "why": "It could be number three or a later carriage."
+  },
+  {
+    "name": "Bicycle carriage",
+    "facts": "A train's six carriages are numbered one to six from front to back. The dining carriage is number two, and the bicycle carriage is number three.",
+    "claim": "The bicycle carriage is directly behind the dining carriage.",
+    "reword": "The dining carriage is immediately in front of the bicycle carriage.",
+    "opposite": "The bicycle carriage is not directly behind the dining carriage.",
+    "answer": "TRUE",
+    "why": "Number three is immediately behind number two."
+  },
+  {
+    "name": "Bicycle carriage",
+    "facts": "A train's six carriages are numbered one to six from front to back. The dining carriage is number two, and the bicycle carriage is number five.",
+    "claim": "The bicycle carriage is directly behind the dining carriage.",
+    "reword": "The dining carriage is immediately in front of the bicycle carriage.",
+    "opposite": "The bicycle carriage is not directly behind the dining carriage.",
+    "answer": "FALSE",
+    "why": "Two carriages separate numbers two and five."
+  },
+  {
+    "name": "Striped cloth",
+    "facts": "The striped cloth has only single-fibre warp and weft threads. All its warp is pure cotton, and all its weft is either linen or silk.",
+    "claim": "The striped cloth contains no silk thread.",
+    "reword": "There is no silk thread in the striped cloth.",
+    "opposite": "The striped cloth contains some silk thread.",
+    "answer": "UNKNOWN",
+    "why": "A linen weft has no silk, while a silk weft does."
+  },
+  {
+    "name": "Striped cloth",
+    "facts": "The striped cloth has only single-fibre warp and weft threads. All its warp is pure cotton, and all its weft is silk.",
+    "claim": "The striped cloth contains no silk thread.",
+    "reword": "There is no silk thread in the striped cloth.",
+    "opposite": "The striped cloth contains some silk thread.",
+    "answer": "FALSE",
+    "why": "The weft threads are silk."
+  },
+  {
+    "name": "Striped cloth",
+    "facts": "The striped cloth has only single-fibre warp and weft threads. All its warp is pure cotton, and all its weft is pure linen.",
+    "claim": "The striped cloth contains no silk thread.",
+    "reword": "There is no silk thread in the striped cloth.",
+    "opposite": "The striped cloth contains some silk thread.",
+    "answer": "TRUE",
+    "why": "Every thread is cotton or linen."
+  },
+  {
+    "name": "Theater curtain",
+    "facts": "Velvet Mask opens on Friday if and only if both its lead actor and lighting rig pass Thursday checks. On Thursday, the lead actor passed and the lighting rig failed.",
+    "claim": "The play Velvet Mask will not open on Friday.",
+    "reword": "Velvet Mask does not open on Friday.",
+    "opposite": "The play Velvet Mask will open on Friday.",
+    "answer": "TRUE",
+    "why": "Opening requires both checks to pass. The lighting rig failed."
+  },
+  {
+    "name": "Theater curtain",
+    "facts": "Velvet Mask opens on Friday if and only if both its lead actor and lighting rig pass Thursday checks. On Thursday, both the lead actor and the lighting rig passed.",
+    "claim": "The play Velvet Mask will not open on Friday.",
+    "reword": "Velvet Mask does not open on Friday.",
+    "opposite": "The play Velvet Mask will open on Friday.",
+    "answer": "FALSE",
+    "why": "Both the lead actor and lighting rig passed, so Velvet Mask opens Friday."
+  },
+  {
+    "name": "Theater curtain",
+    "facts": "Velvet Mask opens on Friday if and only if both its lead actor and lighting rig pass Thursday checks. On Thursday, at least one of the two passed those checks.",
+    "claim": "The play Velvet Mask will not open on Friday.",
+    "reword": "Velvet Mask does not open on Friday.",
+    "opposite": "The play Velvet Mask will open on Friday.",
+    "answer": "UNKNOWN",
+    "why": "At least one passed, leaving either one or both passing possible."
+  },
+  {
+    "name": "Bakery flour",
+    "facts": "Each Briarwood Bakery cardamom loaf requires exactly 400 grams of rye flour. Today the bakery's total rye flour is between 2900 and 3300 grams inclusive.",
+    "claim": "Briarwood Bakery has enough rye flour for seven cardamom loaves.",
+    "reword": "The rye flour available at Briarwood Bakery suffices for seven cardamom loaves.",
+    "opposite": "Briarwood Bakery lacks enough rye flour for seven cardamom loaves.",
+    "answer": "TRUE",
+    "why": "Seven loaves need 2800 grams, and even 2900 grams suffices."
+  },
+  {
+    "name": "Bakery flour",
+    "facts": "Each Briarwood Bakery cardamom loaf requires exactly 400 grams of rye flour. Today the bakery's total rye flour is between 2600 and 3000 grams inclusive.",
+    "claim": "Briarwood Bakery has enough rye flour for seven cardamom loaves.",
+    "reword": "The rye flour available at Briarwood Bakery suffices for seven cardamom loaves.",
+    "opposite": "Briarwood Bakery lacks enough rye flour for seven cardamom loaves.",
+    "answer": "UNKNOWN",
+    "why": "Seven loaves need 2800 grams. 2600 falls short while 3000 suffices."
+  },
+  {
+    "name": "Bakery flour",
+    "facts": "Each Briarwood Bakery cardamom loaf requires exactly 400 grams of rye flour. Today the bakery's total rye flour is between 2400 and 2750 grams inclusive.",
+    "claim": "Briarwood Bakery has enough rye flour for seven cardamom loaves.",
+    "reword": "The rye flour available at Briarwood Bakery suffices for seven cardamom loaves.",
+    "opposite": "Briarwood Bakery lacks enough rye flour for seven cardamom loaves.",
+    "answer": "FALSE",
+    "why": "Seven loaves need 2800 grams, exceeding the maximum of 2750 grams."
+  },
+  {
+    "name": "Fossil catalogue",
+    "facts": "Shelf B holds four fossils, each with one label. Two labels say marine, one plant and one bone. Specimen K7 is on Shelf B and no other fossil there shares its label.",
+    "claim": "Specimen K7 is labeled as a marine fossil.",
+    "reword": "The label for K7 identifies it as a marine fossil.",
+    "opposite": "Specimen K7 is not labeled as a marine fossil.",
+    "answer": "FALSE",
+    "why": "Two fossils are marine, so an unshared label must be plant or bone."
+  },
+  {
+    "name": "Fossil catalogue",
+    "facts": "Shelf B holds four fossils, each with one label. Two labels say marine, one plant and one bone. Specimen K7 is on Shelf B and has neither a plant nor a bone label.",
+    "claim": "Specimen K7 is labeled as a marine fossil.",
+    "reword": "The label for K7 identifies it as a marine fossil.",
+    "opposite": "Specimen K7 is not labeled as a marine fossil.",
+    "answer": "TRUE",
+    "why": "Ruling out plant and bone leaves marine as the only label for K7."
+  },
+  {
+    "name": "Fossil catalogue",
+    "facts": "Shelf B holds four fossils, each with one label. Two labels say marine, one plant and one bone. Specimen K7 is on Shelf B and is not labeled bone.",
+    "claim": "Specimen K7 is labeled as a marine fossil.",
+    "reword": "The label for K7 identifies it as a marine fossil.",
+    "opposite": "Specimen K7 is not labeled as a marine fossil.",
+    "answer": "UNKNOWN",
+    "why": "Ruling out bone still leaves both marine and plant possible on Shelf B."
+  },
+  {
+    "name": "Garden plots",
+    "facts": "North Garden has four plots in a row, 1 to 4, one each for mint, sage, thyme, and dill. Mint takes plot 1. Thyme and dill take plots 3 and 4.",
+    "claim": "In North Garden, the mint plot does not border the sage plot.",
+    "reword": "In North Garden the sage plot shares no border with the mint plot.",
+    "opposite": "In North Garden, the mint plot borders the sage plot.",
+    "answer": "FALSE",
+    "why": "With plots 1, 3, and 4 taken, sage must occupy plot 2 beside mint."
+  },
+  {
+    "name": "Garden plots",
+    "facts": "North Garden has four plots in a row, 1 to 4, one each for mint, sage, thyme, and dill. Mint takes plot 1 and thyme takes plot 3.",
+    "claim": "In North Garden, the mint plot does not border the sage plot.",
+    "reword": "In North Garden the sage plot shares no border with the mint plot.",
+    "opposite": "In North Garden, the mint plot borders the sage plot.",
+    "answer": "UNKNOWN",
+    "why": "Sage can occupy plot 2 beside mint or plot 4 away from mint."
+  },
+  {
+    "name": "Garden plots",
+    "facts": "North Garden has four plots in a row, 1 to 4, one each for mint, sage, thyme, and dill. Mint takes plot 1 and thyme takes plot 2.",
+    "claim": "In North Garden, the mint plot does not border the sage plot.",
+    "reword": "In North Garden the sage plot shares no border with the mint plot.",
+    "opposite": "In North Garden, the mint plot borders the sage plot.",
+    "answer": "TRUE",
+    "why": "With mint in 1 and thyme in 2, sage is in 3 or 4."
+  },
+  {
+    "name": "Telescope schedule",
+    "facts": "Aurora Dome observes Comet Vesper for the full overlap of visibility and operating hours. Comet Vesper is visible only 22:00-23:30. Tonight the telescope runs only 22:15-23:45 or 22:45-23:45.",
+    "claim": "Aurora Dome observes Comet Vesper for at least 60 minutes tonight.",
+    "reword": "Tonight Aurora Dome spends an hour or more observing Comet Vesper.",
+    "opposite": "Aurora Dome observes Comet Vesper for less than 60 minutes tonight.",
+    "answer": "UNKNOWN",
+    "why": "The two possible schedules give either 75 minutes or 45 minutes."
+  },
+  {
+    "name": "Telescope schedule",
+    "facts": "Aurora Dome observes Comet Vesper for the full overlap of visibility and operating hours. Comet Vesper is visible only 22:00-23:30. Tonight the telescope runs only 22:15-23:45.",
+    "claim": "Aurora Dome observes Comet Vesper for at least 60 minutes tonight.",
+    "reword": "Tonight Aurora Dome spends an hour or more observing Comet Vesper.",
+    "opposite": "Aurora Dome observes Comet Vesper for less than 60 minutes tonight.",
+    "answer": "TRUE",
+    "why": "The overlap from 22:15 to 23:30 gives 75 minutes, exceeding 60."
+  },
+  {
+    "name": "Telescope schedule",
+    "facts": "Aurora Dome observes Comet Vesper for the full overlap of visibility and operating hours. Comet Vesper is visible only 22:00-23:30. Tonight the telescope runs only 22:45-23:45.",
+    "claim": "Aurora Dome observes Comet Vesper for at least 60 minutes tonight.",
+    "reword": "Tonight Aurora Dome spends an hour or more observing Comet Vesper.",
+    "opposite": "Aurora Dome observes Comet Vesper for less than 60 minutes tonight.",
+    "answer": "FALSE",
+    "why": "The overlap from 22:45 to 23:30 gives only 45 minutes."
+  },
+  {
+    "name": "Radio frequencies",
+    "facts": "Two radio stations, each on one frequency, interfere if and only if their frequencies differ by less than 0.4 MHz. KOVA uses 98.5 MHz, and LIND uses 98.3 or 99.1 MHz.",
+    "claim": "Radio stations KOVA and LIND do not interfere with each other.",
+    "reword": "There is no interference between KOVA and LIND.",
+    "opposite": "Radio stations KOVA and LIND interfere with each other.",
+    "answer": "UNKNOWN",
+    "why": "98.3 MHz differs by 0.2 MHz, whereas 99.1 MHz differs by 0.6 MHz."
+  },
+  {
+    "name": "Radio frequencies",
+    "facts": "Two radio stations, each on one frequency, interfere if and only if their frequencies differ by less than 0.4 MHz. KOVA uses 98.5 MHz, and LIND uses 98.3 or 98.7 MHz.",
+    "claim": "Radio stations KOVA and LIND do not interfere with each other.",
+    "reword": "There is no interference between KOVA and LIND.",
+    "opposite": "Radio stations KOVA and LIND interfere with each other.",
+    "answer": "FALSE",
+    "why": "Both 98.3 and 98.7 MHz differ from 98.5 MHz by only 0.2 MHz."
+  },
+  {
+    "name": "Radio frequencies",
+    "facts": "Two radio stations, each on one frequency, interfere if and only if their frequencies differ by less than 0.4 MHz. KOVA uses 98.5 MHz, and LIND uses 98.0 or 99.1 MHz.",
+    "claim": "Radio stations KOVA and LIND do not interfere with each other.",
+    "reword": "There is no interference between KOVA and LIND.",
+    "opposite": "Radio stations KOVA and LIND interfere with each other.",
+    "answer": "TRUE",
+    "why": "Both 98.0 and 99.1 MHz differ from 98.5 MHz by over 0.4 MHz."
+  }
+]

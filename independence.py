@@ -196,3 +196,36 @@ class Either(Scorer):
         total = n // 3
         text = f"{got}/{total} triples, {checked} also passed both records separately"
         return Score(value=checked / total, rich_display=text, md_display=text)
+
+
+class OppositeOptions(BaseModel):
+    pack: str = "research/opposite/claims.json"
+    system: str = protocol.SYSTEM
+
+
+class Opposite(Scorer):
+    """Reward correct answers under three wordings. Consistency alone gets no point."""
+
+    settings: OppositeOptions
+
+    @property
+    def score_name(self):
+        return "Correct on claim, rewording and opposite"
+
+    def init(self, ctx):
+        import json
+
+        path = Path(__file__).parent / self.settings.pack
+        self.items = json.loads(path.read_text(encoding="utf-8"))
+        self.questions = [
+            Prompt(system=self.settings.system, user=q)
+            for q in protocol.opposite_prompts(self.items)
+        ]
+        if any(x.get("answer") not in protocol.LABELS for x in self.items):
+            raise ValueError("This scorer requires a known answer for every record.")
+
+    def get_score(self, ctx):
+        passed = protocol.opposite_passes(self.items, ctx.get_responses(self.questions))
+        total = len(self.items)
+        text = f"{len(passed)}/{total} records correct in all three wordings"
+        return Score(value=len(passed) / total, rich_display=text, md_display=text)

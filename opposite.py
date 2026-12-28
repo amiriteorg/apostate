@@ -8,6 +8,7 @@ from pathlib import Path
 
 import authority
 import checkpoints
+import model_io
 import protocol
 import rerank
 from protocol import LABELS, ROOT, SYSTEM, opposite_checks, opposite_prompts
@@ -177,6 +178,20 @@ def audit(data, host):
     return score(items, data["replies"])
 
 
+def same_labels(items, replies):
+    """Exploratory. Same three questions and labels, different first-answer correctness."""
+    groups = {}
+    for i, x in enumerate(items):
+        words = tuple(x[k] for k in ("claim", "reword", "opposite"))
+        labels = tuple(map(protocol.parse, replies[3 * i : 3 * i + 3]))
+        if "INVALID" in labels:
+            continue
+        key = (words, labels)
+        groups.setdefault(key, {"right": [], "wrong": []})
+        groups[key]["right" if x["answer"] == labels[0] else "wrong"].append(i + 1)
+    return [g for g in groups.values() if g["right"] and g["wrong"]]
+
+
 def report(runs):
     hosts = {host: audit(data, host) for host, data in runs.items()}
     pair = [hosts[h] for h in ("cpu", "gpu")]
@@ -200,6 +215,9 @@ def report(runs):
         "shared": shared,
         "prediction": prediction,
         "prefer": prefer,
+        "same_labels": {
+            h: same_labels(pack(), run["replies"]) for h, run in runs.items()
+        },
     }
 
 
@@ -207,11 +225,65 @@ def published():
     return {h: read(HERE / f"{h}.json") for h in HOSTS}
 
 
+def private_run(args):
+    """The check never needs the key. Optional keys are used only for scoring."""
+    from opposite_reader import page
+    from workbench import save
+
+    items = read(args.pack) if args.pack else pack()
+    if args.only is not None:
+        if not isinstance(items, list) or not 1 <= args.only <= len(items):
+            raise ValueError("Choose a record number in this pack.")
+        items = [items[args.only - 1]]
+    qs = opposite_prompts(items)
+    keyed = any("answer" in x for x in items)
+    if keyed and any(x.get("answer") not in LABELS for x in items):
+        raise ValueError("Provide valid keys for all records or omit them all.")
+    responses = model_io.collect(args, qs)
+    if responses is None:
+        return
+    name, texts, settings = responses
+    checks = results(items, texts)
+    output = {
+        "format": "apostate-opposite-custom/1",
+        "model": name,
+        "settings": settings,
+        "system": SYSTEM,
+        "pack": fingerprint(items),
+        "questions": fingerprint(qs),
+        "replies": texts,
+        "checks": checks,
+    }
+    if keyed:
+        output["scores"] = score(items, texts)
+    save(args.out, output)
+    if args.html:
+        with args.html.open("x", encoding="utf-8") as f:
+            f.write(page(items, {"local": (name, texts)}))
+    for k in CHECKS:
+        print(
+            k,
+            sum(r[k] == "conflict" for r in checks),
+            "conflicts,",
+            sum(r[k] in ("invalid", "unavailable") for r in checks),
+            "unscorable out of",
+            len(items),
+        )
+    if keyed:
+        print(len(output["scores"]["all_three"]), "correct in all three wordings")
+    else:
+        print("No key supplied. Agreement cannot establish correctness.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("verify")
     sub.add_parser("report")
+    for cmd in model_io.commands(sub):
+        cmd.add_argument(
+            "--only", type=int, help="Use one record by its number, starting at 1."
+        )
     job = sub.add_parser("run")
     job.add_argument("host", choices=HOSTS)
     job.add_argument("model", type=Path)
@@ -221,7 +293,11 @@ def main():
     review.add_argument("host", choices=HOSTS)
     review.add_argument("--file", type=Path)
     args = parser.parse_args()
-    if args.action == "audit":
+    if args.action in ("local", "batch"):
+        if args.tokens < 1:
+            parser.error("Choose a positive output limit.")
+        private_run(args)
+    elif args.action == "audit":
         result = audit(read(args.file or HERE / f"{args.host}.json"), args.host)
         print(json.dumps(result, indent=2))
     elif args.action == "report":
@@ -245,4 +321,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, OSError) as exc:
+        raise SystemExit(str(exc)) from exc

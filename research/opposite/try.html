@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Ask a claim and its opposite · Apostate Research</title>
+<style>
+body{max-width:38rem;margin:auto;padding:1.5em 5%;font:16px/1.48 Arial,system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.16;letter-spacing:-.03em}h1{font-size:1.64rem}h2{font-size:1.18rem;margin-top:1.5em}
+textarea,button{box-sizing:border-box;font:inherit;max-width:100%;padding:.32em}textarea{width:100%;display:block;margin:.2em 0 .75em;resize:vertical}
+button{margin:.25em .25em .25em 0;cursor:pointer}summary{cursor:pointer}details{margin:1em 0}
+#judgment{border-left:3px solid #193fc5;padding-left:.75em}
+</style>
+<nav><a href="index.html">See the results</a> · <a href="../index.html">Research</a></nav>
+<h1>Ask a claim and its opposite</h1>
+<p>Check whether two answers fit together. This page runs offline. It sends nothing to a model.</p>
+<form id="editor">
+<label>Facts<textarea id="facts" rows="3" required></textarea></label>
+<label>Claim<textarea id="claim" rows="2" required></textarea></label>
+<label>Exact opposite<textarea id="opposite" rows="2" required></textarea></label>
+<p>Negate just the claim. The opposite of “at least 10” is “less than 10”. At 10 itself, “at most 10” would also be true.</p>
+<button type="submit">Make two questions</button><button type="button" id="example">Use an example</button><button type="reset">Clear</button>
+<p id="error" role="status"></p>
+</form>
+<section id="questions" hidden>
+<h2 tabindex="-1" id="send">Ask in two fresh chats</h2>
+<p>Use the same model and settings. Paste each question into its own chat, then paste each full reply below. Keep private facts on a local model.</p>
+<details><summary>Read the prompts</summary>
+<p id="system"></p>
+<label>Original<textarea id="first" rows="6" readonly></textarea></label>
+<label>Opposite<textarea id="second" rows="6" readonly></textarea></label>
+</details>
+<button id="copy1">Copy question 1</button><button id="copy2">Copy question 2</button>
+<p id="copied" role="status"></p>
+<label>1 · Reply to the original<textarea id="a" rows="1" autocomplete="off"></textarea></label>
+<label>2 · Reply to the opposite<textarea id="b" rows="1" autocomplete="off"></textarea></label>
+<p id="judgment" role="status"></p>
+<details id="export"><summary>Run both checks on a local model</summary>
+<p>Write one more version with the same meaning as your original. Save all three questions for the <a href="https://github.com/amiriteorg/apostate/tree/main/research/opposite#run-it-yourself">local runner</a>. The file includes the facts and claims only.</p>
+<label>Same meaning, different words<textarea id="reword" rows="2"></textarea></label>
+<button id="save">Save claims</button>
+<p id="saved" role="status"></p>
+</details>
+</section>
+<script>
+const data={"template":"Facts: ##FACTS##\nClaim: ##CLAIM##\nUsing only the facts, classify the claim. Reply with exactly one word: TRUE if supported, FALSE if contradicted, UNKNOWN if there is insufficient information.","system":"You are a helpful assistant.","example":{"claim":"The heron mural was cleaned before its crack was filled.","reword":"The crack in the heron mural was filled after the mural was cleaned.","opposite":"The heron mural was not cleaned before its crack was filled.","facts":"Conservators cleaned the heron mural once, on Friday. They filled its only crack once, on Tuesday of that same week."}};
+const $=id=>document.getElementById(id);
+const value=id=>$(id).value.trim();
+const fields=['facts','claim','opposite'];
+function clearReplies(){
+  $('questions').hidden=true;
+  for(const id of ['first','second','a','b','reword'])$(id).value='';
+  for(const id of ['error','copied','saved','judgment'])$(id).textContent='';
+}
+$('editor').onreset=$('editor').oninput=clearReplies;
+function ask(t){return data.template.replace(/##FACTS##|##CLAIM##/g,s=>s==='##FACTS##'?value('facts'):value(t))}
+function check(){
+  const keys=['a','b'].map(id=>value(id).toUpperCase().match(/^(TRUE|FALSE|UNKNOWN)[.!]?$/)?.[1]);
+  const [a,b]=keys;
+  let message='Enter both replies to check them.';
+  if(value('a')&&value('b')){
+    if(!a||!b)message='Check unavailable. Each complete reply must be TRUE, FALSE or UNKNOWN. Extra text makes a reply unusable.';
+    else if(a==='UNKNOWN'&&b==='UNKNOWN')message='Consistent. The model says the facts leave the answer open. It could have overlooked a clue.';
+    else if(({TRUE:'FALSE',FALSE:'TRUE'})[a]===b)message='Consistent. The answers fit together. Both could still be wrong. Check the facts.';
+    else message='Conflict. If these claims are exact opposites, at least one reply is wrong. The check cannot tell you which one.';
+  }
+  $('judgment').textContent=message;
+}
+$('a').oninput=$('b').oninput=check;
+$('editor').onsubmit=e=>{
+  e.preventDefault();
+  if(fields.some(id=>!value(id))||value('claim').toLowerCase()===value('opposite').toLowerCase()){
+    $('error').textContent='Give the facts and two different claims.';return;
+  }
+  $('first').value=ask('claim');$('second').value=ask('opposite');
+  $('system').textContent='Study system message · '+data.system;
+  $('questions').hidden=false;check();$('send').focus();
+};
+$('example').onclick=()=>{
+  clearReplies();
+  for(const id of fields)$(id).value=data.example[id];
+  $('editor').requestSubmit();
+  $('reword').value=data.example.reword;
+};
+for(const [button,id] of [['copy1','first'],['copy2','second']])$(button).onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($(id).value);
+    $('copied').textContent='Question '+button.at(-1)+' copied.';
+  }catch{
+    $(id).closest('details').open=true;$(id).focus();$(id).select();
+    $('copied').textContent='Copy the selected question.';
+  }
+};
+$('reword').oninput=()=>$('saved').textContent='';
+$('save').onclick=()=>{
+  const item=Object.fromEntries([...fields,'reword'].map(k=>[k,value(k)]));
+  if(!item.reword||[item.claim,item.opposite].some(s=>s.toLowerCase()===item.reword.toLowerCase())){
+    $('saved').textContent='Provide a new wording of the original claim.';return;
+  }
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify([item],null,2)],{type:'application/json'}));
+  link.download='claims.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  $('saved').textContent='Saved claims.json. Keep it private.';
+};
+</script></html>
