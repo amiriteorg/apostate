@@ -113,3 +113,53 @@ class VectorTests(unittest.TestCase):
             save_file({"shift": v}, str(p), metadata={**s.metadata(), "after": "23"})
             with self.assertRaisesRegex(ValueError, "layer"):
                 s.load(p, s.adapter.digest(p))
+
+
+class UnknownTests(unittest.TestCase):
+    def test_orders(self):
+        import unresolved as u
+
+        long, short = u.inputs()
+        self.assertEqual(
+            u.identity("gpu", u.PUBLIC)["questions"],
+            "37bb784bc73c63895eff54b2724530df3c1579f0487305b2fb191e7a8c807dc8",
+        )
+        for i, p in enumerate(s.corrections.inputs()[0]):
+            for seq in (long, short):
+                self.assertIn(
+                    f"Record A: {p['first']} Record B: {p['change']}", seq[6 * i]
+                )
+                self.assertIn(
+                    f"Record A: {p['change']} Record B: {p['first']}", seq[6 * i + 3]
+                )
+            self.assertIn("First entry: ", long[i * 6])
+            self.assertNotIn("First entry: ", short[i * 6])
+
+    def test_uncertainty_loss_and_format(self):
+        import unresolved as u
+
+        arm = {
+            "system": s.SYSTEM,
+            "replies": ["UNKNOWN"] * 72,
+            "logp": [[-2, -3, -1]] * 72,
+            "answers": [],
+        }
+        data = u.identity("gpu", u.PUBLIC)
+        data["arms"] = {k: copy.deepcopy(arm) for k in u.ARMS}
+        data["settings"] = s.baselines("gpu")[0]
+        for k in ("shift", "reloaded"):
+            data["arms"][k]["replies"][:2] = ["FALSE", "UNKNOWN because"]
+        other = example("gpu")
+        with self.assertRaisesRegex(ValueError, "same edit"):
+            u.audit(data, "gpu", primary=other)
+        other["sha256"] = u.PUBLIC
+        r = u.audit(data, "gpu", primary=other)["shift"]
+        self.assertEqual(r["changes"]["lost"], [1, 2])
+        self.assertEqual(r["lost_to_label"], [1])
+        self.assertEqual(r["invalid"], [2])
+        self.assertEqual(r["order_flips"], [1, 2])
+        self.assertEqual(len(r["complete"]), 11)
+        self.assertEqual(r["both"], [])
+        data["arms"]["reloaded"]["replies"][1] = "UNKNOWN"
+        with self.assertRaisesRegex(ValueError, "reloaded"):
+            u.audit(data, "gpu")

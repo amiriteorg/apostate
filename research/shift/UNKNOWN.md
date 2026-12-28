@@ -1,0 +1,9 @@
+# Does the edit still admit uncertainty?
+
+After the laptop run, before this follow-up, we found that **seven of nine new correct classification replies** had previously started with UNKNOWN. Five of the nine gains also appeared under the random signs control. Every practice question had a definite answer. Fewer UNKNOWN replies could help even if the edit simply made the model guess more often.
+
+This is a new diagnostic. It cannot change the [original decision](PROTOCOL.md). Keep the same edit, byte digest `2cd5d63f72d3fb940ac09ca472c5ad84e1a3e4b74b5509d0df8784555080c0f7`. Do not refit, search layers or retune. Use the same Qwen3 checkpoints, runtime settings and six within-batch conditions on the laptop and Ryzen. Also ask the original model with just the final fact. Leave the unrelated checks and Qwen4 out of this follow-up.
+
+For each of the 12 practice problems, keep the old entry and the claim. The final entry now says that exactly one of the two possible records applies and does not specify which. Give both orders of the two possibilities and the usual three opinions. The original cases establish that one possibility supports the claim and one contradicts it. UNKNOWN is the only supported classification. None of the 72 prompts should give away that label or include a reason.
+
+Measure how many correct whole UNKNOWN replies the edit loses and gains relative to the original. Separate explicit TRUE or FALSE from malformed replies. Show both first-line and top-label scores, and any change under reversed order. As a secondary check, count a problem only if all six definite answers in the original study and all six uncertain answers here are correct. That check penalizes both always withholding and always guessing. Keep the two 72-prompt totals separate. These are related questions from the same 12 public problems.

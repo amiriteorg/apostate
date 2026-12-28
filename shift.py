@@ -346,24 +346,12 @@ def infer(model, tok, layer, file, digest, vector, questions, checks):
     return arms
 
 
-def run(host, source, out, replay=None, digest=None, resume=False):
-    if host == "mac":
-        if replay or digest or resume:
-            raise ValueError("Mac uses only the unedited prompt controls.")
-        return mac_run(source, out)
-    if out.resolve().is_relative_to(source.resolve()) or (out / "run.json").exists():
-        raise ValueError("Use a new folder outside the checkpoint.")
-    if resume and (replay or digest):
-        raise ValueError("Resume uses the shift already in the output folder.")
-    if not resume and (bool(replay) != bool(digest) or (host == "cpu" and not replay)):
-        raise ValueError("Replay needs --edit and --sha256. Fit on the laptop first.")
+def setup(host, source, out, data, resume):
     os.environ.update(OFFLINE)
     import torch
     import transformers
-    from safetensors.torch import save_file
 
-    data = identity(host)
-    settings, saved = baselines(host)
+    settings, _ = baselines(host)
     cfg = Compute("cuda" if host == "gpu" else "cpu", "bfloat16", 24, 8)
     if (
         settings["torch"] != str(torch.__version__)
@@ -399,6 +387,25 @@ def run(host, source, out, replay=None, digest=None, resume=False):
     }
     if data["settings"] != settings:
         raise ValueError("Unexpected settings.")
+    return model, tok, layer, cfg, start
+
+
+def run(host, source, out, replay=None, digest=None, resume=False):
+    if host == "mac":
+        if replay or digest or resume:
+            raise ValueError("Mac uses only the unedited prompt controls.")
+        return mac_run(source, out)
+    if out.resolve().is_relative_to(source.resolve()) or (out / "run.json").exists():
+        raise ValueError("Use a new folder outside the checkpoint.")
+    if resume and (replay or digest):
+        raise ValueError("Resume uses the shift already in the output folder.")
+    if not resume and (bool(replay) != bool(digest) or (host == "cpu" and not replay)):
+        raise ValueError("Replay needs --edit and --sha256. Fit on the laptop first.")
+    from safetensors.torch import save_file
+
+    data = identity(host)
+    _, saved = baselines(host)
+    model, tok, layer, cfg, start = setup(host, source, out, data, resume)
     file = out / FILE
     if resume:
         info = read(out / "study.json")
