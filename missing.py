@@ -123,7 +123,8 @@ def prepare(data):
     return Study(topics, claims, docs, gold, hits, pairs)
 
 
-def rankings(data, study, run, name):
+def pair_scores(data, study, run, name):
+    """Validate a local reranker run before reusing its per-passage scores."""
     key, device = MODELS[name]
     expected = r.judge_id(data, key, study.questions)
     settings = run["settings"]
@@ -135,10 +136,14 @@ def rankings(data, study, run, name):
     ):
         raise ValueError(f"{name} has different inputs, checkpoint or settings.")
     r.check_matrix(run["scores"], len(study.pairs), 3)
-    scores = {
+    return {
         pair: r.logprob(row)
         for pair, row in zip(study.pairs, run["scores"], strict=True)
     }
+
+
+def rankings(data, study, run, name):
+    scores = pair_scores(data, study, run, name)
     return {
         state: [
             {j: scores[i // 2, j][i % 2] for j in ids} for i, ids in enumerate(rows)

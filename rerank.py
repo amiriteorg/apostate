@@ -204,6 +204,10 @@ def questions(claims, docs, pairs):
 
 def model_questions(data):
     """Reconstruct the text-only inputs on each machine from the search report."""
+    if data.get("format") == "apostate-archive/1":
+        from archive import prepare
+
+        return prepare(data).questions
     if data.get("format") == "apostate-missing/1":
         from missing import prepare
 
