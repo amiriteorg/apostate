@@ -25,6 +25,16 @@ a{color:#193fc5}h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.18em;
 <p>On <a href="../corrections/index.html#n=66">12 practice problems</a> the same 4B edit failed on the laptop and CPU. Both machines did better with just the final fact. We supplied that fact ourselves.</p>
 <p>Then we gave the model <a href="../authority/index.html#n=11">two versions of the same Heretic setting</a> and named the one to use. Picking the requested line in code improved the 4B score on both machines. It still said <a href="../authority/index.html#n=73&amp;method=selected_plain">256 is less than 200</a>. The next test should separate choosing a source from reasoning about its contents.</p>
 <p><strong>We need independent writers and reviewers.</strong> <a href="../corrections/write.html">Write a problem</a> that changes the correct answer with one fact. Have someone else judge both records without your answers. <a href="https://github.com/amiriteorg/apostate/tree/main/research/corrections#independent-review">How to prepare a blind review</a>. Keep proposed test records private until the run. The public practice problems are for learning.</p>
+<h2 id="speed">Keep experiments moving</h2>
+<p>Write one sentence before running a model. What decision would a different answer change? For example, “I’ll keep the simpler prompt unless the edit fixes more problems on both machines and loses no correct answers.”</p>
+<ul>
+<li><strong>On each edit,</strong> run <code>python lab.py</code> from the repository root. It tests the code and checks the published readers and datasets against saved replies. No model or network needed. Run <code>python build.py</code> if a reader should change, then review the diff.</li>
+<li><strong>On the laptop,</strong> run the <a href="https://github.com/amiriteorg/apostate/tree/main/research/diagnosis#run-locally">24-question check</a> when changing inference. Keep related batches in one job. On the 5070 Ti, loading and the first batch took 7.1 seconds. All ten remaining batches together took 9.8 seconds. These timings start after weight verification.</li>
+<li><strong>On Linux,</strong> test and score while the GPU runs. Repeat a result you might publish with the same model and questions. Compare the individual answers. <a href="../diagnosis/index.html#n=113">See the one reply that changed.</a></li>
+<li><strong>On the Mac,</strong> reserve a quiet window for the larger model. One <a href="https://github.com/amiriteorg/apostate/tree/main/research/authority#a-separate-run-with-only-24-prompts">24-question Qwen4 run</a> used 29.45 GiB of MLX memory and took 48 seconds after verification. Record the wait separately. Skip the run if the result cannot change a decision.</li>
+</ul>
+<p>Before publishing, freeze the inputs, check the full set, run the browser and Heretic tests, and have someone else try to disprove the result. Keep a log of waits, failed attempts, and which questions changed. <a href="https://github.com/amiriteorg/apostate/tree/main/research/diagnosis#recovery-checks">See what happened when a job stopped.</a></p>
+
 <h2>One experiment for the next 90 days</h2>
 <p><strong>Can a removable edit help a model resist a wrong suggestion while still accepting a real correction?</strong> A model that simply disagrees with everyone must fail.</p>
 <ol>

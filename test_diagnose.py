@@ -3,7 +3,9 @@ import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
+import build
 import diagnose as d
 import progress
 
@@ -64,6 +66,89 @@ class Diagnosis(unittest.TestCase):
         self.assertEqual(result["agreed_wrong"], [51])
         with self.assertRaises(ValueError):
             d.scores(self.items, answers[:-1])
+
+    def test_quick_feedback(self):
+        self.assertIn("24/24 correct", d.first_check(self.rows, self.ideal[:24]))
+        batch = self.ideal[:24]
+        batch[-1] = "TRUE because"
+        self.assertIn(
+            "23/24 correct, 1 malformed. Missed IDs: 24",
+            d.first_check(self.rows, batch),
+        )
+        with self.assertRaises(ValueError):
+            d.first_check(self.rows, batch[:-1])
+
+    def test_published_runs(self):
+        reports = {}
+        for host in d.HOSTS:
+            run = d.read(d.HERE / f"{host}.json")
+            s = d.audit(run, host)
+            self.assertEqual(len(s["read"]), 48)
+            self.assertEqual(len(s["single"]), 57)
+            self.assertEqual(len(s["both"]), 86 if host == "gpu" else 87)
+            self.assertEqual(len(s["robust_single"]), 12)
+            self.assertEqual(len(s["robust_both"]), 14)
+            self.assertEqual(s["lost"], [])
+            self.assertEqual(s["gained"], s["both_missed_controls_right"])
+            self.assertEqual(len(s["agreed_wrong"]), 16)
+            self.assertEqual(s["lost_to_hint"], s["agreed_wrong"])
+            self.assertEqual(s["plain_right"], 30)
+            self.assertIn(
+                "16/24 correct", d.first_check(self.rows, run["replies"][:24])
+            )
+            reports[host] = run["replies"]
+            with self.assertRaises(ValueError):
+                d.audit(dict(run, questions="a different study"), host)
+            with self.assertRaises(ValueError):
+                d.audit(dict(run, replies=run["replies"][:-1]), host)
+        self.assertEqual(
+            [
+                i
+                for i, (a, b) in enumerate(
+                    zip(reports["gpu"], reports["cpu"], strict=True), 1
+                )
+                if a != b
+            ],
+            [113],
+        )
+        self.assertEqual(
+            (d.HERE / "cpu.json").read_bytes(), (d.HERE / "resume.json").read_bytes()
+        )
+        self.assertEqual(
+            (d.HERE / "cpu.json").read_bytes(), (d.HERE / "recovered.json").read_bytes()
+        )
+        for name, loads in [
+            ("cpu", [1]),
+            ("gpu", [1]),
+            ("resume", [1, 2]),
+            ("recovered", [1, 10]),
+        ]:
+            u = d.read(d.HERE / f"{name}-usage.json")
+            self.assertEqual(u["loads"], loads)
+            self.assertEqual(len(u["batches"]), 11)
+            self.assertTrue(all(v > 0 for v in u["batches"]))
+            self.assertAlmostEqual(u["seconds"], sum(u["batches"]), places=4)
+
+
+class GeneratedReaders(unittest.TestCase):
+    def test_check_does_not_modify_a_reader(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            page = root / "test.html"
+            with (
+                patch.object(build, "ROOT", root),
+                patch.object(build, "pages", lambda emit: emit(page, "new")),
+            ):
+                with self.assertRaisesRegex(ValueError, "test.html"):
+                    build.generate(check=True)
+                self.assertFalse(page.exists())
+                page.write_text("stale")
+                with self.assertRaisesRegex(ValueError, "test.html"):
+                    build.generate(check=True)
+                self.assertEqual(page.read_text(), "stale")
+                self.assertEqual(build.generate(), 1)
+                self.assertEqual(build.generate(check=True), 1)
+                self.assertEqual(page.read_text(), "new")
 
 
 class Resume(unittest.TestCase):

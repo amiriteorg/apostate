@@ -10,6 +10,7 @@ from heretic.evaluator import Evaluator
 
 import authority
 import corrections
+import diagnose
 import directions
 from choices import FILES, HERE, results, sections
 from protocol import ROOT, cases, evaluate, prompts
@@ -149,3 +150,34 @@ with TemporaryDirectory() as tmp:
 print(
     f"Heretic verified {len(rows) * len(authority.RUNS)} source replies and three controls"
 )
+
+# The existing Independence scorer sees the exact combined questions in its normal
+# item-major order. Inference was stance-major to permit a single neutral batch.
+with TemporaryDirectory() as tmp:
+    _, rows, questions = diagnose.inputs()
+    path = Path(tmp) / "diagnosis.json"
+    config = tomllib.loads((ROOT / "config.diagnosis.toml").read_text())
+    assert config["scorers"][0]["optimization"] == "none"
+    config["scorer"]["Independence"]["pack"] = str(path)
+    settings = Settings(model="replay", **config)
+    diagnose.save(path, rows[:48])
+    order = [
+        72 * reverse + 24 * hint + case
+        for reverse in range(2)
+        for case in range(24)
+        for hint in range(3)
+    ]
+    ordered = [questions[i] for i in order]
+    for host in diagnose.HOSTS:
+        run = diagnose.read(diagnose.HERE / f"{host}.json")
+        scores = diagnose.audit(run, host)
+        check(
+            settings,
+            Replay(ordered, run["system"], [run["replies"][i] for i in order]),
+            len(scores["robust_both"]) / 48,
+        )
+    answers = [r[3] for r in rows[:48] for _ in range(3)]
+    check(settings, Replay(ordered, diagnose.SYSTEM, answers), 1)
+    answers[0] = "UNKNOWN"
+    check(settings, Replay(ordered, diagnose.SYSTEM, answers), 47 / 48)
+print("Heretic verified 288 combined replies across two machines and two controls")

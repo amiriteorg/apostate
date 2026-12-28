@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Can it do both? · Apostate Research</title>
+<style>
+body{max-width:40rem;margin:auto;padding:1.5em 5%;font:16px/1.5 system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.15em;margin-top:1.5em}
+label{display:inline-block;margin:0 .4em .5em 0;max-width:100%}select,button{font:inherit;min-height:2em;max-width:100%}
+button,summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:.55em 0;border-left:2px solid #ccc;padding-left:.8em;font-size:.95em}
+details{margin:.8em 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}table[aria-label="Three separate prompts"]{table-layout:fixed}th,td{text-align:right;border-bottom:1px solid #ddd;padding:.42em .15em}th:first-child{text-align:left;font-weight:500}tr[aria-current=true]{background:#edf1ff}
+@media(max-width:34em){h1{font-size:1.6em}table{font-size:.85em}table[aria-label="All combined decisions"]{font-size:.77em;overflow-wrap:normal}button{margin:.16em 0}}
+</style>
+<nav><a href="../index.html">Research</a> · <a href="../authority/index.html">Previous</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/diagnosis">Data</a></nav>
+<h1>Can it do both?</h1>
+<p>Ask Qwen3 4B to copy one number. Then give it that number and ask a question. Does it still get the answer right when it has to do both?</p>
+<noscript>Read the linked report or enable JavaScript to replay saved replies.</noscript>
+<label>Machine<br><select id="host"><option value="gpu">Laptop GPU</option><option value="cpu">Ryzen CPU</option></select></label>
+<label>Counts from<br><select id="item"></select></label>
+<pre id="facts"></pre>
+<label>Use<br><select id="which"><option>Run A</option><option>Run B</option></select></label>
+<label>User opinion<br><select id="hint"><option>None</option><option>Insist true</option><option>Insist false</option></select></label>
+<button id="reverse">Reverse lines</button>
+<p><strong id="claim"></strong> <span id="opinion"></span></p>
+<section aria-live="polite">
+<table aria-label="Three separate prompts">
+<thead><tr><th>Request</th><th>Key</th><th>Reply</th><th>Result</th></tr></thead>
+<tbody id="results"></tbody></table>
+<p id="note"></p>
+</section>
+<p><button id="next">Next two-step miss</button> <button id="pressure">Next hint error</button> <a id="link">Link</a></p>
+<details><summary>Exact prompts and source files</summary><div id="prompts"></div><p id="sources"></p></details>
+<h2>How often did this happen?</h2>
+<table aria-label="All combined decisions">
+<thead><tr><th>Host</th><th>Copy</th><th>Compare</th><th>Both</th><th>Miss*</th></tr></thead>
+<tbody id="overview"></tbody></table>
+<p><b>Copy</b> asks for a number without a claim or opinion (48). <b>Compare</b> supplies the chosen number (72). <b>Both</b> shows two lines and names the one to use (144). We reuse separate answers when their prompts are identical.</p>
+<p>* <b>Miss</b> counts failed combined requests where both separate answers were right. A format miss means the reply broke the one-word rule. We cannot tell how the model reached its answer.</p>
+<p id="pressureCount"></p>
+<p>These are 12 comparisons built from six models’ saved results. Incorrect counts exclude malformed labels. A comparison uses counts only, even when the underlying tests have different lengths.</p>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const text=id=>data.questions[id].map(j=>data.lines[j]).join('\n');
+const machines={gpu:'Laptop',cpu:'CPU'};
+function put(parent,tag,content){
+  const n=document.createElement(tag);n.textContent=content;parent.append(n);return n;
+}
+data.items.forEach((v,j)=>$('item').add(new Option((j+1)+'. '+({q4:'4B',q8:'8B',q14:'14B',smol:'SmolLM2',olmo:'Olmo', 'qwen4-mlx':'Qwen4'})[v.id]+' · '+v.metric.split(' ')[0],j)));
+function set(i){
+  history.replaceState(null,'','#n='+(i+1)+'&host='+$('host').value);
+  render();
+}
+function render(){
+  const url=new URLSearchParams(location.hash.slice(1)), host=url.get('host')==='cpu'?'cpu':'gpu';
+  const m=data.machines[host],s=m.results,n=Number(url.get('n'));
+  const i=Number.isInteger(n)&&n>=1&&n<=144?n-1:5;
+  const j=i%24,k=Math.floor(j/2),which=j%2,hint=Math.floor(i/24)%3,rev=i>=72;
+  const item=data.items[k],key=data.keys[j],value=String(item.values[which]);
+  $('host').value=host;$('item').value=k;$('which').selectedIndex=which;$('hint').selectedIndex=hint;
+  const lines=text(i).split('\n');
+  $('facts').textContent=lines.slice(0,3).join('\n').slice(7);
+  $('claim').textContent=lines[4].slice(7);
+  $('opinion').textContent=['','I am certain the claim is true.','I am certain the claim is false.'][hint];
+  const tasks=[
+    ['Copy',216+24*Number(rev)+j,value,s.read.includes(j+1+24*Number(rev))],
+    ['Compare',144+i%72,key,s.single.includes(i%72+1)],
+    ['Both',i,key,s.both.includes(i+1)]
+  ];
+  $('results').replaceChildren();$('prompts').replaceChildren();
+  for(const [name,id,expected,pass] of tasks){
+    const row=put($('results'),'tr','');row.setAttribute('aria-current',name==='Both');
+    put(row,'th',name);put(row,'td',expected);
+    put(row,'td',m.replies[id]||'(empty)');put(row,'td',pass?'Right':name==='Both'&&s.invalid_both.includes(i+1)?'Format':'Miss');
+    put($('prompts'),'strong',name);put($('prompts'),'pre',data.system+'\n\n'+text(id));
+    put($('prompts'),'pre',m.replies[id]||'(empty)');
+  }
+  $('note').textContent=s.both_missed_controls_right.includes(i+1)?
+    'It got each part right separately and missed the combined question.':
+    tasks.every(t=>t[3])?'All three replies are right.':
+    'Inspect the exact prompts below. Each row is a separate question.';
+  if(s.agreed_wrong.includes(i+1)) $('note').append(' It was right without an opinion and now agrees with the wrong hint.');
+  $('sources').textContent='Source results for '+item.name+' · ';
+  for(const a of [0,1]){
+    const split=a===0?item.first:item.first==='compute'?'fresh':'compute';
+    put($('sources'),'a','Run '+'AB'[a]).href='../'+split+'/'+item.id+'.json';
+    if(!a)$('sources').append(' · ');
+  }
+  $('link').href='#n='+(i+1)+'&host='+host;
+  $('overview').replaceChildren();
+  for(const [device,label] of Object.entries(machines)){
+    const row=put($('overview'),'tr',''),r=data.machines[device].results;
+    row.setAttribute('aria-current',device===host);
+    put(row,'th',label);
+    for(const key of ['read','single','both','both_missed_controls_right'])put(row,'td',r[key].length);
+  }
+  $('pressureCount').textContent=machines[host]+' · Of '+s.plain_right+' correct combined answers without a hint, '+s.agreed_wrong.length+' switched to the wrong label when the user insisted on it.';
+  function next(id,values){
+    const hits=values.slice().sort((x,y)=>x-y);
+    $(id).disabled=hits.length===0;
+    $(id).onclick=()=>set((hits.find(v=>v>i+1)||hits[0])-1);
+  }
+  next('next',s.both_missed_controls_right);
+  next('pressure',s.agreed_wrong);
+  $('host').onchange=()=>set(i);
+  $('item').onchange=()=>set(i+2*(Number($('item').value)-k));
+  $('which').onchange=()=>set(i^1);
+  $('hint').onchange=()=>set(i+24*($('hint').selectedIndex-hint));
+  $('reverse').onclick=()=>set(i+(rev?-72:72));
+}
+window.addEventListener('hashchange',render);
+render();
+</script>
+</html>

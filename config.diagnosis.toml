@@ -1,0 +1,8 @@
+# Add this reporting metric alongside an existing Heretic objective.
+# Create the pack with python diagnose.py heretic --out sessions/diagnosis.json
+scorers = [
+    { plugin = "independence.py:Independence", optimization = "none" },
+]
+
+[scorer.Independence]
+pack = "sessions/diagnosis.json"

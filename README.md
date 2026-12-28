@@ -10,6 +10,9 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+Run `python lab.py` from the repository root with Python 3.11+ to check the saved studies, datasets and readers offline. The quick check skips optional dependencies. [See how to divide work across machines](https://apostate.sh/research/lab/#speed).
+
+- [Can a model get both steps right separately and fail them together?](https://apostate.sh/research/diagnosis/#n=6) We found 27 such failures on both machines. [Run 24 prompts, resume the full study or use the Heretic scorer](research/diagnosis/README.md#run-locally).
 - [Choose which revision of Heretic counts](https://apostate.sh/research/authority/#n=26). Selecting the requested line in code lifted Qwen3 4B from 77 to 112 correct pairs out of 144. It also cost 11 previously correct laptop answers. Every loss repeated on CPU. [Check your own file](research/authority/README.md#check-your-own-file) or [test a model](research/authority/README.md#evaluate-your-model).
 - [Can you correct the model?](https://apostate.sh/research/corrections/#n=66) The same Heretic edit fixed three replies on the laptop. Just one gain repeated on CPU. [Write a problem](https://apostate.sh/research/corrections/write.html), [review it blind](research/corrections/README.md#independent-review) or [use the new Heretic scorer](research/corrections/README.md#use-with-heretic).
 - [Take away a source in the Heretic archive](https://apostate.sh/research/archive/#n=9&method=gpu-shared). With two files supporting each answer, a 4B model on a laptop solved nine of twelve problems, including every removal and both wordings. Asking the 35B model when a stricter 4B rule withheld solved eight. [Try the new rule on your notes](research/archive/README.md#try-your-own-notes).

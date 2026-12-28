@@ -17,16 +17,16 @@ from run import hf
 
 def publish(path, data):
     """Make only whole files visible. A second writer cannot replace a result."""
-    with NamedTemporaryFile(dir=path.parent, delete=False) as f:
-        temp = Path(f.name)
-        try:
+    temp = None
+    try:
+        with NamedTemporaryFile(dir=path.parent, delete=False) as f:
+            temp = Path(f.name)
             f.write(json.dumps(data, indent=2, allow_nan=False).encode())
             f.flush()
             os.fsync(f.fileno())
-            f.close()
-            os.link(temp, path)
-        finally:
-            f.close()
+        os.link(temp, path)
+    finally:
+        if temp is not None:
             temp.unlink(missing_ok=True)
 
 
@@ -117,7 +117,7 @@ class Batches:
         print(usage)
 
 
-def execute(model, out, identity, questions, limit, *, resume=False):
+def execute(model, out, identity, questions, limit, *, resume=False, first_check=None):
     if out.resolve().is_relative_to(model.resolve()):
         raise ValueError("Choose a results folder outside the checkpoint.")
     device = "cuda" if identity["host"] == "gpu" else "cpu"
@@ -158,6 +158,12 @@ def execute(model, out, identity, questions, limit, *, resume=False):
         raise FileExistsError("Use a new folder or --resume.")
     checkpoints.verify(model, pin)
     history = Batches(out, manifest, len(questions) // size, resume)
+
+    def record(replies, settings):
+        history.store(replies, settings)
+        if first_check and len(history.parts) == 1:
+            print(first_check(replies), flush=True)
+
     fresh = questions[history.start * size : (history.start + limit) * size]
     if fresh:
         next(
@@ -167,7 +173,7 @@ def execute(model, out, identity, questions, limit, *, resume=False):
                 fresh,
                 compute=compute,
                 tokens=12,
-                on_batch=history.store,
+                on_batch=record,
             )
         )
     history.finish(identity)

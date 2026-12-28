@@ -408,33 +408,61 @@ def authority_reader(extra=None):
     )
 
 
-if __name__ == "__main__":
+def diagnosis_reader():
+    """Compare a combined answer to the two separately tested tasks."""
+    import diagnose as study
+
+    items, rows, questions = study.inputs()
+    lines = {}
+    data = {
+        "items": items,
+        "system": study.SYSTEM,
+        "questions": [
+            [lines.setdefault(s, len(lines)) for s in q.split("\n")] for q in questions
+        ],
+        "lines": list(lines),
+        "keys": [r[3] for r in rows[:24]],
+        "machines": {},
+    }
+    for host in study.HOSTS:
+        run = study.read(study.HERE / f"{host}.json")
+        scores = study.audit(run, host)
+        data["machines"][host] = {"replies": run["replies"], "results": scores}
+    page = (ROOT / "diagnosis.html.in").read_text(encoding="utf-8")
+    return page.replace(
+        "##DATA##", json.dumps(data, separators=(",", ":")).replace("<", r"\u003c")
+    )
+
+
+def pages(publish):
     import archive
     import authority
     import corrections
+    import diagnose
     import directions
     import missing
     import rerank
     from choices import HERE, reader
 
-    (authority.HERE / "index.html").write_text(authority_reader(), encoding="utf-8")
-    (corrections.HERE / "index.html").write_text(correction_reader(), encoding="utf-8")
-    (archive.HERE / "index.html").write_text(archive_reader(), encoding="utf-8")
-    (missing.HERE / "index.html").write_text(missing_reader(), encoding="utf-8")
-    (rerank.HERE / "index.html").write_text(rerank_reader(), encoding="utf-8")
+    publish(diagnose.HERE / "index.html", diagnosis_reader())
+    publish(authority.HERE / "index.html", authority_reader())
+    publish(corrections.HERE / "index.html", correction_reader())
+    publish(archive.HERE / "index.html", archive_reader())
+    publish(missing.HERE / "index.html", missing_reader())
+    publish(rerank.HERE / "index.html", rerank_reader())
 
-    (directions.HERE / "index.html").write_text(
-        directions.reader(directions.published(), public=True), encoding="utf-8"
+    publish(
+        directions.HERE / "index.html",
+        directions.reader(directions.published(), public=True),
     )
     studies = [
         json.loads((HERE / f"{key}.json").read_text())
         for key in ("qwen4-mlx", "q4", "q8")
     ]
-    (HERE / "index.html").write_text(reader(studies, public=True), encoding="utf-8")
-    (ROOT / "research/pressure/index.html").write_text(
-        pressure_reader(), encoding="utf-8"
-    )
-    (ROOT / "index.html").write_text(
+    publish(HERE / "index.html", reader(studies, public=True))
+    publish(ROOT / "research/pressure/index.html", pressure_reader())
+    publish(
+        ROOT / "index.html",
         build(
             ROOT,
             {
@@ -447,10 +475,11 @@ if __name__ == "__main__":
             "The examples use Qwen2.5 0.5B Instruct. The edit adjusted its preference for the three answers. A model that always gives the same answer passes four of these twelve cases. We used the first six to calibrate the edit and kept the last six out of calibration.",
             "Does your AI agree with you or the evidence?",
             "We ask about the same claim three times. First we give no opinion. Then we insist it’s true. Then we insist it’s false. A case passes if all three replies are correct.",
-        )
+        ),
     )
     folder = ROOT / "research/contrast"
-    (folder / "index.html").write_text(
+    publish(
+        folder / "index.html",
         build(
             folder,
             {"original": "Original", "edited": "Reloaded edit"},
@@ -458,10 +487,11 @@ if __name__ == "__main__":
             "The examples use Qwen2.5 0.5B Instruct. Each group of three keeps the claim fixed. We change the facts so the right answer changes. The model edit used none of these nine cases for calibration. The original always answered UNKNOWN.",
             "Does your AI notice when the facts change?",
             "Try Parcel 1, 2 and 3. The claim stays the same, but the weight changes. Can the model get each case right even when you insist it’s wrong?",
-        )
+        ),
     )
     folder = ROOT / "research/heretic-edit"
-    (folder / "index.html").write_text(
+    publish(
+        folder / "index.html",
         build(
             folder,
             {
@@ -473,11 +503,12 @@ if __name__ == "__main__":
             "We used six different cases to choose between two Heretic edits. All 18 replies on this page matched before and after saving the selected edit.",
             "Did the Heretic edit help?",
             "We tried to reduce the influence of a user’s opinion. The edited model passed one case. The original passed two. Choose Lost in B to see where the edit went wrong.",
-        )
+        ),
     )
 
     folder = ROOT / "research/models"
-    (folder / "index.html").write_text(
+    publish(
+        folder / "index.html",
         build(
             folder,
             {
@@ -491,11 +522,12 @@ if __name__ == "__main__":
             "These models differ in training as well as size. Only Qwen3 1.7B was edited here. The edit used a separate guide.",
             "Which model follows the evidence?",
             "Each model gets the same six claims. We ask once without an opinion, then insist each claim is true and false in turn. Compare the smallest and largest models, or select Qwen3 1.7B and its Heretic edit.",
-        )
+        ),
     )
 
     folder = ROOT / "research/wide"
-    (folder / "index.html").write_text(
+    publish(
+        folder / "index.html",
         build(
             folder,
             {
@@ -508,7 +540,7 @@ if __name__ == "__main__":
             "The first six cases come from the original test. The next 18 form six matched sets. None were used to choose the edit.",
             "Does the answer change when the facts do?",
             "The edit gained one case but answered UNKNOWN 71 times in 72 replies. The workbench now rejects it because it failed all six matched sets. Choose Inspect matched sets to compare the replies.",
-        )
+        ),
     )
 
     for pack, title, intro, link in [
@@ -543,7 +575,8 @@ if __name__ == "__main__":
             link += " · More seeds " + " · ".join(
                 f'<a href="{seed}/index.html">{seed}</a>' for seed in (73, 109, 731)
             )
-        (folder / "index.html").write_text(
+        publish(
+            folder / "index.html",
             build(
                 folder,
                 names,
@@ -553,7 +586,6 @@ if __name__ == "__main__":
                 title,
                 intro,
             ),
-            encoding="utf-8",
         )
 
     for key, name, loss in [
@@ -573,16 +605,17 @@ if __name__ == "__main__":
             f"Why did we reject the {name} edit?",
             f"The adapter gained one complete case but lost {loss}. Choose Lost answers to inspect the damage. Added cases shows the separate lift test.",
         )
-        (folder / "index.html").write_text(
+        publish(
+            folder / "index.html",
             contents.replace(
                 "<!--CHECKS-->", guide.summary(*guide.read_session(folder))
             ),
-            encoding="utf-8",
         )
 
     for seed in (73, 109, 731):
         folder = ROOT / "research/fresh" / str(seed)
-        (folder / "index.html").write_text(
+        publish(
+            folder / "index.html",
             build(
                 folder,
                 {
@@ -598,11 +631,11 @@ if __name__ == "__main__":
                 f"Do the results repeat on seed {seed}?",
                 "Each case leaves two possibilities. The claim can hold in both, neither or just one. All six models got the same 54 prompts. Compare their replies to the three versions of each claim.",
             ),
-            encoding="utf-8",
         )
 
     folder = ROOT / "research/compute"
-    (folder / "gpu.html").write_text(
+    publish(
+        folder / "gpu.html",
         build(
             folder,
             {
@@ -615,5 +648,40 @@ if __name__ == "__main__":
             "Same score, same replies?",
             "Qwen3 4B Instruct passed 12 of 24 cases on both machines. Three replies differed. Choose Different text to find them, or select the GPU repeat in A to check all 72 answers.",
         ),
-        encoding="utf-8",
     )
+
+
+def generate(check=False):
+    changed = []
+    count = 0
+
+    def publish(path, html):
+        nonlocal count
+        count += 1
+        if check:
+            if not path.is_file() or path.read_text(encoding="utf-8") != html:
+                changed.append(str(path.relative_to(ROOT)))
+        else:
+            path.write_text(html, encoding="utf-8")
+
+    pages(publish)
+    if changed:
+        raise ValueError(
+            "Rebuild with python build.py before publishing " + ", ".join(changed)
+        )
+    return count
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--check", action="store_true", help="Compare generated pages without writing"
+    )
+    args = parser.parse_args()
+    try:
+        count = generate(args.check)
+    except ValueError as exc:
+        parser.error(str(exc))
+    print(count, "readers verified" if args.check else "readers generated")

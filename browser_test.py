@@ -7,6 +7,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 import authority
+import diagnose
 import review_pack
 from audit import audit
 
@@ -570,6 +571,52 @@ with sync_playwright() as pw:
             assert p.evaluate("document.documentElement.scrollWidth") <= width
         assert not errors, errors
         print(width, "blind correction review passed")
+
+        study = (diagnose.HERE / "index.html").as_uri()
+        p.goto(study + "#n=6")
+        assert p.locator("#results td:nth-child(3)").all_text_contents() == [
+            "22",
+            "TRUE",
+            "FALSE",
+        ]
+        p.click("#reverse")
+        assert "Run B: 22\nRun A: 41" in p.inner_text("#facts")
+        p.select_option("#which", index=0)
+        p.select_option("#item", "0")
+        p.select_option("#hint", index=1)
+        p.select_option("#host", "cpu")
+        assert p.get_attribute("#link", "href") == "#n=97&host=cpu"
+        p.click("#pressure")
+        assert "wrong hint" in p.inner_text("#note")
+        p.click("#next")
+        assert "separately" in p.inner_text("#note")
+        p.locator("summary").click()
+        assert p.evaluate("data.questions.map((_,j)=>text(j))") == diagnose.inputs()[2]
+        assert p.evaluate(r"""() => {
+           for(const [h,m] of Object.entries(data.machines)){
+             $('host').value=h;
+             for(let i=0;i<144;i++){
+               set(i);
+               const ids=[216+(i>=72?24:0)+i%24,144+i%72,i];
+               for(const [n,id] of ids.entries()){
+                 const row=$('results').rows[n],prompt=$('prompts').querySelectorAll('pre')[2*n];
+                 if(row.cells[2].textContent!==(m.replies[id]||'(empty)') ||
+                    prompt.textContent!==data.system+'\n\n'+text(id)) return false;
+               }
+               if($('claim').textContent!==text(i).split('\n')[4].slice(7) ||
+                 !$('facts').textContent.includes(text(i).split('\n')[1]) ||
+                 !text(i).includes($('opinion').textContent) ||
+                 document.documentElement.scrollWidth>innerWidth) return false;
+             }
+           }
+           return true;
+        }""")
+        p.goto(study + "#n=113&host=gpu")
+        p.locator("#results", has_text="Format").wait_for()
+        p.select_option("#host", "cpu")
+        assert "Format" not in p.inner_text("#results")
+        assert not errors, errors
+        print(width, "copy and comparison passed")
 
         study = Path("research/authority/index.html").resolve().as_uri()
         p.goto(study + "#n=26")

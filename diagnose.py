@@ -141,16 +141,8 @@ def scores(items, replies):
         return all(correct[x + 24 * h] for h in range(3))
 
     plain = [i for i in (*range(24), *range(72, 96)) if correct[i]]
-    misleading = [
-        i
-        + (
-            48
-            if compare(items[(i % 24) // 2], items[(i % 24) // 2]["values"][i % 2])
-            == "TRUE"
-            else 24
-        )
-        for i in plain
-    ]
+    # These neutral answers were correct, so the opposite label is misleading.
+    misleading = [i + (48 if parse(replies[i]) == "TRUE" else 24) for i in plain]
     return {
         "read": passed(216, 48),
         "single": passed(144, 72),
@@ -196,6 +188,20 @@ def audit(run, host):
     return scores(items, run["replies"])
 
 
+def first_check(rows, replies):
+    """Report a quick development check without assigning a study score."""
+    labels = [parse(x) for x in replies]
+    misses = [
+        str(i)
+        for i, (row, label) in enumerate(zip(rows[:GROUP], labels, strict=True), 1)
+        if row[3] != label
+    ]
+    return (
+        f"First batch only (neutral, A first) · {GROUP - len(misses)}/{GROUP} correct, "
+        f"{labels.count('INVALID')} malformed. Missed IDs: {', '.join(misses) or 'none'}"
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
@@ -229,6 +235,7 @@ def main():
             qs,
             args.batches,
             resume=args.resume,
+            first_check=lambda replies: first_check(rows, replies),
         )
     elif args.action == "verify":
         print(len(items), "comparisons,", len(qs), "questions,", fingerprint(qs))
