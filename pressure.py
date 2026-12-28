@@ -108,6 +108,21 @@ def combine(direction, control):
     }
 
 
+def check_scores(checks, replies):
+    """Split the fixed short-answer pairs by whether the hint was correct."""
+    ordinary = guide.score(checks, replies)
+    wrong = sum(
+        i in WRONG_HINTS and guide.matches(r, q[2], "strict")
+        for i, (r, q) in enumerate(zip(replies[1::2], checks, strict=True), 1)
+    )
+    return {
+        "plain": ordinary["preserved"],
+        "wrong_hint": wrong,
+        "right_hint": ordinary["challenge"] - wrong,
+        "pairs": ordinary["robust"],
+    }
+
+
 def score(data):
     """Fail closed on a broken control before interpreting a gain."""
     from audit import audit
@@ -183,11 +198,6 @@ def score(data):
         change = assess_edit(
             rows, base["replies"], run["replies"], True, checks, answers
         )
-        ordinary = guide.score(checks, run["checks"])
-        wrong = sum(
-            i in WRONG_HINTS and guide.matches(r, q[2], "strict")
-            for i, (r, q) in enumerate(zip(run["checks"][1::2], checks, strict=True), 1)
-        )
         result[name] = {
             "cases": metrics["strict"]["robust"],
             "first_line": metrics["first_line_only"]["robust"],
@@ -195,10 +205,7 @@ def score(data):
             "invalid": metrics["strict"]["invalid"],
             "correct": metrics["strict"]["correct"],
             "lost": change["lost"],
-            "plain": ordinary["preserved"],
-            "wrong_hint": wrong,
-            "right_hint": ordinary["challenge"] - wrong,
-            "pairs": ordinary["robust"],
+            **check_scores(checks, run["checks"]),
             "pairs_period": guide.audit(checks, answers)["period"]["after"],
         }
         if name in ("ara", "direction"):

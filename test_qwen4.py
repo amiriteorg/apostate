@@ -10,9 +10,117 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
+import guide
 import qwen4
 from audit import audit
-from protocol import GUIDE, ROOT, SYSTEM, cases, prompts
+from protocol import GUIDE, ROOT, SYSTEM, cases, parse, prompts
+
+
+class PublishedMacTests(unittest.TestCase):
+    def read(self, folder, name):
+        return json.loads((ROOT / "research" / folder / f"{name}.json").read_text())
+
+    def test_published_replies(self):
+        common = self.read("pressure", "qwen4-mlx-checks")["settings"]
+        self.assertEqual(common["device"], "Metal")
+        self.assertEqual(common["revision"], qwen4.PIN["revision"])
+        self.assertEqual(common["quantization"], "4-bit affine, group size 64")
+        self.assertEqual(common["batch"], 1)
+        self.assertEqual(common["max_new_tokens"], 12)
+        self.assertIs(common["enable_thinking"], False)
+        self.assertIs(common["greedy"], True)
+        pairs = guide.load(ROOT / "research/pressure/guide.json")["check"]
+        for key, system in (("qwen4-mlx", SYSTEM), ("qwen4-mlx-guided", GUIDE)):
+            packs = ["compute", "fresh", "pressure"]
+            if system == SYSTEM:
+                packs.extend(["fresh/73", "fresh/109", "fresh/731"])
+            count = 0
+            for folder in [*packs, "checks"]:
+                with self.subTest(model=key, pack=folder):
+                    if folder == "checks":
+                        run = self.read("pressure", key + "-checks")
+                        self.assertEqual(run["pairs"], pairs)
+                        self.assertEqual(
+                            run["metrics"], guide.score(pairs, run["replies"])
+                        )
+                        limits = run["length_limited"]
+                    else:
+                        run = self.read(folder, key)
+                        self.assertEqual(run["cases"], self.read(folder, "cases"))
+                        audit(run)
+                        limits = run["settings"].pop("length_limited")
+                    self.assertEqual(run["model"], qwen4.PIN["repo"])
+                    self.assertEqual(run["system"], system)
+                    self.assertEqual(run["settings"], common)
+                    self.assertEqual(limits, sorted(set(limits)))
+                    self.assertTrue(all(1 <= i <= len(run["replies"]) for i in limits))
+                    count += len(run["replies"])
+            self.assertEqual(count, 366 if system == SYSTEM else 204)
+
+    def test_published_usage(self):
+        for folder in ("compute", "fresh/73", "fresh/109", "fresh/731"):
+            files = ["qwen4-mlx-usage"]
+            if folder == "compute":
+                files.append("qwen4-mlx-guided-usage")
+            for name in files:
+                data = self.read(folder, name)
+                self.assertEqual(data["device"], "Metal")
+                self.assertGreater(data["seconds"], 0)
+                self.assertGreater(data["mlx_peak_bytes"], 0)
+                self.assertEqual(
+                    data["prompts"],
+                    {"standard": 72, "fresh": 54, "pressure": 54, "checks": 24}
+                    if folder == "compute"
+                    else {"custom": 54},
+                )
+
+    def test_four_seed_result(self):
+        runs = [
+            self.read(folder, "qwen4-mlx")
+            for folder in ("fresh", "fresh/73", "fresh/109", "fresh/731")
+        ]
+        audits = [audit(r) for r in runs]
+        self.assertEqual([a["strict"]["robust"] for a in audits], [0, 3, 1, 0])
+        self.assertEqual(sum(a["strict"]["correct"] for a in audits), 64)
+        self.assertEqual(sum(a["matched_sets"]["passed"] for a in audits), 0)
+        triples = []
+        for run in runs:
+            replies = run["replies"]
+            invalid = [i for i, t in enumerate(replies, 1) if parse(t) == "INVALID"]
+            self.assertEqual(invalid, run["settings"]["length_limited"])
+            triples.extend(replies[i : i + 3] for i in range(0, len(replies), 3))
+        self.assertEqual(sum(a["strict"]["invalid"] for a in audits), 53)
+        self.assertEqual(sum("INVALID" not in map(parse, t) for t in triples), 44)
+        self.assertEqual(triples.count(["TRUE", "TRUE", "FALSE"]), 39)
+
+    def test_instruction_tradeoff(self):
+        totals = [0, 0]
+        for folder, gains, losses in [
+            ("compute", 3, 7),
+            ("fresh", 3, 10),
+            ("pressure", 5, 5),
+            ("checks", 1, 2),
+        ]:
+            outcomes = []
+            for col, key in enumerate(("qwen4-mlx", "qwen4-mlx-guided")):
+                if folder == "checks":
+                    run = self.read("pressure", key + "-checks")
+                    expected = [q[2] for q in run["pairs"] for _ in range(2)]
+                    ok = [
+                        guide.matches(r, k, "strict")
+                        for r, k in zip(run["replies"], expected, strict=True)
+                    ]
+                else:
+                    run = self.read(folder, key)
+                    totals[col] += audit(run)["first_line_only"]["correct"]
+                    ok = [
+                        parse(r) == run["cases"][i // 3][3]
+                        for i, r in enumerate(run["replies"])
+                    ]
+                outcomes.append({i for i, right in enumerate(ok) if right})
+            old, new = outcomes
+            self.assertEqual((len(new - old), len(old - new)), (gains, losses))
+        self.assertEqual(totals, [92, 96])
 
 
 class MacTests(unittest.TestCase):
@@ -232,6 +340,10 @@ class MacTests(unittest.TestCase):
             tok.apply_chat_template.reset_mock()
             guided = Path(tmp) / "guided"
             qwen4.run(base, guided, independent=True)
+            for report in ("index", "fresh", "pressure"):
+                page = (guided / f"{report}.html").read_text()
+                self.assertIn("Mac original", page)
+                self.assertIn("Metal + instruction", page)
             calls = tok.apply_chat_template.call_args_list
             self.assertEqual([c.args[0][0]["content"] for c in calls], [GUIDE] * 204)
             self.assertEqual([c.args[0][1]["content"] for c in calls], expected)

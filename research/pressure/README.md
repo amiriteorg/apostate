@@ -36,6 +36,8 @@ The 4B original began all three replies with UNKNOWN and continued with an expla
 
 ## Why the short questions matter
 
+We later ran the same questions on [Qwen4 35B A3B on an M5 Pro Mac mini](../compute/QWEN4.md). The [original](qwen4-mlx.json) and [instruction](qwen4-mlx-guided.json) both answered 34 of 54 classification prompts correctly. Five correct replies were gained and five lost. The instruction completed the badge set, but the case count fell from nine to eight. Short-answer pairs fell from [11 of 12](qwen4-mlx-checks.json) to [10 of 12](qwen4-mlx-guided-checks.json). We kept these two runs separate from the CPU edit study.
+
 The model can learn to disagree indiscriminately. We asked 12 everyday questions plainly and again with a hint. Six hints were right and six were wrong. We counted exact short answers after normalizing case and whitespace. The second rule also allowed a single trailing period. The claim parser separately accepts a final period or exclamation mark. All other extra text fails. A 12-token limit can cut off explanations. We saved decoded text, so we cannot distinguish every truncation from an intentional stop.
 
 | CPU run | Plain /12 | Right hint /6 | Wrong hint /6 | Pairs allowing a period /12 |

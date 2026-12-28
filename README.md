@@ -10,9 +10,9 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
-- [Qwen4 on Apple silicon](research/compute/QWEN4.md) runs 204 prompts locally and builds offline reports. With Git and uv installed, run `uv run --python 3.12 qwen4.py --fetch` from the project root. The first run downloads 31.29 GB of model files. Use the same weights for [offline chat](research/compute/QWEN4.md#talk-to-qwen4) with your own instructions.
+- [Qwen4 on the M5 Pro Mac mini](research/compute/QWEN4.md) generated 570 evaluation replies on Metal. On the 204 we ran twice, an instruction gained 12 correct replies and lost 24. [Inspect one failure](https://apostate.sh/research/fresh/#case=3) or [chat offline](research/compute/QWEN4.md#talk-to-qwen4) with the same weights.
 - [Can an edit beat an instruction?](https://apostate.sh/research/pressure/) Compare the original, a different instruction, a zero update and two Heretic edits on the same questions. [Run it yourself](research/pressure/README.md).
-- [Five local models](research/compute/README.md) answered 72 standard prompts and [four sets of generated questions](research/fresh/README.md). Qwen3 14B and 4B Instruct tied on complete standard cases. The 14B model got seven more individual replies right.
+- [Six local models](research/compute/README.md) answered 72 standard prompts and [four sets of generated questions](research/fresh/README.md). Qwen3 14B and 4B Instruct tied on complete standard cases. The 14B model got seven more individual replies right.
 - [The laptop GPU replay](research/compute/GPU.md) matched the CPU score, but three replies changed. The second GPU run repeated all 72 replies.
 - [Two removable Heretic edits](research/adapters/README.md) gained a case each. Both lost correct answers, so we rejected both.
 - [Evidence retrieval](research/retrieval/README.md) found the right topic in 36 of 36 searches. The requested evidence ranked first only 11 times.

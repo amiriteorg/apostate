@@ -601,6 +601,8 @@ $('exampleguide').onclick=()=>download('guide.json',{
 $('save').onclick=()=>download('pack.json',pack)
 $('sample').onclick=()=>download('cases.json',rows)
 drafts();setup()
+const initialCase=Number(new URLSearchParams(location.hash.slice(1)).get('case'))-1
+if(visible.includes(initialCase))show(initialCase)
 if(location.hash==='#guide')$('guide').open=true
 if(location.hash==='#blind')start()
 </script>

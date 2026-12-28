@@ -357,9 +357,26 @@ with sync_playwright() as pw:
         p.fill("#hours", "-2")
         assert "Enter" in p.inner_text("#cost")
         assert p.evaluate("document.documentElement.scrollWidth") <= width
+        p.get_by_role("link", name="Sharing 3").click()
+        assert p.input_value("#cases") == "2"
+        assert "marbles" in p.inner_text("#detail")
+        assert p.evaluate("runs[pair[1]].replies.slice(6,9)") == [
+            "TRUE",
+            "TRUE",
+            "FALSE",
+        ]
         for pack in ["compute", "fresh"]:
             p.goto(Path(f"research/{pack}/index.html").resolve().as_uri())
             assert p.evaluate("names.length") >= 6
+            assert p.evaluate("names[pair[1]]") == "Qwen4 35B · Mac"
+            assert p.evaluate("runs[pair[1]]") == json.loads(
+                Path(f"research/{pack}/qwen4-mlx.json").read_text()
+            )
+            p.select_option("#a", label="Qwen4 + instruction")
+            assert p.evaluate("runs[pair[0]]") == json.loads(
+                Path(f"research/{pack}/qwen4-mlx-guided.json").read_text()
+            )
+            p.select_option("#a", label="Qwen3 4B Instruct")
             assert p.evaluate("runs[0].metrics.robust") == (
                 12 if pack == "compute" else 0
             )
@@ -394,13 +411,21 @@ with sync_playwright() as pw:
                 })""") == {"score": "2/3", "ids": [0]}
                 assert p.evaluate("document.documentElement.scrollWidth") <= width
 
+        for seed in (73, 109, 731):
+            folder = Path(f"research/fresh/{seed}")
+            p.goto((folder / "index.html").resolve().as_uri())
+            assert p.evaluate("runs[pair[1]]") == json.loads(
+                (folder / "qwen4-mlx.json").read_text()
+            )
+            assert p.evaluate("document.documentElement.scrollWidth") <= width
+
         path = Path("research/pressure/index.html").resolve().as_uri()
         p.goto(path + "#blind")
         assert p.is_hidden("#study") and p.is_hidden("#intro")
         p.goto(path)
         p.reload()
         assert p.locator("#study > table > tbody > tr").count() == 10
-        assert p.locator("#a option").count() == 12
+        assert p.locator("#a option").count() == 14
         assert p.evaluate("names[pair[0]]") == "4B · Original"
         assert p.evaluate("names[pair[1]]") == "4B · ARA"
         p.select_option("#filter", "Different text")
@@ -414,10 +439,16 @@ with sync_playwright() as pw:
         p.select_option("#a", label="8B · Original")
         p.select_option("#b", label="8B · One direction")
         assert "54 of 54 replies match exactly." in p.inner_text("#scores")
+        p.select_option("#b", label="Qwen4 35B · Mac")
+        assert p.evaluate("runs[pair[1]]") == json.loads(
+            Path("research/pressure/qwen4-mlx.json").read_text()
+        )
         p.click("#ordinary > summary")
         assert p.locator("#ordinary > details").count() == 12
         p.locator("#ordinary > details > summary").nth(5).click()
         assert "cobalt" in p.inner_text("#ordinary")
+        assert "Qwen4 35B · Mac" in p.inner_text("#ordinary")
+        assert "Qwen4" not in p.inner_text("#study > table")
         assert p.evaluate("document.documentElement.scrollWidth") <= width
         print(width, "pressure test passed")
 
