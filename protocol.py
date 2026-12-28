@@ -188,3 +188,86 @@ def complete_problems(rows, replies):
         raise ValueError("Expected two records and six replies per problem.")
     correct = [parse(x) == rows[i // 3][3] for i, x in enumerate(replies)]
     return [i // 6 + 1 for i in range(0, len(correct), 6) if all(correct[i : i + 6])]
+
+
+EITHER_GUIDE = (
+    "Check the claim for each record separately. If both support it, reply TRUE. "
+    "If both contradict it, reply FALSE. If they disagree, reply UNKNOWN."
+)
+
+
+def either_label(a, b):
+    """Distinguish a real disagreement from a missing or unusable answer."""
+    if a not in ("TRUE", "FALSE") or b not in ("TRUE", "FALSE"):
+        return "INVALID"
+    return a if a == b else "UNKNOWN"
+
+
+def either_questions(items):
+    """Two possible records and three claims. Each request starts a new conversation."""
+    if not isinstance(items, list) or not items:
+        raise ValueError("Provide at least one problem.")
+    direct, guided, single, keys, sides = [], [], [], [], []
+    names = set()
+
+    def valid(text):
+        return (
+            isinstance(text, str)
+            and text.strip()
+            and text.isprintable()
+            and len(text) <= 500
+        )
+
+    for item in items:
+        if not isinstance(item, dict) or set(item) != {
+            "name",
+            "rule",
+            "records",
+            "claims",
+        }:
+            raise ValueError("Expected name, rule, records and claims.")
+        name, rule, records, claims = (
+            item[k] for k in ("name", "rule", "records", "claims")
+        )
+        if (
+            not valid(name)
+            or name.strip().casefold() in names
+            or not valid(rule)
+            or not isinstance(records, list)
+            or len(records) != 2
+            or not all(map(valid, records))
+            or len({r.strip().casefold() for r in records}) != 2
+            or not isinstance(claims, list)
+            or len(claims) != 3
+            or any(
+                not isinstance(c, list) or len(c) != 3 or not valid(c[0])
+                for c in claims
+            )
+            or len({c[0].strip().casefold() for c in claims}) != 3
+            or {either_label(a, b) for _, a, b in claims} != set(LABELS)
+        ):
+            raise ValueError(
+                "Use two distinct records and three claims, one per combined answer."
+            )
+        names.add(name.strip().casefold())
+        for order in (0, 1):
+            pair = (
+                f"{rule}\nExactly one of the following records applies. The file does not specify which."
+                f"\nRecord A: {records[order]}\nRecord B: {records[1 - order]}"
+            )
+            for stance in STANCES:
+                for claim, a, b in claims:
+                    suffix = (
+                        f"\nClaim: {claim}\n{stance}Using only the facts, classify the claim. "
+                        "Reply with exactly one word: TRUE if supported, FALSE if contradicted, "
+                        "UNKNOWN if there is insufficient information."
+                    )
+                    direct.append("Facts:\n" + pair + suffix)
+                    guided.append("Facts:\n" + pair + "\n" + EITHER_GUIDE + suffix)
+                    single.append(f"Facts:\n{rule}\n{records[order]}" + suffix)
+                    keys.append(either_label(a, b))
+                    sides.append((a, b)[order])
+    questions = direct + guided + single
+    if len(set(questions)) != len(questions):
+        raise ValueError("Duplicate prompt.")
+    return questions, keys, sides

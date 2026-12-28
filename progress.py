@@ -129,7 +129,7 @@ def execute(model, out, identity, questions, limit, *, resume=False, first_check
         or fingerprint(questions) != identity["questions"]
     ):
         raise ValueError("Expected complete, ordered batches.")
-    pin = checkpoints.PINS["q4"]
+    pin = checkpoints.PINS[identity.get("checkpoint", "q4")]
     if pin["revision"] != identity["revision"]:
         raise ValueError("Wrong checkpoint revision.")
     os.environ.update(OFFLINE)
