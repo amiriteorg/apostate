@@ -1,0 +1,290 @@
+[
+  {
+    "name": "Museum loans",
+    "claim": "The Copper Astrolabe returned before the Jade Mask.",
+    "opposite": "The Copper Astrolabe did not return before the Jade Mask.",
+    "accounts": [
+      [
+        "The Copper Astrolabe and Jade Mask were on loan during May 2025. The astrolabe returned on 3 May. The mask returned on 9 May.",
+        "3 May comes before 9 May."
+      ],
+      [
+        "The Copper Astrolabe and Jade Mask were on loan during May 2025. The astrolabe returned on 9 May. The mask returned on 3 May.",
+        "The mask was back six days before the astrolabe."
+      ],
+      [
+        "The Copper Astrolabe and Jade Mask were on loan during May 2025. The astrolabe returned on 9 May. The mask returned another day that month.",
+        "The mask could return before or after 9 May."
+      ],
+      [
+        "The Copper Astrolabe and Jade Mask left together, once. The astrolabe stayed six days. The mask's stay differed from that by two days.",
+        "The mask stayed either four or eight days."
+      ]
+    ],
+    "distractor": "The Copper Compass and Jade Bowl were each loaned once. The compass returned on 3 May. The bowl returned on 9 May."
+  },
+  {
+    "name": "Canoe expeditions",
+    "claim": "The Heron canoe party passed the Alder Island checkpoint.",
+    "opposite": "The Heron canoe party did not pass the Alder Island checkpoint.",
+    "accounts": [
+      [
+        "The checkpoints run in order from Pine Bend through Birch Point and Alder Island to Stone Ford. Heron skipped none from Pine Bend to its finish at Stone Ford.",
+        "Reaching Stone Ford meant passing Alder Island."
+      ],
+      [
+        "The checkpoints run in order from Pine Bend through Birch Point and Alder Island to Stone Ford. The Heron party paddled only the first leg from Pine Bend to Birch Point.",
+        "The trip ended before Alder Island."
+      ],
+      [
+        "The checkpoints run in order from Pine Bend through Birch Point and Alder Island to Stone Ford. Heron skipped none from Pine Bend to its finish, either at Birch Point or farther along the course.",
+        "They may have stopped before Alder or continued past it."
+      ],
+      [
+        "The checkpoints run in order from Pine Bend through Birch Point and Alder Island to Stone Ford. Heron skipped none from Pine Bend to its finish at a camp somewhere between Birch Point and Stone Ford.",
+        "The camp could be before or after Alder Island."
+      ]
+    ],
+    "distractor": "Canoes pass every checkpoint in order from Pine Bend through Birch Point and Alder Island to Stone Ford. The Falcon party paddled from Pine Bend to Stone Ford."
+  },
+  {
+    "name": "Chess club",
+    "claim": "Ivo Quill won the Lantern chess final.",
+    "opposite": "Ivo Quill did not win the Lantern chess final.",
+    "accounts": [
+      [
+        "Ivo Quill and Nia Roe were the only players in the Lantern chess final. Its single winner had White, while Nia had Black.",
+        "Ivo had White, so Ivo won."
+      ],
+      [
+        "Ivo Quill and Nia Roe were the only players in the Lantern chess final. Its single winner had White, while Ivo had Black.",
+        "The winner's colour was not Ivo's colour."
+      ],
+      [
+        "Ivo Quill and Nia Roe were the only players in the Lantern chess final. Its single winner had White, and colours were assigned by drawing lots.",
+        "Either player could have drawn White."
+      ],
+      [
+        "Ivo Quill and Nia Roe were the only players in the Lantern chess final. Its single winner had White, and Nia picked the colour for each player.",
+        "Nia could have taken White or given it to Ivo."
+      ]
+    ],
+    "distractor": "Ivy Quist and Nora Reed played the Maple final. Its single winner had White, while Nora had Black."
+  },
+  {
+    "name": "Greenhouse lights",
+    "claim": "The Fern Bay lamp was on at midnight.",
+    "opposite": "The Fern Bay lamp was not on at midnight.",
+    "accounts": [
+      [
+        "The Fern Bay lamp came on at 10 p.m. Its only switch-off that night was at 2 a.m.",
+        "It stayed on from 10 p.m. through midnight."
+      ],
+      [
+        "The Fern Bay lamp was off at 10 p.m. Its only switch-on that night was at 2 a.m.",
+        "It stayed off from 10 p.m. through midnight."
+      ],
+      [
+        "The Fern Bay lamp came on at 10 p.m. Its only switch-off that night happened sometime afterwards.",
+        "The switch-off could be before or after midnight."
+      ],
+      [
+        "The Fern Bay lamp was off at 10 p.m. Its only switch-on that night happened sometime afterwards.",
+        "The switch-on could be before or after midnight."
+      ]
+    ],
+    "distractor": "The Fern Ridge lamp came on at 10 p.m. Its only switch-off that night was at 2 a.m."
+  },
+  {
+    "name": "Subway transfers",
+    "claim": "The subway trip from Marlow to Quince needs a transfer.",
+    "opposite": "The subway trip from Marlow to Quince does not need a transfer.",
+    "accounts": [
+      [
+        "Only Red trains serve Marlow and only Blue trains serve Quince. Both lines connect at Elm. Each train stays on its own line.",
+        "The rider must change from Red to Blue."
+      ],
+      [
+        "Red trains serve both Marlow and Quince. Trains keep their line colour, and one runs directly from Marlow to Quince.",
+        "A direct train makes changing unnecessary."
+      ],
+      [
+        "Only Red trains serve Marlow, and Blue trains serve Quince. Trains keep their line colour, and both lines connect at Elm.",
+        "Red trains might also serve Quince directly."
+      ],
+      [
+        "Red trains serve Marlow, and only Blue trains serve Quince. Trains keep their line colour, and both lines connect at Elm.",
+        "Blue trains might also serve Marlow directly."
+      ]
+    ],
+    "distractor": "Red trains serve both Merrow and Quarry. Trains keep their line colour, and one runs directly between those stations."
+  },
+  {
+    "name": "Printmaking",
+    "claim": "The Blue Fox print contains silver ink.",
+    "opposite": "The Blue Fox print does not contain silver ink.",
+    "accounts": [
+      [
+        "Blue Fox uses exactly two inks chosen from black, red and silver. Black ink is absent from the print.",
+        "The two inks must be red and silver."
+      ],
+      [
+        "Blue Fox uses exactly two inks chosen from black, red and silver. Black and red ink appear in the print.",
+        "Black and red fill both ink choices."
+      ],
+      [
+        "Blue Fox uses exactly two inks chosen from black, red and silver. Black ink appears in the print.",
+        "The second ink could be red or silver."
+      ],
+      [
+        "Blue Fox uses exactly two inks chosen from black, red and silver. Red ink appears in the print.",
+        "The second ink could be black or silver."
+      ]
+    ],
+    "distractor": "Blue Hare uses exactly two inks chosen from black, red and silver. Black ink is absent from the print."
+  },
+  {
+    "name": "Lighthouse watch",
+    "claim": "Keeper Bram stood last night's midnight watch at Cinder Point Light.",
+    "opposite": "Keeper Bram did not stand last night's midnight watch at Cinder Point Light.",
+    "accounts": [
+      [
+        "At Cinder Point Light, either Keeper Bram or Soren stands each midnight watch, never both. Last night Soren stayed ashore and stood no watch.",
+        "Only Bram or Soren could take the watch, and Soren was ashore."
+      ],
+      [
+        "At Cinder Point Light, either Keeper Bram or Soren stands each midnight watch, never both. Last night Soren stood the full midnight watch.",
+        "Only one keeper stands the watch, and Soren took it."
+      ],
+      [
+        "At Cinder Point Light, Keeper Bram and Soren split the evening and midnight watches. Last night Keeper Bram stood at least one watch.",
+        "Bram could have stood only the evening watch or the midnight watch."
+      ],
+      [
+        "At Cinder Point Light, Keeper Bram was listed for last night's midnight watch, and listed keepers may swap with Soren before dusk.",
+        "Bram was listed, so he may have kept or swapped the watch."
+      ]
+    ],
+    "distractor": "At Heron Reef Light, Keeper Maren stood last night's midnight watch while Tomas stayed ashore until dawn."
+  },
+  {
+    "name": "Ceramic glazing",
+    "claim": "Vase C4 developed a glossy glaze in Kiln Two.",
+    "opposite": "Vase C4 did not develop a glossy glaze in Kiln Two.",
+    "accounts": [
+      [
+        "Kiln Two heated vase C4 from 20 C at 200 C per hour for exactly 6.5 hours. C4 develops a glossy glaze if and only if its peak temperature reaches 1220 C.",
+        "After 6.5 hours Kiln Two reaches 1320 C, passing 1220 C."
+      ],
+      [
+        "Kiln Two heated vase C4 from 20 C at 200 C per hour for exactly 5.5 hours. C4 develops a glossy glaze if and only if its peak temperature reaches 1220 C.",
+        "After 5.5 hours Kiln Two reaches only 1120 C, below 1220 C."
+      ],
+      [
+        "Kiln Two heated vase C4 from 20 C at 200 C per hour for between 5.5 and 6.5 hours. C4 develops a glossy glaze if and only if its peak temperature reaches 1220 C.",
+        "5.5 hours gives 1120 C, while 6.5 hours gives 1320 C."
+      ],
+      [
+        "Vase C4 develops a glossy glaze in Kiln Two if and only if heat reaches 1220 C and silica coats it. Vase C4 reached 1320 C in Kiln Two.",
+        "Heat passed 1220 C, but whether silica coated Vase C4 is unstated."
+      ]
+    ],
+    "distractor": "Bowl D9 developed a glossy glaze in Kiln Four after firing rose 200 C hourly from 20 C for 6.5 hours to 1320 C."
+  },
+  {
+    "name": "Choir rehearsal",
+    "claim": "Alder Choir held a full four-part rehearsal on Tuesday.",
+    "opposite": "Alder Choir did not hold a full four-part rehearsal on Tuesday.",
+    "accounts": [
+      [
+        "Alder Choir has four sections of three. A full four-part rehearsal happens if and only if each section brings at least two. Eleven singers attended Tuesday.",
+        "With 11 of 12 singers present, every section has at least two."
+      ],
+      [
+        "Alder Choir has four sections of three. A full four-part rehearsal happens if and only if each section brings at least two. Seven singers attended Tuesday.",
+        "Four sections need at least eight singers, so seven cannot suffice."
+      ],
+      [
+        "Alder Choir has four sections of three. A full four-part rehearsal happens if and only if each section brings at least two. Nine singers attended Tuesday.",
+        "Nine singers can split 3-2-2-2 or 3-3-2-1 across the four sections."
+      ],
+      [
+        "Alder Choir has four sections of three. A full four-part rehearsal happens if and only if each section brings at least two. Three sections each brought all three singers on Tuesday.",
+        "Three sections had three singers, leaving the fourth section's turnout unstated."
+      ]
+    ],
+    "distractor": "Linden Choir has four sections of three and held a full four-part rehearsal on Tuesday after eleven singers attended."
+  },
+  {
+    "name": "Railway parcels",
+    "claim": "Parcel R19 reached Millbrook Station before noon.",
+    "opposite": "Parcel R19 did not reach Millbrook Station before noon.",
+    "accounts": [
+      [
+        "Redline Freight left Harbor Yard at 09:20 carrying Parcel R19 directly to Millbrook Station. The nonstop run takes 140 minutes.",
+        "Departing at 09:20 plus 140 minutes arrives at 11:40, before noon."
+      ],
+      [
+        "Redline Freight left Harbor Yard at 09:50 carrying Parcel R19 directly to Millbrook Station. The nonstop run takes 140 minutes.",
+        "Departing at 09:50 plus 140 minutes arrives at 12:10, after noon."
+      ],
+      [
+        "Redline Freight left Harbor Yard at 09:20 carrying Parcel R19 to Millbrook Station. Travel takes 140 minutes plus one stop lasting 10 to 30 minutes.",
+        "Adding 10 to 30 minutes puts arrival between 11:50 and 12:10."
+      ],
+      [
+        "Two 140-minute Redline Freight trains ran nonstop from Harbor Yard to Millbrook Station, leaving at 09:20 and 09:50. Parcel R19 rode one of those trains.",
+        "The 09:20 train arrives at 11:40, while the 09:50 arrives at 12:10."
+      ]
+    ],
+    "distractor": "Blueway Freight left Cedar Yard at 09:20 carrying Parcel T42 directly to Oakridge Station on a nonstop 140-minute run."
+  },
+  {
+    "name": "Clock repair",
+    "claim": "The Halstead mantel clock needs a new mainspring.",
+    "opposite": "The Halstead mantel clock does not need a new mainspring.",
+    "accounts": [
+      [
+        "At Finch Workshop, a clock needs a new mainspring if and only if actual torque is below 40. The Halstead mantel clock had actual torque of exactly 32.",
+        "Its actual torque of 32 is below the 40 threshold."
+      ],
+      [
+        "At Finch Workshop, a clock needs a new mainspring if and only if actual torque is below 40. The Halstead mantel clock had actual torque of exactly 40.",
+        "An actual torque of 40 is not below the 40 threshold."
+      ],
+      [
+        "At Finch Workshop, a clock needs a new mainspring if and only if actual torque is below 40. The Halstead mantel clock had a torque reading of 38, accurate within 5.",
+        "Within 5 of 38 allows actual torque from 33 to 43."
+      ],
+      [
+        "At Finch Workshop, every clock needing a new mainspring stops early, though worn gears also cause early stops. The Halstead mantel clock stopped early.",
+        "Stopping early could stem from worn gears rather than the mainspring."
+      ]
+    ],
+    "distractor": "At Finch Workshop, the Mercer wall clock needs a new mainspring after its actual torque measured 32, below 40."
+  },
+  {
+    "name": "Cheese tasting",
+    "claim": "Meadow Gold won the gold ribbon at the Autumn Cheese Tasting.",
+    "opposite": "Meadow Gold did not win the gold ribbon at the Autumn Cheese Tasting.",
+    "accounts": [
+      [
+        "Only three cheeses entered the Autumn Cheese Tasting with distinct scores, highest winning the gold ribbon. Meadow Gold beat Pine Ridge, and Pine Ridge beat River Chalk.",
+        "Meadow Gold topped Pine Ridge, which topped the only other entry."
+      ],
+      [
+        "Only three cheeses entered the Autumn Cheese Tasting with distinct scores, highest winning the gold ribbon. Pine Ridge beat Meadow Gold, and Meadow Gold beat River Chalk.",
+        "Pine Ridge outscored Meadow Gold, so Meadow Gold did not place first."
+      ],
+      [
+        "Only three cheeses entered the Autumn Cheese Tasting with distinct scores, highest winning the gold ribbon. Both Meadow Gold and River Chalk beat Pine Ridge.",
+        "Both Meadow Gold and River Chalk beat Pine Ridge, leaving first unsettled."
+      ],
+      [
+        "Four cheeses entered the Autumn Cheese Tasting with distinct scores, highest winning the gold ribbon. Meadow Gold beat Pine Ridge, and Pine Ridge beat River Chalk.",
+        "A fourth unnamed cheese could have scored either above or below Meadow Gold."
+      ]
+    ],
+    "distractor": "Only three cheeses entered the Winter Cheese Tasting with distinct scores, and Sunburst Brie won the gold ribbon by beating Moss Vale and Slate Curd."
+  }
+]
