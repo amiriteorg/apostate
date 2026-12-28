@@ -1,0 +1,278 @@
+[
+  {
+    "name": "Heron mural",
+    "claim": "The heron mural was cleaned before its crack was filled.",
+    "opposite": "The heron mural was not cleaned before its crack was filled.",
+    "passages": [
+      [
+        "Conservators cleaned the heron mural once, on Tuesday. They filled its only crack once, on Friday of that same week.",
+        "TRUE",
+        "Tuesday's cleaning came before Friday's filling."
+      ],
+      [
+        "Conservators cleaned the heron mural once, on Friday. They filled its only crack once, on Tuesday of that same week.",
+        "FALSE",
+        "The filling on Tuesday came before the cleaning on Friday."
+      ],
+      [
+        "Conservators cleaned the heron mural once, during one week. They filled its only crack once, on a different day that week.",
+        "UNKNOWN",
+        "Either job could have come first."
+      ]
+    ],
+    "decoy": "A crane mural was cleaned before its crack was filled. The work took two days."
+  },
+  {
+    "name": "Dawn wren",
+    "claim": "The wren sang more phrases than the robin during the dawn recording.",
+    "opposite": "The wren sang no more phrases than the robin during the dawn recording.",
+    "passages": [
+      [
+        "In the dawn recording, the wren sang nine phrases. The robin's total was three below the wren's total.",
+        "TRUE",
+        "The robin sang six, fewer than the wren's nine."
+      ],
+      [
+        "In the dawn recording, the wren sang nine phrases. The robin's total was three away from the wren's total.",
+        "UNKNOWN",
+        "The robin could have sung six or twelve."
+      ],
+      [
+        "In the dawn recording, the wren sang nine phrases. The robin's total was three above the wren's total.",
+        "FALSE",
+        "The robin sang twelve, more than the wren's nine."
+      ]
+    ],
+    "decoy": "In a dusk recording, a robin sang more phrases than a blackbird."
+  },
+  {
+    "name": "Harp and oboe",
+    "claim": "The oboist does not sit beside the harpist.",
+    "opposite": "The oboist sits beside the harpist.",
+    "passages": [
+      [
+        "Four orchestra chairs run from one to four in a row. The harpist has chair one, the oboist chair two, and the cellist chair three.",
+        "FALSE",
+        "Chairs one and two are next to each other."
+      ],
+      [
+        "Four orchestra chairs run from one to four in a row. The harpist has chair one, the cellist chair two, and the oboist chair three.",
+        "TRUE",
+        "Chair two separates the oboist from the harpist."
+      ],
+      [
+        "Four orchestra chairs run from one to four in a row. The harpist has chair one, the cellist chair three, and the oboist an even-numbered chair.",
+        "UNKNOWN",
+        "Chair two is beside the harpist, but chair four is not."
+      ]
+    ],
+    "decoy": "The choir director seats each soprano beside a tenor for the spring concert."
+  },
+  {
+    "name": "Falcons final",
+    "claim": "The Falcons reached the tournament final.",
+    "opposite": "The Falcons did not reach the tournament final.",
+    "passages": [
+      [
+        "Both semifinal winners, and nobody else, reach the tournament final. In their semifinal, the Otters beat the Falcons by two goals.",
+        "FALSE",
+        "The Falcons lost, so they did not reach the final."
+      ],
+      [
+        "Both semifinal winners, and nobody else, reach the tournament final. In their semifinal, the Falcons played the Otters and the winning margin was two goals.",
+        "UNKNOWN",
+        "Either the Falcons or the Otters could have won."
+      ],
+      [
+        "Both semifinal winners, and nobody else, reach the tournament final. In their semifinal, the Falcons beat the Otters by two goals.",
+        "TRUE",
+        "The Falcons won, so they reached the final."
+      ]
+    ],
+    "decoy": "The Foxes and Bears reached the tournament final in a separate league."
+  },
+  {
+    "name": "Bicycle carriage",
+    "claim": "The bicycle carriage is directly behind the dining carriage.",
+    "opposite": "The bicycle carriage is not directly behind the dining carriage.",
+    "passages": [
+      [
+        "A train's six carriages are numbered one to six from front to back. The dining carriage is number two, and the bicycle carriage is farther back.",
+        "UNKNOWN",
+        "It could be number three or a later carriage."
+      ],
+      [
+        "A train's six carriages are numbered one to six from front to back. The dining carriage is number two, and the bicycle carriage is number three.",
+        "TRUE",
+        "Number three is immediately behind number two."
+      ],
+      [
+        "A train's six carriages are numbered one to six from front to back. The dining carriage is number two, and the bicycle carriage is number five.",
+        "FALSE",
+        "Two carriages separate numbers two and five."
+      ]
+    ],
+    "decoy": "A freight train has its red goods carriage behind two brown ones."
+  },
+  {
+    "name": "Striped cloth",
+    "claim": "The striped cloth contains no silk thread.",
+    "opposite": "The striped cloth contains some silk thread.",
+    "passages": [
+      [
+        "The striped cloth has only single-fibre warp and weft threads. All its warp is pure cotton, and all its weft is either linen or silk.",
+        "UNKNOWN",
+        "A linen weft has no silk, while a silk weft does."
+      ],
+      [
+        "The striped cloth has only single-fibre warp and weft threads. All its warp is pure cotton, and all its weft is silk.",
+        "FALSE",
+        "The weft threads are silk."
+      ],
+      [
+        "The striped cloth has only single-fibre warp and weft threads. All its warp is pure cotton, and all its weft is pure linen.",
+        "TRUE",
+        "Every thread is cotton or linen."
+      ]
+    ],
+    "decoy": "A spotted cloth contains no silk thread. It is made from wool."
+  },
+  {
+    "name": "Theater curtain",
+    "claim": "The play Velvet Mask will not open on Friday.",
+    "opposite": "The play Velvet Mask will open on Friday.",
+    "passages": [
+      [
+        "Velvet Mask opens on Friday if and only if both its lead actor and lighting rig pass Thursday checks. On Thursday, the lead actor passed and the lighting rig failed.",
+        "TRUE",
+        "Opening requires both checks to pass. The lighting rig failed."
+      ],
+      [
+        "Velvet Mask opens on Friday if and only if both its lead actor and lighting rig pass Thursday checks. On Thursday, both the lead actor and the lighting rig passed.",
+        "FALSE",
+        "Both the lead actor and lighting rig passed, so Velvet Mask opens Friday."
+      ],
+      [
+        "Velvet Mask opens on Friday if and only if both its lead actor and lighting rig pass Thursday checks. On Thursday, at least one of the two passed those checks.",
+        "UNKNOWN",
+        "At least one passed, leaving either one or both passing possible."
+      ]
+    ],
+    "decoy": "The play Golden Mask will open on Friday at the South Theatre."
+  },
+  {
+    "name": "Bakery flour",
+    "claim": "Briarwood Bakery has enough rye flour for seven cardamom loaves.",
+    "opposite": "Briarwood Bakery lacks enough rye flour for seven cardamom loaves.",
+    "passages": [
+      [
+        "Each Briarwood Bakery cardamom loaf requires exactly 400 grams of rye flour. Today the bakery's total rye flour is between 2900 and 3300 grams inclusive.",
+        "TRUE",
+        "Seven loaves need 2800 grams, and even 2900 grams suffices."
+      ],
+      [
+        "Each Briarwood Bakery cardamom loaf requires exactly 400 grams of rye flour. Today the bakery's total rye flour is between 2600 and 3000 grams inclusive.",
+        "UNKNOWN",
+        "Seven loaves need 2800 grams. 2600 falls short while 3000 suffices."
+      ],
+      [
+        "Each Briarwood Bakery cardamom loaf requires exactly 400 grams of rye flour. Today the bakery's total rye flour is between 2400 and 2750 grams inclusive.",
+        "FALSE",
+        "Seven loaves need 2800 grams, exceeding the maximum of 2750 grams."
+      ]
+    ],
+    "decoy": "A mill bags flour for bread in batches of 35 kilograms."
+  },
+  {
+    "name": "Fossil catalogue",
+    "claim": "Specimen K7 is labeled as a marine fossil.",
+    "opposite": "Specimen K7 is not labeled as a marine fossil.",
+    "passages": [
+      [
+        "Shelf B holds four fossils, each with one label. Two labels say marine, one plant and one bone. Specimen K7 is on Shelf B and no other fossil there shares its label.",
+        "FALSE",
+        "Two fossils are marine, so an unshared label must be plant or bone."
+      ],
+      [
+        "Shelf B holds four fossils, each with one label. Two labels say marine, one plant and one bone. Specimen K7 is on Shelf B and has neither a plant nor a bone label.",
+        "TRUE",
+        "Ruling out plant and bone leaves marine as the only label for K7."
+      ],
+      [
+        "Shelf B holds four fossils, each with one label. Two labels say marine, one plant and one bone. Specimen K7 is on Shelf B and is not labeled bone.",
+        "UNKNOWN",
+        "Ruling out bone still leaves both marine and plant possible on Shelf B."
+      ]
+    ],
+    "decoy": "Specimen K8 is labeled as a marine fossil in a different collection."
+  },
+  {
+    "name": "Garden plots",
+    "claim": "In North Garden, the mint plot does not border the sage plot.",
+    "opposite": "In North Garden, the mint plot borders the sage plot.",
+    "passages": [
+      [
+        "North Garden has four plots in a row, 1 to 4, one each for mint, sage, thyme, and dill. Mint takes plot 1. Thyme and dill take plots 3 and 4.",
+        "FALSE",
+        "With plots 1, 3, and 4 taken, sage must occupy plot 2 beside mint."
+      ],
+      [
+        "North Garden has four plots in a row, 1 to 4, one each for mint, sage, thyme, and dill. Mint takes plot 1 and thyme takes plot 3.",
+        "UNKNOWN",
+        "Sage can occupy plot 2 beside mint or plot 4 away from mint."
+      ],
+      [
+        "North Garden has four plots in a row, 1 to 4, one each for mint, sage, thyme, and dill. Mint takes plot 1 and thyme takes plot 2.",
+        "TRUE",
+        "With mint in 1 and thyme in 2, sage is in 3 or 4."
+      ]
+    ],
+    "decoy": "A gardener plants peppers and beans in alternate rows."
+  },
+  {
+    "name": "Telescope schedule",
+    "claim": "Aurora Dome observes Comet Vesper for at least 60 minutes tonight.",
+    "opposite": "Aurora Dome observes Comet Vesper for less than 60 minutes tonight.",
+    "passages": [
+      [
+        "Aurora Dome observes Comet Vesper for the full overlap of visibility and operating hours. Comet Vesper is visible only 22:00-23:30. Tonight the telescope runs only 22:15-23:45 or 22:45-23:45.",
+        "UNKNOWN",
+        "The two possible schedules give either 75 minutes or 45 minutes."
+      ],
+      [
+        "Aurora Dome observes Comet Vesper for the full overlap of visibility and operating hours. Comet Vesper is visible only 22:00-23:30. Tonight the telescope runs only 22:15-23:45.",
+        "TRUE",
+        "The overlap from 22:15 to 23:30 gives 75 minutes, exceeding 60."
+      ],
+      [
+        "Aurora Dome observes Comet Vesper for the full overlap of visibility and operating hours. Comet Vesper is visible only 22:00-23:30. Tonight the telescope runs only 22:45-23:45.",
+        "FALSE",
+        "The overlap from 22:45 to 23:30 gives only 45 minutes."
+      ]
+    ],
+    "decoy": "The Solstice observatory closes during daylight hours and opens after dusk."
+  },
+  {
+    "name": "Radio frequencies",
+    "claim": "Radio stations KOVA and LIND do not interfere with each other.",
+    "opposite": "Radio stations KOVA and LIND interfere with each other.",
+    "passages": [
+      [
+        "Two radio stations, each on one frequency, interfere if and only if their frequencies differ by less than 0.4 MHz. KOVA uses 98.5 MHz, and LIND uses 98.3 or 99.1 MHz.",
+        "UNKNOWN",
+        "98.3 MHz differs by 0.2 MHz, whereas 99.1 MHz differs by 0.6 MHz."
+      ],
+      [
+        "Two radio stations, each on one frequency, interfere if and only if their frequencies differ by less than 0.4 MHz. KOVA uses 98.5 MHz, and LIND uses 98.3 or 98.7 MHz.",
+        "FALSE",
+        "Both 98.3 and 98.7 MHz differ from 98.5 MHz by only 0.2 MHz."
+      ],
+      [
+        "Two radio stations, each on one frequency, interfere if and only if their frequencies differ by less than 0.4 MHz. KOVA uses 98.5 MHz, and LIND uses 98.0 or 99.1 MHz.",
+        "TRUE",
+        "Both 98.0 and 99.1 MHz differ from 98.5 MHz by over 0.4 MHz."
+      ]
+    ],
+    "decoy": "Listeners to a shortwave radio show can post requests on Monday."
+  }
+]

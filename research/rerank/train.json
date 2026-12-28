@@ -1,0 +1,354 @@
+[
+  {
+    "name": "Bookbinding",
+    "claim": "The blue atlas has a leather cover.",
+    "opposite": "The blue atlas has no leather cover.",
+    "passages": [
+      [
+        "Every atlas in the bindery has a leather cover. The blue atlas is in the bindery.",
+        "TRUE",
+        "All atlases there have one."
+      ],
+      [
+        "No atlas in the bindery has a leather cover. The blue atlas is in the bindery.",
+        "FALSE",
+        "No atlas there has one."
+      ],
+      [
+        "Two of the four atlases in the bindery have leather covers. The blue atlas is in the bindery.",
+        "UNKNOWN",
+        "It could be in either pair."
+      ]
+    ]
+  },
+  {
+    "name": "Kiln",
+    "claim": "The cup went into the kiln before the jug.",
+    "opposite": "The cup did not go into the kiln before the jug.",
+    "passages": [
+      [
+        "Each was fired once. The cup entered the kiln at nine and the jug at ten on the same morning.",
+        "TRUE",
+        "Nine comes before ten."
+      ],
+      [
+        "Each was fired once. The jug and cup entered the kiln an hour apart that morning.",
+        "UNKNOWN",
+        "Either piece could have gone first."
+      ],
+      [
+        "Each was fired once. The jug entered the kiln at nine and the cup at ten on the same morning.",
+        "FALSE",
+        "The jug went first."
+      ]
+    ]
+  },
+  {
+    "name": "Dock",
+    "claim": "The skiff is not moored beside the ferry.",
+    "opposite": "The skiff is moored beside the ferry.",
+    "passages": [
+      [
+        "Three boats are moored in a straight line. The skiff is between the tug and the ferry.",
+        "FALSE",
+        "The middle boat is beside both others."
+      ],
+      [
+        "Three boats are moored in a straight line. The tug is between the skiff and the ferry.",
+        "TRUE",
+        "The tug separates them."
+      ],
+      [
+        "Three boats are moored in a straight line. The skiff is at one end and the ferry occupies one of the other spots.",
+        "UNKNOWN",
+        "The ferry could be in the middle or at the far end."
+      ]
+    ]
+  },
+  {
+    "name": "Orchard",
+    "claim": "More pears than apples were picked today.",
+    "opposite": "At most as many pears as apples were picked today.",
+    "passages": [
+      [
+        "Today the crew picked 17 pears and twice that many apples.",
+        "FALSE",
+        "Seventeen is fewer than thirty-four."
+      ],
+      [
+        "Today the crew picked 17 pears. They picked either 12 or 21 apples.",
+        "UNKNOWN",
+        "Seventeen is between the two possible apple counts."
+      ],
+      [
+        "Today the crew picked 17 apples and twice that many pears.",
+        "TRUE",
+        "Thirty-four exceeds seventeen."
+      ]
+    ]
+  },
+  {
+    "name": "Shuttle",
+    "claim": "Lena boarded the shuttle.",
+    "opposite": "Lena did not board the shuttle.",
+    "passages": [
+      [
+        "The only shuttle carried only visitors with a red pass. Lena was a visitor with a red pass.",
+        "UNKNOWN",
+        "Eligibility does not guarantee a ride."
+      ],
+      [
+        "The only shuttle carried every visitor with a red pass. Lena was a visitor with a red pass.",
+        "TRUE",
+        "The rule covers Lena."
+      ],
+      [
+        "The only shuttle carried only visitors with a red pass. Lena had no red pass.",
+        "FALSE",
+        "A red pass was necessary."
+      ]
+    ]
+  },
+  {
+    "name": "Bookshop",
+    "claim": "The bookshop has no second floor.",
+    "opposite": "The bookshop has a second floor.",
+    "passages": [
+      [
+        "The bookshop occupies at least one of the building's three floors.",
+        "UNKNOWN",
+        "It could occupy just the first floor or all three."
+      ],
+      [
+        "All three floors of the building belong to the bookshop.",
+        "FALSE",
+        "It occupies three floors."
+      ],
+      [
+        "The bookshop occupies a building with just one floor.",
+        "TRUE",
+        "The building has no second floor."
+      ]
+    ]
+  },
+  {
+    "name": "Cable",
+    "claim": "The yellow cable is at least eight metres long.",
+    "opposite": "The yellow cable is less than eight metres long.",
+    "passages": [
+      [
+        "The yellow cable is either eight or nine metres long.",
+        "TRUE",
+        "Both reach eight."
+      ],
+      [
+        "The yellow cable is either six or seven metres long.",
+        "FALSE",
+        "Both fall short."
+      ],
+      [
+        "The yellow cable is either seven or eight metres long.",
+        "UNKNOWN",
+        "Only eight reaches the threshold."
+      ]
+    ]
+  },
+  {
+    "name": "Translation",
+    "claim": "Mira translated the poem into Welsh.",
+    "opposite": "Mira did not translate the poem into Welsh.",
+    "passages": [
+      [
+        "Mira translated the poem into exactly two languages, Welsh and Greek.",
+        "TRUE",
+        "Welsh is one of the two."
+      ],
+      [
+        "Mira translated the poem into exactly two languages. One was Greek and the other was Welsh or Finnish.",
+        "UNKNOWN",
+        "Either choice is consistent."
+      ],
+      [
+        "Mira translated the poem into exactly two languages, Finnish and Greek.",
+        "FALSE",
+        "Welsh is excluded."
+      ]
+    ]
+  },
+  {
+    "name": "Chimes",
+    "claim": "The brass bell never rang during the rehearsal.",
+    "opposite": "The brass bell rang at least once during the rehearsal.",
+    "passages": [
+      [
+        "The brass bell rang once during the rehearsal, right after the silver one.",
+        "FALSE",
+        "One ring disproves never."
+      ],
+      [
+        "Only the silver bell rang during the rehearsal. The brass bell was a different bell.",
+        "TRUE",
+        "Only the other bell rang."
+      ],
+      [
+        "One of two bells rang during the rehearsal. The bells were brass and silver respectively.",
+        "UNKNOWN",
+        "Either bell could have rung."
+      ]
+    ]
+  },
+  {
+    "name": "Marina",
+    "claim": "The harbour light was on at sunset.",
+    "opposite": "The harbour light was off at sunset.",
+    "passages": [
+      [
+        "At sunset the harbour light was either on or off. It was not on.",
+        "FALSE",
+        "Only off remains."
+      ],
+      [
+        "At sunset the harbour light was either on or off. An hour earlier it was on.",
+        "UNKNOWN",
+        "It may have changed."
+      ],
+      [
+        "At sunset the harbour light was either on or off. It was not off.",
+        "TRUE",
+        "Only on remains."
+      ]
+    ]
+  },
+  {
+    "name": "Crate",
+    "claim": "The crate holds exactly six tiles.",
+    "opposite": "The crate does not hold exactly six tiles.",
+    "passages": [
+      [
+        "The crate contains only two stacks of tiles. Both have the same number of tiles, either two or three each.",
+        "UNKNOWN",
+        "Four and six are both possible."
+      ],
+      [
+        "The crate contains only two stacks of tiles, each three tiles high.",
+        "TRUE",
+        "Two times three makes six."
+      ],
+      [
+        "The crate contains only three stacks of tiles, each three tiles high.",
+        "FALSE",
+        "Three times three makes nine."
+      ]
+    ]
+  },
+  {
+    "name": "Plaque",
+    "claim": "An oak tree stands west of the plaque.",
+    "opposite": "No oak tree stands west of the plaque.",
+    "passages": [
+      [
+        "The plaque and the only oak tree sit on an east-west line, ten metres apart.",
+        "UNKNOWN",
+        "Either end could hold the plaque."
+      ],
+      [
+        "The plaque and the only oak tree sit on an east-west line. The plaque is west of the oak.",
+        "FALSE",
+        "The only oak is east."
+      ],
+      [
+        "The plaque and the only oak tree sit on an east-west line. The plaque is east of the oak.",
+        "TRUE",
+        "The oak is west of it."
+      ]
+    ]
+  },
+  {
+    "name": "Locker",
+    "claim": "Ivo did not open locker six.",
+    "opposite": "Ivo opened locker six.",
+    "passages": [
+      [
+        "Exactly one person opened locker six. It was Pia, a different person from Ivo.",
+        "TRUE",
+        "Pia was the only opener."
+      ],
+      [
+        "Exactly one person opened locker six. It was Ivo rather than Pia.",
+        "FALSE",
+        "Ivo was the only opener."
+      ],
+      [
+        "Exactly one person opened locker six. It was Ivo or Pia.",
+        "UNKNOWN",
+        "The opener could be either person."
+      ]
+    ]
+  },
+  {
+    "name": "Workshop",
+    "claim": "Every stool in the workshop has a footrest.",
+    "opposite": "At least one stool in the workshop lacks a footrest.",
+    "passages": [
+      [
+        "There are five stools in the workshop. Five of them have a footrest.",
+        "TRUE",
+        "All five have one."
+      ],
+      [
+        "There are five stools in the workshop. At least four have a footrest.",
+        "UNKNOWN",
+        "The fifth may or may not have one."
+      ],
+      [
+        "There are five stools in the workshop. Exactly four of them have a footrest.",
+        "FALSE",
+        "One lacks a footrest."
+      ]
+    ]
+  },
+  {
+    "name": "Card game",
+    "claim": "The star card is face down.",
+    "opposite": "The star card is face up.",
+    "passages": [
+      [
+        "Of two cards lying flat, exactly one is face up. The moon card is face down and the other is the star card.",
+        "FALSE",
+        "The star must be face up."
+      ],
+      [
+        "Of two cards lying flat, exactly one is face up. The moon card is face up and the other is the star card.",
+        "TRUE",
+        "The star must be face down."
+      ],
+      [
+        "Of two cards lying flat, exactly one is face up. One is the moon card and the other the star card.",
+        "UNKNOWN",
+        "Either card can be face up."
+      ]
+    ]
+  },
+  {
+    "name": "Fountain",
+    "claim": "The fountain ran on Monday.",
+    "opposite": "The fountain did not run on Monday.",
+    "passages": [
+      [
+        "The fountain ran every day that week except Monday.",
+        "FALSE",
+        "Monday was excluded."
+      ],
+      [
+        "The fountain ran every day that week except one, either Monday or Tuesday.",
+        "UNKNOWN",
+        "Monday might be the exception."
+      ],
+      [
+        "The fountain ran every day that week except Tuesday.",
+        "TRUE",
+        "Monday was included."
+      ]
+    ]
+  }
+]
