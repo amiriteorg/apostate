@@ -19,3 +19,7 @@ A complete problem needs six correct whole replies. Also count how often both ve
 For a candidate to advance it must beat both original and instruction on complete problems on each machine, with no correct replies lost from the original on either task. Show losses against the instruction too. A practice pass would still require an independent test and review. Use problems as the units of comparison. The repeated prompts do not give 72 independent observations.
 
 This is development data prepared with AI assistance. The [proposed external test](../lab/index.html) needs 30 new problems across these three topics written and independently checked by people before model runs. No outside review or sealed evaluation is claimed here.
+
+## Pre-run review
+
+After an AI review we clarified boarding eligibility and ferry capacity, and replaced a voting problem resembling an earlier question with Ribbon. The [problem compiler](../../protocol.py) appends “The final entry replaces the first entry.”, the first entry and the final entry to the rule. The first version repeats the original entry verbatim. The second uses the change. The answer key records the first label and the second must be its opposite. Neither keys nor reasons enter the questions. This revision precedes inference.

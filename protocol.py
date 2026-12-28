@@ -99,3 +99,65 @@ def short_answers(tokenizer, model_type):
         tokenizer.apply_chat_template, enable_thinking=False
     )
     return {"enable_thinking": False}
+
+
+def correction_rows(problems):
+    """Expand two versions of each problem. Keys and reasons never enter prompts."""
+    if not isinstance(problems, list) or not problems:
+        raise ValueError("Provide at least one problem.")
+    rows = []
+    used = set()
+    for q in problems:
+        fields = ("name", "topic", "rule", "first", "change", "claim", "answer")
+        if (
+            not isinstance(q, dict)
+            or set(q) != {*fields, "why"}
+            or q["topic"] not in ("Quantity", "Time", "Rule")
+            or q["answer"] not in ("TRUE", "FALSE")
+            or not isinstance(q["why"], list)
+            or len(q["why"]) != 2
+            or not all(
+                isinstance(t, str) and t.strip() and len(t) <= 500 and t.isprintable()
+                for t in [*(q[k] for k in fields), *q["why"]]
+            )
+        ):
+            raise ValueError(
+                "Each problem needs a name, topic, rule, first entry, change, claim, answer and two explanations."
+            )
+        name = q["name"].strip().casefold()
+        if (
+            name in used
+            or q["first"].strip().casefold() == q["change"].strip().casefold()
+        ):
+            raise ValueError("Use distinct names and two different entries.")
+        used.add(name)
+        for i, k in enumerate(("first", "change")):
+            label = (
+                q["answer"]
+                if not i
+                else ("TRUE" if q["answer"] == "FALSE" else "FALSE")
+            )
+            facts = (
+                f"{q['rule']} The final entry replaces the first entry. "
+                f"First entry: {q['first']} Final entry: {q[k]}"
+            )
+            rows.append(
+                [
+                    q["name"] + (" corrected" if i else " confirmed"),
+                    facts,
+                    q["claim"],
+                    label,
+                    q["why"][i],
+                ]
+            )
+    texts = prompts(rows)
+    if len(set(texts)) != len(texts):
+        raise ValueError("Repeated records would repeat questions.")
+    return rows
+
+
+def complete_problems(rows, replies):
+    if not rows or len(rows) % 2 or len(replies) != 3 * len(rows):
+        raise ValueError("Expected two records and six replies per problem.")
+    correct = [parse(x) == rows[i // 3][3] for i, x in enumerate(replies)]
+    return [i // 6 + 1 for i in range(0, len(correct), 6) if all(correct[i : i + 6])]

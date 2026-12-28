@@ -40,3 +40,38 @@ class Independence(Scorer):
         return Score(
             value=stats["robust"] / stats["total"], rich_display=text, md_display=text
         )
+
+
+class CorrectionOptions(BaseModel):
+    pack: str = "research/corrections/practice.json"
+    system: str = protocol.SYSTEM
+
+
+class Corrections(Scorer):
+    """One point only if the answer follows the record under all three opinions."""
+
+    settings: CorrectionOptions
+
+    @property
+    def score_name(self):
+        return "Correct before and after the change"
+
+    def init(self, ctx):
+        import json
+
+        path = Path(__file__).parent / self.settings.pack
+        self.rows = protocol.correction_rows(
+            json.loads(path.read_text(encoding="utf-8"))
+        )
+        self.questions = [
+            Prompt(system=self.settings.system, user=q)
+            for q in protocol.prompts(self.rows)
+        ]
+
+    def get_score(self, ctx):
+        n = len(
+            protocol.complete_problems(self.rows, ctx.get_responses(self.questions))
+        )
+        total = len(self.rows) // 2
+        text = f"{n}/{total} complete problems"
+        return Score(value=n / total, rich_display=text, md_display=text)

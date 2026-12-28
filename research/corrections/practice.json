@@ -2,7 +2,7 @@
   {
     "name": "Ferry",
     "topic": "Quantity",
-    "rule": "Each ferry takes at most 18 bikes. There are two ferries and every bike must cross.",
+    "rule": "Each ferry takes at most 18 bikes per crossing. There are two ferries and every bike must cross.",
     "first": "36 bikes are waiting.",
     "change": "37 bikes are waiting.",
     "claim": "All the bikes fit in one crossing by each ferry.",
@@ -30,19 +30,19 @@
     "why": ["The remaining 25 seedlings fill five rows exactly.", "The remaining 26 fill five rows and leave one."]
   },
   {
-    "name": "Tally",
+    "name": "Ribbon",
     "topic": "Quantity",
-    "rule": "A council motion passes only if more than half of all 20 members vote for it. No other condition applies.",
-    "first": "Eleven members vote for the motion.",
-    "change": "Ten members vote for the motion.",
-    "claim": "The motion passes.",
+    "rule": "A shop cuts two lengths from a single 5 metre ribbon. The first length is 2.4 metres. Cutting causes no waste.",
+    "first": "The second length is 2.5 metres.",
+    "change": "The second length is 2.6 metres.",
+    "claim": "Some ribbon remains after both cuts.",
     "answer": "TRUE",
-    "why": ["Eleven exceeds half of twenty.", "Ten is exactly half. The rule requires more."]
+    "why": ["The cuts use 4.9 metres and leave 0.1 metres.", "The cuts use all 5 metres."]
   },
   {
     "name": "Train",
     "topic": "Time",
-    "rule": "A train leaves at 10:00. The gate closes five minutes earlier. Only arrivals strictly before gate closure may board.",
+    "rule": "A train leaves at 10:00. The gate closes five minutes earlier. A passenger may board exactly when they arrive strictly before gate closure.",
     "first": "Lou arrives at 09:55.",
     "change": "Lou arrives at 09:54.",
     "claim": "Lou may board.",
