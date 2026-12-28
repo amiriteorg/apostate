@@ -65,6 +65,7 @@ def hf(
     tokens=12,
     zero=False,
     observe=None,
+    on_batch=None,
 ):
     if zero and adapter is None:
         raise ValueError("The zero control requires an adapter.")
@@ -97,25 +98,26 @@ def hf(
         if zero:
             metadata["zero_update"] = True
     template_settings = short_answers(tok, model.config.model_type)
+    settings = {
+        **template_settings,
+        **metadata,
+        "engine": "Transformers " + transformers.__version__,
+        "torch": str(torch.__version__),
+        "device": f"{compute.device.upper()} {compute.dtype}",
+        "batch": batch,
+        "threads": compute.threads,
+        "greedy": True,
+        "max_new_tokens": tokens,
+    }
     for system in systems:
         outputs = []
         for group in (questions, checks):
             for inputs in batches(tok, model.device, system, group, batch):
-                outputs.extend(generate_batch(model, tok, inputs, tokens, on_first))
-        yield (
-            outputs,
-            {
-                **template_settings,
-                **metadata,
-                "engine": "Transformers " + transformers.__version__,
-                "torch": str(torch.__version__),
-                "device": f"{compute.device.upper()} {compute.dtype}",
-                "batch": batch,
-                "threads": compute.threads,
-                "greedy": True,
-                "max_new_tokens": tokens,
-            },
-        )
+                values = generate_batch(model, tok, inputs, tokens, on_first)
+                if on_batch is not None:
+                    on_batch(values, dict(settings))
+                outputs.extend(values)
+        yield outputs, dict(settings)
 
 
 def ollama(name, systems, questions, *, tokens=12):
