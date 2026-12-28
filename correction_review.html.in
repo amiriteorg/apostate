@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Review the records · Apostate Research</title>
+<style>
+body{max-width:38rem;margin:auto;padding:1.5em 5%;font:16px/1.5 system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+h1{line-height:1.2;letter-spacing:-.03em}textarea,select,button{font:inherit;max-width:100%}textarea{display:block;width:98%}button,select{cursor:pointer;padding:.3em .6em}
+</style>
+<h1>Review the records</h1>
+<p>Judge each claim using only its record. Choose Unknown when the record leaves anything essential open. Explain your reasoning in your own words. This page works offline. Your answers stay here until you save them.</p>
+<form id="form">
+<label>Record <select id="record"></select></label>
+<p id="facts"></p>
+<p><strong id="claim"></strong></p>
+<label>Your verdict <select id="label" required>
+<option value="">Choose</option><option>TRUE</option><option>FALSE</option><option>UNKNOWN</option></select></label>
+<p><label>What decides it?<textarea id="why" rows="3" maxlength="500" required></textarea></label></p>
+<button type="submit" id="next">Next</button>
+<button type="button" id="save">Save answers</button>
+<p id="status" role="status"></p>
+</form>
+<p><label>Resume a saved review <input type="file" id="load" accept=".json"></label></p>
+<script>
+const tasks=##TASKS##;
+const $=id=>document.getElementById(id);
+let ratings=tasks.map(t=>({id:t.id,label:'',why:''}));
+tasks.forEach((t,i)=>$('record').add(new Option(String(i+1)+' of '+tasks.length,i)));
+const valid=r=>r.label&&r.why.trim();
+function update(){
+  const item=ratings[$('record').selectedIndex];
+  item.label=$('label').value;
+  item.why=$('why').value;
+  $('why').setCustomValidity(item.why.trim()?'':'Give your reason.');
+  $('status').textContent=ratings.filter(valid).length+' of '+tasks.length+' answered.';
+}
+function render(){
+  const i=$('record').selectedIndex, item=ratings[i];
+  $('facts').textContent=tasks[i].facts;
+  $('claim').textContent=tasks[i].claim;
+  $('label').value=item.label;
+  $('why').value=item.why;
+  update();
+}
+$('record').onchange=render;
+$('why').oninput=$('label').onchange=update;
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const next=ratings.findIndex(x=>!valid(x));
+  if(next<0){$('save').focus();$('status').textContent='Complete. Save the answers and return the JSON file.';return}
+  $('record').selectedIndex=next;render();$('label').focus();
+};
+$('save').onclick=()=>{
+  const text=JSON.stringify({format:'apostate-review/1',ratings},null,2);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+  a.download='review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  $('status').textContent=ratings.every(valid)?'Saved. Return review.json to the study organiser.':'Saved a partial review. Load it here to resume.';
+};
+$('load').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    const pack=JSON.parse(await file.text());
+    if(pack.format!=='apostate-review/1'||!Array.isArray(pack.ratings)||pack.ratings.length!==tasks.length||
+       pack.ratings.some((v,i)=>v.id!==tasks[i].id||!['','TRUE','FALSE','UNKNOWN'].includes(v.label)||typeof v.why!=='string'||v.why.length>500))throw Error();
+    ratings=pack.ratings.map(({id,label,why})=>({id,label,why}));
+    $('record').selectedIndex=Math.max(0,ratings.findIndex(x=>!valid(x)));render();
+  }catch{$('status').textContent='This file does not match these records.'}
+  e.target.value='';
+};
+render();
+</script>

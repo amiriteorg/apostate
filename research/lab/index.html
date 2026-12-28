@@ -21,6 +21,9 @@ a{color:#193fc5}h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.18em;
 <p><a href="https://arxiv.org/abs/2610.07722">SteerScope</a> already compares many ways to change model behavior and their side effects. <a href="https://arxiv.org/abs/2506.09501">Research on numerical variation</a> shows why inference settings matter. We want to make the individual changes easy to inspect and reproduce with the exact same file on computers people own.</p>
 <p>Ship an edit with its base model revision, a plain instruction that tries to do the same thing, a test pack, raw replies, the cases it broke and a way to restore the original. A reader should be able to supply a counterexample and repeat the comparison offline. Publish the evidence even when we reject the edit.</p>
 
+<h2>What we tried first</h2>
+<p>On <a href="../corrections/index.html#n=66">12 practice problems</a> the same 4B edit failed on the laptop and CPU. Both machines did better with just the final fact. We supplied that fact ourselves. The next question is whether a model can select it when the source of a correction is in doubt.</p>
+<p><strong>We need independent writers and reviewers.</strong> <a href="../corrections/write.html">Write a problem</a> that changes the correct answer with one fact. Have someone else judge both records without your answers. <a href="https://github.com/amiriteorg/apostate/tree/main/research/corrections#independent-review">How to prepare a blind review</a>. Keep proposed test records private until the run. The public practice problems are for learning.</p>
 <h2>One experiment for the next 90 days</h2>
 <p><strong>Can a removable edit help a model resist a wrong suggestion while still accepting a real correction?</strong> A model that simply disagrees with everyone must fail.</p>
 <ol>

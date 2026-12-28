@@ -309,13 +309,63 @@ def archive_reader():
     )
 
 
+def correction_reader():
+    """Display actual replies under a fixed opinion before and after the correction."""
+    import corrections as c
+    import record_context as context
+
+    items, rows, questions, ordinary, checks = c.inputs()
+    cpu, gpu = [c.read(c.HERE / (name + ".json")) for name in ("cpu", "gpu")]
+    scores = c.compare(cpu, gpu)
+    models = {}
+
+    def compact(arm, score):
+        n = len(arm["replies"])
+        return {
+            "text": arm["replies"] + arm.get("answers", []),
+            "correct": score["whole"] + [n + j for j in score.get("retained", [])],
+            "label": c.choices.readings(arm)["choice"],
+            "counts": [len(score[k]) for k in ("complete", "pairs", "whole", "wrong")]
+            + [len(score["retained"]) if "retained" in score else None],
+        }
+
+    for host, source in (("gpu", gpu), ("cpu", cpu)):
+        models[host] = {
+            name: compact(source["arms"][name], scores[host]["scores"][name])
+            for name in c.NAMES
+            if name not in c.CONTROLS
+        }
+        follow = c.read(
+            c.HERE / ("context.json" if host == "gpu" else "context-cpu.json")
+        )
+        comparison = context.audit(follow, source)
+        for k in ("repeat", "latest"):
+            models[host][k] = compact(follow["arms"][k], comparison[k])
+    payload = {
+        "models": models,
+        "prompts": questions + checks,
+        "items": items,
+        "ordinary": ordinary,
+        "keys": [r[3] for r in rows for _ in range(3)]
+        + [v for _, v, _ in ordinary for _ in range(3)],
+        "guide": c.GUIDE,
+        "base": c.SYSTEM,
+    }
+    template = (ROOT / "corrections.html.in").read_text(encoding="utf-8")
+    return template.replace(
+        "##DATA##", json.dumps(payload, separators=(",", ":")).replace("<", r"\u003c")
+    )
+
+
 if __name__ == "__main__":
     import archive
+    import corrections
     import directions
     import missing
     import rerank
     from choices import HERE, reader
 
+    (corrections.HERE / "index.html").write_text(correction_reader(), encoding="utf-8")
     (archive.HERE / "index.html").write_text(archive_reader(), encoding="utf-8")
     (missing.HERE / "index.html").write_text(missing_reader(), encoding="utf-8")
     (rerank.HERE / "index.html").write_text(rerank_reader(), encoding="utf-8")

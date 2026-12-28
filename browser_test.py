@@ -1,10 +1,12 @@
 """Run from this directory with Playwright and its Chromium headless shell."""
 
 import json
+import tempfile
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+import review_pack
 from audit import audit
 
 url = Path("index.html").resolve().as_uri()
@@ -509,6 +511,111 @@ with sync_playwright() as pw:
             assert p.evaluate("document.documentElement.scrollWidth") <= width
         assert not errors, errors
         print(width, "label comparisons passed")
+
+        writer = Path("research/corrections/write.html").resolve().as_uri()
+        p.goto(writer)
+        case = json.loads(Path("research/corrections/practice.json").read_text())[0]
+        for name in ("name", "first", "rule", "claim"):
+            p.fill("#" + name, case[name])
+        p.fill("#change", case["first"])
+        p.select_option("#answer", "TRUE")
+        for i, reason in enumerate(case["why"], 1):
+            p.fill("#why" + str(i), reason)
+        p.click("#add")
+        assert "two different entries" in p.inner_text("#status")
+        p.fill("#change", case["change"])
+        p.click("#add")
+        assert p.locator("#items li").count() == 1
+        p.get_by_role("button", name="Edit", exact=True).click()
+        p.fill("#name", "Alternative")
+        p.click("#add")
+        assert "Alternative" in p.inner_text("#items")
+        with p.expect_download() as downloaded:
+            p.click("#save")
+        draft = downloaded.value.path()
+        items = json.loads(draft.read_text())
+        assert items == [{**case, "name": "Alternative"}]
+        p.get_by_role("button", name="Remove", exact=True).click()
+        assert p.is_disabled("#save")
+        p.set_input_files("#load", draft)
+        p.locator("#items li").wait_for()
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "review.html"
+            file.write_text(review_pack.page(items), encoding="utf-8")
+            p.goto(file.as_uri())
+            assert "Alternative" not in p.content()
+            assert case["why"][0] not in p.content()
+            for n in range(2):
+                correct = case["change"] not in p.inner_text("#facts")
+                p.select_option("#label", "TRUE" if correct else "FALSE")
+                p.fill(
+                    "#why",
+                    "Review confirms capacity."
+                    if correct
+                    else "Capacity is insufficient.",
+                )
+                p.click("#next")
+                if n == 0:
+                    with p.expect_download() as partial:
+                        p.click("#save")
+                    p.reload()
+                    p.set_input_files("#load", partial.value.path())
+                    p.locator("#status", has_text="1 of 2").wait_for()
+                    assert p.input_value("#record") == "1"
+            with p.expect_download() as saved:
+                p.click("#save")
+            review_pack.check(items, json.loads(saved.value.path().read_text()))
+            assert p.evaluate("document.documentElement.scrollWidth") <= width
+        assert not errors, errors
+        print(width, "blind correction review passed")
+
+        study = Path("research/corrections/index.html").resolve().as_uri()
+        p.goto(study + "#n=66")
+        assert "Stamp" in p.inner_text("#title")
+        assert "3 gained, 3 lost" in p.inner_text("#summary")
+        assert "Heretic ARA · GPU · correct" in p.inner_text("#replies")
+        p.click("#flip")
+        assert p.input_value("#question") == "63"
+        assert "Answer: FALSE" in p.inner_text("#key")
+        p.click("#hint")
+        assert p.input_value("#question") == "61"
+        p.select_option("#filter", "lost")
+        assert p.input_value("#question") == "9"
+        assert p.locator("#question option").count() == 3
+        p.select_option("#filter", "gained")
+        p.select_option("#question", "100")
+        assert not p.is_visible("#flip")
+        assert "Answer: 3" in p.inner_text("#key")
+        p.select_option("#method", "latest")
+        assert p.input_value("#question") == "1"
+        assert "24 gained, 1 lost" in p.inner_text("#summary")
+        p.goto(study + "#n=69&method=latest")
+        p.locator("#title", has_text="Keys").wait_for()
+        p.locator("details summary").first.click()
+        assert "First entry:" not in p.locator("#prompts pre").last.inner_text()
+        p.locator("details summary").last.click()
+        assert "CPU" in p.inner_text("#other")
+        p.select_option("#host", "cpu")
+        assert "GPU" in p.inner_text("#other")
+        p.goto(study + "#n=10000&host=nope&filter=no&method=__proto__")
+        p.locator("#title", has_text="Ferry").wait_for()
+        assert p.input_value("#method") == "ara"
+        assert p.evaluate("""() => {
+            for(let k=0;k<84;k++){
+                const v=['ara','repeat','random','latest','instruction'][k%5],host=k%2?'gpu':'cpu';
+                const n=1+(k*37)%data.models[host][v].text.length;
+                history.replaceState(null,'','#n='+n+'&host='+host+'&method='+v);render();
+                if (document.documentElement.scrollWidth>innerWidth ||
+                   $('question').value!==String(n) || $('results').children.length!==6 ||
+                   $('replies').querySelectorAll('pre').length!==2 ||
+                   $('key').textContent.indexOf('Answer: '+data.keys[n-1])!==0 ||
+                   $('prompts').querySelector('pre').textContent!==data.base+'\\n\\n'+data.prompts[n-1]) return false;
+            }
+            return true;
+        }""")
+        assert not errors, errors
+        print(width, "correction replay passed")
 
         p.goto(Path("research/lab/index.html").resolve().as_uri())
         assert "What survives" in p.inner_text("h1")

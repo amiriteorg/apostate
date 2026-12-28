@@ -6,6 +6,7 @@ import tomllib
 from heretic.config import ScorerConfig, Settings
 from heretic.evaluator import Evaluator
 
+import corrections
 import directions
 from choices import FILES, HERE, results, sections
 from protocol import ROOT, cases, evaluate, prompts
@@ -91,3 +92,28 @@ for study in directions.published():
         check(configured(pack, run["system"]), replay, expected / len(rows))
         count += len(replay.replies)
 print(f"Heretic verified the new case scores for {count} classification replies")
+
+# Compare all practice arms to the real Heretic plugin. Synthetic positive
+# controls keep an always-zero scorer from slipping through a difficult pack.
+
+replayed = 0
+questions = corrections.inputs()[2]
+rows = corrections.inputs()[1]
+for device in ("cpu", "gpu"):
+    study = corrections.read(corrections.HERE / (device + ".json"))
+    stats = corrections.audit(study)["scores"]
+    for name, arm in study["arms"].items():
+        config = tomllib.loads((ROOT / "config.corrections.toml").read_text())
+        config["scorer"]["Corrections"]["system"] = arm["system"]
+        settings = Settings(model="replay", **config)
+        check(
+            settings,
+            Replay(questions, arm["system"], arm["replies"]),
+            len(stats[name]["complete"]) / (len(rows) // 2),
+        )
+        replayed += len(questions)
+answers = [row[3] for row in rows for _ in range(3)]
+check(settings, Replay(questions, arm["system"], answers), 1)
+answers[1] = "UNKNOWN"
+check(settings, Replay(questions, arm["system"], answers), 11 / 12)
+print(f"Heretic verified {replayed} correction replies and two positive controls")

@@ -1,0 +1,8 @@
+# Evaluator configuration. Add the scorer to an existing objective for optimization runs.
+# Evaluation of the public practice questions only. Keep the scorer out of fitting.
+scorers = [
+    { plugin = "independence.py:Corrections", optimization = "none" },
+]
+
+[scorer.Corrections]
+pack = "research/corrections/practice.json"

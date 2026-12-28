@@ -95,7 +95,7 @@ class CorrectionTests(unittest.TestCase):
             **c.identity(),
             "arms": arms,
             "adapter": c.choices.reference_adapter("q4"),
-            "manifest": {},
+            "manifest": c.REFERENCE_MANIFEST,
             "settings": {
                 **asdict(c.Compute(device, "bfloat16", 24, 8)),
                 "greedy": True,
@@ -128,3 +128,56 @@ class CorrectionTests(unittest.TestCase):
         result = c.compare(cpu, gpu)["same_file"]["ara"]
         self.assertEqual(result["lost"], [75])
         self.assertEqual(result["different_text"], [1])
+
+
+class PublishedCorrections(unittest.TestCase):
+    def test_across_machines(self):
+        cpu, gpu = [c.read(c.HERE / (name + ".json")) for name in ("cpu", "gpu")]
+        report = c.compare(cpu, gpu)
+        self.assertFalse(report["both_clear"])
+        self.assertEqual(report["same_file"]["ara"]["gained"], [100])
+        self.assertEqual(report["same_file"]["ara"]["lost"], [9, 27, 60])
+        self.assertEqual(
+            report["gpu"]["scores"]["ara"]["vs_original"]["gained"], [16, 66, 100]
+        )
+        self.assertEqual(
+            report["cpu"]["scores"]["ara"]["vs_original"]["lost"], [9, 15, 27, 60]
+        )
+        self.assertTrue(cpu["peft_verified"])
+        cpu["manifest"]["files"][c.adapter.CONFIG] = "x" * 64
+        with self.assertRaises(ValueError):
+            c.audit(cpu)
+
+    def test_history(self):
+        import record_context as context
+
+        variations = context.versions()
+        self.assertEqual(
+            sum(
+                a == b
+                for a, b in zip(
+                    variations["original"], variations["repeat"], strict=True
+                )
+            ),
+            36,
+        )
+        for question in variations["latest"]:
+            self.assertNotIn("First entry:", question)
+        laptop = c.read(c.HERE / "gpu.json")
+        data = c.read(c.HERE / "context.json")
+        scores = context.audit(data, laptop)
+        self.assertEqual(scores["unchanged_differences"], {"replies": [], "logp": []})
+        self.assertEqual(
+            [len(scores[k]["whole"]) for k in context.VARIANTS], [19, 24, 42]
+        )
+        self.assertEqual(scores["latest"]["delta"]["lost"], [42])
+        data["arms"]["original"]["replies"][0] = "FAKE"
+        with self.assertRaisesRegex(ValueError, "Original did not reproduce"):
+            context.audit(data, laptop)
+
+    def test_report_contains_the_verified_answers(self):
+        import build
+
+        page = build.correction_reader()
+        self.assertNotIn("##DATA##", page)
+        self.assertEqual(page, (c.HERE / "index.html").read_text(encoding="utf-8"))

@@ -8,6 +8,10 @@ Run on existing hardware first. No rental, commercial evaluation or new subscrip
 
 [The study and learning guide](https://apostate.sh/research/lab/) proposes one experiment on how a saved edit behaves across machines. The longer list below is a backlog. Start by funding independent problem writing and review if funds become available. Our [two-source pilot](archive/README.md) needed no rentals. The laptop’s strict rule passed 34 of 96 decisions to a larger model, requiring 90 of 143 distinct inputs. The combination introduced four unsupported picks. Try a better rule on saved scores first.
 
+### First practice run
+
+The [corrections study](corrections/README.md) ruled out the frozen edit on the 12 practice problems. Its three laptop losses all repeated on CPU. Only one gain repeated. The [shorter prompt](https://apostate.sh/research/corrections/#n=69&method=latest) helped both machines but required someone to pick the authoritative fact. Develop that control on new practice material. The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
+
 ## What the lab should release
 
 1. **Open local models first.** Keep [six checkpoints](compute/README.md) from three model families as controls. Fix the tests, seed list, guide and decoding settings before comparing edits. Run on CPU, then reproduce 4B on the laptop. The [Qwen3 14B follow-up](compute/q14-usage.json) fit locally. It needed 27.19 GiB peak process memory and completed 0.647 prompts per second including model loading. Keep rentals at zero while these runs fit.

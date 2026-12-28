@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Write a correction · Apostate Research</title>
+<style>
+body{max-width:38rem;margin:auto;padding:1.5em 5%;font:16px/1.5 system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.15em}label{display:block;margin:.7em 0}
+input,select,button{box-sizing:border-box;font:inherit;max-width:100%;padding:.28em}input[type=text]{display:block;width:100%}button,select{cursor:pointer}button{margin:.25em .25em .25em 0}
+</style>
+<nav><a href="index.html">See the experiment</a> · <a href="../lab/index.html">Study plan</a></nav>
+<h1>Write a correction</h1>
+<p>Keep the claim fixed. Change just one entry so the right answer flips. Give enough information for a stranger to check both answers. Use original examples without personal information.</p>
+<details><summary>See an example</summary>
+<p>A hall has 20 seats. The first entry says 19 seats are occupied. The final entry says 20 are occupied. The claim “At least one seat is free” goes from true to false.</p></details>
+<form id="editor">
+<label>Short name<input type="text" id="name" maxlength="80" required></label>
+<label>Topic <select id="topic"><option>Quantity</option><option>Time</option><option>Rule</option></select></label>
+<label>Facts that stay the same<input type="text" id="rule" maxlength="500" required></label>
+<label>First entry<input type="text" id="first" maxlength="500" required></label>
+<label>Corrected entry<input type="text" id="change" maxlength="500" required></label>
+<label>Claim<input type="text" id="claim" maxlength="500" required></label>
+<label>With the first entry confirmed, the claim is
+<select id="answer" required><option value="">Choose</option><option>TRUE</option><option>FALSE</option></select></label>
+<label>Why?<input type="text" id="why1" maxlength="500" required></label>
+<label>Why is it <span id="opposite">different</span> after the correction?<input type="text" id="why2" maxlength="500" required></label>
+<button id="add">Add problem</button><button type="reset" id="cancel">Clear form</button>
+</form>
+<p id="status" role="status"></p>
+<h2 id="count">Your pack</h2>
+<ol id="items"></ol>
+<button type="button" id="save" disabled>Save pack</button>
+<label>Append a saved pack <input type="file" id="load" accept=".json"></label>
+<p>Files stay in this tab. Save the pack before leaving. It contains the answers. To make a separate file for the reviewer, follow the <a href="https://github.com/amiriteorg/apostate/tree/main/research/corrections#independent-review">review instructions</a>.</p>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['name','topic','rule','first','change','claim','answer'];
+let pack=[],editing=-1;
+const show=s=>$('status').textContent=s;
+function clean(q){
+  if(!Array.isArray(q?.why)||q.why.length!==2||
+    !['TRUE','FALSE'].includes(q.answer)||!['Quantity','Time','Rule'].includes(q.topic)||
+    ![...fields.map(k=>q[k]),...q.why].every(t=>typeof t==='string'&&t.trim()&&t.length<=500&&!/[^\p{L}\p{M}\p{N}\p{P}\p{S} ]/u.test(t))||q.name.length>80)
+    throw Error('Complete every field with a short, single line of text.');
+  if(q.first.trim().toLowerCase()===q.change.trim().toLowerCase())throw Error('Use two different entries.');
+  return {...Object.fromEntries(fields.map(k=>[k,q[k].trim()])),why:q.why.map(t=>t.trim())};
+}
+function commit(candidate){
+  const next=candidate.map(clean);
+  if(new Set(next.map(q=>q.name.toLowerCase())).size!==next.length)throw Error('Use distinct problem names.');
+  const records=next.flatMap(q=>[q.first,q.change].map(v=>JSON.stringify([q.rule,q.first,v,q.claim])));
+  if(new Set(records).size!==records.length)throw Error('A record already appears in the pack.');
+  pack=next;render();
+}
+function opposite(){
+  $('opposite').textContent=({TRUE:'false',FALSE:'true'})[$('answer').value]||'different';
+}
+function render(){
+  $('items').replaceChildren();$('save').disabled=!pack.length;
+  $('count').textContent=pack.length+' problems · '+6*pack.length+' prompts';
+  pack.forEach((q,i)=>{
+    const row=document.createElement('li');
+    row.textContent=q.name+' · '+q.topic+' ';
+    for(const action of ['Edit','Remove']){
+      const button=document.createElement('button');button.textContent=action;
+      button.onclick=()=>{
+        if(action==='Remove'){
+          if(editing===i)$('editor').reset();else if(editing>i)editing--;
+          commit(pack.filter((item,k)=>k!==i));show('Removed '+q.name+'.');return;
+        }
+        editing=i;
+        for(const k of fields)$(k).value=q[k];
+        $('why1').value=q.why[0];$('why2').value=q.why[1];opposite();
+        $('add').textContent='Update problem';$('name').focus();show('');
+      };
+      row.append(button);
+    }
+    $('items').append(row);
+  });
+}
+$('editor').onreset=()=>{editing=-1;$('add').textContent='Add problem';$('opposite').textContent='different';show('')};
+$('answer').onchange=opposite;
+$('editor').onsubmit=e=>{
+  e.preventDefault();
+  const next=pack.slice();
+  next[editing<0?next.length:editing]={...Object.fromEntries(fields.map(k=>[k,$(k).value])),why:[$('why1').value,$('why2').value]};
+  try{commit(next);$('editor').reset();show('Problem saved in this tab. Download your pack before leaving.')}
+  catch(err){show(err.message)}
+};
+$('save').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(pack,null,2)],{type:'application/json'}));
+  a.download='problems.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  show('Saved the listed problems. The file includes both explanations.');
+};
+$('load').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    const added=JSON.parse(await file.text());
+    if(!Array.isArray(added)||!added.length)throw Error('Expected a nonempty pack.');
+    commit([...pack,...added]);show('Added '+added.length+' problems.');
+  }catch(err){show(err.message)}
+  e.target.value='';
+};
+</script>

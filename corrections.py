@@ -42,6 +42,14 @@ NAMES = {
 CONTROLS = {"zero": "original", "reloaded": "ara", "restored": "original"}
 SEED = 42
 PIN = checkpoints.PINS["q4"]
+REFERENCE_MANIFEST = {
+    "base_sha256": "84ecc6fe32c1e98d09eef6b8bb7e731a17cbbda8727df6e0d58c4d290310906e",
+    "files": {
+        "adapter_config.json": "dfddc98d87ffda85c76ae0c87b2a6c3c5434c0c4c7c5d969714aef210d867390",
+        "adapter_model.safetensors": "83f5d774a388673f8241adad2c285bea8d81e54eb24c043b8e67ee7e90951acd",
+    },
+    "format": "apostate-lora/1",
+}
 
 
 def inputs(pack=PRACTICE):
@@ -265,6 +273,14 @@ def validate(record, pack=PRACTICE):
         "adapter"
     ) != choices.reference_adapter("q4"):
         raise ValueError("Unexpected adapter.")
+    manifest = record.get("manifest", {})
+    if (
+        manifest.get("format") != "apostate-lora/1"
+        or manifest.get("base_sha256") != REFERENCE_MANIFEST["base_sha256"]
+        or set(manifest.get("files", {})) != {adapter.CONFIG, adapter.WEIGHTS}
+        or (pack.resolve() == PRACTICE.resolve() and manifest != REFERENCE_MANIFEST)
+    ):
+        raise ValueError("Adapter manifest or base model changed.")
     _, _, questions, _, checks = inputs(pack)
     arms = record["arms"]
     if set(arms) != set(NAMES):
