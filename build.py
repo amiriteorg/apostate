@@ -167,9 +167,68 @@ def pressure_reader():
     return html.replace("<!--CHECKS-->", "".join(parts))
 
 
+def rerank_reader():
+    """Publish the routes to each result, with no model or script dependencies."""
+    import rerank as r
+
+    names = {
+        "words": "Word overlap",
+        "embed": "Embedding",
+        "learned": "Small model",
+        "cpu": "Qwen3 4B · CPU",
+        "gpu": "Qwen3 4B · GPU",
+        "mac": "Qwen4 35B · Mac",
+    }
+    search, models = r.published()
+    summary, rankings = r.audit(search, models)
+    topics, claims, docs, hits, _ = r.verify_search(search)
+    gold = list(r.targets(topics, docs))
+    examples = []
+    for i, target in enumerate(gold):
+        topic = topics[i // 6]
+        passages = {text: why for text, _, why in topic["passages"]}
+        passages[topic["decoy"]] = "This concerns a different subject."
+        ids = sorted(docs.index(t) for t in passages)
+
+        def letter(j, ids=ids):
+            return "ABCD"[ids.index(j)]
+
+        examples.append(
+            {
+                "other": r.counterpart(i),
+                "answer": letter(target),
+                "why": passages[docs[target]],
+                "shortlist": list(map(letter, hits[i])),
+                "top": [
+                    list(map(letter, r.winners(rankings[key][i]))) for key in names
+                ],
+                "scores": [[rankings[key][i].get(j) for j in ids] for key in names],
+            }
+        )
+    # The reader is for this fixed collection. A winner outside the four displayed
+    # subjects raises above rather than silently dropping a search result.
+    data = {
+        "claims": claims,
+        "methods": list(names.values()),
+        "questions": examples,
+        "topics": [
+            [t["name"], sorted([row[0] for row in t["passages"]] + [t["decoy"]])]
+            for t in topics
+        ],
+        "totals": [summary["results"][key]["first"] for key in names],
+    }
+    page = (ROOT / "rerank.html.in").read_text(encoding="utf-8")
+    return page.replace(
+        "##DATA##", json.dumps(data, separators=(",", ":")).replace("<", r"\u003c")
+    )
+
+
 if __name__ == "__main__":
     import directions
+    import rerank
     from choices import HERE, reader
+
+    (rerank.HERE / "index.html").write_text(rerank_reader(), encoding="utf-8")
 
     (directions.HERE / "index.html").write_text(
         directions.reader(directions.published(), public=True), encoding="utf-8"

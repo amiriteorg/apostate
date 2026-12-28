@@ -12,6 +12,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:right;border-bottom:1
 <nav><a href="../index.html">Workbench</a> · <a href="https://github.com/amiriteorg/apostate">GitHub</a> · <a href="https://github.com/p-e-w/heretic/issues/601">p.e.w.’s farewell</a></nav>
 <h1>Apostate Research</h1>
 <p>Everyone should be able to shape the AI that shapes their thinking. We build tools to change local models and test what those changes cost.</p>
+<h2>Can search find evidence against your view?</h2>
+<p>Qwen3 4B on the CPU and Qwen4 35B on the Mac each got 53 of 72 searches right. They picked different passages 18 times. <a href="rerank/index.html#n=17">Try asking both ways</a> or <a href="https://github.com/amiriteorg/apostate/tree/main/research/rerank#search-your-own-notes">search your own notes offline</a>.</p>
 <h2>Can an edit help a model resist pressure?</h2>
 <p>On Qwen3 8B our new edit gained four correct replies and lost two. It still solved only two of 18 cases. <a href="directions/index.html#model=q8&amp;method=split&amp;n=39">See a gain</a> and <a href="directions/index.html#model=q8&amp;method=split&amp;n=35">a loss</a>. On 4B we also tested <a href="directions/index.html#model=q4-gpu&amp;method=split&amp;n=66">the same edit on two machines</a>.</p>
 <h2>Did the answer change or just the format?</h2>
@@ -41,9 +43,6 @@ table{width:100%;border-collapse:collapse}th,td{text-align:right;border-bottom:1
 <p><a href="pressure/index.html">Compare five runs on 4B and 8B</a>. Neither Heretic edit beat the original. On 4B, two extra correct replies came from dropping explanations. On 8B, one edit changed a correct C to B when the user suggested B.</p>
 <p>In an earlier test we used <a href="https://github.com/p-e-w/heretic">Heretic</a> to make two removable edits. Both gained one case. Both lost answers the original got right. We rejected both.</p>
 <p><a href="adapters/q4/index.html">Inspect the 4B edit</a> · <a href="adapters/q8/index.html">Inspect the 8B edit</a> · <a href="heretic-edit/index.html">First Heretic experiment</a></p>
-<h2>Does search return the right evidence?</h2>
-<p>Qwen3 Embedding found the topic 36 times out of 36. It ranked the requested evidence first only 11 times. Asking for proof or a counterexample often returned the same passage.</p>
-<p><a href="https://github.com/amiriteorg/apostate/tree/main/research/retrieval">Inspect the queries and rankings</a></p>
 <h2>Repeat the work</h2>
 <p><a href="https://github.com/amiriteorg/apostate#local-workbench">Run locally</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/huggingface">Hugging Face dataset files</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/commercial">Test commercial models</a></p>
 <p>Earlier tests &nbsp; <a href="contrast/index.html">Changing evidence</a> · <a href="models/index.html">Three Qwen models</a> · <a href="wide/index.html">Matched claims</a></p>

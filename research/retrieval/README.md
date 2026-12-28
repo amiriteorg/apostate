@@ -16,7 +16,7 @@ Take “Jo met the deadline.” In the first group the deadline is noon. Jo arri
 
 For each test, the index contains 18 passages on six topics. Only the facts are embedded as documents. The query contains the claim and one of three retrieval instructions. Names, answer keys and reasons stay out. The model uses the [published last-token pooling method](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) with left padding and L2-normalized 1,024-dimensional vectors. We rank by cosine similarity, giving ties the worst position they occupy. Indices in the results start at zero.
 
-A system that always picks one passage per topic would score 6/18 on each test if it always found the right topic. This tiny controlled index is unusually favourable for top-three retrieval. Returning three relevant passages gives a reader more context here. We have no evidence yet that the same strategy will work on a large corpus or that a chat model will reason correctly about the retrieved passages. The next comparison needs new topics, distractors, lexical search and a reranker.
+A system that always picks one passage per topic would score 6/18 on each test if it always found the right topic. This tiny controlled index is unusually favourable for top-three retrieval. Returning three relevant passages gives a reader more context here. We have no evidence yet that the same strategy will work on a large corpus or that a chat model will reason correctly about the retrieved passages. The [follow-up](../rerank/README.md) added new topics, distractors, word overlap and three local ways to reorder the first three passages.
 
 ## Repeat locally
 

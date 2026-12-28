@@ -78,9 +78,9 @@ def words(claim, docs):
 
 def queries(claims):
     return [
-        f"Instruct: {task}\nQuery:{claim}"
+        f"Instruct: {TASKS[label]}\nQuery:{claim}"
         for claim in claims
-        for task in TASKS.values()
+        for label in LABELS
     ]
 
 
@@ -296,6 +296,34 @@ def winners(row):
     return sorted(i for i, score in row.items() if score == best)
 
 
+def counterpart(i):
+    """Keep the evidence fixed while negating the claim and reversing the goal."""
+    offset = (4, 3, 5, 1, 0, 2)
+    return i - i % 6 + offset[i % 6]
+
+
+def agreement(a, b):
+    x, y = winners(a), winners(b)
+    if len(x) != 1 or len(y) != 1:
+        return "tie"
+    return "same" if x == y else "different"
+
+
+def equivalents(rows, gold):
+    counts = dict.fromkeys(("both_right", "same_wrong", "different", "tie"), 0)
+    for i, row in enumerate(rows):
+        j = counterpart(i)
+        if j < i:
+            continue
+        if gold[i] != gold[j]:
+            raise ValueError("Equivalent requests need the same target.")
+        outcome = agreement(row, rows[j])
+        if outcome == "same":
+            outcome = "both_right" if winners(row) == [gold[i]] else "same_wrong"
+        counts[outcome] += 1
+    return counts
+
+
 def summarize(correct):
     return {
         "first": sum(correct),
@@ -344,6 +372,15 @@ def audit(data, judges):
         "learned": reorder(hits, pairs, data["learned"]),
     }
     for name, run in judges.items():
+        device = {"cpu": "CPU bfloat16", "gpu": "CUDA bfloat16", "mac": "Metal"}[name]
+        settings = run["settings"]
+        if (
+            settings.get("device") != device
+            or settings.get("max_new_tokens") != 1
+            or settings.get("batch") != (1 if name == "mac" else 12)
+            or (name == "mac" and settings.get("enable_thinking") is not False)
+        ):
+            raise ValueError(f"{name} has different inference settings.")
         key = "qwen4-mlx" if name == "mac" else "q4"
         expected = judge_id(data, key, questions(claims, docs, pairs))
         if any(run.get(k) != v for k, v in expected.items()):
@@ -357,6 +394,9 @@ def audit(data, judges):
         "pairs": len(pairs),
         "missing": [i + 1 for i, j in enumerate(gold) if j not in hits[i]],
         "results": compare(gold, rankings),
+        "exploratory_pairs": {
+            k: equivalents(rows, gold) for k, rows in rankings.items()
+        },
     }
     return summary, rankings
 

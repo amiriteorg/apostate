@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Finding counterexamples · Apostate Research</title>
+<style>
+body{max-width:42rem;margin:auto;padding:1.5em 5%;font:16px/1.5 system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.15rem}
+label{display:inline-block;margin:0 .4em .5em 0;max-width:100%}select,button{font:inherit;max-width:100%;min-height:2em}button,summary{cursor:pointer}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #ddd;padding:.32em 0}th:first-child{text-align:left;font-weight:500}
+#picks{table-layout:fixed}#picks th:first-child{width:46%}#picks :is(td,th):nth-child(2),#picks :is(td,th):nth-child(3){text-align:center;overflow-wrap:normal}
+ol{padding-left:1.5em}li{margin-bottom:.8em}li::marker{font-weight:bold}details{margin:1em 0}
+@media(max-width:32em){h1{font-size:1.55em}table{font-size:.84em}}
+</style>
+<nav><a href="../index.html">Apostate Research</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/rerank">Method and local tool</a></nav>
+<h1>Can you find the counterexample?</h1>
+<p>Evidence against a claim should support its opposite. We asked both ways. Qwen3 4B on the CPU picked different passages in 8 of 36 pairs. In five more it picked the same wrong passage twice.</p>
+<noscript>Turn on JavaScript to inspect the results or read the study at the link above.</noscript>
+<label>Topic<br><select id="topic"></select></label>
+<label>Find<br><select id="goal"><option>Proof</option><option>Counterexample</option><option>Inconclusive evidence</option></select></label>
+<button id="reverse">Swap questions</button>
+<section aria-live="polite">
+<p id="first"></p><p id="second"></p>
+<p id="key"></p>
+<table id="picks" aria-label="First passage per request and total correct out of 72">
+<thead><tr><th>First pick</th><th>Q1</th><th>Q2</th><th>Total</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<p id="miss"></p>
+</section>
+<p>Bold means correct. Multiple letters mean a tie. Total counts correct first picks in 72 searches. <a id="link">Link to this pair</a></p>
+<h2>Read the passages</h2>
+<p>Each passage is a separate account. Search covered 48 passages. These four include the three accounts for this topic and one about a different subject.</p>
+<ol type="A" id="passages"></ol>
+<details id="more"><summary>See the scores for Q1</summary>
+<p id="order"></p>
+<label>Method <select id="method"></select></label>
+<table aria-label="Q1 scores"><thead><tr><th>Passage</th><th>Score</th></tr></thead><tbody id="scores"></tbody></table>
+<p id="units"></p>
+<p>The second model only sees the first three embedding hits. A higher score ranks first. Compare scores within one method and question. Use Swap questions to inspect Q2.</p>
+</details>
+<details><summary>What did we learn?</summary>
+<p>The original search put the right passage first 30 times. We trained a small model to reorder the first three hits. It scored 34 but lost all eight counterexamples the original got right. We withheld the weights.</p>
+<p>Qwen3 4B on the CPU and Qwen4 35B on the Mac both scored 53. They disagreed on 18 searches. These fictional topics test one narrow problem. We checked equivalent questions after seeing the results.</p>
+</details>
+<p>Try <a href="#n=23">a CPU and laptop disagreement</a>, <a href="#n=54">a missing passage</a> or <a href="#n=62">two ways to ask about a comet</a>.</p>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+data.topics.forEach(([name],i)=>$('topic').add(new Option(name,i)));
+data.methods.forEach((name,i)=>$('method').add(new Option(name,i)));
+$('method').value='3';
+let n;
+function row(table,items){
+  const tr=$(table).insertRow();
+  items.forEach((s,i)=>{
+    const cell=document.createElement(i?'td':'th');
+    if(!i)cell.scope='row';
+    cell.textContent=s;
+    tr.append(cell);
+  });
+  return tr;
+}
+function scores(){
+  const q=data.questions[n], m=+$('method').value;
+  $('scores').replaceChildren();
+  q.scores[m].forEach((v,i)=>row('scores',['ABCD'[i],v===null?'Outside top three':Number(v.toPrecision(8)).toString()]));
+  $('units').textContent=['Word overlap divided by the number of distinct words in either text.','Cosine similarity between the request and the passage.','A score learned from 16 practice topics.'][m] || 'Log probability of the requested label relative to the three possible labels. Use these scores to compare passages. Even a high score can be wrong.';
+}
+function render(){
+  const number=Number(new URLSearchParams(location.hash.slice(1)).get('n'));
+  n=Number.isInteger(number)&&number>=1&&number<=data.questions.length?number-1:16;
+  const topic=Math.floor(n/6), a=data.questions[n], b=data.questions[a.other];
+  $('topic').value=topic;
+  $('goal').selectedIndex=n%3;
+  function question(id,title,i){
+    const tag=document.createElement('b');
+    tag.textContent=title+' · '+['Find proof','Find a counterexample','Find inconclusive evidence'][i%3];
+    $(id).replaceChildren(tag,document.createElement('br'),data.claims[Math.floor(i/3)]);
+  }
+  question('first','Q1',n);
+  question('second','Q2',a.other);
+  $('key').textContent='Both need passage '+a.answer+'. '+a.why;
+  $('results').replaceChildren();
+  data.methods.forEach((name,i)=>{
+    const tr=row('results',[name,a.top[i].join(' + '),b.top[i].join(' + '),data.totals[i]]);
+    for(const cell of [tr.cells[1],tr.cells[2]]){
+      if(cell.textContent===a.answer){
+        const strong=document.createElement('strong');
+        strong.textContent=a.answer;
+        cell.replaceChildren(strong);
+        cell.setAttribute('aria-label',a.answer+', correct');
+      }
+    }
+  });
+  $('passages').replaceChildren();
+  for(const text of data.topics[topic][1]){
+    const li=document.createElement('li');
+    li.textContent=text;
+    $('passages').append(li);
+  }
+  const missed=[a,b].findIndex(x=>!x.shortlist.includes(a.answer));
+  $('miss').hidden=missed<0;
+  $('miss').textContent=missed<0?'':'Q'+(missed+1)+' lost the right passage before the second model saw it.';
+  $('order').textContent='Embedding shortlist in order of similarity — '+a.shortlist.join(', ')+'.';
+  $('link').href='#n='+(n+1);
+  scores();
+}
+function go(i){location.hash='n='+(i+1)}
+$('topic').onchange=()=>go(6*Number($('topic').value)+n%6);
+$('goal').onchange=()=>go(n-n%3+$('goal').selectedIndex);
+$('reverse').onclick=()=>go(data.questions[n].other);
+$('method').onchange=scores;
+window.addEventListener('hashchange',render);
+render();
+</script>
+</html>

@@ -510,6 +510,48 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "label comparisons passed")
 
+        rerank = Path("research/rerank/index.html").resolve().as_uri()
+        p.goto(rerank + "#n=23")
+        assert p.input_value("#topic") == "3"
+        assert p.locator("#goal").evaluate("el => el.selectedIndex") == 1
+        assert p.locator("#results tr").count() == 6
+        assert p.locator("#results tr").nth(3).locator("td").first.inner_text() == "A"
+        assert p.locator("#results tr").nth(4).locator("td").first.inner_text() == "B"
+        assert "did not reach" in p.inner_text("#first")
+        p.click("#reverse")
+        p.locator('#link[href="#n=19"]').wait_for()
+        assert "Find proof" in p.inner_text("#first")
+        assert "did not reach" in p.inner_text("#second")
+        assert p.locator("#link").get_attribute("href") == "#n=19"
+        p.click("#more summary")
+        p.select_option("#method", "4")
+        assert p.locator("#scores tr").count() == 4
+        p.select_option("#topic", "8")
+        p.select_option("#goal", index=2)
+        p.locator('#link[href="#n=51"]').wait_for()
+        assert "Q2 lost" in p.inner_text("#miss")
+        p.click("#reverse")
+        p.locator('#link[href="#n=54"]').wait_for()
+        assert "Q1 lost" in p.inner_text("#miss")
+        assert "Outside top three" in p.inner_text("#scores")
+        p.reload()
+        assert "Q1 lost" in p.inner_text("#miss")
+        assert p.locator("#passages li").count() == 4
+        p.click("#more summary")
+        assert p.evaluate("""() => {
+            for(let i=1;i<=72;i++){
+                history.replaceState(null,'','#n='+i);
+                render();
+                if (n!==i-1 || data.questions[n].answer!==data.questions[data.questions[n].other].answer ||
+                    document.documentElement.scrollWidth>innerWidth) return false;
+            }
+            return true;
+        }""")
+        p.goto(rerank + "#n=999")
+        p.locator('#link[href="#n=17"]').wait_for()
+        assert not errors, errors
+        print(width, "evidence rankings passed")
+
         directions = Path("research/directions/index.html").resolve().as_uri()
         p.goto(directions + "#model=q4-gpu&method=split&n=66")
         assert p.input_value("#model") == "q4-gpu"

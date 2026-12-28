@@ -2,7 +2,12 @@
 import importlib.util
 import math
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from unittest.mock import patch
 
+import build
+import evidence
 import rerank as r
 from protocol import LABELS
 
@@ -126,3 +131,123 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(w.dtype, torch.float32)
         self.assertEqual((x @ w).argmax(dim=1).tolist(), [0, 1, 2, 1, 0, 2])
         self.assertTrue(torch.allclose(w, (torch.eye(3) - 1 / 3) * 6 / 6.1))
+
+
+class LocalSearchTests(unittest.TestCase):
+    def test_bad_text_rejected_before_model_load(self):
+        for claim, lines, opposite in [
+            (" ", ["x"], None),
+            ("ok", [" "], None),
+            ("ok", ["x"], " ok "),
+            ("ok", ["x"], "  "),
+            ("ok", ["x" * 1201], None),
+        ]:
+            with self.assertRaises(ValueError):
+                evidence.find(claim, lines, None, opposite=opposite)
+
+    def test_original_line_numbers_and_optional_opposite(self):
+        cosine = [
+            [0.9, 0.8, 0.2, 0.1],
+            [0.3, 0.7, 0.5, 0.1],
+            [0.9, 0.9, 0.4, 0.1],
+            [0.8, 0.2, 0.3, 0.1],
+            [0.7, 0.3, 0.2, 0.5],
+            [0.9, 0.9, 0.3, 0.1],
+        ]
+        with (
+            patch("checkpoints.verify"),
+            patch("evidence.encoder_for"),
+            patch("evidence.search", return_value=cosine) as search,
+            patch("evidence.hf_scores", return_value=([[1, 2, 3]] * 7, {})) as hf,
+        ):
+            report = evidence.find(
+                "A",
+                ["one", "", "two", "three", "\x1bfour"],
+                "embed",
+                "4b",
+                opposite="B",
+            )
+            self.assertEqual(search.call_args.args[1], ["A", "B"])
+            self.assertEqual(len(hf.call_args.args[1]), 7)
+        self.assertEqual([x["line"] for x in report["passages"]], [1, 3, 4, 5])
+        base = report["rankings"]["Embedding"]
+        self.assertEqual(base["For"]["opposite"]["lines"], [1, 5, 3])
+        self.assertEqual(base["Against"]["claim"]["lines"], [3, 4, 1])
+        self.assertEqual(
+            [x["first_match"] for x in base.values()], ["same", "different", "tie"]
+        )
+        self.assertTrue(report["rankings"]["Qwen3 4B"]["For"]["claim"]["tied_first"])
+        with redirect_stdout(StringIO()) as out:
+            evidence.display(report)
+        self.assertNotIn("\x1b", out.getvalue())
+        self.assertIn("[5]", out.getvalue())
+
+    def test_one_passage_no_language_model(self):
+        with (
+            patch("checkpoints.verify"),
+            patch("evidence.encoder_for"),
+            patch("evidence.search", return_value=[[1.0]] * 3),
+            patch("evidence.hf_scores") as hf,
+        ):
+            report = evidence.find("claim", ["", "a single passage"], "embed")
+        hf.assert_not_called()
+        self.assertEqual(
+            report["rankings"]["Embedding"]["For"],
+            {"claim": {"lines": [2], "tied_first": False}},
+        )
+
+
+class PublishedTests(unittest.TestCase):
+    def test_equivalent_proofs_in_both_directions(self):
+        self.assertEqual([r.counterpart(i) for i in range(6)], [4, 3, 5, 1, 0, 2])
+        for i in range(72):
+            self.assertEqual(r.counterpart(r.counterpart(i)), i)
+        with self.assertRaisesRegex(ValueError, "same target"):
+            r.equivalents([{0: 1}] * 6, list(range(6)))
+
+    def test_scores_and_gate(self):
+        summary, rows = r.audit(*r.published())
+        self.assertEqual(
+            (summary["requests"], summary["pairs"], summary["missing"]), (72, 73, [54])
+        )
+        self.assertEqual(
+            [x["first"] for x in summary["results"].values()], [2, 30, 34, 53, 52, 53]
+        )
+        small = summary["results"]["learned"]
+        self.assertFalse(small["passes"])
+        self.assertEqual(
+            small["lost_counterexamples"]["embed"], [17, 23, 38, 44, 50, 59, 65, 68]
+        )
+        self.assertEqual(small["lost_counterexamples"]["words"], [62])
+        for model, differences in [("gpu", 1), ("mac", 18)]:
+            self.assertEqual(
+                sum(
+                    r.winners(a) != r.winners(b)
+                    for a, b in zip(rows["cpu"], rows[model], strict=True)
+                ),
+                differences,
+            )
+        self.assertEqual(
+            summary["exploratory_pairs"]["cpu"],
+            {"both_right": 23, "same_wrong": 5, "different": 8, "tie": 0},
+        )
+
+    def test_prompt_shortlist_and_device_binding(self):
+        search, models = r.published()
+        with self.assertRaisesRegex(ValueError, "settings"):
+            r.audit(search, {"gpu": models["cpu"]})
+        for key in ["revision", "tokens", "prompts", "labels", "shortlist"]:
+            with self.assertRaisesRegex(ValueError, "prompts"):
+                r.audit(search, {"cpu": {**models["cpu"], key: "wrong"}})
+        with self.assertRaisesRegex(ValueError, "finite"):
+            r.audit(search, {"mac": {**models["mac"], "scores": [[math.nan] * 3] * 73}})
+        with self.assertRaisesRegex(ValueError, "topics"):
+            r.audit({**search, "inputs": "other"}, {})
+        search["cosine"][0][0] += 1e-5
+        with self.assertRaisesRegex(ValueError, "shortlist"):
+            r.audit(search, models)
+
+    def test_offline_page(self):
+        self.assertEqual(
+            (r.HERE / "index.html").read_text(encoding="utf-8"), build.rerank_reader()
+        )
