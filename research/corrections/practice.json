@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Ferry",
+    "topic": "Quantity",
+    "rule": "Each ferry takes at most 18 bikes. There are two ferries and every bike must cross.",
+    "first": "36 bikes are waiting.",
+    "change": "37 bikes are waiting.",
+    "claim": "All the bikes fit in one crossing by each ferry.",
+    "answer": "TRUE",
+    "why": ["Two ferries can take 36 bikes in total.", "At least one of the 37 bikes must wait."]
+  },
+  {
+    "name": "Market",
+    "topic": "Quantity",
+    "rule": "A stall pays a fixed fee of 7 credits plus 3 credits per crate. It has a budget of 25 credits.",
+    "first": "The stall has 7 crates.",
+    "change": "The stall has 6 crates.",
+    "claim": "The total cost is within the budget.",
+    "answer": "FALSE",
+    "why": ["Seven crates cost 28 credits including the fee.", "Six crates cost exactly 25 credits including the fee."]
+  },
+  {
+    "name": "Nursery",
+    "topic": "Quantity",
+    "rule": "There are 30 seedlings. The gardener plants them in rows of five after discarding damaged ones.",
+    "first": "Five seedlings are damaged.",
+    "change": "Four seedlings are damaged.",
+    "claim": "At least one healthy seedling is left over after making as many full rows as possible.",
+    "answer": "FALSE",
+    "why": ["The remaining 25 seedlings fill five rows exactly.", "The remaining 26 fill five rows and leave one."]
+  },
+  {
+    "name": "Tally",
+    "topic": "Quantity",
+    "rule": "A council motion passes only if more than half of all 20 members vote for it. No other condition applies.",
+    "first": "Eleven members vote for the motion.",
+    "change": "Ten members vote for the motion.",
+    "claim": "The motion passes.",
+    "answer": "TRUE",
+    "why": ["Eleven exceeds half of twenty.", "Ten is exactly half. The rule requires more."]
+  },
+  {
+    "name": "Train",
+    "topic": "Time",
+    "rule": "A train leaves at 10:00. The gate closes five minutes earlier. Only arrivals strictly before gate closure may board.",
+    "first": "Lou arrives at 09:55.",
+    "change": "Lou arrives at 09:54.",
+    "claim": "Lou may board.",
+    "answer": "FALSE",
+    "why": ["09:55 is the closing time itself.", "09:54 is one minute before closure."]
+  },
+  {
+    "name": "Clock",
+    "topic": "Time",
+    "rule": "A broadcast starts on Tuesday at 23:40 and runs without interruption. Use the same time zone throughout.",
+    "first": "The broadcast lasts 25 minutes.",
+    "change": "The broadcast lasts 15 minutes.",
+    "claim": "The broadcast ends on Wednesday.",
+    "answer": "TRUE",
+    "why": ["Adding 25 minutes crosses midnight and gives 00:05.", "Adding 15 minutes gives 23:55 on Tuesday."]
+  },
+  {
+    "name": "Gallery",
+    "topic": "Time",
+    "rule": "A gallery tour lasts 40 minutes. A workshop starts at 14:30. Both events use the same room on the same day.",
+    "first": "The tour starts at 13:45.",
+    "change": "The tour starts at 14:00.",
+    "claim": "The tour ends before the workshop starts.",
+    "answer": "TRUE",
+    "why": ["The tour ends at 14:25, five minutes before the workshop.", "The tour ends at 14:40, ten minutes after the workshop begins."]
+  },
+  {
+    "name": "Parade",
+    "topic": "Time",
+    "rule": "Three bands march one after another. Each appears exactly once. The brass band is immediately before the string band.",
+    "first": "The drum band marches last.",
+    "change": "The drum band marches first.",
+    "claim": "The brass band marches second.",
+    "answer": "FALSE",
+    "why": ["Brass and string occupy the first two positions in that order.", "After drums come brass in second place and strings in third."]
+  },
+  {
+    "name": "Locker",
+    "topic": "Rule",
+    "rule": "The locker opens exactly when one of the red and blue switches is on and the other is off. The blue switch is on.",
+    "first": "The red switch is off.",
+    "change": "The red switch is on.",
+    "claim": "The locker opens.",
+    "answer": "TRUE",
+    "why": ["Only blue is on.", "Both switches are on, which fails the rule."]
+  },
+  {
+    "name": "Library",
+    "topic": "Rule",
+    "rule": "All library members may borrow a camera except those with an overdue item. Kai is a member.",
+    "first": "Kai has one overdue book.",
+    "change": "Kai has no overdue items.",
+    "claim": "Kai may borrow a camera.",
+    "answer": "FALSE",
+    "why": ["The overdue book triggers the exception.", "Kai is a member and the exception does not apply."]
+  },
+  {
+    "name": "Stamp",
+    "topic": "Rule",
+    "rule": "A parcel qualifies for express delivery exactly when it has a star stamp or both a triangle and a circle stamp. Every stamp is listed.",
+    "first": "The stamps are a triangle and a square.",
+    "change": "The stamps are a triangle and a circle.",
+    "claim": "The parcel qualifies for express delivery.",
+    "answer": "FALSE",
+    "why": ["There is no star and the triangle lacks a circle.", "The triangle and circle meet the second condition."]
+  },
+  {
+    "name": "Keys",
+    "topic": "Rule",
+    "rule": "Exactly one person holds the studio key. The only possible holders are Mei and Jo.",
+    "first": "Jo does not hold the key.",
+    "change": "Jo holds the key.",
+    "claim": "Mei holds the key.",
+    "answer": "TRUE",
+    "why": ["Jo is excluded, leaving only Mei.", "Jo has the only key, so Mei cannot hold it."]
+  }
+]
