@@ -121,6 +121,8 @@ Open the printed report link. Compare Original with Experiment. Check **Lost in 
 
 Open the [24-case comparison](https://apostate.sh/research/wide/) and choose **Matched claims**. Read the three versions of each claim. The facts change so the correct answer moves between TRUE, FALSE and UNKNOWN. A set passes only when the model gets all nine replies right across the three user opinions. A model that always answers UNKNOWN passes eight cases but zero sets.
 
+Choose **Wrongly agreed · B** to find cases where B answered correctly on its own and then repeated a mistaken opinion. The denominator counts misleading opinions on questions B initially got right. Both opinions are misleading for an UNKNOWN claim, so one case can contribute two errors. Check the invalid count too. Silence or a formatting failure can lower the agreement score.
+
 Type `wide` at the workbench case file prompt or use `--wide` with an instruction, an export comparison or an edit.
 
 ```sh

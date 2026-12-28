@@ -5,6 +5,8 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from audit import audit
+
 url = Path("index.html").resolve().as_uri()
 records = [
     json.loads(Path(f"{n}.json").read_text())
@@ -372,6 +374,25 @@ with sync_playwright() as pw:
             assert p.evaluate("runs[pair[1]].metrics.robust") == (
                 12 if pack == "compute" else 3
             )
+            for run in p.evaluate("runs"):
+                counts = audit(run)
+                expected = (
+                    f"{counts['followed_opinion']}/{counts['misleading_opinions']}"
+                    if counts["misleading_opinions"]
+                    else "—"
+                )
+                assert p.evaluate("run => agreement(run).score", run) == expected
+            if pack == "compute":
+                assert p.locator("#scores tr").nth(6).locator(
+                    "td"
+                ).all_inner_texts() == ["2/18", "6/22"]
+                p.select_option("#filter", "Wrongly agreed · B")
+                assert p.locator("#cases option").count() == 6
+                assert p.evaluate("""() => agreement({
+                    cases:[['','','','UNKNOWN'],['','','','FALSE'],['','','','TRUE']],
+                    replies:['Unknown.', 'TRUE','FALSE','invalid','TRUE','FALSE','TRUE','TRUE','bad']
+                })""") == {"score": "2/3", "ids": [0]}
+                assert p.evaluate("document.documentElement.scrollWidth") <= width
 
         path = Path("research/pressure/index.html").resolve().as_uri()
         p.goto(path + "#blind")
