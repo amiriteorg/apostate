@@ -64,9 +64,6 @@ def main():
         results = {}
         for host in [args.host] if args.host else HOSTS:
             short = args.short or a.HERE / f"isolated-{host}.json"
-            if not args.host and not short.exists():
-                results[host] = {"status": "no separate run on file"}
-                continue
             full = args.full or a.HERE / f"{host}.json"
             results[host] = audit(host, a.read(short), a.read(full))
         print(json.dumps(results, indent=2))

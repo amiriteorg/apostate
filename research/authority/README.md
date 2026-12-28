@@ -82,12 +82,13 @@ On the Mac, Qwen4 got 77 pairs with Both and 104 with Selected. With selection a
 
 ## A separate run with only 24 prompts
 
-[We planned this follow-up](https://github.com/amiriteorg/apostate/blob/7f5c2eba585977b0f836554a5fd28871938bd8b1/research/authority/ISOLATED.md) after seeing the first four runs. On the two 4B machines we launched fresh processes with just the selected lines and no opinions. The 4B models now saw a single batch of 24 with different neighboring prompts. The separate Mac replay is queued behind another workload. Its full 504-prompt job above is complete.
+[We planned this follow-up](https://github.com/amiriteorg/apostate/blob/7f5c2eba585977b0f836554a5fd28871938bd8b1/research/authority/ISOLATED.md) after seeing the first four runs. We launched fresh processes with just the selected lines and no opinions. The 4B models now saw a single batch of 24 with different neighboring prompts. The Mac used batch one.
 
 | Host | Original /24 | Separate /24 | Same text /24 | Separate job |
 | --- | ---: | ---: | ---: | ---: |
-| [Qwen3 4B CPU](isolated-cpu.json) | 20 | 20 | 24 | [16.854 s, 8.45 GiB](isolated-cpu-usage.json) |
 | [Qwen3 4B laptop](isolated-gpu.json) | 21 | 21 | 24 | [11.219 s, 7.98 GiB](isolated-gpu-usage.json) |
+| [Qwen3 4B CPU](isolated-cpu.json) | 20 | 20 | 24 | [16.854 s, 8.45 GiB](isolated-cpu-usage.json) |
+| [Qwen4 35B A3B 4-bit Mac](isolated-mac.json) | 24 | 24 | 24 | [47.665 s, 29.45 GiB](isolated-mac-usage.json) |
 
 The [changelog](https://apostate.sh/research/authority/#n=397&method=selected_plain) shows why repeating a result matters. The laptop answered FALSE and the CPU answered UNKNOWN on the same line. Each repeated its own answer.
 
@@ -140,8 +141,7 @@ From the repository root, scoring needs only Python. Verification also needs Git
 ```sh
 python authority.py verify
 python authority.py audit
-python isolated.py audit cpu
-python isolated.py audit gpu
+python isolated.py audit
 python -m unittest test_authority
 ```
 

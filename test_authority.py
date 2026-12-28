@@ -293,3 +293,14 @@ class Authority(unittest.TestCase):
             html = (d / "view.html").read_text(encoding="utf-8")
             self.assertNotIn(model, html)
             self.assertIn('"custom"', html)
+
+    def test_isolated_replays(self):
+        for host, correct in (("cpu", 20), ("gpu", 21), ("mac", 24)):
+            with self.subTest(host=host):
+                result = isolated.audit(
+                    host,
+                    a.read(a.HERE / f"isolated-{host}.json"),
+                    a.read(a.HERE / f"{host}.json"),
+                )
+                self.assertEqual(result["isolated"], correct)
+                self.assertEqual(result["different"], [])
