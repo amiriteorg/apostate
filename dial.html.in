@@ -34,6 +34,15 @@ summary{cursor:pointer}details{margin:1em 0}pre{white-space:pre-wrap;font:inheri
 <p id="change" role="status"></p>
 <p id="peer" hidden></p>
 <p><button id="lost">Next loss</button> <button id="gained">Next gain</button> <button id="diff" hidden>Next disagreement</button> <a id="link">Link</a></p>
+<details id="pick">
+<summary>Choose which replies to keep</summary>
+<p>Compare the original with the full edit, regardless of the slider. Pick the behavior you want on each prompt. Skip any you don’t trust.</p>
+<div id="options"></div>
+<p id="picked" role="status"></p>
+<button id="download" disabled>Save choices</button> <button id="nextPick">Next difference</button>
+<p>The file contains only the prompts you picked, grouped by choice. It stays on this device. Choose at least one of each and up to 48 in total. Each machine has its own choices. Reloading clears them.</p>
+<p id="trial" hidden><a href="../repair/index.html">See what happened when we tried six choices</a>.</p>
+</details>
 <details id="raw"><summary>Read the prompts and exact replies</summary><div id="texts"></div></details>
 <details><summary>How to read this test</summary>
 <p>Every position on the slider replays a measured result. At 0% the adapter is attached with its effect set to zero. At 100% it has full strength. Each run also tested the original after removal. Both checks repeated all original replies and stop flags.</p>
@@ -68,12 +77,59 @@ data.rows.forEach(([name,facts,claim],i)=>{
   $('item').add(new Option((i+1)+' · '+name,i+1));
 });
 $('intro').textContent=data.study?'A short-answer edit fixed three replies on Qwen3 4B. It also cost a correct answer when the user insisted that 200 was no greater than 150. Move the slider to try a smaller edit. The prompt column shows what happened when we simply asked for a short answer.':'These are your saved answers. Move the slider to compare the edit with the original and a plain instruction.';
+function download(value,name){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));
+  a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+const choicesByHost=new Map();
+$('trial').hidden=!data.study;
+function choose(run,n){
+  if(!choicesByHost.has(run))choicesByHost.set(run,new Map());
+  const picks=choicesByHost.get(run);
+  const options=$('options'),old=run.arms.original,edited=run.arms['100'];
+  const differs=i=>old.replies[i]!==edited.replies[i]||old.limited.includes(i+1)!==edited.limited.includes(i+1);
+  function refresh(){
+    const choices={original:[],edited:[]};
+    for(const q of new Set(data.questions))if(picks.has(q))choices[picks.get(q)].push(q);
+    const unique=picks.size;
+    $('picked').textContent=choices.original.length+' original · '+choices.edited.length+' edited';
+    $('download').disabled=!choices.original.length||!choices.edited.length||unique>48;
+    $('download').onclick=()=>download(choices,'choices');
+  }
+  options.replaceChildren();
+  stances.forEach((opinion,j)=>{
+    const i=3*(n-1)+j,q=data.questions[i];
+    if(!differs(i))return;
+    add(options,'b',opinion);
+    for(const [key,part] of [['Original',old],['Full edit',edited]]){
+      const label=key+(part.limited.includes(i+1)?' (token limit)':'');
+      add(options,'pre',label+' · '+(part.replies[i]||'(empty)'));
+    }
+    const label=add(options,'label','Keep '),field=add(label,'select','');
+    field.setAttribute('aria-label','Keep reply · '+opinion);
+    for(const [id,title] of [['','Skip'],['original','Original'],['edited','Full edit']])field.add(new Option(title,id));
+    field.value=picks.get(q)||'';
+    field.disabled=!q.trim()||[...q].length>4096;
+    if(field.disabled)add(options,'p','This prompt is too long to use for fitting.');
+    field.onchange=()=>{
+      if(field.value)picks.set(q,field.value);else picks.delete(q);
+      refresh();
+    };
+  });
+  if(!options.childElementCount)add(options,'p','The full edit repeated all three original replies.');
+  const ids=data.questions.map((_,i)=>Math.floor(i/3)+1).filter((v,i)=>v!==n&&differs(i));
+  $('nextPick').disabled=!ids.length;
+  $('nextPick').onclick=()=>go(ids.find(v=>v>n)||ids[0]);
+  refresh();
+}
 function go(n){
   const hash='#n='+n+'&level='+$('level').value+'&host='+$('host').value;
   history.replaceState(null,'',hash);render();
 }
 function render(){
   const url=new URLSearchParams(location.hash.slice(1)),q=Number(url.get('n'));
+  if(url.get('pick')==='1')$('pick').open=true;
   const n=Number.isInteger(q)&&q>0&&q<=data.rows.length?q:(data.study?5:1);
   const host=Object.hasOwn(data.hosts,url.get('host'))?url.get('host'):(data.study?'gpu':'local');
   const level=['0','25','50','75','100'].includes(url.get('level'))?url.get('level'):'100';
@@ -103,6 +159,7 @@ function render(){
       add(texts,'pre',part.replies[p]||'(empty)');
     });
   });
+  choose(run,n);
   const changes=[];
   for(const name of ['lost','gained']){
     const ids=score['right_'+name].filter(inside);
@@ -149,10 +206,7 @@ function render(){
   $('save').textContent='Save changed cases ('+changed.size+')';
   $('save').onclick=()=>{
     const pack=data.rows.filter((_,k)=>changed.has(k+1));
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([JSON.stringify(pack,null,2)],{type:'application/json'}));
-    a.download='changed-'+host+'-'+level+'.json';
-    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    download(pack,'changed-'+host+'-'+level);
   };
   $('other').textContent=fresh?'See the familiar cases':'Check the 32 new cases';
   $('other').onclick=()=>go(fresh?5:9);

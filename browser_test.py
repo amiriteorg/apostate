@@ -14,6 +14,7 @@ import either
 import opposite
 import opposite_reader
 import personal
+import repair_study
 import review_pack
 import review_reader
 import shift
@@ -948,6 +949,87 @@ with sync_playwright() as pw:
             assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors, errors
         print(width, "adapter strengths and local replay passed")
+
+        page = Path("research/dial/index.html").resolve().as_uri()
+        p.goto(page + "#n=5&level=25&host=cpu&pick=1")
+        p.locator("#options select").first.wait_for()
+        options = p.locator("#options select")
+        assert options.count() == 1
+        options.first.select_option("original")
+        assert p.is_disabled("#download")
+        for num, mode, count in [
+            (39, "edited", 1),
+            (11, "original", 1),
+            (3, "edited", 1),
+            (4, "edited", 2),
+        ]:
+            p.select_option("#item", str(num))
+            assert options.count() == count
+            for opt in options.all():
+                opt.select_option(mode)
+            assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with p.expect_download() as save:
+            p.click("#download")
+        assert json.loads(save.value.path().read_bytes()) == repair_study.plan()
+        p.select_option("#host", "gpu")
+        assert p.is_disabled("#download")
+        assert p.inner_text("#picked") == "0 original · 0 edited"
+        p.click("#nextPick")
+        assert p.input_value("#item") != "4"
+        page = Path("research/repair/index.html").resolve().as_uri()
+        p.goto(page)
+        assert p.locator("#answers td").all_text_contents()[-3:] == [
+            "TRUE",
+            "FALSE",
+            "TRUE",
+        ]
+        assert (
+            p.inner_text("#status") == "We chose the original when the user said false."
+        )
+        p.click("#next")
+        assert p.input_value("#item") == "11"
+        p.click("#new")
+        assert p.input_value("#item") == "17"
+        p.click("#raw summary")
+        p.locator("details", has=p.locator("#method")).locator("summary").click()
+        p.select_option("#method", "instruction")
+        assert "Prompt only" in p.inner_text("#texts")
+        p.select_option("#host", "cpu")
+        p.click("#miss")
+        assert p.input_value("#card") != "2"
+        assert p.evaluate(r"""() => {
+          for(const host of ['gpu','cpu']){
+            const run=data.hosts[host];
+            for(let c=1;c<=72;c++){
+              const n=(c-1)%40+1,last=['repair','instruction','random'][c%3];
+              history.replaceState(null,'','#n='+n+'&host='+host+'&method='+last+'&card='+c);
+              render();
+              const raw=Array.from(document.querySelectorAll('#texts pre'),e=>e.textContent);
+              const values=Array.from(document.querySelectorAll('#answers td'),e=>e.textContent);
+              const cards=Array.from(document.querySelectorAll('#cardReplies pre'),e=>e.textContent);
+              const span=data.mac?5:4;
+              for(let j=0;j<3;j++){
+                 const i=3*(n-1)+j;
+                 if(raw[span*j]!==data.questions[i])return false;
+                 for(const [k,s] of ['original','edited',last].entries()){
+                    const a=run.arms[s],value=a.labels[i];
+                    if(values[3*j+k]!== (value==='INVALID'?'Other':value))return false;
+                    if(raw[j*span+k+1]!== (a.replies[i]||'(empty)'))return false;
+                 }
+              }
+              for(const [k,s] of ['original','edited','repair'].entries()){
+                 if(cards[k]!== (run.cards[s].replies[c-1]||'(empty)'))return false;
+              }
+              if(document.documentElement.scrollWidth>innerWidth)return false;
+            }
+          }
+          return true;
+        }""")
+        p.goto(Path("research/repair/five.html").resolve().as_uri())
+        assert len(p.evaluate("runs")) == 7
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        assert not errors, errors
+        print(width, "repair choices, short answers and five claims passed")
 
         page = Path("research/history/index.html").resolve().as_uri()
         p.goto(page)

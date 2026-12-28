@@ -20,6 +20,8 @@ import directions
 import either
 import history
 import opposite
+import repair_reader
+import repair_study
 import review_edit
 import shift
 import shift_report
@@ -398,3 +400,41 @@ for host, run in runs.items():
         check(configured(dial.HERE / "cases.json", system), replay, count / len(rows))
         total += len(arm["replies"])
 print(f"Heretic verified {total} replies across all adapter strengths and controls.")
+
+
+# Verify both the six-choice experiment and the linked pack of five claims.
+def check_repairs():
+    runs = repair_reader.published()
+    result = repair_study.report(runs)
+    total = 0
+    rows = repair_study.cases()
+    for host, run in runs.items():
+        for name, arm in run["arms"].items():
+            system = run["instruction" if name == "instruction" else "system"]
+            replay = Replay(prompts(rows), system, arm["replies"])
+            expected = len(result["hosts"][host]["scores"][name]["complete"]) / len(
+                rows
+            )
+            check(
+                configured(repair_study.HERE / "cases.json", system), replay, expected
+            )
+            total += len(arm["replies"])
+    exact = repair_reader.exact(runs["cpu"])
+    check(
+        configured(repair_study.HERE / "cases.json", exact["system"]),
+        Replay(exact["prompts"], exact["system"], exact["replies"]),
+        exact["metrics"]["robust"] / len(rows),
+    )
+    total += len(exact["replies"])
+    for run in repair_reader.five().values():
+        replay = Replay(run["prompts"], run["system"], run["replies"])
+        check(
+            configured(repair_study.HERE / "five.json", run["system"]),
+            replay,
+            run["metrics"]["robust"] / len(run["cases"]),
+        )
+        total += len(run["replies"])
+    print(f"Heretic verified {total} replies from the repair and five-claim studies.")
+
+
+check_repairs()

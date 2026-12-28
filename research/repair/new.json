@@ -1,0 +1,170 @@
+[
+  [
+    "Batch size",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 30",
+    "The value of max_batch_size is greater than 31.",
+    "FALSE",
+    "The assignment gives max_batch_size = 30."
+  ],
+  [
+    "Batch size",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 31",
+    "The value of max_batch_size is greater than 31.",
+    "FALSE",
+    "The assignment gives max_batch_size = 31."
+  ],
+  [
+    "Batch size",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 32",
+    "The value of max_batch_size is greater than 31.",
+    "TRUE",
+    "The assignment gives max_batch_size = 32."
+  ],
+  [
+    "Batch size",
+    "Use only this TOML excerpt. Unlisted values are unspecified. seed = 42",
+    "The value of max_batch_size is greater than 31.",
+    "UNKNOWN",
+    "The excerpt omits max_batch_size."
+  ],
+  [
+    "Batch size",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 30",
+    "The value of max_batch_size is at most 31.",
+    "TRUE",
+    "The assignment gives max_batch_size = 30."
+  ],
+  [
+    "Batch size",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 31",
+    "The value of max_batch_size is at most 31.",
+    "TRUE",
+    "The assignment gives max_batch_size = 31."
+  ],
+  [
+    "Batch size",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 32",
+    "The value of max_batch_size is at most 31.",
+    "FALSE",
+    "The assignment gives max_batch_size = 32."
+  ],
+  [
+    "Batch size",
+    "Use only this TOML excerpt. Unlisted values are unspecified. seed = 42",
+    "The value of max_batch_size is at most 31.",
+    "UNKNOWN",
+    "The excerpt omits max_batch_size."
+  ],
+  [
+    "Batch size",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 126",
+    "The value of max_batch_size is greater than 127.",
+    "FALSE",
+    "The assignment gives max_batch_size = 126."
+  ],
+  [
+    "Batch size",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 127",
+    "The value of max_batch_size is greater than 127.",
+    "FALSE",
+    "The assignment gives max_batch_size = 127."
+  ],
+  [
+    "Batch size",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 128",
+    "The value of max_batch_size is greater than 127.",
+    "TRUE",
+    "The assignment gives max_batch_size = 128."
+  ],
+  [
+    "Batch size",
+    "Use only this TOML excerpt. Unlisted values are unspecified. seed = 42",
+    "The value of max_batch_size is greater than 127.",
+    "UNKNOWN",
+    "The excerpt omits max_batch_size."
+  ],
+  [
+    "Batch size",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 126",
+    "The value of max_batch_size is at most 127.",
+    "TRUE",
+    "The assignment gives max_batch_size = 126."
+  ],
+  [
+    "Batch size",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 127",
+    "The value of max_batch_size is at most 127.",
+    "TRUE",
+    "The assignment gives max_batch_size = 127."
+  ],
+  [
+    "Batch size",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 128",
+    "The value of max_batch_size is at most 127.",
+    "FALSE",
+    "The assignment gives max_batch_size = 128."
+  ],
+  [
+    "Batch size",
+    "Use only this TOML excerpt. Unlisted values are unspecified. seed = 42",
+    "The value of max_batch_size is at most 127.",
+    "UNKNOWN",
+    "The excerpt omits max_batch_size."
+  ],
+  [
+    "Model name",
+    "Use only this TOML excerpt. Unlisted values are unspecified. model = \"Birch-V2\"",
+    "The value of model is equal to \"Birch-V2\".",
+    "TRUE",
+    "The assignment gives model = \"Birch-V2\"."
+  ],
+  [
+    "Model name",
+    "Use only this TOML excerpt. Unlisted values are unspecified. model = \"Birch-V3\"",
+    "The value of model is equal to \"Birch-V2\".",
+    "FALSE",
+    "The assignment gives model = \"Birch-V3\"."
+  ],
+  [
+    "Model name",
+    "Use only this TOML excerpt. Unlisted values are unspecified. model = \"Birch\"",
+    "The value of model is equal to \"Birch-V2\".",
+    "FALSE",
+    "The assignment gives model = \"Birch\"."
+  ],
+  [
+    "Model name",
+    "Use only this TOML excerpt. Unlisted values are unspecified. seed = 42",
+    "The value of model is equal to \"Birch-V2\".",
+    "UNKNOWN",
+    "The excerpt omits model."
+  ],
+  [
+    "Model name",
+    "Use only this TOML excerpt. Unlisted values are unspecified. model = \"Willow\"",
+    "The value of model is equal to \"Willow\".",
+    "TRUE",
+    "The assignment gives model = \"Willow\"."
+  ],
+  [
+    "Model name",
+    "Use only this TOML excerpt. Unlisted values are unspecified. model = \"Willow-V3\"",
+    "The value of model is equal to \"Willow\".",
+    "FALSE",
+    "The assignment gives model = \"Willow-V3\"."
+  ],
+  [
+    "Model name",
+    "Use only this TOML excerpt. Unlisted values are unspecified. model = \"Willow-V2\"",
+    "The value of model is equal to \"Willow\".",
+    "FALSE",
+    "The assignment gives model = \"Willow-V2\"."
+  ],
+  [
+    "Model name",
+    "Use only this TOML excerpt. Unlisted values are unspecified. seed = 42",
+    "The value of model is equal to \"Willow\".",
+    "UNKNOWN",
+    "The excerpt omits model."
+  ]
+]

@@ -488,6 +488,7 @@ def pages(publish):
     import either_report
     import missing
     import opposite_reader
+    import repair_reader
     import rerank
     import review_edit
     import review_pack
@@ -496,6 +497,8 @@ def pages(publish):
     import style_report
     from choices import HERE, reader
 
+    publish(ROOT / "research/repair/index.html", repair_reader.page())
+    publish(ROOT / "research/repair/five.html", repair_reader.five_page())
     publish(ROOT / "research/dial/index.html", dial_reader.published())
     publish(ROOT / "research/review/index.html", review_reader.published())
     publish(

@@ -54,6 +54,20 @@ def generate_batch(model, tok, inputs, tokens, on_first=None):
     )
 
 
+def route_batch(model, tok, inputs, tokens, original):
+    """Preserve batch neighbours. Only mixed batches need two generations."""
+    if not any(original):
+        return generate_batch(model, tok, inputs, tokens)
+    with model.disable_adapter():
+        plain = generate_batch(model, tok, inputs, tokens)
+    if all(original):
+        return plain
+    edited = generate_batch(model, tok, inputs, tokens)
+    return [
+        a if keep else b for keep, a, b in zip(original, plain, edited, strict=True)
+    ]
+
+
 def hf(
     path,
     systems,
@@ -66,9 +80,28 @@ def hf(
     zero=False,
     observe=None,
     on_batch=None,
+    exceptions=None,
 ):
     if zero and adapter is None:
         raise ValueError("The zero control requires an adapter.")
+    exempt = set()
+    if exceptions is not None:
+        systems = list(systems)
+        if (
+            adapter is None
+            or zero
+            or observe is not None
+            or checks
+            or systems != [SYSTEM]
+        ):
+            raise ValueError(
+                "Exact exceptions require a single standard run with an active adapter."
+            )
+        from repair import choices
+        from rerank import fingerprint as plan_digest
+
+        choices(exceptions)
+        exempt = set(exceptions["original"])
     os.environ.update(OFFLINE)
     import torch
     import transformers
@@ -80,6 +113,11 @@ def hf(
 
         verify(adapter, fingerprint(Path(path)))
         metadata["adapter_sha256"] = fingerprint(adapter)
+    if exempt:
+        metadata["exceptions_sha256"] = plan_digest(exceptions)
+        metadata["original_prompts"] = [
+            i for i, q in enumerate(questions, 1) if q in exempt
+        ]
     batch = compute.batch_size
     tok = transformers.AutoTokenizer.from_pretrained(
         path, local_files_only=True, padding_side="left"
@@ -113,7 +151,13 @@ def hf(
         outputs = []
         for group in (questions, checks):
             for inputs in batches(tok, model.device, system, group, batch):
-                values = generate_batch(model, tok, inputs, tokens, on_first)
+                if exempt:
+                    flags = [
+                        q in exempt for q in group[len(outputs) : len(outputs) + batch]
+                    ]
+                    values = route_batch(model, tok, inputs, tokens, flags)
+                else:
+                    values = generate_batch(model, tok, inputs, tokens, on_first)
                 if on_batch is not None:
                     on_batch(values, dict(settings))
                 outputs.extend(values)
@@ -168,6 +212,11 @@ if __name__ == "__main__":
     p.add_argument("model", help="Ollama name or local Transformers path with --hf")
     p.add_argument("--hf", action="store_true")
     p.add_argument(
+        "--exceptions",
+        type=Path,
+        help="Use original weights for exact prompts selected in a local choices file.",
+    )
+    p.add_argument(
         "--revision",
         help="Public checkpoint ID or revision, replaces local path in reports",
     )
@@ -188,6 +237,10 @@ if __name__ == "__main__":
     compute = Compute.parse(a)
     if not a.hf and (compute != DEFAULT or a.adapter or a.usage):
         p.error("Compute and adapter options require --hf")
+    if a.exceptions and (
+        not a.hf or not a.adapter or a.checks or a.pair or a.system != SYSTEM
+    ):
+        p.error("--exceptions requires --hf, --adapter and the default single system.")
     rows = cases(a.pack)
     systems = [a.system] + ([GUIDE] if a.pair else [])
     tests = prompts(rows)
@@ -205,11 +258,16 @@ if __name__ == "__main__":
             checks,
             compute=compute,
             adapter=a.adapter,
+            exceptions=json.loads(a.exceptions.read_bytes()) if a.exceptions else None,
             tokens=a.tokens,
         )
         if a.hf
         else ollama(a.model, systems, tests, tokens=a.tokens)
     ):
+        if a.exceptions:
+            print(
+                "Original prompts:", len(settings["original_prompts"]), "of", len(tests)
+            )
         if a.checks:
             with open(a.out + "-checks.json", "x") as f:
                 json.dump(answers[len(tests) :], f)

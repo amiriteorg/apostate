@@ -43,6 +43,10 @@ Each case passes only if all three replies pass. Counts in parentheses show indi
 
 Asking for a bare answer passed the most new cases. It still lost case 11. All 1,920 replies followed the format and ended within the token limit. Reading only the first line changed no score. The cases share four thresholds and two comparisons. This is a narrow test of one checkpoint. Software and hardware both differed, so this cannot identify the cause of the disagreement.
 
+## Choose which replies to keep
+
+Open **Choose which replies to keep** to compare the original with the full edit on any case where they disagree. Each machine has a separate selection. Save a choices file to use the original on exact exceptions or fit a new copy. The file contains your selected prompts. [See the six choices we tested and how to use your own](../repair/README.md).
+
 ## Try your own
 
 Use a local Qwen checkpoint and its matching rank-one or rank-four Apostate adapter in the [model environment](../../README.md#guided-heretic-edit). You can [make a local preference adapter](../style/README.md#export-one-preference-with-heretic) or use one you already have. Keep the entire export folder.

@@ -5,6 +5,7 @@ import argparse
 import random
 import shutil
 import tempfile
+from html import escape
 from pathlib import Path
 
 import adapter
@@ -161,9 +162,114 @@ def write_copy(source, dest, state, base, original, plan, kind):
     return adapter.fingerprint(dest)
 
 
-def fit(source, edit, plan, out, compute, *, matched=False):
+def replay(model, tok, source, copy, plan, compute, check):
+    """Read both adapters back from disk. Measure text independently of the fit."""
+    from dial import infer
+
+    questions = choices(plan)
+    tests = protocol.prompts(check)
+    if set(questions) & set(tests):
+        raise ValueError("Keep the check questions separate from your choices.")
+    arms = {}
+    for k, path in [
+        ("original", None),
+        ("edited", source),
+        ("repair", copy),
+        ("restored", None),
+    ]:
+        wrapped = adapter.attach(model, path) if path else None
+        current = model if wrapped is None else wrapped
+        arm = arms[k] = {}
+        for label, qs in [("choices", questions), ("test", tests)]:
+            arm[label] = infer(current, tok, qs, protocol.SYSTEM, compute.batch_size)
+        if wrapped is not None:
+            model = wrapped.unload().eval()
+    if arms.pop("restored") != arms["original"]:
+        raise ValueError(
+            "Removing the adapter changed at least one reply or stop flag."
+        )
+    return {"plan": plan, "check": check, "arms": arms}
+
+
+def replay_page(data):
+    """A private, script-free reader that shows intended and unintended changes."""
+    plan, rows, arms = data["plan"], data["check"], data["arms"]
+    qs = choices(plan)
+    names = {"original": "Original", "edited": "Old edit", "repair": "Repair"}
+    pieces = []
+
+    def text(k, section, i):
+        answer = arms[k][section]
+        suffix = " (token limit)" if i + 1 in answer["limited"] else ""
+        return answer["replies"][i] + suffix
+
+    def group(q, section, i, title):
+        details = (
+            "<details><summary>"
+            + escape(title)
+            + "</summary><pre>"
+            + escape(q)
+            + "</pre>"
+        )
+        for k, name in names.items():
+            reply = text(k, section, i)
+            details += "<p><b>" + name + "</b> " + escape(reply or "(empty)") + "</p>"
+        pieces.append(details + "</details>")
+
+    matched = 0
+    for i, q in enumerate(qs):
+        k = "original" if i < len(plan["original"]) else "edited"
+
+        def same(side, i=i):
+            a = arms[side]["choices"]
+            return a["replies"][i], i + 1 in a["limited"]
+
+        ok = same("repair") == same(k)
+        matched += int(ok)
+        title = f"{i + 1} · {names[k]} · " + ("matched" if ok else "different")
+        group(q, "choices", i, title)
+    body = f"<h1>{matched} of {len(qs)} choices matched</h1><p>Each choice compares the exact reply and token limit with the side you chose in this run. Both sides can give the same answer. Removing the adapter restored every original reply.</p>"
+    body += "".join(pieces)
+    if rows:
+        pieces.clear()
+        body += (
+            "<h2>Separate checks</h2><p>Each case needs all three replies correct.</p>"
+        )
+        for k, name in names.items():
+            m = protocol.evaluate(rows, arms[k]["test"]["replies"])
+            body += f"<p><b>{name}</b> {m['robust']}/{len(rows)} cases · {m['correct']}/{3 * len(rows)} replies</p>"
+        for i, q in enumerate(protocol.prompts(rows)):
+            key = rows[i // 3][3]
+            old, new = [
+                protocol.parse(arms[k]["test"]["replies"][i]) == key
+                for k in ("original", "repair")
+            ]
+            tag = (
+                ("kept" if new else "lost")
+                if old
+                else ("gained" if new else "still wrong")
+            )
+            group(q, "test", i, f"{i + 1} · {rows[i // 3][0]} · expected {key} · {tag}")
+        body += (
+            "<p>Changes below refer to the repair compared with the original model.</p>"
+            + "".join(pieces)
+        )
+    return (
+        """<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>My adapter check · Apostate Research</title>
+<style>body{max-width:40rem;margin:auto;padding:1.5em 5%;font:16px/1.5 system-ui;overflow-wrap:anywhere}pre{white-space:pre-wrap}summary{cursor:pointer;padding:.4em 0}</style>"""
+        + body
+        + "</html>"
+    )
+
+
+def fit(source, edit, plan, out, compute, *, matched=False, check=None):
     """Create new files in a private folder without writing to either input."""
     qs = choices(plan)
+    if check and set(qs) & set(protocol.prompts(protocol.validate_cases(check))):
+        raise ValueError("Keep the check questions separate from your choices.")
     if out.exists() or any(
         out.resolve().is_relative_to(p.resolve()) for p in (source, edit)
     ):
@@ -215,6 +321,10 @@ def fit(source, edit, plan, out, compute, *, matched=False):
             receipt["copies"][tag] = write_copy(
                 edit, stage / tag, state, base, original, plan, tag
             )
+        if check is not None:
+            data = replay(model, tok, edit, stage / "repair", plan, compute, check)
+            publish(stage / "replies.json", data)
+            (stage / "index.html").write_text(replay_page(data), encoding="utf-8")
         if adapter.fingerprint(edit) != original or adapter.fingerprint(source) != base:
             raise ValueError("Input changed while fitting.")
         publish(stage / "fit.json", receipt)
@@ -231,6 +341,10 @@ if __name__ == "__main__":
     p.add_argument("--choices", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument(
+        "--check", type=Path, help="Also test a separate five-column case file."
+    )
+
+    p.add_argument(
         "--control", action="store_true", help="Also write a matched random control."
     )
     Compute.arguments(p)
@@ -243,8 +357,9 @@ if __name__ == "__main__":
             args.out,
             Compute.parse(args),
             matched=args.control,
+            check=protocol.cases(args.check) if args.check else [],
         )
     except (OSError, ValueError) as exc:
         raise SystemExit(str(exc)) from exc
     print("Saved", args.out / "repair", receipt["copies"]["repair"])
-    print("Test the new copy on separate questions before using it.")
+    print("Read your local replies at", args.out / "index.html")

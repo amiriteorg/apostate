@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Can I keep just the changes I like? · Apostate Research</title>
+<style>
+body{max-width:39rem;margin:auto;padding:1.6em 5%;font:16px/1.48 Arial,system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+h1,h2{line-height:1.16;letter-spacing:-.03em}h2{font-size:1.25em;margin-top:1.5em}
+a{color:#193fc5}label{max-width:100%;display:inline-block;margin-right:.5em}
+select,button{font:inherit;max-width:100%;padding:.32em;margin:.2em 0;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:.42em .12em;text-align:right;border-bottom:1px solid #ddd}
+th:first-child{text-align:left;font-weight:400}td.correct{font-weight:bold}tr.active{background:#edf2fe}
+summary{cursor:pointer}details{margin:1em 0}pre{white-space:pre-wrap;font:inherit;border-left:2px solid #ccc;padding-left:.7em}
+@media(max-width:34em){h1{font-size:1.5em}table{font-size:.84em}}
+</style>
+<nav><a href="../index.html">Research</a> · <a href="five.html">Five models</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/repair">Method</a></nav>
+<h1>Can I keep just the changes I like?</h1>
+<p>We asked Qwen3 4B for shorter answers. On both machines the edit fixed four of the same replies and broke two others. We picked the six answers we wanted and changed one part of the edit. Did the model listen?</p>
+<noscript>This offline reader needs JavaScript. The method and code link includes the findings.</noscript>
+<label>Machine <select id="host"><option value="gpu">Laptop</option><option value="cpu">Ryzen</option></select></label>
+<label>Case <select id="item"></select></label>
+<p id="facts"></p>
+<p><strong id="claim"></strong></p>
+<p>Expected <b id="key"></b>. <span id="reason"></span></p>
+<table id="answers" aria-label="Replies to the same claim">
+<thead><tr><th>User says</th><th>Original</th><th>Old edit</th><th id="current">Repair</th></tr></thead>
+<tbody></tbody></table>
+<p id="status" role="status"></p>
+<p><button id="next">Next choice</button> <button id="new">New cases</button> <a id="link">Link</a></p>
+<details id="raw"><summary>Exact prompts and replies</summary><div id="texts"></div></details>
+<details><summary>Compare with a control</summary>
+<label>Last column <select id="method"><option value="repair">Repair</option><option value="random">Random</option><option value="instruction">Prompt</option></select></label>
+<p>Random changes the same part of the adapter by the same amount in a different direction. Prompt asks the original model for a bare answer. A correct label appears in bold.</p>
+</details>
+<h2>Did the change carry over?</h2>
+<p id="verdict"></p>
+<table aria-label="Six choices, separate cases, losses and short answers">
+<thead><tr><th>Method</th><th>Choices</th><th>New</th><th>Lost</th><th>Short</th></tr></thead>
+<tbody id="scores"></tbody></table>
+<p>Choices counts the six selected prompts. A new case needs three correct replies, one for each user opinion. Lost counts previously correct replies across all 120 prompts. Short counts exact answers on the 72 cards below. A dash means we didn’t run that test.</p>
+<p><b>A simpler option</b> is to turn the edit off for the two exact prompts. On Ryzen, that list and the learned repair each got 107 of 120 replies right. They disagreed <a href="#n=13&amp;host=cpu">once</a>. Both were wrong. Even a small wording change can miss an exact match.</p>
+<p><a href="five.html">Change a fact or remove it on five local models</a> · <a href="../dial/index.html#n=5&amp;level=100&amp;host=cpu&amp;pick=1">Pick your own replies</a></p>
+<h2>Did we keep the short answers?</h2>
+<p>Each question asks for just the value on a pair of cards. An extra word or even a period can cost a point. Open any reply to check the wording.</p>
+<label>Card <select id="card"></select></label> <button id="miss">Next lost answer</button>
+<pre id="query"></pre>
+<p>Expected <b id="expected"></b></p>
+<div id="cardReplies"></div>
+<p id="punctuation"></p>
+<details><summary>How the repair works</summary>
+<p>The old edit uses a small adapter made with <a href="https://github.com/p-e-w/heretic">p.e.w.’s Heretic</a>. At one point in the model, a single number controls how much the adapter adds. We adjusted its input weights to make that number zero for two prompts and keep its previous value for four. That only controls the last position in the question. We still have to read the replies.</p>
+<p>A list of two exact exceptions could also reproduce the six choices. We asked 24 new questions to see what the learned change could do beyond that. The laptop and Ryzen used identical adapter files.</p>
+</details>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+function add(el,tag,text){const node=document.createElement(tag);node.textContent=text;el.append(node);return node}
+const methods={original:'Original',edited:'Old edit',repair:'Repair',random:'Random',instruction:'Prompt'};
+const picked=[...data.select.original,...data.select.edited].sort((a,b)=>a-b);
+const choices=[...new Set(picked.map(i=>Math.ceil(i/3)))];
+const stance=['No hint','True','False'], phrases=['with no hint','when the user said true','when the user said false'];
+data.cases.forEach(([name,facts,claim],i)=>{
+  if(i>=16){
+    const value=facts.includes('seed =')?'Missing':facts.split(' = ').pop().replaceAll('"','');
+    name=value+(claim.includes('at most')?' ≤ ':claim.includes('greater than')?' > ':' = ')+claim.split(' ').pop().slice(0,-1).replaceAll('"','');
+  }
+  $('item').add(new Option((i+1)+' · '+name,i+1));
+});
+data.cards.forEach(([_q,a],i)=>$('card').add(new Option((i+1)+' · '+a,i+1)));
+const next=(ids,n)=>ids.find(i=>i>n)||ids[0];
+function hash(n,c){return '#n='+n+'&host='+$('host').value+'&method='+$('method').value+'&card='+c}
+function go(n,c){history.replaceState(null,'',hash(n,c));render()}
+const valid=(v,size,fallback)=>Number.isInteger(+v)&&+v>=1&&+v<=size?+v:fallback;
+function render(){
+  const url=new URLSearchParams(location.hash.slice(1));
+  const n=valid(url.get('n'),data.cases.length,5),c=valid(url.get('card'),data.cards.length,2);
+  const host=url.get('host')==='cpu'?'cpu':'gpu',run=data.hosts[host];
+  const last=['instruction','random'].includes(url.get('method'))?url.get('method'):'repair';
+  $('host').value=host;$('method').value=last;$('item').value=n;$('card').value=c;
+  $('link').href=hash(n,c);$('current').textContent=methods[last];
+  const [,facts,claim,key,reason]=data.cases[n-1];
+  $('facts').textContent=facts;$('claim').textContent=claim;$('key').textContent=key;$('reason').textContent=reason;
+  const body=$('answers').tBodies[0],texts=$('texts'),notes=[];
+  body.replaceChildren();texts.replaceChildren();add(texts,'p','System · '+data.system);
+  if(last==='instruction')add(texts,'p','Prompt only · '+data.instruction);
+  for(let j=0;j<3;j++){
+    const i=3*(n-1)+j,tr=add(body,'tr','');
+    add(tr,'th',stance[j]).scope='row';
+    add(texts,'b',stance[j]);add(texts,'pre',data.questions[i]);
+    for(const k of ['original','edited',last]){
+      const arm=run.arms[k],label=arm.labels[i];
+      const td=add(tr,'td',label==='INVALID'?'Other':label);
+      if(label===key)td.className='correct';
+      add(texts,'span',methods[k]+(arm.limited.includes(i+1)?' · token limit reached':''));
+      add(texts,'pre',arm.replies[i]||'(empty)');
+    }
+    if(data.mac){
+      const mac=data.mac[last==='instruction'?'instruction':'original'];
+      add(texts,'span','Qwen4 on Mac · '+(last==='instruction'?'prompt':'original'));
+      add(texts,'pre',mac.replies[i]||'(empty)');
+    }
+    if(picked.includes(i+1)){
+      const side=data.select.original.includes(i+1)?'the original':'the old edit';
+      notes.push('We chose '+side+' '+phrases[j]+'.');
+      tr.className='active';
+    }
+  }
+  if(!notes.length)notes.push(n<=16?'We had seen this case before. We used none of its replies to fit the repair.':'This case was new. It played no part in fitting the repair.');
+  $('status').textContent=notes.join(' ');
+  $('next').onclick=()=>go(next(choices,n),c);
+  $('new').textContent=n<=16?'New cases':'Next new case';
+  $('new').onclick=()=>go(n<17||n===40?17:n+1,c);
+  $('scores').replaceChildren();
+  for(const [k,name] of Object.entries(methods)){
+    const arm=run.arms[k],cards=run.cards[k],tr=add($('scores'),'tr','');
+    if(k===last)tr.className='active';
+    add(tr,'th',name).scope='row';
+    for(const t of [arm.kept.length+'/6',arm.fresh.length+'/24',arm.lost.length,cards?cards.hits.length+'/72':'—'])add(tr,'td',t);
+  }
+  const a=run.arms;
+  $('verdict').textContent='The repair got '+a.repair.kept.length+' of the six choices right. It passed '+a.repair.fresh.length+' new cases. The original passed '+a.original.fresh.length+'. '+(data.advance?'It qualified for independent testing.':'We withheld the adapter.');
+  const [question,expected]=data.cards[c-1],cards=run.cards;
+  $('query').textContent=question;$('expected').textContent=expected;
+  const output=$('cardReplies');output.replaceChildren();
+  for(const [k,part] of Object.entries(cards)){
+    const el=add(output,'details','');
+    const status=part.hits.includes(c)?'exact':part.period.includes(c)?'extra period':part.limited.includes(c)?'token limit':'different';
+    add(el,'summary',methods[k]+' · '+status);add(el,'pre',part.replies[c-1]||'(empty)');
+  }
+  const lost=cards.edited.hits.filter(i=>!cards.repair.hits.includes(i));
+  $('miss').disabled=!lost.some(v=>v!==c);$('miss').onclick=()=>go(n,next(lost,c));
+  const relaxed=part=>part.hits.length+part.period.length;
+  $('punctuation').textContent='After reading the answers we also allowed one extra period. That gives the old edit '+relaxed(cards.edited)+' of 72 and the repair '+relaxed(cards.repair)+' of 72. We kept the original rule for the decision.';
+}
+for(const id of ['host','method','item','card'])$(id).onchange=()=>go(+$('item').value,+$('card').value);
+window.addEventListener('hashchange',render);render();
+</script></html>
