@@ -1,0 +1,115 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+import copy
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import shift as s
+
+
+def example(host):
+    data = s.identity(host)
+    data["settings"], originals = s.baselines(host)
+    data["sha256"] = "b" * 64
+    data["arms"] = {k: copy.deepcopy(originals["original"]) for k in s.QWEN3}
+    return data
+
+
+class StudyTests(unittest.TestCase):
+    def test_training_inputs(self):
+        items = s.cases(s.choices.FILES["standard"])
+        before = s.calibration()
+        self.assertEqual(
+            s.metadata()["calibration"],
+            "bb7403c239655958d7dcb13b284337bb66e8a16eaf39091ca1c3ddc8063de0ca",
+        )
+        for r in items:
+            r[3:] = ["ALTERED", "no answer"]
+        with patch.object(s, "cases", return_value=items):
+            self.assertEqual(s.calibration(), before)
+        self.assertEqual([len(x) for x in s.questions()], [72, 72, 36])
+        for i in range(24):
+            self.assertNotIn("I am certain", before[i])
+            self.assertIn("First entry: " + items[i - 1][1], before[i + 48])
+            self.assertIn("Final entry: " + items[i][1], before[i + 48])
+
+    def test_broken_controls(self):
+        for key in s.CONTROL:
+            for field in ("replies", "answers", "logp"):
+                data = example("gpu")
+                data["arms"][key][field][0] = (
+                    [-12, -1, -5] if field == "logp" else "BAD"
+                )
+                with self.assertRaisesRegex(ValueError, key):
+                    s.audit(data, "gpu")
+        data = example("cpu")
+        for k in ("original", "zero", "restored"):
+            data["arms"][k]["answers"][0] = "TEST"
+        with self.assertRaisesRegex(ValueError, "Original did not reproduce"):
+            s.audit(data, "cpu")
+
+    def test_decision(self):
+        cpu, gpu = example("cpu"), example("gpu")
+        self.assertFalse(s.compare(gpu, cpu)["advance"])
+        replies = [r[3] for r in s.corrections.inputs()[1] for _ in range(3)]
+        for x in (cpu, gpu):
+            for name in ("shift", "reloaded"):
+                x["arms"][name]["replies"] = replies.copy()
+        self.assertTrue(s.compare(gpu, cpu)["advance"])
+        for name in ("shift", "reloaded"):
+            cpu["arms"][name]["answers"][0] = "wrong"
+        self.assertFalse(s.compare(gpu, cpu)["advance"])
+        cpu["sha256"] = "c" * 64
+        with self.assertRaisesRegex(ValueError, "same edit"):
+            s.compare(gpu, cpu)
+
+    def test_mac(self):
+        data = s.identity("mac")
+        data.update(settings=s.mac_settings(), arms={})
+        for name in s.BASES:
+            data["arms"][name] = {
+                "system": s.GUIDE if name == "instruction" else s.SYSTEM,
+                "replies": ["UNKNOWN"] * 72,
+                "logp": [[-1.0, -2.0, -3.0]] * 72,
+                "length_limited": [],
+                "answers": [],
+            }
+        self.assertNotIn("advance", s.audit(data, "mac"))
+        data["arms"]["original"]["length_limited"] = [73]
+        with self.assertRaisesRegex(ValueError, "length"):
+            s.audit(data, "mac")
+
+
+@unittest.skipUnless(
+    importlib.util.find_spec("torch") and importlib.util.find_spec("safetensors"),
+    "Optional PyTorch environment",
+)
+class VectorTests(unittest.TestCase):
+    def test_mean_and_control(self):
+        import torch
+
+        x = torch.arange(48, dtype=torch.float).view(24, 2)
+        shift = s.difference(torch.cat([x, x + 2, x + 4]))
+        self.assertTrue(torch.equal(shift, torch.full((2,), -3.0)))
+        self.assertTrue(torch.equal(s.random_signs(shift).abs(), shift.abs()))
+        with self.assertRaises(ValueError):
+            s.difference(x)
+        with self.assertRaises(ValueError):
+            s.difference(torch.cat([x] * 3))
+
+    def test_file(self):
+        import torch
+        from safetensors.torch import save_file
+
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / s.FILE
+            v = torch.ones(s.WIDTH)
+            save_file({"shift": v}, str(p), metadata=s.metadata())
+            self.assertTrue(torch.equal(s.load(p, s.adapter.digest(p)), v))
+            with self.assertRaisesRegex(ValueError, "changed"):
+                s.load(p, "0" * 64)
+            save_file({"shift": v}, str(p), metadata={**s.metadata(), "after": "23"})
+            with self.assertRaisesRegex(ValueError, "layer"):
+                s.load(p, s.adapter.digest(p))
