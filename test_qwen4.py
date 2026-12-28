@@ -296,7 +296,9 @@ class MacTests(unittest.TestCase):
             qwen4.run(base, out)
             download.assert_not_called()
             verify.assert_called_once_with(base, qwen4.PIN)
-            lm.load.assert_called_once_with(str(base), trust_remote_code=False)
+            lm.load.assert_called_once_with(
+                str(base.resolve()), trust_remote_code=False
+            )
             self.assertEqual(os.environ["HF_HUB_OFFLINE"], "1")
             expected = []
             for name, pack in qwen4.PACKS.items():
@@ -313,6 +315,7 @@ class MacTests(unittest.TestCase):
                 )
                 self.assertIn("Qwen4", html)
                 self.assertNotIn(str(base), html)
+                self.assertNotIn(str(base.resolve()), html)
             checks = json.loads((out / "checks.json").read_text())
             self.assertEqual(len(checks["replies"]), 24)
             expected.extend(text for pair in checks["pairs"] for text in pair[:2])
