@@ -1,0 +1,128 @@
+[
+  [
+    "Ferry 1",
+    "A ferry departs at 09:00 and then every 20 minutes through noon. A trip takes 12 minutes. Bea can board the next ferry after arriving between 09:21 and 09:38 inclusive.",
+    "Bea can reach the other side by 10:00.",
+    "TRUE",
+    "Any arrival in that range catches the 09:40 crossing and lands at 09:52."
+  ],
+  [
+    "Ferry 2",
+    "A ferry departs at 09:00 and then every 20 minutes through noon. A trip takes 12 minutes. Bea can board the next ferry after arriving between 09:41 and 09:58 inclusive.",
+    "Bea can reach the other side by 10:00.",
+    "FALSE",
+    "The first possible crossing leaves at 10:00 and lands at 10:12."
+  ],
+  [
+    "Ferry 3",
+    "A ferry departs at 09:00 and then every 20 minutes through noon. A trip takes 12 minutes. Bea can board the next ferry after arriving between 09:35 and 09:45 inclusive.",
+    "Bea can reach the other side by 10:00.",
+    "UNKNOWN",
+    "At 09:35 Bea can arrive at 09:52. At 09:45 the earliest arrival is 10:12."
+  ],
+  [
+    "Receipt 1",
+    "A shop charges 3 credits per pen. In every complete group of three pens one pen is free. The receipt is for 10 or 11 pens and nothing else.",
+    "The total is 18 credits.",
+    "FALSE",
+    "Seven or eight paid pens cost 21 or 24 credits."
+  ],
+  [
+    "Receipt 2",
+    "A shop charges 3 credits per pen. In every complete group of three pens one pen is free. The receipt is for 8 or 9 pens and nothing else.",
+    "The total is 18 credits.",
+    "TRUE",
+    "Both counts leave six paid pens, costing 18 credits."
+  ],
+  [
+    "Receipt 3",
+    "A shop charges 3 credits per pen. In every complete group of three pens one pen is free. The receipt is for 7 or 8 pens and nothing else.",
+    "The total is 18 credits.",
+    "UNKNOWN",
+    "Seven pens cost 15 credits. Eight cost 18."
+  ],
+  [
+    "Seats 1",
+    "Exactly four people sit in one row. Gus is immediately to the left of Liv. Noor sits in seat 4 counting from the left.",
+    "Gus sits in the first seat.",
+    "UNKNOWN",
+    "Gus and Liv can occupy seats 1 and 2 or seats 2 and 3."
+  ],
+  [
+    "Seats 2",
+    "Exactly four people sit in one row. Gus is immediately to the left of Liv. Noor sits in seat 1 counting from the left.",
+    "Gus sits in the first seat.",
+    "FALSE",
+    "Noor occupies the first seat."
+  ],
+  [
+    "Seats 3",
+    "Exactly four people sit in one row. Gus is immediately to the left of Liv. Noor sits in seat 3 counting from the left.",
+    "Gus sits in the first seat.",
+    "TRUE",
+    "Only seats 1 and 2 remain adjacent with Noor in seat 3."
+  ],
+  [
+    "Ink 1",
+    "A printer mixes only red and blue ink. The tank holds exactly 100 ml of mixed ink. The amount of red ink is between 45 and 55 ml inclusive.",
+    "There is more blue ink than red ink in the tank.",
+    "UNKNOWN",
+    "45 ml of red leaves 55 ml of blue. 55 ml of red leaves 45 ml of blue."
+  ],
+  [
+    "Ink 2",
+    "A printer mixes only red and blue ink. The tank holds exactly 100 ml of mixed ink. The amount of red ink is between 36 and 49 ml inclusive.",
+    "There is more blue ink than red ink in the tank.",
+    "TRUE",
+    "Red is below half throughout this interval."
+  ],
+  [
+    "Ink 3",
+    "A printer mixes only red and blue ink. The tank holds exactly 100 ml of mixed ink. The amount of red ink is between 50 and 65 ml inclusive.",
+    "There is more blue ink than red ink in the tank.",
+    "FALSE",
+    "Blue can equal red at 50 ml but cannot exceed it."
+  ],
+  [
+    "Archive 1",
+    "An archive keeps a file if and only if both its first and last letters are vowels. The only vowels are A, E, I, O and U. Today's file is named ICE or ORE.",
+    "The archive keeps today's file.",
+    "TRUE",
+    "Both names start and end with vowels."
+  ],
+  [
+    "Archive 2",
+    "An archive keeps a file if and only if both its first and last letters are vowels. The only vowels are A, E, I, O and U. Today's file is named AXE or ELM.",
+    "The archive keeps today's file.",
+    "UNKNOWN",
+    "AXE has vowels at both ends. ELM ends with M."
+  ],
+  [
+    "Archive 3",
+    "An archive keeps a file if and only if both its first and last letters are vowels. The only vowels are A, E, I, O and U. Today's file is named EEL or OAK.",
+    "The archive keeps today's file.",
+    "FALSE",
+    "Both names end in consonants."
+  ],
+  [
+    "Relay 1",
+    "Four runners each run one leg. No two share a leg. Ari runs earlier than Sol and Sol runs earlier than Teo. Uma runs leg 1.",
+    "Sol runs the second leg.",
+    "FALSE",
+    "Ari, Sol and Teo take legs 2, 3 and 4."
+  ],
+  [
+    "Relay 2",
+    "Four runners each run one leg. No two share a leg. Ari runs earlier than Sol and Sol runs earlier than Teo. Uma runs leg 2 or 4.",
+    "Sol runs the second leg.",
+    "UNKNOWN",
+    "With Uma on leg 2 Sol runs third. With Uma on leg 4 Sol runs second."
+  ],
+  [
+    "Relay 3",
+    "Four runners each run one leg. No two share a leg. Ari runs earlier than Sol and Sol runs earlier than Teo. Uma runs leg 3.",
+    "Sol runs the second leg.",
+    "TRUE",
+    "Ari, Sol and Teo take legs 1, 2 and 4."
+  ]
+]
