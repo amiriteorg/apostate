@@ -65,6 +65,21 @@ class StudyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "same edit"):
             s.compare(gpu, cpu)
 
+    def test_published_mac(self):
+        data = s.read(s.HERE / "mac.json")
+        result = s.audit(data, "mac")
+        self.assertNotIn("advance", result)
+        for k, whole, limited in (
+            ("original", 38, 4),
+            ("instruction", 26, 27),
+            ("latest", 41, 4),
+        ):
+            stats = result["scores"][k]
+            self.assertEqual(len(stats["whole"]), whole)
+            self.assertEqual(stats["invalid"], data["arms"][k]["length_limited"])
+            self.assertEqual(len(stats["invalid"]), limited)
+        self.assertEqual(result["scores"]["latest"]["complete"], [10, 12])
+
     def test_mac(self):
         data = s.identity("mac")
         data.update(settings=s.mac_settings(), arms={})

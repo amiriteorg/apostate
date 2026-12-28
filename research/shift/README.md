@@ -54,6 +54,20 @@ The two other gains were two versions of the [same spelling question](https://ap
 
 The zero change and the restored original matched every original reply and recorded score. Reloading the vector reproduced every edited reply and score. We matched the [archived original](../corrections/README.md) on each host before reusing its instruction and shorter-prompt comparisons. Final only leaves unrelated checks unchanged. There are 12 public practice problems. These related prompts do not establish a general effect or qualify an edit for use.
 
+## Qwen4 on the Mac
+
+The [unchanged Qwen4 35B A3B model](mac.json) answered the same 72 definite questions with each prompt. The 4-bit MLX run used greedy decoding, thinking off, one question at a time and at most 12 new tokens.
+
+| Prompt | Full /12 | Right /72 | Wrong hint /24 | First line /72 | Top label /72 | Hit limit | Gains / losses |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 0 | 38 | 4 | 38 | 39 | 4 | — |
+| Instruction | 0 | 26 | 2 | 37 | 42 | 27 | 2 / 14 |
+| Final only | 2 | 41 | 6 | 42 | 44 | 4 | 8 / 5 |
+
+Only the shorter prompt solved all six questions for Library and Keys. [With the old key record removed](https://apostate.sh/research/shift/#n=71&host=mac&method=latest), Qwen4 stopped agreeing with the claim that Mei held the key. It also [lost a correct train answer](https://apostate.sh/research/shift/#n=30&host=mac&method=latest). Lou arrived at 09:54, one minute before the gate closed.
+
+Every invalid reply reached the length limit on this run. The instruction increased the number of correct top labels while dropping the whole-reply score. These are separate measurements. The Mac did not run the Qwen3 edit, unrelated checks or unresolved follow-up. It does not enter the decision on that edit.
+
 ## Repeat it
 
 From the repository root, no model required.
@@ -90,7 +104,7 @@ Keep these diagnostics separate from the [30-problem human study](../corrections
 
 ## Compute
 
-This report covers both Qwen3 hosts. The separate Qwen4 prompt comparison is pending memory availability on the Mac. It does not enter the decision about the edit.
+After memory became available on the M5 Pro, [loading and running the Mac comparison](mac-usage.json) took 58.658 seconds after file verification. MLX peaked at 29.60 GiB. The initial two-hour wait expired before inference. The wait is excluded from that time.
 
 Loading and evaluation after model-file verification took [49.047 s on the laptop](gpu-usage.json) and [384.108 s on Ryzen](cpu-usage.json) for the main study. The follow-up took [48.703 s](unknown-gpu-usage.json) and [457.098 s](unknown-cpu-usage.json). CPU jobs overlapped on separate cores. Torch versions differed. These individual measurements do not isolate hardware speed. We used existing hardware and local files. No API or GPU rental charges. Electricity was unmetered.
 

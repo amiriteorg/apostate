@@ -628,6 +628,11 @@ with sync_playwright() as pw:
             }
             return true;
         }""")
+        p.goto(study + "#n=30&host=mac&method=latest")
+        p.wait_for_function("document.getElementById('host').value==='mac'")
+        assert "lost a correct" in p.inner_text("#note")
+        assert "8 gained, 5 lost" in p.inner_text("#changes")
+        assert p.is_hidden("#evidence") and p.locator("#method option").count() == 2
         p.goto(study + "#n=-15&host=__proto__&method=invalid")
         p.wait_for_function(
             "document.getElementById('link').hash==='#n=56&host=gpu&method=shift'"
