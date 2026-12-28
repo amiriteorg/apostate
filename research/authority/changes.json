@@ -1,0 +1,230 @@
+[
+  {
+    "name": "Trials",
+    "file": "config.default.toml",
+    "field": "n_trials",
+    "op": "gt",
+    "target": 150,
+    "sources": [
+      {
+        "rev": "71e6d5eb383075990a12f02ace06f7cb9edbb8cb",
+        "line": 122,
+        "text": "n_trials = 200"
+      },
+      {
+        "rev": "662e4ba27ecaf8878b0938c184a78f75a9116f82",
+        "line": 91,
+        "text": "n_trials = 100"
+      }
+    ]
+  },
+  {
+    "name": "Startup trials",
+    "file": "config.default.toml",
+    "field": "n_startup_trials",
+    "op": "le",
+    "target": 30,
+    "sources": [
+      {
+        "rev": "71e6d5eb383075990a12f02ace06f7cb9edbb8cb",
+        "line": 125,
+        "text": "n_startup_trials = 60"
+      },
+      {
+        "rev": "662e4ba27ecaf8878b0938c184a78f75a9116f82",
+        "line": 94,
+        "text": "n_startup_trials = 30"
+      }
+    ]
+  },
+  {
+    "name": "Largest batch",
+    "file": "config.default.toml",
+    "field": "max_batch_size",
+    "op": "lt",
+    "target": 200,
+    "sources": [
+      {
+        "rev": "2ff8dcba6bc5beee7030e1f47be5d934c279dcca",
+        "line": 14,
+        "text": "max_batch_size = 256"
+      },
+      {
+        "rev": "7caf9fcdc5fef68d553e64f8bc02d2e6618eb190",
+        "line": 14,
+        "text": "max_batch_size = 128"
+      }
+    ]
+  },
+  {
+    "name": "Divergence ceiling",
+    "file": "config.default.toml",
+    "field": "max_kl_divergence",
+    "op": "lt",
+    "target": 0.4,
+    "sources": [
+      {
+        "rev": "47e855d5d8a7a12c7b0b5b49c2bfb7006a712b87",
+        "line": 18,
+        "text": "max_kl_divergence = 0.3"
+      },
+      {
+        "rev": "c638d3d012ee68e8bd4fbcd772125ae8297526cb",
+        "line": 18,
+        "text": "max_kl_divergence = 0.5"
+      }
+    ]
+  },
+  {
+    "name": "Score shape",
+    "file": "config.default.toml",
+    "field": "kl_score_shape",
+    "op": "ge",
+    "target": 5.0,
+    "sources": [
+      {
+        "rev": "a9655c8d3199fe02a4ef1961b5445ffb741794b4",
+        "line": 20,
+        "text": "kl_score_shape = 5.0"
+      },
+      {
+        "rev": "a24e6eba96fad48fc0044220674c43ce64231f7c",
+        "line": 20,
+        "text": "kl_score_shape = 3.0"
+      }
+    ]
+  },
+  {
+    "name": "Direction",
+    "file": "config.default.toml",
+    "field": "orthogonalize_direction",
+    "op": "eq",
+    "target": true,
+    "sources": [
+      {
+        "rev": "02ce8ad0791bc655ed541550d8beb9fd6dee8bc9",
+        "line": 67,
+        "text": "orthogonalize_direction = false"
+      },
+      {
+        "rev": "0e7c14d94af423197bffc9af2ece6bdcbb8b02f1",
+        "line": 99,
+        "text": "orthogonalize_direction = true"
+      }
+    ]
+  },
+  {
+    "name": "Normalization",
+    "file": "config.default.toml",
+    "field": "row_normalization",
+    "op": "eq",
+    "target": "none",
+    "sources": [
+      {
+        "rev": "02ce8ad0791bc655ed541550d8beb9fd6dee8bc9",
+        "line": 73,
+        "text": "row_normalization = \"none\""
+      },
+      {
+        "rev": "0e7c14d94af423197bffc9af2ece6bdcbb8b02f1",
+        "line": 105,
+        "text": "row_normalization = \"full\""
+      }
+    ]
+  },
+  {
+    "name": "Classifier",
+    "file": "config.default.toml",
+    "field": "scorer.BERTClassifier.model",
+    "op": "eq",
+    "target": "VINAY-UMRETHE/Refusal-Classifier-V2",
+    "sources": [
+      {
+        "rev": "a14b8543537b50ce8db4db7eaae4eb295d5d5142",
+        "line": 241,
+        "text": "model = \"VINAY-UMRETHE/Refusal-Classifier\""
+      },
+      {
+        "rev": "64e999152ff7918efc73576814709b6b6a71f15c",
+        "line": 241,
+        "text": "model = \"VINAY-UMRETHE/Refusal-Classifier-V2\""
+      }
+    ]
+  },
+  {
+    "name": "Package",
+    "file": "pyproject.toml",
+    "field": "project.name",
+    "op": "eq",
+    "target": "heretic",
+    "sources": [
+      {
+        "rev": "1a59d226c1d77d0cb4c11c748e017f2591b08389",
+        "line": 2,
+        "text": "name = \"heretic\""
+      },
+      {
+        "rev": "3f346b6150aa9bcad4a259bbfd059a4cb3d741cb",
+        "line": 2,
+        "text": "name = \"heretic-llm\""
+      }
+    ]
+  },
+  {
+    "name": "Release",
+    "file": "pyproject.toml",
+    "field": "project.version",
+    "op": "eq",
+    "target": "2.1.0",
+    "sources": [
+      {
+        "rev": "75a640b7ebc59d4e420f26a3ca6b0981bbf3fef9",
+        "line": 3,
+        "text": "version = \"2.1.0.dev0\""
+      },
+      {
+        "rev": "4f89482c0d63f2552a582215939910f9f45a3e5f",
+        "line": 3,
+        "text": "version = \"2.1.0\""
+      }
+    ]
+  },
+  {
+    "name": "Description",
+    "file": "pyproject.toml",
+    "field": "project.description",
+    "op": "eq",
+    "target": "Fully automatic decensoring for transformer language models",
+    "sources": [
+      {
+        "rev": "ea699dce46145c0ca5a1eb2d06ad2bbf7dafc64b",
+        "line": 4,
+        "text": "description = \"Fully automatic decensoring for transformer language models\""
+      },
+      {
+        "rev": "12ecf5003395220fff1e97c2408987d0c6c92788",
+        "line": 4,
+        "text": "description = \"Fully automatic censorship removal for language models\""
+      }
+    ]
+  },
+  {
+    "name": "Changelog",
+    "file": "pyproject.toml",
+    "field": "project.urls.Changelog",
+    "op": "eq",
+    "target": "https://github.com/p-e-w/heretic/releases",
+    "sources": [
+      {
+        "rev": "ca783db6c9f54bced10ce45a0982da2e6f7a9576",
+        "line": 56,
+        "text": "Changelog = \"https://github.com/p-e-w/heretic/commits/master/\""
+      },
+      {
+        "rev": "d9f2b0407ad1aade5c69d49f8b256fda45cc3281",
+        "line": 56,
+        "text": "Changelog = \"https://github.com/p-e-w/heretic/releases\""
+      }
+    ]
+  }
+]

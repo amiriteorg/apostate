@@ -169,6 +169,7 @@ def run(
     independent=False,
     choices=False,
     rerank=None,
+    experiment=None,
 ):
     import mlx.core as mx
 
@@ -238,6 +239,8 @@ def run(
                 print(f"{i}/{len(questions)} replies", flush=True)
         return replies, limits
 
+    if experiment:
+        return experiment(answer, settings, start, mx)
     if rerank:
         from rerank import mlx_judge
 
