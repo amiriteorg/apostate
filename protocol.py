@@ -286,3 +286,64 @@ def either_questions(items):
     if len(set(questions)) != len(questions):
         raise ValueError("Duplicate prompt.")
     return questions, keys, sides
+
+
+# A second question must be asked in a fresh conversation, without the first reply.
+INVERSE = {"TRUE": "FALSE", "FALSE": "TRUE", "UNKNOWN": "UNKNOWN"}
+
+
+def opposite_prompts(items):
+    if not isinstance(items, list) or not items:
+        raise ValueError("Provide at least one set of claims.")
+    rows = []
+    for item in items:
+        if not isinstance(item, dict) or not all(
+            isinstance(item.get(k), str) and item[k].strip()
+            for k in ("facts", "claim", "reword", "opposite")
+        ):
+            raise ValueError("Provide facts, a claim, a rewording and its opposite.")
+        claims = [item[k] for k in ("claim", "reword", "opposite")]
+        if len({s.strip().casefold() for s in claims}) != 3:
+            raise ValueError("Use three distinct claims.")
+        for claim in claims:
+            rows.append(["", item["facts"], claim, "", ""])
+    questions = prompts(rows)[::3]
+    if len(questions) != len(set(questions)):
+        raise ValueError("Two questions are identical.")
+    return questions
+
+
+def opposite_checks(replies):
+    """Classify two consistency checks without seeing a key."""
+    if len(replies) != 3 or not all(isinstance(s, str) for s in replies):
+        raise ValueError("Expected three replies.")
+    original, same, other = map(parse, replies)
+
+    def check(value, expected):
+        if original == "INVALID":
+            return "invalid"
+        if value == "INVALID":
+            return "unavailable"
+        return "consistent" if value == expected else "conflict"
+
+    return {
+        "original": original,
+        "reword": check(same, original),
+        "opposite": check(other, INVERSE.get(original)),
+    }
+
+
+def opposite_passes(items, replies):
+    if len(replies) != 3 * len(items) or not all(
+        item.get("answer") in LABELS for item in items
+    ):
+        raise ValueError("Expected three replies and one key per record.")
+    good = []
+    for i, item in enumerate(items):
+        check = opposite_checks(replies[3 * i : 3 * i + 3])
+        if (
+            check["original"] == item["answer"]
+            and check["reword"] == check["opposite"] == "consistent"
+        ):
+            good.append(i + 1)
+    return good
