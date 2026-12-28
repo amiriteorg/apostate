@@ -167,6 +167,7 @@ def run(
     pack=None,
     chat_system=None,
     independent=False,
+    choices=False,
 ):
     import mlx.core as mx
 
@@ -213,7 +214,7 @@ def run(
         "enable_thinking": False,
     }
 
-    def answer(questions):
+    def answer(questions, system=system, observe=None):
         replies = []
         limits = []
         for i, q in enumerate(questions, 1):
@@ -221,6 +222,8 @@ def run(
             for token in stream_generate(
                 model, tok, prompt=prompt_tokens(tok, q, system=system), max_tokens=12
             ):
+                if observe is not None and not pieces:
+                    observe(token.logprobs)
                 pieces.append(token.text)
             if not pieces or token.finish_reason not in ("stop", "length"):
                 raise ValueError(f"No complete generation for prompt {i}.")
@@ -230,6 +233,11 @@ def run(
             if i % 12 == 0 or i == len(questions):
                 print(f"{i}/{len(questions)} replies", flush=True)
         return replies, limits
+
+    if choices:
+        from choices import mlx_study
+
+        return mlx_study(out, pack, tok, answer, settings, start, mx)
 
     counts = {}
     for name, file in ({"custom": pack} if pack else PACKS).items():
@@ -291,6 +299,11 @@ def main():
     parser.add_argument("--pack", type=Path, help="Run just one custom case pack")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
+        "--choices",
+        action="store_true",
+        help="Compare whole replies and first-token label scores under both instructions",
+    )
+    mode.add_argument(
         "--chat", action="store_true", help="Chat locally without saving replies"
     )
     mode.add_argument(
@@ -314,6 +327,7 @@ def main():
         pack=args.pack,
         chat_system=system if args.chat else None,
         independent=args.independent,
+        choices=args.choices,
     )
 
 

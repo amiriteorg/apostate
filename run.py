@@ -23,6 +23,7 @@ def hf(
     adapter=None,
     tokens=12,
     zero=False,
+    observe=None,
 ):
     if zero and adapter is None:
         raise ValueError("The zero control requires an adapter.")
@@ -43,6 +44,7 @@ def hf(
     )
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
+    on_first = observe(tok) if observe is not None else None
     model = transformers.AutoModelForCausalLM.from_pretrained(
         path,
         local_files_only=True,
@@ -79,7 +81,15 @@ def hf(
                         max_new_tokens=tokens,
                         do_sample=False,
                         pad_token_id=tok.pad_token_id,
+                        **(
+                            {"return_dict_in_generate": True, "output_scores": True}
+                            if on_first is not None
+                            else {}
+                        ),
                     )
+                    if on_first is not None:
+                        on_first(out.scores[0])
+                        out = out.sequences
                 outputs.extend(
                     tok.batch_decode(
                         out[:, inputs.input_ids.shape[1] :], skip_special_tokens=True
