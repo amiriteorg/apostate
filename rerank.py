@@ -202,6 +202,16 @@ def questions(claims, docs, pairs):
     return prompts([("", docs[j], claims[i], "", "") for i, j in pairs])[::3]
 
 
+def model_questions(data):
+    """Reconstruct the text-only inputs on each machine from the search report."""
+    if data.get("format") == "apostate-missing/1":
+        from missing import prepare
+
+        return prepare(data).questions
+    _, claims, docs, _, pairs = verify_search(data)
+    return questions(claims, docs, pairs)
+
+
 def judge_id(data, key, texts):
     return {
         "format": "apostate-rerank/1",
@@ -210,7 +220,7 @@ def judge_id(data, key, texts):
         "shortlist": fingerprint(data["cosine"]),
         "prompts": fingerprint([SYSTEM, texts]),
         "labels": LABELS,
-        "tokens": TOKENS[key],
+        "tokens": TOKENS["q4" if key == "q14" else key],
     }
 
 
@@ -235,25 +245,23 @@ def hf_scores(source, texts, compute):
     return scores, settings
 
 
-def judge(source, out, data, device):
-    checkpoints.verify(source, checkpoints.PINS["q4"])
-    _, claims, docs, _, pairs = verify_search(data)
-    texts = questions(claims, docs, pairs)
+def judge(source, out, data, device, key="q4"):
+    checkpoints.verify(source, checkpoints.PINS[key])
+    texts = model_questions(data)
     compute = Compute(device, "bfloat16", 12, 8)
     start = monotonic()
     logits, settings = hf_scores(source, texts, compute)
-    check_matrix(logits, len(pairs), 3)
+    check_matrix(logits, len(texts), 3)
     save(
         out / "scores.json",
-        {**judge_id(data, "q4", texts), "settings": settings, "scores": logits},
+        {**judge_id(data, key, texts), "settings": settings, "scores": logits},
     )
     record_usage(out / "usage.json", start, compute)
 
 
 def mlx_judge(out, path, tok, answer, settings, start, mx):
     data = read(path)
-    _, claims, docs, _, pairs = verify_search(data)
-    texts = questions(claims, docs, pairs)
+    texts = model_questions(data)
     ids = label_tokens(tok)
     if ids != TOKENS["qwen4-mlx"]:
         raise ValueError("Unexpected label tokens.")
@@ -263,7 +271,7 @@ def mlx_judge(out, path, tok, answer, settings, start, mx):
         scores.append([logp[i].item() for i in ids])
 
     answer(texts, SYSTEM, collect)
-    check_matrix(scores, len(pairs), 3)
+    check_matrix(scores, len(texts), 3)
     save(
         out / "scores.json",
         {**judge_id(data, "qwen4-mlx", texts), "settings": settings, "scores": scores},
@@ -294,6 +302,22 @@ def reorder(hits, pairs, values):
 def winners(row):
     best = max(row.values())
     return sorted(i for i, score in row.items() if score == best)
+
+
+def pick(row, threshold=None, other=None):
+    """Select a source only if the requested checks pass. Rows hold log shares."""
+    if threshold is not None and not 0 <= threshold <= 1:
+        raise ValueError("Choose a label share from 0 to 1.")
+    first = winners(row)
+    if len(first) != 1:
+        return None, "tie"
+    if other is not None and winners(other) != first:
+        return None, "wordings disagree"
+    if threshold and min(
+        scores[first[0]] for scores in (row, other or row)
+    ) <= math.log(threshold):
+        return None, "below or at cutoff"
+    return first[0], "selected"
 
 
 def counterpart(i):
