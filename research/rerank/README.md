@@ -53,7 +53,7 @@ The small model and Qwen4 also lost [the counterexample found by word overlap](h
 
 After scoring, we paired each request with the equivalent request about the opposite claim. In 36 such pairs Qwen3 4B on CPU was right both ways 23 times, wrong in the same way five times and split eight times. The Mac model had 21, three and 12 respectively. This exploratory check motivates the optional second wording in the tool. Agreement alone cannot establish truth.
 
-The examples are fictional and model-authored. The two sets of six topics differ in difficulty. The small model scored 21 versus 16 for embeddings on the first half, then 13 versus 14 on the second. These 72 requests share only 12 topics. Test any next method on new subjects, including cases with no relevant evidence at all.
+The examples are fictional and model-authored. The two sets of six topics differ in difficulty. The small model scored 21 versus 16 for embeddings on the first half, then 13 versus 14 on the second. These 72 requests share only 12 topics. The [follow-up](../missing/README.md) uses 12 new subjects and removes the only correct passage. You can now repeat that check with your own notes.
 
 ## Repeat the experiment
 

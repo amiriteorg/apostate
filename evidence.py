@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 import checkpoints
@@ -13,6 +14,7 @@ from rerank import (
     counterpart,
     hf_scores,
     logprob,
+    pick,
     questions,
     reorder,
     search,
@@ -24,7 +26,33 @@ from retrieval import encoder_for
 GOALS = ("For", "Against", "Inconclusive")
 
 
-def find(claim, lines, encoder, model=None, device="cpu", opposite=None):
+def check_matches(rows, numbers, threshold):
+    """Keep a model's first pick separate from the user's decision to trust it."""
+    result = {}
+    for i, goal in enumerate(GOALS[:2]):
+        other = rows[counterpart(i)] if len(rows) == 6 else None
+        chosen, reason = pick(rows[i], threshold, other)
+        result[goal] = {
+            "line": numbers[chosen] if chosen is not None else None,
+            "reason": reason,
+            "top_share": math.exp(max(rows[i].values())),
+        }
+        if other is not None:
+            result[goal]["opposite_top_share"] = math.exp(max(other.values()))
+    return result
+
+
+def find(
+    claim,
+    lines,
+    encoder,
+    model=None,
+    device="cpu",
+    opposite=None,
+    *,
+    check=None,
+    omit=(),
+):
     """Keep the original order visible even if the second model disagrees."""
     claim = claim.strip()
     claims = [claim]
@@ -33,6 +61,12 @@ def find(claim, lines, encoder, model=None, device="cpu", opposite=None):
             raise ValueError("Supply the opposite claim in your own words.")
         claims.append(opposite.strip())
     passages = {i: s.strip() for i, s in enumerate(lines, 1) if s.strip()}
+    if check is not None and (not model or not 0 <= check <= 1):
+        raise ValueError("--check requires --model and a label share from 0 to 1.")
+    if any(n not in passages for n in omit):
+        raise ValueError("--omit must refer to a nonempty line in the original file.")
+    for n in set(omit):
+        del passages[n]
     if not claim or not passages:
         raise ValueError("Provide a claim and at least one nonempty passage.")
     docs = list(passages.values())
@@ -42,7 +76,13 @@ def find(claim, lines, encoder, model=None, device="cpu", opposite=None):
             "Use a short claim and passages of at most 1,200 characters each."
         )
     if model:
-        checkpoints.verify(model, checkpoints.PINS["q4"])
+        config = Path(model) / "config.json"
+        large = (
+            config.is_file()
+            and checkpoints.digest(config)
+            == checkpoints.PINS["q14"]["files"]["config.json"]
+        )
+        checkpoints.verify(model, checkpoints.PINS["q14" if large else "q4"])
     checkpoints.verify(encoder, checkpoints.PINS["embed"])
     cosine = search(encoder_for(encoder, EMBED), claims, docs)
     hits, pairs = shortlist(claims, docs, cosine)
@@ -55,7 +95,8 @@ def find(claim, lines, encoder, model=None, device="cpu", opposite=None):
         logits, _ = hf_scores(
             model, questions(claims, docs, pairs), Compute(device, "bfloat16", 1, 8)
         )
-        rankings["Qwen3 4B"] = reorder(hits, pairs, [logprob(row) for row in logits])
+        model_rows = reorder(hits, pairs, [logprob(row) for row in logits])
+        rankings["Qwen3 14B" if large else "Qwen3 4B"] = model_rows
 
     def order(row):
         return {
@@ -72,7 +113,7 @@ def find(claim, lines, encoder, model=None, device="cpu", opposite=None):
             first.update(opposite=order(second), first_match=agreement(rows[i], second))
         return first
 
-    return {
+    report = {
         "claims": claims,
         "searched": len(docs),
         "passages": [
@@ -83,6 +124,14 @@ def find(claim, lines, encoder, model=None, device="cpu", opposite=None):
             for name, rows in rankings.items()
         },
     }
+    if omit:
+        report["omitted"] = sorted(set(omit))
+    if check is not None:
+        report["check"] = {
+            "threshold": check,
+            "results": check_matches(model_rows, numbers, check),
+        }
+    return report
 
 
 def display(report):
@@ -97,6 +146,22 @@ def display(report):
     print(printable(report["claims"][0]))
     if len(report["claims"]) == 2:
         print("Opposite claim  " + printable(report["claims"][1]))
+    if "omitted" in report:
+        print("Excluded lines  " + ", ".join(map(str, report["omitted"])))
+    if "check" in report:
+        check = report["check"]
+        rule = f"Label share above {check['threshold']:.1%}"
+        if len(report["claims"]) == 2:
+            rule += " and the same top line both ways"
+        print("\n" + rule)
+        for goal, item in check["results"].items():
+            result = (
+                f"Line {item['line']}"
+                if item["line"] is not None
+                else f"No clear match ({item['reason']})"
+            )
+            print(f"{goal:<14}{result}")
+        print("This check covers shortlisted passages only. All rankings follow.\n")
     print(
         f"Searched {report['searched']} passages. Best matches first, by line number."
     )
@@ -136,13 +201,29 @@ def main():
         help="Pinned Qwen3 Embedding 0.6B folder (default sessions/embedding)",
     )
     parser.add_argument(
-        "--model", type=Path, help="Also rerank with a local Qwen3 4B Instruct folder"
+        "--model", type=Path, help="Also rerank with pinned Qwen3 4B Instruct or 14B"
+    )
+    parser.add_argument(
+        "--check",
+        type=float,
+        metavar="SHARE",
+        nargs="?",
+        const=0.5,
+        help="Flag unclear matches with --model. Require more than this share (default 0.5) and agreement if --opposite is given.",
+    )
+    parser.add_argument(
+        "--omit",
+        type=int,
+        metavar="LINE",
+        action="append",
+        default=[],
+        help="Exclude a source line without changing the file. Repeat for more lines.",
     )
     parser.add_argument(
         "--device",
         choices=("cpu", "cuda"),
         default="cpu",
-        help="Device for the optional 4B model",
+        help="Device for the optional language model",
     )
     parser.add_argument(
         "--json", action="store_true", help="Print a machine-readable report"
@@ -153,7 +234,14 @@ def main():
     try:
         lines = args.notes.read_text(encoding="utf-8-sig").splitlines()
         result = find(
-            args.claim, lines, args.encoder, args.model, args.device, args.opposite
+            args.claim,
+            lines,
+            args.encoder,
+            args.model,
+            args.device,
+            args.opposite,
+            check=args.check,
+            omit=args.omit,
         )
     except (OSError, ValueError) as err:
         parser.error(str(err))

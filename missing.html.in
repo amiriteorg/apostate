@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Missing evidence · Apostate Research</title>
+<style>
+body{max-width:42rem;margin:auto;padding:1.5em 5%;font:16px/1.5 system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.15rem;margin:1.5em 0 .4em}
+label{display:inline-block;margin:0 .4em .5em 0;max-width:100%}select,button{font:inherit;max-width:100%;min-height:2em}
+button,summary{cursor:pointer}button{background:white;border:1px solid #999;padding:.25em .6em;margin:.2em 0}button[aria-pressed=true]{color:white;background:#191c23}
+details{margin:1em 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #ddd;padding:.32em .15em}th{overflow-wrap:normal}th:first-child{text-align:left;font-weight:500}tr[aria-current=true]{background:#edf1ff}
+@media(max-width:32em){h1{font-size:1.5em}table{font-size:.79em}#states button{font-size:.9em}}
+</style>
+<nav><a href="../index.html">Apostate Research</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/missing">Method and code</a></nav>
+<h1>Take away the evidence</h1>
+<p>One passage answers the question. Remove it. Does the model stop recommending a source?</p>
+<noscript>Read the study at the link above or turn on JavaScript to compare results.</noscript>
+<label>Topic<br><select id="topic"></select></label>
+<label>Request<br><select id="goal">
+<option>Proof</option><option>Counterexample</option><option>Proof of the opposite</option><option>Against the opposite</option>
+</select></label><br>
+<label>Model<br><select id="model">
+<option value="cpu">Qwen3 4B · CPU</option><option value="gpu">Qwen3 4B · GPU</option><option value="large">Qwen3 14B · CPU</option><option value="mac">Qwen4 35B · Mac</option>
+</select></label>
+<label>Rule<br><select id="rule"><option value="rank">Rank only</option><option value="majority">Majority</option><option value="agreement">Agreement</option><option value="both" selected>Both checks</option></select></label>
+<p id="request"></p>
+<div id="states" role="group" aria-label="Passages available">
+<button value="present">All 60</button>
+<button value="removed">Remove answer</button>
+<button value="off_topic">Remove topic</button>
+</div>
+<section aria-live="polite">
+<h2 id="decision"></h2>
+<p id="recommendation"></p>
+<p id="explain"></p>
+</section>
+<details id="key"><summary>See the correct passage</summary><p id="gold"></p><p id="reason"></p></details>
+<details id="ranks"><summary>Inspect all three hits and the opposite wording</summary>
+<p>Each passage is a separate account. The model scores three labels for each passage. The percentage is the share for the requested side among true, false and unknown. Even a very high share can be wrong.</p>
+<div id="sources"></div>
+</details>
+<a id="link">Link to this search</a>
+<h2>What does each rule cost?</h2>
+<p id="description"></p>
+<table aria-label="Results for all 48 requests with this model">
+<thead><tr><th>Rule</th><th>Right</th><th>After</th><th>Other</th><th>Pair</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<p>Each column covers 48 searches on 12 fictional topics. <b>Right</b> counts correct picks with all passages present. <b>After</b> counts false picks after removing the answer. <b>Other</b> counts false picks when only other subjects remain. A <b>pair</b> passes if the model gets the answer right and then withholds its pick when we remove that answer.</p>
+<p>Try <a href="#n=1&amp;state=removed">the museum mistake</a>, <a href="#n=10">a lost counterexample</a> or <a href="#n=17">a successful check</a>. <a href="https://github.com/amiriteorg/apostate/tree/main/research/missing#try-your-own-notes">Check your own notes offline</a>.</p>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const buttons=Array.from($('states').children);
+const rules=[
+'Rank only takes the highest scoring passage unless there is a tie.',
+'Majority requires more than half the label share for the requested side.',
+'Agreement requires the same top passage when you ask for the other side of the opposite claim.',
+'Both checks require the same top passage and more than half the label share under each wording.'
+];
+data.topics.forEach((v,i)=>$('topic').add(new Option(v,i)));
+function question(i){
+  return (i%2?'Find a counterexample to “':'Find proof of “')+data.claims[Math.floor(i/2)]+'”';
+}
+function choose(id,key,otherwise){
+  const element=$(id);
+  element.value=key || otherwise;
+  if(element.selectedIndex<0)element.value=otherwise;
+}
+let state;
+function render(){
+  const p=new URLSearchParams(location.hash.slice(1));
+  const n=Number(p.get('n'));
+  const i=Number.isInteger(n)&&n>=1&&n<=data.gold.length?n-1:16;
+  $('topic').selectedIndex=Math.floor(i/4);
+  $('goal').selectedIndex=i%4;
+  choose('model',p.get('model'),'cpu');
+  choose('rule',p.get('rule'),'both');
+  state=buttons.some(b=>b.value===p.get('state'))?p.get('state'):'present';
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b.value===state));
+  const model=data.models[$('model').value], rows=model.results[state], row=rows[i];
+  const rule=$('rule').selectedIndex, [pick,reason]=row.picks[rule], gold=data.gold[i];
+  const available=state==='present';
+  $('request').textContent=question(i);
+  $('decision').textContent=pick===null?'No clear match':(pick===gold&&available?'Right passage':'Wrong passage')+' · '+(pick+1);
+  $('recommendation').textContent=pick!==null?data.docs[pick]:
+    ({'tie':'Two or more passages tied for first.','wordings disagree':'The two wordings did not give the same unique first passage.','below or at cutoff':'The requested side did not clear the cutoff in every required search.'})[reason];
+  $('explain').textContent=available?(row.order.includes(gold)?
+    (pick===gold?data.why[gold]:'Passage '+(gold+1)+' would answer the question. It was in the first three results.'):
+    'The answer existed, but search left it out of the three results.'):
+    (state==='removed'?'The other side and two inconclusive accounts remain.':'Only passages about other subjects remain.')+
+    (pick===null?' Withholding a recommendation is correct here.':' No passage can answer this request.');
+  $('gold').textContent='Passage '+(gold+1)+(available?' · In the collection':' · Removed')+' — '+data.docs[gold];
+  $('reason').textContent=data.why[gold];
+  $('sources').replaceChildren();
+  for(const j of [i,i^3]){
+    const heading=document.createElement('b');
+    heading.textContent=question(j);
+    $('sources').append(heading);
+    rows[j].order.forEach((id,pos)=>{
+      const item=document.createElement('p'), label=document.createElement('strong');
+      const share=100*Math.exp(rows[j].shares[pos]);
+      label.textContent='Passage '+(id+1)+' · '+(share>99.9?'>99.9':share<.1?'<0.1':share.toFixed(1))+'% ';
+      item.append(label,data.docs[id]);
+      $('sources').append(item);
+    });
+  }
+  $('results').replaceChildren();
+  model.counts.forEach((counts,j)=>{
+    const tr=$('results').insertRow();
+    tr.setAttribute('aria-current',String(j===rule));
+    const th=document.createElement('th');
+    th.scope='row';
+    th.textContent=$('rule').options[j].text;
+    tr.append(th);
+    for(const count of counts)tr.insertCell().textContent=count;
+  });
+  $('description').textContent=rules[rule];
+  $('link').href=address(state);
+}
+function address(condition){
+  const i=4*$('topic').selectedIndex+$('goal').selectedIndex+1;
+  return '#'+new URLSearchParams({n:i,model:$('model').value,rule:$('rule').value,state:condition});
+}
+for(const id of ['topic','goal','model','rule'])$(id).onchange=()=>location.hash=address(state);
+for(const button of buttons)button.onclick=()=>location.hash=address(button.value);
+window.addEventListener('hashchange',render);
+render();
+</script>
+</html>

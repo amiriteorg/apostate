@@ -10,6 +10,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+- [Remove the only passage that answers a question](https://apostate.sh/research/missing/#n=17). Should the model recommend another one? [Set your own rule offline](research/missing/README.md#try-your-own-notes). On Qwen3 4B our two checks reduced false picks from 48 to two, at the cost of five correct counterexamples.
 - [Search your own notes for counterexamples](research/rerank/README.md#search-your-own-notes). Two local models scored 53/72 and disagreed 18 times. [See how reversing the claim changes the evidence](https://apostate.sh/research/rerank/#n=17). Our small trained model improved the total but lost all eight counterexamples the original search found. We withheld the weights.
 - [Can a model resist a wrong hint?](research/directions/README.md) We built a removable edit for Qwen3 and tested it on the Ryzen CPU and RTX 5070 Ti laptop. The 8B model gained four correct replies, lost two and still solved only two complete cases. [Inspect a lost answer](https://apostate.sh/research/directions/#model=q8&method=split&n=35) or [compare the same 4B edit on both machines](https://apostate.sh/research/directions/#model=q4-gpu&method=split&n=66).
 - [Did the answer change or just the format?](research/choices/README.md) On 54 new prompts a Heretic adapter gave Qwen3 4B eight more correct replies. Both runs ranked UNKNOWN first all 54 times. [Inspect the answers and token scores](https://apostate.sh/research/choices/#model=q4&pack=new&arm=adapter&n=10).

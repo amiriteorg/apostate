@@ -510,6 +510,64 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "label comparisons passed")
 
+        missing = Path("research/missing/index.html").resolve().as_uri()
+        p.goto(missing + "#n=17")
+        assert "Marlow" in p.inner_text("#request")
+        assert "Right passage" in p.inner_text("#decision")
+        assert p.locator("#results tr").nth(3).locator("td").all_inner_texts() == [
+            "12",
+            "2",
+            "0",
+            "12",
+        ]
+        p.click('button[value="removed"]')
+        p.locator('button[value="removed"][aria-pressed=true]').wait_for()
+        assert p.inner_text("#decision") == "No clear match"
+        assert "same unique" in p.inner_text("#recommendation")
+        p.click("#ranks summary")
+        assert p.locator("#sources p").count() == 6
+        assert p.locator("#sources b").count() == 2
+        p.select_option("#rule", "rank")
+        p.locator("#results tr:first-child[aria-current=true]").wait_for()
+        assert "Wrong passage" in p.inner_text("#decision")
+        p.select_option("#model", "large")
+        p.locator('#link[href*="model=large"]').wait_for()
+        assert p.locator("#results tr").first.locator("td").first.inner_text() == "29"
+        p.click('button[value="off_topic"]')
+        p.locator('button[value="off_topic"][aria-pressed=true]').wait_for()
+        assert "other subjects" in p.inner_text("#explain")
+        p.select_option("#topic", "0")
+        p.locator('#link[href^="#n=1&"]').wait_for()
+        p.select_option("#goal", index=3)
+        p.locator('#link[href^="#n=4&"]').wait_for()
+        p.reload()
+        assert "Astrolabe" in p.inner_text("#request")
+        assert p.input_value("#model") == "large"
+        p.goto(missing + "#n=1&state=removed")
+        p.locator('#link[href^="#n=1&model=cpu"]').wait_for()
+        assert "Wrong passage" in p.inner_text("#decision")
+        assert "9 May" in p.inner_text("#recommendation")
+        p.click("#key summary")
+        assert "mask returned on 9 May" in p.inner_text("#gold")
+        p.goto(missing + "#n=5")
+        p.locator('#link[href^="#n=5&"]').wait_for()
+        assert "left it out" in p.inner_text("#explain")
+        p.goto(missing + "#n=oops&model=fake&rule=wrong&state=hidden")
+        p.locator('#link[href^="#n=17&model=cpu&rule=both&state=present"]').wait_for()
+        if not p.is_visible("#sources"):
+            p.click("#ranks summary")
+        assert p.evaluate("""() => {
+            for(let i=1;i<=48;i++){
+                history.replaceState(null,'','#n='+i+'&model='+['large','mac','gpu','cpu'][i%4]+'&state='+['present','removed','off_topic'][i%3]);
+                render();
+                if (document.documentElement.scrollWidth>innerWidth || $('sources').children.length!==8 ||
+                    $('request').textContent!==question(i-1)) return false;
+            }
+            return true;
+        }""")
+        assert not errors, errors
+        print(width, "missing evidence passed")
+
         rerank = Path("research/rerank/index.html").resolve().as_uri()
         p.goto(rerank + "#n=23")
         assert p.input_value("#topic") == "3"

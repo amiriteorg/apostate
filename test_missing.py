@@ -1,7 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 import math
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from unittest.mock import patch
 
+import evidence
 import missing as m
 import rerank as r
 
@@ -91,3 +95,149 @@ class MissingEvidenceTests(unittest.TestCase):
         rows = [{0: -0.02}, {1: -0.01}, {0: -0.01}, {0: -0.7}]
         self.assertEqual(m.decisions(rows, None, True), [0, None, None, 0])
         self.assertEqual(m.decisions(rows, 0.5, True), [None] * 4)
+
+
+class NoteTests(unittest.TestCase):
+    def test_withheld_pick_does_not_hide_ranking(self):
+        rows = [[0.7, 0.3], [0.2, 0.9], [0.9, 0.1]] * 2
+        scores = [[2, 0, 0], [0, 2, 0], [2, 0, 0], [0, 2, 0]]
+        with (
+            patch("checkpoints.verify"),
+            patch("evidence.encoder_for"),
+            patch("evidence.search", return_value=rows) as search,
+            patch("evidence.hf_scores", return_value=(scores, {})) as model,
+        ):
+            d = evidence.find(
+                "claim",
+                ["One", "", "Omitted", "Two"],
+                "embed",
+                "4b",
+                opposite="negation",
+                check=0.5,
+                omit=[3],
+            )
+        self.assertEqual(search.call_args.args[2], ["One", "Two"])
+        self.assertNotIn("Omitted", str(model.call_args))
+        self.assertEqual([p["line"] for p in d["passages"]], [1, 4])
+        self.assertEqual(d["omitted"], [3])
+        self.assertIsNone(d["check"]["results"]["For"]["line"])
+        self.assertEqual(d["check"]["results"]["For"]["reason"], "wordings disagree")
+        self.assertEqual(d["rankings"]["Qwen3 4B"]["For"]["claim"]["lines"], [1, 4])
+        with redirect_stdout(StringIO()) as out:
+            evidence.display(d)
+        self.assertIn("No clear match", out.getvalue())
+        self.assertIn("[4] Two", out.getvalue())
+        self.assertNotIn("Omitted", out.getvalue())
+
+    def test_require_meaningful_cutoff_and_lines(self):
+        for opts in (
+            {"check": 0.5},
+            {"model": "4b", "check": -0.01},
+            {"model": "4b", "check": math.nan},
+            {"omit": [0]},
+            {"omit": [1]},
+            {"omit": [2]},
+            {"omit": [3]},
+        ):
+            with self.assertRaises(ValueError):
+                evidence.find("claim", ["Text", ""], None, **opts)
+
+    def test_checks_a_single_wording_or_both(self):
+        rows = [{0: -0.01, 1: -5}, {0: -10, 1: -1}, {0: -3, 1: -0.01}]
+        answer = evidence.check_matches(rows, [2, 4], 0.5)
+        self.assertEqual(answer["For"]["line"], 2)
+        self.assertIsNone(answer["Against"]["line"])
+        self.assertNotIn("Inconclusive", answer)
+        answer = evidence.check_matches(rows + rows[::-1], [2, 4], 0)
+        self.assertIsNone(answer["For"]["line"])
+        self.assertEqual(answer["Against"]["line"], 4)
+
+    def test_pinned_model_sizes(self):
+        with (
+            patch("checkpoints.verify") as verify,
+            patch("evidence.encoder_for"),
+            patch("pathlib.Path.is_file", return_value=True),
+            patch(
+                "checkpoints.digest",
+                return_value=r.checkpoints.PINS["q14"]["files"]["config.json"],
+            ),
+            patch("evidence.search", return_value=[[1.0]] * 3),
+            patch("evidence.hf_scores", return_value=([[1, 2, 3]], {})),
+        ):
+            report = evidence.find("claim", ["saved"], "embed", "model", check=0.5)
+        self.assertEqual(verify.call_args_list[0].args[1], r.checkpoints.PINS["q14"])
+        self.assertIn("Qwen3 14B", report["rankings"])
+
+
+class PublishedTests(unittest.TestCase):
+    def test_same_prompts_on_every_machine(self):
+        data, runs = m.published()
+        study = m.prepare(data)
+        self.assertEqual(len(study.pairs), 177)
+        self.assertEqual(len({run["prompts"] for run in runs.values()}), 1)
+        self.assertEqual(study.questions, r.model_questions(data))
+        for i, j in enumerate(study.gold):
+            self.assertEqual(study.gold[i ^ 3], j)
+            self.assertNotIn(j, study.hits["removed"][i])
+            earlier = study.hits["present"][i]
+            if j not in earlier:
+                self.assertEqual(earlier, study.hits["removed"][i])
+            topic = study.topics[i // 4]
+            for doc in study.hits["off_topic"][i]:
+                self.assertNotIn(study.docs[doc], [x[0] for x in topic["accounts"]])
+
+    def test_reject_swapped_device_or_modified_report(self):
+        data, runs = m.published()
+        for name in ("gpu", "mac", "large"):
+            with self.assertRaisesRegex(ValueError, "settings"):
+                m.audit(data, {name: runs["cpu"]})
+        for key in ("prompts", "revision", "tokens", "shortlist", "checkpoint"):
+            with self.assertRaisesRegex(ValueError, "inputs"):
+                m.audit(data, {"cpu": {**runs["cpu"], key: "wrong"}})
+        with self.assertRaisesRegex(ValueError, "finite"):
+            m.audit(
+                data, {"gpu": {**runs["gpu"], "scores": runs["gpu"]["scores"][:-1]}}
+            )
+
+    def test_cost_of_abstaining(self):
+        summary = m.audit(*m.published())
+        self.assertEqual(summary["requests"], 48)
+        self.assertEqual(summary["eligible"], [])
+        self.assertEqual(
+            summary["missed_shortlist"], [5, 8, 21, 25, 26, 27, 30, 31, 38, 39, 46, 47]
+        )
+        for name, numbers in {
+            "cpu": (25, 12, 2, 12, 5),
+            "gpu": (24, 12, 2, 12, 5),
+            "large": (29, 16, 10, 8, 8),
+            "mac": (28, 16, 6, 14, 6),
+        }.items():
+            reports = summary["results"][name]
+            both = reports["both"]
+            self.assertEqual(
+                (
+                    len(reports["rank"]["correct"]),
+                    len(both["correct"]),
+                    len(both["false_removed"]),
+                    len(both["switches"]),
+                    len(both["lost_against"]),
+                ),
+                numbers,
+            )
+            self.assertEqual(both["false_off_topic"], [])
+            for stats in reports.values():
+                self.assertEqual(
+                    sorted(stats["correct"] + stats["wrong"] + stats["withheld"]),
+                    list(range(1, 49)),
+                )
+                self.assertTrue(set(stats["switches"]).issubset(stats["correct"]))
+                self.assertTrue(
+                    set(stats["switches"]).isdisjoint(stats["false_removed"])
+                )
+
+    def test_reader(self):
+        import build
+
+        self.assertEqual(
+            (m.HERE / "index.html").read_text(encoding="utf-8"), build.missing_reader()
+        )

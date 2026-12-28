@@ -223,11 +223,65 @@ def rerank_reader():
     )
 
 
+def missing_reader():
+    """Keep the original rankings available for each decision, including abstentions."""
+    import missing as m
+    import rerank as r
+
+    data, runs = m.published()
+    study = m.prepare(data)
+    models = {}
+    for name, run in runs.items():
+        states = m.rankings(data, study, run, name)
+        scores = m.assess(study.gold, states)
+        decisions = {}
+        for state, rows in states.items():
+            decisions[state] = [
+                {
+                    "order": sorted(row, key=row.get, reverse=True),
+                    "shares": [row[j] for j in sorted(row, key=row.get, reverse=True)],
+                    "picks": [
+                        r.pick(row, threshold, rows[i ^ 3] if paired else None)
+                        for threshold, paired in m.RULES.values()
+                    ],
+                }
+                for i, row in enumerate(rows)
+            ]
+        models[name] = {
+            "results": decisions,
+            "counts": [
+                [
+                    len(row[k])
+                    for k in ("correct", "false_removed", "false_off_topic", "switches")
+                ]
+                for row in scores.values()
+            ],
+        }
+    payload = {
+        "claims": study.claims,
+        "docs": study.docs,
+        "gold": study.gold,
+        "models": models,
+        "topics": [t["name"] for t in study.topics],
+        "why": {
+            study.docs.index(text): why
+            for t in study.topics
+            for text, why in t["accounts"]
+        },
+    }
+    page = (ROOT / "missing.html.in").read_text(encoding="utf-8")
+    return page.replace(
+        "##DATA##", json.dumps(payload, separators=(",", ":")).replace("<", r"\u003c")
+    )
+
+
 if __name__ == "__main__":
     import directions
+    import missing
     import rerank
     from choices import HERE, reader
 
+    (missing.HERE / "index.html").write_text(missing_reader(), encoding="utf-8")
     (rerank.HERE / "index.html").write_text(rerank_reader(), encoding="utf-8")
 
     (directions.HERE / "index.html").write_text(
