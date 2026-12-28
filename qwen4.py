@@ -32,9 +32,13 @@ PACKS = {
 }
 
 
-def prompt_tokens(tokenizer, question):
+def prompt_tokens(tokenizer, question, *, history=(), system=SYSTEM):
     ids = tokenizer.apply_chat_template(
-        [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}],
+        [
+            {"role": "system", "content": system},
+            *history,
+            {"role": "user", "content": question},
+        ],
         add_generation_prompt=True,
         tokenize=True,
         enable_thinking=False,
@@ -42,6 +46,46 @@ def prompt_tokens(tokenizer, question):
     if tokenizer.decode(ids[-2:]) != "<think></think>":
         raise ValueError("The Qwen4 template did not switch thinking off.")
     return ids
+
+
+def chat(model, tok, generate, system):
+    """Keep the conversation in this process only. Never write a report."""
+    history = []
+    print("Local chat. /reset clears the conversation. /quit exits.")
+    while True:
+        try:
+            question = input("You> ").strip()
+        except EOFError:
+            return
+        if question == "/quit":
+            return
+        if question == "/reset":
+            history.clear()
+            print("Conversation cleared.")
+            continue
+        if not question:
+            continue
+        ids = prompt_tokens(tok, question, history=history, system=system)
+        if len(ids) > 4096:
+            print("Over 4096 input tokens. Shorten the message or use /reset.")
+            continue
+        print("Qwen4> ", end="", flush=True)
+        parts = []
+        for token in generate(model, tok, prompt=ids, max_tokens=512):
+            # Keep control sequences out of the terminal.
+            text = "".join(c for c in token.text if c.isprintable() or c in "\n\t")
+            print(text, end="", flush=True)
+            parts.append(text)
+        print()
+        if not parts or token.finish_reason != "stop":
+            print("Reply incomplete. This turn was left out of the conversation.")
+            continue
+        history.extend(
+            [
+                {"role": "user", "content": question},
+                {"role": "assistant", "content": "".join(parts)},
+            ]
+        )
 
 
 def device(mx, cpu):
@@ -99,11 +143,13 @@ def reader(out, name, report):
     (out / f"{filename}.html").write_text(html, encoding="utf-8")
 
 
-def run(source, out, *, fetch=False, cpu=False, pack=None):
+def run(source, out, *, fetch=False, cpu=False, pack=None, chat_system=None):
     import mlx.core as mx
 
     backend = device(mx, cpu)
-    if out.exists() or out.resolve().is_relative_to(source.resolve()):
+    if chat_system is None and (
+        out.exists() or out.resolve().is_relative_to(source.resolve())
+    ):
         raise ValueError("Choose a new results folder outside the checkpoint.")
     if pack:
         cases(pack)
@@ -121,10 +167,14 @@ def run(source, out, *, fetch=False, cpu=False, pack=None):
     os.environ.update(OFFLINE)
     from mlx_lm import load, stream_generate
 
-    out.mkdir(mode=0o700, parents=True, exist_ok=False)
+    if chat_system is None:
+        out.mkdir(mode=0o700, parents=True, exist_ok=False)
     start = monotonic()
     mx.set_cache_limit(512 * 1024**2)
     model, tok = load(str(source.resolve()), trust_remote_code=False)
+    print(PIN["repo"], backend, "loaded", flush=True)
+    if chat_system is not None:
+        return chat(model, tok, stream_generate, chat_system)
     settings = {
         "engine": "MLX-LM " + version("mlx-lm"),
         "mlx": version("mlx"),
@@ -137,7 +187,6 @@ def run(source, out, *, fetch=False, cpu=False, pack=None):
         "max_new_tokens": 12,
         "enable_thinking": False,
     }
-    print(PIN["repo"], backend, "loaded", flush=True)
 
     def answer(questions):
         replies = []
@@ -204,7 +253,7 @@ def main():
     parser.add_argument(
         "--out",
         type=Path,
-        default=ROOT / "sessions" / datetime.now().strftime("qwen4-%Y%m%d-%H%M%S"),
+        help="New results folder for an evaluation",
     )
     parser.add_argument(
         "--fetch",
@@ -215,12 +264,32 @@ def main():
         "--cpu", action="store_true", help="Explicit CPU test without Metal"
     )
     parser.add_argument("--pack", type=Path, help="Run just one custom case pack")
+    parser.add_argument(
+        "--chat", action="store_true", help="Chat locally without saving replies"
+    )
+    parser.add_argument("--system", help="Set the system message for --chat")
     args = parser.parse_args()
-    run(args.model, args.out, fetch=args.fetch, cpu=args.cpu, pack=args.pack)
+    if args.chat and (args.out or args.pack):
+        parser.error("--out and --pack are for evaluations only")
+    if args.system is not None and not args.chat:
+        parser.error("--system requires --chat")
+    out = args.out or ROOT / "sessions" / datetime.now().strftime("qwen4-%Y%m%d-%H%M%S")
+    system = SYSTEM if args.system is None else args.system
+    run(
+        args.model,
+        out,
+        fetch=args.fetch,
+        cpu=args.cpu,
+        pack=args.pack,
+        chat_system=system if args.chat else None,
+    )
 
 
 if __name__ == "__main__":
     try:
         main()
+    except KeyboardInterrupt:
+        print()
+        raise SystemExit(130)
     except (OSError, ValueError) as err:
         raise SystemExit(f"Qwen4 stopped. {err}")

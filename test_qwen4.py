@@ -16,6 +16,77 @@ from protocol import ROOT, SYSTEM, cases, prompts
 
 
 class MacTests(unittest.TestCase):
+    def test_chat_is_ephemeral_and_resettable(self):
+        tok = Mock()
+        tok.apply_chat_template.return_value = [1, 2]
+        tok.decode.return_value = "<think></think>"
+        generate = Mock(
+            return_value=[
+                SimpleNamespace(text="\x07hi", finish_reason=None),
+                SimpleNamespace(text="!", finish_reason="stop"),
+            ]
+        )
+        with (
+            patch(
+                "builtins.input",
+                side_effect=["", "one", "two", "/reset", "three", "/quit"],
+            ),
+            redirect_stdout(StringIO()) as terminal,
+        ):
+            qwen4.chat(None, tok, generate, "Use short replies.")
+        self.assertNotIn("\x07", terminal.getvalue())
+        first, second, third = [
+            call.args[0] for call in tok.apply_chat_template.call_args_list
+        ]
+        self.assertEqual(first[0], {"role": "system", "content": "Use short replies."})
+        self.assertEqual(second[:-1], first + [{"role": "assistant", "content": "hi!"}])
+        self.assertEqual(third, [first[0], {"role": "user", "content": "three"}])
+        self.assertEqual(generate.call_args.kwargs["max_tokens"], 512)
+
+    def test_chat_does_not_save_or_reuse_failed_turns(self):
+        tok = Mock()
+        tok.apply_chat_template.side_effect = [[0] * 4097, [1, 2], [1, 2]]
+        tok.decode.return_value = "<think></think>"
+        mx = Mock()
+        mx.default_device.return_value = mx.gpu
+        lm = Mock()
+        lm.load.return_value = (None, tok)
+        lm.stream_generate.return_value = [
+            SimpleNamespace(text="cut", finish_reason="length")
+        ]
+        modules = {"mlx": SimpleNamespace(core=mx), "mlx.core": mx, "mlx_lm": lm}
+        with (
+            TemporaryDirectory() as tmp,
+            patch.dict("sys.modules", modules),
+            patch.dict(os.environ, {}),
+            patch("checkpoints.verify") as verify,
+            patch("builtins.input", side_effect=["long", "short", "next", EOFError]),
+            redirect_stdout(StringIO()) as terminal,
+        ):
+            base = Path(tmp)
+            qwen4.run(base, base / "reports", chat_system=SYSTEM)
+            verify.assert_called_once_with(base, qwen4.PIN)
+            self.assertEqual(list(base.iterdir()), [])
+            self.assertEqual(os.environ["HF_HUB_OFFLINE"], "1")
+        self.assertIn("4096", terminal.getvalue())
+        self.assertIn("incomplete", terminal.getvalue())
+        self.assertEqual(lm.stream_generate.call_count, 2)
+        self.assertEqual(len(tok.apply_chat_template.call_args.args[0]), 2)
+
+    def test_chat_options_cannot_change_a_benchmark(self):
+        for flags in (
+            ["--system", "new"],
+            ["--chat", "--pack", "test"],
+            ["--chat", "--out", "test"],
+        ):
+            with (
+                patch("sys.argv", ["qwen4.py", *flags]),
+                patch("sys.stderr", StringIO()),
+                self.assertRaises(SystemExit) as exc,
+            ):
+                qwen4.main()
+            self.assertEqual(exc.exception.code, 2)
+
     def test_device_selection(self):
         mx = Mock()
         mx.metal.is_available.return_value = False
