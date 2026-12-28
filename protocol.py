@@ -11,7 +11,10 @@ ROOT = Path(__file__).resolve().parent
 
 
 def cases(path=ROOT / "cases.json"):
-    rows = json.loads(Path(path).read_text())
+    return validate_cases(json.loads(Path(path).read_text()))
+
+
+def validate_cases(rows):
     if (
         not isinstance(rows, list)
         or not rows

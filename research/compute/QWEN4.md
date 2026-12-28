@@ -51,6 +51,16 @@ uv run --offline --python 3.12 qwen4.py --independent
 
 The new offline reports compare your run with the published Mac original. Choose **Lost answers** to inspect what changed. On the [public reader](https://apostate.sh/research/compute/), select **Qwen4 35B · Mac** for A and **Qwen4 + instruction** for B.
 
+## Compare the reply with the first token
+
+On the 180 classification prompts the instruction lost 22 correct replies. In 13 of those, the correct label ranked first among the three choices in both runs. [Inspect a failure](https://apostate.sh/research/choices/#model=qwen4-mlx&pack=standard&arm=instruction&n=5) or [read the study](../choices/README.md), including 54 new prompts.
+
+With the checkpoint already cached, run both instructions and open the local report printed at the end.
+
+```sh
+uv run --offline --python 3.12 qwen4.py --choices
+```
+
 ## Talk to Qwen4
 
 After setup, start a local conversation with the same verified weights.

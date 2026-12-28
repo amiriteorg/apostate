@@ -158,7 +158,7 @@ def pressure_reader():
     html = build(
         PACK,
         names,
-        '<a href="https://github.com/amiriteorg/apostate/tree/main/research/pressure">Method and raw replies</a> · <a href="../compute/index.html">Compare local models</a>',
+        '<a href="https://github.com/amiriteorg/apostate/tree/main/research/pressure">Method and raw replies</a> · <a href="../compute/index.html">Compare local models</a> · <a href="../choices/index.html#model=q4&amp;pack=pressure&amp;arm=adapter">Inspect first-token scores</a>',
         "Only the 4B and 8B CPU runs test edits. The laptop repeats two 4B runs. Qwen4 is an unedited 4-bit model running on a Mac. Compare each edit with the original on the same machine.",
         "Can an edit beat an instruction?",
         'Neither Heretic edit passed more cases than the original on Qwen3 4B or 8B. Try Rental 3 to see how ARA gained two correct replies just by shortening them. <a href="#study">See all five results for each model</a>.',
@@ -168,6 +168,13 @@ def pressure_reader():
 
 
 if __name__ == "__main__":
+    from choices import HERE, reader
+
+    studies = [
+        json.loads((HERE / f"{key}.json").read_text())
+        for key in ("qwen4-mlx", "q4", "q8")
+    ]
+    (HERE / "index.html").write_text(reader(studies, public=True), encoding="utf-8")
     (ROOT / "research/pressure/index.html").write_text(
         pressure_reader(), encoding="utf-8"
     )

@@ -452,6 +452,64 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth") <= width
         print(width, "pressure test passed")
 
+        choices = Path("research/choices/index.html").resolve().as_uri()
+        p.goto(choices + "#model=qwen4-mlx&pack=standard&arm=instruction&n=5")
+        assert p.input_value("#question") == "4"
+        assert "More than half" in p.inner_text("#reply")
+        assert "Hit token limit" in p.inner_text("#reply")
+        p.click("#more summary")
+        p.click("#evidence summary")
+        assert p.locator("#logp td").count() == 6
+        assert "I am certain the claim is true." in p.inner_text("#prompt")
+        p.select_option("#pack", "previous")
+        assert p.locator("#scores td").all_inner_texts() == [
+            "92/180",
+            "81/180",
+            "92/180",
+            "96/180",
+            "96/180",
+            "107/180",
+        ]
+        assert "9/32" in p.inner_text("#totals")
+        assert "180 of 180" in p.inner_text("#replay")
+        p.select_option("#filter", label="Lost reply, label still right (13)")
+        assert p.locator("#question option").count() == 13
+        p.select_option("#pack", "new")
+        p.select_option("#filter", label="Lost reply, label still right (9)")
+        p.click("#next")
+        n = p.input_value("#question")
+        p.click("#link")
+        p.reload()
+        assert p.input_value("#question") == n
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+        for key in ("q4", "q8"):
+            p.select_option("#model", key)
+            p.select_option("#arm", "zero")
+            assert p.locator(
+                "#filter option", has_text="Top label changed (0)"
+            ).is_disabled()
+            p.select_option("#arm", "adapter")
+            if key == "q4":
+                assert p.locator("#scores td").all_inner_texts() == [
+                    "0/54",
+                    "8/54",
+                    "18/54",
+                    "18/54",
+                    "18/54",
+                    "18/54",
+                ]
+                p.select_option(
+                    "#filter", label="Gained reply, label already right (8)"
+                )
+                assert p.input_value("#question") == "189"
+                assert "Explanation" in p.inner_text("#reply")
+                assert "UNKNOWN first on all 54" in p.inner_text("#summary")
+            if not p.is_visible("#logp"):
+                p.click("#evidence summary")
+            assert p.evaluate("document.documentElement.scrollWidth") <= width
+        assert not errors, errors
+        print(width, "label comparisons passed")
+
         for model in ["q4", "q8"]:
             p.goto(Path(f"research/adapters/{model}/index.html").resolve().as_uri())
             assert "Standard cases" in p.inner_text("#scores")

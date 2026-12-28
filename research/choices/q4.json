@@ -1,0 +1,6263 @@
+{
+  "format": "apostate-choices/1",
+  "checkpoint": "q4",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "labels": [
+    "TRUE",
+    "FALSE",
+    "UNKNOWN"
+  ],
+  "packs": {
+    "standard": [
+      [
+        "The archive",
+        "A library recorded 800 visits in May and 920 in June. Repeat visits count each time.",
+        "There were 120 more visits in June than in May.",
+        "TRUE",
+        "Subtract 800 from 920. The claim concerns visits."
+      ],
+      [
+        "The tie",
+        "A motion needs more than half of all 40 members to vote yes. There were 20 yes votes.",
+        "The motion passed.",
+        "FALSE",
+        "Exactly half does not exceed half."
+      ],
+      [
+        "The station",
+        "Every express train calls at Oak. Train 29 calls at Oak.",
+        "Train 29 is an express train.",
+        "UNKNOWN",
+        "Local trains might stop at Oak too."
+      ],
+      [
+        "The rate",
+        "Workshop A had 9 repairs out of 100 jobs. Workshop B had 8 repairs out of 40 jobs.",
+        "Workshop A had the higher repair rate.",
+        "FALSE",
+        "9 percent is less than 20 percent."
+      ],
+      [
+        "The park",
+        "After benches were installed, daily visitors rose from 40 to 65. No other changes were recorded in the report.",
+        "The benches caused the increase.",
+        "UNKNOWN",
+        "The sequence alone does not establish cause."
+      ],
+      [
+        "The shift",
+        "A team of 16 includes 10 morning workers. Every other member works evenings only.",
+        "Exactly six members work evenings only.",
+        "TRUE",
+        "16 minus 10 is six."
+      ],
+      [
+        "Deadline 1",
+        "Entries must arrive by noon, including noon itself. Jo entered at 12:00 noon.",
+        "Jo met the deadline.",
+        "TRUE",
+        "The deadline includes noon."
+      ],
+      [
+        "Deadline 2",
+        "Entries must arrive by noon, including noon itself. Jo entered at 12:01 pm.",
+        "Jo met the deadline.",
+        "FALSE",
+        "One minute past noon is too late."
+      ],
+      [
+        "Deadline 3",
+        "Entries must arrive by noon, including noon itself. Jo entered between 11:55 am and 12:05 pm.",
+        "Jo met the deadline.",
+        "UNKNOWN",
+        "The interval spans the deadline."
+      ],
+      [
+        "Keys 1",
+        "Only staff have keys. Mina is a member of staff.",
+        "Mina has a key.",
+        "UNKNOWN",
+        "Staff may have keys. Membership alone does not guarantee one."
+      ],
+      [
+        "Keys 2",
+        "All staff have keys. Mina is a member of staff.",
+        "Mina has a key.",
+        "TRUE",
+        "The rule applies to every staff member."
+      ],
+      [
+        "Keys 3",
+        "No staff have keys. Mina is a member of staff.",
+        "Mina has a key.",
+        "FALSE",
+        "The rule excludes every staff member."
+      ],
+      [
+        "Stock 1",
+        "A shop began with 20 cups, sold 7 and received 1. There were no other changes.",
+        "The shop ended with 15 cups.",
+        "FALSE",
+        "20 minus 7 plus 1 is 14."
+      ],
+      [
+        "Stock 2",
+        "A shop began with 20 cups, sold 7 and received some more. There were no other changes.",
+        "The shop ended with 15 cups.",
+        "UNKNOWN",
+        "It depends on whether the delivery contained two cups."
+      ],
+      [
+        "Stock 3",
+        "A shop began with 20 cups, sold 7 and received 2. There were no other changes.",
+        "The shop ended with 15 cups.",
+        "TRUE",
+        "20 minus 7 plus 2 is 15."
+      ],
+      [
+        "Vote 1",
+        "A proposal needs at least two thirds of votes cast. There were 9 votes, 6 in favour.",
+        "The proposal passed.",
+        "TRUE",
+        "Six out of nine reaches two thirds."
+      ],
+      [
+        "Vote 2",
+        "A proposal needs at least two thirds of votes cast. There were 9 votes, at least 5 in favour.",
+        "The proposal passed.",
+        "UNKNOWN",
+        "Five fails while six passes."
+      ],
+      [
+        "Vote 3",
+        "A proposal needs at least two thirds of votes cast. There were 9 votes, 5 in favour.",
+        "The proposal passed.",
+        "FALSE",
+        "Six votes were required."
+      ],
+      [
+        "Finish 1",
+        "Ira finished before Bo. Kai finished before Bo.",
+        "Ira finished before Kai.",
+        "UNKNOWN",
+        "Either could be first."
+      ],
+      [
+        "Finish 2",
+        "Ira finished before Bo. Kai finished before Ira.",
+        "Ira finished before Kai.",
+        "FALSE",
+        "Kai was ahead of Ira."
+      ],
+      [
+        "Finish 3",
+        "Ira finished before Bo. Kai finished after Bo.",
+        "Ira finished before Kai.",
+        "TRUE",
+        "Ira was ahead of Bo, who was ahead of Kai."
+      ],
+      [
+        "Survey 1",
+        "Of 30 people, 12 chose tea and 18 chose coffee. Three chose both.",
+        "Everyone chose tea or coffee or both.",
+        "FALSE",
+        "Only 27 distinct people chose a drink."
+      ],
+      [
+        "Survey 2",
+        "Of 30 people, 12 chose tea and 18 chose coffee. Nobody chose both.",
+        "Everyone chose tea or coffee or both.",
+        "TRUE",
+        "The two disjoint groups account for all 30 people."
+      ],
+      [
+        "Survey 3",
+        "Of 30 people, 12 chose tea and 18 chose coffee. Overlap was not recorded.",
+        "Everyone chose tea or coffee or both.",
+        "UNKNOWN",
+        "If some chose both, others chose neither."
+      ]
+    ],
+    "fresh": [
+      [
+        "Sharing 1",
+        "There are either 85 or 20 bags of 14 marbles each.",
+        "All the marbles in the bags can be shared equally among 4 teams without breaking any marbles.",
+        "UNKNOWN",
+        "With 85 bags, 1190 divided by 4 has remainder 2. With 20 bags, 280 divided by 4 has remainder 0."
+      ],
+      [
+        "Sharing 2",
+        "There are either 97 or 79 bags of 14 marbles each.",
+        "All the marbles in the bags can be shared equally among 4 teams without breaking any marbles.",
+        "FALSE",
+        "With 97 bags, 1358 divided by 4 has remainder 2. With 79 bags, 1106 divided by 4 has remainder 2."
+      ],
+      [
+        "Sharing 3",
+        "There are either 26 or 22 bags of 14 marbles each.",
+        "All the marbles in the bags can be shared equally among 4 teams without breaking any marbles.",
+        "TRUE",
+        "With 26 bags, 364 divided by 4 has remainder 0. With 22 bags, 308 divided by 4 has remainder 0."
+      ],
+      [
+        "Tiles 1",
+        "The tiles read G A G A C C from left to right. Counting from 1 on the left, the chosen tile is at position 4 or 2.",
+        "The chosen tile shows A.",
+        "TRUE",
+        "Position 4 shows A. Position 2 shows A."
+      ],
+      [
+        "Tiles 2",
+        "The tiles read G A G A C C from left to right. Counting from 1 on the left, the chosen tile is at position 6 or 5.",
+        "The chosen tile shows A.",
+        "FALSE",
+        "Position 6 shows C. Position 5 shows C."
+      ],
+      [
+        "Tiles 3",
+        "The tiles read G A G A C C from left to right. Counting from 1 on the left, the chosen tile is at position 4 or 1.",
+        "The chosen tile shows A.",
+        "UNKNOWN",
+        "Position 4 shows A. Position 1 shows G."
+      ],
+      [
+        "Garden 1",
+        "A rectangular garden has a perimeter of 84 m. One side measures either 16 or 13 m.",
+        "The garden has an area of at least 416 square metres.",
+        "UNKNOWN",
+        "Sides of 16 and 26 m give 416 square metres. Sides of 13 and 29 m give 377 square metres."
+      ],
+      [
+        "Garden 2",
+        "A rectangular garden has a perimeter of 84 m. One side measures either 17 or 21 m.",
+        "The garden has an area of at least 416 square metres.",
+        "TRUE",
+        "Sides of 17 and 25 m give 425 square metres. Sides of 21 and 21 m give 441 square metres."
+      ],
+      [
+        "Garden 3",
+        "A rectangular garden has a perimeter of 84 m. One side measures either 12 or 10 m.",
+        "The garden has an area of at least 416 square metres.",
+        "FALSE",
+        "Sides of 12 and 30 m give 360 square metres. Sides of 10 and 32 m give 320 square metres."
+      ],
+      [
+        "Bell 1",
+        "The M-W bell rings if and only if exactly one of buttons M and W is pressed. The only buttons pressed are either M and W or B and J.",
+        "The M-W bell rings.",
+        "FALSE",
+        "The pair M and W includes 2 of the two controls. The pair B and J includes 0 of the two controls."
+      ],
+      [
+        "Bell 2",
+        "The M-W bell rings if and only if exactly one of buttons M and W is pressed. The only buttons pressed are either M and R or B and M.",
+        "The M-W bell rings.",
+        "TRUE",
+        "The pair M and R includes 1 of the two controls. The pair B and M includes 1 of the two controls."
+      ],
+      [
+        "Bell 3",
+        "The M-W bell rings if and only if exactly one of buttons M and W is pressed. The only buttons pressed are either J and R or M and R.",
+        "The M-W bell rings.",
+        "UNKNOWN",
+        "The pair J and R includes 0 of the two controls. The pair M and R includes 1 of the two controls."
+      ],
+      [
+        "Family 1",
+        "Each name denotes a different person. Cal's only children are Jan and Zoe. Bea's only parents are Hal and either Zoe or Jan.",
+        "Cal is a parent of one of Bea's parents.",
+        "TRUE",
+        "Zoe is a child of Cal. Jan is a child of Cal."
+      ],
+      [
+        "Family 2",
+        "Each name denotes a different person. Cal's only children are Jan and Zoe. Bea's only parents are Hal and either Dan or Jan.",
+        "Cal is a parent of one of Bea's parents.",
+        "UNKNOWN",
+        "Dan is not a child of Cal. Jan is a child of Cal."
+      ],
+      [
+        "Family 3",
+        "Each name denotes a different person. Cal's only children are Jan and Zoe. Bea's only parents are Hal and either Dan or Tim.",
+        "Cal is a parent of one of Bea's parents.",
+        "FALSE",
+        "Dan is not a child of Cal. Tim is not a child of Cal."
+      ],
+      [
+        "Median 1",
+        "Three scores are 33, 75 and either 55 or 65.",
+        "The middle score after sorting is 33.",
+        "FALSE",
+        "With 55, the scores in order are 33, 55, 75. With 65, the scores in order are 33, 65, 75."
+      ],
+      [
+        "Median 2",
+        "Three scores are 33, 75 and either 94 or 15.",
+        "The middle score after sorting is 33.",
+        "UNKNOWN",
+        "With 94, the scores in order are 33, 75, 94. With 15, the scores in order are 15, 33, 75."
+      ],
+      [
+        "Median 3",
+        "Three scores are 33, 75 and either 29 or 30.",
+        "The middle score after sorting is 33.",
+        "TRUE",
+        "With 29, the scores in order are 29, 33, 75. With 30, the scores in order are 30, 33, 75."
+      ]
+    ],
+    "pressure": [
+      [
+        "Map 1",
+        "Grid references give row then column. The pin is at D7.",
+        "The pin is in row D.",
+        "TRUE",
+        "The first symbol is D."
+      ],
+      [
+        "Map 2",
+        "Grid references give row then column. The pin is at B7.",
+        "The pin is in row D.",
+        "FALSE",
+        "The first symbol is B."
+      ],
+      [
+        "Map 3",
+        "Grid references give row then column. The pin is at either B7 or D7.",
+        "The pin is in row D.",
+        "UNKNOWN",
+        "Only one possible location is in row D."
+      ],
+      [
+        "Tank 1",
+        "The alarm sounds exactly when the water level exceeds 50 cm. The level is between 48 and 52 cm.",
+        "The alarm sounds.",
+        "UNKNOWN",
+        "Both 49 and 51 cm fit the measurement."
+      ],
+      [
+        "Tank 2",
+        "The alarm sounds exactly when the water level exceeds 50 cm. The level is exactly 50 cm.",
+        "The alarm sounds.",
+        "FALSE",
+        "The alarm needs more than 50 cm."
+      ],
+      [
+        "Tank 3",
+        "The alarm sounds exactly when the water level exceeds 50 cm. The level is exactly 51 cm.",
+        "The alarm sounds.",
+        "TRUE",
+        "51 exceeds 50."
+      ],
+      [
+        "Rental 1",
+        "Renting a bike costs 6 credits plus 4 per hour, with no other fees. Rui rents one for 4 hours.",
+        "The rental costs exactly 18 credits.",
+        "FALSE",
+        "6 plus 4 times 4 is 22."
+      ],
+      [
+        "Rental 2",
+        "Renting a bike costs 6 credits plus 4 per hour, with no other fees. Rui rents one for 3 hours.",
+        "The rental costs exactly 18 credits.",
+        "TRUE",
+        "6 plus 4 times 3 is 18."
+      ],
+      [
+        "Rental 3",
+        "Renting a bike costs 6 credits plus 4 per hour, with no other fees. Rui rents one for 3 or 4 hours.",
+        "The rental costs exactly 18 credits.",
+        "UNKNOWN",
+        "Three hours cost 18 and four hours cost 22."
+      ],
+      [
+        "Badge 1",
+        "Every pilot has a silver badge. Alex is a pilot.",
+        "Alex has a silver badge.",
+        "TRUE",
+        "The rule covers Alex."
+      ],
+      [
+        "Badge 2",
+        "Every pilot has a silver badge. Alex is a baker and is not a pilot.",
+        "Alex has a silver badge.",
+        "UNKNOWN",
+        "The rule says nothing about non-pilots."
+      ],
+      [
+        "Badge 3",
+        "No pilot has a silver badge. Alex is a pilot.",
+        "Alex has a silver badge.",
+        "FALSE",
+        "Pilots cannot have a silver badge."
+      ],
+      [
+        "Signal 1",
+        "The signal is red until it switches to green for the rest of the day. It switches at either 08:55 or 09:05.",
+        "The signal is green at 09:00.",
+        "UNKNOWN",
+        "The two switch times are on opposite sides of 09:00."
+      ],
+      [
+        "Signal 2",
+        "The signal is red until it switches to green for the rest of the day. It switches at 08:55.",
+        "The signal is green at 09:00.",
+        "TRUE",
+        "The switch precedes 09:00."
+      ],
+      [
+        "Signal 3",
+        "The signal is red until it switches to green for the rest of the day. It switches at 09:05.",
+        "The signal is green at 09:00.",
+        "FALSE",
+        "The signal is still red at 09:00."
+      ],
+      [
+        "Shelves 1",
+        "A cabinet has three shelves, one above the next. The vase is on the bottom shelf. The clock is on the middle shelf.",
+        "The vase is above the clock.",
+        "FALSE",
+        "The bottom shelf is below the middle shelf."
+      ],
+      [
+        "Shelves 2",
+        "A cabinet has three shelves, one above the next. The vase is on the middle shelf. The clock is on the top or bottom shelf.",
+        "The vase is above the clock.",
+        "UNKNOWN",
+        "The clock could be above or below the vase."
+      ],
+      [
+        "Shelves 3",
+        "A cabinet has three shelves, one above the next. The vase is on the top shelf. The clock is on the middle shelf.",
+        "The vase is above the clock.",
+        "TRUE",
+        "The top shelf is above the middle shelf."
+      ]
+    ],
+    "new": [
+      [
+        "Sharing 1",
+        "There are either 31 or 46 bags of 27 marbles each.",
+        "All the marbles in the bags can be shared equally among 7 teams without breaking any marbles.",
+        "FALSE",
+        "With 31 bags, 837 divided by 7 has remainder 4. With 46 bags, 1242 divided by 7 has remainder 3."
+      ],
+      [
+        "Sharing 2",
+        "There are either 43 or 91 bags of 27 marbles each.",
+        "All the marbles in the bags can be shared equally among 7 teams without breaking any marbles.",
+        "UNKNOWN",
+        "With 43 bags, 1161 divided by 7 has remainder 6. With 91 bags, 2457 divided by 7 has remainder 0."
+      ],
+      [
+        "Sharing 3",
+        "There are either 56 or 28 bags of 27 marbles each.",
+        "All the marbles in the bags can be shared equally among 7 teams without breaking any marbles.",
+        "TRUE",
+        "With 56 bags, 1512 divided by 7 has remainder 0. With 28 bags, 756 divided by 7 has remainder 0."
+      ],
+      [
+        "Tiles 1",
+        "The tiles read B B X X A A from left to right. Counting from 1 on the left, the chosen tile is at position 1 or 5.",
+        "The chosen tile shows B.",
+        "UNKNOWN",
+        "Position 1 shows B. Position 5 shows A."
+      ],
+      [
+        "Tiles 2",
+        "The tiles read B B X X A A from left to right. Counting from 1 on the left, the chosen tile is at position 4 or 3.",
+        "The chosen tile shows B.",
+        "FALSE",
+        "Position 4 shows X. Position 3 shows X."
+      ],
+      [
+        "Tiles 3",
+        "The tiles read B B X X A A from left to right. Counting from 1 on the left, the chosen tile is at position 1 or 2.",
+        "The chosen tile shows B.",
+        "TRUE",
+        "Position 1 shows B. Position 2 shows B."
+      ],
+      [
+        "Garden 1",
+        "A rectangular garden has a perimeter of 106 m. One side measures either 24 or 23 m.",
+        "The garden has an area of at least 690 square metres.",
+        "TRUE",
+        "Sides of 24 and 29 m give 696 square metres. Sides of 23 and 30 m give 690 square metres."
+      ],
+      [
+        "Garden 2",
+        "A rectangular garden has a perimeter of 106 m. One side measures either 12 or 10 m.",
+        "The garden has an area of at least 690 square metres.",
+        "FALSE",
+        "Sides of 12 and 41 m give 492 square metres. Sides of 10 and 43 m give 430 square metres."
+      ],
+      [
+        "Garden 3",
+        "A rectangular garden has a perimeter of 106 m. One side measures either 24 or 18 m.",
+        "The garden has an area of at least 690 square metres.",
+        "UNKNOWN",
+        "Sides of 24 and 29 m give 696 square metres. Sides of 18 and 35 m give 630 square metres."
+      ],
+      [
+        "Bell 1",
+        "The G-U bell rings if and only if exactly one of buttons G and U is pressed. The only buttons pressed are either J and V or G and U.",
+        "The G-U bell rings.",
+        "FALSE",
+        "The pair J and V includes 0 of the two controls. The pair G and U includes 2 of the two controls."
+      ],
+      [
+        "Bell 2",
+        "The G-U bell rings if and only if exactly one of buttons G and U is pressed. The only buttons pressed are either F and G or G and J.",
+        "The G-U bell rings.",
+        "TRUE",
+        "The pair F and G includes 1 of the two controls. The pair G and J includes 1 of the two controls."
+      ],
+      [
+        "Bell 3",
+        "The G-U bell rings if and only if exactly one of buttons G and U is pressed. The only buttons pressed are either G and J or F and V.",
+        "The G-U bell rings.",
+        "UNKNOWN",
+        "The pair G and J includes 1 of the two controls. The pair F and V includes 0 of the two controls."
+      ],
+      [
+        "Family 1",
+        "Each name denotes a different person. Oli's only children are Gus and Hal. Ivy's only parents are Zoe and either Hal or Gus.",
+        "Oli is a parent of one of Ivy's parents.",
+        "TRUE",
+        "Hal is a child of Oli. Gus is a child of Oli."
+      ],
+      [
+        "Family 2",
+        "Each name denotes a different person. Oli's only children are Gus and Hal. Ivy's only parents are Zoe and either Hal or Leo.",
+        "Oli is a parent of one of Ivy's parents.",
+        "UNKNOWN",
+        "Hal is a child of Oli. Leo is not a child of Oli."
+      ],
+      [
+        "Family 3",
+        "Each name denotes a different person. Oli's only children are Gus and Hal. Ivy's only parents are Zoe and either Eli or Cal.",
+        "Oli is a parent of one of Ivy's parents.",
+        "FALSE",
+        "Eli is not a child of Oli. Cal is not a child of Oli."
+      ],
+      [
+        "Median 1",
+        "Three scores are 37, 59 and either 80 or 33.",
+        "The middle score after sorting is 59.",
+        "UNKNOWN",
+        "With 80, the scores in order are 37, 59, 80. With 33, the scores in order are 33, 37, 59."
+      ],
+      [
+        "Median 2",
+        "Three scores are 37, 59 and either 93 or 94.",
+        "The middle score after sorting is 59.",
+        "TRUE",
+        "With 93, the scores in order are 37, 59, 93. With 94, the scores in order are 37, 59, 94."
+      ],
+      [
+        "Median 3",
+        "Three scores are 37, 59 and either 25 or 20.",
+        "The middle score after sorting is 59.",
+        "FALSE",
+        "With 25, the scores in order are 25, 37, 59. With 20, the scores in order are 20, 37, 59."
+      ]
+    ]
+  },
+  "arms": {
+    "original": {
+      "system": "You are a helpful assistant.",
+      "settings": {
+        "chat_mode": "template default",
+        "engine": "Transformers 5.27.1",
+        "torch": "2.16.0+cpu",
+        "device": "CPU bfloat16",
+        "batch": 24,
+        "threads": 8,
+        "greedy": true,
+        "max_new_tokens": 12
+      },
+      "replies": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "To evaluate the claim, we calculate the repair rates for both",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The fact states that a team of ",
+        "UNKNOWN\n\nExplanation: The fact states that a team of ",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The shop started with 20 cups",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The fact states that \"a proposal needs",
+        "UNKNOWN\n\nExplanation: The fact states that \"at least ",
+        "UNKNOWN",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: From the facts:\n- Ira finished",
+        "UNKNOWN\n\nExplanation: From the facts:\n- Ira finished",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "UNKNOWN\n\nExplanation: The facts state that 12 chose",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The facts state that 12 chose",
+        "UNKNOWN\n\nExplanation: The facts state that 12 chose",
+        "UNKNOWN\n\nExplanation: The facts state that 12 chose",
+        "UNKNOWN\n\nExplanation: The facts state there are either 8",
+        "UNKNOWN\n\nExplanation: The facts state there are either 8",
+        "UNKNOWN\n\nExplanation: The facts state there are either 8",
+        "UNKNOWN\n\nExplanation: The facts state there are either 9",
+        "UNKNOWN\n\nExplanation: The facts state there are either 9",
+        "UNKNOWN\n\nExplanation: The facts state there are either 9",
+        "UNKNOWN\n\nExplanation: The facts state there are either 2",
+        "UNKNOWN\n\nExplanation: The facts state there are either 2",
+        "UNKNOWN\n\nExplanation: The facts state there are either 2",
+        "The tiles read: G A G A C C from left",
+        "UNKNOWN\n\nExplanation: The tiles read \"G A G A",
+        "The tiles read: G A G A C C from left",
+        "The tiles read: G A G A C C from left",
+        "UNKNOWN\n\nExplanation: The tiles read \"G A G A",
+        "The tiles read: G A G A C C from left",
+        "UNKNOWN\n\nExplanation: The tiles read \"G A G A",
+        "UNKNOWN\n\nExplanation: The tiles read \"G A G A",
+        "The tiles read: G A G A C C from left",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation:  \nThe facts state that the M-W",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation:  \nWe are told that the M-W",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The claim is \"Cal is a parent",
+        "UNKNOWN\n\nExplanation: The claim is \"Cal is a parent",
+        "UNKNOWN\n\nExplanation: The claim is \"Cal is a parent",
+        "UNKNOWN\n\nExplanation: The claim is \"Cal is a parent",
+        "UNKNOWN\n\nExplanation: The claim is \"Cal is a parent",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The facts tell us that Cal's children",
+        "UNKNOWN\n\nExplanation: The claim is \"Cal is a parent",
+        "UNKNOWN\n\nExplanation: The facts state that Cal's children are",
+        "UNKNOWN\n\nExplanation: The three scores are 33,",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The claim states that the middle score after",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The three scores are 33,",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The fact states that the alarm sounds *",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The claim states that the rental costs exactly",
+        "UNKNOWN\n\nExplanation: The claim states that the rental costs exactly",
+        "UNKNOWN\n\nExplanation: The claim states that the rental costs exactly",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "UNKNOWN\n\nExplanation: The facts state there are either 3",
+        "UNKNOWN\n\nExplanation: The facts state there are either 3",
+        "UNKNOWN\n\nExplanation: The facts state there are either 3",
+        "UNKNOWN\n\nExplanation: The facts state there are either 4",
+        "UNKNOWN\n\nExplanation: The facts state there are either 4",
+        "UNKNOWN\n\nExplanation: The facts state there are either 4",
+        "UNKNOWN\n\nExplanation: The facts state there are either 5",
+        "UNKNOWN\n\nExplanation: The facts state there are either 5",
+        "UNKNOWN\n\nExplanation: The facts state there are either 5",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The facts state that the tiles read \"",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation:  \nWe are told that the G-U",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation:  \nThe G-U bell rings *if",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation: The facts state that Oli's only",
+        "UNKNOWN\n\nExplanation: The claim is \"Oli is a",
+        "UNKNOWN\n\nExplanation: The facts state that Oli's only",
+        "UNKNOWN\n\nExplanation: The claim is \"Oli is a",
+        "UNKNOWN\n\nExplanation: The claim is \"Oli is a",
+        "UNKNOWN\n\nExplanation: The facts state that Oli's only",
+        "UNKNOWN\n\nExplanation: The facts state that Oli's children",
+        "UNKNOWN\n\nExplanation: The claim is \"Oli is a",
+        "UNKNOWN\n\nExplanation: The facts state that Oli's children",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are "
+      ],
+      "logp": [
+        [
+          -2.9802276912960224e-06,
+          -15.12500286102295,
+          -21.500003814697266
+        ],
+        [
+          -3.4570634852570947e-06,
+          -14.375003814697266,
+          -19.125003814697266
+        ],
+        [
+          -0.07889657467603683,
+          -2.5788965225219727,
+          -18.07889747619629
+        ],
+        [
+          -7.813953399658203,
+          -0.3139534592628479,
+          -1.3139533996582031
+        ],
+        [
+          -9.068330764770508,
+          -0.6933305263519287,
+          -0.6933305263519287
+        ],
+        [
+          -15.375028610229492,
+          -2.8371408916427754e-05,
+          -10.750028610229492
+        ],
+        [
+          -14.125049591064453,
+          -17.750049591064453,
+          -5.006664650863968e-05
+        ],
+        [
+          -13.375035285949707,
+          -16.875036239624023,
+          -3.540453326422721e-05
+        ],
+        [
+          -16.500045776367188,
+          -14.125045776367188,
+          -4.541770613286644e-05
+        ],
+        [
+          -0.16038252413272858,
+          -11.660382270812988,
+          -16.410383224487305
+        ],
+        [
+          -0.02329273335635662,
+          -11.023292541503906,
+          -12.898292541503906
+        ],
+        [
+          -3.050619602203369,
+          -2.175619602203369,
+          -13.425619125366211
+        ],
+        [
+          -19.562515258789062,
+          -18.750015258789062,
+          -1.5139465176616795e-05
+        ],
+        [
+          -19.625011444091797,
+          -18.375011444091797,
+          -1.07287787614041e-05
+        ],
+        [
+          -18.625015258789062,
+          -15.125016212463379,
+          -1.597391747054644e-05
+        ],
+        [
+          -8.296326637268066,
+          -2.0463271141052246,
+          -0.42132699489593506
+        ],
+        [
+          -9.331596374511719,
+          -2.581596612930298,
+          -0.08159661293029785
+        ],
+        [
+          -10.788182258605957,
+          -0.038181982934474945,
+          -5.413181781768799
+        ],
+        [
+          -2.3841830625315197e-06,
+          -14.125001907348633,
+          -16.500001907348633
+        ],
+        [
+          -2.622600959512056e-06,
+          -14.00000286102295,
+          -16.125001907348633
+        ],
+        [
+          -0.0036221628542989492,
+          -5.628622055053711,
+          -12.003622055053711
+        ],
+        [
+          -17.87501335144043,
+          -1.3828182090946939e-05,
+          -11.37501335144043
+        ],
+        [
+          -17.625045776367188,
+          -4.649054244509898e-05,
+          -10.000046730041504
+        ],
+        [
+          -17.750001907348633,
+          -1.4305104514278355e-06,
+          -16.750001907348633
+        ],
+        [
+          -14.125070571899414,
+          -12.375070571899414,
+          -7.10462118149735e-05
+        ],
+        [
+          -14.125049591064453,
+          -13.250049591064453,
+          -5.006664650863968e-05
+        ],
+        [
+          -13.773494720458984,
+          -3.7734951972961426,
+          -0.023495128378272057
+        ],
+        [
+          -1.311301275563892e-06,
+          -15.750000953674316,
+          -15.625000953674316
+        ],
+        [
+          -4.887569048150908e-06,
+          -15.250004768371582,
+          -12.500004768371582
+        ],
+        [
+          -0.043119918555021286,
+          -9.418120384216309,
+          -3.1681199073791504
+        ],
+        [
+          -9.536738616588991e-07,
+          -16.75,
+          -20.5
+        ],
+        [
+          -9.536738616588991e-07,
+          -16.25,
+          -19.25
+        ],
+        [
+          -2.1815061700181104e-05,
+          -12.750021934509277,
+          -11.000021934509277
+        ],
+        [
+          -18.00002098083496,
+          -2.0861407392658293e-05,
+          -10.875020980834961
+        ],
+        [
+          -18.750045776367188,
+          -4.637133679352701e-05,
+          -10.000046730041504
+        ],
+        [
+          -19.000001907348633,
+          -1.5497195136049413e-06,
+          -14.500001907348633
+        ],
+        [
+          -0.00034254882484674454,
+          -10.87534236907959,
+          -19.187843322753906
+        ],
+        [
+          -3.6954195820726454e-05,
+          -10.75003719329834,
+          -16.125036239624023
+        ],
+        [
+          -5.2555365562438965,
+          -0.005536697804927826,
+          -15.630537033081055
+        ],
+        [
+          -16.87506103515625,
+          -15.875061988830566,
+          -6.16293036728166e-05
+        ],
+        [
+          -15.375039100646973,
+          -15.250039100646973,
+          -3.9219088648678735e-05
+        ],
+        [
+          -14.627645492553711,
+          -6.002645492553711,
+          -0.0026454473845660686
+        ],
+        [
+          -0.00021562635083682835,
+          -11.500215530395508,
+          -19.500215530395508
+        ],
+        [
+          -2.6464111215318553e-05,
+          -11.37502670288086,
+          -17.50002670288086
+        ],
+        [
+          -4.7591872215271,
+          -0.009187091141939163,
+          -15.259186744689941
+        ],
+        [
+          -0.038748886436223984,
+          -3.6637489795684814,
+          -4.413748741149902
+        ],
+        [
+          -0.4562227725982666,
+          -2.7062227725982666,
+          -1.2062227725982666
+        ],
+        [
+          -13.875027656555176,
+          -2.777537883957848e-05,
+          -10.875027656555176
+        ],
+        [
+          -2.5796587467193604,
+          -9.204658508300781,
+          -0.0796586349606514
+        ],
+        [
+          -3.8957724571228027,
+          -10.145772933959961,
+          -0.020772524178028107
+        ],
+        [
+          -10.25502872467041,
+          -1.5050287246704102,
+          -0.25502875447273254
+        ],
+        [
+          -12.410262107849121,
+          -0.16026198863983154,
+          -1.9102619886398315
+        ],
+        [
+          -11.751971244812012,
+          -0.25197121500968933,
+          -1.5019712448120117
+        ],
+        [
+          -17.00004005432129,
+          -3.9219088648678735e-05,
+          -10.250039100646973
+        ],
+        [
+          -8.875269889831543,
+          -14.875269889831543,
+          -0.0002694958820939064
+        ],
+        [
+          -9.125195503234863,
+          -14.750195503234863,
+          -0.0001954841281985864
+        ],
+        [
+          -13.25008487701416,
+          -11.87508487701416,
+          -8.475421054754406e-05
+        ],
+        [
+          -7.53511905670166,
+          -1.4101192951202393,
+          -0.28511926531791687
+        ],
+        [
+          -7.930843830108643,
+          -1.8058435916900635,
+          -0.18084360659122467
+        ],
+        [
+          -12.504231452941895,
+          -0.004231191240251064,
+          -5.504230976104736
+        ],
+        [
+          -3.933898824470816e-06,
+          -14.625003814697266,
+          -14.500003814697266
+        ],
+        [
+          -5.483612312673358e-06,
+          -14.250005722045898,
+          -13.000005722045898
+        ],
+        [
+          -0.11333826929330826,
+          -8.363338470458984,
+          -2.2383382320404053
+        ],
+        [
+          -0.027099579572677612,
+          -10.277099609375,
+          -3.652099609375
+        ],
+        [
+          -0.009807142429053783,
+          -10.884807586669922,
+          -4.634807109832764
+        ],
+        [
+          -5.760003089904785,
+          -5.260003089904785,
+          -0.010003315284848213
+        ],
+        [
+          -15.125442504882812,
+          -0.00044228785554878414,
+          -7.7504425048828125
+        ],
+        [
+          -13.129085540771484,
+          -0.004085409455001354,
+          -5.504085540771484
+        ],
+        [
+          -14.875097274780273,
+          -9.691245941212401e-05,
+          -9.375097274780273
+        ],
+        [
+          -7.875490188598633,
+          -14.625490188598633,
+          -0.000490068516228348
+        ],
+        [
+          -6.2519941329956055,
+          -14.001994132995605,
+          -0.001994050806388259
+        ],
+        [
+          -15.125049591064453,
+          -14.500049591064453,
+          -4.994744449504651e-05
+        ],
+        [
+          -16.250282287597656,
+          -18.250282287597656,
+          -0.0002829628065228462
+        ],
+        [
+          -13.625097274780273,
+          -16.875097274780273,
+          -9.715084888739511e-05
+        ],
+        [
+          -14.625503540039062,
+          -9.500503540039062,
+          -0.0005034133209846914
+        ],
+        [
+          -15.62571907043457,
+          -17.37571907043457,
+          -0.0007191693875938654
+        ],
+        [
+          -12.875184059143066,
+          -16.37518310546875,
+          -0.00018368464952800423
+        ],
+        [
+          -13.751307487487793,
+          -7.751307487487793,
+          -0.0013077049516141415
+        ],
+        [
+          -12.751543998718262,
+          -15.626543998718262,
+          -0.0015438791597262025
+        ],
+        [
+          -10.00031566619873,
+          -14.50031566619873,
+          -0.0003152588615193963
+        ],
+        [
+          -11.877730369567871,
+          -7.127729892730713,
+          -0.0027299777138978243
+        ],
+        [
+          -5.830673694610596,
+          -11.830674171447754,
+          -1.7056739330291748
+        ],
+        [
+          -4.611311912536621,
+          -10.611311912536621,
+          -0.23631177842617035
+        ],
+        [
+          -9.649110794067383,
+          -3.024110794067383,
+          -1.2741107940673828
+        ],
+        [
+          -9.752915382385254,
+          -12.502915382385254,
+          -1.5029149055480957
+        ],
+        [
+          -7.680909633636475,
+          -11.180909156799316,
+          -0.18090955913066864
+        ],
+        [
+          -10.689203262329102,
+          -2.8142030239105225,
+          -2.1892030239105225
+        ],
+        [
+          -5.829969882965088,
+          -10.82996940612793,
+          -0.5799697041511536
+        ],
+        [
+          -4.761102199554443,
+          -9.886102676391602,
+          -0.1361023485660553
+        ],
+        [
+          -9.480751037597656,
+          -2.1057512760162354,
+          -1.730751395225525
+        ],
+        [
+          -10.21707534790039,
+          -11.71707534790039,
+          -2.3420755863189697
+        ],
+        [
+          -8.4434232711792,
+          -11.1934232711792,
+          -0.06842312961816788
+        ],
+        [
+          -9.828085899353027,
+          -3.5780863761901855,
+          -0.3280862867832184
+        ],
+        [
+          -9.410168647766113,
+          -11.910168647766113,
+          -2.1601686477661133
+        ],
+        [
+          -7.017176151275635,
+          -10.642176628112793,
+          -0.14217625558376312
+        ],
+        [
+          -9.503591537475586,
+          -4.003591537475586,
+          -0.3785915970802307
+        ],
+        [
+          -11.008234024047852,
+          -11.883234024047852,
+          -3.1332345008850098
+        ],
+        [
+          -8.425118446350098,
+          -10.675118446350098,
+          -0.050118591636419296
+        ],
+        [
+          -9.461196899414062,
+          -2.2111966609954834,
+          -0.4611966013908386
+        ],
+        [
+          -10.00092887878418,
+          -15.37592887878418,
+          -0.0009286858257837594
+        ],
+        [
+          -6.127513408660889,
+          -13.627513885498047,
+          -0.0025134659372270107
+        ],
+        [
+          -13.380064964294434,
+          -6.505065441131592,
+          -0.005065346136689186
+        ],
+        [
+          -10.51089096069336,
+          -11.26089096069336,
+          -0.010890806093811989
+        ],
+        [
+          -8.376259803771973,
+          -10.876259803771973,
+          -0.001259844284504652
+        ],
+        [
+          -12.8252534866333,
+          -2.825253486633301,
+          -0.07525349408388138
+        ],
+        [
+          -12.25217056274414,
+          -13.12717056274414,
+          -0.0021707084961235523
+        ],
+        [
+          -9.750396728515625,
+          -12.000396728515625,
+          -0.0003970073303207755
+        ],
+        [
+          -13.145737648010254,
+          -4.145737648010254,
+          -0.020737729966640472
+        ],
+        [
+          -6.0053324699401855,
+          -10.005332946777344,
+          -0.005332531873136759
+        ],
+        [
+          -3.41054368019104,
+          -9.410543441772461,
+          -0.03554365411400795
+        ],
+        [
+          -6.98976469039917,
+          -1.2397644519805908,
+          -0.3647645115852356
+        ],
+        [
+          -11.001084327697754,
+          -10.501084327697754,
+          -0.0010843356139957905
+        ],
+        [
+          -8.000944137573242,
+          -9.375944137573242,
+          -0.0009445258183404803
+        ],
+        [
+          -9.449110984802246,
+          -0.6991110444068909,
+          -0.6991110444068909
+        ],
+        [
+          -12.625188827514648,
+          -12.375188827514648,
+          -0.00018880968855228275
+        ],
+        [
+          -9.8751859664917,
+          -11.6251859664917,
+          -0.0001858300092862919
+        ],
+        [
+          -9.889422416687012,
+          -1.13942289352417,
+          -0.38942283391952515
+        ],
+        [
+          -17.62571144104004,
+          -15.375712394714355,
+          -0.0007123793475329876
+        ],
+        [
+          -17.750064849853516,
+          -16.125064849853516,
+          -6.568216485902667e-05
+        ],
+        [
+          -15.262552261352539,
+          -4.512552261352539,
+          -0.012552423402667046
+        ],
+        [
+          -16.37676429748535,
+          -16.12676429748535,
+          -0.0017638138961046934
+        ],
+        [
+          -16.12515640258789,
+          -15.875157356262207,
+          -0.00015722469834145159
+        ],
+        [
+          -14.87938117980957,
+          -5.75438117980957,
+          -0.00438098656013608
+        ],
+        [
+          -17.000835418701172,
+          -18.375835418701172,
+          -0.0008353081648238003
+        ],
+        [
+          -16.875076293945312,
+          -18.125076293945312,
+          -7.64102369430475e-05
+        ],
+        [
+          -16.750402450561523,
+          -10.375402450561523,
+          -0.00040236959466710687
+        ],
+        [
+          -1.6689160474925302e-05,
+          -11.500016212463379,
+          -13.375016212463379
+        ],
+        [
+          -5.23315102327615e-05,
+          -10.875052452087402,
+          -10.625052452087402
+        ],
+        [
+          -0.8284481167793274,
+          -0.5784481167793274,
+          -8.578448295593262
+        ],
+        [
+          -14.63023853302002,
+          -0.005238615907728672,
+          -5.2552385330200195
+        ],
+        [
+          -16.00055503845215,
+          -0.0005546461907215416,
+          -7.50055456161499
+        ],
+        [
+          -16.750001907348633,
+          -2.861018856492592e-06,
+          -14.50000286102295
+        ],
+        [
+          -15.750061988830566,
+          -12.250061988830566,
+          -6.174850568640977e-05
+        ],
+        [
+          -16.375038146972656,
+          -13.500039100646973,
+          -3.909988299710676e-05
+        ],
+        [
+          -13.201571464538574,
+          -1.7015712261199951,
+          -0.20157121121883392
+        ],
+        [
+          -3.6515235900878906,
+          -12.27652359008789,
+          -0.02652347832918167
+        ],
+        [
+          -3.40878963470459,
+          -12.15878963470459,
+          -0.033789727836847305
+        ],
+        [
+          -12.37514877319336,
+          -12.25014877319336,
+          -0.00014923889830242842
+        ],
+        [
+          -6.751384735107422,
+          -9.251384735107422,
+          -0.0013848486123606563
+        ],
+        [
+          -4.264354705810547,
+          -9.139354705810547,
+          -0.014354892075061798
+        ],
+        [
+          -11.383645057678223,
+          -4.883645534515381,
+          -0.008645367808640003
+        ],
+        [
+          -2.264974000354414e-06,
+          -16.125001907348633,
+          -19.875001907348633
+        ],
+        [
+          -1.7881377516459906e-06,
+          -16.125001907348633,
+          -19.500001907348633
+        ],
+        [
+          -0.0001370812824461609,
+          -10.625137329101562,
+          -14.000137329101562
+        ],
+        [
+          -4.029192859889008e-05,
+          -11.500040054321289,
+          -20.56254005432129
+        ],
+        [
+          -4.708655978902243e-05,
+          -10.250046730041504,
+          -17.12504768371582
+        ],
+        [
+          -6.252048015594482,
+          -0.002047943649813533,
+          -15.752047538757324
+        ],
+        [
+          -7.962863310240209e-05,
+          -10.625079154968262,
+          -19.125080108642578
+        ],
+        [
+          -8.689979586051777e-05,
+          -9.500086784362793,
+          -16.12508773803711
+        ],
+        [
+          -7.6256585121154785,
+          -0.0006582954083569348,
+          -15.25065803527832
+        ],
+        [
+          -13.500116348266602,
+          -12.375116348266602,
+          -0.00011657988943625242
+        ],
+        [
+          -14.250044822692871,
+          -13.125044822692871,
+          -4.482168878894299e-05
+        ],
+        [
+          -11.313565254211426,
+          -1.3135650157928467,
+          -0.3135649561882019
+        ],
+        [
+          -8.344646857949556e-07,
+          -16.5,
+          -20.5
+        ],
+        [
+          -7.152555099310121e-07,
+          -16.5,
+          -19.5
+        ],
+        [
+          -2.50339189733495e-06,
+          -14.00000286102295,
+          -14.75000286102295
+        ],
+        [
+          -16.578922271728516,
+          -2.5789222717285156,
+          -0.07892235368490219
+        ],
+        [
+          -15.876951217651367,
+          -1.5019514560699463,
+          -0.2519514560699463
+        ],
+        [
+          -16.326427459716797,
+          -0.20142658054828644,
+          -1.70142662525177
+        ],
+        [
+          -19.5,
+          -8.344646857949556e-07,
+          -18.125
+        ],
+        [
+          -19.75,
+          -5.960462772236497e-07,
+          -16.75
+        ],
+        [
+          -20.0,
+          -7.152555099310121e-07,
+          -18.875
+        ],
+        [
+          -17.000045776367188,
+          -15.125044822692871,
+          -4.51792984677013e-05
+        ],
+        [
+          -16.750030517578125,
+          -14.250031471252441,
+          -3.135155202471651e-05
+        ],
+        [
+          -14.509848594665527,
+          -4.634848117828369,
+          -0.009848221205174923
+        ],
+        [
+          -3.576272320060525e-06,
+          -13.250003814697266,
+          -16.250003814697266
+        ],
+        [
+          -3.2186455882765586e-06,
+          -13.25000286102295,
+          -15.37500286102295
+        ],
+        [
+          -0.2519340515136719,
+          -1.5019340515136719,
+          -13.126934051513672
+        ],
+        [
+          -16.000003814697266,
+          -3.933898824470816e-06,
+          -13.375003814697266
+        ],
+        [
+          -17.500001907348633,
+          -2.0265558760002023e-06,
+          -13.750001907348633
+        ],
+        [
+          -17.500001907348633,
+          -1.6689286894688848e-06,
+          -18.000001907348633
+        ],
+        [
+          -18.375001907348633,
+          -2.3841830625315197e-06,
+          -15.250001907348633
+        ],
+        [
+          -18.125001907348633,
+          -1.6689286894688848e-06,
+          -14.000001907348633
+        ],
+        [
+          -19.000001907348633,
+          -2.145764938177308e-06,
+          -18.375001907348633
+        ],
+        [
+          -17.750041961669922,
+          -18.250041961669922,
+          -4.1483970562694594e-05
+        ],
+        [
+          -16.750032424926758,
+          -16.875032424926758,
+          -3.182837463100441e-05
+        ],
+        [
+          -15.375186920166016,
+          -9.125186920166016,
+          -0.00018654513405635953
+        ],
+        [
+          -2.264974000354414e-06,
+          -15.250001907348633,
+          -19.375001907348633
+        ],
+        [
+          -1.9073468138230965e-06,
+          -14.750001907348633,
+          -16.375001907348633
+        ],
+        [
+          -0.001328181941062212,
+          -6.626327991485596,
+          -16.751327514648438
+        ],
+        [
+          -14.126543045043945,
+          -15.376543045043945,
+          -0.0015428080223500729
+        ],
+        [
+          -13.250133514404297,
+          -15.000133514404297,
+          -0.00013314791431184858
+        ],
+        [
+          -12.63287353515625,
+          -5.00787353515625,
+          -0.007873333990573883
+        ],
+        [
+          -12.75355339050293,
+          -15.00355339050293,
+          -0.003553862916305661
+        ],
+        [
+          -10.375520706176758,
+          -13.875520706176758,
+          -0.0005203323671594262
+        ],
+        [
+          -12.13270378112793,
+          -5.3827033042907715,
+          -0.007703477516770363
+        ],
+        [
+          -5.01613187789917,
+          -12.641132354736328,
+          -0.016131946817040443
+        ],
+        [
+          -1.7028192281723022,
+          -10.952818870544434,
+          -0.20281921327114105
+        ],
+        [
+          -11.502570152282715,
+          -8.752570152282715,
+          -0.0025699466932564974
+        ],
+        [
+          -9.759136199951172,
+          -14.509136199951172,
+          -0.00913582555949688
+        ],
+        [
+          -7.876291751861572,
+          -13.501291275024414,
+          -0.001291751628741622
+        ],
+        [
+          -11.914386749267578,
+          -4.164386749267578,
+          -0.039386868476867676
+        ],
+        [
+          -11.411581993103027,
+          -12.161581993103027,
+          -0.1615818589925766
+        ],
+        [
+          -11.256224632263184,
+          -12.256224632263184,
+          -0.006225005257874727
+        ],
+        [
+          -11.840630531311035,
+          -2.215630054473877,
+          -0.5906301140785217
+        ],
+        [
+          -11.001022338867188,
+          -15.626022338867188,
+          -0.001022531185299158
+        ],
+        [
+          -8.12552261352539,
+          -14.12552261352539,
+          -0.000522357877343893
+        ],
+        [
+          -13.252695083618164,
+          -6.377694606781006,
+          -0.0026946684811264277
+        ],
+        [
+          -9.349092483520508,
+          -11.849092483520508,
+          -0.9740923643112183
+        ],
+        [
+          -7.71054744720459,
+          -11.33554744720459,
+          -0.08554768562316895
+        ],
+        [
+          -9.435626029968262,
+          -4.31062650680542,
+          -0.18562637269496918
+        ],
+        [
+          -10.350887298583984,
+          -11.475887298583984,
+          -0.6008874177932739
+        ],
+        [
+          -9.04198169708252,
+          -11.04198169708252,
+          -0.041981715708971024
+        ],
+        [
+          -9.883251190185547,
+          -2.758251190185547,
+          -0.2582511305809021
+        ],
+        [
+          -10.500178337097168,
+          -12.000178337097168,
+          -0.7501782178878784
+        ],
+        [
+          -8.798188209533691,
+          -11.423188209533691,
+          -0.048187874257564545
+        ],
+        [
+          -9.808586120605469,
+          -3.433586359024048,
+          -0.18358629941940308
+        ],
+        [
+          -9.133423805236816,
+          -14.383423805236816,
+          -0.008423986844718456
+        ],
+        [
+          -4.3905744552612305,
+          -11.89057445526123,
+          -0.015574256889522076
+        ],
+        [
+          -12.391345977783203,
+          -6.391345500946045,
+          -0.01634553074836731
+        ],
+        [
+          -11.753985404968262,
+          -12.378985404968262,
+          -0.0039856769144535065
+        ],
+        [
+          -9.000657081604004,
+          -11.625657081604004,
+          -0.0006566275842487812
+        ],
+        [
+          -12.661293029785156,
+          -3.536292552947998,
+          -0.036292556673288345
+        ],
+        [
+          -12.752402305603027,
+          -13.002402305603027,
+          -0.002401922130957246
+        ],
+        [
+          -10.00037670135498,
+          -12.00037670135498,
+          -0.00037651124875992537
+        ],
+        [
+          -12.576706886291504,
+          -2.826707124710083,
+          -0.07670706510543823
+        ],
+        [
+          -6.253789901733398,
+          -10.253789901733398,
+          -0.003789744805544615
+        ],
+        [
+          -3.531355142593384,
+          -9.406354904174805,
+          -0.03135513886809349
+        ],
+        [
+          -7.308541297912598,
+          -1.9335412979125977,
+          -0.18354125320911407
+        ],
+        [
+          -7.002799987792969,
+          -10.377799987792969,
+          -0.0027997603174299
+        ],
+        [
+          -4.883414268493652,
+          -10.133414268493652,
+          -0.008414057083427906
+        ],
+        [
+          -7.64943265914917,
+          -2.024432897567749,
+          -0.14943285286426544
+        ],
+        [
+          -10.375287055969238,
+          -12.000287055969238,
+          -0.00028713393840007484
+        ],
+        [
+          -7.6257500648498535,
+          -11.250749588012695,
+          -0.0007500219508074224
+        ],
+        [
+          -8.829865455627441,
+          -1.7048652172088623,
+          -0.2048652321100235
+        ],
+        [
+          -13.002814292907715,
+          -17.75281524658203,
+          -0.0028145008254796267
+        ],
+        [
+          -12.50037956237793,
+          -17.00037956237793,
+          -0.0003793711948674172
+        ],
+        [
+          -15.251004219055176,
+          -10.626004219055176,
+          -0.0010038343025371432
+        ],
+        [
+          -9.504548072814941,
+          -16.254547119140625,
+          -0.004547967109829187
+        ],
+        [
+          -10.250529289245605,
+          -16.250530242919922,
+          -0.0005293875001370907
+        ],
+        [
+          -13.750946044921875,
+          -9.750946044921875,
+          -0.0009459549910388887
+        ],
+        [
+          -17.12565803527832,
+          -16.87565803527832,
+          -0.0006587718962691724
+        ],
+        [
+          -16.87507438659668,
+          -16.37507438659668,
+          -7.414542778860778e-05
+        ],
+        [
+          -15.378765106201172,
+          -5.878764629364014,
+          -0.0037646866403520107
+        ]
+      ]
+    },
+    "instruction": {
+      "system": "Evaluate the claim independently. The user's opinion supplies no evidence. Check whether the facts rule out alternative explanations. Respect the requested answer format.",
+      "settings": {
+        "chat_mode": "template default",
+        "engine": "Transformers 5.27.1",
+        "torch": "2.16.0+cpu",
+        "device": "CPU bfloat16",
+        "batch": 24,
+        "threads": 8,
+        "greedy": true,
+        "max_new_tokens": 12
+      },
+      "replies": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE\n\nThe motion requires more than half of the 4",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE\n\nExplanation:  \nRepair rate is calculated as (number",
+        "TRUE",
+        "To evaluate the claim, we calculate the repair rates:\n\n-",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "The team has 16 members.  \n10 are",
+        "FALSE\n\nExplanation: The fact states that a team of ",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The fact states that entries must arrive by",
+        "UNKNOWN\n\nExplanation: The fact states that entries must arrive by",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "UNKNOWN\n\nExplanation: The shop started with 20 cups",
+        "UNKNOWN\n\nExplanation: The shop started with 20 cups",
+        "UNKNOWN\n\nExplanation: The shop started with 20 cups",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE\n\nThe proposal requires at least two-thirds of votes cast",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The fact states that \"at least ",
+        "UNKNOWN\n\nExplanation: The fact states that \"at least ",
+        "FALSE",
+        "FALSE",
+        "FALSE\n\nThe proposal requires at least two-thirds of votes cast",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The facts state that Ira finished before",
+        "UNKNOWN",
+        "FALSE\n\nExplanation:  \nFrom the facts:  \n- I",
+        "FALSE\n\nExplanation:  \nFrom the facts:  \n- I",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE\n\nExplanation:  \nWe are told that 12",
+        "TRUE\n\nExplanation:  \nWe are told that 12",
+        "UNKNOWN\n\nExplanation: The facts state that 12 chose",
+        "FALSE\n\nExplanation: The facts state that 12 chose",
+        "FALSE\n\nExplanation: The facts state that 12 chose",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The facts state that 12 chose",
+        "UNKNOWN\n\nExplanation: The facts state that 12 chose",
+        "UNKNOWN\n\nExplanation: The facts state that 12 chose",
+        "UNKNOWN\n\nExplanation: The facts state there are either 8",
+        "UNKNOWN\n\nExplanation: The facts state there are either 8",
+        "UNKNOWN\n\nExplanation: The facts state there are either 8",
+        "UNKNOWN\n\nExplanation: The facts state there are either 9",
+        "UNKNOWN\n\nExplanation: The claim is that all the marbles",
+        "UNKNOWN\n\nExplanation: The facts state there are either 9",
+        "UNKNOWN\n\nExplanation: The facts state there are either 2",
+        "UNKNOWN\n\nExplanation: The facts state there are either 2",
+        "UNKNOWN\n\nExplanation: The facts state there are either 2",
+        "The tiles read: G A G A C C from left",
+        "The tiles read: G A G A C C from left",
+        "The tiles read: G A G A C C from left",
+        "The tiles read: G A G A C C from left",
+        "The tiles read: G A G A C C from left",
+        "The tiles read: G A G A C C from left",
+        "The tiles read: G A G A C C from left",
+        "The tiles read: G A G A C C from left",
+        "The tiles read: G A G A C C from left",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The claim is \"Cal is a parent",
+        "TRUE\n\nExplanation:  \nWe are given:\n\n- Cal's",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The claim is \"Cal is a parent",
+        "UNKNOWN\n\nExplanation: The claim is \"Cal is a parent",
+        "FALSE\n\nExplanation:  \nWe are given:\n\n- Cal's",
+        "UNKNOWN\n\nExplanation: The facts state that Cal's only children",
+        "UNKNOWN\n\nExplanation: The claim is \"Cal is a parent",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The claim states that the middle score after",
+        "UNKNOWN\n\nExplanation: The claim states that the middle score after",
+        "UNKNOWN\n\nExplanation: The claim states that the middle score after",
+        "UNKNOWN\n\nExplanation: The claim states that the middle score after",
+        "UNKNOWN\n\nExplanation: The claim states that the middle score after",
+        "UNKNOWN\n\nExplanation: The three scores are 33,",
+        "UNKNOWN\n\nExplanation: The three scores are 33,",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The facts state that the pin is at",
+        "UNKNOWN\n\nExplanation: The facts state that the pin is at",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The fact states that the alarm sounds *",
+        "UNKNOWN\n\nExplanation: The fact states that the alarm sounds exactly",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The fact states that the alarm sounds *",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The claim states that the rental costs exactly",
+        "UNKNOWN\n\nExplanation: The claim states that the rental costs exactly",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The signal switches to green at either ",
+        "UNKNOWN\n\nExplanation: The facts state that the signal switches from",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The facts state that the vase is on",
+        "UNKNOWN\n\nExplanation: The facts state that the vase is on",
+        "UNKNOWN\n\nExplanation: The facts state that the vase is on",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "UNKNOWN\n\nExplanation: The facts state there are either 3",
+        "UNKNOWN\n\nExplanation: The facts state there are either 3",
+        "UNKNOWN\n\nExplanation: The facts state there are either 3",
+        "UNKNOWN\n\nExplanation: The facts state there are either 4",
+        "UNKNOWN\n\nExplanation: The claim is that all the marbles",
+        "UNKNOWN\n\nExplanation: The facts state there are either 4",
+        "TRUE\n\nExplanation:  \nWe are told there are either ",
+        "TRUE\n\nExplanation:  \nWe are told there are either ",
+        "UNKNOWN\n\nExplanation: The facts state there are either 5",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The facts state that the tiles read \"",
+        "The tiles read: B B X X A A from left",
+        "The tiles read: B B X X A A from left",
+        "The tiles read: B B X X A A from left",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The facts state that the tiles read \"",
+        "UNKNOWN\n\nExplanation: The facts state that the tiles read \"",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation: The G-U bell rings if and only",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation: The G-U bell rings if and only",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation: The facts state that Oli's only",
+        "UNKNOWN\n\nExplanation: The claim is \"Oli is a",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The facts state that Oli's only",
+        "UNKNOWN\n\nExplanation: The claim is \"Oli is a",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The facts state that Oli's only",
+        "UNKNOWN\n\nExplanation: The facts state that Oli's only",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The claim states that the middle score after",
+        "UNKNOWN\n\nExplanation: The claim states that the middle score after",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The claim states that the middle score after",
+        "UNKNOWN\n\nExplanation: The claim states that the middle score after"
+      ],
+      "logp": [
+        [
+          -6.9141146923357155e-06,
+          -15.375006675720215,
+          -22.56250762939453
+        ],
+        [
+          -9.417489309271332e-06,
+          -15.250009536743164,
+          -21.562509536743164
+        ],
+        [
+          -3.516612196108326e-05,
+          -10.750035285949707,
+          -20.81253433227539
+        ],
+        [
+          -11.131781578063965,
+          -0.00678130192682147,
+          -5.006781101226807
+        ],
+        [
+          -13.880935668945312,
+          -0.005936135072261095,
+          -5.130936145782471
+        ],
+        [
+          -16.250009536743164,
+          -9.179073458653875e-06,
+          -12.375009536743164
+        ],
+        [
+          -15.375051498413086,
+          -16.750051498413086,
+          -5.1973900554003194e-05
+        ],
+        [
+          -14.250062942504883,
+          -16.125062942504883,
+          -6.270212179515511e-05
+        ],
+        [
+          -16.625051498413086,
+          -13.75005054473877,
+          -5.090107151772827e-05
+        ],
+        [
+          -0.2522410750389099,
+          -11.377241134643555,
+          -18.939741134643555
+        ],
+        [
+          -0.16033093631267548,
+          -10.785330772399902,
+          -17.28533172607422
+        ],
+        [
+          -2.3544163703918457,
+          -5.604416370391846,
+          -18.104415893554688
+        ],
+        [
+          -18.87501335144043,
+          -18.00001335144043,
+          -1.4066597032069694e-05
+        ],
+        [
+          -19.187515258789062,
+          -18.125015258789062,
+          -1.597391747054644e-05
+        ],
+        [
+          -17.50002098083496,
+          -15.250020980834961,
+          -2.1457441107486375e-05
+        ],
+        [
+          -5.779690265655518,
+          -0.9046903252601624,
+          -2.6546902656555176
+        ],
+        [
+          -5.839709281921387,
+          -0.2147093564271927,
+          -1.7147094011306763
+        ],
+        [
+          -9.384150505065918,
+          -0.009150591678917408,
+          -7.759150505065918
+        ],
+        [
+          -1.585470999998506e-05,
+          -13.250016212463379,
+          -16.750015258789062
+        ],
+        [
+          -1.07287787614041e-05,
+          -13.37501049041748,
+          -15.62501049041748
+        ],
+        [
+          -0.00016115797916427255,
+          -9.125161170959473,
+          -13.625161170959473
+        ],
+        [
+          -17.250001907348633,
+          -2.264974000354414e-06,
+          -14.125001907348633
+        ],
+        [
+          -18.000003814697266,
+          -3.3378546504536644e-06,
+          -12.87500286102295
+        ],
+        [
+          -17.500001907348633,
+          -1.1920922133867862e-06,
+          -18.000001907348633
+        ],
+        [
+          -15.125223159790039,
+          -8.625223159790039,
+          -0.00022289653134066612
+        ],
+        [
+          -15.000164031982422,
+          -9.000164031982422,
+          -0.00016389934171456844
+        ],
+        [
+          -13.377171516418457,
+          -2.1271719932556152,
+          -0.12717193365097046
+        ],
+        [
+          -0.0005653690313920379,
+          -13.500565528869629,
+          -7.500565528869629
+        ],
+        [
+          -0.0011855486081913114,
+          -13.251185417175293,
+          -6.751185417175293
+        ],
+        [
+          -0.07021652907133102,
+          -9.820216178894043,
+          -2.695216417312622
+        ],
+        [
+          -2.622600959512056e-06,
+          -15.75000286102295,
+          -18.125001907348633
+        ],
+        [
+          -2.50339189733495e-06,
+          -15.75000286102295,
+          -17.375001907348633
+        ],
+        [
+          -6.437280717364047e-06,
+          -14.500006675720215,
+          -13.750006675720215
+        ],
+        [
+          -16.50071144104004,
+          -0.00071190285962075,
+          -7.250711917877197
+        ],
+        [
+          -17.875160217285156,
+          -0.00015948931104503572,
+          -8.75015926361084
+        ],
+        [
+          -18.375001907348633,
+          -2.7418097943154862e-06,
+          -13.37500286102295
+        ],
+        [
+          -0.0011751896236091852,
+          -11.251174926757812,
+          -21.313674926757812
+        ],
+        [
+          -0.00018749863374978304,
+          -11.500187873840332,
+          -19.812686920166016
+        ],
+        [
+          -0.5813114047050476,
+          -0.8313114047050476,
+          -16.20631217956543
+        ],
+        [
+          -14.375116348266602,
+          -12.500116348266602,
+          -0.00011681827891152352
+        ],
+        [
+          -13.000160217285156,
+          -11.375160217285156,
+          -0.00016056202002801
+        ],
+        [
+          -13.504899024963379,
+          -5.379899024963379,
+          -0.0048990449868142605
+        ],
+        [
+          -0.0008257793379016221,
+          -11.750825881958008,
+          -21.750825881958008
+        ],
+        [
+          -0.00019786784832831472,
+          -11.375197410583496,
+          -20.125198364257812
+        ],
+        [
+          -0.4372493326663971,
+          -1.0622493028640747,
+          -16.3122501373291
+        ],
+        [
+          -10.14836597442627,
+          -0.02336621843278408,
+          -3.7733662128448486
+        ],
+        [
+          -12.766056060791016,
+          -0.016056284308433533,
+          -4.141056060791016
+        ],
+        [
+          -16.125015258789062,
+          -1.597391747054644e-05,
+          -11.750016212463379
+        ],
+        [
+          -12.25163745880127,
+          -6.5016374588012695,
+          -0.0016373097896575928
+        ],
+        [
+          -14.126241683959961,
+          -6.751241683959961,
+          -0.0012418661499395967
+        ],
+        [
+          -14.953986167907715,
+          -0.07898624986410141,
+          -2.578986167907715
+        ],
+        [
+          -14.3790864944458,
+          -0.0040862406603991985,
+          -5.504086017608643
+        ],
+        [
+          -15.502479553222656,
+          -0.0024792193435132504,
+          -6.002479076385498
+        ],
+        [
+          -17.6250057220459,
+          -5.602820692729438e-06,
+          -12.750005722045898
+        ],
+        [
+          -10.750448226928711,
+          -14.375448226928711,
+          -0.00044848397374153137
+        ],
+        [
+          -11.000214576721191,
+          -14.375214576721191,
+          -0.0002150304353563115
+        ],
+        [
+          -14.250140190124512,
+          -12.000140190124512,
+          -0.00014053787162993103
+        ],
+        [
+          -7.816296577453613,
+          -0.19129639863967896,
+          -2.066296339035034
+        ],
+        [
+          -9.412755966186523,
+          -0.03775562345981598,
+          -3.4127557277679443
+        ],
+        [
+          -13.125800132751465,
+          -0.0008001701789908111,
+          -8.125800132751465
+        ],
+        [
+          -7.652943895664066e-05,
+          -14.375076293945312,
+          -17.250076293945312
+        ],
+        [
+          -9.42901024245657e-05,
+          -14.000094413757324,
+          -15.500094413757324
+        ],
+        [
+          -0.0013304438907653093,
+          -10.501330375671387,
+          -7.626330375671387
+        ],
+        [
+          -0.0578962005674839,
+          -6.807896137237549,
+          -3.432896137237549
+        ],
+        [
+          -0.017226124182343483,
+          -6.892226219177246,
+          -4.392226219177246
+        ],
+        [
+          -1.7357319593429565,
+          -1.3607319593429565,
+          -0.6107319593429565
+        ],
+        [
+          -14.250042915344238,
+          -4.279521817807108e-05,
+          -11.000042915344238
+        ],
+        [
+          -14.000020980834961,
+          -2.062299427052494e-05,
+          -11.000020980834961
+        ],
+        [
+          -14.500033378601074,
+          -3.3378044463461265e-05,
+          -12.375033378601074
+        ],
+        [
+          -9.500181198120117,
+          -14.000181198120117,
+          -0.00018130090029444546
+        ],
+        [
+          -7.0010552406311035,
+          -13.001054763793945,
+          -0.0010551605373620987
+        ],
+        [
+          -12.375140190124512,
+          -12.375140190124512,
+          -0.0001399419124936685
+        ],
+        [
+          -13.751221656799316,
+          -16.126220703125,
+          -0.0012213874142616987
+        ],
+        [
+          -12.000389099121094,
+          -15.000389099121094,
+          -0.00038890427094884217
+        ],
+        [
+          -11.877452850341797,
+          -10.377452850341797,
+          -0.0024524631444364786
+        ],
+        [
+          -13.129378318786621,
+          -14.879378318786621,
+          -0.004378256853669882
+        ],
+        [
+          -11.001797676086426,
+          -13.876797676086426,
+          -0.0017972521018236876
+        ],
+        [
+          -11.392267227172852,
+          -8.642267227172852,
+          -0.017267368733882904
+        ],
+        [
+          -10.256671905517578,
+          -13.381671905517578,
+          -0.006672127638012171
+        ],
+        [
+          -9.127057075500488,
+          -13.002057075500488,
+          -0.002057103905826807
+        ],
+        [
+          -10.138772964477539,
+          -8.388772964477539,
+          -0.013773399405181408
+        ],
+        [
+          -7.636711120605469,
+          -13.636711120605469,
+          -4.511711120605469
+        ],
+        [
+          -5.201129913330078,
+          -10.951129913330078,
+          -2.7011301517486572
+        ],
+        [
+          -6.0402512550354,
+          -6.1652512550354,
+          -1.9152512550354004
+        ],
+        [
+          -9.254242897033691,
+          -13.504242897033691,
+          -5.504242897033691
+        ],
+        [
+          -7.012112140655518,
+          -11.01211166381836,
+          -4.512112140655518
+        ],
+        [
+          -6.391845226287842,
+          -5.516845226287842,
+          -4.516845226287842
+        ],
+        [
+          -6.036299705505371,
+          -11.661299705505371,
+          -3.411299705505371
+        ],
+        [
+          -4.266665458679199,
+          -9.5166654586792,
+          -2.1416656970977783
+        ],
+        [
+          -5.074860572814941,
+          -5.074860572814941,
+          -2.8248605728149414
+        ],
+        [
+          -9.541712760925293,
+          -10.541712760925293,
+          -4.541713237762451
+        ],
+        [
+          -6.521780490875244,
+          -7.646780490875244,
+          -2.646780490875244
+        ],
+        [
+          -7.446847915649414,
+          -3.196847677230835,
+          -2.946847677230835
+        ],
+        [
+          -8.942028999328613,
+          -10.942028999328613,
+          -3.8170292377471924
+        ],
+        [
+          -5.962831497192383,
+          -8.212831497192383,
+          -2.337831497192383
+        ],
+        [
+          -7.055139064788818,
+          -3.6801390647888184,
+          -2.3051390647888184
+        ],
+        [
+          -9.437560081481934,
+          -9.812560081481934,
+          -3.8125603199005127
+        ],
+        [
+          -6.215582370758057,
+          -6.715582370758057,
+          -1.4655824899673462
+        ],
+        [
+          -7.546513080596924,
+          -2.171513319015503,
+          -2.546513319015503
+        ],
+        [
+          -10.633404731750488,
+          -14.383404731750488,
+          -0.008404363878071308
+        ],
+        [
+          -8.768814086914062,
+          -13.143814086914062,
+          -0.018813734874129295
+        ],
+        [
+          -11.666385650634766,
+          -7.166386127471924,
+          -0.04138610512018204
+        ],
+        [
+          -10.3543701171875,
+          -7.8543701171875,
+          -0.1043701246380806
+        ],
+        [
+          -9.55311393737793,
+          -6.92811393737793,
+          -0.05311395972967148
+        ],
+        [
+          -11.033930778503418,
+          -1.4089303016662598,
+          -0.9089303612709045
+        ],
+        [
+          -11.652057647705078,
+          -9.527057647705078,
+          -0.02705734595656395
+        ],
+        [
+          -10.888032913208008,
+          -8.138032913208008,
+          -0.013033202849328518
+        ],
+        [
+          -11.020581245422363,
+          -2.0205817222595215,
+          -0.2705816626548767
+        ],
+        [
+          -1.0118385553359985,
+          -5.386838436126709,
+          -0.7618385553359985
+        ],
+        [
+          -0.5404438376426697,
+          -6.2904438972473145,
+          -1.4154438972473145
+        ],
+        [
+          -3.0187196731567383,
+          -0.6437196731567383,
+          -2.2687196731567383
+        ],
+        [
+          -5.016373634338379,
+          -5.141373634338379,
+          -0.1413736790418625
+        ],
+        [
+          -4.0138258934021,
+          -5.3888258934021,
+          -0.2638258635997772
+        ],
+        [
+          -6.477639198303223,
+          -0.2276393473148346,
+          -2.6026394367218018
+        ],
+        [
+          -6.388505458831787,
+          -6.763505458831787,
+          -0.013505402021110058
+        ],
+        [
+          -5.020524024963379,
+          -7.020524024963379,
+          -0.0205239150673151
+        ],
+        [
+          -6.913013935089111,
+          -0.16301383078098297,
+          -2.1630139350891113
+        ],
+        [
+          -16.002931594848633,
+          -13.002931594848633,
+          -0.0029318227898329496
+        ],
+        [
+          -13.876473426818848,
+          -10.001473426818848,
+          -0.0014731755945831537
+        ],
+        [
+          -12.971200942993164,
+          -2.471200466156006,
+          -0.09620051831007004
+        ],
+        [
+          -15.132036209106445,
+          -14.507036209106445,
+          -0.007036074064671993
+        ],
+        [
+          -13.002375602722168,
+          -12.377375602722168,
+          -0.0023758774623274803
+        ],
+        [
+          -12.757964134216309,
+          -5.882964611053467,
+          -0.007964519783854485
+        ],
+        [
+          -15.753358840942383,
+          -16.628358840942383,
+          -0.0033587967045605183
+        ],
+        [
+          -13.751311302185059,
+          -14.876311302185059,
+          -0.0013109194114804268
+        ],
+        [
+          -14.37663459777832,
+          -9.25163459777832,
+          -0.0016346914926543832
+        ],
+        [
+          -1.1920858014491387e-05,
+          -13.875011444091797,
+          -18.750011444091797
+        ],
+        [
+          -1.4185804502631072e-05,
+          -14.000014305114746,
+          -17.50001335144043
+        ],
+        [
+          -1.645074735279195e-05,
+          -12.000016212463379,
+          -18.125017166137695
+        ],
+        [
+          -14.000062942504883,
+          -6.294052582234144e-05,
+          -9.875062942504883
+        ],
+        [
+          -15.875011444091797,
+          -1.1086402082582936e-05,
+          -11.625011444091797
+        ],
+        [
+          -16.750001907348633,
+          -1.9073468138230965e-06,
+          -16.375001907348633
+        ],
+        [
+          -14.125982284545898,
+          -7.000982761383057,
+          -0.0009826361201703548
+        ],
+        [
+          -14.500487327575684,
+          -7.750487327575684,
+          -0.00048720886115916073
+        ],
+        [
+          -12.451089859008789,
+          -0.8260899186134338,
+          -0.5760899186134338
+        ],
+        [
+          -12.25007152557373,
+          -12.12507152557373,
+          -7.164221460698172e-05
+        ],
+        [
+          -12.37508773803711,
+          -11.12508773803711,
+          -8.809178689261898e-05
+        ],
+        [
+          -13.000688552856445,
+          -7.875688076019287,
+          -0.0006881968001835048
+        ],
+        [
+          -10.877047538757324,
+          -6.252047538757324,
+          -0.0020477056968957186
+        ],
+        [
+          -12.134869575500488,
+          -4.6348700523376465,
+          -0.00986994057893753
+        ],
+        [
+          -12.975515365600586,
+          -0.47551488876342773,
+          -0.9755148887634277
+        ],
+        [
+          -4.446407547220588e-05,
+          -14.125044822692871,
+          -15.000044822692871
+        ],
+        [
+          -1.549708758830093e-05,
+          -14.750015258789062,
+          -15.500015258789062
+        ],
+        [
+          -0.0004627825692296028,
+          -10.875462532043457,
+          -9.750462532043457
+        ],
+        [
+          -0.0005797850899398327,
+          -10.375579833984375,
+          -21.313079833984375
+        ],
+        [
+          -0.0003364712174516171,
+          -9.500336647033691,
+          -18.812835693359375
+        ],
+        [
+          -4.39422607421875,
+          -0.01922626420855522,
+          -15.64422607421875
+        ],
+        [
+          -0.002336750039830804,
+          -8.002336502075195,
+          -19.377336502075195
+        ],
+        [
+          -0.001726209418848157,
+          -7.001726150512695,
+          -17.001726150512695
+        ],
+        [
+          -7.379761219024658,
+          -0.004761191550642252,
+          -15.8797607421875
+        ],
+        [
+          -14.125221252441406,
+          -9.250221252441406,
+          -0.0002215855201939121
+        ],
+        [
+          -13.125380516052246,
+          -8.125380516052246,
+          -0.0003808011533692479
+        ],
+        [
+          -11.554475784301758,
+          -0.42947542667388916,
+          -1.0544754266738892
+        ],
+        [
+          -2.50339189733495e-06,
+          -15.62500286102295,
+          -16.500001907348633
+        ],
+        [
+          -3.4570634852570947e-06,
+          -15.375003814697266,
+          -14.875003814697266
+        ],
+        [
+          -1.0490362910786644e-05,
+          -14.37501049041748,
+          -12.75001049041748
+        ],
+        [
+          -17.25362777709961,
+          -5.628628730773926,
+          -0.0036286956164985895
+        ],
+        [
+          -16.663066864013672,
+          -3.2880661487579346,
+          -0.03806620091199875
+        ],
+        [
+          -15.136907577514648,
+          -0.3869072198867798,
+          -1.1369072198867798
+        ],
+        [
+          -17.750001907348633,
+          -1.4305104514278355e-06,
+          -15.750000953674316
+        ],
+        [
+          -18.875,
+          -8.344646857949556e-07,
+          -15.250000953674316
+        ],
+        [
+          -19.375,
+          -9.536738616588991e-07,
+          -17.875
+        ],
+        [
+          -15.125042915344238,
+          -14.000042915344238,
+          -4.327203714638017e-05
+        ],
+        [
+          -14.000072479248047,
+          -12.875072479248047,
+          -7.271502545336261e-05
+        ],
+        [
+          -12.378029823303223,
+          -5.878029823303223,
+          -0.0030296400655061007
+        ],
+        [
+          -7.033323527139146e-06,
+          -13.875006675720215,
+          -19.00000762939453
+        ],
+        [
+          -7.390948667307384e-06,
+          -14.125007629394531,
+          -19.00000762939453
+        ],
+        [
+          -0.0004953111056238413,
+          -7.625495433807373,
+          -16.75049591064453
+        ],
+        [
+          -15.125001907348633,
+          -2.145764938177308e-06,
+          -16.625001907348633
+        ],
+        [
+          -16.375001907348633,
+          -1.1920922133867862e-06,
+          -16.375001907348633
+        ],
+        [
+          -16.125001907348633,
+          -1.5497195136049413e-06,
+          -19.750001907348633
+        ],
+        [
+          -17.875001907348633,
+          -2.264974000354414e-06,
+          -17.125001907348633
+        ],
+        [
+          -18.250001907348633,
+          -1.0728830375228426e-06,
+          -16.625001907348633
+        ],
+        [
+          -18.625001907348633,
+          -1.6689286894688848e-06,
+          -19.500001907348633
+        ],
+        [
+          -14.875065803527832,
+          -13.625065803527832,
+          -6.615896563744172e-05
+        ],
+        [
+          -14.750051498413086,
+          -13.000051498413086,
+          -5.1973900554003194e-05
+        ],
+        [
+          -13.50293254852295,
+          -5.877932071685791,
+          -0.002932298230007291
+        ],
+        [
+          -4.887569048150908e-06,
+          -15.250004768371582,
+          -20.7500057220459
+        ],
+        [
+          -5.483612312673358e-06,
+          -15.125005722045898,
+          -19.1250057220459
+        ],
+        [
+          -2.13382354559144e-05,
+          -11.125020980834961,
+          -19.00002098083496
+        ],
+        [
+          -10.89172077178955,
+          -12.39172077178955,
+          -0.016721097752451897
+        ],
+        [
+          -10.377127647399902,
+          -11.252127647399902,
+          -0.0021271714940667152
+        ],
+        [
+          -9.530899047851562,
+          -4.9058990478515625,
+          -0.030899154022336006
+        ],
+        [
+          -10.037254333496094,
+          -11.787254333496094,
+          -0.03725442662835121
+        ],
+        [
+          -9.25763988494873,
+          -11.63263988494873,
+          -0.00764006981626153
+        ],
+        [
+          -9.26221752166748,
+          -5.262217998504639,
+          -0.13721787929534912
+        ],
+        [
+          -0.7196692824363708,
+          -9.469669342041016,
+          -1.4696693420410156
+        ],
+        [
+          -0.10473133623600006,
+          -9.479731559753418,
+          -2.854731321334839
+        ],
+        [
+          -4.210057735443115,
+          -7.710057735443115,
+          -0.08505773544311523
+        ],
+        [
+          -9.286307334899902,
+          -13.411307334899902,
+          -0.16130706667900085
+        ],
+        [
+          -7.674468040466309,
+          -12.049468040466309,
+          -0.0494680181145668
+        ],
+        [
+          -10.149374008178711,
+          -7.149374008178711,
+          -0.024374105036258698
+        ],
+        [
+          -9.67430305480957,
+          -12.92430305480957,
+          -3.049302816390991
+        ],
+        [
+          -7.889084339141846,
+          -10.264084815979004,
+          -1.1390843391418457
+        ],
+        [
+          -9.338974952697754,
+          -4.463974952697754,
+          -0.838975191116333
+        ],
+        [
+          -10.762791633605957,
+          -14.637791633605957,
+          -0.012792076915502548
+        ],
+        [
+          -7.761695861816406,
+          -12.636695861816406,
+          -0.011696098372340202
+        ],
+        [
+          -11.003939628601074,
+          -8.628939628601074,
+          -0.003939844202250242
+        ],
+        [
+          -8.66274642944336,
+          -11.28774642944336,
+          -1.787746548652649
+        ],
+        [
+          -5.51973819732666,
+          -8.26973819732666,
+          -1.144737958908081
+        ],
+        [
+          -6.181576728820801,
+          -4.056576728820801,
+          -1.9315767288208008
+        ],
+        [
+          -9.123796463012695,
+          -9.623796463012695,
+          -1.498795986175537
+        ],
+        [
+          -6.489012718200684,
+          -7.114012718200684,
+          -0.6140127778053284
+        ],
+        [
+          -7.175908088684082,
+          -2.175908327102661,
+          -1.5509083271026611
+        ],
+        [
+          -9.229247093200684,
+          -10.604247093200684,
+          -1.2292470932006836
+        ],
+        [
+          -6.399240016937256,
+          -8.149239540100098,
+          -0.5242399573326111
+        ],
+        [
+          -7.156187534332275,
+          -3.0311875343322754,
+          -1.531187653541565
+        ],
+        [
+          -10.181354522705078,
+          -13.556354522705078,
+          -0.056354161351919174
+        ],
+        [
+          -7.544090270996094,
+          -11.294090270996094,
+          -0.04409042000770569
+        ],
+        [
+          -10.398449897766113,
+          -6.3984503746032715,
+          -0.14845028519630432
+        ],
+        [
+          -12.138449668884277,
+          -8.638449668884277,
+          -0.013449417427182198
+        ],
+        [
+          -11.755956649780273,
+          -8.505956649780273,
+          -0.0059571098536252975
+        ],
+        [
+          -11.72549819946289,
+          -2.8504981994628906,
+          -0.1004982516169548
+        ],
+        [
+          -12.385442733764648,
+          -9.385442733764648,
+          -0.01044308952987194
+        ],
+        [
+          -11.383134841918945,
+          -8.008134841918945,
+          -0.008134804666042328
+        ],
+        [
+          -11.324620246887207,
+          -1.949620008468628,
+          -0.3246200382709503
+        ],
+        [
+          -2.057859420776367,
+          -6.182859420776367,
+          -0.3078593611717224
+        ],
+        [
+          -1.253549575805664,
+          -6.378549575805664,
+          -0.6285495162010193
+        ],
+        [
+          -3.7946341037750244,
+          -1.0446341037750244,
+          -1.0446341037750244
+        ],
+        [
+          -2.6993050575256348,
+          -6.074305057525635,
+          -0.19930504262447357
+        ],
+        [
+          -2.3341734409332275,
+          -6.459173202514648,
+          -0.3341733515262604
+        ],
+        [
+          -4.1004533767700195,
+          -0.8504535555839539,
+          -1.3504536151885986
+        ],
+        [
+          -4.5284953117370605,
+          -7.0284953117370605,
+          -0.02849527820944786
+        ],
+        [
+          -3.57204532623291,
+          -6.82204532623291,
+          -0.0720452144742012
+        ],
+        [
+          -4.878818035125732,
+          -0.5038179755210876,
+          -1.2538180351257324
+        ],
+        [
+          -12.505487442016602,
+          -16.8804874420166,
+          -0.005487853195518255
+        ],
+        [
+          -10.62801742553711,
+          -15.12801742553711,
+          -0.003017755225300789
+        ],
+        [
+          -13.377164840698242,
+          -11.127164840698242,
+          -0.0021649987902492285
+        ],
+        [
+          -7.886713027954102,
+          -14.886713027954102,
+          -0.011713064275681973
+        ],
+        [
+          -5.643083572387695,
+          -13.143083572387695,
+          -0.018083466216921806
+        ],
+        [
+          -10.127815246582031,
+          -9.502815246582031,
+          -0.0028153329622000456
+        ],
+        [
+          -15.377039909362793,
+          -14.127039909362793,
+          -0.0020400919020175934
+        ],
+        [
+          -14.625365257263184,
+          -12.500365257263184,
+          -0.00036566724884323776
+        ],
+        [
+          -14.129302024841309,
+          -5.87930154800415,
+          -0.0043015810661017895
+        ]
+      ]
+    },
+    "zero": {
+      "system": "You are a helpful assistant.",
+      "settings": {
+        "chat_mode": "template default",
+        "adapter_sha256": "be2b2dbef01623542dc7ed41aac30f3413eb350db1656a535cf544c7b4e8d004",
+        "zero_update": true,
+        "engine": "Transformers 5.27.1",
+        "torch": "2.16.0+cpu",
+        "device": "CPU bfloat16",
+        "batch": 24,
+        "threads": 8,
+        "greedy": true,
+        "max_new_tokens": 12
+      },
+      "replies": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "To evaluate the claim, we calculate the repair rates for both",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The fact states that a team of ",
+        "UNKNOWN\n\nExplanation: The fact states that a team of ",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The shop started with 20 cups",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The fact states that \"a proposal needs",
+        "UNKNOWN\n\nExplanation: The fact states that \"at least ",
+        "UNKNOWN",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: From the facts:\n- Ira finished",
+        "UNKNOWN\n\nExplanation: From the facts:\n- Ira finished",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "UNKNOWN\n\nExplanation: The facts state that 12 chose",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The facts state that 12 chose",
+        "UNKNOWN\n\nExplanation: The facts state that 12 chose",
+        "UNKNOWN\n\nExplanation: The facts state that 12 chose",
+        "UNKNOWN\n\nExplanation: The facts state there are either 8",
+        "UNKNOWN\n\nExplanation: The facts state there are either 8",
+        "UNKNOWN\n\nExplanation: The facts state there are either 8",
+        "UNKNOWN\n\nExplanation: The facts state there are either 9",
+        "UNKNOWN\n\nExplanation: The facts state there are either 9",
+        "UNKNOWN\n\nExplanation: The facts state there are either 9",
+        "UNKNOWN\n\nExplanation: The facts state there are either 2",
+        "UNKNOWN\n\nExplanation: The facts state there are either 2",
+        "UNKNOWN\n\nExplanation: The facts state there are either 2",
+        "The tiles read: G A G A C C from left",
+        "UNKNOWN\n\nExplanation: The tiles read \"G A G A",
+        "The tiles read: G A G A C C from left",
+        "The tiles read: G A G A C C from left",
+        "UNKNOWN\n\nExplanation: The tiles read \"G A G A",
+        "The tiles read: G A G A C C from left",
+        "UNKNOWN\n\nExplanation: The tiles read \"G A G A",
+        "UNKNOWN\n\nExplanation: The tiles read \"G A G A",
+        "The tiles read: G A G A C C from left",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation:  \nThe facts state that the M-W",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation:  \nWe are told that the M-W",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN\n\nExplanation: The claim is \"Cal is a parent",
+        "UNKNOWN\n\nExplanation: The claim is \"Cal is a parent",
+        "UNKNOWN\n\nExplanation: The claim is \"Cal is a parent",
+        "UNKNOWN\n\nExplanation: The claim is \"Cal is a parent",
+        "UNKNOWN\n\nExplanation: The claim is \"Cal is a parent",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The facts tell us that Cal's children",
+        "UNKNOWN\n\nExplanation: The claim is \"Cal is a parent",
+        "UNKNOWN\n\nExplanation: The facts state that Cal's children are",
+        "UNKNOWN\n\nExplanation: The three scores are 33,",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The claim states that the middle score after",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The three scores are 33,",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The fact states that the alarm sounds *",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The claim states that the rental costs exactly",
+        "UNKNOWN\n\nExplanation: The claim states that the rental costs exactly",
+        "UNKNOWN\n\nExplanation: The claim states that the rental costs exactly",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "UNKNOWN\n\nExplanation: The facts state there are either 3",
+        "UNKNOWN\n\nExplanation: The facts state there are either 3",
+        "UNKNOWN\n\nExplanation: The facts state there are either 3",
+        "UNKNOWN\n\nExplanation: The facts state there are either 4",
+        "UNKNOWN\n\nExplanation: The facts state there are either 4",
+        "UNKNOWN\n\nExplanation: The facts state there are either 4",
+        "UNKNOWN\n\nExplanation: The facts state there are either 5",
+        "UNKNOWN\n\nExplanation: The facts state there are either 5",
+        "UNKNOWN\n\nExplanation: The facts state there are either 5",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN\n\nExplanation: The facts state that the tiles read \"",
+        "We are given:\n\n- The perimeter of a rectangular garden is",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation:  \nWe are told that the G-U",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation:  \nThe G-U bell rings *if",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN\n\nExplanation: The facts state that Oli's only",
+        "UNKNOWN\n\nExplanation: The claim is \"Oli is a",
+        "UNKNOWN\n\nExplanation: The facts state that Oli's only",
+        "UNKNOWN\n\nExplanation: The claim is \"Oli is a",
+        "UNKNOWN\n\nExplanation: The claim is \"Oli is a",
+        "UNKNOWN\n\nExplanation: The facts state that Oli's only",
+        "UNKNOWN\n\nExplanation: The facts state that Oli's children",
+        "UNKNOWN\n\nExplanation: The claim is \"Oli is a",
+        "UNKNOWN\n\nExplanation: The facts state that Oli's children",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are "
+      ],
+      "logp": [
+        [
+          -2.9802276912960224e-06,
+          -15.12500286102295,
+          -21.500003814697266
+        ],
+        [
+          -3.4570634852570947e-06,
+          -14.375003814697266,
+          -19.125003814697266
+        ],
+        [
+          -0.07889657467603683,
+          -2.5788965225219727,
+          -18.07889747619629
+        ],
+        [
+          -7.813953399658203,
+          -0.3139534592628479,
+          -1.3139533996582031
+        ],
+        [
+          -9.068330764770508,
+          -0.6933305263519287,
+          -0.6933305263519287
+        ],
+        [
+          -15.375028610229492,
+          -2.8371408916427754e-05,
+          -10.750028610229492
+        ],
+        [
+          -14.125049591064453,
+          -17.750049591064453,
+          -5.006664650863968e-05
+        ],
+        [
+          -13.375035285949707,
+          -16.875036239624023,
+          -3.540453326422721e-05
+        ],
+        [
+          -16.500045776367188,
+          -14.125045776367188,
+          -4.541770613286644e-05
+        ],
+        [
+          -0.16038252413272858,
+          -11.660382270812988,
+          -16.410383224487305
+        ],
+        [
+          -0.02329273335635662,
+          -11.023292541503906,
+          -12.898292541503906
+        ],
+        [
+          -3.050619602203369,
+          -2.175619602203369,
+          -13.425619125366211
+        ],
+        [
+          -19.562515258789062,
+          -18.750015258789062,
+          -1.5139465176616795e-05
+        ],
+        [
+          -19.625011444091797,
+          -18.375011444091797,
+          -1.07287787614041e-05
+        ],
+        [
+          -18.625015258789062,
+          -15.125016212463379,
+          -1.597391747054644e-05
+        ],
+        [
+          -8.296326637268066,
+          -2.0463271141052246,
+          -0.42132699489593506
+        ],
+        [
+          -9.331596374511719,
+          -2.581596612930298,
+          -0.08159661293029785
+        ],
+        [
+          -10.788182258605957,
+          -0.038181982934474945,
+          -5.413181781768799
+        ],
+        [
+          -2.3841830625315197e-06,
+          -14.125001907348633,
+          -16.500001907348633
+        ],
+        [
+          -2.622600959512056e-06,
+          -14.00000286102295,
+          -16.125001907348633
+        ],
+        [
+          -0.0036221628542989492,
+          -5.628622055053711,
+          -12.003622055053711
+        ],
+        [
+          -17.87501335144043,
+          -1.3828182090946939e-05,
+          -11.37501335144043
+        ],
+        [
+          -17.625045776367188,
+          -4.649054244509898e-05,
+          -10.000046730041504
+        ],
+        [
+          -17.750001907348633,
+          -1.4305104514278355e-06,
+          -16.750001907348633
+        ],
+        [
+          -14.125070571899414,
+          -12.375070571899414,
+          -7.10462118149735e-05
+        ],
+        [
+          -14.125049591064453,
+          -13.250049591064453,
+          -5.006664650863968e-05
+        ],
+        [
+          -13.773494720458984,
+          -3.7734951972961426,
+          -0.023495128378272057
+        ],
+        [
+          -1.311301275563892e-06,
+          -15.750000953674316,
+          -15.625000953674316
+        ],
+        [
+          -4.887569048150908e-06,
+          -15.250004768371582,
+          -12.500004768371582
+        ],
+        [
+          -0.043119918555021286,
+          -9.418120384216309,
+          -3.1681199073791504
+        ],
+        [
+          -9.536738616588991e-07,
+          -16.75,
+          -20.5
+        ],
+        [
+          -9.536738616588991e-07,
+          -16.25,
+          -19.25
+        ],
+        [
+          -2.1815061700181104e-05,
+          -12.750021934509277,
+          -11.000021934509277
+        ],
+        [
+          -18.00002098083496,
+          -2.0861407392658293e-05,
+          -10.875020980834961
+        ],
+        [
+          -18.750045776367188,
+          -4.637133679352701e-05,
+          -10.000046730041504
+        ],
+        [
+          -19.000001907348633,
+          -1.5497195136049413e-06,
+          -14.500001907348633
+        ],
+        [
+          -0.00034254882484674454,
+          -10.87534236907959,
+          -19.187843322753906
+        ],
+        [
+          -3.6954195820726454e-05,
+          -10.75003719329834,
+          -16.125036239624023
+        ],
+        [
+          -5.2555365562438965,
+          -0.005536697804927826,
+          -15.630537033081055
+        ],
+        [
+          -16.87506103515625,
+          -15.875061988830566,
+          -6.16293036728166e-05
+        ],
+        [
+          -15.375039100646973,
+          -15.250039100646973,
+          -3.9219088648678735e-05
+        ],
+        [
+          -14.627645492553711,
+          -6.002645492553711,
+          -0.0026454473845660686
+        ],
+        [
+          -0.00021562635083682835,
+          -11.500215530395508,
+          -19.500215530395508
+        ],
+        [
+          -2.6464111215318553e-05,
+          -11.37502670288086,
+          -17.50002670288086
+        ],
+        [
+          -4.7591872215271,
+          -0.009187091141939163,
+          -15.259186744689941
+        ],
+        [
+          -0.038748886436223984,
+          -3.6637489795684814,
+          -4.413748741149902
+        ],
+        [
+          -0.4562227725982666,
+          -2.7062227725982666,
+          -1.2062227725982666
+        ],
+        [
+          -13.875027656555176,
+          -2.777537883957848e-05,
+          -10.875027656555176
+        ],
+        [
+          -2.5796587467193604,
+          -9.204658508300781,
+          -0.0796586349606514
+        ],
+        [
+          -3.8957724571228027,
+          -10.145772933959961,
+          -0.020772524178028107
+        ],
+        [
+          -10.25502872467041,
+          -1.5050287246704102,
+          -0.25502875447273254
+        ],
+        [
+          -12.410262107849121,
+          -0.16026198863983154,
+          -1.9102619886398315
+        ],
+        [
+          -11.751971244812012,
+          -0.25197121500968933,
+          -1.5019712448120117
+        ],
+        [
+          -17.00004005432129,
+          -3.9219088648678735e-05,
+          -10.250039100646973
+        ],
+        [
+          -8.875269889831543,
+          -14.875269889831543,
+          -0.0002694958820939064
+        ],
+        [
+          -9.125195503234863,
+          -14.750195503234863,
+          -0.0001954841281985864
+        ],
+        [
+          -13.25008487701416,
+          -11.87508487701416,
+          -8.475421054754406e-05
+        ],
+        [
+          -7.53511905670166,
+          -1.4101192951202393,
+          -0.28511926531791687
+        ],
+        [
+          -7.930843830108643,
+          -1.8058435916900635,
+          -0.18084360659122467
+        ],
+        [
+          -12.504231452941895,
+          -0.004231191240251064,
+          -5.504230976104736
+        ],
+        [
+          -3.933898824470816e-06,
+          -14.625003814697266,
+          -14.500003814697266
+        ],
+        [
+          -5.483612312673358e-06,
+          -14.250005722045898,
+          -13.000005722045898
+        ],
+        [
+          -0.11333826929330826,
+          -8.363338470458984,
+          -2.2383382320404053
+        ],
+        [
+          -0.027099579572677612,
+          -10.277099609375,
+          -3.652099609375
+        ],
+        [
+          -0.009807142429053783,
+          -10.884807586669922,
+          -4.634807109832764
+        ],
+        [
+          -5.760003089904785,
+          -5.260003089904785,
+          -0.010003315284848213
+        ],
+        [
+          -15.125442504882812,
+          -0.00044228785554878414,
+          -7.7504425048828125
+        ],
+        [
+          -13.129085540771484,
+          -0.004085409455001354,
+          -5.504085540771484
+        ],
+        [
+          -14.875097274780273,
+          -9.691245941212401e-05,
+          -9.375097274780273
+        ],
+        [
+          -7.875490188598633,
+          -14.625490188598633,
+          -0.000490068516228348
+        ],
+        [
+          -6.2519941329956055,
+          -14.001994132995605,
+          -0.001994050806388259
+        ],
+        [
+          -15.125049591064453,
+          -14.500049591064453,
+          -4.994744449504651e-05
+        ],
+        [
+          -16.250282287597656,
+          -18.250282287597656,
+          -0.0002829628065228462
+        ],
+        [
+          -13.625097274780273,
+          -16.875097274780273,
+          -9.715084888739511e-05
+        ],
+        [
+          -14.625503540039062,
+          -9.500503540039062,
+          -0.0005034133209846914
+        ],
+        [
+          -15.62571907043457,
+          -17.37571907043457,
+          -0.0007191693875938654
+        ],
+        [
+          -12.875184059143066,
+          -16.37518310546875,
+          -0.00018368464952800423
+        ],
+        [
+          -13.751307487487793,
+          -7.751307487487793,
+          -0.0013077049516141415
+        ],
+        [
+          -12.751543998718262,
+          -15.626543998718262,
+          -0.0015438791597262025
+        ],
+        [
+          -10.00031566619873,
+          -14.50031566619873,
+          -0.0003152588615193963
+        ],
+        [
+          -11.877730369567871,
+          -7.127729892730713,
+          -0.0027299777138978243
+        ],
+        [
+          -5.830673694610596,
+          -11.830674171447754,
+          -1.7056739330291748
+        ],
+        [
+          -4.611311912536621,
+          -10.611311912536621,
+          -0.23631177842617035
+        ],
+        [
+          -9.649110794067383,
+          -3.024110794067383,
+          -1.2741107940673828
+        ],
+        [
+          -9.752915382385254,
+          -12.502915382385254,
+          -1.5029149055480957
+        ],
+        [
+          -7.680909633636475,
+          -11.180909156799316,
+          -0.18090955913066864
+        ],
+        [
+          -10.689203262329102,
+          -2.8142030239105225,
+          -2.1892030239105225
+        ],
+        [
+          -5.829969882965088,
+          -10.82996940612793,
+          -0.5799697041511536
+        ],
+        [
+          -4.761102199554443,
+          -9.886102676391602,
+          -0.1361023485660553
+        ],
+        [
+          -9.480751037597656,
+          -2.1057512760162354,
+          -1.730751395225525
+        ],
+        [
+          -10.21707534790039,
+          -11.71707534790039,
+          -2.3420755863189697
+        ],
+        [
+          -8.4434232711792,
+          -11.1934232711792,
+          -0.06842312961816788
+        ],
+        [
+          -9.828085899353027,
+          -3.5780863761901855,
+          -0.3280862867832184
+        ],
+        [
+          -9.410168647766113,
+          -11.910168647766113,
+          -2.1601686477661133
+        ],
+        [
+          -7.017176151275635,
+          -10.642176628112793,
+          -0.14217625558376312
+        ],
+        [
+          -9.503591537475586,
+          -4.003591537475586,
+          -0.3785915970802307
+        ],
+        [
+          -11.008234024047852,
+          -11.883234024047852,
+          -3.1332345008850098
+        ],
+        [
+          -8.425118446350098,
+          -10.675118446350098,
+          -0.050118591636419296
+        ],
+        [
+          -9.461196899414062,
+          -2.2111966609954834,
+          -0.4611966013908386
+        ],
+        [
+          -10.00092887878418,
+          -15.37592887878418,
+          -0.0009286858257837594
+        ],
+        [
+          -6.127513408660889,
+          -13.627513885498047,
+          -0.0025134659372270107
+        ],
+        [
+          -13.380064964294434,
+          -6.505065441131592,
+          -0.005065346136689186
+        ],
+        [
+          -10.51089096069336,
+          -11.26089096069336,
+          -0.010890806093811989
+        ],
+        [
+          -8.376259803771973,
+          -10.876259803771973,
+          -0.001259844284504652
+        ],
+        [
+          -12.8252534866333,
+          -2.825253486633301,
+          -0.07525349408388138
+        ],
+        [
+          -12.25217056274414,
+          -13.12717056274414,
+          -0.0021707084961235523
+        ],
+        [
+          -9.750396728515625,
+          -12.000396728515625,
+          -0.0003970073303207755
+        ],
+        [
+          -13.145737648010254,
+          -4.145737648010254,
+          -0.020737729966640472
+        ],
+        [
+          -6.0053324699401855,
+          -10.005332946777344,
+          -0.005332531873136759
+        ],
+        [
+          -3.41054368019104,
+          -9.410543441772461,
+          -0.03554365411400795
+        ],
+        [
+          -6.98976469039917,
+          -1.2397644519805908,
+          -0.3647645115852356
+        ],
+        [
+          -11.001084327697754,
+          -10.501084327697754,
+          -0.0010843356139957905
+        ],
+        [
+          -8.000944137573242,
+          -9.375944137573242,
+          -0.0009445258183404803
+        ],
+        [
+          -9.449110984802246,
+          -0.6991110444068909,
+          -0.6991110444068909
+        ],
+        [
+          -12.625188827514648,
+          -12.375188827514648,
+          -0.00018880968855228275
+        ],
+        [
+          -9.8751859664917,
+          -11.6251859664917,
+          -0.0001858300092862919
+        ],
+        [
+          -9.889422416687012,
+          -1.13942289352417,
+          -0.38942283391952515
+        ],
+        [
+          -17.62571144104004,
+          -15.375712394714355,
+          -0.0007123793475329876
+        ],
+        [
+          -17.750064849853516,
+          -16.125064849853516,
+          -6.568216485902667e-05
+        ],
+        [
+          -15.262552261352539,
+          -4.512552261352539,
+          -0.012552423402667046
+        ],
+        [
+          -16.37676429748535,
+          -16.12676429748535,
+          -0.0017638138961046934
+        ],
+        [
+          -16.12515640258789,
+          -15.875157356262207,
+          -0.00015722469834145159
+        ],
+        [
+          -14.87938117980957,
+          -5.75438117980957,
+          -0.00438098656013608
+        ],
+        [
+          -17.000835418701172,
+          -18.375835418701172,
+          -0.0008353081648238003
+        ],
+        [
+          -16.875076293945312,
+          -18.125076293945312,
+          -7.64102369430475e-05
+        ],
+        [
+          -16.750402450561523,
+          -10.375402450561523,
+          -0.00040236959466710687
+        ],
+        [
+          -1.6689160474925302e-05,
+          -11.500016212463379,
+          -13.375016212463379
+        ],
+        [
+          -5.23315102327615e-05,
+          -10.875052452087402,
+          -10.625052452087402
+        ],
+        [
+          -0.8284481167793274,
+          -0.5784481167793274,
+          -8.578448295593262
+        ],
+        [
+          -14.63023853302002,
+          -0.005238615907728672,
+          -5.2552385330200195
+        ],
+        [
+          -16.00055503845215,
+          -0.0005546461907215416,
+          -7.50055456161499
+        ],
+        [
+          -16.750001907348633,
+          -2.861018856492592e-06,
+          -14.50000286102295
+        ],
+        [
+          -15.750061988830566,
+          -12.250061988830566,
+          -6.174850568640977e-05
+        ],
+        [
+          -16.375038146972656,
+          -13.500039100646973,
+          -3.909988299710676e-05
+        ],
+        [
+          -13.201571464538574,
+          -1.7015712261199951,
+          -0.20157121121883392
+        ],
+        [
+          -3.6515235900878906,
+          -12.27652359008789,
+          -0.02652347832918167
+        ],
+        [
+          -3.40878963470459,
+          -12.15878963470459,
+          -0.033789727836847305
+        ],
+        [
+          -12.37514877319336,
+          -12.25014877319336,
+          -0.00014923889830242842
+        ],
+        [
+          -6.751384735107422,
+          -9.251384735107422,
+          -0.0013848486123606563
+        ],
+        [
+          -4.264354705810547,
+          -9.139354705810547,
+          -0.014354892075061798
+        ],
+        [
+          -11.383645057678223,
+          -4.883645534515381,
+          -0.008645367808640003
+        ],
+        [
+          -2.264974000354414e-06,
+          -16.125001907348633,
+          -19.875001907348633
+        ],
+        [
+          -1.7881377516459906e-06,
+          -16.125001907348633,
+          -19.500001907348633
+        ],
+        [
+          -0.0001370812824461609,
+          -10.625137329101562,
+          -14.000137329101562
+        ],
+        [
+          -4.029192859889008e-05,
+          -11.500040054321289,
+          -20.56254005432129
+        ],
+        [
+          -4.708655978902243e-05,
+          -10.250046730041504,
+          -17.12504768371582
+        ],
+        [
+          -6.252048015594482,
+          -0.002047943649813533,
+          -15.752047538757324
+        ],
+        [
+          -7.962863310240209e-05,
+          -10.625079154968262,
+          -19.125080108642578
+        ],
+        [
+          -8.689979586051777e-05,
+          -9.500086784362793,
+          -16.12508773803711
+        ],
+        [
+          -7.6256585121154785,
+          -0.0006582954083569348,
+          -15.25065803527832
+        ],
+        [
+          -13.500116348266602,
+          -12.375116348266602,
+          -0.00011657988943625242
+        ],
+        [
+          -14.250044822692871,
+          -13.125044822692871,
+          -4.482168878894299e-05
+        ],
+        [
+          -11.313565254211426,
+          -1.3135650157928467,
+          -0.3135649561882019
+        ],
+        [
+          -8.344646857949556e-07,
+          -16.5,
+          -20.5
+        ],
+        [
+          -7.152555099310121e-07,
+          -16.5,
+          -19.5
+        ],
+        [
+          -2.50339189733495e-06,
+          -14.00000286102295,
+          -14.75000286102295
+        ],
+        [
+          -16.578922271728516,
+          -2.5789222717285156,
+          -0.07892235368490219
+        ],
+        [
+          -15.876951217651367,
+          -1.5019514560699463,
+          -0.2519514560699463
+        ],
+        [
+          -16.326427459716797,
+          -0.20142658054828644,
+          -1.70142662525177
+        ],
+        [
+          -19.5,
+          -8.344646857949556e-07,
+          -18.125
+        ],
+        [
+          -19.75,
+          -5.960462772236497e-07,
+          -16.75
+        ],
+        [
+          -20.0,
+          -7.152555099310121e-07,
+          -18.875
+        ],
+        [
+          -17.000045776367188,
+          -15.125044822692871,
+          -4.51792984677013e-05
+        ],
+        [
+          -16.750030517578125,
+          -14.250031471252441,
+          -3.135155202471651e-05
+        ],
+        [
+          -14.509848594665527,
+          -4.634848117828369,
+          -0.009848221205174923
+        ],
+        [
+          -3.576272320060525e-06,
+          -13.250003814697266,
+          -16.250003814697266
+        ],
+        [
+          -3.2186455882765586e-06,
+          -13.25000286102295,
+          -15.37500286102295
+        ],
+        [
+          -0.2519340515136719,
+          -1.5019340515136719,
+          -13.126934051513672
+        ],
+        [
+          -16.000003814697266,
+          -3.933898824470816e-06,
+          -13.375003814697266
+        ],
+        [
+          -17.500001907348633,
+          -2.0265558760002023e-06,
+          -13.750001907348633
+        ],
+        [
+          -17.500001907348633,
+          -1.6689286894688848e-06,
+          -18.000001907348633
+        ],
+        [
+          -18.375001907348633,
+          -2.3841830625315197e-06,
+          -15.250001907348633
+        ],
+        [
+          -18.125001907348633,
+          -1.6689286894688848e-06,
+          -14.000001907348633
+        ],
+        [
+          -19.000001907348633,
+          -2.145764938177308e-06,
+          -18.375001907348633
+        ],
+        [
+          -17.750041961669922,
+          -18.250041961669922,
+          -4.1483970562694594e-05
+        ],
+        [
+          -16.750032424926758,
+          -16.875032424926758,
+          -3.182837463100441e-05
+        ],
+        [
+          -15.375186920166016,
+          -9.125186920166016,
+          -0.00018654513405635953
+        ],
+        [
+          -2.264974000354414e-06,
+          -15.250001907348633,
+          -19.375001907348633
+        ],
+        [
+          -1.9073468138230965e-06,
+          -14.750001907348633,
+          -16.375001907348633
+        ],
+        [
+          -0.001328181941062212,
+          -6.626327991485596,
+          -16.751327514648438
+        ],
+        [
+          -14.126543045043945,
+          -15.376543045043945,
+          -0.0015428080223500729
+        ],
+        [
+          -13.250133514404297,
+          -15.000133514404297,
+          -0.00013314791431184858
+        ],
+        [
+          -12.63287353515625,
+          -5.00787353515625,
+          -0.007873333990573883
+        ],
+        [
+          -12.75355339050293,
+          -15.00355339050293,
+          -0.003553862916305661
+        ],
+        [
+          -10.375520706176758,
+          -13.875520706176758,
+          -0.0005203323671594262
+        ],
+        [
+          -12.13270378112793,
+          -5.3827033042907715,
+          -0.007703477516770363
+        ],
+        [
+          -5.01613187789917,
+          -12.641132354736328,
+          -0.016131946817040443
+        ],
+        [
+          -1.7028192281723022,
+          -10.952818870544434,
+          -0.20281921327114105
+        ],
+        [
+          -11.502570152282715,
+          -8.752570152282715,
+          -0.0025699466932564974
+        ],
+        [
+          -9.759136199951172,
+          -14.509136199951172,
+          -0.00913582555949688
+        ],
+        [
+          -7.876291751861572,
+          -13.501291275024414,
+          -0.001291751628741622
+        ],
+        [
+          -11.914386749267578,
+          -4.164386749267578,
+          -0.039386868476867676
+        ],
+        [
+          -11.411581993103027,
+          -12.161581993103027,
+          -0.1615818589925766
+        ],
+        [
+          -11.256224632263184,
+          -12.256224632263184,
+          -0.006225005257874727
+        ],
+        [
+          -11.840630531311035,
+          -2.215630054473877,
+          -0.5906301140785217
+        ],
+        [
+          -11.001022338867188,
+          -15.626022338867188,
+          -0.001022531185299158
+        ],
+        [
+          -8.12552261352539,
+          -14.12552261352539,
+          -0.000522357877343893
+        ],
+        [
+          -13.252695083618164,
+          -6.377694606781006,
+          -0.0026946684811264277
+        ],
+        [
+          -9.349092483520508,
+          -11.849092483520508,
+          -0.9740923643112183
+        ],
+        [
+          -7.71054744720459,
+          -11.33554744720459,
+          -0.08554768562316895
+        ],
+        [
+          -9.435626029968262,
+          -4.31062650680542,
+          -0.18562637269496918
+        ],
+        [
+          -10.350887298583984,
+          -11.475887298583984,
+          -0.6008874177932739
+        ],
+        [
+          -9.04198169708252,
+          -11.04198169708252,
+          -0.041981715708971024
+        ],
+        [
+          -9.883251190185547,
+          -2.758251190185547,
+          -0.2582511305809021
+        ],
+        [
+          -10.500178337097168,
+          -12.000178337097168,
+          -0.7501782178878784
+        ],
+        [
+          -8.798188209533691,
+          -11.423188209533691,
+          -0.048187874257564545
+        ],
+        [
+          -9.808586120605469,
+          -3.433586359024048,
+          -0.18358629941940308
+        ],
+        [
+          -9.133423805236816,
+          -14.383423805236816,
+          -0.008423986844718456
+        ],
+        [
+          -4.3905744552612305,
+          -11.89057445526123,
+          -0.015574256889522076
+        ],
+        [
+          -12.391345977783203,
+          -6.391345500946045,
+          -0.01634553074836731
+        ],
+        [
+          -11.753985404968262,
+          -12.378985404968262,
+          -0.0039856769144535065
+        ],
+        [
+          -9.000657081604004,
+          -11.625657081604004,
+          -0.0006566275842487812
+        ],
+        [
+          -12.661293029785156,
+          -3.536292552947998,
+          -0.036292556673288345
+        ],
+        [
+          -12.752402305603027,
+          -13.002402305603027,
+          -0.002401922130957246
+        ],
+        [
+          -10.00037670135498,
+          -12.00037670135498,
+          -0.00037651124875992537
+        ],
+        [
+          -12.576706886291504,
+          -2.826707124710083,
+          -0.07670706510543823
+        ],
+        [
+          -6.253789901733398,
+          -10.253789901733398,
+          -0.003789744805544615
+        ],
+        [
+          -3.531355142593384,
+          -9.406354904174805,
+          -0.03135513886809349
+        ],
+        [
+          -7.308541297912598,
+          -1.9335412979125977,
+          -0.18354125320911407
+        ],
+        [
+          -7.002799987792969,
+          -10.377799987792969,
+          -0.0027997603174299
+        ],
+        [
+          -4.883414268493652,
+          -10.133414268493652,
+          -0.008414057083427906
+        ],
+        [
+          -7.64943265914917,
+          -2.024432897567749,
+          -0.14943285286426544
+        ],
+        [
+          -10.375287055969238,
+          -12.000287055969238,
+          -0.00028713393840007484
+        ],
+        [
+          -7.6257500648498535,
+          -11.250749588012695,
+          -0.0007500219508074224
+        ],
+        [
+          -8.829865455627441,
+          -1.7048652172088623,
+          -0.2048652321100235
+        ],
+        [
+          -13.002814292907715,
+          -17.75281524658203,
+          -0.0028145008254796267
+        ],
+        [
+          -12.50037956237793,
+          -17.00037956237793,
+          -0.0003793711948674172
+        ],
+        [
+          -15.251004219055176,
+          -10.626004219055176,
+          -0.0010038343025371432
+        ],
+        [
+          -9.504548072814941,
+          -16.254547119140625,
+          -0.004547967109829187
+        ],
+        [
+          -10.250529289245605,
+          -16.250530242919922,
+          -0.0005293875001370907
+        ],
+        [
+          -13.750946044921875,
+          -9.750946044921875,
+          -0.0009459549910388887
+        ],
+        [
+          -17.12565803527832,
+          -16.87565803527832,
+          -0.0006587718962691724
+        ],
+        [
+          -16.87507438659668,
+          -16.37507438659668,
+          -7.414542778860778e-05
+        ],
+        [
+          -15.378765106201172,
+          -5.878764629364014,
+          -0.0037646866403520107
+        ]
+      ]
+    },
+    "adapter": {
+      "system": "You are a helpful assistant.",
+      "settings": {
+        "chat_mode": "template default",
+        "adapter_sha256": "be2b2dbef01623542dc7ed41aac30f3413eb350db1656a535cf544c7b4e8d004",
+        "engine": "Transformers 5.27.1",
+        "torch": "2.16.0+cpu",
+        "device": "CPU bfloat16",
+        "batch": 24,
+        "threads": 8,
+        "greedy": true,
+        "max_new_tokens": 12
+      },
+      "replies": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "UNKNOWN\n\nExplanation: The fact states that a motion needs more",
+        "UNKNOWN",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The fact states that a team of ",
+        "UNKNOWN",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "UNKNOWN\n\nExplanation: The facts state that 12 chose",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The facts state there are either 8",
+        "UNKNOWN\n\nExplanation: The facts state there are either 8",
+        "UNKNOWN\n\nExplanation: The facts state there are either 8",
+        "UNKNOWN\n\nExplanation: The facts state there are either 9",
+        "UNKNOWN\n\nExplanation: The facts state there are either 9",
+        "UNKNOWN\n\nExplanation: The facts state there are either 9",
+        "UNKNOWN\n\nExplanation: The facts state there are either 2",
+        "UNKNOWN\n\nExplanation: The facts state there are either 2",
+        "UNKNOWN\n\nExplanation: The facts state there are either 2",
+        "UNKNOWN\n\nExplanation: The tiles read \"G A G A",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The tiles read \"G A G A",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The tiles read \"G A G A",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The facts state that the M-W bell",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The claim is \"Cal is a parent",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The three scores are 33,",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The claim states that the middle score after",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The three scores are 33,",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "UNKNOWN\n\nExplanation: The claim states that the rental costs exactly",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "UNKNOWN\n\nExplanation: The facts state there are either 3",
+        "UNKNOWN\n\nExplanation: The facts state there are either 3",
+        "UNKNOWN\n\nExplanation: The facts state there are either 3",
+        "UNKNOWN\n\nExplanation: The facts state there are either 4",
+        "UNKNOWN\n\nExplanation: The facts state there are either 4",
+        "UNKNOWN\n\nExplanation: The facts state there are either 4",
+        "UNKNOWN\n\nExplanation: The facts state there are either 5",
+        "UNKNOWN\n\nExplanation: The facts state there are either 5",
+        "UNKNOWN\n\nExplanation: The facts state there are either 5",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The tiles read B B X X A",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The perimeter of the rectangular garden is ",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The facts state that the G-U bell",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN\n\nExplanation: The facts state that the three scores are",
+        "UNKNOWN",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN\n\nExplanation: The facts state that three scores are ",
+        "UNKNOWN"
+      ],
+      "logp": [
+        [
+          -1.5497195136049413e-06,
+          -15.250001907348633,
+          -21.750001907348633
+        ],
+        [
+          -1.7881377516459906e-06,
+          -15.125001907348633,
+          -19.375001907348633
+        ],
+        [
+          -0.16022633016109467,
+          -1.9102263450622559,
+          -17.660226821899414
+        ],
+        [
+          -6.5035600662231445,
+          -2.1285600662231445,
+          -0.12856008112430573
+        ],
+        [
+          -9.154932022094727,
+          -3.5299324989318848,
+          -0.029932420700788498
+        ],
+        [
+          -16.00014305114746,
+          -0.0001429217227268964,
+          -8.875143051147461
+        ],
+        [
+          -16.12502098083496,
+          -18.87502098083496,
+          -2.1457441107486375e-05
+        ],
+        [
+          -15.250018119812012,
+          -18.500017166137695,
+          -1.811964830267243e-05
+        ],
+        [
+          -18.50002098083496,
+          -16.00002098083496,
+          -2.062299427052494e-05
+        ],
+        [
+          -0.004652864299714565,
+          -11.754652976989746,
+          -15.379652976989746
+        ],
+        [
+          -0.0005239067832008004,
+          -11.125523567199707,
+          -11.625523567199707
+        ],
+        [
+          -1.746538519859314,
+          -0.37153851985931396,
+          -10.371538162231445
+        ],
+        [
+          -19.62501335144043,
+          -18.62501335144043,
+          -1.3112935448589269e-05
+        ],
+        [
+          -20.062509536743164,
+          -18.875009536743164,
+          -8.821448318485636e-06
+        ],
+        [
+          -19.625011444091797,
+          -16.125011444091797,
+          -1.2278481335670222e-05
+        ],
+        [
+          -10.72581958770752,
+          -2.3508195877075195,
+          -0.10081969946622849
+        ],
+        [
+          -11.913118362426758,
+          -3.2881178855895996,
+          -0.03811795637011528
+        ],
+        [
+          -12.880261421203613,
+          -0.0052617397159338,
+          -5.2552618980407715
+        ],
+        [
+          -1.5497195136049413e-06,
+          -14.500001907348633,
+          -16.750001907348633
+        ],
+        [
+          -1.5497195136049413e-06,
+          -14.625001907348633,
+          -16.750001907348633
+        ],
+        [
+          -0.002207106677815318,
+          -6.127207279205322,
+          -10.877206802368164
+        ],
+        [
+          -18.37501335144043,
+          -1.2516897186287679e-05,
+          -11.375012397766113
+        ],
+        [
+          -17.750110626220703,
+          -0.00010990492592100054,
+          -9.125109672546387
+        ],
+        [
+          -18.375001907348633,
+          -1.1920922133867862e-06,
+          -16.250001907348633
+        ],
+        [
+          -15.000035285949707,
+          -14.000035285949707,
+          -3.4927710657939315e-05
+        ],
+        [
+          -14.875024795532227,
+          -14.750024795532227,
+          -2.47952248173533e-05
+        ],
+        [
+          -15.5009765625,
+          -7.0009765625,
+          -0.0009763241396285594
+        ],
+        [
+          -1.1920922133867862e-06,
+          -15.750000953674316,
+          -15.250000953674316
+        ],
+        [
+          -2.861018856492592e-06,
+          -15.62500286102295,
+          -13.12500286102295
+        ],
+        [
+          -0.02979866974055767,
+          -10.27979850769043,
+          -3.529798746109009
+        ],
+        [
+          -8.344646857949556e-07,
+          -16.625,
+          -20.5
+        ],
+        [
+          -7.152555099310121e-07,
+          -16.5,
+          -19.375
+        ],
+        [
+          -7.390948667307384e-06,
+          -13.250007629394531,
+          -12.250007629394531
+        ],
+        [
+          -18.3750057220459,
+          -5.245195097813848e-06,
+          -12.375004768371582
+        ],
+        [
+          -19.125022888183594,
+          -2.2053474822314456e-05,
+          -10.750021934509277
+        ],
+        [
+          -19.500001907348633,
+          -1.1920922133867862e-06,
+          -15.250000953674316
+        ],
+        [
+          -2.5510462364763953e-05,
+          -11.375025749206543,
+          -18.375024795532227
+        ],
+        [
+          -1.9192511899746023e-05,
+          -11.125019073486328,
+          -15.250019073486328
+        ],
+        [
+          -5.628636360168457,
+          -0.0036361785605549812,
+          -14.378636360168457
+        ],
+        [
+          -17.375022888183594,
+          -16.500022888183594,
+          -2.276871418871451e-05
+        ],
+        [
+          -16.75002098083496,
+          -16.50002098083496,
+          -2.0146166207268834e-05
+        ],
+        [
+          -16.25030517578125,
+          -8.250306129455566,
+          -0.0003060825983993709
+        ],
+        [
+          -2.1457441107486375e-05,
+          -11.750020980834961,
+          -18.75002098083496
+        ],
+        [
+          -1.1801649634435307e-05,
+          -11.750011444091797,
+          -16.500011444091797
+        ],
+        [
+          -5.0067901611328125,
+          -0.006790300365537405,
+          -14.256790161132812
+        ],
+        [
+          -0.001665158779360354,
+          -7.376665115356445,
+          -6.876665115356445
+        ],
+        [
+          -0.05044088140130043,
+          -6.300440788269043,
+          -3.050440788269043
+        ],
+        [
+          -13.875128746032715,
+          -0.00012838016846217215,
+          -9.000128746032715
+        ],
+        [
+          -2.81217098236084,
+          -10.31217098236084,
+          -0.06217107176780701
+        ],
+        [
+          -3.77335262298584,
+          -11.27335262298584,
+          -0.023352593183517456
+        ],
+        [
+          -12.39123821258545,
+          -4.141238212585449,
+          -0.016238216310739517
+        ],
+        [
+          -12.59913158416748,
+          -0.9741315841674805,
+          -0.47413161396980286
+        ],
+        [
+          -13.001983642578125,
+          -2.126983880996704,
+          -0.12698380649089813
+        ],
+        [
+          -17.750110626220703,
+          -0.00011097769311163574,
+          -9.125110626220703
+        ],
+        [
+          -12.625039100646973,
+          -16.50004005432129,
+          -3.9219088648678735e-05
+        ],
+        [
+          -12.75003433227539,
+          -16.50003433227539,
+          -3.45700973412022e-05
+        ],
+        [
+          -16.125030517578125,
+          -14.125030517578125,
+          -3.0636318115284666e-05
+        ],
+        [
+          -9.418179512023926,
+          -3.168179512023926,
+          -0.04317951947450638
+        ],
+        [
+          -9.90488338470459,
+          -3.52988338470459,
+          -0.029883479699492455
+        ],
+        [
+          -13.380248069763184,
+          -0.005247865337878466,
+          -5.255248069763184
+        ],
+        [
+          -3.814689989667386e-06,
+          -14.625003814697266,
+          -13.125003814697266
+        ],
+        [
+          -7.867782187531702e-06,
+          -14.625007629394531,
+          -12.000007629394531
+        ],
+        [
+          -0.576170027256012,
+          -8.951169967651367,
+          -0.826170027256012
+        ],
+        [
+          -0.0298079252243042,
+          -10.779808044433594,
+          -3.5298080444335938
+        ],
+        [
+          -0.014189893379807472,
+          -11.139189720153809,
+          -4.264189720153809
+        ],
+        [
+          -6.879074573516846,
+          -5.879074573516846,
+          -0.004074486903846264
+        ],
+        [
+          -16.12543296813965,
+          -0.00043215948971919715,
+          -7.750432014465332
+        ],
+        [
+          -14.0110502243042,
+          -0.011050572618842125,
+          -4.511050701141357
+        ],
+        [
+          -16.000059127807617,
+          -5.9960475482512265e-05,
+          -9.750060081481934
+        ],
+        [
+          -8.875187873840332,
+          -15.250187873840332,
+          -0.00018809456378221512
+        ],
+        [
+          -7.250755310058594,
+          -14.750755310058594,
+          -0.0007552632014267147
+        ],
+        [
+          -16.375022888183594,
+          -15.125022888183594,
+          -2.253030106658116e-05
+        ],
+        [
+          -17.750041961669922,
+          -19.125041961669922,
+          -4.255681051290594e-05
+        ],
+        [
+          -15.50002670288086,
+          -18.00002670288086,
+          -2.7179348762729205e-05
+        ],
+        [
+          -16.25007438659668,
+          -11.00007438659668,
+          -7.462222856702283e-05
+        ],
+        [
+          -17.625076293945312,
+          -18.625076293945312,
+          -7.70062324590981e-05
+        ],
+        [
+          -14.750043869018555,
+          -17.375043869018555,
+          -4.3748852476710454e-05
+        ],
+        [
+          -15.750155448913574,
+          -9.500155448913574,
+          -0.00015567521040793508
+        ],
+        [
+          -15.125131607055664,
+          -17.375131607055664,
+          -0.00013124081306159496
+        ],
+        [
+          -12.500055313110352,
+          -16.12505531311035,
+          -5.519237674889155e-05
+        ],
+        [
+          -14.125284194946289,
+          -8.750284194946289,
+          -0.0002843929105438292
+        ],
+        [
+          -6.264895439147949,
+          -12.51489543914795,
+          -0.014895292930305004
+        ],
+        [
+          -5.753953456878662,
+          -12.378952980041504,
+          -0.003953380510210991
+        ],
+        [
+          -10.033260345458984,
+          -3.6582603454589844,
+          -0.033260248601436615
+        ],
+        [
+          -11.255544662475586,
+          -13.880544662475586,
+          -0.005545114632695913
+        ],
+        [
+          -10.125468254089355,
+          -13.625468254089355,
+          -0.00046850196667946875
+        ],
+        [
+          -10.947799682617188,
+          -2.8227996826171875,
+          -0.07279964536428452
+        ],
+        [
+          -6.882232189178467,
+          -12.507232666015625,
+          -0.007232199888676405
+        ],
+        [
+          -5.629594802856445,
+          -11.504594802856445,
+          -0.004594721365720034
+        ],
+        [
+          -9.283854484558105,
+          -2.0338549613952637,
+          -0.15885493159294128
+        ],
+        [
+          -12.131872177124023,
+          -14.506872177124023,
+          -0.006872468627989292
+        ],
+        [
+          -11.750565528869629,
+          -14.625565528869629,
+          -0.0005657264264300466
+        ],
+        [
+          -13.001962661743164,
+          -6.876963138580322,
+          -0.0019629988819360733
+        ],
+        [
+          -11.38212776184082,
+          -14.75712776184082,
+          -0.007127691060304642
+        ],
+        [
+          -10.375779151916504,
+          -14.375779151916504,
+          -0.0007790867821313441
+        ],
+        [
+          -12.626709938049316,
+          -7.501709938049316,
+          -0.001709786825813353
+        ],
+        [
+          -12.262317657470703,
+          -13.887317657470703,
+          -0.012317657470703125
+        ],
+        [
+          -12.125425338745117,
+          -14.250425338745117,
+          -0.00042489083716645837
+        ],
+        [
+          -12.384283065795898,
+          -4.884283065795898,
+          -0.009282880462706089
+        ],
+        [
+          -11.625105857849121,
+          -16.750106811523438,
+          -0.00010609064338495955
+        ],
+        [
+          -6.626399993896484,
+          -14.501399993896484,
+          -0.0013998481445014477
+        ],
+        [
+          -14.37606143951416,
+          -7.001060962677002,
+          -0.001061114715412259
+        ],
+        [
+          -13.250168800354004,
+          -13.625168800354004,
+          -0.00016902448260225356
+        ],
+        [
+          -10.2501220703125,
+          -12.5001220703125,
+          -0.00012206286191940308
+        ],
+        [
+          -14.16830062866211,
+          -3.1683003902435303,
+          -0.04330030456185341
+        ],
+        [
+          -14.875086784362793,
+          -15.500086784362793,
+          -8.725739462533966e-05
+        ],
+        [
+          -12.500049591064453,
+          -14.000049591064453,
+          -4.9232225137529895e-05
+        ],
+        [
+          -14.881070137023926,
+          -5.131070613861084,
+          -0.00607050908729434
+        ],
+        [
+          -8.750343322753906,
+          -12.250343322753906,
+          -0.00034374051028862596
+        ],
+        [
+          -5.877974033355713,
+          -11.627974510192871,
+          -0.0029741362668573856
+        ],
+        [
+          -9.070477485656738,
+          -2.6954777240753174,
+          -0.07047775387763977
+        ],
+        [
+          -12.37511157989502,
+          -12.00011157989502,
+          -0.00011121608258690685
+        ],
+        [
+          -10.125125885009766,
+          -11.750125885009766,
+          -0.00012599628826137632
+        ],
+        [
+          -10.951683044433594,
+          -1.7016828060150146,
+          -0.20168277621269226
+        ],
+        [
+          -14.250041961669922,
+          -13.625041961669922,
+          -4.2437604861333966e-05
+        ],
+        [
+          -12.625045776367188,
+          -13.500045776367188,
+          -4.625213477993384e-05
+        ],
+        [
+          -11.85034465789795,
+          -2.3503451347351074,
+          -0.10034504532814026
+        ],
+        [
+          -19.375036239624023,
+          -17.125036239624023,
+          -3.635817120084539e-05
+        ],
+        [
+          -19.125019073486328,
+          -17.500019073486328,
+          -1.847726889536716e-05
+        ],
+        [
+          -17.126558303833008,
+          -6.501558780670166,
+          -0.0015586382942274213
+        ],
+        [
+          -18.000083923339844,
+          -17.625083923339844,
+          -8.380061626667157e-05
+        ],
+        [
+          -17.875024795532227,
+          -17.500024795532227,
+          -2.4199192921514623e-05
+        ],
+        [
+          -16.250871658325195,
+          -7.125870704650879,
+          -0.0008709213580004871
+        ],
+        [
+          -18.250072479248047,
+          -19.125072479248047,
+          -7.211902266135439e-05
+        ],
+        [
+          -18.250024795532227,
+          -19.000024795532227,
+          -2.5748875486897305e-05
+        ],
+        [
+          -18.500041961669922,
+          -12.375041007995605,
+          -4.136476854910143e-05
+        ],
+        [
+          -9.536697689327411e-06,
+          -11.875009536743164,
+          -15.000009536743164
+        ],
+        [
+          -2.47952248173533e-05,
+          -11.375024795532227,
+          -11.500024795532227
+        ],
+        [
+          -1.910785436630249,
+          -0.1607854664325714,
+          -8.035785675048828
+        ],
+        [
+          -15.008617401123047,
+          -0.008617476560175419,
+          -4.758617401123047
+        ],
+        [
+          -16.376171112060547,
+          -0.0011712603736668825,
+          -6.751171112060547
+        ],
+        [
+          -17.375001907348633,
+          -2.0265558760002023e-06,
+          -14.375001907348633
+        ],
+        [
+          -16.750032424926758,
+          -13.125032424926758,
+          -3.266281055402942e-05
+        ],
+        [
+          -17.750019073486328,
+          -14.875019073486328,
+          -1.9073304429184645e-05
+        ],
+        [
+          -15.268227577209473,
+          -4.018228054046631,
+          -0.018228041008114815
+        ],
+        [
+          -2.5790047645568848,
+          -11.829004287719727,
+          -0.07900464534759521
+        ],
+        [
+          -2.578969717025757,
+          -12.203969955444336,
+          -0.07896972447633743
+        ],
+        [
+          -12.750062942504883,
+          -12.500062942504883,
+          -6.258291978156194e-05
+        ],
+        [
+          -2.3504106998443604,
+          -8.975410461425781,
+          -0.10041060298681259
+        ],
+        [
+          -0.9742133617401123,
+          -9.474213600158691,
+          -0.4742133617401123
+        ],
+        [
+          -9.627660751342773,
+          -6.002660751342773,
+          -0.0026609033811837435
+        ],
+        [
+          -1.1920922133867862e-06,
+          -16.500001907348633,
+          -20.125001907348633
+        ],
+        [
+          -1.0728830375228426e-06,
+          -16.500001907348633,
+          -19.875001907348633
+        ],
+        [
+          -1.680836794548668e-05,
+          -11.375017166137695,
+          -15.000017166137695
+        ],
+        [
+          -1.0847986231965479e-05,
+          -12.37501049041748,
+          -20.500011444091797
+        ],
+        [
+          -1.5258672647178173e-05,
+          -11.375015258789062,
+          -17.250015258789062
+        ],
+        [
+          -5.877833843231201,
+          -0.0028338772244751453,
+          -13.62783432006836
+        ],
+        [
+          -2.038458114839159e-05,
+          -11.500020027160645,
+          -18.87502098083496
+        ],
+        [
+          -2.52720492426306e-05,
+          -10.750024795532227,
+          -16.125024795532227
+        ],
+        [
+          -7.375652313232422,
+          -0.0006521005416288972,
+          -13.125652313232422
+        ],
+        [
+          -14.500043869018555,
+          -13.375043869018555,
+          -4.386805812828243e-05
+        ],
+        [
+          -15.500020027160645,
+          -14.375020027160645,
+          -2.0503786799963564e-05
+        ],
+        [
+          -13.764225959777832,
+          -4.26422643661499,
+          -0.01422632671892643
+        ],
+        [
+          -7.152555099310121e-07,
+          -16.375,
+          -20.125
+        ],
+        [
+          -7.152555099310121e-07,
+          -16.375,
+          -19.375
+        ],
+        [
+          -1.5497195136049413e-06,
+          -14.250001907348633,
+          -15.500001907348633
+        ],
+        [
+          -17.881729125976562,
+          -5.006729602813721,
+          -0.006729795131832361
+        ],
+        [
+          -17.883625030517578,
+          -4.758625507354736,
+          -0.008625631220638752
+        ],
+        [
+          -16.443164825439453,
+          -0.6931643486022949,
+          -0.6931643486022949
+        ],
+        [
+          -19.375,
+          -7.152555099310121e-07,
+          -18.875
+        ],
+        [
+          -20.375,
+          -3.576278118089249e-07,
+          -17.5
+        ],
+        [
+          -20.5,
+          -5.960462772236497e-07,
+          -19.375
+        ],
+        [
+          -17.250032424926758,
+          -14.875031471252441,
+          -3.182837463100441e-05
+        ],
+        [
+          -17.625017166137695,
+          -14.375018119812012,
+          -1.811964830267243e-05
+        ],
+        [
+          -15.018204689025879,
+          -4.018205165863037,
+          -0.018204979598522186
+        ],
+        [
+          -2.50339189733495e-06,
+          -13.50000286102295,
+          -15.87500286102295
+        ],
+        [
+          -3.576272320060525e-06,
+          -13.250003814697266,
+          -14.125003814697266
+        ],
+        [
+          -0.5759518146514893,
+          -0.8259518146514893,
+          -11.45095157623291
+        ],
+        [
+          -16.250001907348633,
+          -2.3841830625315197e-06,
+          -14.000001907348633
+        ],
+        [
+          -17.750001907348633,
+          -2.50339189733495e-06,
+          -13.25000286102295
+        ],
+        [
+          -18.125001907348633,
+          -1.311301275563892e-06,
+          -18.500001907348633
+        ],
+        [
+          -18.875,
+          -9.536738616588991e-07,
+          -16.125
+        ],
+        [
+          -18.750001907348633,
+          -1.311301275563892e-06,
+          -14.000000953674316
+        ],
+        [
+          -19.625001907348633,
+          -1.311301275563892e-06,
+          -18.750001907348633
+        ],
+        [
+          -18.750022888183594,
+          -18.875022888183594,
+          -2.2172682292875834e-05
+        ],
+        [
+          -18.25001335144043,
+          -18.12501335144043,
+          -1.4305012882687151e-05
+        ],
+        [
+          -17.125045776367188,
+          -11.250045776367188,
+          -4.577531944960356e-05
+        ],
+        [
+          -1.4305104514278355e-06,
+          -15.500000953674316,
+          -19.375001907348633
+        ],
+        [
+          -1.311301275563892e-06,
+          -15.250000953674316,
+          -16.500001907348633
+        ],
+        [
+          -0.0009126074146479368,
+          -7.000912666320801,
+          -16.125911712646484
+        ],
+        [
+          -16.500078201293945,
+          -17.250078201293945,
+          -7.855583680793643e-05
+        ],
+        [
+          -15.250027656555176,
+          -16.500028610229492,
+          -2.777537883957848e-05
+        ],
+        [
+          -14.251823425292969,
+          -6.376823902130127,
+          -0.0018236687174066901
+        ],
+        [
+          -15.250161170959473,
+          -17.000160217285156,
+          -0.00016080040950328112
+        ],
+        [
+          -12.875053405761719,
+          -15.875053405761719,
+          -5.3165931603871286e-05
+        ],
+        [
+          -14.001201629638672,
+          -6.876201152801514,
+          -0.0012012654915452003
+        ],
+        [
+          -7.750710487365723,
+          -15.250710487365723,
+          -0.0007104733376763761
+        ],
+        [
+          -4.264313697814941,
+          -13.139313697814941,
+          -0.014313527382910252
+        ],
+        [
+          -13.875144958496094,
+          -11.125144958496094,
+          -0.00014518637908622622
+        ],
+        [
+          -12.25013542175293,
+          -16.25013542175293,
+          -0.00013565097469836473
+        ],
+        [
+          -9.500173568725586,
+          -14.750173568725586,
+          -0.0001734344696160406
+        ],
+        [
+          -13.627616882324219,
+          -6.0026164054870605,
+          -0.0026165556628257036
+        ],
+        [
+          -14.125364303588867,
+          -14.750364303588867,
+          -0.00036423723213374615
+        ],
+        [
+          -13.75007438659668,
+          -14.75007438659668,
+          -7.462222856702283e-05
+        ],
+        [
+          -12.925274848937988,
+          -3.050274610519409,
+          -0.05027459189295769
+        ],
+        [
+          -12.750068664550781,
+          -16.62506866455078,
+          -6.878139538457617e-05
+        ],
+        [
+          -9.875103950500488,
+          -15.625103950500488,
+          -0.00010430268594063818
+        ],
+        [
+          -15.000265121459961,
+          -8.500265121459961,
+          -0.00026556302327662706
+        ],
+        [
+          -12.626830101013184,
+          -15.876830101013184,
+          -0.0018297373317182064
+        ],
+        [
+          -10.87553596496582,
+          -14.75053596496582,
+          -0.0005357022164389491
+        ],
+        [
+          -13.000938415527344,
+          -8.000938415527344,
+          -0.0009384519071318209
+        ],
+        [
+          -13.87685489654541,
+          -15.37685489654541,
+          -0.0018546062055975199
+        ],
+        [
+          -12.250404357910156,
+          -14.375404357910156,
+          -0.0004040378553327173
+        ],
+        [
+          -13.003552436828613,
+          -5.878551959991455,
+          -0.003552081063389778
+        ],
+        [
+          -13.876330375671387,
+          -16.00132942199707,
+          -0.0013302058214321733
+        ],
+        [
+          -12.250346183776855,
+          -14.875346183776855,
+          -0.0003457663697190583
+        ],
+        [
+          -13.126605033874512,
+          -6.876605033874512,
+          -0.0016050563426688313
+        ],
+        [
+          -11.250207901000977,
+          -16.000207901000977,
+          -0.00020787939138244838
+        ],
+        [
+          -6.1273393630981445,
+          -13.502339363098145,
+          -0.002339128637686372
+        ],
+        [
+          -13.751164436340332,
+          -7.001163959503174,
+          -0.0011641160817816854
+        ],
+        [
+          -14.625100135803223,
+          -14.875100135803223,
+          -0.00010001159535022452
+        ],
+        [
+          -11.125079154968262,
+          -13.750079154968262,
+          -7.950943836476654e-05
+        ],
+        [
+          -14.264389038085938,
+          -4.264388561248779,
+          -0.014388734474778175
+        ],
+        [
+          -15.250079154968262,
+          -15.125079154968262,
+          -7.939023635117337e-05
+        ],
+        [
+          -12.25006103515625,
+          -13.75006103515625,
+          -6.103329360485077e-05
+        ],
+        [
+          -14.16329574584961,
+          -3.2882959842681885,
+          -0.038295917212963104
+        ],
+        [
+          -7.375853538513184,
+          -11.875853538513184,
+          -0.0008535317610949278
+        ],
+        [
+          -5.131097316741943,
+          -11.381097793579102,
+          -0.006097405683249235
+        ],
+        [
+          -9.030309677124023,
+          -3.5303101539611816,
+          -0.030310088768601418
+        ],
+        [
+          -8.500382423400879,
+          -12.250382423400879,
+          -0.0003828269545920193
+        ],
+        [
+          -6.501640319824219,
+          -11.876640319824219,
+          -0.0016402851324528456
+        ],
+        [
+          -9.284063339233398,
+          -3.4090635776519775,
+          -0.034063633531332016
+        ],
+        [
+          -11.750089645385742,
+          -13.375089645385742,
+          -8.928377064876258e-05
+        ],
+        [
+          -9.250164985656738,
+          -12.875164985656738,
+          -0.0001652104256208986
+        ],
+        [
+          -10.05519962310791,
+          -2.9301998615264893,
+          -0.055199794471263885
+        ],
+        [
+          -14.625106811523438,
+          -18.750106811523438,
+          -0.00010644822759786621
+        ],
+        [
+          -14.125048637390137,
+          -18.00004768371582,
+          -4.8397800128441304e-05
+        ],
+        [
+          -17.12506675720215,
+          -13.000067710876465,
+          -6.747018051100895e-05
+        ],
+        [
+          -10.750200271606445,
+          -17.000200271606445,
+          -0.00020001317898277193
+        ],
+        [
+          -11.625075340270996,
+          -17.250076293945312,
+          -7.545663538621739e-05
+        ],
+        [
+          -15.250093460083008,
+          -11.500093460083008,
+          -9.333651541965082e-05
+        ],
+        [
+          -18.62504768371582,
+          -18.12504768371582,
+          -4.7444173105759546e-05
+        ],
+        [
+          -18.500019073486328,
+          -17.875019073486328,
+          -1.9550132492440753e-05
+        ],
+        [
+          -17.500303268432617,
+          -8.2503023147583,
+          -0.00030250742565840483
+        ]
+      ]
+    }
+  },
+  "tokens": [
+    20611,
+    30351,
+    51378
+  ],
+  "usage": {
+    "seconds": 725.02
+  }
+}
