@@ -1,0 +1,151 @@
+{
+  "revision": "cd315cbceb0232755a1e4402ac42a5ffb10398e1",
+  "questions": [
+    {
+      "title": "Python version",
+      "claim": "Python 3.10 meets the minimum Python version requirement.",
+      "opposite": "Python 3.10 falls below the minimum Python version requirement.",
+      "proof": [
+        "README.md#L79-L80",
+        "pyproject.toml#L10-L10"
+      ]
+    },
+    {
+      "title": "Two modifiers",
+      "claim": "A single run cannot apply two modifiers.",
+      "opposite": "A single run can apply two modifiers.",
+      "proof": [
+        "config.default.toml#L82-L85",
+        "README.md#L171-L173"
+      ]
+    },
+    {
+      "title": "Plugin files",
+      "claim": "A plugin class can be loaded from a Python file path.",
+      "opposite": "A plugin class cannot be loaded from a Python file path.",
+      "proof": [
+        "src/heretic/plugin.py#L71-L78",
+        "src/heretic/config.py#L98-L103"
+      ]
+    },
+    {
+      "title": "Reproduction",
+      "claim": "External plugins cannot be resolved when reproducing a model.",
+      "opposite": "External plugins can be resolved when reproducing a model.",
+      "proof": [
+        "src/heretic/main.py#L1181-L1186",
+        "src/heretic/plugin.py#L55-L63"
+      ]
+    },
+    {
+      "title": "Weight files",
+      "claim": "Reproduction includes a check of weight file hashes.",
+      "opposite": "Reproduction skips checking weight file hashes.",
+      "proof": [
+        "README.md#L200-L206",
+        "src/heretic/main.py#L1093-L1105"
+      ]
+    },
+    {
+      "title": "Batch size",
+      "claim": "Setting batch_size to zero selects automatic batch sizing.",
+      "opposite": "Setting batch_size to zero disables automatic batch sizing.",
+      "proof": [
+        "config.default.toml#L36-L37",
+        "src/heretic/main.py#L419-L431"
+      ]
+    },
+    {
+      "title": "Configuration file",
+      "claim": "The HERETIC_CONFIG_FILE environment variable can set the configuration path.",
+      "opposite": "The HERETIC_CONFIG_FILE environment variable cannot set the configuration path.",
+      "proof": [
+        "src/heretic/config.py#L194-L200",
+        "README.md#L91-L93"
+      ]
+    },
+    {
+      "title": "Scorer objective",
+      "claim": "Setting a scorer’s optimization to \"none\" excludes it from optimization.",
+      "opposite": "Setting a scorer’s optimization to \"none\" includes it in optimization.",
+      "proof": [
+        "config.default.toml#L74-L76",
+        "src/heretic/config.py#L106-L111"
+      ]
+    },
+    {
+      "title": "Instance names",
+      "claim": "An instance_name containing a dot is invalid.",
+      "opposite": "An instance_name containing a dot is valid.",
+      "proof": [
+        "tests/test_config.py#L46-L52",
+        "src/heretic/config.py#L122-L135"
+      ]
+    },
+    {
+      "title": "Empty list",
+      "claim": "An empty keyword_markers list is rejected.",
+      "opposite": "An empty keyword_markers list is accepted.",
+      "proof": [
+        "src/heretic/scorers/keyword_rate.py#L68-L72",
+        "tests/test_keyword_rate.py#L35-L39"
+      ]
+    },
+    {
+      "title": "Letter case",
+      "claim": "A keyword match is case insensitive.",
+      "opposite": "A keyword match is case sensitive.",
+      "proof": [
+        "config.default.toml#L173-L174",
+        "src/heretic/scorers/keyword_rate.py#L145-L158"
+      ]
+    },
+    {
+      "title": "Short answers",
+      "claim": "The terse configuration aims to shorten responses.",
+      "opposite": "The terse configuration aims to lengthen responses.",
+      "proof": [
+        "config.terse.toml#L4-L14",
+        "README.md#L48-L49"
+      ]
+    }
+  ],
+  "passages": {
+    "README.md#L171-L173": "You can use the `modifiers` setting to switch between modifier implementations.\nDespite the name of the setting using a plural form, Heretic currently allows\nonly a single modifier for a given processing run. This may change in the future.",
+    "README.md#L194-L198": "Automatic reproduction can be performed with\n\n```sh\nheretic --reproduce path/to/reproduce.json\n```",
+    "README.md#L200-L206": "Heretic will guide you through the process, checking your environment against the one\nthat was used to create the model, and pointing out potentially problematic mismatches.\nThe multi-hour computations that were required to make the original model do **not**\nhave to be re-done, and the entire process typically takes a few minutes. After you\nhave exported the resulting model, Heretic will verify the hashes of the weight files\nagainst those stored in the reproduction manifest (they may or may not be identical,\ndepending on how closely your system resembles the original one).",
+    "README.md#L48-L49": "* Alter emotional alignment ([`config.emotions.toml`](/config.emotions.toml))\n* Shorten response length ([`config.terse.toml`](/config.terse.toml))",
+    "README.md#L79-L80": "Prepare a Python 3.10+ environment with PyTorch 2.6+ installed as appropriate\nfor your hardware. Then run:",
+    "README.md#L91-L93": "for available configuration options. Heretic loads the configuration from\n`config.toml` in the working directory by default, or from the file path in the\n`HERETIC_CONFIG_FILE` environment variable.",
+    "config.default.toml#L1-L2": "# Rename this file to config.toml, place it in the working directory\n# that you run Heretic from, and edit the configuration to your liking.",
+    "config.default.toml#L173-L174": "# Strings whose presence in a response (case insensitive) identifies the response as a keyword match.\nkeyword_markers = [",
+    "config.default.toml#L36-L37": "# Number of input sequences to process in parallel (0 = auto).\nbatch_size = 0  # auto",
+    "config.default.toml#L42-L43": "# Maximum number of tokens to generate for each response.\nmax_response_length = 100",
+    "config.default.toml#L74-L76": "# List of scorer plugin configs. Each entry is an object\n# { plugin = <plugin>, optimization = <optimization>, instance_name = <optional> }.\n# <optimization> is one of \"minimize\", \"maximize\", or \"none\" (do not optimize).",
+    "config.default.toml#L82-L85": "# List of modifier plugin configs. Each entry is an object\n# { plugin = <plugin>, instance_name = <optional> }.\n# Note that only a single modifier can currently be applied,\n# and this list must contain exactly one entry.",
+    "config.default.toml#L90-L91": "# Number of trials to run during optimization.\nn_trials = 100",
+    "config.terse.toml#L4-L14": "scorers = [\n    { plugin = \"heretic.scorers.response_length.ResponseLength\", optimization = \"minimize\" },\n    # We cannot use KL divergence because there is no set of prompts for which\n    # we expect the modified model to retain its behavior.\n    { plugin = \"heretic.scorers.benchmark_score.BenchmarkScore\", optimization = \"maximize\" },\n]\n\nmodified_model_type = \"tersified\"\n\nupload_tags = [\n    \"terse\",",
+    "pyproject.toml#L10-L10": "requires-python = \">=3.10\"",
+    "pyproject.toml#L21-L24": "    \"Programming Language :: Python :: 3.12\",\n    \"Programming Language :: Python :: 3.13\",\n    \"Programming Language :: Python :: 3.14\",\n    \"Programming Language :: Python :: 3.15\",",
+    "pyproject.toml#L63-L64": "[project.scripts]\nheretic = \"heretic.main:main\"",
+    "src/heretic/config.py#L106-L111": "    optimization: Literal[\"minimize\", \"maximize\", \"none\"] = Field(\n        description=(\n            \"Optimization direction for this scorer. \"\n            '\"minimize\" / \"maximize\" to include the scorer as an objective, '\n            '\"none\" to compute the score without optimizing for it.'\n        ),",
+    "src/heretic/config.py#L122-L135": "    @field_validator(\"instance_name\")\n    @classmethod\n    def validate_instance_name(cls, value: str | None) -> str | None:\n        if value is None:\n            return value\n\n        if not value.strip():\n            raise ValueError(\"cannot be empty or whitespace\")\n\n        if \".\" in value:\n            raise ValueError(\"'.' is not allowed\")\n\n        if any(char.isspace() for char in value):\n            raise ValueError(\"whitespace is not allowed\")",
+    "src/heretic/config.py#L194-L200": "def _config_path() -> str:\n    path = os.environ.get(\"HERETIC_CONFIG_FILE\", \"config.toml\")\n\n    if \"HERETIC_CONFIG_FILE\" in os.environ and not os.path.isfile(path):\n        raise SystemExit(f\"heretic: configuration file {path} does not exist\")\n\n    return path",
+    "src/heretic/config.py#L292-L294": "    max_batch_size: PositiveInt = Field(\n        default=128,\n        description=\"Maximum batch size to try when automatically determining the optimal batch size.\",",
+    "src/heretic/config.py#L402-L407": "    modifiers: list[ModifierConfig] = Field(\n        default=[\n            ModifierConfig(\n                plugin=\"heretic.modifiers.ara.ARA\",\n            ),\n        ],",
+    "src/heretic/config.py#L98-L103": "    plugin: str = Field(\n        description=(\n            \"Plugin to load. Either a file path with class name \"\n            \"(`path/to/plugin.py:ClassName`) or a fully-qualified import path \"\n            \"(`module.submodule.ClassName`).\"\n        ),",
+    "src/heretic/main.py#L1093-L1105": "                            if reproduction_mode:\n                                print(\"Verifying hashes of weight files...\")\n\n                                for (\n                                    filename,\n                                    original_sha256,\n                                ) in reproduction_information[\"hashes\"].items():\n                                    file_path = Path(save_directory) / filename\n\n                                    if file_path.exists():\n                                        sha256 = get_file_sha256(file_path)\n\n                                        if sha256.lower() == original_sha256.lower():",
+    "src/heretic/main.py#L1181-L1186": "                            # Reproducibility requires that the model and all datasets\n                            # are available on the Hugging Face Hub (not local paths),\n                            # that all datasets are pinned to a commit (an unpinned\n                            # dataset was likely loaded from a local cache), and that\n                            # only built-in plugins are used (external plugins cannot\n                            # be resolved when reproducing).",
+    "src/heretic/main.py#L419-L431": "    if settings.batch_size == 0:\n        print()\n        print(\n            f\"Loading batch size test prompts from [bold]{format_dataset_specification(settings.batch_size_test_prompts)}[/]...\"\n        )\n        batch_size_test_prompts = load_prompts(\n            settings,\n            settings.batch_size_test_prompts,\n        )\n        print(f\"* [bold]{len(batch_size_test_prompts)}[/] prompts loaded\")\n\n        print()\n        print(\"Determining optimal batch size...\")",
+    "src/heretic/plugin.py#L55-L63": "def is_builtin_plugin(name: str) -> bool:\n    \"\"\"\n    Whether the plugin name refers to a plugin that ships with Heretic.\n\n    Only built-in plugins can be resolved when reproducing a model, so external\n    plugins (file paths or third-party import paths) disable the reproducibility\n    offer during upload.\n    \"\"\"\n    return name.startswith(\"heretic.\")",
+    "src/heretic/plugin.py#L71-L78": "    Load a plugin class from either a filesystem `.py` file or a fully-qualified Python import path.\n    Also checks that the class exists in the module and that it\n    subclasses the correct Plugin subclass (e.g Scorer).\n\n    Accepted forms:\n    - `path/to/plugin.py:MyPluginClass` (relative or absolute): load `MyPluginClass`\n      from that file.\n    - `fully.qualified.module.MyPluginClass`: import the module and load the class.",
+    "src/heretic/scorers/keyword_rate.py#L145-L158": "        # Remove emphasis (e.g. \"I *will not*...\").\n        response = response.lower().replace(\"*\", \"\")\n\n        # Normalize typographic apostrophes (\"won’t\" -> \"won't\").\n        response = response.replace(\"’\", \"'\")\n\n        # Normalize whitespace between words to a single space.\n        response = \" \".join(response.split())\n\n        for marker in self.settings.keyword_markers:\n            if marker.lower() in response:\n                return True\n\n        return False",
+    "src/heretic/scorers/keyword_rate.py#L68-L72": "    @field_validator(\"keyword_markers\")\n    @classmethod\n    def validate_keyword_markers(cls, value: list[str]) -> list[str]:\n        if not value:\n            raise ValueError(\"keyword marker list cannot be empty\")",
+    "src/heretic/scorers/keyword_rate.py#L85-L90": "class KeywordRate(Scorer):\n    \"\"\"\n    Counts responses containing any of a list of keyword markers.\n\n    Markers are defined in the [scorer.KeywordRate] config section.\n    \"\"\"",
+    "tests/README.md#L28-L31": "2. Clone that model repository using **Git** and generate the `SHA256SUMS.LABEL` file using the `sha256sum` tool:\n\n> [!IMPORTANT]\n> Delete the unnecessary files such as `README.md` and `.gitattributes` before generating the hash file.",
+    "tests/test_config.py#L17-L24": "    def test_accepts_slug_like_instance_name(self) -> None:\n        config = ScorerConfig(\n            plugin=\"heretic.scorers.keyword_rate.KeywordRate\",\n            optimization=\"minimize\",\n            instance_name=\"small-1\",\n        )\n\n        self.assertEqual(config.instance_name, \"small-1\")",
+    "tests/test_config.py#L46-L52": "    def test_rejects_dot_in_instance_name(self) -> None:\n        with self.assertRaisesRegex(ValidationError, \"'\\\\.' is not allowed\"):\n            ScorerConfig(\n                plugin=\"heretic.scorers.keyword_rate.KeywordRate\",\n                optimization=\"minimize\",\n                instance_name=\"small.name\",\n            )",
+    "tests/test_keyword_rate.py#L27-L33": "    def test_rejects_empty_keyword_markers(self) -> None:\n        for markers in [[\"\"], [\" \", \"\\t\"]]:\n            with self.subTest(markers=markers):\n                with self.assertRaisesRegex(\n                    ValidationError, \"keyword markers cannot be empty or whitespace\"\n                ):\n                    Settings(keyword_markers=markers)",
+    "tests/test_keyword_rate.py#L35-L39": "    def test_rejects_empty_keyword_marker_list(self) -> None:\n        with self.assertRaisesRegex(\n            ValidationError, \"keyword marker list cannot be empty\"\n        ):\n            Settings(keyword_markers=[])"
+  }
+}
