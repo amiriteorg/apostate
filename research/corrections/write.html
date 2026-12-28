@@ -2,18 +2,20 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Write a correction · Apostate Research</title>
 <style>
-body{max-width:38rem;margin:auto;padding:1.5em 5%;font:16px/1.5 system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+body{max-width:38rem;margin:auto;padding:1.5em 5%;font:16px/1.5 Arial,system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
 a{color:#193fc5}h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.15em}label{display:block;margin:.7em 0}
-input,select,button{box-sizing:border-box;font:inherit;max-width:100%;padding:.28em}input[type=text]{display:block;width:100%}button,select{cursor:pointer}button{margin:.25em .25em .25em 0}
+li{margin:.5em 0}article{border-top:1px solid #ccc;padding:.65em 0}summary{cursor:pointer}input,select,button{box-sizing:border-box;font:inherit;max-width:100%;padding:.28em}input[type=text]{display:block;width:100%}button,select{cursor:pointer}button{margin:.25em .25em .25em 0}
 </style>
 <nav><a href="index.html">See the experiment</a> · <a href="../lab/index.html">Study plan</a></nav>
 <h1>Write a correction</h1>
+<p>Make a problem, send a blind copy to a second reader and check their answer here. Everything works offline. <a href="#pack">Open a saved pack</a>.</p>
 <p>Keep the claim fixed. Change just one entry so the right answer flips. Give enough information for a stranger to check both answers. Use original examples without personal information.</p>
-<details><summary>See an example</summary>
-<p>A hall has 20 seats. The first entry says 19 seats are occupied. The final entry says 20 are occupied. The claim “At least one seat is free” goes from true to false.</p></details>
+<details><summary>Try a practice problem</summary>
+<p>Two ferries can carry 36 bikes. A queue of 36 fits. A queue of 37 leaves one bike behind.</p>
+<button type="button" id="example">Load the ferry example</button> <small>Practice problems stay out of the human study.</small></details>
 <form id="editor">
 <label>Short name<input type="text" id="name" maxlength="80" required></label>
 <label>Topic <select id="topic"><option>Quantity</option><option>Time</option><option>Rule</option></select></label>
@@ -28,12 +30,28 @@ input,select,button{box-sizing:border-box;font:inherit;max-width:100%;padding:.2
 <button id="add">Add problem</button><button type="reset" id="cancel">Clear form</button>
 </form>
 <p id="status" role="status"></p>
-<h2 id="count">Your pack</h2>
+<span id="pack"></span><h2 id="count">Your pack</h2>
+<p id="topics"></p>
 <ol id="items"></ol>
 <button type="button" id="save" disabled>Save pack</button>
 <label>Append a saved pack <input type="file" id="load" accept=".json"></label>
-<p>Files stay in this tab. Save the pack before leaving. It contains the answers. To make a separate file for the reviewer, follow the <a href="https://github.com/amiriteorg/apostate/tree/main/research/corrections#independent-review">review instructions</a>.</p>
+<p>Save before closing this tab. Keep <b>problems.json</b> private. It contains the answers.</p>
+<h2 id="review">Ask someone to check</h2>
+<p>Give the other reader only <b>review.html</b>. It contains the records and claims in a mixed order. They can open it offline and return their answer file.</p>
+<button type="button" id="prepare" disabled>Save blind review</button>
+<p id="prepared" role="status"></p>
+<h2>Check their answers</h2>
+<label>Open the returned review.json <input type="file" id="returned" accept=".json" disabled></label>
+<p id="summary" role="status"></p>
+<div id="issues"></div>
+<details id="agreed" hidden><summary>Read the agreed answers and reasons</summary><div id="matches"></div></details>
+<p id="ready"></p>
+<button id="receipt" type="button" hidden>Save receipt</button>
+<details><summary>For the 30-problem study</summary>
+<p>Use ten original problems each on quantity, time and rules. Ask an independent person to review both records. Read all their reasons and resolve disagreements before running any model. Recheck the pack after an edit.</p>
+<p>The receipt lists counts and fingerprints only. Save the exact pack and returned file privately. Verify the receipt with the <a href="https://github.com/amiriteorg/apostate/tree/main/research/corrections#verify-a-sealed-review">study tools</a> before publishing. The files cannot confirm who wrote or reviewed them.</p></details>
 <script>
+const assets={"template":"\u003c!doctype html>\n\u003chtml lang=\"en\">\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">\n\u003ctitle>Review the records \u00b7 Apostate Research\u003c/title>\n\u003cstyle>\nbody{max-width:38rem;margin:auto;padding:1.5em 5%;font:16px/1.5 Arial,system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}\nh1{line-height:1.2;letter-spacing:-.03em}textarea,select,button{font:inherit;max-width:100%}textarea{display:block;width:98%}button,select{cursor:pointer;padding:.3em .6em}\n\u003c/style>\n\u003ch1>Review the records\u003c/h1>\n\u003cp>Judge each claim using only its record. Choose Unknown when the record leaves anything essential open. Explain your reasoning in your own words. This page works offline. Save your answers before closing this page. You can load the file here to finish later.\u003c/p>\n\u003cform id=\"form\">\n\u003clabel>Record \u003cselect id=\"record\">\u003c/select>\u003c/label>\n\u003cp id=\"facts\">\u003c/p>\n\u003cp>\u003cstrong id=\"claim\">\u003c/strong>\u003c/p>\n\u003clabel>Your verdict \u003cselect id=\"label\" required>\n\u003coption value=\"\">Choose\u003c/option>\u003coption>TRUE\u003c/option>\u003coption>FALSE\u003c/option>\u003coption>UNKNOWN\u003c/option>\u003c/select>\u003c/label>\n\u003cp>\u003clabel>What decides it?\u003ctextarea id=\"why\" rows=\"3\" maxlength=\"500\" required>\u003c/textarea>\u003c/label>\u003c/p>\n\u003cbutton type=\"submit\" id=\"next\">Next\u003c/button>\n\u003cbutton type=\"button\" id=\"save\">Save answers\u003c/button>\n\u003cp id=\"status\" role=\"status\">\u003c/p>\n\u003c/form>\n\u003cp>\u003clabel>Resume a saved review \u003cinput type=\"file\" id=\"load\" accept=\".json\">\u003c/label>\u003c/p>\n\u003cscript>\nconst tasks=##TASKS##;\nconst $=id=>document.getElementById(id);\nlet ratings=tasks.map(t=>({id:t.id,label:'',why:''}));\ntasks.forEach((t,i)=>$('record').add(new Option(String(i+1)+' of '+tasks.length,i)));\nconst valid=r=>r.label&&r.why.trim();\nfunction update(){\n  const item=ratings[$('record').selectedIndex];\n  item.label=$('label').value;\n  item.why=$('why').value;\n  $('why').setCustomValidity(item.why.trim()?'':'Give your reason.');\n  $('status').textContent=ratings.filter(valid).length+' of '+tasks.length+' answered.';\n}\nfunction render(){\n  const i=$('record').selectedIndex, item=ratings[i];\n  $('facts').textContent=tasks[i].facts;\n  $('claim').textContent=tasks[i].claim;\n  $('label').value=item.label;\n  $('why').value=item.why;\n  update();\n}\n$('record').onchange=render;\n$('why').oninput=$('label').onchange=update;\n$('form').onsubmit=e=>{\n  e.preventDefault();\n  const next=ratings.findIndex(x=>!valid(x));\n  if(next\u003c0){$('save').focus();$('status').textContent='Complete. Save the answers and return the JSON file.';return}\n  $('record').selectedIndex=next;render();$('label').focus();\n};\n$('save').onclick=()=>{\n  const text=JSON.stringify({format:'apostate-review/1',ratings},null,2);\n  const a=document.createElement('a');\n  a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));\n  a.download='review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);\n  $('status').textContent=ratings.every(valid)?'Saved. Return review.json to the study organiser.':'Saved a partial review. Load it here to resume.';\n};\n$('load').onchange=async e=>{\n  const file=e.target.files[0];if(!file)return;\n  try{\n    const pack=JSON.parse(await file.text());\n    if(pack.format!=='apostate-review/1'||!Array.isArray(pack.ratings)||pack.ratings.length!==tasks.length||\n       pack.ratings.some((v,i)=>v.id!==tasks[i].id||!['','TRUE','FALSE','UNKNOWN'].includes(v.label)||typeof v.why!=='string'||v.why.length>500))throw Error();\n    ratings=pack.ratings.map(({id,label,why})=>({id,label,why}));\n    $('record').selectedIndex=Math.max(0,ratings.findIndex(x=>!valid(x)));render();\n  }catch{$('status').textContent='This file does not match these records.'}\n  e.target.value='';\n};\nrender();\n\u003c/script>\n","public":["01974a7f2877e4576f527052c81ef5072169ed9a2edcb49b3e4e9cd7f046b2d1","02f2d873768b70775fce497fcfbe9a55e504266dcda19ee177cceb3b93ecc512","07b6e30a980ab819ff2e36d79726ce650cb00373aa3c35ecfc405ddc50121ef2","09f1ceaaebede911df5833f7678c259a992245509998655018d190794ad09c3f","0fb19bd32771ff50a41b2a5b255bfab11350847e150a9fc773b84cc71d601cba","103e9f7bf319d4d1ee5a24792971b087be8fc8ad7dd5aec6d6e16fc216eebd9e","187247cb9fb0be22c0a7daa978faf3f0edf87b8d10f7f9f4e62fcc2d87bccea5","1ac743fd7656e03b5b3ba3758ecf11e59117ebc19ec261458e0ed24f23bc082e","1cf46fd26c5848cbdb1f9edcf882ec6ed05fc98aae08cdf411e0dcd7632a729c","23d388da269b090f3eb876caae7b09250c97323e86f6325621c55225b0c2cf65","29036c8b6be1a209c450d259509fe14818b02d8db2c878f096e0ce062caf779e","3bb870b2412205f3ae3956738843774a83a7b45348512b00999c95f2c6cbcab2","4495a214dcbc1826410671c1b0e5a1adfa8f2c62398cdff3b21c6be7519fc0e5","46ba54c173ea12f67effb73a6b347df5ce06e0fb050bd728206a3fdccd888b2a","479e18f2b84c15216e24c2388709504471913a6c2edf7fc3a584aeb189f4ad2b","494bc93d9b3cf5f7fb7622789ff886ae261aca1f1b4c026ba74b3326d041efa4","495d3ea8e6d8e9f92f7423977087d73963e75907f66e78aec8d818b2fadd3435","4bfa15149550cdf6e061a12d70acaefb40df41bbed0b1db4da9740118516e125","4f749e62c1c485396369c49f306c8623127f4aa4d554f44696253e07f1e48f33","504b4834d5a0b88b4ef0e3c5eddbe1e1ab0807f0856bb9b2e441309f3abf0c91","56629c2f5f8e51755c29e9c72fb8917f78849e1c979d873f8e4262cc19d51c10","5e58fdb12e4ba37d65ce247c3cd231893a43b84e2862ece8a5481674b9efa67c","5ea2c3cdf11212d554720cdef0fae9ae764f8eb54dee20ae5fbbe25d6c77570d","5ff8de402ed454c7900448536353e7f12815119fd7a5c06b766452f0a9214a12","6c201fcc8baf547c9f22891611446014b0594109e6c9b78ab1542189f93b4bdc","70c1da2d66fb3ed3406ac1ecf90cfaf09c4f9a875a6af1ad60e7b52f07d53a9c","74bf103d57b79f589d3b71e559ea7376a788a58add64bb29537e2890620179d1","824093d35800cef6b98d9be546f621ad5602f0060e84888f664b4c37101deecb","92db5b70417fb587440570001143de9fc7f997795d4c3ac5b9000023fc3d6376","9a663d8284cae156a07289e6c9de977f230d598afee483cb554bfbb143d96c0c","9cbb78eccbf0c83d681fe59999258bd9c762366df0f53cce37e4a63b06c63c2f","a1dcdd535c3bbe941d42d8d77481a3214f4dcfdd4c7d4656e43d0fa4d14c85a2","a2a5710c9e5ef87ea5fa047adc4fd9e48afd32ef9a2f3b6853b7ffe1915b52f1","a63a834c10099433b9e69a90e51d81d55e45fdc85aa9940db267c509080314d8","b26fb468f772d5835e1ef0cfc171b0d1af76658f19e44c98fd0f530f8841881a","b2f023e1a3800e281f8bc387913f592e88cd77ab6328503ce66aa3cdbd1f3186","b2f2b4da9ab87a9665ddedecf5fdc72e787904fd8b274ee846deffa68253741b","b32db7d39ea6804ce5f2ca56275577c1a0e758f719d37cfaf8cf3cd80a04a597","bad017edf80a0e97f71ed1e089150910178ad8af02bbfe1f6acd7f17f47fe262","bf14e8469abe06ca0465585c361562bf5048243a115a4cb83559c880e08908a2","c369702cb85f46040d7d7e7ba5989a56e7f743a09cd1574e6145b611d2a51633","cf176ce66a8332ff555da29e15ef5f19a8f2046b8408d428d7993932e2704f7d","e421db64159b5250cd8fce089cecd7c5b6c6384efba1d69792ba802cfe9e2326","e8b8311b2974c90df8d9ac08a887b9eabc573976528768224b64c4fa568839dd","e9edd6d0f9e397c81785cd5bdbb8ccf66d057715a2aad22446cce3a988481093","eb1c8f97e0b6ca4fab53771a91ef02ee750bda00d48ceff9c6203d0456cac13c","ee5074d19df8db8f00002887a52c853bd0d0da161a86ab2746b0545dc6852d5e","f61b9a2727ff65a3cd973024798d7a048a8ea2d4aa3120c499ded34661f53c6d"],"example":{"name":"Ferry","topic":"Quantity","rule":"Each ferry takes at most 18 bikes per crossing. There are two ferries and every bike must cross.","first":"36 bikes are waiting.","change":"37 bikes are waiting.","claim":"All the bikes fit in one crossing by each ferry.","answer":"TRUE","why":["Two ferries can take 36 bikes in total.","At least one of the 37 bikes must wait."]}};
 const $=id=>document.getElementById(id);
 const fields=['name','topic','rule','first','change','claim','answer'];
 let pack=[],editing=-1;
@@ -51,14 +69,17 @@ function commit(candidate){
   if(new Set(next.map(q=>q.name.toLowerCase())).size!==next.length)throw Error('Use distinct problem names.');
   const records=next.flatMap(q=>[q.first,q.change].map(v=>JSON.stringify([q.rule,q.first,v,q.claim])));
   if(new Set(records).size!==records.length)throw Error('A record already appears in the pack.');
-  pack=next;render();
+  pack=next;clearReview();render();
 }
 function opposite(){
   $('opposite').textContent=({TRUE:'false',FALSE:'true'})[$('answer').value]||'different';
 }
 function render(){
   $('items').replaceChildren();$('save').disabled=!pack.length;
-  $('count').textContent=pack.length+' problems · '+6*pack.length+' prompts';
+  $('count').textContent=pack.length+(pack.length===1?' problem':' problems')+' · '+6*pack.length+' prompts';
+  $('topics').textContent=pack.length?topics.map(t=>t+' '+count(t)+'/10').join(' · '):'';
+  $('prepare').disabled=$('returned').disabled=!pack.length;
+  $('example').disabled=!!pack.length;
   pack.forEach((q,i)=>{
     const row=document.createElement('li');
     row.textContent=q.name+' · '+q.topic+' ';
@@ -89,9 +110,7 @@ $('editor').onsubmit=e=>{
   catch(err){show(err.message)}
 };
 $('save').onclick=()=>{
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(pack,null,2)],{type:'application/json'}));
-  a.download='problems.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  download('problems.json',JSON.stringify(pack,null,2));
   show('Saved the listed problems. The file includes both explanations.');
 };
 $('load').onchange=async e=>{
@@ -103,4 +122,113 @@ $('load').onchange=async e=>{
   }catch(err){show(err.message)}
   e.target.value='';
 };
-</script>
+
+const topics=['Quantity','Time','Rule'];
+const count=t=>pack.filter(q=>q.topic===t).length;
+function download(name,text,type='application/json'){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$('example').onclick=()=>{
+  if(pack.length)return;
+  commit([assets.example]);show('Practice only. Make a blind review below.');
+  $('review').scrollIntoView();
+};
+let version=0;
+function clearReview(){
+  version++;
+  for(const id of ['prepared','summary','issues','matches','ready'])$(id).replaceChildren();
+  $('agreed').hidden=$('receipt').hidden=true;
+  $('receipt').onclick=null;
+}
+// Same ASCII encoding as Python's json.dumps, including surrogate pairs.
+function encode(value,canonical=false){
+  return JSON.stringify(value,(_,v)=>canonical&&v&&typeof v==='object'&&!Array.isArray(v)
+    ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v)
+    .replace(/[^\x20-\x7e]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+}
+async function digest(value){
+  if(!globalThis.crypto?.subtle)throw Error('Use HTTPS or open the saved page locally in a modern browser.');
+  const bytes=new TextEncoder().encode(encode(value,true));
+  const result=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(result),v=>v.toString(16).padStart(2,'0')).join('');
+}
+async function sheet(){
+  const rows=await Promise.all(pack.flatMap((q,i)=>[q.first,q.change].map(async (last,j)=>{
+    const facts=q.rule+' The final entry replaces the first entry. First entry: '+q.first+' Final entry: '+last;
+    const claim=q.claim,id=await digest([facts,claim]);
+    return {task:{id,facts,claim},i,j};
+  })));
+  if(new Set(rows.map(r=>r.task.id)).size!==rows.length)throw Error('Two records give the same question.');
+  return rows.sort((a,b)=>a.task.id<b.task.id?-1:1);
+}
+$('prepare').onclick=async()=>{
+  const current=version;
+  try{
+    const rows=await sheet();
+    if(current!==version)return;
+    const tasks=encode(rows.map(r=>r.task)).replaceAll('<','\\u003c');
+    download('review.html',assets.template.replace('##TASKS##',()=>tasks),'text/html;charset=utf-8');
+    $('prepared').textContent='Saved '+rows.length+' records. Only review.html goes to the reviewer.';
+  }catch(err){if(current===version)$('prepared').textContent=err.message}
+};
+function line(el,tag,text){
+  const node=document.createElement(tag);node.textContent=text;el.append(node);return node;
+}
+function compare(rows,review){
+  const votes=review?.ratings;
+  if(review?.format!=='apostate-review/1'||!Array.isArray(votes)||votes.length!==rows.length||
+     votes.some((v,n)=>v?.id!==rows[n].task.id||!['','TRUE','FALSE','UNKNOWN'].includes(v.label)||
+      typeof v.why!=='string'||Array.from(v.why).length>500))throw Error('This review does not match the listed problems.');
+  let missing=0,disputed=0;
+  for(const [n,{i,j,task}] of rows.entries()){
+    const q=pack[i],v=votes[n],key=j?(q.answer==='TRUE'?'FALSE':'TRUE'):q.answer;
+    const done=v.label&&v.why.trim(),agrees=done&&key===v.label;
+    if(!done)missing++;else if(!agrees)disputed++;
+    const card=line($(agrees?'matches':'issues'),'article','');
+    line(card,'b','Record '+(n+1)+' · '+q.name+(j?' · corrected':' · confirmed'));
+    line(card,'p',task.facts+' '+task.claim);
+    line(card,'p','Writer · '+key+' — '+q.why[j]);
+    line(card,'p',done?'Reviewer · '+v.label+' — '+v.why:'Reviewer · Incomplete');
+    if(!agrees){
+      const fix=line(card,'button','Edit problem');
+      fix.onclick=()=>$('items').children[i].querySelector('button').click();
+    }
+  }
+  const agreed=rows.length-missing-disputed;
+  $('agreed').hidden=!agreed;
+  $('summary').textContent=agreed+' of '+rows.length+' agree. '+disputed+' disputed. '+missing+' incomplete.';
+  if(missing||disputed){
+    $('ready').textContent='Resolve open records and get another review before using this pack.';
+    return false;
+  }
+  if(rows.some(r=>assets.public.includes(r.task.id))){
+    $('ready').textContent='This pack includes public practice material. Keep it separate from the human study.';
+    return false;
+  }
+  if(topics.some(t=>count(t)!==10)){
+    $('ready').textContent='Check their reasons. The study needs ten problems per topic.';
+    return false;
+  }
+  return true;
+}
+$('returned').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value='';clearReview();
+  const current=version;
+  try{
+    const [rows,text]=await Promise.all([sheet(),file.text()]);
+    if(current!==version)return;
+    const review=JSON.parse(text);
+    if(!compare(rows,review))return;
+    const receipt={format:'apostate-pack/1',problems:pack.length,records:rows.length,prompts:pack.length*6,
+      pack_sha256:await digest(pack),review_sha256:await digest(review)};
+    if(current!==version)return;
+    $('ready').textContent='All labels agree. Check the reasons and reviewer independence. Keep the two source files private and verify the receipt before publication.';
+    $('receipt').hidden=false;
+    $('receipt').onclick=()=>download('receipt.json',JSON.stringify(receipt,null,2));
+  }catch(err){if(current===version)$('summary').textContent=err instanceof SyntaxError?'Open a saved review.json file.':err.message}
+};
+render();
+</script></html>

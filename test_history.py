@@ -53,3 +53,56 @@ class History(unittest.TestCase):
             h.audit(h.read(h.c.HERE / "cpu.json"), "cpu")
         with self.assertRaises(ValueError):
             h.align([1, 2], [3, 4])
+
+    def test_published(self):
+        report = h.report(h.published())
+        self.assertTrue(report["prediction"])
+        self.assertEqual(
+            report["shared"]["original"],
+            {"lost": [10, 15, 36, 49, 50, 66, 70, 71], "gained": [45, 55, 56, 63]},
+        )
+        for scores in report["hosts"].values():
+            self.assertTrue(all(not s["complete"] for s in scores.values()))
+            self.assertNotIn(10, scores["original"]["line"]["lost"])
+            self.assertIn(66, scores["original"]["line"]["lost"])
+
+    @unittest.skipUnless(__debug__, "Independent verifier uses assertions.")
+    def test_independent(self):
+        from research.history.verify import verify
+
+        report = h.report(h.published())
+        verify(report)
+        report["hosts"]["gpu"]["ara"]["whole"]["lost"].pop()
+        with self.assertRaises(AssertionError):
+            verify(report)
+
+    def test_controls(self):
+        data = h.published()["cpu"]
+        with self.assertRaises(ValueError):
+            h.audit(data, "gpu")
+        data["arms"]["random"]["answers"][0] = "wrong"
+        with self.assertRaisesRegex(ValueError, "unrelated"):
+            h.audit(data, "cpu")
+        data = h.published()["cpu"]
+        for arm in ("original", "zero", "restored"):
+            data["arms"][arm]["replies"][0] = "broken"
+        with self.assertRaisesRegex(ValueError, "repeat"):
+            h.audit(data, "cpu")
+
+    def test_mac_replay_guard(self):
+        import copy
+
+        import history_mac as mac
+
+        base, _rows, other = mac.reference()
+        record = {**mac.identity(base), "arms": {}}
+        for name in mac.METHODS:
+            replay = base["arms"][name]
+            record["arms"][name] = {
+                "replay": copy.deepcopy(replay),
+                "reversed": dict(replay, **replies(other), length_limited=[]),
+            }
+        self.assertEqual(mac.audit(record)["original"]["second"], list(range(1, 13)))
+        record["arms"]["instruction"]["replay"]["replies"][0] = "new"
+        with self.assertRaisesRegex(ValueError, "changed"):
+            mac.audit(record)

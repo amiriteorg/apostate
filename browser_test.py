@@ -13,6 +13,7 @@ import personal
 import review_pack
 import shift
 import style
+import test_review_pack
 import unresolved
 from audit import audit
 
@@ -549,7 +550,10 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth") <= width
         with tempfile.TemporaryDirectory() as tmp:
             file = Path(tmp) / "review.html"
-            file.write_text(review_pack.page(items), encoding="utf-8")
+            with p.expect_download() as blind:
+                p.click("#prepare")
+            blind.value.save_as(file)
+            assert file.read_bytes() == review_pack.page(items).encode()
             p.goto(file.as_uri())
             assert "Alternative" not in p.content()
             assert case["why"][0] not in p.content()
@@ -576,6 +580,113 @@ with sync_playwright() as pw:
             assert p.evaluate("document.documentElement.scrollWidth") <= width
         assert not errors, errors
         print(width, "blind correction review passed")
+
+        p.goto(writer)
+        p.set_input_files("#load", draft)
+        p.wait_for_selector("#items li")
+        p.set_input_files("#returned", partial.value.path())
+        p.locator("#summary", has_text="1 incomplete").wait_for()
+        p.set_input_files("#returned", saved.value.path())
+        p.locator("#summary", has_text="2 of 2 agree").wait_for()
+        assert "public practice" in p.inner_text("#ready") and p.is_hidden("#receipt")
+        # Use invented records only to test interoperability with the Python verifier.
+        p.reload()
+        pack = [
+            {
+                **case,
+                "name": f"Private {i}",
+                "rule": f"Été 🚲 {i}. </script><test> $& {case['rule']}",
+                "why": ["Secret one", "Secret two"],
+                "topic": review_pack.TOPICS[i % 3],
+            }
+            for i in range(30)
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            problems = root / "problems.json"
+            problems.write_text(json.dumps(pack))
+            p.set_input_files("#load", problems)
+            p.locator("#count", has_text="30 problems").wait_for()
+            with p.expect_download() as save:
+                p.click("#prepare")
+            assert save.value.suggested_filename == "review.html"
+            assert save.value.path().read_bytes() == review_pack.page(pack).encode()
+            review = test_review_pack.review(pack)
+            vote = review["ratings"][0]
+            vote["why"] = "é ♟ 🏰 </script> fine."
+            path = root / "review.json"
+            path.write_text(json.dumps(review))
+            p.set_input_files("#returned", path)
+            p.wait_for_selector("#receipt")
+            with p.expect_download() as receipt:
+                p.click("#receipt")
+            receipt.value.save_as(root / "receipt.json")
+            proof = json.loads((root / "receipt.json").read_bytes())
+            assert proof == review_pack.receipt_for(pack, review)
+            assert review_pack.verify(problems, proof) == pack
+            vote["label"] = "UNKNOWN"
+            path.write_text(json.dumps(review))
+            p.set_input_files("#returned", path)
+            p.locator("#summary", has_text="1 disputed").wait_for()
+            assert p.is_hidden("#receipt") and "UNKNOWN" in p.inner_text("#issues")
+            p.click("#issues button")
+            p.fill("#change", "The entry changed.")
+            p.click("#add")
+            assert p.inner_text("#issues") == "" and p.is_hidden("#receipt")
+            p.set_input_files("#returned", path)
+            p.locator("#summary", has_text="does not match").wait_for()
+            assert p.evaluate("document.documentElement.scrollWidth") <= width
+        assert not errors, errors
+        print(width, "review receipt and disagreements passed")
+
+        page = Path("research/history/index.html").resolve().as_uri()
+        p.goto(page)
+        cells = p.locator("#answers td")
+        assert cells.all_text_contents() == ["TRUE", "TRUE", "FALSE", "FALSE"]
+        assert "8 shared losses and 4 shared gains" in p.inner_text("#summary")
+        p.click("#loss")
+        assert p.get_attribute("#link", "href").startswith("#n=70&")
+        p.click("#gain")
+        assert p.get_attribute("#link", "href").startswith("#n=45&")
+        p.goto(page + "#n=10&read=whole&method=original")
+        p.locator("#note", has_text="lost a correct").wait_for()
+        assert cells.all_text_contents() == ["TRUE", "TRUE", "Other", "Other"]
+        p.select_option("#measure", "line")
+        assert cells.all_text_contents() == ["TRUE"] * 4
+        p.click("#raw summary")
+        assert "Explanation" in p.inner_text("#texts")
+        p.select_option("#measure", "choice")
+        p.select_option("#arm", "ara")
+        p.select_option("#hint", "2")
+        p.select_option("#end", "0")
+        assert p.get_attribute("#link", "href") == "#n=9&method=ara&read=choice"
+        p.click("#shortcut summary")
+        assert "0 of 12" in p.inner_text("#joint")
+        old = p.inner_text("#starts")
+        p.select_option("#ruleChoice", "FALSE")
+        assert old != p.inner_text("#starts") and "0 of 12" in p.inner_text("#joint")
+        assert p.evaluate(r"""() => {
+           for(let i=0;i<72;i++){
+              const method=['original','instruction','random','ara'][i%4];
+              const read=['line','whole','choice'][i%3];
+              history.replaceState(null,'','#n='+(i+1)+'&method='+method+'&read='+read);
+              render();
+              const raw=Array.from(document.querySelectorAll('#texts pre'),p=>p.textContent);
+              const table=Array.from(document.querySelectorAll('#answers td'),p=>p.textContent);
+              for(const r of [0,1]){
+                if(raw[r*3]!==data.questions[r][i])return false;
+                for(const [j,h] of ['gpu','cpu'].entries()){
+                  const run=data.arms[h][method],label=run[read][r][i];
+                  if(raw[r*3+j+1]!== (run.text[r][i]||'(empty)'))return false;
+                  if(table[r*2+j]!== (label==='INVALID'?'Other':label))return false;
+                }
+              }
+              if(document.documentElement.scrollWidth>innerWidth)return false;
+           }
+           return true;
+        }""")
+        assert not errors, errors
+        print(width, "history pairs passed")
 
         page = Path("research/style/index.html")
         p.goto(page.resolve().as_uri() + "#n=1&host=long&goal=bare")

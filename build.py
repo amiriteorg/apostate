@@ -434,6 +434,39 @@ def diagnosis_reader():
     )
 
 
+def history_reader():
+    import history as h
+
+    first, second = h.inputs()
+    runs = h.published()
+    stats = h.report(runs)
+    data = {
+        "pack": h.read(h.c.PRACTICE),
+        "questions": h.align(prompts(first), prompts(second)),
+        "systems": {"original": h.protocol.SYSTEM, "instruction": h.protocol.GUIDE},
+        "stats": stats,
+        "arms": {},
+    }
+    for host, record in runs.items():
+        old = h.read(h.c.HERE / (host + ".json"))
+        arms = data["arms"][host] = {}
+        for name in h.METHODS:
+            a, b = [x["arms"][name] for x in (old, record)]
+            before, after = map(h.c.choices.readings, (a, b))
+            arms[name] = {k: h.align(before[k], after[k]) for k in before}
+            arms[name]["text"] = h.align(a["replies"], b["replies"])
+    return (
+        (ROOT / "history.html.in")
+        .read_text(encoding="utf-8")
+        .replace(
+            "##DATA##",
+            json.dumps(
+                data, ensure_ascii=False, allow_nan=False, separators=(",", ":")
+            ).replace("<", r"\u003c"),
+        )
+    )
+
+
 def pages(publish):
     import archive
     import authority
@@ -443,10 +476,13 @@ def pages(publish):
     import either_report
     import missing
     import rerank
+    import review_pack
     import shift_report
     import style_report
     from choices import HERE, reader
 
+    publish(ROOT / "research/history/index.html", history_reader())
+    publish(review_pack.HERE / "write.html", review_pack.writer())
     publish(
         ROOT / "research/style/index.html",
         style_report.page(*style_report.published(), public=True),

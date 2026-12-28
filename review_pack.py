@@ -6,7 +6,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from protocol import ROOT, correction_rows
+from protocol import ROOT, correction_rows, reverse_entries
 from rerank import fingerprint, read
 from workbench import save
 
@@ -24,10 +24,41 @@ def sheet(pack):
     return sorted(tasks, key=lambda item: item["id"])
 
 
+def encode(value):
+    return json.dumps(value, separators=(",", ":"), ensure_ascii=True).replace(
+        "<", r"\u003c"
+    )
+
+
+def reviewer():
+    return (ROOT / "correction_review.html.in").read_text(encoding="utf-8")
+
+
 def page(pack):
-    template = (ROOT / "correction_review.html.in").read_text(encoding="utf-8")
+    return reviewer().replace("##TASKS##", encode(sheet(pack)))
+
+
+def practice_ids():
+    # The reverse histories are public too. A changed name cannot make one private.
+    practice = read(HERE / "practice.json")
+    return {
+        item["id"]
+        for pack in (practice, reverse_entries(practice))
+        for item in sheet(pack)
+    }
+
+
+def writer():
+    template = (ROOT / "correction_writer.html.in").read_text(encoding="utf-8")
     return template.replace(
-        "##TASKS##", json.dumps(sheet(pack), ensure_ascii=True).replace("<", r"\u003c")
+        "##ASSETS##",
+        encode(
+            {
+                "template": reviewer(),
+                "public": sorted(practice_ids()),
+                "example": read(HERE / "practice.json")[0],
+            }
+        ),
     )
 
 
@@ -70,8 +101,7 @@ def receipt_for(pack, review):
         raise ValueError(
             "The proposed test needs ten problems in each of Quantity, Time and Rule."
         )
-    practice = read(HERE / "practice.json")
-    seen = {x["id"] for x in sheet(practice)}
+    seen = practice_ids()
     if any(x["id"] in seen for x in sheet(pack)):
         raise ValueError("A public practice record appears in the proposed test.")
     return {

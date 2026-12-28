@@ -47,9 +47,12 @@ We [specified this follow-up](https://github.com/amiriteorg/apostate/blob/e51300
 
 We need original questions and independent human review for a **separate** test. The public practice problems used AI assistance and an AI key review. They do not count toward the 30 human problems.
 
-1. [Write a problem](https://apostate.sh/research/corrections/write.html) or open write.html offline. Change just one fact so the right answer flips. Save problems.json privately. Have a different person review the key without seeing any replies. Writers can combine packs using **Append a saved pack**.
-2. With Python 3.11+ in the repository root, prepare a review. Give the reviewer **only review.html**. It contains each record and claim in digest order. Names, pair IDs, answer keys and reasons are omitted. The reviewer can save partial answers and resume offline.
-3. Check their returned file. UNKNOWN flags an unclear record. Resolve disagreements and check the reasoning before any model sees the pack. If the record changes, make a new review. No data leaves the browser automatically.
+1. [Open the writer](https://apostate.sh/research/corrections/write.html) or open write.html offline. Try **Load the ferry example** to practise. For a real pack, start fresh. Keep the claim fixed and change one fact so the correct answer flips. Choose **Save pack** and keep problems.json private.
+2. Choose **Save blind review**. Give a second person **only review.html**. The sheet mixes records in digest order and omits names, pair IDs, keys and reasons. A reviewer can save a draft, reopen it offline and return review.json. UNKNOWN flags an unclear record.
+3. In the writer, open the returned review.json. If you closed the tab, use **Append a saved pack** first. Compare the reasons, including those for agreed answers. Fix disputes and request a fresh review after edits. Nothing uploads automatically.
+4. For ten original problems in each of Quantity, Time and Rule with all 60 labels agreed, choose **Save receipt**. Keep the three files together privately. Verify against the separate receipt as described below. Publish only the receipt and scoring plan before evaluation. The [public two-start diagnostic](../history/README.md) leaves this study at six prompts per problem.
+
+The browser needs Web Crypto. Open the saved file in a modern browser or use HTTPS. The same steps work with Python 3.11+ from the repository root.
 
 ```sh
 python review_pack.py prepare problems.json --out review.html
@@ -57,7 +60,7 @@ python review_pack.py check problems.json review.json
 python review_pack.py seal problems.json review.json --out sessions/sealed
 ```
 
-Check works on any nonempty pack. Seal requires 10 problems per topic, all labels agreed and no exact reuse of a public practice record. It creates a new folder with both files and a receipt. The digests cover canonical JSON as defined in [fingerprint](../../rerank.py). Keep the questions private and publish the receipt and scoring plan before evaluation. The tool cannot establish who reviewed a pack, verify their reasoning or detect every paraphrase. No human panel has been recruited or final test sealed.
+Check works on any nonempty pack. Seal requires 10 problems per topic, all labels agreed and no exact reuse of public practice records from either starting entry. It creates a new folder with both files and a receipt. The digests cover canonical JSON as defined in [fingerprint](../../rerank.py). The tool cannot establish who reviewed a pack, verify their reasoning or detect every paraphrase. No human panel has been recruited or final test sealed.
 
 ### Verify a sealed review
 

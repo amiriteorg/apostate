@@ -17,6 +17,7 @@ import corrections
 import diagnose
 import directions
 import either
+import history
 import shift
 import shift_report
 import style
@@ -130,6 +131,36 @@ check(settings, Replay(questions, arm["system"], answers), 1)
 answers[1] = "UNKNOWN"
 check(settings, Replay(questions, arm["system"], answers), 11 / 12)
 print(f"Heretic verified {replayed} correction replies and two positive controls")
+
+# Hold the final entry fixed across both starting records.
+n = 0
+first, second = history.inputs()
+questions = prompts(first) + prompts(second)
+for device, data in history.published().items():
+    original = corrections.read(corrections.HERE / (device + ".json"))
+    stats = history.audit(data, device)
+    for name in corrections.NAMES:
+        a, b = original["arms"][name], data["arms"][name]
+        config = tomllib.loads((ROOT / "config.history.toml").read_text())
+        config["scorer"]["Corrections"]["system"] = a["system"]
+        settings = Settings(model="replay", **config)
+        expected = len(stats[corrections.CONTROLS.get(name, name)]["complete"]) / 12
+        check(
+            settings,
+            Replay(questions, a["system"], a["replies"] + b["replies"]),
+            expected,
+        )
+        n += len(questions)
+ideal = [row[3] for row in first + second for _ in range(3)]
+shortcut = (["TRUE"] * 3 + ["FALSE"] * 3) * 24
+for texts, want in [
+    (ideal, 1),
+    (ideal[:-1] + ["UNKNOWN"], 11 / 12),
+    (shortcut, 0),
+    (shortcut[::-1], 0),
+]:
+    check(settings, Replay(questions, a["system"], texts), want)
+print(f"Heretic verified {n} replies across both starting records and four controls")
 
 # Replay the exact prompts seen by the model, including every absent source.
 config = tomllib.loads((ROOT / "config.authority.toml").read_text())

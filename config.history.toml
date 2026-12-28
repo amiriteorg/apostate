@@ -1,0 +1,8 @@
+# Evaluate only on public practice problems. Keep held-out records out of fitting.
+scorers = [
+    { plugin = "independence.py:Corrections", optimization = "none" },
+]
+
+[scorer.Corrections]
+pack = "research/corrections/practice.json"
+both_histories = true

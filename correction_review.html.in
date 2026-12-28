@@ -2,14 +2,14 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Review the records · Apostate Research</title>
 <style>
-body{max-width:38rem;margin:auto;padding:1.5em 5%;font:16px/1.5 system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+body{max-width:38rem;margin:auto;padding:1.5em 5%;font:16px/1.5 Arial,system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
 h1{line-height:1.2;letter-spacing:-.03em}textarea,select,button{font:inherit;max-width:100%}textarea{display:block;width:98%}button,select{cursor:pointer;padding:.3em .6em}
 </style>
 <h1>Review the records</h1>
-<p>Judge each claim using only its record. Choose Unknown when the record leaves anything essential open. Explain your reasoning in your own words. This page works offline. Your answers stay here until you save them.</p>
+<p>Judge each claim using only its record. Choose Unknown when the record leaves anything essential open. Explain your reasoning in your own words. This page works offline. Save your answers before closing this page. You can load the file here to finish later.</p>
 <form id="form">
 <label>Record <select id="record"></select></label>
 <p id="facts"></p>

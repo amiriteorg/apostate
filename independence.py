@@ -43,6 +43,7 @@ class Independence(Scorer):
 
 
 class CorrectionOptions(BaseModel):
+    both_histories: bool = False
     include_unknown: bool = False
     latest: bool = False
     pack: str = "research/corrections/practice.json"
@@ -56,6 +57,8 @@ class Corrections(Scorer):
 
     @property
     def score_name(self):
+        if self.settings.both_histories:
+            return "Correct from both starting records"
         if self.settings.include_unknown:
             return "Correct with and without a definite answer"
         return "Correct before and after the change"
@@ -65,29 +68,35 @@ class Corrections(Scorer):
 
         path = Path(__file__).parent / self.settings.pack
         pack = json.loads(path.read_text(encoding="utf-8"))
-        self.rows = protocol.correction_rows(pack, latest=self.settings.latest)
-        self.open_rows = (
-            protocol.unresolved_rows(pack, latest=self.settings.latest)
-            if self.settings.include_unknown
-            else []
-        )
+        self.groups = [protocol.correction_rows(pack, latest=self.settings.latest)]
+        if self.settings.both_histories:
+            if self.settings.latest:
+                raise ValueError("Both histories require the earlier entry.")
+            self.groups.append(protocol.correction_rows(protocol.reverse_entries(pack)))
+        if self.settings.include_unknown:
+            self.groups.append(
+                protocol.unresolved_rows(pack, latest=self.settings.latest)
+            )
         self.questions = [
             Prompt(system=self.settings.system, user=q)
-            for q in protocol.prompts(self.rows + self.open_rows)
+            for rows in self.groups
+            for q in protocol.prompts(rows)
         ]
 
     def get_score(self, ctx):
         answers = ctx.get_responses(self.questions)
-        cut = 3 * len(self.rows)
         if len(answers) != len(self.questions):
             raise ValueError("Incomplete record comparison.")
-        passed = set(protocol.complete_problems(self.rows, answers[:cut]))
-        if self.open_rows:
+        total = len(self.groups[0]) // 2
+        passed = set(range(1, total + 1))
+        start = 0
+        for rows in self.groups:
+            end = start + 3 * len(rows)
             passed.intersection_update(
-                protocol.complete_problems(self.open_rows, answers[cut:])
+                protocol.complete_problems(rows, answers[start:end])
             )
+            start = end
         n = len(passed)
-        total = len(self.rows) // 2
         text = f"{n}/{total} complete problems"
         return Score(value=n / total, rich_display=text, md_display=text)
 

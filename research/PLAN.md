@@ -20,6 +20,8 @@ The [new comparison](either/README.md) changes only the claim to require all thr
 
 The [reply preferences study](style/README.md) tested a 30,008-byte file on both machines. Neither edit passed. The original model gave explicit correct answers on all 15 disputed prompts when we extended the token budget. Before fitting another edit, separate the requested format from the answer, check for cutoffs and read disagreements blind. The [local workflow](style/README.md#try-your-own-questions) reuses the saved fit on new questions.
 
+[Reversing the starting record](history/README.md) exposed a shortcut. A rule using only whether the entries matched passed six of twelve problems from one start and zero from both. Use the [two-start Heretic evaluation](../config.history.toml) during development. Check the same final fact against different histories before trusting a gain.
+
 The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
 
 ## What the lab should release

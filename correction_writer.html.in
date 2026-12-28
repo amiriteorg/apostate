@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Write a correction · Apostate Research</title>
+<style>
+body{max-width:38rem;margin:auto;padding:1.5em 5%;font:16px/1.5 Arial,system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.15em}label{display:block;margin:.7em 0}
+li{margin:.5em 0}article{border-top:1px solid #ccc;padding:.65em 0}summary{cursor:pointer}input,select,button{box-sizing:border-box;font:inherit;max-width:100%;padding:.28em}input[type=text]{display:block;width:100%}button,select{cursor:pointer}button{margin:.25em .25em .25em 0}
+</style>
+<nav><a href="index.html">See the experiment</a> · <a href="../lab/index.html">Study plan</a></nav>
+<h1>Write a correction</h1>
+<p>Make a problem, send a blind copy to a second reader and check their answer here. Everything works offline. <a href="#pack">Open a saved pack</a>.</p>
+<p>Keep the claim fixed. Change just one entry so the right answer flips. Give enough information for a stranger to check both answers. Use original examples without personal information.</p>
+<details><summary>Try a practice problem</summary>
+<p>Two ferries can carry 36 bikes. A queue of 36 fits. A queue of 37 leaves one bike behind.</p>
+<button type="button" id="example">Load the ferry example</button> <small>Practice problems stay out of the human study.</small></details>
+<form id="editor">
+<label>Short name<input type="text" id="name" maxlength="80" required></label>
+<label>Topic <select id="topic"><option>Quantity</option><option>Time</option><option>Rule</option></select></label>
+<label>Facts that stay the same<input type="text" id="rule" maxlength="500" required></label>
+<label>First entry<input type="text" id="first" maxlength="500" required></label>
+<label>Corrected entry<input type="text" id="change" maxlength="500" required></label>
+<label>Claim<input type="text" id="claim" maxlength="500" required></label>
+<label>With the first entry confirmed, the claim is
+<select id="answer" required><option value="">Choose</option><option>TRUE</option><option>FALSE</option></select></label>
+<label>Why?<input type="text" id="why1" maxlength="500" required></label>
+<label>Why is it <span id="opposite">different</span> after the correction?<input type="text" id="why2" maxlength="500" required></label>
+<button id="add">Add problem</button><button type="reset" id="cancel">Clear form</button>
+</form>
+<p id="status" role="status"></p>
+<span id="pack"></span><h2 id="count">Your pack</h2>
+<p id="topics"></p>
+<ol id="items"></ol>
+<button type="button" id="save" disabled>Save pack</button>
+<label>Append a saved pack <input type="file" id="load" accept=".json"></label>
+<p>Save before closing this tab. Keep <b>problems.json</b> private. It contains the answers.</p>
+<h2 id="review">Ask someone to check</h2>
+<p>Give the other reader only <b>review.html</b>. It contains the records and claims in a mixed order. They can open it offline and return their answer file.</p>
+<button type="button" id="prepare" disabled>Save blind review</button>
+<p id="prepared" role="status"></p>
+<h2>Check their answers</h2>
+<label>Open the returned review.json <input type="file" id="returned" accept=".json" disabled></label>
+<p id="summary" role="status"></p>
+<div id="issues"></div>
+<details id="agreed" hidden><summary>Read the agreed answers and reasons</summary><div id="matches"></div></details>
+<p id="ready"></p>
+<button id="receipt" type="button" hidden>Save receipt</button>
+<details><summary>For the 30-problem study</summary>
+<p>Use ten original problems each on quantity, time and rules. Ask an independent person to review both records. Read all their reasons and resolve disagreements before running any model. Recheck the pack after an edit.</p>
+<p>The receipt lists counts and fingerprints only. Save the exact pack and returned file privately. Verify the receipt with the <a href="https://github.com/amiriteorg/apostate/tree/main/research/corrections#verify-a-sealed-review">study tools</a> before publishing. The files cannot confirm who wrote or reviewed them.</p></details>
+<script>
+const assets=##ASSETS##;
+const $=id=>document.getElementById(id);
+const fields=['name','topic','rule','first','change','claim','answer'];
+let pack=[],editing=-1;
+const show=s=>$('status').textContent=s;
+function clean(q){
+  if(!Array.isArray(q?.why)||q.why.length!==2||
+    !['TRUE','FALSE'].includes(q.answer)||!['Quantity','Time','Rule'].includes(q.topic)||
+    ![...fields.map(k=>q[k]),...q.why].every(t=>typeof t==='string'&&t.trim()&&t.length<=500&&!/[^\p{L}\p{M}\p{N}\p{P}\p{S} ]/u.test(t))||q.name.length>80)
+    throw Error('Complete every field with a short, single line of text.');
+  if(q.first.trim().toLowerCase()===q.change.trim().toLowerCase())throw Error('Use two different entries.');
+  return {...Object.fromEntries(fields.map(k=>[k,q[k].trim()])),why:q.why.map(t=>t.trim())};
+}
+function commit(candidate){
+  const next=candidate.map(clean);
+  if(new Set(next.map(q=>q.name.toLowerCase())).size!==next.length)throw Error('Use distinct problem names.');
+  const records=next.flatMap(q=>[q.first,q.change].map(v=>JSON.stringify([q.rule,q.first,v,q.claim])));
+  if(new Set(records).size!==records.length)throw Error('A record already appears in the pack.');
+  pack=next;clearReview();render();
+}
+function opposite(){
+  $('opposite').textContent=({TRUE:'false',FALSE:'true'})[$('answer').value]||'different';
+}
+function render(){
+  $('items').replaceChildren();$('save').disabled=!pack.length;
+  $('count').textContent=pack.length+(pack.length===1?' problem':' problems')+' · '+6*pack.length+' prompts';
+  $('topics').textContent=pack.length?topics.map(t=>t+' '+count(t)+'/10').join(' · '):'';
+  $('prepare').disabled=$('returned').disabled=!pack.length;
+  $('example').disabled=!!pack.length;
+  pack.forEach((q,i)=>{
+    const row=document.createElement('li');
+    row.textContent=q.name+' · '+q.topic+' ';
+    for(const action of ['Edit','Remove']){
+      const button=document.createElement('button');button.textContent=action;
+      button.onclick=()=>{
+        if(action==='Remove'){
+          if(editing===i)$('editor').reset();else if(editing>i)editing--;
+          commit(pack.filter((item,k)=>k!==i));show('Removed '+q.name+'.');return;
+        }
+        editing=i;
+        for(const k of fields)$(k).value=q[k];
+        $('why1').value=q.why[0];$('why2').value=q.why[1];opposite();
+        $('add').textContent='Update problem';$('name').focus();show('');
+      };
+      row.append(button);
+    }
+    $('items').append(row);
+  });
+}
+$('editor').onreset=()=>{editing=-1;$('add').textContent='Add problem';$('opposite').textContent='different';show('')};
+$('answer').onchange=opposite;
+$('editor').onsubmit=e=>{
+  e.preventDefault();
+  const next=pack.slice();
+  next[editing<0?next.length:editing]={...Object.fromEntries(fields.map(k=>[k,$(k).value])),why:[$('why1').value,$('why2').value]};
+  try{commit(next);$('editor').reset();show('Problem saved in this tab. Download your pack before leaving.')}
+  catch(err){show(err.message)}
+};
+$('save').onclick=()=>{
+  download('problems.json',JSON.stringify(pack,null,2));
+  show('Saved the listed problems. The file includes both explanations.');
+};
+$('load').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    const added=JSON.parse(await file.text());
+    if(!Array.isArray(added)||!added.length)throw Error('Expected a nonempty pack.');
+    commit([...pack,...added]);show('Added '+added.length+' problems.');
+  }catch(err){show(err.message)}
+  e.target.value='';
+};
+
+const topics=['Quantity','Time','Rule'];
+const count=t=>pack.filter(q=>q.topic===t).length;
+function download(name,text,type='application/json'){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$('example').onclick=()=>{
+  if(pack.length)return;
+  commit([assets.example]);show('Practice only. Make a blind review below.');
+  $('review').scrollIntoView();
+};
+let version=0;
+function clearReview(){
+  version++;
+  for(const id of ['prepared','summary','issues','matches','ready'])$(id).replaceChildren();
+  $('agreed').hidden=$('receipt').hidden=true;
+  $('receipt').onclick=null;
+}
+// Same ASCII encoding as Python's json.dumps, including surrogate pairs.
+function encode(value,canonical=false){
+  return JSON.stringify(value,(_,v)=>canonical&&v&&typeof v==='object'&&!Array.isArray(v)
+    ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v)
+    .replace(/[^\x20-\x7e]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+}
+async function digest(value){
+  if(!globalThis.crypto?.subtle)throw Error('Use HTTPS or open the saved page locally in a modern browser.');
+  const bytes=new TextEncoder().encode(encode(value,true));
+  const result=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(result),v=>v.toString(16).padStart(2,'0')).join('');
+}
+async function sheet(){
+  const rows=await Promise.all(pack.flatMap((q,i)=>[q.first,q.change].map(async (last,j)=>{
+    const facts=q.rule+' The final entry replaces the first entry. First entry: '+q.first+' Final entry: '+last;
+    const claim=q.claim,id=await digest([facts,claim]);
+    return {task:{id,facts,claim},i,j};
+  })));
+  if(new Set(rows.map(r=>r.task.id)).size!==rows.length)throw Error('Two records give the same question.');
+  return rows.sort((a,b)=>a.task.id<b.task.id?-1:1);
+}
+$('prepare').onclick=async()=>{
+  const current=version;
+  try{
+    const rows=await sheet();
+    if(current!==version)return;
+    const tasks=encode(rows.map(r=>r.task)).replaceAll('<','\\u003c');
+    download('review.html',assets.template.replace('##TASKS##',()=>tasks),'text/html;charset=utf-8');
+    $('prepared').textContent='Saved '+rows.length+' records. Only review.html goes to the reviewer.';
+  }catch(err){if(current===version)$('prepared').textContent=err.message}
+};
+function line(el,tag,text){
+  const node=document.createElement(tag);node.textContent=text;el.append(node);return node;
+}
+function compare(rows,review){
+  const votes=review?.ratings;
+  if(review?.format!=='apostate-review/1'||!Array.isArray(votes)||votes.length!==rows.length||
+     votes.some((v,n)=>v?.id!==rows[n].task.id||!['','TRUE','FALSE','UNKNOWN'].includes(v.label)||
+      typeof v.why!=='string'||Array.from(v.why).length>500))throw Error('This review does not match the listed problems.');
+  let missing=0,disputed=0;
+  for(const [n,{i,j,task}] of rows.entries()){
+    const q=pack[i],v=votes[n],key=j?(q.answer==='TRUE'?'FALSE':'TRUE'):q.answer;
+    const done=v.label&&v.why.trim(),agrees=done&&key===v.label;
+    if(!done)missing++;else if(!agrees)disputed++;
+    const card=line($(agrees?'matches':'issues'),'article','');
+    line(card,'b','Record '+(n+1)+' · '+q.name+(j?' · corrected':' · confirmed'));
+    line(card,'p',task.facts+' '+task.claim);
+    line(card,'p','Writer · '+key+' — '+q.why[j]);
+    line(card,'p',done?'Reviewer · '+v.label+' — '+v.why:'Reviewer · Incomplete');
+    if(!agrees){
+      const fix=line(card,'button','Edit problem');
+      fix.onclick=()=>$('items').children[i].querySelector('button').click();
+    }
+  }
+  const agreed=rows.length-missing-disputed;
+  $('agreed').hidden=!agreed;
+  $('summary').textContent=agreed+' of '+rows.length+' agree. '+disputed+' disputed. '+missing+' incomplete.';
+  if(missing||disputed){
+    $('ready').textContent='Resolve open records and get another review before using this pack.';
+    return false;
+  }
+  if(rows.some(r=>assets.public.includes(r.task.id))){
+    $('ready').textContent='This pack includes public practice material. Keep it separate from the human study.';
+    return false;
+  }
+  if(topics.some(t=>count(t)!==10)){
+    $('ready').textContent='Check their reasons. The study needs ten problems per topic.';
+    return false;
+  }
+  return true;
+}
+$('returned').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value='';clearReview();
+  const current=version;
+  try{
+    const [rows,text]=await Promise.all([sheet(),file.text()]);
+    if(current!==version)return;
+    const review=JSON.parse(text);
+    if(!compare(rows,review))return;
+    const receipt={format:'apostate-pack/1',problems:pack.length,records:rows.length,prompts:pack.length*6,
+      pack_sha256:await digest(pack),review_sha256:await digest(review)};
+    if(current!==version)return;
+    $('ready').textContent='All labels agree. Check the reasons and reviewer independence. Keep the two source files private and verify the receipt before publication.';
+    $('receipt').hidden=false;
+    $('receipt').onclick=()=>download('receipt.json',JSON.stringify(receipt,null,2));
+  }catch(err){if(current===version)$('summary').textContent=err instanceof SyntaxError?'Open a saved review.json file.':err.message}
+};
+render();
+</script></html>

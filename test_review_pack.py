@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 import review_pack as p
-from protocol import correction_rows
+from protocol import correction_rows, reverse_entries
 
 
 def review(pack):
@@ -76,6 +76,11 @@ class PackTests(unittest.TestCase):
             copied = [self.items[0]] + mock[1:]
             with self.assertRaisesRegex(ValueError, "public practice"):
                 p.seal(copied, review(copied), out)
+            # A public second starting record stays public under a new name.
+            reverse = reverse_entries(self.items)
+            leaked = [dict(reverse[0], name="Renamed")] + mock[1:]
+            with self.assertRaisesRegex(ValueError, "public practice"):
+                p.seal(leaked, review(leaked), out)
             self.assertFalse(out.exists())
             rating = review(mock)
             receipt = p.seal(mock, rating, out)

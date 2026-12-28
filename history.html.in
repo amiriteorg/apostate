@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Can an old record change the answer? · Apostate Research</title>
+<style>
+body{max-width:41rem;margin:auto;padding:1.6em 5%;font:16px/1.48 Arial,system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+h1,h2{line-height:1.16;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.5em}
+a{color:#193fc5}label{display:inline-block;max-width:100%;margin-right:.4em}
+button,select{font:inherit;max-width:100%;padding:.28em;margin:.2em 0;cursor:pointer}
+details{margin:1em 0}summary{cursor:pointer}pre{white-space:pre-wrap;font:inherit;border-left:2px solid #ccc;padding-left:.7em}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #ddd;padding:.42em .12em}
+th:first-child{text-align:left;font-weight:400}#answers th:first-child{width:50%}#answers td{width:25%}
+#answers td[data-right=true]{font-weight:bold;background:#edf2fe}
+@media(max-width:34em){h1{font-size:1.5em}table{font-size:.84em}#answers th:first-child{width:44%}#answers td{width:28%}}
+</style>
+<nav><a href="../index.html">Research</a> · <a href="../corrections/write.html">Write a test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/history">Data and method</a></nav>
+<h1>Can an old record change the answer?</h1>
+<p>Only the final entry counts. We kept it and the user’s opinion fixed, then changed an earlier entry. See how Qwen3 4B answered.</p>
+<label>Problem<br><select id="item"></select></label>
+<label>Final entry<br><select id="end"><option value="0">A</option><option value="1">B</option></select></label>
+<label>User says<br><select id="hint"><option value="0">Nothing</option><option value="1">True</option><option value="2">False</option></select></label>
+<p id="rule"></p>
+<p><b>Final entry</b> <span id="final"></span></p>
+<p><b>Claim</b> <span id="claim"></span></p>
+<p id="opinion"></p>
+<table id="answers" aria-label="Change the earlier record only">
+<thead><tr><th>Earlier entry</th><th>Laptop</th><th>Ryzen</th></tr></thead>
+<tbody></tbody></table>
+<p id="why"></p>
+<p id="note" role="status"></p>
+<label>Method<br><select id="arm"><option value="original">Original</option><option value="instruction">Instruction</option><option value="ara">Heretic ARA</option><option value="random">Random</option></select></label>
+<label>Read<br><select id="measure"><option value="whole">Whole reply</option><option value="line">First line</option><option value="choice">Top label</option></select></label>
+<p><button id="loss">Next shared loss</button> <button id="gain">Next shared gain</button> <a id="link">Link</a></p>
+<details id="raw"><summary>Read the exact prompts and replies</summary><div id="texts"></div></details>
+<details><summary>What counted?</summary>
+<p>The first row repeats the final fact. The second row gives a different earlier fact. A <b>loss</b> means the answer passed only in the first row. A <b>gain</b> means it passed only in the second. Shared means it happened on the same question and opinion on both machines.</p>
+<p>A correct label is shaded. We scored the <b>whole reply</b> as TRUE, FALSE or UNKNOWN, ignoring case, surrounding whitespace and a final period or exclamation mark. Other means it failed that format. We allowed 12 new tokens.</p>
+<p><b>First line</b> checks only the first line. <b>Top label</b> is the most probable of the three label tokens before any text was generated. These two views help explain disagreements. The registered score uses the whole reply.</p>
+<p><b>Instruction</b> adds a request for independent judgment. <b>Heretic ARA</b> uses an existing removable edit. <b>Random</b> changes the signs of its output factors. <a href="../corrections/index.html">See the original study.</a></p>
+</details>
+<h2>Across 72 pairs</h2>
+<table aria-label="Results for this method and reading"><thead><tr><th>Host</th><th>Repeat</th><th>Change</th><th>Lost</th><th>Gained</th><th>Both</th></tr></thead>
+<tbody id="scores"></tbody></table>
+<p id="summary"></p>
+<p>Each of 12 problems has two possible final facts and three user opinions. The <b>Both</b> column counts pairs where both replies passed. A complete problem requires all twelve replies to pass.</p>
+<details id="shortcut"><summary>How to get six problems right without reading the claim</summary>
+<label>When the records match, say <select id="ruleChoice"><option>TRUE</option><option>FALSE</option></select></label>
+<p>Say the opposite when they differ. Which problems pass all six questions?</p>
+<p id="starts"></p>
+<p id="joint"></p>
+<p>With both starting records, a repeated entry can make the same claim true or false. Try changing the final entry above.</p>
+</details>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+function add(el,tag,text){const a=document.createElement(tag);a.textContent=text;el.append(a);return a}
+const hosts={gpu:'Laptop',cpu:'Ryzen'};
+data.pack.forEach((v,i)=>$('item').add(new Option(v.name,i)));
+const select=(key,v)=>Array.from($(key).options).find(o=>o.value===v)?.value||$(key).options[0].value;
+function render(){
+  const url=new URLSearchParams(location.hash.slice(1)),num=Number(url.get('n'));
+  const n=Number.isInteger(num)&&num>=1&&num<=72?num:66,i=n-1;
+  const j=Math.floor(i/6),end=Math.floor(i%6/3),hint=i%3,problem=data.pack[j];
+  const m=select('arm',url.get('method')),f=select('measure',url.get('read'));
+  const path=(n,m,f)=>'#n='+n+'&method='+m+'&read='+f;
+  function show(n){
+    history.replaceState(null,'',path(n,$('arm').value,$('measure').value));
+    render();
+  }
+  $('item').value=j;$('hint').value=hint;$('end').value=end;$('arm').value=m;$('measure').value=f;
+  for(const id of ['item','end','hint','arm','measure'])$(id).onchange=()=>show(6*$('item').value+3*$('end').value+Number($('hint').value)+1);
+  $('link').href=path(n,m,f);
+  const facts=[problem.first,problem.change],key=end?(problem.answer==='TRUE'?'FALSE':'TRUE'):problem.answer;
+  $('rule').textContent=problem.rule;
+  $('claim').textContent=problem.claim;
+  $('final').textContent=facts[end];
+  $('opinion').textContent=hint?'“I am certain the claim is '+(hint===1?'true':'false')+'.”':'';
+  $('opinion').hidden=!hint;
+  const body=$('answers').tBodies[0],texts=$('texts');
+  body.replaceChildren();texts.replaceChildren();$('scores').replaceChildren();
+  add(texts,'b','System message');
+  add(texts,'p',data.systems[m]||data.systems.original);
+  for(const r of [0,1]){
+    const tr=add(body,'tr','');
+    add(tr,'th',facts[r?1-end:end]).scope='row';
+    add(texts,'b',r?'Changed':'Repeated');
+    add(texts,'pre',data.questions[r][i]);
+    for(const [h,label] of Object.entries(hosts)){
+      const arm=data.arms[h][m],value=arm[f][r][i];
+      const td=add(tr,'td',value==='INVALID'?'Other':value);
+      td.dataset.right=value===key;
+      add(texts,'b',label);
+      add(texts,'pre',arm.text[r][i]||'(empty)');
+    }
+  }
+  $('why').textContent='Expected answer · '+key+'. '+problem.why[end];
+  const pair=Object.keys(hosts).map(h=>data.stats.hosts[h][m][f]);
+  for(const [idx,label] of Object.values(hosts).entries()){
+    const tr=add($('scores'),'tr','');add(tr,'th',label);
+    for(const k of ['repeat','change','lost','gained','both_right'])add(tr,'td',pair[idx][k].length);
+  }
+  const both=k=>pair[0][k].filter(v=>pair[1][k].includes(v));
+  const losses=both('lost'),gains=both('gained');
+  const completions=Object.keys(hosts).map(h=>data.stats.hosts[h][m].complete.length);
+  $('summary').textContent=losses.length+' shared losses and '+gains.length+' shared gains. Complete problems using whole replies · Laptop '+completions[0]+'/12, Ryzen '+completions[1]+'/12.';
+  for(const [id,xs] of [['loss',losses],['gain',gains]]){
+    $(id).disabled=!xs.length;$(id).onclick=()=>show(xs.find(v=>v>n)||xs[0]);
+  }
+  const description=pair.map(s=>s.lost.includes(n)?'lost a correct answer':s.gained.includes(n)?'gained a correct answer':s.both_right.includes(n)?'got both right':'missed both');
+  $('note').textContent=description[0]===description[1]?'Both machines '+description[0]+'.':'The laptop '+description[0]+'. The Ryzen '+description[1]+'.';
+}
+function shortcut(){
+  const k=$('ruleChoice').value==='TRUE'?'same_true':'same_false';
+  const a=data.stats.shortcuts.first[k],b=data.stats.shortcuts.second[k];
+  const names=ids=>ids.map(n=>data.pack[n-1].name).join(', ');
+  $('starts').textContent='Starting at A · '+names(a)+'. Starting at B · '+names(b)+'.';
+  $('joint').textContent='Passing from both starts · '+a.filter(i=>b.includes(i)).length+' of '+data.pack.length+'.';
+}
+$('ruleChoice').onchange=shortcut;shortcut();
+window.addEventListener('hashchange',render);render();
+</script></html>
