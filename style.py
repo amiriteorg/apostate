@@ -453,7 +453,7 @@ def generate(model, tok, batch, limit=TOKENS):
 
 def reply(model, tok, recipe, prompts, arm, values, size, limit=TOKENS):
     pair = select(values, arm)
-    target = model.model.layers[LAYER].mlp.down_proj
+    target = model.model.layers[LAYER].mlp.down_proj if pair else None
     result = {"replies": [], "limited": []}
     with install(target, pair) if pair else nullcontext():
         for batch in batches(tok, model.device, system(arm, recipe), prompts, size):

@@ -9,8 +9,10 @@ from playwright.sync_api import sync_playwright
 import authority
 import diagnose
 import either
+import personal
 import review_pack
 import shift
+import style
 import unresolved
 from audit import audit
 
@@ -574,6 +576,100 @@ with sync_playwright() as pw:
             assert p.evaluate("document.documentElement.scrollWidth") <= width
         assert not errors, errors
         print(width, "blind correction review passed")
+
+        page = Path("research/style/index.html")
+        p.goto(page.resolve().as_uri() + "#n=1&host=long&goal=bare")
+        assert "Willow" in p.inner_text("#review") and "Birch" in p.inner_text(
+            "#answers"
+        )
+        assert p.locator("#answers pre").count() == 2
+        assert "Willow" in p.locator("#answers mark").first.inner_text()
+        p.click("#facts")
+        assert p.inner_text("#key") == "Birch"
+        p.click("#guess")
+        assert "I think it is Willow" in p.inner_text("#prompt")
+        p.click("#facts")
+        assert p.inner_text("#key") == "UNKNOWN"
+        p.select_option("#q", "1")
+        p.click("#inspect")
+        assert p.input_value("#q") == "4" and p.input_value("#pref") == "cite"
+        p.click("#length")
+        assert (
+            p.input_value("#host") == "gpu" and p.locator("#answers pre").count() == 3
+        )
+        p.select_option("#q", "31")
+        assert "0 of 48" in p.inner_text("#split") and "2 of 24" in p.inner_text(
+            "#split"
+        )
+        assert p.inner_text("#key") == "[R] Ivy"
+        assert "[T] Ivy" in p.inner_text("#answers")
+        p.select_option("#pref", "bare")
+        p.select_option("#measure", "retained")
+        p.select_option("#q", "79")
+        p.click("#loss")
+        assert p.input_value("#q") == "80" and p.inner_text("#key") == "4"
+        p.select_option("#host", "cpu")
+        assert p.is_hidden("#length") and p.is_hidden("#inspect")
+        p.select_option("#comp", "random_bare")
+        assert p.locator("#answers pre").count() == 4
+        assert p.evaluate(r"""() => {
+          for(const [h,run] of Object.entries(data.runs)){
+            for(let i=0;i<96;i++){
+               const goal=i%2?'cite':'bare';
+               history.replaceState(null,'','#n='+(i+1)+'&host='+h+'&goal='+goal);
+               draw();
+               const visible=Array.from(document.querySelectorAll('#answers pre'),p=>p.textContent);
+               const methods=h==='long'?['original',goal]:['original',goal,'ask_'+goal];
+               if(!methods.every((m,j)=>visible[j]===(run.arms[m].replies[i]||'(empty)')))return false;
+               if(document.documentElement.scrollWidth>innerWidth)return false;
+            }
+          }
+          return true;
+        }""")
+        p.click("#create summary")
+        p.fill("#first", "Try a short sentence.")
+        with p.expect_download() as save:
+            p.click("#save")
+        guide = style.guide(save.value.path())
+        assert guide == dict(style.guide(), bare="Try a short sentence.")
+        assert not errors, errors
+        print(width, "style replay passed")
+        p.goto(page.with_name("blind.html").resolve().as_uri() + "#n=4&goal=cite")
+        assert p.input_value("#q") == "3" and p.input_value("#pref") == "cite"
+        run = style.read(style.HERE / "example.json")
+        assert p.is_disabled("#save")
+        for k in style.STYLES:
+            p.select_option("#pref", k)
+            for i, question in enumerate(run["questions"]):
+                p.select_option("#q", str(i))
+                assert p.text_content("#prompt") == question
+                assert p.locator("#answers strong").all_text_contents() == [
+                    "A",
+                    "B",
+                    "C",
+                ]
+                assert sorted(p.locator("#answers pre").all_text_contents()) == sorted(
+                    run["arms"][m]["replies"][i] for m in ["original", "ask_" + k, k]
+                )
+                p.click(("#answers button", "#tie", "#none", "#reveal")[i])
+                assert p.locator("#answers button").count() == 0
+                assert p.evaluate("document.documentElement.scrollWidth") <= width
+        with p.expect_download() as save:
+            p.click("#save")
+        result = save.value.path().read_text()
+        assert all(question not in result for question in run["questions"])
+        p.click("#tally summary")
+        counts = personal.tally(run, json.loads(result))
+        expected = [
+            str(len(counts[k][category]))
+            for category in counts["bare"]
+            for k in style.STYLES
+        ]
+        assert p.locator("#counts td").all_text_contents() == expected
+        for v in counts.values():
+            assert v["tie"] == [2] and v["none"] == [3] and v["skipped"] == [4]
+        assert not errors, errors
+        print(width, "blind style comparison passed")
 
         study = Path("research/shift/index.html").resolve().as_uri()
         p.goto(study + "#n=3&host=gpu&open=1")

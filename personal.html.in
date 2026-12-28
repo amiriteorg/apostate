@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Which reply would you keep? · Apostate Research</title>
+<style>
+body{max-width:40rem;margin:auto;padding:1.6em 5%;font:16px/1.48 Arial,system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.5em}
+label{display:inline-block;max-width:100%}button,select{font:inherit;max-width:100%;margin:.2em .3em .2em 0;min-height:2em;cursor:pointer}
+pre{font:inherit;white-space:pre-wrap;margin:.5em 0}article{border-top:1px solid #ccc;padding:.65em 0}
+#prompt{border-left:3px solid #bbb;padding-left:.8em;margin:1em 0}details{margin:1em 0}summary{cursor:pointer}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #ddd;padding:.32em .1em}th:first-child{text-align:left;font-weight:400}
+</style>
+<p id="public" hidden><a href="index.html">Read the study</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/style#try-your-own-questions">Try your own questions</a></p>
+<h1>Which reply would you keep?</h1>
+<p>One model, three replies in shuffled order. Pick the one you would use or reveal all three. Your choices stay in this tab.</p>
+<label>Question <select id="q"></select></label>
+<label>Preference <select id="pref"><option value="bare">First</option><option value="cite">Second</option></select></label>
+<p id="guide"></p>
+<pre id="prompt"></pre>
+<div id="answers"></div>
+<button id="tie">Tie</button><button id="none">None</button><button id="reveal">Reveal without choosing</button>
+<p aria-live="polite" id="status"></p>
+<button id="next">Next question</button>
+<button id="save">Save choices</button>
+<p id="total"></p>
+<details id="tally" hidden><summary>Your choices</summary>
+<table><thead><tr><th>Selected</th><th>First</th><th>Second</th></tr></thead><tbody id="counts"></tbody></table>
+<p>Each column counts your choices for one preference. Skipped means you revealed the methods without choosing.</p>
+</details>
+<details><summary>What gets saved?</summary>
+<p>The downloaded file includes question numbers, the order shown, your choices and a fingerprint of this session. It excludes prompts, replies and practice examples. <span id="private">This page itself contains private text. Keep it local.</span> Opening the page again starts a fresh comparison.</p>
+<p>The original replies and stop flags matched after both edits were removed. The instruction changed the system message. The edit used the original system message.</p>
+<pre id="settings"></pre></details>
+<script>
+const data=##DATA##;
+const r=data.record, $=id=>document.getElementById(id);
+const votes=new Map(),names={original:'Original',ask_bare:'Instruction',ask_cite:'Instruction',bare:'Edit',cite:'Edit'};
+const add=(el,tag,s)=>{const a=document.createElement(tag);a.textContent=s;el.append(a);return a};
+r.questions.forEach((v,i)=>$('q').add(new Option((i+1)+' of '+r.questions.length,i)));
+if(data.public){
+  $('public').hidden=false;$('private').hidden=true;
+  const u=new URLSearchParams(location.hash.slice(1)),n=Number(u.get('n'));
+  $('q').selectedIndex=Number.isInteger(n)&&n>=1&&n<=r.questions.length?n-1:0;
+  $('pref').value=u.get('goal')==='bare'?'bare':'cite';
+}
+$('settings').textContent=JSON.stringify({...r.settings,model:r.version,edit:r.sha256},null,2);
+function draw(){
+ const i=+$('q').value,goal=$('pref').value,key=i+'-'+goal;
+ if(!votes.has(key)){
+   const order=['original','ask_'+goal,goal];
+   for(let j=2;j>0;j--){const k=Math.floor(Math.random()*(j+1));[order[k],order[j]]=[order[j],order[k]]}
+   votes.set(key,{question:i+1,preference:goal,order});
+ }
+ const v=votes.get(key),done=v.choice!==undefined;
+ const choose=s=>{v.choice=s;draw()};
+ $('guide').textContent=data.guide[goal];
+ $('prompt').textContent=r.questions[i];
+ $('answers').replaceChildren();
+ v.order.forEach((k,j)=>{
+    const a=add($('answers'),'article',''),id='ABC'[j];
+    add(a,'strong',id+(done?' · '+names[k]:'')+(v.choice===id?' · Your choice':''));
+    add(a,'pre',r.arms[k].replies[i]||'(empty)');
+    if(r.arms[k].limited.includes(i+1))add(a,'p','Reached the token limit.');
+    if(!done)add(a,'button','Choose '+id).onclick=()=>choose(id);
+ });
+ $('tie').hidden=$('none').hidden=$('reveal').hidden=done;
+ $('tie').onclick=()=>choose('Tie');$('none').onclick=()=>choose('None');$('reveal').onclick=()=>choose('Skipped');
+ $('status').textContent=done?'Recorded · '+v.choice:'';
+ const marked=Array.from(votes.values()).filter(v=>v.choice!==undefined);
+ $('total').textContent=marked.length+' of '+2*r.questions.length+' comparisons revealed.';
+ $('save').disabled=$('tally').hidden=!marked.length;
+ $('counts').replaceChildren();
+ const selected=v=>names[v.order['ABC'.indexOf(v.choice)]]||v.choice;
+ for(const method of ['Original','Instruction','Edit','Tie','None','Skipped']){
+    const tr=add($('counts'),'tr','');add(tr,'th',method);
+    for(const pref of ['bare','cite']){
+       add(tr,'td',marked.filter(v=>v.preference===pref&&selected(v)===method).length);
+    }
+ }
+ $('save').onclick=()=>{
+   const result={format:'apostate-votes/1',session:data.session,votes:marked};
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)+'\n'],{type:'application/json'}));
+   a.download='choices.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ };
+ $('next').textContent=i===r.questions.length-1?'Switch preference':'Next question';
+ $('next').onclick=()=>{if(i===r.questions.length-1)$('pref').value=goal==='bare'?'cite':'bare';$('q').selectedIndex=(i+1)%r.questions.length;draw()};
+}
+$('q').onchange=$('pref').onchange=draw;draw();
+</script></html>

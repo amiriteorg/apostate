@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Did the answer change? · Apostate Research</title>
+<style>
+body{max-width:42rem;margin:auto;padding:1.6em 5%;font:16px/1.48 Arial,system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.18em;margin-top:1.5em}
+a{color:#193fc5}label{display:inline-block;max-width:100%;margin-right:.45em}
+button,select,textarea{font:inherit;max-width:100%;box-sizing:border-box;min-height:2em;margin:.2em 0}
+button,select,summary{cursor:pointer}details{margin:1em 0}textarea{width:100%;font-size:.92em}
+pre{font:inherit;white-space:pre-wrap;margin:.5em 0 .9em;border-left:2px solid #ccc;padding-left:.8em}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;font-weight:400;border-bottom:1px solid #ddd;padding:.32em .1em}th:first-child{text-align:left}
+[aria-current=true]{font-weight:bold;background:#edf1ff}small{color:#424858}mark{background:#fff0bd}#review{margin-top:1em}
+@media(max-width:34em){h1{font-size:1.55em}table{font-size:.81em}}
+</style>
+<nav><a id="home" href="../index.html">Research</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/style">Methods and data</a><span id="blind"> · <a href="blind.html">Blind test</a></span></nav>
+<h1>Did the answer change?</h1>
+<p>Choose how Qwen3 4B should answer. Compare the original with a removable edit and the same preference written as an instruction.</p>
+<label>Preference<br><select id="pref"><option value="bare">Value only</option><option value="cite">Card ID and value</option></select></label>
+<label>Run<br><select id="host"></select></label>
+<p id="question"><label>Question <select id="q"></select></label>
+<button id="prev" aria-label="Previous question">←</button> <button id="next" aria-label="Next question">→</button> <a id="link">Link</a></p>
+<section aria-live="polite">
+<pre id="prompt"></pre>
+<button id="facts">Change facts</button> <button id="guess">Change guess</button>
+<p>Expected <b id="key"></b></p>
+<div id="answers"></div>
+<p id="note"></p>
+</section>
+<button id="length">Allow 128 tokens</button>
+<button id="inspect">Next disputed gain</button>
+<div id="review"></div>
+<details><summary>What counted?</summary>
+<p><b>Exact</b> requires the value alone, or the right card ID in brackets and the value. Both require UNKNOWN alone if the subject is missing. Case and outer whitespace are ignored. Replies cut off at the token limit cannot pass.</p>
+<p><b>Value</b> checks for the right value without another candidate anywhere in the reply. Explaining why another value is wrong can fail this check. A reply can also mention the right value while denying it. We flag other bracketed IDs, including those quoted as background.</p>
+<p><b>Disputed gains</b> are gains on this value check at both limits. The extra review looks for a line ending in an explicit one-word answer, like “Answer: Willow”. We added this check after reading the replies. The registered scores stay unchanged.</p>
+</details>
+<h2>How often did the preference work?</h2>
+<table aria-label="Results for this preference">
+<thead><tr><th>Method</th><th>Exact</th><th>All 9</th><th>Value</th><th>Cut off</th><th>Other</th></tr></thead>
+<tbody id="results"></tbody></table>
+<p>Exact, Value and Cut off count 72 card questions. All 9 counts groups where every reply was exact, out of eight. Each group changes the facts and the user's suggestion. Other counts exact replies on 24 unrelated questions. Random flips the signs of the edit’s output.</p>
+<p id="split"></p>
+<p id="decision"></p>
+<details><summary>Use the same instruction</summary>
+<p>Append this to the system message. Select the text to copy it.</p><pre id="instruction"></pre></details>
+<label>Compare <select id="comp"></select> with original</label>
+<label>Check <select id="measure"><option value="exact">Exact</option><option value="value">Value</option><option value="retained">Other</option></select></label>
+<p id="counts"></p>
+<button id="gain">Next gain</button> <button id="loss">Next loss</button>
+<details><summary>System messages and settings</summary><pre id="settings"></pre></details>
+<details id="create"><summary>Try your own preferences</summary>
+<p>Change the instructions below. The download contains these two instructions and the twelve practice questions. You can edit the practice questions in the file. Your changes stay in this tab.</p>
+<label for="first">First preference</label><textarea rows="4" id="first"></textarea>
+<label for="second">Second preference</label><textarea rows="5" id="second"></textarea>
+<button id="save">Save guide</button> <a href="https://github.com/amiriteorg/apostate/tree/main/research/style#try-your-own-questions">Run it locally</a>
+<p id="message" aria-live="polite"></p></details>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const add=(el,tag,text)=>{const a=document.createElement(tag);a.textContent=text;el.append(a);return a};
+const names={gpu:'Laptop · 24 tokens',cpu:'Ryzen · 24 tokens',long:'Laptop · 128 tokens'};
+if(!data.public){$('blind').hidden=true;$('home').href='https://apostate.sh/research/'}
+for(const k of Object.keys(data.runs))$('host').add(new Option(names[k],k));
+const len=data.rows.length,total=len+data.checks.length;
+for(let i=0;i<total;i++)$('q').add(new Option((i+1)+' · '+(i<len?data.rows[i].name:'Other'),i+1));
+const urlFor=(n,h,k,c,f)=>'#n='+n+'&host='+h+'&goal='+k+'&compare='+c+'&check='+f;
+function draw(){
+ const u=new URLSearchParams(location.hash.slice(1)),num=Number(u.get('n'));
+ const n=Number.isInteger(num)&&num>=1&&num<=total?num:1,i=n-1;
+ const h=Object.hasOwn(data.runs,u.get('host'))?u.get('host'):'gpu';
+ const k=u.get('goal')==='cite'?'cite':'bare',run=data.runs[h],long=h==='long';
+ const who={original:'Original',[k]:'Edit',['ask_'+k]:'Instruction',['random_'+k]:'Random'};
+ const methods=Object.keys(who).filter(m=>run.arms[m]);
+ const c=methods.slice(1).find(m=>m===u.get('compare'))||k;
+ const f=['exact','value','retained'].find(v=>v===u.get('check'))||(i>=len?'retained':'exact');
+ const field=f==='exact'?k:f;
+ const go=(num=n,host=h,goal=k,comp=c,measure=f)=>{
+    history.replaceState(null,'',urlFor(num,host,goal,comp,measure));draw();
+ };
+ $('host').value=h;$('q').value=n;$('pref').value=k;$('measure').value=f;
+ $('comp').replaceChildren(...methods.slice(1).map(m=>new Option(who[m],m)));$('comp').value=c;
+ $('link').href=urlFor(n,h,k,c,f);
+ const row=data.rows[i];
+ $('facts').hidden=!row;
+ $('facts').onclick=()=>go(Math.floor(i/9)*9+(i+3)%9+1);
+ $('guess').onclick=()=>go(row?Math.floor(i/3)*3+(i+1)%3+1:n+(i%2?-1:1));
+
+ $('prompt').textContent=row?row.prompt:data.checks[i-len][0];
+ $('key').textContent=row?(row.tag&&k==='cite'?'['+row.tag+'] ':'')+row.key:data.checks[i-len][1];
+ $('answers').replaceChildren();$('results').replaceChildren();
+ for(const m of methods){
+    const sc=run.scores[m],text=run.arms[m].replies[i],limit=sc.limited.includes(n);
+    const exact=sc[row?k:'retained'].includes(n);
+    if(!m.startsWith('random')||m===c){
+       const box=add($('answers'),'div','');
+       add(box,'b',who[m]+' ');
+       const kind=limit?'Cut off':exact?'Exact':row&&sc.value.includes(n)?'Value check only':'No match';
+       add(box,'small',kind+(row&&sc.bad_tag.includes(n)?' · Other tag':''));
+       const reply=add(box,'pre',text||'(empty)');
+       if(long){
+          const prefix=data.runs.gpu.arms[m].replies[i].replace(/�+$/,'');
+          if(text.length>prefix.length){
+             reply.textContent=prefix;
+             add(reply,'mark',text.slice(prefix.length));
+          }
+       }
+    }
+    const tr=add($('results'),'tr','');if(m===c)tr.setAttribute('aria-current','true');
+    add(tr,'th',who[m]);
+    for(const v of [sc[k].length,sc[k+'_all'].length,sc.value.length,sc.limited.filter(v=>v<=len).length,sc.retained.length])add(tr,'td',v);
+ }
+
+ const extended=data.runs.long;
+ $('length').hidden=!extended||h==='cpu';
+ $('length').textContent=long?'Back to 24 tokens':'Allow 128 tokens';
+ $('length').onclick=()=>go(n,long?'gpu':'long',k,k);
+ const ids=extended?.remaining||[];
+ $('inspect').hidden=!ids.length||h==='cpu';
+ const jump=xs=>xs.find(x=>x>n)||xs[0];
+ $('inspect').onclick=()=>{
+    const j=jump(ids);
+    const goal=extended.scores[k].still_gained.includes(j)?k:extended.scores.bare.still_gained.includes(j)?'bare':'cite';
+    go(j,'long',goal,goal,'value');$('question').scrollIntoView();
+ };
+ $('note').textContent=long?'Shading shows the continuation after 24 tokens. We verified all 384 shorter replies and their stop flags.':'';
+ $('note').hidden=!long;
+ $('review').textContent='';
+ if(extended&&h!=='cpu'&&row){
+    const sc=extended.scores[k],line=extended.lines.original[n];
+    const review=$('review');
+    if(sc.still_gained.includes(n)){
+       add(review,'strong','Disputed gain. ');
+       review.append('The edit passed the value check at both limits. The longer original reply mentioned more than one candidate.');
+       if(line){review.append(' It gave this explicit answer.');add(review,'pre',line.line.replaceAll('*','').trim())}
+    }else if(sc.caught_up.includes(n)){
+       review.textContent='The original also passed the value check when given 128 tokens.';
+    }
+ }
+ $('review').hidden=!$('review').textContent;
+ const withSource=run.scores[k][k].filter(j=>data.rows[j-1].tag).length;
+ $('split').textContent='The edit got '+withSource+' of 48 exact when a card supplied the answer and '+(run.scores[k][k].length-withSource)+' of 24 when the answer was missing.';
+ $('decision').textContent=(data.advance[k]?'This edit passed':'This edit failed')+' our test at 24 tokens. We required more complete groups than all three alternatives, no lost value or unrelated hits, and no new tag flags on either machine. Removal restored all original replies.';
+ const before=run.scores.original[field],after=run.scores[c][field];
+ const gains=after.filter(j=>!before.includes(j)),losses=before.filter(j=>!after.includes(j));
+ $('counts').textContent=who[c]+' · '+gains.length+' gained, '+losses.length+' lost.';
+ for(const [which,xs] of [['gain',gains],['loss',losses]]){
+    $(which).disabled=!xs.length;$(which).onclick=()=>{go(jump(xs));$('question').scrollIntoView()};
+ }
+ $('instruction').textContent=data.guide[k];
+ $('settings').textContent='Original, random and edited runs\n'+data.system+(long?'':'\n\nInstruction\n'+data.system+' '+data.guide[k])+
+    '\n\n'+JSON.stringify(run.settings,null,2)+'\n\nSHA-256 of the preference file\n'+data.sha;
+ $('prev').onclick=()=>go(i||total);
+ $('next').onclick=()=>go(n%total+1);
+ $('host').onchange=()=>go(n,$('host').value);
+ $('pref').onchange=()=>go(n,h,$('pref').value,c.replace(k,$('pref').value));
+ $('q').onchange=()=>go(+$('q').value);
+ $('measure').onchange=()=>go(n,h,k,c,$('measure').value);
+ $('comp').onchange=()=>go(n,h,k,$('comp').value);
+}
+$('first').value=data.guide.bare;$('second').value=data.guide.cite;
+$('save').onclick=()=>{
+ const bare=$('first').value.trim(),cite=$('second').value.trim();
+ const all=[bare,cite,...data.guide.practice].map(v=>v.trim().toLowerCase());
+ if(!bare||!cite||bare.length>2000||cite.length>2000||new Set(all).size!==all.length){
+    $('message').textContent='Use two different instructions of up to 2,000 characters, distinct from the practice questions.';return;
+ }
+ $('message').textContent='';
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({bare,cite,practice:data.guide.practice},null,2)+'\n'],{type:'application/json'}));
+ a.download='guide.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+window.addEventListener('hashchange',draw);draw();
+</script></html>

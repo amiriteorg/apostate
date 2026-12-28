@@ -444,8 +444,14 @@ def pages(publish):
     import missing
     import rerank
     import shift_report
+    import style_report
     from choices import HERE, reader
 
+    publish(
+        ROOT / "research/style/index.html",
+        style_report.page(*style_report.published(), public=True),
+    )
+    publish(ROOT / "research/style/blind.html", style_report.example())
     publish(
         ROOT / "research/either/index.html",
         either_report.page(*either_report.published()),

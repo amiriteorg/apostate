@@ -4,9 +4,13 @@ import json
 import tomllib
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 
+import torch
 from heretic.config import ScorerConfig, Settings
 from heretic.evaluator import Evaluator
+from heretic.modifier import Modifier
+from heretic.plugin import Context, load_plugin
 
 import authority
 import corrections
@@ -15,6 +19,7 @@ import directions
 import either
 import shift
 import shift_report
+import style
 import unresolved
 from choices import FILES, HERE, results, sections
 from protocol import ROOT, cases, evaluate, prompts
@@ -261,3 +266,36 @@ for guided in (False, True):
 print(
     f"Heretic verified {count + len(either.HOSTS) * n} distinct saved replies across the either-record tests and five controls per method"
 )
+
+
+def check_preference():
+    """Exercise Heretic's loader and compare one LoRA update with the study hook."""
+    cls = load_plugin(str(ROOT / "preference.py") + ":Preference", Modifier)
+    cls.validate_contract()
+    opts = cls.get_settings_model()(
+        preference="bare", file="test.safetensors", sha256="0" * 64
+    )
+    plugin = cls(cfg, opts)
+    linear = torch.nn.Linear
+    layer = linear(3, 2, bias=False)
+    layer.lora_A = {"default": linear(3, 1, bias=False)}
+    layer.lora_B = {"default": linear(1, 2, bias=False)}
+    blocks = {style.LAYER: SimpleNamespace(mlp=SimpleNamespace(down_proj=layer))}
+    ctx = Context(cfg, SimpleNamespace(get_layers=lambda: blocks))
+    plugin.pair = (torch.tensor([[2.0, -1.0, 1.0]]), torch.tensor([[3.0], [-1.0]]))
+    x = torch.tensor([[[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]])
+    base = layer(x)
+    for strength in (1.0, 0.5, 0.0):
+        params = plugin.parameters_class.from_dict({"strength": strength})
+        plugin.modify_model(ctx, params)
+        actual = base + layer.lora_B["default"](layer.lora_A["default"](x))
+        with style.install(layer, plugin.pair):
+            expected = base + (layer(x) - base) * strength
+        torch.testing.assert_close(actual, expected)
+        assert torch.equal(layer(x), base)
+    print(
+        "Heretic verified the preference plugin at full, half and zero strength on a small layer"
+    )
+
+
+check_preference()

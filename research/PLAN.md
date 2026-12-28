@@ -18,6 +18,8 @@ Our [first paired shift](shift/README.md) recovered ten of the same correct repl
 
 The [new comparison](either/README.md) changes only the claim to require all three answers. It also checks the two records independently. Use the [Heretic scorer](../config.either.toml) for public practice and the [local comparison](either/README.md#try-one-problem) to check that removing an adapter restores the original. Keep both diagnostics separate from the human study and its decision rule.
 
+The [reply preferences study](style/README.md) tested a 30,008-byte file on both machines. Neither edit passed. The original model gave explicit correct answers on all 15 disputed prompts when we extended the token budget. Before fitting another edit, separate the requested format from the answer, check for cutoffs and read disagreements blind. The [local workflow](style/README.md#try-your-own-questions) reuses the saved fit on new questions.
+
 The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
 
 ## What the lab should release
