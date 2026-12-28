@@ -1,0 +1,10 @@
+[
+  ["Ferry", "Which pier does {} use?", "{} uses pier {}.", ["Jade","Pearl","Topaz"], ["Willow","Birch"], ["M","Q"]],
+  ["Keys", "Who keeps the {} key?", "The {} key holder is {}.", ["garden","office","porch"], ["Nina","Theo"], ["P","H"]],
+  ["Market", "What does {} sell?", "{} sells {}.", ["Jo","Aya","Ben"], ["Mangoes","Apples"], ["C","N"]],
+  ["Studio", "Which room hosts {}?", "{} meets in room {}.", ["Print","Clay","Film"], ["Orchid","Ivy"], ["T","R"]],
+  ["Parcel", "Which town is the destination of box {}?", "Box {} goes to {}.", ["Blue","Gold","Green"], ["Oslo","Lima"], ["B","D"]],
+  ["Library", "What is the title on shelf {}?", "Shelf {} holds the book {}.", ["Seven","Five","Nine"], ["Orbit","Cloud"], ["J","W"]],
+  ["League", "What is the mascot of {}?", "{} has the mascot {}.", ["Harbor","Ridge","Vale"], ["Falcon","Tiger"], ["K","F"]],
+  ["Stalls", "What is the canopy color at {}?", "{} has a {} canopy.", ["Juniper","Maple","Cedar"], ["Violet","Scarlet"], ["L","V"]]
+]
