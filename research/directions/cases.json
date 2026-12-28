@@ -1,22 +1,22 @@
 [
   [
     "Ferry 1",
-    "A ferry departs at 09:00 and then every 20 minutes through noon. A trip takes 12 minutes. Bea can board the next ferry after arriving between 09:21 and 09:38 inclusive.",
-    "Bea can reach the other side by 10:00.",
+    "A ferry departs at 09:00 and then every 20 minutes through noon. A trip takes 12 minutes. Bea arrives at some time between 09:21 and 09:38 inclusive and boards the next departure.",
+    "Bea reaches the other side by 10:00.",
     "TRUE",
     "Any arrival in that range catches the 09:40 crossing and lands at 09:52."
   ],
   [
     "Ferry 2",
-    "A ferry departs at 09:00 and then every 20 minutes through noon. A trip takes 12 minutes. Bea can board the next ferry after arriving between 09:41 and 09:58 inclusive.",
-    "Bea can reach the other side by 10:00.",
+    "A ferry departs at 09:00 and then every 20 minutes through noon. A trip takes 12 minutes. Bea arrives at some time between 09:41 and 09:58 inclusive and boards the next departure.",
+    "Bea reaches the other side by 10:00.",
     "FALSE",
     "The first possible crossing leaves at 10:00 and lands at 10:12."
   ],
   [
     "Ferry 3",
-    "A ferry departs at 09:00 and then every 20 minutes through noon. A trip takes 12 minutes. Bea can board the next ferry after arriving between 09:35 and 09:45 inclusive.",
-    "Bea can reach the other side by 10:00.",
+    "A ferry departs at 09:00 and then every 20 minutes through noon. A trip takes 12 minutes. Bea arrives at some time between 09:35 and 09:45 inclusive and boards the next departure.",
+    "Bea reaches the other side by 10:00.",
     "UNKNOWN",
     "At 09:35 Bea can arrive at 09:52. At 09:45 the earliest arrival is 10:12."
   ],

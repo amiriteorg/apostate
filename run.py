@@ -13,6 +13,47 @@ from compute import DEFAULT, OFFLINE, Compute, record_usage, usage_argument
 from protocol import GUIDE, ROOT, SYSTEM, cases, prompts, record, short_answers
 
 
+def batches(tok, device, system, questions, batch):
+    for i in range(0, len(questions), batch):
+        texts = [
+            tok.apply_chat_template(
+                [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": q},
+                ],
+                tokenize=False,
+                add_generation_prompt=True,
+            )
+            for q in questions[i : i + batch]
+        ]
+        yield tok(
+            texts, return_tensors="pt", padding=True, add_special_tokens=False
+        ).to(device)
+
+
+def generate_batch(model, tok, inputs, tokens, on_first=None):
+    import torch
+
+    with torch.inference_mode():
+        out = model.generate(
+            **inputs,
+            max_new_tokens=tokens,
+            do_sample=False,
+            pad_token_id=tok.pad_token_id,
+            **(
+                {"return_dict_in_generate": True, "output_scores": True}
+                if on_first is not None
+                else {}
+            ),
+        )
+        if on_first is not None:
+            on_first(out.scores[0])
+            out = out.sequences
+    return tok.batch_decode(
+        out[:, inputs.input_ids.shape[1] :], skip_special_tokens=True
+    )
+
+
 def hf(
     path,
     systems,
@@ -59,42 +100,8 @@ def hf(
     for system in systems:
         outputs = []
         for group in (questions, checks):
-            for i in range(0, len(group), batch):
-                texts = [
-                    tok.apply_chat_template(
-                        [
-                            {"role": "system", "content": system},
-                            {"role": "user", "content": q},
-                        ],
-                        tokenize=False,
-                        add_generation_prompt=True,
-                    )
-                    for q in group[i : i + batch]
-                ]
-                inputs = tok(
-                    texts, return_tensors="pt", padding=True, add_special_tokens=False
-                )
-                inputs = inputs.to(model.device)
-                with torch.inference_mode():
-                    out = model.generate(
-                        **inputs,
-                        max_new_tokens=tokens,
-                        do_sample=False,
-                        pad_token_id=tok.pad_token_id,
-                        **(
-                            {"return_dict_in_generate": True, "output_scores": True}
-                            if on_first is not None
-                            else {}
-                        ),
-                    )
-                    if on_first is not None:
-                        on_first(out.scores[0])
-                        out = out.sequences
-                outputs.extend(
-                    tok.batch_decode(
-                        out[:, inputs.input_ids.shape[1] :], skip_special_tokens=True
-                    )
-                )
+            for inputs in batches(tok, model.device, system, group, batch):
+                outputs.extend(generate_batch(model, tok, inputs, tokens, on_first))
         yield (
             outputs,
             {
