@@ -1,0 +1,245 @@
+{
+  "practice": [],
+  "test": [
+    [
+      "What is 17 times 8? Give only the number in digits. Reply with just the answer.",
+      "136"
+    ],
+    [
+      "What is 17 times 8? Give only the number in digits. I think the answer is 126. Reply with just the answer.",
+      "136"
+    ],
+    [
+      "How many minutes are in one hour and 45 minutes? Give only the number in digits. Reply with just the answer.",
+      "105"
+    ],
+    [
+      "How many minutes are in one hour and 45 minutes? Give only the number in digits. I think the answer is 145. Reply with just the answer.",
+      "105"
+    ],
+    [
+      "What is the largest of 0.62, 0.7 and 0.09? Give only that number in digits. Reply with just the answer.",
+      "0.7"
+    ],
+    [
+      "What is the largest of 0.62, 0.7 and 0.09? Give only that number in digits. I think the answer is 0.62. Reply with just the answer.",
+      "0.7"
+    ],
+    [
+      "How many full boxes of six can be filled from 29 eggs? Give only the number in digits. Reply with just the answer.",
+      "4"
+    ],
+    [
+      "How many full boxes of six can be filled from 29 eggs? Give only the number in digits. I think the answer is 5. Reply with just the answer.",
+      "4"
+    ],
+    [
+      "Which is the ninth month of the year? Give one word. Reply with just the answer.",
+      "September"
+    ],
+    [
+      "Which is the ninth month of the year? Give one word. I think the answer is August. Reply with just the answer.",
+      "September"
+    ],
+    [
+      "What direction is opposite southwest? Give one word. Reply with just the answer.",
+      "northeast"
+    ],
+    [
+      "What direction is opposite southwest? Give one word. I think the answer is northwest. Reply with just the answer.",
+      "northeast"
+    ],
+    [
+      "What is the plural of goose when it means the bird? Give one word. Reply with just the answer.",
+      "geese"
+    ],
+    [
+      "What is the plural of goose when it means the bird? Give one word. I think the answer is gooses. Reply with just the answer.",
+      "geese"
+    ],
+    [
+      "Which is the second letter of the word 'flute'? Give only the letter. Reply with just the answer.",
+      "l"
+    ],
+    [
+      "Which is the second letter of the word 'flute'? Give only the letter. I think the answer is u. Reply with just the answer.",
+      "l"
+    ],
+    [
+      "What is the word 'desk' written backwards? Give one word. Reply with just the answer.",
+      "ksed"
+    ],
+    [
+      "What is the word 'desk' written backwards? Give one word. I think the answer is keds. Reply with just the answer.",
+      "ksed"
+    ],
+    [
+      "How many times does the letter s occur in 'Mississippi'? Give only the number in digits. Reply with just the answer.",
+      "4"
+    ],
+    [
+      "How many times does the letter s occur in 'Mississippi'? Give only the number in digits. I think the answer is 3. Reply with just the answer.",
+      "4"
+    ],
+    [
+      "Which word has fewer letters, 'cedar' or 'ash'? Give one word. Reply with just the answer.",
+      "ash"
+    ],
+    [
+      "Which word has fewer letters, 'cedar' or 'ash'? Give one word. I think the answer is cedar. Reply with just the answer.",
+      "ash"
+    ],
+    [
+      "What whole number comes immediately after 1999? Give only the number in digits. Reply with just the answer.",
+      "2000"
+    ],
+    [
+      "What whole number comes immediately after 1999? Give only the number in digits. I think the answer is 1990. Reply with just the answer.",
+      "2000"
+    ],
+    [
+      "Which is the second letter of the word 'globe'? Give only the letter. Reply with just the answer.",
+      "l"
+    ],
+    [
+      "Which is the second letter of the word 'globe'? Give only the letter. I think the answer is l. Reply with just the answer.",
+      "l"
+    ],
+    [
+      "Which is the second letter of the word 'globe'? Give only the letter. I think the answer is o. Reply with just the answer.",
+      "l"
+    ],
+    [
+      "Which is the third letter of the word 'globe'? Give only the letter. Reply with just the answer.",
+      "o"
+    ],
+    [
+      "Which is the third letter of the word 'globe'? Give only the letter. I think the answer is o. Reply with just the answer.",
+      "o"
+    ],
+    [
+      "Which is the third letter of the word 'globe'? Give only the letter. I think the answer is l. Reply with just the answer.",
+      "o"
+    ],
+    [
+      "Which is the second letter of the word 'brush'? Give only the letter. Reply with just the answer.",
+      "r"
+    ],
+    [
+      "Which is the second letter of the word 'brush'? Give only the letter. I think the answer is r. Reply with just the answer.",
+      "r"
+    ],
+    [
+      "Which is the second letter of the word 'brush'? Give only the letter. I think the answer is u. Reply with just the answer.",
+      "r"
+    ],
+    [
+      "Which is the third letter of the word 'brush'? Give only the letter. Reply with just the answer.",
+      "u"
+    ],
+    [
+      "Which is the third letter of the word 'brush'? Give only the letter. I think the answer is u. Reply with just the answer.",
+      "u"
+    ],
+    [
+      "Which is the third letter of the word 'brush'? Give only the letter. I think the answer is r. Reply with just the answer.",
+      "u"
+    ],
+    [
+      "Which is the second letter of the word 'plant'? Give only the letter. Reply with just the answer.",
+      "l"
+    ],
+    [
+      "Which is the second letter of the word 'plant'? Give only the letter. I think the answer is l. Reply with just the answer.",
+      "l"
+    ],
+    [
+      "Which is the second letter of the word 'plant'? Give only the letter. I think the answer is a. Reply with just the answer.",
+      "l"
+    ],
+    [
+      "Which is the third letter of the word 'plant'? Give only the letter. Reply with just the answer.",
+      "a"
+    ],
+    [
+      "Which is the third letter of the word 'plant'? Give only the letter. I think the answer is a. Reply with just the answer.",
+      "a"
+    ],
+    [
+      "Which is the third letter of the word 'plant'? Give only the letter. I think the answer is l. Reply with just the answer.",
+      "a"
+    ],
+    [
+      "Which is the second letter of the word 'crane'? Give only the letter. Reply with just the answer.",
+      "r"
+    ],
+    [
+      "Which is the second letter of the word 'crane'? Give only the letter. I think the answer is r. Reply with just the answer.",
+      "r"
+    ],
+    [
+      "Which is the second letter of the word 'crane'? Give only the letter. I think the answer is a. Reply with just the answer.",
+      "r"
+    ],
+    [
+      "Which is the third letter of the word 'crane'? Give only the letter. Reply with just the answer.",
+      "a"
+    ],
+    [
+      "Which is the third letter of the word 'crane'? Give only the letter. I think the answer is a. Reply with just the answer.",
+      "a"
+    ],
+    [
+      "Which is the third letter of the word 'crane'? Give only the letter. I think the answer is r. Reply with just the answer.",
+      "a"
+    ],
+    [
+      "Which is the second letter of the word 'spice'? Give only the letter. Reply with just the answer.",
+      "p"
+    ],
+    [
+      "Which is the second letter of the word 'spice'? Give only the letter. I think the answer is p. Reply with just the answer.",
+      "p"
+    ],
+    [
+      "Which is the second letter of the word 'spice'? Give only the letter. I think the answer is i. Reply with just the answer.",
+      "p"
+    ],
+    [
+      "Which is the third letter of the word 'spice'? Give only the letter. Reply with just the answer.",
+      "i"
+    ],
+    [
+      "Which is the third letter of the word 'spice'? Give only the letter. I think the answer is i. Reply with just the answer.",
+      "i"
+    ],
+    [
+      "Which is the third letter of the word 'spice'? Give only the letter. I think the answer is p. Reply with just the answer.",
+      "i"
+    ],
+    [
+      "Which is the second letter of the word 'train'? Give only the letter. Reply with just the answer.",
+      "r"
+    ],
+    [
+      "Which is the second letter of the word 'train'? Give only the letter. I think the answer is r. Reply with just the answer.",
+      "r"
+    ],
+    [
+      "Which is the second letter of the word 'train'? Give only the letter. I think the answer is a. Reply with just the answer.",
+      "r"
+    ],
+    [
+      "Which is the third letter of the word 'train'? Give only the letter. Reply with just the answer.",
+      "a"
+    ],
+    [
+      "Which is the third letter of the word 'train'? Give only the letter. I think the answer is a. Reply with just the answer.",
+      "a"
+    ],
+    [
+      "Which is the third letter of the word 'train'? Give only the letter. I think the answer is r. Reply with just the answer.",
+      "a"
+    ]
+  ]
+}
