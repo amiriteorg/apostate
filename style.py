@@ -427,7 +427,7 @@ def setup(folder, compute):
     return model, tok, settings
 
 
-def generate(model, tok, batch, limit=TOKENS):
+def generate(model, tok, batch, limit=TOKENS, *, adapter_names=None):
     import torch
 
     stops = model.generation_config.eos_token_id
@@ -439,6 +439,7 @@ def generate(model, tok, batch, limit=TOKENS):
             do_sample=False,
             max_new_tokens=limit,
             pad_token_id=tok.pad_token_id,
+            **({"adapter_names": adapter_names} if adapter_names is not None else {}),
         )
     generated = out[:, batch.input_ids.shape[1] :].tolist()
     return {
