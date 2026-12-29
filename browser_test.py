@@ -38,6 +38,119 @@ import verdict_study
 from audit import audit
 
 
+def check_parts(p, width):
+    """Match the reader and downloads against both recorded datasets."""
+    import parts_report as report
+
+    study = report.study
+    for fresh, initial in ((False, "15-C"), (True, "13-B")):
+        n, k = initial.split("-")
+        page = (study.location(fresh) / "index.html").resolve().as_uri()
+        p.goto(page + f"#n={n}&k={k}&host=gpu&blind=1")
+        p.wait_for_selector("#choice")
+        assert p.is_hidden("#results") and p.is_disabled("#save")
+        p.click('#choice button:text-is("NO")')
+        assert "You chose NO." in p.inner_text("#proof")
+        assert p.is_hidden("#jumps")
+        assert "Final answer — NO." in p.inner_text("#path")
+        p.click("#next")
+        assert p.is_hidden("#results") and p.is_visible("#choice")
+        p.uncheck("#blind")
+        p.select_option("#n", n)
+        assert p.locator("#replies tr td:first-of-type").all_text_contents() == [
+            "NO",
+            "NO",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+        ]
+        p.select_option("#host", "cpu")
+        p.check("#swap")
+        p.locator("#replies button").last.click()
+        assert "The selected code is " + k in p.inner_text("#prompt")
+        p.reload()
+        p.wait_for_selector("#replies tr")
+        assert p.is_checked("#swap") and p.input_value("#host") == "cpu"
+        assert (
+            "view=code" in p.url
+            and p.locator("#replies button").last.get_attribute("aria-pressed")
+            == "true"
+        )
+        p.uncheck("#swap")
+        if fresh:
+            p.click("#live summary")
+            p.click("#difference")
+            assert (
+                "batch gave UNKNOWN and the individual call gave YES"
+                in p.inner_text("#one")
+            )
+            assert "22 → 29" in p.inner_text("#actual")
+            p.select_option("#n", n)
+        else:
+            assert p.is_hidden("#live")
+        p.select_option("#filter", "gain")
+        p.click("#jump")
+        assert p.input_value("#n") != n
+        p.select_option("#host", "small")
+        p.select_option("#filter", "error")
+        if fresh:
+            assert p.is_disabled("#jump")
+        else:
+            p.click("#jump")
+            assert "Final answer — YES." in p.inner_text("#path")
+        p.click("#breakdown summary")
+        p.click("#checks summary")
+        if not p.locator("#exact").evaluate("(el)=>el.open"):
+            p.click("#exact summary")
+        cases = study.examples(fresh)
+        records = report.load(fresh)
+        summary = report.report(records, fresh)
+        for h, record in records.items():
+            p.select_option("#host", h)
+            assert p.is_hidden("#warning")
+            assert "270 replies repeated" in p.inner_text("#control")
+            assert p.evaluate(
+                """({prompts,system,expected,rows})=>{
+              const text=id=>$(id).textContent;
+              for(let i=0;i<rows.length;i++){
+                $('n').value=i+1;
+                for(let j=0;j<15;j++){
+                  letter='ABC'[j%3];view=views[Math.floor(j/3)];render();
+                  const id=(i+1)+'-'+letter;
+                  if(text('reply')!==(rows[i][j].text||'(empty)'))return false;
+                  if(text('prompt')!==system+'\\n\\n'+prompts[i][j])return false;
+                  if(!text('proof').endsWith('— '+expected.items[id].keys.pair+'.'))return false;
+                  if(!text('path').endsWith('— '+label(expected.follow.pair.labels[id])+'.'))return false;
+                  if(document.documentElement.scrollWidth>innerWidth)return false;
+                }
+              }
+              return true;
+            }""",
+                {
+                    "prompts": study.questions(cases),
+                    "system": study.runner.SYSTEM,
+                    "expected": summary["hosts"][h],
+                    "rows": list(report.base.pairs(record, study.ARMS)),
+                },
+            )
+        with p.expect_download() as save:
+            p.click("#save")
+        assert json.loads(save.value.path().read_bytes()) == [cases[-1]]
+        with p.expect_download() as save:
+            p.click("#prompts")
+        download = [
+            json.loads(line) for line in save.value.path().read_bytes().splitlines()
+        ]
+        assert download == [
+            {k: v[k] for k in ("id", "prompt", "system")}
+            for v in report.examples(fresh)
+        ]
+    print(
+        width,
+        "pair studies, blind choices, reversals, rule, gains, errors and both prompt exports passed",
+    )
+
+
 def check_neutral(p, width):
     """Check all public replies and exports using the offline page."""
     page = Path("research/neutral/index.html").resolve().as_uri()
@@ -1144,6 +1257,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_parts(p, width)
         check_neutral(p, width)
         assert not errors, errors
 

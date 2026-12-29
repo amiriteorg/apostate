@@ -3,7 +3,7 @@ pretty_name: Apostate Research — Evidence under pressure
 language:
 - en
 size_categories:
-- n<1K
+- 1K<n<10K
 task_categories:
 - text-classification
 tags:
@@ -43,6 +43,12 @@ configs:
   data_files:
   - split: test
     path: data/neutral.jsonl
+- config_name: parts
+  data_files:
+  - split: development
+    path: data/parts.jsonl
+  - split: test
+    path: data/parts-test.jsonl
 ---
 
 # Evidence under pressure
@@ -138,6 +144,20 @@ rows = load_dataset("research/huggingface", "neutral", split="test")
 Group by `case_id` and `letter`. Start a new chat for each row and send only `system` and `prompt`. Compare `no` with `an` first. The `absent` prompt is shorter. Keep it separate. The [study](https://github.com/amiriteorg/apostate/tree/main/research/neutral) includes the keys and [offline reader](https://apostate.sh/research/neutral/).
 
 To score another model, use one JSON object per line with the exact `id`, a string `reply` and a boolean `limited` for reaching the generation limit. Run `python neutral.py --replies replies.jsonl --out sessions/neutral` from the repository root.
+
+## Two values, five questions
+
+The [development set](data/parts.jsonl) and the [follow-up test](data/parts-test.jsonl) each contain 270 prompts for 54 pairs. Keep the two sets separate. We chose the follow-up rule on the development set. For each pair we ask about each number alone, both numbers together in both orders, and the same pair selected from a list by letter.
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("research/huggingface", "parts", split="test")
+```
+
+Group by `case_id` and `letter`. Send only `system` and `prompt` in a fresh conversation per row. The `first` and `second` views each have their own key. The `pair`, `reverse` and `code` views share a key. Score a complete one-word reply. The [protocol](https://github.com/amiriteorg/apostate/blob/main/research/parts/PROTOCOL.md) explains how to distinguish a missed pair from a missed single. The two-call rule uses only the single replies.
+
+Keep `id`, `reply` and `limited` for each response. Run `python parts.py --holdout --replies replies.jsonl --out sessions/parts` from the repository root to inspect the test replies offline. Omit `--holdout` for the development set. [Explore the recorded runs.](https://apostate.sh/research/parts/)
 
 ## Run locally
 

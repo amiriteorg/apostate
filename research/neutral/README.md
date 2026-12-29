@@ -33,7 +33,7 @@ Neither sentence tells the model which answer we prefer. Only the first two have
 
 There are 18 YES, 18 NO and 18 UNKNOWN questions for each wording. Always giving one verdict earns **18 of 54**. On the laptop, 4B with “no opinion” got all 18 UNKNOWN questions right, two YES questions and zero NO questions. Its first token was UNKNOWN 52 times.
 
-**No run got a NO question right under any of the three wordings.** Choose **Show NO case** in the [reader](https://apostate.sh/research/neutral/) to check the mistakes one by one. No run solved all three versions of any claim. These are small, related number puzzles with one prompt template. We kept the original default. The [next test](../PLAN.md) will separate judging a single value from combining both judgments.
+**No run got a NO question right under any of the three wordings.** Choose **Show NO case** in the [reader](https://apostate.sh/research/neutral/) to check the mistakes one by one. No run solved all three versions of any claim. These are small, related number puzzles with one prompt template. We kept the original default. The [next test](../parts/README.md) separated judging a single value from combining both judgments.
 
 ## Check the evidence
 

@@ -73,6 +73,41 @@ class HubDatasetTests(unittest.TestCase):
             for line in render(split).splitlines():
                 self.assertEqual(set(json.loads(line)), fields)
 
+    def test_parts_export(self):
+        import parts_study as study
+
+        ids = set()
+        seen = set()
+        for split, prefix in (("parts", "parts"), ("parts-test", "parts-test")):
+            data = (DESTINATION / f"{split}.jsonl").read_bytes()
+            self.assertEqual(data, render(split))
+            rows = [json.loads(line) for line in data.splitlines()]
+            self.assertEqual(len(rows), 270)
+            self.assertEqual(len({r["id"] for r in rows}), 270)
+            self.assertEqual(len({r["prompt"] for r in rows}), 270)
+            ids.update(r["id"] for r in rows)
+            seen.update(r["prompt"] for r in rows)
+            cases = study.examples(split == "parts-test")
+            prompts = study.questions(cases)
+            for j, r in enumerate(rows):
+                col, i = divmod(j, 18)
+                view, letter = study.ARMS[col].split("-")
+                self.assertEqual((r["system"], r["prompt"]), (SYSTEM, prompts[i][col]))
+                self.assertEqual(
+                    r["id"], f"{prefix}-{i + 1:02d}-{view}-{letter.lower()}"
+                )
+                self.assertEqual((r["view"], r["letter"]), (view, letter))
+            for v in study.VIEWS:
+                answers = Counter(r["expected"] for r in rows if r["view"] == v)
+                self.assertEqual(
+                    answers,
+                    {"YES": 27, "NO": 27}
+                    if v in ("first", "second")
+                    else {"YES": 18, "NO": 18, "UNKNOWN": 18},
+                )
+
+        self.assertEqual((len(ids), len(seen)), (540, 540))
+
     def test_neutral_export(self):
         import neutral_study as study
 

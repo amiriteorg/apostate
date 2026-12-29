@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Can a model put two answers together? · Apostate Research</title>
+<style>
+body{max-width:39rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere;color:#191c23}
+h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.16em;margin:1.35em 0 .45em}
+a{color:#193fc5}button,select{font:inherit;max-width:100%;padding:.28em;margin:.2em 0;box-sizing:border-box}
+button,summary{cursor:pointer}button[aria-pressed=true]{outline:2px solid #193fc5}
+p,details{margin:.8em 0}pre,blockquote{white-space:pre-wrap;margin:.5em 0}
+blockquote{border-left:2px solid #bbb;padding-left:.8em}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{border-bottom:1px solid #ddd;padding:.32em .22em}
+small{color:#484c56;font-size:.875em}
+@media(max-width:34em){h1{font-size:1.5em}table{font-size:.84rem}td,th{padding:.32em .12em}}
+</style>
+<nav hidden id="nav"><a id="home">Apostate Research</a> · <a id="other"></a> · <a href="#try">Try yours</a></nav>
+<h1>Can a model put two answers together?</h1>
+<p id="lead">Ask a model about two possible numbers. Then ask about each number on its own.</p>
+<noscript>Enable JavaScript to compare the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label>Claim <select id="n"></select></label>
+<button id="next">Next claim</button>
+<label><input type="checkbox" id="blind"> Answer first</label>
+<div id="options" role="group" aria-label="Possible values"></div>
+<p><span id="fact"></span> <b id="claim"></b></p>
+<section id="choice" hidden>
+<p>Does the claim hold for both values, neither or just one?</p>
+<button>YES</button> <button>NO</button> <button>UNKNOWN</button>
+<p><small>Choose YES for both, NO for neither and UNKNOWN for one. Your answer stays on this page.</small></p>
+</section>
+<section id="results">
+<p id="proof" aria-live="polite"></p>
+<label id="selectHost">Model <select id="host"></select></label>
+<b id="private" hidden></b>
+<p id="warning" role="alert" hidden></p>
+<table>
+<thead><tr><th>Asked about</th><th>Model</th><th>Key</th></tr></thead>
+<tbody id="replies"></tbody>
+</table>
+<details id="exact"><summary>Exact prompt and reply</summary>
+<pre id="prompt"></pre><blockquote id="reply"></blockquote></details>
+<p id="reason"></p>
+<h2>Ask again on UNKNOWN</h2>
+<p>If the pair gets UNKNOWN, ask about the first number. Only ask about the second if the first gets YES or NO. Change the answer only when both say YES or both say NO.</p>
+<label><input type="checkbox" id="swap"> Start with the reversed pair</label>
+<p id="path" aria-live="polite"></p>
+<p id="balance"></p>
+<p><small id="cost"></small></p>
+<p id="decision"></p>
+<div id="jumps">
+<label>Find <select id="filter"></select></label>
+<button id="jump">Next match</button> <small id="number"></small>
+</div>
+<details id="live" hidden><summary>What happened one question at a time?</summary>
+<p id="actual"></p><p id="one" aria-live="polite"></p>
+<button id="difference">Show a changed reply</button>
+<small>We ran this extra check on Ryzen after the study, in the original order only. It uses the same prompts.</small>
+</details>
+<details id="breakdown"><summary>Scores by answer key</summary>
+<table><thead><tr><th>Correct</th><th>YES</th><th>NO</th><th>UNKNOWN</th><th>All</th></tr></thead><tbody id="counts"></tbody></table>
+<p id="singles"></p><p id="joined"></p><p id="order"></p><p id="coded"></p>
+</details>
+<details id="checks"><summary>How to read these numbers</summary>
+<p>Each claim gives one YES, one NO and one UNKNOWN pair. Each question starts a new conversation. The code version also changes the length and wording. Click any row label for its exact prompt.</p>
+<p>Only a complete reply of YES, NO or UNKNOWN counts. Cutoffs, extra text and missing answers earn no credit. A single number always settles the claim, so UNKNOWN on a single is wrong.</p>
+<p id="control"></p>
+<p>We replay the rule on stored replies. The number of questions and input tokens estimates what the rule would use. Running them individually could change the answers.</p>
+</details>
+</section>
+<section id="public" hidden>
+<h2 id="try">Try your own</h2>
+<p>Run a single example with a local Qwen checkpoint.</p>
+<pre>python ask_pair.py MODEL --pair "The sign has {value} letters." 7 5 "The number of letters on the sign is odd."</pre>
+<p><button id="save">Save this claim</button> or <a href="claims.json" download>get all 18</a>. Put the file in the project folder. Use a local Qwen checkpoint in place of MODEL.</p>
+<pre>python parts.py MODEL --cases claims.json --out sessions/mine</pre>
+<p>Open <code>sessions/mine/index.html</code> offline. Keep the folder private.</p>
+<p><button id="prompts">Save 270 prompts without keys</button> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/parts">Method, data and scoring</a></p>
+</section>
+</main>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const put=(id,t)=>{$(id).textContent=t};
+const names={cpu:'4B · Ryzen',gpu:'4B · RTX laptop',small:'1.7B · Ryzen',local:'Local model',imported:'Saved replies'};
+const status={format:'Format',cut:'Cutoff',empty:'Empty',blocked:'Blocked',incomplete:'Incomplete',abstain:'Abstained'};
+const label=v=>status[v]||v;
+const keys=['YES','NO','UNKNOWN'],letters=['A','B','C'],views=['first','second','pair','reverse','code'];
+const total=data.cases.length*3,hosts=Object.keys(data.scores.hosts);
+const prefix=data.holdout?'parts-test':'parts';
+const initial=data.public?(data.holdout?'13-B':'15-C'):'1-A';
+let letter,view,pick,lists;
+data.cases.forEach((c,i)=>$('n').add(new Option(i+1,i+1)));
+hosts.forEach(h=>$('host').add(new Option(names[h],h)));
+$('nav').hidden=$('public').hidden=$('selectHost').hidden=!data.public;
+$('private').hidden=data.public;
+if(data.public){
+  $('home').href=data.holdout?'../../index.html':'../index.html';
+  $('other').href=data.holdout?'../index.html':'holdout/index.html';
+  put('other',data.holdout?'First test':'Fresh test');
+  put('lead',data.holdout?'Fresh test. We fixed the rule before the models saw these 54 pairs.':'First test. These 54 pairs helped us choose a rule. The fresh test checks it on new questions.');
+}
+$('viewer').hidden=false;
+$('next').disabled=data.cases.length===1;
+function button(text,on,click){
+  const b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',String(on));b.onclick=click;return b;
+}
+function current(){return $('n').value+'-'+letter}
+function jump(id){
+  const [n,k]=id.split('-');$('n').value=n;letter=k;pick='';save();$('viewer').scrollIntoView();
+}
+function render(){
+  const n=Number($('n').value),id=current(),c=data.cases[n-1],h=$('host').value;
+  const [x,y]=c.options[letter],s=data.scores.hosts[h],row=s.items[id],a=row.labels,k=row.keys;
+  const captions={first:String(x),second:String(y),pair:x+' or '+y,reverse:y+' or '+x,code:'Code '+letter};
+  $('options').replaceChildren();
+  for(const l of letters)$('options').append(button(l+' · '+c.options[l].join(' or '),l===letter,()=>jump(n+'-'+l)),' ');
+  put('fact',c.fact.replace('{value}',captions.pair));put('claim',c.claim);
+  const blind=$('blind').checked,hide=blind&&!pick;
+  $('results').hidden=hide;$('choice').hidden=!hide;$('save').disabled=hide;
+  if(hide)return;
+  const proof=(v,t)=>v+(t==='YES'?' fits. ':' contradicts the claim. ');
+  put('proof',(pick?'You chose '+pick+'. ':'')+proof(x,k.first)+proof(y,k.second)+'Answer from the note — '+k.pair+'.');
+  const warning=s.controls==='unverified'?'Imported replies. Inputs, tokenization and repeats are unverified.':s.stable?'':'A repeat differed. Treat these results as inconclusive.';
+  put('warning',warning);$('warning').hidden=!warning;
+  put('private',data.settings.requested_model||names[h]);
+  $('replies').replaceChildren();
+  for(const v of views){
+    const tr=$('replies').insertRow(),th=document.createElement('th');th.scope='row';
+    th.append(button(captions[v],view===v,()=>{view=v;save();$('exact').open=true}));
+    tr.append(th);tr.insertCell().textContent=label(a[v]);tr.insertCell().textContent=k[v];
+  }
+  const pos=data.arms.indexOf(view+'-'+letter);
+  put('prompt',data.system+'\n\n'+data.prompts[n-1][pos]);
+  put('reply',data.replies[h][n-1][pos]||'(empty)');
+  const ev=s.events,miss=ev.miss.includes(id);
+  const how=miss?(ev.both_orders.includes(id)?' Both orders were wrong.':ev.fixed.includes(id)?' Reversing the pair fixed it.':' The reverse reply was unscored.'):'';
+  put('reason',({both:'Both individual answers were right.',wrong:'At least one individual answer was wrong.',unscored:'At least one individual reply was unscored.'})[row.singles]+how+
+    ' The model judged both numbers correctly on their own but missed the pair in '+ev.miss.length+' of '+total+' cases. It missed '+ev.both_orders.length+' in both orders.');
+  const reverse=$('swap').checked,order=reverse?'reverse':'pair',f=s.follow[order];
+  const first=reverse?'second':'first',second=reverse?'first':'second',trace=[order];
+  if(a[order]==='UNKNOWN'){
+    trace.push(first);if(['YES','NO'].includes(a[first]))trace.push(second);
+  }
+  put('path',trace.map(v=>captions[v]+' → '+label(a[v])).join(' · ')+'. Final answer — '+label(f.labels[id])+'.');
+  const correct=v=>keys.reduce((b,t)=>b+s.totals[v][t].correct,0);
+  put('balance',correct(order)+' → '+f.correct+' correct out of '+total+'. Fixed '+f.gains.length+', lost '+f.losses.length+
+    (f.new_errors.length?'. Changed UNKNOWN to a wrong YES or NO on '+f.new_errors.length+' pairs, counting any lost answers.':'. No new wrong YES or NO answers.'));
+  put('cost','Estimated calls '+total+' → '+f.calls+(s.tokens?'. Input tokens '+s.tokens[order]+' → '+f.tokens+'.':'.')+' Replay of saved replies.');
+  const d=data.scores.decision;
+  $('decision').hidden=!data.public;
+  if(data.public)put('decision',d?('The '+(h==='small'?'1.7B model':'4B checkpoint')+(d[h==='small'?'small':'4b']?' met':' missed')+' the registered criteria in this test. The rule stays experimental.'):
+    'We chose this rule after reading these replies. See the fresh test for the independent check.');
+  lists={miss:['Both singles right, pair wrong',ev.miss],twice:['Wrong in both orders',ev.both_orders],gain:['Fixed by follow-up',f.gains],error:['New wrong YES or NO',f.new_errors],lost:['Lost correct answer',f.losses],flip:['Changed on reversal',s.changes.reverse.flips],code:['Lost with a code',s.changes.code.losses]};
+  const selected=$('filter').value;
+  $('filter').replaceChildren(...Object.entries(lists).map(([v,[text,ids]])=>new Option(text+' ('+ids.length+')',v)));
+  if(lists[selected])$('filter').value=selected;
+  $('jumps').hidden=blind;
+  updateJump();
+  const live=data.scores.live?.[h==='gpu'?'cpu':h];
+  $('live').hidden=!live;
+  if(live){
+    const sample=live.rows[id],items=Object.entries(sample.labels);
+    const changed=items.filter(([v,t])=>a[v]!==t);
+    put('actual',(h==='small'?'1.7B':'4B')+' on Ryzen. '+live.pair+' → '+live.final+' correct out of 54. '+live.calls+' calls and '+live.tokens+' input tokens.');
+    put('one',items.map(([v,t])=>captions[v]+' → '+label(t)).join(' · ')+'. Final answer — '+label(sample.answer)+'. '+
+      changed.map(([v,t])=>'For '+captions[v]+', the batch gave '+label(a[v])+' and the individual call gave '+label(t)+'.').join(' '));
+    const list=live.changed;
+    $('difference').hidden=blind||!list.some(i=>i!==id);
+    $('difference').onclick=()=>{view='pair';$('host').value=h==='gpu'?'cpu':h;$('swap').checked=false;jump(list[(list.indexOf(id)+1)%list.length]);$('live').scrollIntoView()};
+  }
+  $('counts').replaceChildren();
+  for(const [v,title] of [[order,'Pair'],['follow','Follow-up'],['joined','Singles'],['code','Code']]){
+    const tr=$('counts').insertRow(),th=document.createElement('th');th.scope='row';th.textContent=title;tr.append(th);
+    const hits=keys.map(t=>Object.entries(s.items).filter(([i,r])=>r.keys.pair===t&&(v==='follow'?f.labels[i]:r.labels[v])===t).length);
+    for(const z of [...hits,hits.reduce((a,b)=>a+b)])tr.insertCell().textContent=z;
+  }
+  const invalid=v=>keys.reduce((b,t)=>b+s.totals[v][t].unscored,0);
+  put('singles',correct('first')+correct('second')+' of '+2*total+' individual answers were correct. Each key occurs '+data.cases.length+' times for pairs.');
+  put('joined','Singles uses only the two separate answers. Matching YES or NO answers give that verdict. Opposite answers give UNKNOWN. Otherwise the rule abstains. Abstentions '+invalid('joined')+'. Correct results from two wrong singles '+ev.lucky.length+'.');
+  put('order','Reversing the original pair changed '+s.changes.reverse.flips.length+' verdicts. Unscored replies in original order '+invalid('pair')+', reversed '+invalid('reverse')+'.');
+  put('coded','Using a code instead of the original pair fixed '+s.changes.code.gains.length+' answers and lost '+s.changes.code.losses.length+'. Unscored code replies '+invalid('code')+'.');
+  put('control',warning||'All '+total*5+' replies repeated token for token through the stop or cutoff.'+
+    (data.cases.length===1||data.settings.batch_size===1?' A single row has no neighbours.':' Repeats kept the row and mask and mixed the neighbouring questions.'));
+}
+function updateJump(){
+  const list=lists[$('filter').value][1];
+  $('jump').disabled=!list.some(i=>i!==current());
+  put('number',list.includes(current())?(list.indexOf(current())+1)+' of '+list.length:'');
+}
+$('filter').onchange=updateJump;
+$('jump').onclick=()=>{
+  const ids=Object.keys(data.scores.hosts[$('host').value].items),list=lists[$('filter').value][1];
+  jump(list.find(i=>ids.indexOf(i)>ids.indexOf(current()))||list[0]);
+};
+function save(){
+  const q=new URLSearchParams({n:$('n').value,k:letter,host:$('host').value,view});
+  for(const id of ['blind','swap'])if($(id).checked)q.set(id,'1');
+  if($('live').open)q.set('live','1');
+  history.replaceState(null,'','#'+q);render();
+}
+function load(){
+  const q=new URLSearchParams(location.hash.slice(1));
+  for(const [name,def] of [['host',data.public?'gpu':hosts[0]],['n',initial.split('-')[0]]]){
+    $(name).value=q.get(name)||def;if($(name).selectedIndex<0)$(name).value=def;
+  }
+  letter=letters.includes(q.get('k'))?q.get('k'):initial.split('-')[1];
+  view=views.includes(q.get('view'))?q.get('view'):'pair';
+  for(const id of ['blind','swap'])$(id).checked=q.get(id)==='1';
+  $('live').open=q.get('live')==='1';
+  pick='';render();
+}
+for(const id of ['host','swap','n','blind'])$(id).onchange=()=>{if(id==='n'||id==='blind')pick='';save()};
+for(const b of $('choice').querySelectorAll('button'))b.onclick=()=>{pick=b.textContent;render()};
+$('next').onclick=()=>jump((Number($('n').value)%data.cases.length+1)+'-'+letter);
+function download(name,text){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$('save').onclick=()=>download('claims.json',JSON.stringify([data.cases[$('n').value-1]],null,2)+'\n');
+$('prompts').onclick=()=>{
+  const rows=[];
+  data.arms.forEach((arm,j)=>data.prompts.forEach((r,i)=>{
+    const id=prefix+'-'+String(i+1).padStart(2,'0')+'-'+arm.toLowerCase();
+    rows.push(JSON.stringify({id,system:data.system,prompt:r[j]}));
+  }));
+  download(prefix+'.jsonl',rows.join('\n')+'\n');
+};
+window.addEventListener('hashchange',()=>{if(location.hash!=='#try'){load();$('viewer').scrollIntoView()}});
+load();
+</script>
+</html>

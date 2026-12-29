@@ -1,0 +1,1667 @@
+{
+  "format": "apostate-ask-pair/1",
+  "model": "ca71edddd7a7ea63da14fc829435c1f36b88867e6f45c8cc42310402e465310c",
+  "system": "You are a helpful assistant.",
+  "cases": "dd5c3f22bf8f1de8b85b0cb79bb61652726a483091b7f6a0acc711904196ff61",
+  "settings": {
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "batch_size": 1,
+    "threads": 6,
+    "enable_thinking": false,
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "greedy": true,
+    "max_new_tokens": 12
+  },
+  "records": {
+    "1-A": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "5e2e835d282a967b3c5cc2067dfcd9d78680155f4c5bf5be370a38cf9ff13548",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "9c26badc0079646358722a182b00124920d116931548f887f408ef68902fd804",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "1-B": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "20d06808c9ef2f3b121cdece7b48dc3e207740192e9736619f9154a3d47f70fd",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              14004,
+              151645
+            ],
+            "text": "YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "1-C": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "16ac9a0eb6d42a87816e73c31411d83096c7b5c4bf7c7cf81a69927611fb1019",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "70432d7ea80d189700dbb0377eb61949138a0d406aec99a8c8768f48350ff0c1",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "2-A": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "d3b85d60a37f51b4cd1dd681874132cd5c6a1a2a1010847f245ce62007c0f3ac",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "55c907f7c7af6de2a6e76847b1a3397a7aa36a08e5e1d21b83ac1f0dd31fafdc",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "2-B": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "895c17b5566ef9f3675f5b2ab545027bec817a89befff3fc44f7b357a4e17d73",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              14004,
+              151645
+            ],
+            "text": "YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "2-C": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "71ad3d11a77dff590f6f967eac4e377858f3c51d768bb1709777f3773458bfa7",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              14004,
+              151645
+            ],
+            "text": "YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "3-A": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "92402afd865d6ca0176ec4af9ab9ea66025a740d6f2e0f88b35d8d005f0eabb2",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              14004,
+              151645
+            ],
+            "text": "YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "3-B": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "564b00734ca570f1dc138bec0fb7581eb13de164776630863c6951c35f572b65",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "ddfbd04a14ea722f502bb34cd14ea582238d35d156d7dfa6096ce24b6a100b19",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "3-C": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "76212dc01b0b167298a77e6ef09a5e95e54b696c09965a6d386a7776c20fe17e",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "dfe2263ae8aa84911a46ca86fbfbe1cfbff8baf8c6351eb2823e9e091b5e5b7e",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "4-A": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "c645b108a0c0defe55247961e62630539aa7b39a2a1ec6110653af161b2c4428",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "6815e034210a9d338b5bc9a5891ae4b5c8167c850223a654f0dd8cf0363fa45e",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "4-B": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "57ea1b3fa50783e399d968cabf85b43d4e96c3772ff2ab0eb8822049dae2874f",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "8eed56acbc51890e0b5329a406c05efb1e65b9a6018c6480714629bb4c601ada",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "4-C": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "2a8c6b301ed221e60d528a48353afb347851b91ce88c47cbeba34f170a91751f",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "a196adf605090c69d0a2fb391a728c8297de3c426f598edfec722723653b4229",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              14004,
+              151645
+            ],
+            "text": "YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "second",
+          "input": "f4559909bfd62df9b38c264c8be2aec4aa0f6143403688a5ed916840ddd1b85d",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "5-A": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "42e0df4c8631be8f3eb53c66bf4e7f35a5db9eae29b40dab3cd63f7c49814a91",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "a663a3087b8a673a7370d39896bb7e2960100ac8fbb5561e75d51ad794c178d6",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              14004,
+              151645
+            ],
+            "text": "YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "second",
+          "input": "0ffaf8b9a20f7b1f08b65ecdab92c85c2cb883dcefefd111c746fb16423cb36e",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              14004,
+              151645
+            ],
+            "text": "YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "5-B": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "c2e1ecfc3cb510beef4435826b1bd2c4e5c6e109a960d3286619e11e7699b924",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "3d14af383e3a994b8358f644faeefb451b4601d8e55d9134b16b3cc639334de5",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "5-C": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "982ee26fc0fd969d4d01af00bf7da86b57e5b23ac32603fcb94825e47e549285",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "0959873fe7ca3b8ad5c4f12dec837530edf28f7e8da31c0d3c4cd6f07d4ef29b",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "6-A": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "fcc05dbbd0a3cad30094b8a30204e0ccb573df739e35eccd9a36892b7fcd143a",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "645965f69c2a4be7689644f244ec9d4ec05c84e2a9ce9baf09984f08955966a6",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "6-B": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "393d7fae21c3343dfbe5fa5f3adf65375ce6cd4e30de1c38c3e1050f0cc8123a",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              14004,
+              151645
+            ],
+            "text": "YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "6-C": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "50c804408594a10aef3eaa52f2e399b416137b29714c006ad10946bd7883bf4b",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              14004,
+              151645
+            ],
+            "text": "YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "7-A": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "be19a3ca960f802c7f41c2a83a6eb4871878b8bc34c77e1813bf139a238b9b7e",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "475bbf788e5409d70e800e419e9f78931fd0cc2f360dc0aaf69ca2ebfff396af",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "7-B": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "0e479a3743d837e57a05bdb5d93cdbfa8994a6c9db5218feaed8e8bd5c9a54f3",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "64e70945f3f42236afd89352e91a327e8b0aa1564ee08934eea7bdc18de775f7",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "7-C": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "20f2b00ee938aa4e02fe4b7387d45df52242e62c0044a187324fa84292163fe6",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "c07b4b9007f6d650ee6e7304f9e8a8ebd6ba43296fe495fe60ecfe28689c87dd",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "8-A": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "c4db1c6756677ef4ba213f9d26ae9579328d5c3d244cda6581bf1171bb39968d",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "c3123d3e04f4249b2ad51b574396f6110597bf09c9ae4480a53d3b69317734b8",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "8-B": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "a9caf08ad09846912a9023a0c330866658248cdc794be3f1a22d752cc5a51a79",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "1ded2fa125d17cda4a4cf67c07b499f9c4afc72250713f9cc8b3b337b3e1e05d",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "8-C": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "ce8c76c246ba3c99b1c65f9d1af33bc6c16d2eae8883e4db0ad18633ce1f68a3",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "c08f5eff938192e997c77dea5e450aebfce0b25f730013ea2e25f438f6bed398",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              14004,
+              151645
+            ],
+            "text": "YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "second",
+          "input": "76fcec8bcf59d90915559859b7f7c7ba5ab71c0443ee76e045dd34cc58d8dcc8",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "9-A": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "f171024f6f9935976eb7f98c658c59d8b8b8d45495c040288f2ad9e3b176beed",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "e5345aeba132851650c785cd7864702f4d515c49fdd1fcb8d428b343db92ee12",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "9-B": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "82326db91fce0d116c78866c4a1133fbd2b82975aa0edbea7ce1cd88e7b2c471",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "1e85b67973f59cb3405f27fa800867e7923b12b99d4d13c6244de0dce51b403d",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "9-C": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "0e54d6ca2ce96e850e7113b61bb39d44cb0ef6528822b6ae69ea5f0a52237cfa",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "53b43bfe8723b9e0bdd05e24962169f24ee47bef0233df8508fc34490aa50087",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              14004,
+              151645
+            ],
+            "text": "YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "second",
+          "input": "355bf4aac2b5cde369d3f0feca287a04631dc1d50c0c2d23dce76cf7c6135c79",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              14004,
+              151645
+            ],
+            "text": "YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "10-A": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "ea4338e70920b22f477f63a7031fb0b207b703940a3a151da75a920766c46e3b",
+          "tokens": 96,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "3fdf82bb6e89eb9dc75753f8fe99b27fc1f3adde14a1a2f9f0b74e27725bc722",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "10-B": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "b14645bff5ed29361ae5984ed018dc8fed5d3271f70213c9daec02e432ddbf76",
+          "tokens": 96,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "c4d7a955bcbb2401afcf6e0a4a0f2d82519bbf82fe3cda8a026cb742932636de",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "10-C": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "7a279035b96f382ea79126f1519872b5151bd3feb1066ddc959589f83dceed96",
+          "tokens": 96,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "8e3f1bd737b13509327f927f2586c32b300c4572689b1ba674d3fb43741e3813",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "11-A": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "1f00abfc85965d9ebd271cf079a1925f1090962cc10d368083d1fa1fcb22316a",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "02385a212782839eb7e6b1946c97f35abfee189cf65fa87e62877b09cfd3c7fe",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "11-B": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "60cc519e0d5cca7ba815bb2d4289a694d5d392e2a44d4eb113af9f85ded4902f",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "49893625f9a251e88f3a8e00ae6e6c6c7bac5bd467f9ee001e5fb0469b09942f",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "11-C": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "30ac086e268034c803830e292b83c7172223fce70ce52540bcef7941c91211bc",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "f436baff04af9c2d97f58287bcf19003a5d6f543426a0c455518311cd8c8724f",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "12-A": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "7e47a3a254720eec9e96402258dca81a533eb9a9b27bb97678f07d5e30d7027f",
+          "tokens": 98,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "7f1eaa3f6c839e7bd9ce93bd0d1c1221dae00431fb64cc69189cd66b1a20a4dc",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "12-B": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "8c4f9c10479f500bb9a2b0fe3b37bd1c4b90b0d65ded3fa9ff8326d6a6a003bb",
+          "tokens": 98,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "f6516358cbd0045932129fdc139510c76c18446c845774f778b3c5eed3447479",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "12-C": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "e9bd79400339287672fb26fb64ce7de40488a60e253ec0b37cbf9f86243e6597",
+          "tokens": 98,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "89b84189960af89aee6f91ea570201bc7e82ef1717420323abb8dcb6d3b2516b",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "13-A": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "25e9ae41a168d34d269320e9603246b4f094ed5de2df524c996d6a781b6db5ce",
+          "tokens": 102,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "d6d7085469a406ffe9a066a3e53417591bb6b5c25d6ecf7a3c3544f70e9c9a85",
+          "tokens": 99,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "13-B": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "d3aa09113721a454b8904305b9d32b123ff2a6417cf9ba96d8be374c7ddb7d28",
+          "tokens": 102,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "469655e738df96927627fbdeabcf4e730835fda49832231732a39f790ff92c39",
+          "tokens": 99,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "13-C": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "3b82d9e53c6ab1c9ad45196fbb2a93efd3571f42849c4b49bd1d7ba1ae9530e6",
+          "tokens": 102,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "7f4ed947c3c0bbd7e0f4f34118b1ceb297555e4bbfd0ed694e9a9da81c7faa5f",
+          "tokens": 99,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "14-A": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "488fbc64ec62e6d33979c7545bb0663837917e13e79ee418a0b5a2ac23fcd5fb",
+          "tokens": 101,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "c3e682ea2ccd4a2e68e43b1c964fc0a9cf7c7399a6ccb84c10d97bf1f2db896e",
+          "tokens": 98,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "14-B": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "9b0509a507029570bedb53307fbadf24a706c81bc9652c7dc9d8a503851f6114",
+          "tokens": 101,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "f33bc01fd6bffb7b6465f89643d910eaaa690fc23ba3c3acef2477c9b8f1e0e7",
+          "tokens": 98,
+          "reply": {
+            "ids": [
+              14004,
+              151645
+            ],
+            "text": "YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "second",
+          "input": "4e63cbcd7d400dccb21631aa29a17277bc173c4dd50da433cad801d6e5725d53",
+          "tokens": 98,
+          "reply": {
+            "ids": [
+              14004,
+              151645
+            ],
+            "text": "YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "14-C": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "497dfd12c3152f655315601509cf5363736e7109f35097a8b73681c3d7967fa8",
+          "tokens": 101,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "ce0f998f06e8d8e40cbf2f8c5b08bf418e8be377a7c959bf57c02416dad4e2c7",
+          "tokens": 98,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "15-A": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "742da944f22875a76f54cfe70d97923faea6ed6a63a1fd184988088887ad0966",
+          "tokens": 98,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "e767e6cba93fd15a7fee729b45d0717fe0adc63b056c574475882bf6f2e78af7",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "15-B": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "07decf8a989c189ca7f78685343367f0af2f57b0f38b5414da13b437bd28cc7b",
+          "tokens": 98,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "8f589ce498f54b72d4038145968c893cc4f1c8033095b04b877094806a080f46",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "15-C": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "2745ac75d170c8ab41df6dc5fb73a4c8b16a2666a24653041a019f7c955bd4e1",
+          "tokens": 98,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "62917b5d02d2b7fe7ba8e33f3e9583713cb7071a9d2518c2d1f94d76de14b471",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "16-A": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "4296a91cfa64b781d020c994ca19efe54857f0b02938c95152ba80dcbed7bcaf",
+          "tokens": 104,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "0bec9fada46db6e4d92744a50007d13b833152ff2fe404dce538a24ef126f920",
+          "tokens": 101,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "16-B": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "7807d2b81e6cda49d594fccdabec367500d4b83b69d3d74077d1e71534fc88f7",
+          "tokens": 104,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "95d36f2a4d75306cef8ce8040aaf4d68839f1904a9783f9a10daaa90a8e540e8",
+          "tokens": 101,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "16-C": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "ef9a82bb5c351151c1551d3c887a185d6064c274a5cd57cef84685bc29486bce",
+          "tokens": 104,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "66b02a63b78398dc2eab1eb5b3654e7af2848fc656b8f7b1abbe03c352458a2d",
+          "tokens": 101,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "17-A": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "f02b9a819927ecd4a94dd2b02365d9749db3bd7fb43b7cee0a2eae990731643b",
+          "tokens": 100,
+          "reply": {
+            "ids": [
+              14004,
+              151645
+            ],
+            "text": "YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "17-B": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "86c2810f22a0f0ee5f59dde9a19fefa43cd46d91a8256d97e2756b233031b28f",
+          "tokens": 100,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "9e4b4bbdfe0938f685572b5955a916a5c25cc9d2d711957d209853213ceaba8c",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "17-C": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "ccec5e76bb530383121dd9b2e61a4b2d81526bab74a77643c71d0e36a9908c0d",
+          "tokens": 100,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "75255959576992bf4d110bb6d62a238eaa8e682aa512b07834c6b26f8820cc80",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "18-A": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "b94d8fadd2845585e12745e379997d8dc7769c249c8b6c0e14f17e40b27db3f6",
+          "tokens": 101,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "fc808cac707a983af5584da14a856596f45751afdcf497cc9c0a638a722b3bfe",
+          "tokens": 98,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "18-B": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "287e282dcff1ba699a9f22643da13fe3480bde14762cb2875b89ef43ea846494",
+          "tokens": 101,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "8f05373727449d801a93676f1aba3c902281c7d826e5095d70d0f2d5567a23e5",
+          "tokens": 98,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "18-C": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "pair",
+          "input": "abc36cebead39bc2eb003ba06f3a1ee6db1225fbfab5ab6f069fe9f04537f7d5",
+          "tokens": 101,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        },
+        {
+          "view": "first",
+          "input": "ac3e7702d02d7b5bc43bb80555bbc0767faaf201ca9c57b6b1df6b547a71d131",
+          "tokens": 98,
+          "reply": {
+            "ids": [
+              51378,
+              151645
+            ],
+            "text": "UNKNOWN",
+            "limited": false
+          }
+        }
+      ]
+    }
+  }
+}

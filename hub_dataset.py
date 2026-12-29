@@ -7,6 +7,7 @@ import json
 import neutral_study
 import opinion_study
 import opposite
+import parts_report
 import speaker_study
 import uncertainty_study
 import verdict_study
@@ -184,6 +185,8 @@ EXTRA = {
     "verdict": verdict_examples,
     "uncertainty": uncertainty_examples,
     "neutral": neutral_examples,
+    "parts": parts_report.examples,
+    "parts-test": lambda: parts_report.examples(True),
 }
 
 

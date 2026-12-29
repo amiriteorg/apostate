@@ -493,6 +493,7 @@ def pages(publish):
     import neutral
     import opinion
     import opposite_reader
+    import parts
     import precision_report
     import preserve_report
     import repair_reader
@@ -507,6 +508,8 @@ def pages(publish):
     import verdict
     from choices import HERE, reader
 
+    publish(ROOT / "research/parts/index.html", parts.published())
+    publish(ROOT / "research/parts/holdout/index.html", parts.published(True))
     publish(ROOT / "research/neutral/index.html", neutral.published())
     publish(ROOT / "research/uncertainty/index.html", uncertainty.published())
     publish(ROOT / "research/verdict/index.html", verdict.published())
