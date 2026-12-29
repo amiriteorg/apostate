@@ -35,6 +35,10 @@ li{margin-bottom:.7em;white-space:pre-wrap}pre{white-space:pre-wrap}summary{curs
 <p>In the project folder, replace MODEL with a local Transformers checkpoint. Try the short-answer instruction on your test questions first. You can set your own with <code>--instruction</code>.</p>
 <pre>python skills.py MODEL --pack preserve.json --out sessions/check</pre>
 <p>Open <code>sessions/check/index.html</code> to read both replies. This run leaves the weights alone.</p>
+<details><summary>Check the same question alone and in a batch</summary>
+<p>Use your own system instruction or replace the instruction option with <code>--adapter ADAPTER</code> for a saved Apostate edit. The command checks every question both ways. For a single test it makes copies to fill a batch.</p>
+<pre>python alone.py MODEL --pack preserve.json --instruction "Give just the value." --out sessions/both</pre>
+<p>Exit 3 means the check found something to review. Open <code>sessions/both/index.html</code>. Add <code>--padding 1</code> to <a href="../alone/index.html">check the first question with different amounts of padding</a>.</p></details>
 <details><summary>Test a change to an adapter</summary>
 <p>Add at least one separate practice question above before saving. Save your <a href="../dial/index.html#n=5&amp;level=100&amp;host=cpu&amp;pick=1">reply choices</a> separately. Use your local Qwen3 model and matching rank-one preference adapter.</p>
 <pre>python repair.py MODEL ADAPTER --choices choices.json --preserve preserve.json --out sessions/result</pre>

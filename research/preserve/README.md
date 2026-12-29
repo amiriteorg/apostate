@@ -8,6 +8,8 @@ Qwen3 4B gave the correct answer, **l**. After editing, it answered **u** when w
 
 We wanted short answers and the [six replies we chose](../repair/README.md). We kept all six and recovered most of the short answers lost in the last fit. We **withheld the adapter** because some correct answers still disappeared. The code, inputs and replies are public. The weights stay local.
 
+[Check both settings in one run](../alone/README.md#try-your-own). The follow-up also tests whether masked padding changes a reply.
+
 ## Try your own
 
 1. [Write a question](https://apostate.sh/research/preserve/try.html) and an exact short answer. Add the test and save `preserve.json`. You can also use [our example](example.json).

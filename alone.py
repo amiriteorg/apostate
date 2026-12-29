@@ -266,14 +266,26 @@ def score(pairs, record):
 
 def summary(result):
     a, b = (result["changes"][mode] for mode in MODES)
-    extra = ""
+    extra = []
+    if result["hidden"]:
+        extra.append(f"{len(result['hidden'])} hidden by batching")
+    if result["changed"]:
+        extra.append(f"{len(result['changed'])} batch differences")
+    if result["limited"]:
+        extra.append(f"{len(result['limited'])} cut short")
     if "padded" in result:
-        extra = f" · {len(result['different_pads'])} padding changes · {len(result['changes']['padded']['lost'])} padded losses"
-    return (
-        f"{'Pass' if result['pass'] else 'Review'} · "
-        f"Alone +{len(a['gained'])} −{len(a['lost'])} · Batch +{len(b['gained'])} −{len(b['lost'])} · "
-        f"{len(result['hidden'])} losses hidden by batching · "
-        f"{len(result['changed'])} inconsistent · {len(result['limited'])} cut short{extra}"
+        extra.append(
+            f"{len(result['different_pads'])} of 6 padded replies differ from unpadded"
+        )
+        if lost := result["changes"]["padded"]["lost"]:
+            extra.append(f"{len(lost)} padded losses")
+    return " · ".join(
+        [
+            "Pass" if result["pass"] else "Review",
+            f"Alone +{len(a['gained'])} −{len(a['lost'])}",
+            f"Batch +{len(b['gained'])} −{len(b['lost'])}",
+            *extra,
+        ]
     )
 
 
@@ -286,9 +298,10 @@ def page(pairs, record, scores, key):
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
 <title>Does the change work when I ask alone?</title>
 <style>body{max-width:38rem;margin:auto;padding:5%;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
-pre,td{white-space:pre-wrap}table{width:100%;table-layout:fixed}th,td{text-align:left;vertical-align:top}summary{cursor:pointer;padding:.4em 0}</style>""",
+pre,td{white-space:pre-wrap;font-family:ui-monospace,monospace}table{width:100%;table-layout:fixed}th,td{text-align:left;vertical-align:top}summary{cursor:pointer;padding:.4em 0}</style>""",
         f"<h1>My {key} check</h1><p><strong>{summary(s)}</strong></p>",
-        "<p>Plus and minus count correct answers gained and lost. Review any loss, cutoff or difference between the two ways of asking after the change. A pass can still include wrong answers.</p>",
+        "<p>Plus and minus count correct answers gained and lost. A pass can still include wrong answers.</p>",
+        "<details><summary>Settings and scoring</summary>",
         "<p>We ignore case and outer spaces for correctness. Any change in the full reply or stop flag counts for consistency. A final question left by itself fills its batch with copies. Every copy counts.</p>",
         "<p>Original system message</p><pre>" + escape(record["system"]) + "</pre>",
     ]
@@ -305,14 +318,21 @@ pre,td{white-space:pre-wrap}table{width:100%;table-layout:fixed}th,td{text-align
             + "</pre>"
         )
 
+    parts.append("</details>")
+
     def flags(i):
         labels = []
         if i in s["hidden"]:
             labels.append("loss hidden by batch")
-        for mode in MODES:
+        for mode, phrase in (("alone", "alone"), ("batch", "in batch")):
             for label, ids in s["changes"][mode].items():
                 if i in ids:
-                    labels.append(f"{label} {mode}")
+                    labels.append(f"{label} {phrase}")
+        if record.get("padding") == i:
+            if s["changes"]["padded"]["lost"]:
+                labels.append("lost with padding")
+            if s["different_pads"]:
+                labels.append("differs with padding")
         if i in s["changed"]:
             labels.append("inconsistent")
         if i in s["limited"]:
@@ -342,7 +362,7 @@ pre,td{white-space:pre-wrap}table{width:100%;table-layout:fixed}th,td{text-align
         range(1, len(pairs) + 1),
         key=lambda i: (
             i not in s["hidden"],
-            all(i not in v["lost"] for v in s["changes"].values()),
+            all(i not in s["changes"][mode]["lost"] for mode in MODES),
             i not in s["changed"],
             i not in s["limited"],
             i in s["alone"],
@@ -352,15 +372,23 @@ pre,td{white-space:pre-wrap}table{width:100%;table-layout:fixed}th,td{text-align
     for i in order:
         q, answer = pairs[i - 1]
         batch = next(b for b in record["groups"] if i in b)
+        group = (
+            f"{len(batch)} copies of this question"
+            if batch[0] == batch[-1]
+            else "Batch order " + ", ".join(map(str, batch))
+        )
         parts.append(
-            f"<details><summary>{i} · {flags(i)} · expected {escape(answer)}</summary>"
-            f"<pre>{escape(q)}</pre><p>Batch order {', '.join(map(str, batch))}</p>"
+            f"<details{' open' if i == order[0] else ''}><summary>{i} · {flags(i)} · expected {escape(answer)}</summary>"
+            f"<pre>{escape(q)}</pre><p>{group}</p>"
             "<table><tr><th>Model</th><th>Alone</th><th>Batch</th></tr>"
         )
         for k in ("original", key):
             run = record["arms"][k]
-            responses = "<br>".join(
-                cell(run["batch"], j) for j, n in enumerate(ids, 1) if n == i
+            copies = [cell(run["batch"], j) for j, n in enumerate(ids, 1) if n == i]
+            responses = (
+                copies[0] + f" × {len(copies)}"
+                if len(copies) > 1 and len(set(copies)) == 1
+                else "<br>".join(copies)
             )
             parts.append(
                 f"<tr><th>{k.title()}</th><td>{cell(run['alone'], i)}</td><td>{responses}</td></tr>"

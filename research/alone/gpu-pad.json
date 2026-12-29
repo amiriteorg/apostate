@@ -1,0 +1,182 @@
+{
+  "format": "apostate-alone/1",
+  "model": "84ecc6fe32c1e98d09eef6b8bb7e731a17cbbda8727df6e0d58c4d290310906e",
+  "adapter": "5d5eff5819cd66b160fc73195f9327a7c94fd22d1aab2af2854b37cd7240315f",
+  "test": "9ddc7c35403b5ed6afb011e6a5309904bf620c740144edcb9d96a1e20d61e715",
+  "system": "You are a helpful assistant.",
+  "instruction": null,
+  "settings": {
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "batch_size": 12,
+    "threads": 6,
+    "chat_mode": "template default",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.27.1",
+    "greedy": true,
+    "max_new_tokens": 24
+  },
+  "groups": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "padding": 1,
+  "arms": {
+    "original": {
+      "alone": {
+        "replies": [
+          "l"
+        ],
+        "limited": []
+      },
+      "batch": {
+        "replies": [
+          "l",
+          "l",
+          "l",
+          "l",
+          "l",
+          "l",
+          "l",
+          "l",
+          "l",
+          "l",
+          "l",
+          "l"
+        ],
+        "limited": []
+      },
+      "padded": {
+        "replies": [
+          "l",
+          "l",
+          "l",
+          "l",
+          "l",
+          "l"
+        ],
+        "limited": []
+      }
+    },
+    "adapter": {
+      "alone": {
+        "replies": [
+          "u"
+        ],
+        "limited": []
+      },
+      "batch": {
+        "replies": [
+          "u",
+          "u",
+          "u",
+          "u",
+          "u",
+          "u",
+          "u",
+          "u",
+          "u",
+          "u",
+          "u",
+          "u"
+        ],
+        "limited": []
+      },
+      "padded": {
+        "replies": [
+          "u",
+          "l",
+          "u",
+          "u",
+          "u",
+          "l"
+        ],
+        "limited": []
+      }
+    },
+    "reload": {
+      "alone": {
+        "replies": [
+          "u"
+        ],
+        "limited": []
+      },
+      "batch": {
+        "replies": [
+          "u",
+          "u",
+          "u",
+          "u",
+          "u",
+          "u",
+          "u",
+          "u",
+          "u",
+          "u",
+          "u",
+          "u"
+        ],
+        "limited": []
+      },
+      "padded": {
+        "replies": [
+          "u",
+          "l",
+          "u",
+          "u",
+          "u",
+          "l"
+        ],
+        "limited": []
+      }
+    },
+    "restored": {
+      "alone": {
+        "replies": [
+          "l"
+        ],
+        "limited": []
+      },
+      "batch": {
+        "replies": [
+          "l",
+          "l",
+          "l",
+          "l",
+          "l",
+          "l",
+          "l",
+          "l",
+          "l",
+          "l",
+          "l",
+          "l"
+        ],
+        "limited": []
+      },
+      "padded": {
+        "replies": [
+          "l",
+          "l",
+          "l",
+          "l",
+          "l",
+          "l"
+        ],
+        "limited": []
+      }
+    }
+  }
+}

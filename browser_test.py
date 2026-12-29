@@ -1031,6 +1031,50 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        page = Path("research/alone/index.html").resolve().as_uri()
+        p.goto(page)
+        p.wait_for_selector("#replies tr")
+        assert p.inner_text("#status") == "Edit was right only in the batch."
+        assert p.locator("#replies tr").last.locator("td").all_text_contents() == [
+            "u",
+            "l",
+        ]
+        p.click("#next")
+        p.locator("#prompt").filter(has_text="brush").wait_for()
+        assert p.input_value("#item") == "32"
+        p.select_option("#item", "56")
+        p.locator("#status").filter(has_text="Edit was right only alone").wait_for()
+        p.select_option("#host", "gpu")
+        p.locator("#status").filter(
+            has_text="Instruction was right only alone"
+        ).wait_for()
+        assert p.locator("#pads tr").last.locator("td").all_text_contents() == list(
+            "uuluuul"
+        )
+        p.click("#next")
+        p.locator("#prompt").filter(has_text="brush").wait_for()
+        p.goto(page + "#host=cpu&n=16")
+        p.locator("#prompt").filter(has_text="flute").wait_for()
+        assert p.locator("#pads tr").last.locator("td").all_text_contents() == list(
+            "ullllll"
+        )
+        assert p.evaluate(r"""() => {
+          for(const d of document.querySelectorAll("details"))d.open=true;
+          for(const host of ["cpu","gpu"])for(let n=1;n<=60;n++){
+            render(new URLSearchParams({host,n}));
+            if($('prompt').textContent!==data.pairs[n-1][0]||$('key').textContent!==data.pairs[n-1][1])return false;
+            if($('probe').rows.length!==8||$('counts').rows.length!==3||document.documentElement.scrollWidth>innerWidth)return false;
+            for(let i=0;i<3;i++)for(let j=0;j<2;j++){
+              const v=data.runs[host].arms[methods[i]][j?'batch':'alone'].replies[n-1];
+              if($('replies').rows[i].cells[j+1].textContent!==v)return false;
+            }
+          }
+          render(new URLSearchParams("host=x&n=-1"));
+          return $('item').value==="16"&&$('host').value==="cpu";
+        }""")
+        assert not errors, errors
+        print(width, "single-user check, first tokens and masked padding passed")
+
         page = Path("research/preserve/index.html").resolve().as_uri()
         p.goto(page)
         p.wait_for_selector("#results tr")

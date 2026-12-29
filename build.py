@@ -479,6 +479,7 @@ def history_reader():
 
 
 def pages(publish):
+    import alone_report
     import archive
     import authority
     import corrections
@@ -498,6 +499,7 @@ def pages(publish):
     import style_report
     from choices import HERE, reader
 
+    publish(ROOT / "research/alone/index.html", alone_report.page())
     publish(ROOT / "research/preserve/index.html", preserve_report.page())
     publish(ROOT / "research/preserve/skills.html", preserve_report.skills_page())
     publish(ROOT / "research/repair/index.html", repair_reader.page())

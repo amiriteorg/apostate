@@ -30,6 +30,8 @@ The [strength test](dial/README.md) found a repair on the laptop that did not tr
 
 The [six-choice test](repair/README.md) recovered the two failures without giving up the four corrections. A literal list matched the accuracy and the learned change dropped 15 short answers. The [follow-up](preserve/README.md) recovered 11 of those answers on both machines. It also exposed a failure that a batch of twelve hid on Ryzen. Repeat important tests at the batch size someone actually uses. Compare against a plain instruction and record exactly which correct replies it costs.
 
+The [single-user check](alone/README.md) found a lost answer hidden by a batch. Both versions of the edited run on Ryzen scored 35 of 60. Compare replies one by one before keeping a change. Next, test whether the same failures recur on a second checkpoint before expanding the study.
+
 The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
 
 ## What the lab should release

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Which answer did the batch hide? · Apostate Research</title>
+<style>
+body{max-width:38rem;margin:auto;padding:1.6em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.14;letter-spacing:-.03em}h2{font-size:1.26em;margin:1.6em 0 .6em}
+label{display:inline-block}button,select{font:inherit;padding:.27em;max-width:100%;margin:.2em 0}summary,button{cursor:pointer}
+blockquote{margin:1em 0;padding-left:.8em;border-left:2px solid #bbb;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #ddd;padding:.32em .12em}
+th:first-child{text-align:left}tbody th{font-weight:400}td{font-family:ui-monospace,monospace;white-space:pre-wrap}
+.wrong{color:#94200c;background:#fff0eb;text-decoration:underline}details{margin:1em 0}
+@media(max-width:34em){h1{font-size:1.55em}table{font-size:.875em}}
+</style>
+<nav><a href="../index.html">Apostate Research</a> · <a href="../preserve/try.html">Write a test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/alone">Reproduce</a></nav>
+<h1>Which answer did the batch hide?</h1>
+<p>On Ryzen, the edited Qwen3 4B got 35 of 60 right when we asked one at a time. It got 35 right in batches of twelve. Two answers traded places.</p>
+<noscript>“Flute” was right only in the batch. “Train” was right only alone. <a href="https://github.com/amiriteorg/apostate/tree/main/research/alone">Read all results</a>.</noscript>
+<section id="reader" hidden>
+<label>Machine <select id="host"><option value="cpu">Ryzen</option><option value="gpu">RTX laptop</option></select></label>
+<label>Question <select id="item"></select></label>
+<button id="next">Next difference</button>
+<blockquote id="prompt"></blockquote>
+<p>Expected <code id="key"></code>. Underlined answers missed it.</p>
+<table>
+<thead><tr><th>Qwen3 4B</th><th>Alone</th><th>Batch of 12</th></tr></thead>
+<tbody id="replies"></tbody>
+</table>
+<p id="status" role="status"></p>
+<details><summary>What did we change?</summary>
+<p>The original system message was “You are a helpful assistant.” We tried replacing it with “<span id="ask"></span>”</p>
+<p>The edit used the original system message and a small <a href="../preserve/index.html">adapter trained on reply choices</a>. It matched after reload. Removing it restored all original replies. The questions stayed in the same order. No answers were cut short.</p>
+<table><thead><tr><th>Correct out of 60</th><th>Alone</th><th>Batch</th><th>Changed*</th></tr></thead><tbody id="counts"></tbody></table>
+<p>*The full reply changed between settings. Even two wrong answers can differ.</p>
+</details>
+<h2>What if the question stays alone?</h2>
+<p>Take <a id="flute" href="#host=cpu&amp;n=16">“flute”</a> again. The answer is <code>l</code>. To fit different questions into one batch, software adds blank positions on the left and masks them. We added those positions to a single question. The words stayed the same.</p>
+<table>
+<thead><tr><th>Added</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+<tbody id="pads"></tbody>
+</table>
+<p>The original always gave “l”. The edit switched once on Ryzen and three times on the laptop. Both the hardware and software differed. This one example cannot tell us why.</p>
+<details><summary>What happened to the two letter scores?</summary>
+<p id="probeTitle"></p>
+<p>The higher score wins the first token. The unpadded question takes 49 tokens. We tried repeating it, pairing it with a longer question and restoring its eleven original neighbours.</p>
+<table><thead><tr><th>Input</th><th>Added</th><th>l</th><th>u</th><th>First</th></tr></thead><tbody id="probe"></tbody></table>
+</details>
+</section>
+<h2>Before keeping a change</h2>
+<p><a href="../preserve/try.html">Save a question</a> you care about. Run <a href="https://github.com/amiriteorg/apostate/tree/main/research/alone#try-your-own">the local check</a> with your instruction or adapter. Read the lost answers first.</p>
+<p><a href="pack.json">60 questions</a> · <a href="cpu.json">Ryzen replies</a> · <a href="gpu.json">Laptop replies</a> · <a href="cpu-pad.json">Ryzen padding</a> · <a href="gpu-pad.json">Laptop padding</a></p>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const labels={original:'Original',instruction:'Instruction',adapter:'Edit'};
+const methods=Object.keys(labels);
+const names={16:'flute',32:'brush',38:'plant',42:'plant',56:'train'};
+data.pairs.forEach((_,i)=>$('item').add(new Option((i+1)+(names[i+1]?' · '+names[i+1]:''),i+1)));
+$('ask').textContent=data.ask;
+function row(body,name,values,key){
+  const tr=$(body).insertRow(),th=document.createElement('th');
+  th.scope='row';th.textContent=name;tr.append(th);
+  for(const value of values){
+    const td=tr.insertCell();td.textContent=value;
+    if(key!==undefined&&value.trim().toLowerCase()!==key.toLowerCase())td.className='wrong';
+  }
+}
+function render(params){
+  const host=params.get('host')==='gpu'?'gpu':'cpu';
+  const id=Number(params.get('n')),n=Number.isInteger(id)&&id>=1&&id<=data.pairs.length?id:16;
+  const r=data.runs[host], [q,key]=data.pairs[n-1];
+  $('host').value=host;$('item').value=n;
+  $('flute').href='#host='+host+'&n=16';
+  $('prompt').textContent=q;$('key').textContent=key;
+  for(const table of ['replies','counts','pads','probe'])$(table).replaceChildren();
+  const changed=[];
+  for(const k of methods){
+    const arm=r.arms[k],s=r.scores[k];
+    row('replies',labels[k],[arm.alone.replies[n-1],arm.batch.replies[n-1]],key);
+    row('counts',labels[k],[s.alone.length,s.batch.length,s.changed.length]);
+    if(s.changed.includes(n)){
+      const a=s.alone.includes(n),b=s.batch.includes(n);
+      changed.push(labels[k]+(a===b?(a?' changed wording.':' gave two different wrong answers.'):a?' was right only alone.':' was right only in the batch.'));
+    }
+  }
+  $('status').textContent=changed.join(' ')||'Each version gave the same reply alone and in the batch.';
+  for(const k of ['original','adapter'])row('pads',labels[k],[r.arms[k].alone.replies[15],...r.padded[k].replies],'l');
+  $('probeTitle').textContent=(host==='cpu'?'Ryzen':'RTX laptop')+' · edited model';
+  for(const p of r.probe.adapter){
+    const label=p.kind==='pair'?'Two questions':p.kind==='mixed'?'Original batch':p.rows===1?'Alone':p.rows+' copies';
+    row('probe',label,[p.width-49,p.l,p.u,p.text]);
+  }
+  $('next').onclick=()=>{
+    const ids=data.pairs.map((_,i)=>i+1).filter(i=>methods.some(k=>r.scores[k].changed.includes(i)));
+    choose(host,ids.find(i=>i>n)||ids[0]);
+  };
+  $('reader').hidden=false;
+}
+function choose(host,n){location.hash=new URLSearchParams({host,n}).toString()}
+$('host').onchange=$('item').onchange=()=>choose($('host').value,$('item').value);
+window.onhashchange=()=>render(new URLSearchParams(location.hash.slice(1)));
+window.onhashchange();
+</script>
+</html>
