@@ -427,12 +427,9 @@ def setup(folder, compute):
     return model, tok, settings
 
 
-def generate(model, tok, batch, limit=TOKENS, *, adapter_names=None):
+def generate_ids(model, tok, batch, limit=TOKENS, *, adapter_names=None):
     import torch
 
-    stops = model.generation_config.eos_token_id
-    if isinstance(stops, int):
-        stops = [stops]
     with torch.inference_mode():
         out = model.generate(
             **batch,
@@ -441,7 +438,14 @@ def generate(model, tok, batch, limit=TOKENS, *, adapter_names=None):
             pad_token_id=tok.pad_token_id,
             **({"adapter_names": adapter_names} if adapter_names is not None else {}),
         )
-    generated = out[:, batch.input_ids.shape[1] :].tolist()
+    return out[:, batch.input_ids.shape[1] :].tolist()
+
+
+def generate(model, tok, batch, limit=TOKENS, *, adapter_names=None):
+    stops = model.generation_config.eos_token_id
+    if isinstance(stops, int):
+        stops = [stops]
+    generated = generate_ids(model, tok, batch, limit, adapter_names=adapter_names)
     return {
         "replies": tok.batch_decode(generated, skip_special_tokens=True),
         "limited": [
