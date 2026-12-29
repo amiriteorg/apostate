@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Try two possible values with the UNKNOWN follow-up or a single two-word reply."""
+"""Ask about two possible numbers or check whether judgments follow their values."""
 
 import argparse
 from pathlib import Path
 
 import adapter
+import labels_report
+import labels_study
 import once_report
 import once_study
 import parts_report as report
@@ -47,6 +49,37 @@ def ask_once(case, letter, generate_one):
     return {"answer": once_report.verdict(words), "calls": [record]}
 
 
+def ask_labels(case, letter, generate_one, *, check=False):
+    """The order check has no key. An invalid reply or disagreement must abstain."""
+    calls = []
+    words = {}
+    for view in labels_report.LABELS if check else ("label",):
+        record = call(view, labels_study.question(case, view, letter), generate_one)
+        calls.append(record)
+        words[view] = labels_report.parse(case, letter, view, record["reply"])
+    result = labels_report.consensus(words) if check else words["label"]
+    return {"answer": once_report.verdict(result), "calls": calls}
+
+
+def show_labels(case, result):
+    for c in result["calls"]:
+        view = c["view"]
+        values = case["options"]["A"]
+        a, b = values[::-1] if view.endswith("_rev") else values
+        x, y = labels_study.order(case, view, "A")
+        valid = labels_report.parse(case, "A", view, c["reply"])
+        status = "" if valid else " (invalid)"
+        print(
+            f"Note {a} or {b} · requested {x} then {y} → {c['reply']['text']!r}{status}"
+        )
+    if len(result["calls"]) > 1:
+        if result["answer"] == "abstain":
+            print("No agreement across four complete replies.")
+        else:
+            print("All four assignments agree. This checks consistency only.")
+    print("Final answer", result["answer"])
+
+
 def custom(fact, first, second, claim):
     if (
         fact.count("{value}") != 1
@@ -70,7 +103,18 @@ def main(argv=None):
         action="store_true",
         help="Run the fresh 54 pairs and save a recording.",
     )
-    p.add_argument(
+    method = p.add_mutually_exclusive_group()
+    method.add_argument(
+        "--label",
+        action="store_true",
+        help="Request each number beside its answer in one call with --pair.",
+    )
+    method.add_argument(
+        "--check-order",
+        action="store_true",
+        help="Try four note and answer orders. Abstain on any disagreement or invalid reply.",
+    )
+    method.add_argument(
         "--once",
         action="store_true",
         help="Ask for two judgments in one call. With --test, also run the original methods on the 54 new pairs.",
@@ -80,19 +124,27 @@ def main(argv=None):
     p.add_argument("--dtype", choices=("bfloat16", "float32"), default="bfloat16")
     p.add_argument("--threads", type=int, default=6)
     a = p.parse_args(argv)
+    if a.label and a.test:
+        p.error("Use --label with --pair or --check-order with --test.")
     if a.test != bool(a.out):
         p.error("Use --out only with --test. The test requires a new output file.")
     if a.test:
         if a.out.exists() or a.out.resolve().is_relative_to(a.model.resolve()):
             p.error("Use a new file outside the checkpoint.")
-        if a.once:
-            cases = once_study.examples()
+        if a.once or a.check_order:
+            cases = labels_study.examples() if a.check_order else once_study.examples()
             cases = cases[: len(cases) // 2]
+            schema = "apostate-ask-labels/1" if a.check_order else "apostate-ask-once/1"
         else:
             cases = study.examples(True)
+            schema = "apostate-ask-pair/1"
         model_id = adapter.fingerprint(a.model)
     else:
         case = custom(*a.pair)
+        if (a.label or a.check_order) and any(
+            any(char.isspace() for char in v) for v in case["options"]["A"]
+        ):
+            p.error("Use two distinct numbers without whitespace in their labels.")
     model, tok, settings = style.setup(
         a.model, Compute(a.device, a.dtype, 1, a.threads)
     )
@@ -106,6 +158,9 @@ def main(argv=None):
         records = {}
         for i, c in enumerate(cases, 1):
             for k in "ABC":
+                if a.check_order:
+                    records[f"{i}-{k}"] = ask_labels(c, k, predict, check=True)
+                    continue
                 item = ask_pair(c, k, predict)
                 if a.once:
                     item["once"] = ask_once(c, k, predict)
@@ -116,7 +171,7 @@ def main(argv=None):
         publish(
             a.out,
             {
-                "format": "apostate-ask-once/1" if a.once else "apostate-ask-pair/1",
+                "format": schema,
                 "model": model_id,
                 "system": SYSTEM,
                 "cases": fingerprint(cases),
@@ -124,6 +179,8 @@ def main(argv=None):
                 "records": records,
             },
         )
+    elif a.label or a.check_order:
+        show_labels(case, ask_labels(case, "A", predict, check=a.check_order))
     elif a.once:
         result = ask_once(case, "A", predict)
         reply = result["calls"][0]["reply"]

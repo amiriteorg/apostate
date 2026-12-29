@@ -63,6 +63,10 @@ We also issued the required calls one at a time on Ryzen for the original 54 pai
 
 Compared with the batch, two replies changed on 4B and four changed on 1.7B. The smaller model returned 20 invalid two-word replies. Some included the numbers they referred to. We kept the original scoring rule. On [six or seven cards](https://apostate.sh/research/once/#n=9&k=B&host=small&live=1), the smaller model turned a correct UNKNOWN into NO.
 
+## Follow-up
+
+[Does the answer follow the number?](../labels/README.md) We asked for a number beside each judgment and swapped the order of the note independently of the order of the answers. Try the [four prompts](https://apostate.sh/research/labels/#n=2&k=B&manual) on your own model.
+
 ## Try one question
 
 Use a local Qwen chat checkpoint in place of MODEL. The command needs no answer key. It prints the raw reply before combining the words. Remove `--once` to use the previous follow-up rule.

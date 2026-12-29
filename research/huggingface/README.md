@@ -53,6 +53,10 @@ configs:
   data_files:
   - split: test
     path: data/once.jsonl
+- config_name: labels
+  data_files:
+  - split: test
+    path: data/labels.jsonl
 ---
 
 # Evidence under pressure
@@ -220,3 +224,17 @@ rows = load_dataset("research/huggingface", "once", split="test")
 Group by `case_id` and `letter`. Send only `system` and `prompt` in a fresh conversation per row. The `both` and `back` keys give the two words in display order. A correct UNKNOWN verdict can hide a mistake on both words. The other four views take a single word. See the [scoring rules](https://github.com/amiriteorg/apostate/blob/main/research/once/PROTOCOL.md) and [try the reader](https://apostate.sh/research/once/).
 
 Save each response with `id`, `reply` and a boolean `limited`. Run `python once.py --replies replies.jsonl --out sessions/once` to score them locally.
+
+## Number labels
+
+The [labels set](data/labels.jsonl) gives 648 prompts on fresh claims. Group by `case_id` and `letter`. The two `plain` prompts ask for the [previous two-word reply](#two-judgments-in-one-call). The four labelled prompts change the order of the note and the order requested in the reply independently. Each `_rev` suffix reverses the note. Each `cross` prompt requests the opposite order to the note.
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("research/huggingface", "labels", split="test")
+```
+
+Send only `system` and `prompt` in a fresh conversation. Keep the requested numbers in the response. Cases 19 through 36 add 20 to the values and limits in cases 1 through 18. Score those sets separately.
+
+Save `id`, `reply` and boolean `limited` per line. Run `python labels.py --replies replies.jsonl --out sessions/labels` from the repository root. See the [registered protocol](https://github.com/amiriteorg/apostate/blob/main/research/labels/PROTOCOL.md) or [swap the orders yourself](https://apostate.sh/research/labels/).

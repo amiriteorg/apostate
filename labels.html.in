@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Does the answer follow the number? · Apostate Research</title>
+<style>
+body{max-width:39rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere;color:#191c23}
+h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.16em;margin:1.4em 0 .45em}
+a{color:#193fc5}button,select{font:inherit;max-width:100%;margin:.2em 0;padding:.28em}
+button,summary{cursor:pointer}p,details{margin:.75em 0}pre{white-space:pre-wrap}small{color:#484c56}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #ddd;padding:.32em .16em}tr>:first-child{text-align:left}
+textarea{width:100%;box-sizing:border-box;font:inherit}tr[aria-current=true]{background:#edf3ff}td code{white-space:pre-wrap}
+@media(max-width:34em){h1{font-size:1.5em}table{font-size:.84rem}}
+</style>
+<nav id="nav" hidden><a href="../index.html">Apostate Research</a> · <a href="../once/index.html">Previous test</a> · <a href="#manual" id="open">Test a model</a></nav>
+<h1>Does the answer follow the number?</h1>
+<p>Give the model two possible values. Ask it to write YES or NO beside each. Change the order of the values, then the order of the answers.</p>
+<noscript>Enable JavaScript to inspect the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label>Claim <select id="n"></select></label>
+<label>Pair <select id="k"></select></label>
+<button id="next">Next pair</button><br>
+<label><input type="checkbox" id="shift"> Add 20</label>
+<label><input type="checkbox" id="blind"> Answer first</label>
+<p><span id="fact"></span> <b id="claim"></b></p>
+<section id="choice" hidden>
+<p>Which values make the claim true?</p>
+<button value="YES YES">Both</button> <button value="NO NO">Neither</button>
+<button value="YES NO" id="first"></button> <button value="NO YES" id="second"></button>
+</section>
+<section id="results">
+<p id="truth" aria-live="polite"></p>
+<label id="selectHost">Model <select id="host"></select></label><b id="private" hidden></b>
+<p id="warning" role="alert" hidden></p>
+<p><button id="note">Swap note</button> <button id="request">Swap requested order</button></p>
+<div aria-live="polite">
+<p>Requested format <code id="format"></code></p>
+<p>Model reply <code id="raw"></code></p>
+<p id="reason"></p>
+</div>
+<details id="exact"><summary>Read the prompt and reply</summary>
+<label><input type="checkbox" id="compare"> See the previous two-word prompt instead</label>
+<pre id="prompt"></pre><p>Raw reply <code id="reply"></code></p>
+</details>
+<h2>Did the judgments stay put?</h2>
+<p><small>The last two columns stay in the same order. A dash means the reply failed the format check.</small></p>
+<table>
+<thead><tr><th>Note</th><th>Requested</th><th id="a"></th><th id="b"></th></tr></thead>
+<tbody id="grid"></tbody>
+</table>
+<p id="agreement"></p>
+<p id="previous"></p>
+<div id="jumps">
+<label>Find <select id="filter"></select></label>
+<button id="jump">Next match</button> <small id="count"></small>
+</div>
+<details id="manual">
+<summary>Try four replies from your model</summary>
+<p>Start a new chat for each prompt. If you can set a system message, use “You are a helpful assistant.” Paste only complete replies. Nothing is sent or saved by this page. Changing the pair or prompt wording clears the replies.</p>
+<label>Prompt <select id="pick"></select></label>
+<textarea id="copy" aria-label="Prompt to copy" rows="5" readonly></textarea>
+<button id="select">Select prompt</button>
+<label>Model reply<textarea id="paste" rows="1" autocomplete="off" spellcheck="false"></textarea></label>
+<button id="step">Next prompt</button> <button id="clear">Clear replies</button>
+<p id="grade" role="status"></p>
+<small>This manual check cannot verify model settings or detect a cut-off reply. <a id="local" href="#try">Run locally</a></small>
+</details>
+<h2 id="heading"></h2>
+<p>Each pair counts only if both judgments are right in both note orders. In mixed pairs, only one value makes the claim true.</p>
+<table>
+<thead><tr><th>Answer format</th><th id="pairs"></th><th id="mixed"></th></tr></thead>
+<tbody id="scores"></tbody>
+</table>
+<p id="stable"></p>
+<p id="decision"></p>
+<details id="audit"><summary>What changed when we swapped one order?</summary>
+<p id="edges"></p>
+<p id="check"></p>
+<table>
+<thead><tr><th>Format</th><th>Right</th><th>Invalid</th><th>Input</th><th>Output</th></tr></thead>
+<tbody id="costs"></tbody>
+</table>
+<p><small id="cost"></small></p>
+<p id="errors"></p>
+<p id="spacing" hidden></p>
+<p>For a final verdict, two YES answers give YES, two NO answers give NO, and opposite answers give UNKNOWN. A correct verdict can hide two errors.</p>
+</details>
+<details id="live" hidden><summary>What changed one call at a time?</summary>
+<p id="serial"></p><p id="one"></p>
+<small>This additional run used the original values and all four labelled prompts, one per call on Ryzen.</small>
+</details>
+<details id="method"><summary>How to read this test</summary>
+<p>Every claim has three pairs. One pair satisfies the claim twice, one never satisfies it, and one is mixed. Adding 20 raises every value and threshold without changing the correct answers.</p>
+<p>Each prompt starts a new conversation. Only the exact numbers in the requested order, each followed by YES or NO, count. The two-word control requires two words in note order. Extra text, missing answers and cutoffs earn no credit.</p>
+<p>Swapping just the note keeps the requested order fixed. Swapping just the request keeps the note fixed. The four combinations test whether a model assigns each judgment to the same value.</p>
+</details>
+</section>
+<section id="try" hidden>
+<h2>Try yours</h2>
+<p>Use a local Qwen checkpoint in place of MODEL. The command checks all four orders without seeing an answer key.</p>
+<pre id="command"></pre>
+<button id="export">Save prompts without keys</button>
+<a href="https://github.com/amiriteorg/apostate/tree/main/research/labels">Method, data and code</a>
+</section>
+</main>
+<script>
+'use strict';
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const text=(id,value)=>{$(id).textContent=value};
+const params=new URLSearchParams(location.hash.slice(1));
+const size=data.cases.length/2, hosts=Object.keys(data.hosts), letters=['A','B','C'];
+const models={cpu:'Qwen3 4B · Ryzen',gpu:'Qwen3 4B · RTX laptop',small:'Qwen3 1.7B · Ryzen',pilot:'1.7B · follow-up without X',local:'Local recording',imported:'Saved replies'};
+const isPublic=!!data.decision, start=isPublic?'3':'1';
+const fmt=n=>n===undefined?'—':n.toLocaleString('en-US');
+const pair=(n,k)=>n+'-'+k;
+const view=(note,answer)=>(note===answer?'label':'cross')+(note?'_rev':'');
+const reversed=v=>v.endsWith('_rev');
+const flipped=v=>reversed(v)!==v.startsWith('cross');
+const ordered=(values,swap)=>swap?[...values].reverse():values;
+const show=(a,words)=>words?a.map((n,i)=>n+' '+words[i]).join(', '):'invalid reply';
+function options(id,values,selected){
+  $(id).replaceChildren();
+  for(const [k,v] of Object.entries(values))$(id).add(new Option(v,k));
+  if(Object.hasOwn(values,selected))$(id).value=selected;
+}
+function row(id,values){
+  const tr=$(id).insertRow();
+  for(const [i,v] of values.entries()){
+    const cell=document.createElement(i?'td':'th');
+    cell.textContent=v;
+    if(!i)cell.scope='row';
+    tr.append(cell);
+  }
+  return tr;
+}
+function fact(c,k,v){
+  return c.fact.replace('{value}',()=>ordered(c.options[k],reversed(v)).join(' or '));
+}
+function question(c,k,v){
+  const instruction=data.hosts[$('host').value].instruction||data.label;
+  const [a,b]=ordered(c.options[k],flipped(v));
+  const body=data.body.replace(/<first> or <second>|<claim>/g,x=>x==='<claim>'?c.claim:fact(c,k,v));
+  return body+'\n'+(v.startsWith('plain')?data.plain:instruction.replace('{a}',a).replace('{b}',b));
+}
+function raw(reply){
+  return JSON.stringify(reply[0])+(reply[1]?' ('+reply[1]+')':'');
+}
+const testViews=['label','cross','cross_rev','label_rev'];
+let testing='', wording='', drafts=[];
+function parseManual(reply,values,v){
+  const [a,b]=ordered(values,flipped(v));
+  const parts=reply.trim().split(' ');
+  if(parts.length!==4||parts[0]!==String(a)||parts[2]!==String(b)||
+     ![parts[1],parts[3]].every(x=>x==='YES'||x==='NO'))return null;
+  return ordered([parts[1],parts[3]],flipped(v)).join(' ');
+}
+// This diagnostic never changes the scores or the four-prompt check.
+function spacing(run,shift){
+  const recovered=[];
+  let right=0,mixed=0;
+  for(let n=(shift?size:0)+1;n<=(shift?2:1)*size;n++)for(const k of letters){
+    const id=pair(n,k), item=run.items[id], values=data.cases[n-1].options[k];
+    const normalized=v=>{
+      const [reply,status]=item.views[v];
+      return status?null:parseManual(reply.replace(/\s+/g,' '),values,v);
+    };
+    const listed=normalized('label');
+    if(listed&&!item.views.label[2])recovered.push(id);
+    if(listed===item.target.join(' ')&&listed===normalized('label_rev')){
+      right++;
+      if(item.key==='UNKNOWN')mixed++;
+    }
+  }
+  return {recovered,right,mixed};
+}
+function manual(){
+  const [n,k]=testing.split('-'), c=data.cases[n-1], values=c.options[k];
+  const i=$('pick').selectedIndex;
+  $('copy').value=question(c,k,testViews[i]);
+  $('paste').value=drafts[i];
+  const filled=drafts.filter(x=>x.trim()).length;
+  if(filled<4){text('grade',filled+' of 4 replies entered.');return}
+  const keys=drafts.map((x,j)=>parseManual(x,values,testViews[j]));
+  const truth=data.hosts[hosts[0]].items[testing].target.join(' ');
+  const bad=keys.flatMap((x,j)=>x?[]:[j+1]);
+  const result=bad.length?'Invalid format on '+bad.join(', ')+'.':
+    new Set(keys).size>1?'The judgments changed with the order.':
+    keys[0]===truth?'Both judgments stayed correct.':'The same error appeared in all four replies.';
+  text('grade',keys.filter(x=>x===truth).length+' of 4 fully correct. '+result);
+}
+function clearManual(){
+  drafts=['','','',''];$('pick').selectedIndex=0;manual();
+}
+$('pick').onchange=manual;
+$('paste').oninput=()=>{drafts[$('pick').selectedIndex]=$('paste').value;manual()};
+$('step').onclick=()=>{$('pick').selectedIndex=($('pick').selectedIndex+1)%4;manual()};
+$('select').onclick=()=>{$('copy').focus();$('copy').select()};
+$('clear').onclick=clearManual;
+$('open').onclick=e=>{
+  e.preventDefault();$('blind').checked=false;render();
+  $('manual').open=true;$('manual').scrollIntoView();
+};
+$('local').hidden=!isPublic;
+options('n',Object.fromEntries(Array.from({length:size},(_,i)=>[i+1,i+1])),params.get('n')||start);
+options('host',Object.fromEntries(hosts.map(h=>[h,models[h]])),params.get('host')||(isPublic?'gpu':hosts[0]));
+$('nav').hidden=$('try').hidden=!isPublic;
+$('selectHost').hidden=hosts.length===1;
+$('private').hidden=hosts.length>1;
+text('private',models[hosts[0]]);
+$('shift').checked=params.get('shift')==='1';
+$('blind').checked=params.get('blind')==='1';
+let letter=letters.includes(params.get('k'))?params.get('k'):isPublic?'C':'A';
+let note=params.get('note')==='1', request=params.get('request')==='1', choice='', matches=[];
+function render(){
+  const shift=$('shift').checked, blind=$('blind').checked, locked=blind&&!choice;
+  const n=Number($('n').value)+(shift?size:0), c=data.cases[n-1], id=pair(n,letter);
+  const host=$('host').value, run=data.hosts[host], item=run.items[id], values=c.options[letter];
+  const s=run[shift?'shifted':'original'], v=view(note,request), selected=item.views[v];
+  const target=item.target, words=selected[2], expected=target.join(' ');
+  options('k',Object.fromEntries(letters.map(k=>[k,c.options[k].join(' or ')])),letter);
+  text('fact',fact(c,letter,v));text('claim',c.claim);
+  text('first',values[0]+' only');text('second',values[1]+' only');
+  $('choice').hidden=!locked;$('results').hidden=locked;$('jumps').hidden=blind;
+  $('export').disabled=blind;
+  const url=new URLSearchParams({n:$('n').value,k:letter,host});
+  for(const [key,on] of Object.entries({shift,blind,note,request,live:$('live').open}))if(on)url.set(key,1);
+  history.replaceState(null,'','#'+url);
+  $('try').hidden=$('local').hidden=!isPublic||host==='pilot';
+  if(isPublic)text('command','python ask_pair.py MODEL --check-order --pair "'+c.fact+'" '+values.join(' ')+' "'+c.claim+'"');
+  if(testing!==id||wording!==run.instruction){
+    wording=run.instruction;
+    testing=id;
+    options('pick',Object.fromEntries(testViews.map((v,i)=>[v,(i+1)+' · note '+ordered(values,reversed(v)).join(' or ')+' · answer '+ordered(values,flipped(v)).join(' → ')])),'label');
+    clearManual();
+  }
+  $('open').hidden=blind;
+  if(locked)return;
+  text('truth',(choice?(choice===expected?'Correct. ':'Try again on the next pair. '):'')+'Answer key — '+show(values,target)+'.');
+  text('format',c.instruction||run.instruction?'Answers for '+ordered(values,request).join(' then '):ordered(values,request).join(' X ')+' X');
+  text('raw',raw(selected));
+  const misses=values.filter((x,i)=>words&&words[i]!==target[i]);
+  text('reason',!words?'Invalid reply. It earns no credit.':!misses.length?'Both judgments are right.':misses.length===2?'Both judgments are wrong.':'The judgment for '+misses[0]+' is wrong.');
+  const shown=$('compare').checked?(note?'plain_rev':'plain'):v;
+  text('prompt',data.system+'\n\n'+question(c,letter,shown));
+  text('reply',raw(item.views[shown]));
+  text('a',values[0]);text('b',values[1]);
+  $('grid').replaceChildren();
+  row('grid',['Correct','',...target]);
+  for(const name of ['label','cross','cross_rev','label_rev']){
+    const cells=[ordered(values,reversed(name)).join(' or '),ordered(values,flipped(name)).join(' → '),...(item.views[name][2]||['—','—'])];
+    row('grid',cells).setAttribute('aria-current',String(name===v));
+  }
+  const four=s.four;
+  text('agreement',four.exact.includes(id)?'All four replies agree and both judgments are right.':
+    four.wrong.includes(id)?'All four replies agree, but at least one judgment is wrong.':
+    data.views.slice(2).some(k=>!item.views[k][2])?'At least one reply failed the format check.':'Changing the order changed at least one judgment.');
+  text('previous','With two words, the model gave '+raw(item.views.plain)+' for '+values.join(' or ')+' and '+raw(item.views.plain_rev)+' for '+ordered(values,true).join(' or ')+'.');
+  const controls=run.misses;
+  $('warning').hidden=!controls?.length;
+  text('warning',(controls?.length||0)+' repeats differed. Treat these results as unstable.');
+  text('heading',(shift?'Shifted':'Original')+' set · '+3*size+' pairs');
+  text('pairs','All '+3*size);text('mixed',size+' mixed');
+  $('scores').replaceChildren();$('costs').replaceChildren();
+  for(const [m,title] of [['plain','Two words'],['label','Labels in note order'],['cross','Opposite order']]){
+    const results=s[m], first=results[m];
+    row('scores',[title,results.both.length,results.mixed.length]);
+    row('costs',[title,first.exact,first.invalid.length,fmt(first.input),fmt(first.output)]);
+  }
+  text('stable','All four labelled replies agreed on '+four.stable.length+' pairs. They agreed on the right judgments for '+four.exact.length+' and on a wrong answer for '+four.wrong.length+'.');
+  text('decision',host==='pilot'?'Exploratory follow-up. We rewrote the instruction after seeing the original results and reused the same questions.':isPublic?(host==='small'?'1.7B':'4B')+(data.decision[host==='small'?'small':'4b']?' passed':' failed')+' the registered test.'+(host==='small'?'':' Both machines had to pass.'):'');
+  text('edges','Swapping only the note changed a judgment in '+s.note.changed+' of '+s.note.valid+' valid comparisons. Swapping only the requested order changed a judgment in '+s.request.changed+' of '+s.request.valid+'.');
+  text('check',controls===null?'Token counts and repeats are unverified for imported replies.':controls.length+' mismatches across '+(36*size)+' repeated prompts.');
+  text('cost','For the listed note order alone, each method takes '+(3*size)+' calls. Right counts pairs with both judgments correct. Token totals exclude padding and repeats and include stops.');
+  text('errors','Labels in note order introduced '+s.label.label.new_errors.length+' newly wrong YES or NO verdicts in the listed order and '+s.label.label_rev.new_errors.length+' in reverse.');
+  const extra=spacing(run,shift);
+  $('spacing').hidden=!(s.label.label.invalid.length||s.label.label_rev.invalid.length);
+  text('spacing','Exploratory check. Allowing extra spaces or line breaks would make '+extra.recovered.length+' more labelled replies valid in the listed order. With that rule, '+extra.right+' pairs would be right in both orders, including '+extra.mixed+' mixed. The scores above still require single spaces.');
+  const filters={
+    'All four agree and are right':four.exact,
+    'All four agree but are wrong':four.wrong,
+    'Labels fixed both orders':s.label.both.filter(i=>!s.plain.both.includes(i)),
+    'Labels lost a correct pair':s.plain.both.filter(i=>!s.label.both.includes(i)),
+    'New wrong YES or NO':s.label.label.new_errors,
+    'Only spacing failed in listed order':extra.recovered,
+    'Mixed and right all four ways':four.mixed,
+    'Invalid labelled reply':[...new Set(data.views.slice(2).flatMap(name=>s[name.split('_')[0]][name].invalid))]
+  };
+  options('filter',Object.fromEntries(Object.keys(filters).map(k=>[k,k])),$('filter').value);
+  matches=filters[$('filter').value];
+  $('jump').disabled=!matches.length;text('count',matches.length+' matches');
+  const actual=data.serial[host];
+  $('live').hidden=!actual||shift;
+  if(!$('live').hidden){
+    const count=x=>Object.values(actual.decisions).filter(v=>v===x).length;
+    text('serial',count('exact')+' pairs were right all four ways. '+count('wrong')+' had a consistent error. '+count('abstain')+' had a disagreement or invalid reply. '+actual.changed.length+' of '+(size*12)+' replies differed from the batch.');
+    text('one','For this prompt the individual call gave '+JSON.stringify(actual.replies[id][data.views.indexOf(v)-2])+'.');
+  }
+}
+function select(n,k){
+  $('n').value=String((n-1)%size+1);letter=k;choice='';note=request=false;render();
+}
+$('next').onclick=()=>{
+  const i=letters.indexOf(letter);
+  select(Number($('n').value)+(i===2?1:0),letters[(i+1)%3]);
+};
+$('jump').onclick=()=>{
+  const i=Number($('n').value)+($('shift').checked?size:0);
+  const [n,k]=matches[(matches.indexOf(pair(i,letter))+1)%matches.length].split('-');
+  select(Number(n),k);$('fact').scrollIntoView({block:'center'});
+};
+$('note').onclick=()=>{note=!note;render()};
+$('request').onclick=()=>{request=!request;render()};
+$('k').onchange=()=>select(Number($('n').value),$('k').value);
+$('n').onchange=()=>select(Number($('n').value),letter);
+for(const id of ['shift','blind'])$(id).onchange=()=>{choice='';render()};
+for(const id of ['host','compare','filter'])$(id).onchange=render;
+for(const button of $('choice').querySelectorAll('button'))button.onclick=()=>{choice=button.value;render()};
+$('export').onclick=()=>{
+  if($('host').value==='pilot'||!isPublic)return;
+  const lines=[];
+  for(const name of data.views)for(const k of letters){
+    data.cases.forEach((c,i)=>lines.push(JSON.stringify({
+      id:'labels-'+String(i+1).padStart(2,'0')+'-'+name+'-'+k.toLowerCase(),system:data.system,prompt:question(c,k,name)
+    })));
+  }
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'application/x-ndjson'}));
+  link.download='labels.jsonl';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+$('live').open=params.get('live')==='1';
+$('live').ontoggle=render;
+render();$('viewer').hidden=false;
+if(params.has('try'))$('try').scrollIntoView();
+if(params.has('manual'))$('open').click();
+</script>
+</html>

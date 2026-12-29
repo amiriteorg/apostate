@@ -73,6 +73,32 @@ class HubDatasetTests(unittest.TestCase):
             for line in render(split).splitlines():
                 self.assertEqual(set(json.loads(line)), fields)
 
+    def test_labels_export(self):
+        import labels_study as study
+
+        data = (DESTINATION / "labels.jsonl").read_bytes()
+        self.assertEqual(data, render("labels"))
+        rows = [json.loads(line) for line in data.splitlines()]
+        self.assertEqual(len(rows), 648)
+        old = [json.loads(line) for line in render("once").splitlines()]
+        for k in ("id", "prompt"):
+            self.assertEqual(len({r[k] for r in rows + old}), 1296)
+        cases = study.examples()
+        for j, r in enumerate(rows):
+            col, i = divmod(j, 36)
+            v, k = study.ARMS[col].split("-")
+            self.assertEqual(r["id"], f"labels-{i + 1:02d}-{v}-{k.lower()}")
+            self.assertEqual(
+                (r["system"], r["prompt"]), (SYSTEM, study.question(cases[i], v, k))
+            )
+            a, b = cases[i]["options"][k]
+            if v in ("label", "cross_rev"):
+                self.assertEqual(r["expected"].split()[::2], [str(a), str(b)])
+            elif v in ("cross", "label_rev"):
+                self.assertEqual(r["expected"].split()[::2], [str(b), str(a)])
+            else:
+                self.assertEqual(len(r["expected"].split()), 2)
+
     def test_once_export(self):
         import once_study as study
 

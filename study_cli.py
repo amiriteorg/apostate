@@ -43,7 +43,9 @@ def responses(batch, provider, model, lines, tokens, reported, columns):
     return [ordered[i::n] for i in range(n)], settings
 
 
-def run(argv, description, report, private, limit, *, allow_holdout=False):
+def run(
+    argv, description, report, private, limit, *, allow_holdout=False, instruction=None
+):
     study = report.study
     p = argparse.ArgumentParser(
         description=description,
@@ -88,6 +90,11 @@ def run(argv, description, report, private, limit, *, allow_holdout=False):
         p.add_argument(
             "--holdout", action="store_true", help="Use the fresh follow-up set."
         )
+    if instruction:
+        p.add_argument(
+            "--instruction",
+            help="Replace the labelled prompt for a local model. Use {a} and {b} for the two numbers.",
+        )
     Compute.arguments(p)
     p.set_defaults(batch_size=18)
     args = p.parse_args(argv)
@@ -103,6 +110,10 @@ def run(argv, description, report, private, limit, *, allow_holdout=False):
     cases = (
         study.validate(read(args.cases)) if args.cases else study.examples(**selection)
     )
+    if instruction and args.instruction is not None:
+        if not args.model:
+            raise ValueError("Custom instructions require local weights.")
+        cases = instruction(cases, args.instruction)
     dest = args.out
     index = dest / "index.html"
     settings = None

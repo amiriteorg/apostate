@@ -12,6 +12,8 @@ For the [second question test](../opposite/README.md#run-it-yourself), use `oppo
 
 To [review saved answers offline](../review/README.md#try-your-own), use `python review.py saved result.json --out review.html` on a completed full-set result from `opposite.py batch`. Add `--pack original.json` for a custom pack. The page ranks conflicts and lets you export your judgments for a local retest.
 
+For the [number label test](../labels/README.md#other-models), use `labels.py --batch`. It prepares 648 questions without keys. Use the same token limit on export and import. The two orders in the note and the two orders requested in the reply are independent controls.
+
 For the [one-call test](../once/README.md#other-models), use `once.py --batch`. It prepares 648 questions without answer keys. Compare a single verdict, a follow-up and two judgments in one reply. Only the local Qwen tokenizers were checked for equal input lengths.
 
 For the [two-value study](../parts/README.md#offline-provider-batches), use `parts.py --batch`. Each set has 270 questions. Use `--holdout` when exporting and scoring the fresh set. The scorer replays the follow-up rule from independent replies and counts the calls it would require.

@@ -34,6 +34,12 @@ def digest(data):
 def keys():
     source = load("claims")
     assert digest(source) == SOURCE
+    return claim_keys(source)
+
+
+def claim_keys(source):
+    """Independently evaluate the original and +20 versions of 18 claims."""
+    assert len(source) == 18
     result = {}
     for i, c in enumerate(source, 1):
         for add in (0, 20):
@@ -86,12 +92,16 @@ def records(host, table):
     expected.update(format="apostate-once/1", cases=CASES, questions=QUESTIONS)
     expected["settings"]["batch_size"] = 36
     assert {k: v for k, v in data.items() if k not in ("groups", "answers")} == expected
-    (g,) = data["groups"]
     pins = load("inputs")
-    assert digest(pins) == PINS and set(g) == set(NAMES) | {"trials"}
-    assert {k: digest(g[k]) for k in NAMES} == pins[
-        "small" if host == "small" else "4b"
-    ]
+    assert digest(pins) == PINS
+    return check_grid(data, table, pins["small" if host == "small" else "4b"], NAMES)
+
+
+def check_grid(data, table, pins, names):
+    """Rebuild the registered 36-row batches with six and twelve views."""
+    (g,) = data["groups"]
+    assert len(names) == 18 and set(g) == set(names) | {"trials"}
+    assert {k: digest(g[k]) for k in names} == pins
     raw = data["answers"]
     assert len(set(map(digest, raw))) == len(raw)
     decoded = [decode(a, table) for a in raw]
@@ -105,11 +115,11 @@ def records(host, table):
             if j < 18
             else [start + (band - start + i) % width for i in range(36)]
         )
-        batch = [g[NAMES[col]][i] for i, col in enumerate(cols)]
+        batch = [g[names[col]][i] for i, col in enumerate(cols)]
         w = max(map(len, batch))
         ids = t["original"]
         assert t == {
-            "name": NAMES[j] if j < 18 else f"mix-{j - 17}",
+            "name": names[j] if j < 18 else f"mix-{j - 17}",
             "original": ids,
             "width": w,
             "input_sha256": digest([[151643] * (w - len(r)) + r for r in batch]),
@@ -120,14 +130,14 @@ def records(host, table):
             assert type(ref) is int and 0 <= ref < len(raw)
             used.add(ref)
             if j < 18:
-                v, k = NAMES[col].split("-")
+                v, k = names[col].split("-")
                 cells.setdefault(f"{i + 1}-{k}", {})[v] = (
                     decoded[ref],
                     len(batch[i]),
                     len(raw[ref]["ids"]),
                 )
             elif ref != g["trials"][col]["original"][i]:
-                misses.append([1, i + 1, NAMES[col]])
+                misses.append([1, i + 1, names[col]])
     assert used == set(range(len(raw)))
     return cells, misses
 

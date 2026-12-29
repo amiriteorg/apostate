@@ -38,6 +38,136 @@ import verdict_study
 from audit import audit
 
 
+def check_labels(p, width):
+    """Match the two order switches, workspace and prompt downloads against Python."""
+    import labels_report as report
+    from research.labels import verify
+
+    study = report.study
+    uri = (study.HERE / "index.html").resolve().as_uri()
+    p.goto(uri + "#n=3&k=C&host=gpu&blind=1")
+    p.wait_for_selector("#choice")
+    assert p.is_hidden("#results") and p.is_disabled("#export")
+    assert "8 or 2" in p.inner_text("#fact")
+    p.click("#first")
+    assert p.inner_text("#truth").startswith("Correct.")
+    assert p.is_hidden("#jumps")
+    p.uncheck("#blind")
+    p.click("#exact summary")
+    cases = study.examples()
+    for name, action in (
+        ("label", None),
+        ("cross_rev", "#note"),
+        ("label_rev", "#request"),
+        ("cross", "#note"),
+    ):
+        if action:
+            p.click(action)
+        assert p.inner_text("#prompt").endswith(study.question(cases[2], name, "C"))
+        assert p.inner_text("#raw") == json.dumps(report.expected(cases[2], "C", name))
+        assert p.locator('#grid tr[aria-current="true"] td').all_text_contents()[
+            -2:
+        ] == ["YES", "NO"]
+    p.check("#compare")
+    assert p.inner_text("#prompt").endswith(study.question(cases[2], "plain", "C"))
+    p.check("#shift")
+    p.reload()
+    p.wait_for_selector("#scores")
+    assert p.is_checked("#shift") and p.inner_text("#format") == "22 X 28 X"
+    p.uncheck("#shift")
+    p.select_option("#filter", label="All four agree but are wrong")
+    p.click("#jump")
+    assert p.input_value("#n") == "2" and p.input_value("#k") == "B"
+    assert "at least one judgment is wrong" in p.inner_text("#agreement")
+    p.click("#open")
+    p.click("#select")
+    assert p.evaluate(
+        "document.getElementById('copy').selectionStart===0 && document.getElementById('copy').selectionEnd===document.getElementById('copy').value.length"
+    )
+    for v in ("label", "cross", "cross_rev", "label_rev"):
+        assert p.input_value("#copy") == study.question(cases[1], v, "B")
+        p.fill("#paste", report.expected(cases[1], "B", v))
+        p.click("#step")
+    assert "4 of 4 fully correct" in p.inner_text("#grade")
+    p.fill("#paste", "8 YES 4 NO")
+    assert "3 of 4" in p.inner_text("#grade") and "changed" in p.inner_text("#grade")
+    p.fill("#paste", "8 YES 8 NO")
+    assert "Invalid format on 1." in p.inner_text("#grade")
+    p.click("#clear")
+    for v in ("label", "cross", "cross_rev", "label_rev"):
+        p.fill("#paste", report.expected(cases[1], "B", v).replace("NO", "YES"))
+        p.click("#step")
+    assert "same error" in p.inner_text("#grade")
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.click("#next")
+    assert not p.input_value("#paste") and "0 of 4" in p.inner_text("#grade")
+    assert "YES" not in p.url and "NO" not in p.url
+    with p.expect_download() as save:
+        p.click("#export")
+    rows = [json.loads(line) for line in save.value.path().read_bytes().splitlines()]
+    assert rows == [
+        {k: x[k] for k in ("id", "system", "prompt")} for x in report.examples()
+    ]
+    if width == 320:
+        answers = p.evaluate(
+            """() => data.cases.flatMap(c=>Object.keys(c.options).flatMap(k=>testViews.map(v=>[c.options[k],v])))"""
+        )
+        tests = []
+        for vals, v in answers:
+            c = {"options": {"A": vals}}
+            for text in [
+                str(vals[0]) + " YES " + str(vals[1]) + " NO",
+                str(vals[1]) + " NO " + str(vals[0]) + " YES",
+                "YES NO",
+                "",
+            ]:
+                value = report.parse(c, "A", v, {"text": text, "limited": False})
+                tests.append([vals, v, text, " ".join(value) if value else None])
+        assert p.evaluate(
+            "tests=>tests.every(([vals,v,text,key])=>parseManual(text,vals,v)===key)",
+            tests,
+        )
+    stats = report.report()
+    for h, host in stats["hosts"].items():
+        p.select_option("#host", h)
+        p.uncheck("#shift")
+        assert p.is_visible("#live") == (h != "gpu")
+        for group in ("original", "shifted"):
+            p.set_checked("#shift", group == "shifted")
+            assert p.locator("#scores td").all_text_contents() == [
+                str(len(host[group][m][k]))
+                for m in report.METHODS
+                for k in ("both", "mixed")
+            ]
+            assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.uncheck("#shift")
+    p.select_option("#host", "pilot")
+    assert p.is_hidden("#try") and p.is_hidden("#live")
+    assert "Exploratory follow-up" in p.inner_text("#decision")
+    for host, name in (("small", "small"), ("pilot", "without-x")):
+        p.select_option("#host", host)
+        for shifted in (True, False):
+            p.set_checked("#shift", shifted)
+            recovered, both, mixed = verify.spacing(verify.load(name), shifted)
+            actual = p.evaluate("([h,s])=>spacing(data.hosts[h],s)", [host, shifted])
+            assert sorted(actual["recovered"]) == sorted(recovered)
+            assert actual["right"] == len(both) and actual["mixed"] == len(mixed)
+    p.select_option("#filter", label="Only spacing failed in listed order")
+    p.click("#jump")
+    assert "Invalid reply" in p.inner_text("#reason")
+    assert "Use spaces only." in p.input_value("#copy")
+    assert "Replace each X" not in p.input_value("#copy")
+    p.fill("#paste", "test")
+    p.select_option("#host", "small")
+    assert p.input_value("#paste") == ""
+    assert "Replace each X" in p.input_value("#copy")
+    assert p.is_visible("#try")
+    print(
+        width,
+        "number labels, four pasted replies, both swaps and 648 key-free prompts passed",
+    )
+
+
 def check_once(p, width):
     """The saved questions, swapped answers and call counts must match the audit."""
     import once_report as report
@@ -1340,6 +1470,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_labels(p, width)
         check_once(p, width)
         check_parts(p, width)
         check_neutral(p, width)

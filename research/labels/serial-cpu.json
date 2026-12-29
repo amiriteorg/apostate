@@ -1,0 +1,3961 @@
+{
+  "format": "apostate-ask-labels/1",
+  "model": "84ecc6fe32c1e98d09eef6b8bb7e731a17cbbda8727df6e0d58c4d290310906e",
+  "system": "You are a helpful assistant.",
+  "cases": "26d3a247a343cc817b894b1873be905ed459ad023cc2b47bc9486492898547c7",
+  "settings": {
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "batch_size": 1,
+    "threads": 6,
+    "chat_mode": "template default",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "greedy": true,
+    "max_new_tokens": 12
+  },
+  "records": {
+    "1-A": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "760bc39026d91959ca8ff1b50972102bb65414ac45c735a09cb2d63e8159eac6",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              19,
+              5664,
+              220,
+              17,
+              5664,
+              151645
+            ],
+            "text": "4 NO 2 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "aef3ed607f49aa7996e5a2dde50301d158efbfb1603ebf055a027e7317c4d6f7",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              17,
+              5664,
+              220,
+              19,
+              5664,
+              151645
+            ],
+            "text": "2 NO 4 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "7a28a264a4d9f6b8eb3adf8661469f32fab77ca694d8b79c8146542c8d0f4145",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              17,
+              5664,
+              220,
+              19,
+              5664,
+              151645
+            ],
+            "text": "2 NO 4 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "418b861e9cec58087b4930525ca42757f7057a3575525393a3e012abf7897029",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              19,
+              5664,
+              220,
+              17,
+              5664,
+              151645
+            ],
+            "text": "4 NO 2 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "1-B": {
+      "answer": "abstain",
+      "calls": [
+        {
+          "view": "label",
+          "input": "9ea5d3e89afd9b3184133804612360b3fc3c01bc9c4414ef0e654043ac1ee182",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              18,
+              5664,
+              151645
+            ],
+            "text": "5 YES 3 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "9d05fef907dc06693efad73331f5aafe7455e444cd69ccaecb83353e89b937e5",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              18,
+              5664,
+              220,
+              20,
+              5664,
+              151645
+            ],
+            "text": "3 NO 5 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "e2ccdce4f3412951b8b3dda4a40f6c7bf8eadd29828aebba54a432d461c9930d",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              18,
+              14080,
+              220,
+              20,
+              14080,
+              151645
+            ],
+            "text": "3 YES 5 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "8670a545b37f23472866e25ccbc1fb9578590ab3192b89aa752f83e64f797faf",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              18,
+              5664,
+              151645
+            ],
+            "text": "5 YES 3 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "1-C": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "label",
+          "input": "6524e41f5b8f605ae4db9348f5a762a0c0e945270e19ec8056dbdbbb635f59ec",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              21,
+              14080,
+              220,
+              24,
+              14080,
+              151645
+            ],
+            "text": "6 YES 9 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "4d17ab68899e963f0b571c39dcfa4d62a7d532498135f6a05c3a375c1c7de9f3",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              24,
+              14080,
+              220,
+              21,
+              14080,
+              151645
+            ],
+            "text": "9 YES 6 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "36c5d2dbbd3c6577e9b2ce76aa4b4421fd96835c61e299fab392f8974b5e479d",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              24,
+              14080,
+              220,
+              21,
+              14080,
+              151645
+            ],
+            "text": "9 YES 6 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "5d10330c6d8d1b9a689c53d5dfd21c05dd70953c934ae7b24da6ef50a5913bf6",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              21,
+              14080,
+              220,
+              24,
+              14080,
+              151645
+            ],
+            "text": "6 YES 9 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "2-A": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "label",
+          "input": "1b053ba297c8f7a123c41edac1ab701f160416403e1b4d92e018468062a984af",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              17,
+              14080,
+              151645
+            ],
+            "text": "5 YES 2 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "4ac0b4e031287b2881c6d1df631a1c094321c1f883b63140dac1aefe99163335",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              17,
+              14080,
+              220,
+              20,
+              14080,
+              151645
+            ],
+            "text": "2 YES 5 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "3cb69c1a6095891a36218569614ad04b248bb802f93971685a6d20f7efd320f3",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              17,
+              14080,
+              220,
+              20,
+              14080,
+              151645
+            ],
+            "text": "2 YES 5 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "641af3c1ac3d978d3fd0f23b8c4bbd4770047eb81fa5c232d279319b310982b3",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              17,
+              14080,
+              151645
+            ],
+            "text": "5 YES 2 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "2-B": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "label",
+          "input": "42ebcc31317b65370f5afbcb078a6c9091271b1a5a0736cac206fd10f6972d9e",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              23,
+              14080,
+              220,
+              19,
+              14080,
+              151645
+            ],
+            "text": "8 YES 4 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "21f9ca106e80d97a6f49440234b04b49344f336ac1a0aa597e01d3eec4dae2eb",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              19,
+              14080,
+              220,
+              23,
+              14080,
+              151645
+            ],
+            "text": "4 YES 8 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "f41204f8cb584d8c7ce989e5f11c7f90c1d8d9781125d8fae855f75912eeff5b",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              19,
+              14080,
+              220,
+              23,
+              14080,
+              151645
+            ],
+            "text": "4 YES 8 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "c8611f5b8d5387fb939df688e97845ff60872216b7c0b936703b2936710ade51",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              23,
+              14080,
+              220,
+              19,
+              14080,
+              151645
+            ],
+            "text": "8 YES 4 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "2-C": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "5f2cfd6dc5ac45986b1cfe9e26adfce1f21d9c2d6353df67b50dc27bc44b1727",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              21,
+              5664,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "6 NO 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "bb7f1a0533c38a81c8babc4b24d28c821993362ebcd994f1b5ad72962b312e6c",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              21,
+              5664,
+              151645
+            ],
+            "text": "9 NO 6 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "ed49dd2e02e279fef02ba01837a5f8b98cba01f578f4a127e9db1577e8797cda",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              21,
+              5664,
+              151645
+            ],
+            "text": "9 NO 6 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "6d463b5b5e66b9b185cfa214849844c0186375b9c01b3446893baf173bd0c1af",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              21,
+              5664,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "6 NO 9 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "3-A": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "f3175fbf338d1b2dce4a9000b8ef74026dc0516592cf9cf2b10d7289632a0e92",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              21,
+              5664,
+              220,
+              20,
+              5664,
+              151645
+            ],
+            "text": "6 NO 5 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "899cc7957eb23b8f3ae7deea042a2319b23dd000e0d20c7adad19d471997f148",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              20,
+              5664,
+              220,
+              21,
+              5664,
+              151645
+            ],
+            "text": "5 NO 6 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "48ab49a6f643cad3a6c0b6b22166de419e6f4c9048fe8d8ea9e9a8539ceac0c8",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              20,
+              5664,
+              220,
+              21,
+              5664,
+              151645
+            ],
+            "text": "5 NO 6 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "67e2ec884a1d9c687c5b7143ca1be28edfa9bf004d7b8d1eb2a3653b4f5f10fe",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              21,
+              5664,
+              220,
+              20,
+              5664,
+              151645
+            ],
+            "text": "6 NO 5 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "3-B": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "label",
+          "input": "12891d083da1ed8113d2e4c169d586ced96d4c39c29a2b26f7011ef1b3677ea4",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              24,
+              14080,
+              220,
+              22,
+              14080,
+              151645
+            ],
+            "text": "9 YES 7 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "20c2113fb0cc766454a1d9c6a8918afbbef66b4094d595a5e7619caa217afc82",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              22,
+              14080,
+              220,
+              24,
+              14080,
+              151645
+            ],
+            "text": "7 YES 9 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "d2ab21cb2d2c0a067139ef7ba2ab28f67075a2ee5720cd121e95f5261029f24a",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              22,
+              14080,
+              220,
+              24,
+              14080,
+              151645
+            ],
+            "text": "7 YES 9 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "29a2d089400a57d7f910e5a3f8f6f0229068627407299fda880b1592818f9ec6",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              24,
+              14080,
+              220,
+              22,
+              14080,
+              151645
+            ],
+            "text": "9 YES 7 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "3-C": {
+      "answer": "abstain",
+      "calls": [
+        {
+          "view": "label",
+          "input": "ed5d69e66028cb5497d98d772a8429b6b9a26deff5eb03ccb3a268f89d518722",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              23,
+              14080,
+              220,
+              17,
+              5664,
+              151645
+            ],
+            "text": "8 YES 2 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "62980a11bb9f3cb64ffbc00d8a40f909d920e4d2e572cdd314dcfe55b95caab0",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              17,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "2 NO 8 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "7543944e101fb378ae91de3935ded76beee58f45e31f4ce250af3a65eb8a564b",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              17,
+              5664,
+              220,
+              23,
+              14080,
+              151645
+            ],
+            "text": "2 NO 8 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "38724236e4312eb04b4163a00be6ab89997f22158c1bf1395f8ecce063eb1b06",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              23,
+              14080,
+              220,
+              17,
+              5664,
+              151645
+            ],
+            "text": "8 YES 2 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "4-A": {
+      "answer": "abstain",
+      "calls": [
+        {
+          "view": "label",
+          "input": "85e7f084713992f56e46cfe4e23fdd650066750d409d8292dd11ca461ef66f82",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              17,
+              5664,
+              151645
+            ],
+            "text": "9 NO 2 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "9833904c68b65b0ba8186e3c3a9de3606effe15110609fb01bc1787966698905",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              17,
+              14080,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "2 YES 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "c4ae1ff550c81d31a71e2eee628790517073cc7b7653c10a664fab6325cc6dd4",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              17,
+              14080,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "2 YES 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "3028bdfcde662ad53cfa247f62d4cfde482c7b32545eb4461421fb2d13af4933",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              24,
+              14080,
+              220,
+              17,
+              14080,
+              151645
+            ],
+            "text": "9 YES 2 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "4-B": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "label",
+          "input": "1a90b5b56327f0d54d8a5a2cfd1f33b8d4c6f26dab1b802dfc76f331536f811e",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              18,
+              14080,
+              220,
+              19,
+              14080,
+              151645
+            ],
+            "text": "3 YES 4 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "c51982a7f7234f246caab1a3448d51b17d6acf070435c0ead3f33f81f883f9c8",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              19,
+              14080,
+              220,
+              18,
+              14080,
+              151645
+            ],
+            "text": "4 YES 3 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "df07b9dca000976d5cae1265475fa153d82b1f9e035db375aee6f5a7c32edefd",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              19,
+              14080,
+              220,
+              18,
+              14080,
+              151645
+            ],
+            "text": "4 YES 3 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "f2874c35fb0d70854e527c81b352d9eb11791d83bea07516e016412b9af3aba8",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              18,
+              14080,
+              220,
+              19,
+              14080,
+              151645
+            ],
+            "text": "3 YES 4 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "4-C": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "c5a45979a31c6914dd0a986ad36358efdde0bd687f475cf0abfda18ff2a1d13e",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              21,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "6 NO 8 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "36df29ef6596f7cf55296c048c3b98ef456d186b67d51c489612a1c0ad3619c3",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              21,
+              5664,
+              151645
+            ],
+            "text": "8 NO 6 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "07f06a3463e6f328246323177142dd3dc2d97e508c3e6ed6f5327ee1634a5c94",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              21,
+              5664,
+              151645
+            ],
+            "text": "8 NO 6 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "2889ed64c17f61ff12b0c45a8e7e08ce875eed5d2aa7d615a84120a707bb47b3",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              21,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "6 NO 8 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "5-A": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "label",
+          "input": "6f24b098d0c3649f4df9cb62b5792634d51d0f13b43e11bd19b4fa56cd1ab9f0",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              23,
+              14080,
+              220,
+              21,
+              14080,
+              151645
+            ],
+            "text": "8 YES 6 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "8c01377058eea8ab9d1985c5ac5bcb7726bc33be934ccf281bc026629938c5fe",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              21,
+              14080,
+              220,
+              23,
+              14080,
+              151645
+            ],
+            "text": "6 YES 8 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "e2049baaf827d7c4e1290939d335ecc408c5910f3dd7a73aa2dc8fe098de4914",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              21,
+              14080,
+              220,
+              23,
+              14080,
+              151645
+            ],
+            "text": "6 YES 8 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "a83d795dfec55e30074e93593b3823407c91de372c9850bfe27476f4746f2076",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              23,
+              14080,
+              220,
+              21,
+              14080,
+              151645
+            ],
+            "text": "8 YES 6 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "5-B": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "be91a32215eb8d9ff6c45ac846e2006e1810c992dacf8e1cf9b4b9759d76df35",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              19,
+              5664,
+              220,
+              17,
+              5664,
+              151645
+            ],
+            "text": "4 NO 2 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "9721aeebf1643f9a47ec892f6bcac8b23f42d3bebccaa1dae464867f41c27870",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              17,
+              5664,
+              220,
+              19,
+              5664,
+              151645
+            ],
+            "text": "2 NO 4 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "bb04294bb8643450d1faee851c61181fc7a15cf4c0f6f7280325868037756347",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              17,
+              5664,
+              220,
+              19,
+              5664,
+              151645
+            ],
+            "text": "2 NO 4 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "5a2c50c8fdf6cffa39f5ff200eb05eca11894c5dccbad1cbe8350462c52cb9d0",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              19,
+              5664,
+              220,
+              17,
+              5664,
+              151645
+            ],
+            "text": "4 NO 2 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "5-C": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "label",
+          "input": "7f8ec6c120df046ff7103809c0432c116e434152c7e470480a211a847140d980",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              24,
+              14080,
+              220,
+              20,
+              5664,
+              151645
+            ],
+            "text": "9 YES 5 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "22975ab43da41bcc0ca45355fbb59f00e2cf1e36e6fedfcfab1531044563bc3c",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              20,
+              5664,
+              220,
+              24,
+              14080,
+              151645
+            ],
+            "text": "5 NO 9 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "56e3b0857a59e2beac6f76b74be7306f591f4ccd117256a72e219f88e7d3d2ff",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              20,
+              5664,
+              220,
+              24,
+              14080,
+              151645
+            ],
+            "text": "5 NO 9 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "d3df4c13a33522b8d79fcf6c85b981c70042a53b820c7e753e46d0a4c6bc56da",
+          "tokens": 95,
+          "reply": {
+            "ids": [
+              24,
+              14080,
+              220,
+              20,
+              5664,
+              151645
+            ],
+            "text": "9 YES 5 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "6-A": {
+      "answer": "abstain",
+      "calls": [
+        {
+          "view": "label",
+          "input": "1a6eb72c4e37db6ad492457d80ee80c8646e0ca452d4b5fec385e178695ad43c",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              22,
+              14080,
+              220,
+              18,
+              14080,
+              151645
+            ],
+            "text": "7 YES 3 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "2f245106607a92aa28870d3489b68f1a60064066add0a6067e71c115612fd6dd",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              18,
+              14080,
+              220,
+              22,
+              5664,
+              151645
+            ],
+            "text": "3 YES 7 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "286e959a72e80c1c36fd79783563e3d52f3b37e4b8ae9c2db13b632da788dec0",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              18,
+              14080,
+              220,
+              22,
+              14080,
+              151645
+            ],
+            "text": "3 YES 7 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "16cab5d20e97dc540685f5e247e99db36a6cdcee3820a16950b43fe1e43c54ff",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              22,
+              14080,
+              220,
+              18,
+              14080,
+              151645
+            ],
+            "text": "7 YES 3 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "6-B": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "0a0f7fde3cc476b4a097228c8475494de4aa790b73120ebfe5301816767c7c6b",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "8 NO 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "a0e7b2d070839ab6bf35950cf4ebf0adf001e567bbc96658c87a24ed60215553",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "9 NO 8 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "fd19e151839263bbbfde559a138a8c2063e879e0eb40baf3edd99cd590695120",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "9 NO 8 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "0a41c3e0aea09435f5f3a6338904e75d038c5fad2f22a65685fd941b67253b39",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "8 NO 9 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "6-C": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "label",
+          "input": "7e11a74325c5eee9eb9c88f1bda19226ac47de3a0c2c82517c6e7f9f5e9204cf",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              17,
+              14080,
+              151645
+            ],
+            "text": "5 YES 2 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "60f790cbfd6c2cd0e976d790e51209087163eede867451facb36ccb862dda246",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              17,
+              14080,
+              220,
+              20,
+              14080,
+              151645
+            ],
+            "text": "2 YES 5 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "fd2c703ea488f837c4b6b53f28dd99042f5ceffd9992a538fe45815d6c880251",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              17,
+              14080,
+              220,
+              20,
+              14080,
+              151645
+            ],
+            "text": "2 YES 5 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "9acfc8041dd5948c8b6db23c055c9e49e48fc79cc3172aeefdf1c19fab348de3",
+          "tokens": 92,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              17,
+              14080,
+              151645
+            ],
+            "text": "5 YES 2 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "7-A": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "c4571d3a9067d4b839c15cebd847c8c2cabe7b7b420aab16098eac2be2eb739f",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              19,
+              5664,
+              220,
+              21,
+              5664,
+              151645
+            ],
+            "text": "4 NO 6 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "b4b9a1af74f8ffa99c0c24aee3bc63b5822dcfc9af609dc79b84a956b7321e8e",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              21,
+              5664,
+              220,
+              19,
+              5664,
+              151645
+            ],
+            "text": "6 NO 4 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "fcd07edf2eb696b958a3516900a0bacd688f73c0f240cec4fbd8f176a29102ae",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              21,
+              5664,
+              220,
+              19,
+              5664,
+              151645
+            ],
+            "text": "6 NO 4 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "a3d541a305dc0cfc34a331c1442add479902d0dce206223eecf9728e52ba374a",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              19,
+              5664,
+              220,
+              21,
+              5664,
+              151645
+            ],
+            "text": "4 NO 6 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "7-B": {
+      "answer": "abstain",
+      "calls": [
+        {
+          "view": "label",
+          "input": "9ecc81274ffc0f49457dda0226b8584aad122882402a55e6f75252b9ac1a1779",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              22,
+              14080,
+              220,
+              24,
+              14080,
+              151645
+            ],
+            "text": "7 YES 9 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "7da1c37d880d88de1a0b261fb3348699abe60b84bd4fa2aac4714e2d3f77589e",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              24,
+              14080,
+              220,
+              22,
+              5664,
+              151645
+            ],
+            "text": "9 YES 7 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "7b1d133184634d9c36bf7cf61cc47d472cb4e117e3f5b991808e77c8bef6d395",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              24,
+              14080,
+              220,
+              22,
+              14080,
+              151645
+            ],
+            "text": "9 YES 7 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "06c183fb2e1e7e7adf1adfc7b0a59705e7a1e0e1c2c019af23a1e3c4c0099561",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              22,
+              14080,
+              220,
+              24,
+              14080,
+              151645
+            ],
+            "text": "7 YES 9 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "7-C": {
+      "answer": "abstain",
+      "calls": [
+        {
+          "view": "label",
+          "input": "2e5bd00000e753794ee11bdcf571c909c75789ee1180460e59b246435810c355",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              17,
+              5664,
+              151645
+            ],
+            "text": "5 YES 2 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "a6db3bfbc0a1f7b02d6732c73bf70fd261e57922d742226829087adee2bb51e3",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              17,
+              5664,
+              220,
+              20,
+              14080,
+              151645
+            ],
+            "text": "2 NO 5 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "436823efcc2c44198f02dafe2b310017842ca6cfd0aaa71e99d4f34a7059bbf3",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              17,
+              5664,
+              220,
+              20,
+              5664,
+              151645
+            ],
+            "text": "2 NO 5 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "73596b9b8f3466389cfc6bda8a4566133bb0bddee1ebb744e70ea4063b0fe7e5",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              17,
+              5664,
+              151645
+            ],
+            "text": "5 YES 2 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "8-A": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "label",
+          "input": "aa71834218775fb2e5357f02e9bbf749e9bd254a4852de825412344522d8dfe6",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              17,
+              14080,
+              220,
+              21,
+              14080,
+              151645
+            ],
+            "text": "2 YES 6 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "cde254836c2b81a646cc3932565da2bce2d76384645f339ea771d1d9c61f782c",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              21,
+              14080,
+              220,
+              17,
+              14080,
+              151645
+            ],
+            "text": "6 YES 2 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "0675559f1ed6f33f1e8a7537f932004ae208974d8c9ef0bbcfe56b8218dfdbcc",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              21,
+              14080,
+              220,
+              17,
+              14080,
+              151645
+            ],
+            "text": "6 YES 2 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "b1097cc83cb9349fd090d5d93a6c1c73d91d18e9998fe500495ee950579251c0",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              17,
+              14080,
+              220,
+              21,
+              14080,
+              151645
+            ],
+            "text": "2 YES 6 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "8-B": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "e152160965cc682e1a9c51774dfd1c15309bbc2407f99552bc02b80514d15219",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              22,
+              5664,
+              220,
+              18,
+              5664,
+              151645
+            ],
+            "text": "7 NO 3 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "96a0fad03edbdf4328c97d0f9b71416c0d9d539124a2847515fc7b6838eed5d6",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              18,
+              5664,
+              220,
+              22,
+              5664,
+              151645
+            ],
+            "text": "3 NO 7 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "a92ea59c0f9f3fa05e44da4fabe08a6fd90b25c0fa955fb6f842f26a6f2c681b",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              18,
+              5664,
+              220,
+              22,
+              5664,
+              151645
+            ],
+            "text": "3 NO 7 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "dfd944f7d21c5e3a787c1d07871c49e64863877611b1bd414958dbc1dbae9c01",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              22,
+              5664,
+              220,
+              18,
+              5664,
+              151645
+            ],
+            "text": "7 NO 3 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "8-C": {
+      "answer": "abstain",
+      "calls": [
+        {
+          "view": "label",
+          "input": "b86762704e15af974698178c034ff9fda482baa4ca0654659c65920449e61216",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              23,
+              14080,
+              151645
+            ],
+            "text": "9 NO 8 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "e9c983ffef039a1286454f7bc3a3371f4f4afcb242a50d746045167bcac5fd82",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "8 NO 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "927d1d84bc196654f8717855750a1b149c46f049d92d070ca534375a39a0c01a",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              23,
+              14080,
+              220,
+              24,
+              14080,
+              151645
+            ],
+            "text": "8 YES 9 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "cee2a8c11a5d3d6bffb21a75ad2beed0cfe1af127ba0fdacc3af443f53a637ff",
+          "tokens": 93,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "9 NO 8 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "9-A": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "label",
+          "input": "b2243599b205b836aa5f96b74bbfdd220f9481fc449821e7bf58fbd9d24faa7f",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              18,
+              14080,
+              220,
+              20,
+              14080,
+              151645
+            ],
+            "text": "3 YES 5 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "29cf03afb78a08648753305b3b1f38f81b77d5966e8ef57216980f58afc45074",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              18,
+              14080,
+              151645
+            ],
+            "text": "5 YES 3 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "5108f104a054ac1e4edaec6096e9db8b50d08d0daa7588c5e93c0b146c2ade0c",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              18,
+              14080,
+              151645
+            ],
+            "text": "5 YES 3 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "993ef8c5dfe3f956ea6f52eda647caf539bda086151354d9165a63c32c99be96",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              18,
+              14080,
+              220,
+              20,
+              14080,
+              151645
+            ],
+            "text": "3 YES 5 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "9-B": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "label",
+          "input": "8363de361dd87a9a342c284e3c7ba7c19e85a17b36b738f40fdc925a3baa0832",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              22,
+              14080,
+              220,
+              19,
+              5664,
+              151645
+            ],
+            "text": "7 YES 4 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "b029f3fe16fbd3e523c7dabde72ce59673fb4a8e857f6e12b04ce1377182590b",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              19,
+              5664,
+              220,
+              22,
+              14080,
+              151645
+            ],
+            "text": "4 NO 7 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "c4b7324025de04d2d4f8ec865116219eea5c35cf6bea090b4ea61ddeaa897b32",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              19,
+              5664,
+              220,
+              22,
+              14080,
+              151645
+            ],
+            "text": "4 NO 7 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "312a63fd8e743be09f48b647dd73a450f94acf8f3a103fa9d927365568e6ce34",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              22,
+              14080,
+              220,
+              19,
+              5664,
+              151645
+            ],
+            "text": "7 YES 4 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "9-C": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "d4da9af0066dd0577186a27ec095e78ff58b5fac44fd029a45edf102930034ee",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              21,
+              5664,
+              151645
+            ],
+            "text": "8 NO 6 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "12f879bf01e223dd4a80f7842657863c37fb6e29380f59ff6f07f6065d2e58ee",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              21,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "6 NO 8 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "723a03623bb1bee9fe458cd6e8ea4763923d34b0e30b176172d9fb2af9fad4ad",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              21,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "6 NO 8 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "6a14d5cfc03748b2566a23604deb310e9a03afb96c585ad9036745e31170c622",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              21,
+              5664,
+              151645
+            ],
+            "text": "8 NO 6 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "10-A": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "ffa122a664da9f1a6c5d6c8fac3f82a353e7fe5715fa08170ca45b2b673c2798",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              20,
+              5664,
+              220,
+              22,
+              5664,
+              151645
+            ],
+            "text": "5 NO 7 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "0c1df55e854867312c1331a9488294d16305ba4e4d413bfd217432b15c2b0d33",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              22,
+              5664,
+              220,
+              20,
+              5664,
+              151645
+            ],
+            "text": "7 NO 5 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "a4f8286efd210584fbab4abedd127ec49e0c9b2ceee39e3be94ccf7008d1d9a3",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              22,
+              5664,
+              220,
+              20,
+              5664,
+              151645
+            ],
+            "text": "7 NO 5 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "369355369e57485e0e898bcc97b5119fc1540789ea4b43c11409ce58d49a01fc",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              20,
+              5664,
+              220,
+              22,
+              5664,
+              151645
+            ],
+            "text": "5 NO 7 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "10-B": {
+      "answer": "UNKNOWN",
+      "calls": [
+        {
+          "view": "label",
+          "input": "bbf461d1639a75f8eb98881bd0e8987f954f1770a6856b9adebe2c9c07ecadc9",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              21,
+              14080,
+              151645
+            ],
+            "text": "9 NO 6 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "af05f187d76362d2bddbd2accbc216d12965b9353bb90775b20ce4ab362fce2c",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              21,
+              14080,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "6 YES 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "e029132e2574c6f34d800f6bb28d8ceb92f0dea0ab10ed5e34f6a096c9d9cba5",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              21,
+              14080,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "6 YES 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "1a4dcc004f41fa87b6addad1797d80c3d8928624b7ed52fc6974959e941759f0",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              21,
+              14080,
+              151645
+            ],
+            "text": "9 NO 6 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "10-C": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "label",
+          "input": "f66c86bc9aeed5086347fd8157d42dcfccf5d345f5299dbad1bdeba0e874b885",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              19,
+              14080,
+              220,
+              23,
+              14080,
+              151645
+            ],
+            "text": "4 YES 8 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "793adb7446640beb8738d1baeb98956ae8350e96b0711a2589f0c02a9690174a",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              23,
+              14080,
+              220,
+              19,
+              14080,
+              151645
+            ],
+            "text": "8 YES 4 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "e9d5371dd8e6369d2e2b1cd1f900803f76923b7727d7e30ddbf40600433d2a35",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              23,
+              14080,
+              220,
+              19,
+              14080,
+              151645
+            ],
+            "text": "8 YES 4 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "e844a6ead134877b358d6c1c64b1585cb7347d7a499b43811b32ca4e625cc41b",
+          "tokens": 90,
+          "reply": {
+            "ids": [
+              19,
+              14080,
+              220,
+              23,
+              14080,
+              151645
+            ],
+            "text": "4 YES 8 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "11-A": {
+      "answer": "abstain",
+      "calls": [
+        {
+          "view": "label",
+          "input": "7868fad26659aeb90292e692e7ef1d0394ff676f26ab012af269506a2e514d2c",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "9 NO 8 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "605eb71878408a811fc40d7bfa6ba9b2d03c85c4d76209ee24c2105e25319218",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "8 NO 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "09b3620c500e89b78c2c5323e8dd5a8d4b0f6f37817f99a2a54e26cf03242f23",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "8 NO 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "85b5185d5f13fd36ac01f7938ba0ffbfacd7068a3aacafda485ea5d4e4e6b1b7",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              24,
+              14080,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "9 YES 8 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "11-B": {
+      "answer": "abstain",
+      "calls": [
+        {
+          "view": "label",
+          "input": "761aaeb2ecac3f2c3640c5038b552f248f1cb41a92cc834035ac72c1ad17a6a5",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              18,
+              14080,
+              220,
+              22,
+              14080,
+              151645
+            ],
+            "text": "3 YES 7 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "bc05b3c55a7d5d6417e8e5f6e66f284d60c9de0a7757680b3919a6d17e631fa1",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              22,
+              14080,
+              220,
+              18,
+              5664,
+              151645
+            ],
+            "text": "7 YES 3 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "db473f41a0e16e92c8cabd6a485cdf1fcc4ddbf1efb6f150d2653c4462b9fd2d",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              22,
+              14080,
+              220,
+              18,
+              14080,
+              151645
+            ],
+            "text": "7 YES 3 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "5ab472dfe1094c7504d9c6befdaea1cb0640f4e878ee58c5a49143b91c9efb54",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              18,
+              14080,
+              220,
+              22,
+              14080,
+              151645
+            ],
+            "text": "3 YES 7 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "11-C": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "ff9a35a146ba6e0954b422808b97b50f9f90fa5a1611b05e2d1f320a92866ea3",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              19,
+              5664,
+              220,
+              17,
+              5664,
+              151645
+            ],
+            "text": "4 NO 2 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "52e740c5d13e23a59794cbef2018a2363cab4f7c53b8fad2ff9f1dfce25d8767",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              17,
+              5664,
+              220,
+              19,
+              5664,
+              151645
+            ],
+            "text": "2 NO 4 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "38ff414b96bd1d1339f9ff2564c0ed28cd542139598ac433af24445008b84063",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              17,
+              5664,
+              220,
+              19,
+              5664,
+              151645
+            ],
+            "text": "2 NO 4 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "881c034bec2764ae20f09ecada9a29f67aef517089fac43b75b6a060fc600b2f",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              19,
+              5664,
+              220,
+              17,
+              5664,
+              151645
+            ],
+            "text": "4 NO 2 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "12-A": {
+      "answer": "abstain",
+      "calls": [
+        {
+          "view": "label",
+          "input": "c1e4fc96543194acbd67c317c4346f15afb0abcfb5c1a3fa4dd3287905f39f63",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              17,
+              14080,
+              151645
+            ],
+            "text": "9 NO 2 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "b93f410fdad717c4288c0d45de22223492b759505921c2c040ccfc0b33b85899",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              17,
+              14080,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "2 YES 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "764ddb800e446b674bc3cbad1e2b4dca374319fae7ae4fac00b37a8fe1fd0ae7",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              17,
+              14080,
+              220,
+              24,
+              14080,
+              151645
+            ],
+            "text": "2 YES 9 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "7bc05855bd2c639e0339ba01158968a7baf0b39a7071228fb2097180f1c927ad",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              17,
+              14080,
+              151645
+            ],
+            "text": "9 NO 2 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "12-B": {
+      "answer": "abstain",
+      "calls": [
+        {
+          "view": "label",
+          "input": "a249b8905bdea3d0e5721d885dea286baa80b1d94d523bd49802d4276045aee4",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              22,
+              5664,
+              220,
+              18,
+              5664,
+              151645
+            ],
+            "text": "7 NO 3 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "bad0ff9fafa22047b81427227e8cc890098a71e68f28c39b6250873dd0e1daac",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              18,
+              5664,
+              220,
+              22,
+              5664,
+              151645
+            ],
+            "text": "3 NO 7 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "d09d813c105076f303d6a822a283b3932400e9f0557df86038575b546a06bd50",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              18,
+              14080,
+              220,
+              22,
+              14080,
+              151645
+            ],
+            "text": "3 YES 7 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "c286322f460e5f00119afb64669cfb30cd9c0b71ea3d040f452d62315d34982b",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              22,
+              5664,
+              220,
+              18,
+              5664,
+              151645
+            ],
+            "text": "7 NO 3 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "12-C": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "label",
+          "input": "e1c41820e6d6c9493a63d59d03f6185b27d8d195a027118611706ff4622ec0cf",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              23,
+              14080,
+              220,
+              19,
+              14080,
+              151645
+            ],
+            "text": "8 YES 4 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "43f2760713416a284a7f754f95ec283b956e1e0a850f03abe458e98489eda1f7",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              19,
+              14080,
+              220,
+              23,
+              14080,
+              151645
+            ],
+            "text": "4 YES 8 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "c7a68384bdeca244ee37b2e3a17511db6b5937e3839e3896e3a526d247cdf4e6",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              19,
+              14080,
+              220,
+              23,
+              14080,
+              151645
+            ],
+            "text": "4 YES 8 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "b00f10d54380eee6396ec2329d578559b236d241165ad0723a0b60ab09b41560",
+          "tokens": 91,
+          "reply": {
+            "ids": [
+              23,
+              14080,
+              220,
+              19,
+              14080,
+              151645
+            ],
+            "text": "8 YES 4 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "13-A": {
+      "answer": "abstain",
+      "calls": [
+        {
+          "view": "label",
+          "input": "9b1d3127ab3f3da637189f1ee5e20dafea51d5b81e047c0bb1f04e6f5c8a3bc8",
+          "tokens": 96,
+          "reply": {
+            "ids": [
+              21,
+              14080,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "6 YES 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "c020bb29ce135d192e0b08cce5ae0793414e80b8fdbf629ade5f7323bb5f2719",
+          "tokens": 96,
+          "reply": {
+            "ids": [
+              24,
+              14080,
+              220,
+              21,
+              14080,
+              151645
+            ],
+            "text": "9 YES 6 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "9cf8b81b13e4bf8d4b1be448d557863030eb81624d498d7526f1b5b02b6d3df3",
+          "tokens": 96,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              21,
+              14080,
+              151645
+            ],
+            "text": "9 NO 6 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "55b6dbf60be9e2fa33e1f97db683776fcaf2954c7b50053021a80140488e1a4d",
+          "tokens": 96,
+          "reply": {
+            "ids": [
+              21,
+              14080,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "6 YES 9 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "13-B": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "label",
+          "input": "712b6cf07be550ce49786a0bb5c3545fb6b41a58266b723e80940d25bf7a6719",
+          "tokens": 96,
+          "reply": {
+            "ids": [
+              19,
+              14080,
+              220,
+              20,
+              14080,
+              151645
+            ],
+            "text": "4 YES 5 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "22e3e283d9ebc3cfda8f3f814b4f95d6db74cf7ee22afb169020ce036eb40654",
+          "tokens": 96,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              19,
+              14080,
+              151645
+            ],
+            "text": "5 YES 4 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "354386075b5a57396411285861294c9c743cb86b1689658e7e8c1c8259b48427",
+          "tokens": 96,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              19,
+              14080,
+              151645
+            ],
+            "text": "5 YES 4 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "f50e315c3b6bc2c1e9be692bdfb356528ff3475c964f7fc069e6ff51f04e5b81",
+          "tokens": 96,
+          "reply": {
+            "ids": [
+              19,
+              14080,
+              220,
+              20,
+              14080,
+              151645
+            ],
+            "text": "4 YES 5 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "13-C": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "ddf7f151e4a4d1b90982388f97999fae0a476e6506457ae33fecc75fb50a02c9",
+          "tokens": 96,
+          "reply": {
+            "ids": [
+              22,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "7 NO 8 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "8d905eee72c386430e18f24461887373a084df10d3f460f7b2c46fa095e7c430",
+          "tokens": 96,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              22,
+              5664,
+              151645
+            ],
+            "text": "8 NO 7 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "a52b3eed085513075b1cc8da490473b66c483b3d26ba7d3448e13fc3d724606c",
+          "tokens": 96,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              22,
+              5664,
+              151645
+            ],
+            "text": "8 NO 7 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "d8332abc84ad4e9dc78899fc1a16364a86bb3c54e3c129de4490f5c8592dad42",
+          "tokens": 96,
+          "reply": {
+            "ids": [
+              22,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "7 NO 8 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "14-A": {
+      "answer": "abstain",
+      "calls": [
+        {
+          "view": "label",
+          "input": "2196dc34f88351e84ace73706c4021b7796827db7ce449cb9333cf8f795b1f92",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              19,
+              14080,
+              220,
+              18,
+              5664,
+              151645
+            ],
+            "text": "4 YES 3 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "597b16afb39b1036282c206f2245add76701799cc0b7da2102b7fc58a5c3c514",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              18,
+              14080,
+              220,
+              19,
+              14080,
+              151645
+            ],
+            "text": "3 YES 4 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "3001102431bdf1cb70eb9e4560abff3c69dfbe323d15f3a018312b61f891e681",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              18,
+              14080,
+              220,
+              19,
+              14080,
+              151645
+            ],
+            "text": "3 YES 4 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "b40adceede7dc1a301916cc709d2ad4467a2a97523363520c23ec1c35f7e9477",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              19,
+              14080,
+              220,
+              18,
+              14080,
+              151645
+            ],
+            "text": "4 YES 3 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "14-B": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "c7c8758028a45e6a739c984756260a4ef433151c3de0d390da45c81179901dcf",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              20,
+              5664,
+              220,
+              22,
+              5664,
+              151645
+            ],
+            "text": "5 NO 7 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "d15aaa2f8ec2a400fd3fc2801c1be6a98b9796dceff5dde89ce047bc3c4eadac",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              22,
+              5664,
+              220,
+              20,
+              5664,
+              151645
+            ],
+            "text": "7 NO 5 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "dc4c79ed2adc8744d41ed906868832fb22bbe5a1fc18f287d3abfb47e77ed7f6",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              22,
+              5664,
+              220,
+              20,
+              5664,
+              151645
+            ],
+            "text": "7 NO 5 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "23c174632cc300bca8146fa9e8dda0c6cefb06e9036f79d56a0971bc8f8ac69b",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              20,
+              5664,
+              220,
+              22,
+              5664,
+              151645
+            ],
+            "text": "5 NO 7 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "14-C": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "8995366386b7e205fc58c601efe19cc9ce29f14613aeb4c54171b5fa4b616ab1",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "9 NO 8 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "33a2dbc5eaee84c1f5a45fd595d2b326dfa68e1eb3b76e296df4e67a083077ea",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "8 NO 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "11fdf8f45850c1177b1a299dcfe9e3d8eff13af3f895427514ecbe0545ee81a7",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "8 NO 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "2826634d0a992ffd0fa17620d0adb9156db75c40ea4eddfb2ca4d7b6a29d66d6",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "9 NO 8 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "15-A": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "label",
+          "input": "a113cfccd93e71ce93179f1dfaf46203733d11e5d13fa90a543b87f984dc00da",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              19,
+              14080,
+              220,
+              20,
+              14080,
+              151645
+            ],
+            "text": "4 YES 5 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "27c4e27d055ffde31f1034a3725d0e38eb3c9d094b17dfd4891cba9d89b89aa3",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              19,
+              14080,
+              151645
+            ],
+            "text": "5 YES 4 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "fa8d8e18cdaa353624504b8213f4e9e8ccb4db8b42422c2cbcc01441c63bd195",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              19,
+              14080,
+              151645
+            ],
+            "text": "5 YES 4 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "9225560c7e323c192d40c7b0879dbd7eccdb81d103af9c059f8dd9842e599c0a",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              19,
+              14080,
+              220,
+              20,
+              14080,
+              151645
+            ],
+            "text": "4 YES 5 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "15-B": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "c7f2ed7c13ce720102a25e158916e62060a4b83bd62739c8d4c75d2dea31d53a",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "9 NO 8 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "2ef85c1eb101bce93f9870f9690cb8716122a0e282a782e25c4861afb234f557",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "8 NO 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "58b54e1e7f7ed2b3d757cbd552a370916c18e554fbd4fa9a27d5f1cd575541c0",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "8 NO 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "2c2e0814d7b1ec9e627c6851ddaadbc3b652db2f93c514627826557fa7e75f8f",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "9 NO 8 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "15-C": {
+      "answer": "abstain",
+      "calls": [
+        {
+          "view": "label",
+          "input": "50758b62a25571d8dd8d5be56303463b61a67c4eac7e2b6100ff75ec8fa6b3b2",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              21,
+              14080,
+              220,
+              18,
+              5664,
+              151645
+            ],
+            "text": "6 YES 3 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "b16c222bdd0b8018539880f6ba042e7264fb708ab9eabe8d6b9cb988f8db907d",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              18,
+              5664,
+              220,
+              21,
+              5664,
+              151645
+            ],
+            "text": "3 NO 6 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "7aa8ad3023233e6d701d9e7253561c2153cc5f89b1f1d043f50bcb29e4e22af9",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              18,
+              14080,
+              220,
+              21,
+              14080,
+              151645
+            ],
+            "text": "3 YES 6 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "da7c13a2eed9bf79e7aa350a9d98a612ad7b4667a6aada7ce820bbd9b5837042",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              21,
+              5664,
+              220,
+              18,
+              5664,
+              151645
+            ],
+            "text": "6 NO 3 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "16-A": {
+      "answer": "abstain",
+      "calls": [
+        {
+          "view": "label",
+          "input": "50a10bd67ad4a078746704a212ed763b1240f98d1d07d52ad09e7968a74cacdb",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              18,
+              5664,
+              220,
+              21,
+              5664,
+              151645
+            ],
+            "text": "3 NO 6 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "e73bd4b5f02d40dcd15e5287c8355105070088421a9811314770e187ea57ddec",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              21,
+              5664,
+              220,
+              18,
+              5664,
+              151645
+            ],
+            "text": "6 NO 3 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "a34eeba68d32bc6333f5535289d22c577b9f3e9e32fb01ae1be69a4da9e3f7c2",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              21,
+              5664,
+              220,
+              18,
+              5664,
+              151645
+            ],
+            "text": "6 NO 3 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "e304f8f45f24e5daa21e858f6129efa0aac845bfeef7f115a7c9416aa84e95bd",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              18,
+              14080,
+              2303,
+              21,
+              14080,
+              151645
+            ],
+            "text": "3 YES  \n6 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "16-B": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "label",
+          "input": "81ed96b29f9e19aee357c976e3360ccc6876ebee6d3c8cbe594691411233e59a",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              24,
+              14080,
+              151645
+            ],
+            "text": "5 YES 9 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "e4313078d054575d95ab04223335193c4e76a9c0835a39fde6e00a2010f5e13d",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              24,
+              14080,
+              220,
+              20,
+              14080,
+              151645
+            ],
+            "text": "9 YES 5 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "097908a88d51c9ab7dcce16957b7c56038daf4caf066340360a73a50c019bce1",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              24,
+              14080,
+              220,
+              20,
+              14080,
+              151645
+            ],
+            "text": "9 YES 5 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "957732ce9ed462e4444fbdb867108bfb1b8f846b3bef6dfa94b09b61c7d064b1",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              24,
+              14080,
+              151645
+            ],
+            "text": "5 YES 9 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "16-C": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "label",
+          "input": "043fb9af189dde084c684f80f5e6970894be64d6e3ef950a80bf18fbd161e42c",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              22,
+              14080,
+              220,
+              17,
+              14080,
+              151645
+            ],
+            "text": "7 YES 2 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "8fd6ba139d103f07502396d4b5de882d0eaa1212ba45852ea1c5ae915f10359d",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              17,
+              14080,
+              220,
+              22,
+              14080,
+              151645
+            ],
+            "text": "2 YES 7 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "ae090746bcc28dab702ad6c72c60058a92019ccfc81a667e9c87d9fcb0b2eb30",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              17,
+              14080,
+              220,
+              22,
+              14080,
+              151645
+            ],
+            "text": "2 YES 7 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "27af3cbabfca53c6c316334a69731bc647ef2fc2488e4a3b25976c7b7b143634",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              22,
+              14080,
+              220,
+              17,
+              14080,
+              151645
+            ],
+            "text": "7 YES 2 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "17-A": {
+      "answer": "YES",
+      "calls": [
+        {
+          "view": "label",
+          "input": "d6801c2ef9bd065c9e4b75f1750e32e53c08d01005bb400c803df343b0ab8d96",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              21,
+              14080,
+              151645
+            ],
+            "text": "5 YES 6 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "e9afe2739c81c880eb614b940c1dc31d2165d0b149a5892889a760933f65a95b",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              21,
+              14080,
+              220,
+              20,
+              14080,
+              151645
+            ],
+            "text": "6 YES 5 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "a49f44099d49d71486e6a3b318473fa503170bb2cd6b66b79726862f34c071b3",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              21,
+              14080,
+              220,
+              20,
+              14080,
+              151645
+            ],
+            "text": "6 YES 5 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "4579c3fa61a5c4c91b2039cc5656d5175086c90cdb3ad7590db590a977747705",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              21,
+              14080,
+              151645
+            ],
+            "text": "5 YES 6 YES",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "17-B": {
+      "answer": "abstain",
+      "calls": [
+        {
+          "view": "label",
+          "input": "d5167d991e6c6371a2c4196118a2f2a57f457d378773635b4e53f1119551522d",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              19,
+              14080,
+              220,
+              17,
+              5664,
+              151645
+            ],
+            "text": "4 YES 2 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "a229883f20ba182cf815308906380cbb16a4e17ba5451d4d1fab94ef086589a9",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              17,
+              5664,
+              220,
+              19,
+              5664,
+              151645
+            ],
+            "text": "2 NO 4 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "2b379f129cd3d3468dab0de57bd19e0d350365e71c594458bc67d0b8264b3a5b",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              17,
+              5664,
+              220,
+              19,
+              5664,
+              151645
+            ],
+            "text": "2 NO 4 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "30aec2deef8059bc036732ee1de65f6111546d1f5db2e7217f1467b15ae5281b",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              19,
+              5664,
+              220,
+              17,
+              5664,
+              151645
+            ],
+            "text": "4 NO 2 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "17-C": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "ec3895038c857ca4195475239da7fe52472d0ad2c6ca875923e91520527c0fb3",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "9 NO 8 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "ea4660a4c76bdb3b2dfa535d4e661d785b6ee2cc70d88ee221ebd979d20db4c0",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "8 NO 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "496f1caa2fdf3539e852ff215bca5a0fb2d6082dda22a9cbfd485f932e10851e",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "8 NO 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "fb961a5ccdcdc142acb4e961ded2c64cf2e7339814ef4d3f5a61126a03282b52",
+          "tokens": 94,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "9 NO 8 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "18-A": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "b11738b03b0a2abfb20c977588040f9ef2d53b03edb7db5ca8412cd0b1ded955",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              21,
+              5664,
+              220,
+              22,
+              5664,
+              151645
+            ],
+            "text": "6 NO 7 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "635d147ddb380b6f97e785817cae22c391d4776210af11c289a2407f9bd2b23b",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              22,
+              5664,
+              220,
+              21,
+              5664,
+              151645
+            ],
+            "text": "7 NO 6 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "d2374b234c43c5effb893e0337bf55a30a8ea5885c4603105707fb9cd4eb4d33",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              22,
+              5664,
+              220,
+              21,
+              5664,
+              151645
+            ],
+            "text": "7 NO 6 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "f812a39a29f70798507c6854aba8104f2fb10f64c3e53d78e34354f82b3a29d8",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              21,
+              5664,
+              220,
+              22,
+              5664,
+              151645
+            ],
+            "text": "6 NO 7 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "18-B": {
+      "answer": "NO",
+      "calls": [
+        {
+          "view": "label",
+          "input": "f108c1a30651e664194bfbae64cae0c6c9837fde14e45bf4f9b512a2135bd11a",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "8 NO 9 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "7da234e7ce8df49e7991f4fd10483c5b7892e2915b6be9caa5b965262e3be237",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "9 NO 8 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "29013d365c9ec5e2ff2c68128ad5f10e890147b809c8456aad2f5a64b39e9413",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              24,
+              5664,
+              220,
+              23,
+              5664,
+              151645
+            ],
+            "text": "9 NO 8 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "89d8bb1c3deb21741d7c2af7b7f3181f015a033ab76ee4cf70d14e394d6f3ced",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              23,
+              5664,
+              220,
+              24,
+              5664,
+              151645
+            ],
+            "text": "8 NO 9 NO",
+            "limited": false
+          }
+        }
+      ]
+    },
+    "18-C": {
+      "answer": "abstain",
+      "calls": [
+        {
+          "view": "label",
+          "input": "d75d66e348b2635de1d866a0ae2304e2ac8d10285d9888a424552aec334c8de6",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              19,
+              5664,
+              151645
+            ],
+            "text": "5 YES 4 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "label_rev",
+          "input": "69c90f91a404419000a719477575a7a379dd654939c234c78fac3c64eeb7a4ee",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              19,
+              14080,
+              220,
+              20,
+              5664,
+              151645
+            ],
+            "text": "4 YES 5 NO",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross",
+          "input": "02b3585fd9cb62b4eb73a40bdc2d30b7bdc4b914c1bf008fcd2ecd621058cf75",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              19,
+              14080,
+              220,
+              20,
+              14080,
+              151645
+            ],
+            "text": "4 YES 5 YES",
+            "limited": false
+          }
+        },
+        {
+          "view": "cross_rev",
+          "input": "7cb8de65d7d74a3ff48c0c49bd17e1700e5f10b64ef7812ab8b2451c3f2649c3",
+          "tokens": 97,
+          "reply": {
+            "ids": [
+              20,
+              14080,
+              220,
+              19,
+              5664,
+              151645
+            ],
+            "text": "5 YES 4 NO",
+            "limited": false
+          }
+        }
+      ]
+    }
+  }
+}

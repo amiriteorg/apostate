@@ -38,12 +38,31 @@ def order(case, view, letter):
     return values[::-1] if view.endswith("_rev") != view.startswith("cross") else values
 
 
+def instruct(cases, text):
+    """Replace only the final labelled instruction, preserving the control prompts."""
+    rest = text.replace("{a}", "", 1).replace("{b}", "", 1)
+    if (
+        "{" in rest
+        or "}" in rest
+        or text.find("{a}") < 0
+        or text.find("{b}") < text.find("{a}")
+    ):
+        raise ValueError("Include {a} then {b} exactly once, with no other braces.")
+    return [{**c, "instruction": text} for c in cases]
+
+
 def question(case, view, letter):
     a, b = order(case, view, letter)
     prompt = prior.question(case, "back" if view.endswith("_rev") else "both", letter)
     if view.startswith("plain"):
         return prompt
-    return prompt.rsplit("\n", 1)[0] + "\n" + INSTRUCTION.format(a=a, b=b)
+    return (
+        prompt.rsplit("\n", 1)[0]
+        + "\n"
+        + case.get("instruction", INSTRUCTION)
+        .replace("{a}", str(a))
+        .replace("{b}", str(b))
+    )
 
 
 def questions(cases):

@@ -487,6 +487,7 @@ def pages(publish):
     import dial_reader
     import directions
     import either_report
+    import labels
     import long_reply
     import missing
     import mixed_report
@@ -509,6 +510,7 @@ def pages(publish):
     import verdict
     from choices import HERE, reader
 
+    publish(ROOT / "research/labels/index.html", labels.published())
     publish(ROOT / "research/once/index.html", once.published())
     publish(ROOT / "research/parts/index.html", parts.published())
     publish(ROOT / "research/parts/holdout/index.html", parts.published(True))
