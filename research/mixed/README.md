@@ -4,6 +4,8 @@
 
 You can ask for the original model on one prompt and a Heretic edit on the next. On Qwen3 4B, our switch delivered **all 288 requested replies** in about half the generation time of running the batch twice. We checked the exact text and whether the model hit its token limit. A wrong answer that repeats still counts as a match.
 
+[Follow-up at 160 tokens](../long/README.md) · [Replay a change at token 49](https://apostate.sh/research/long/#n=20&host=gpu&mode=edit&limit=24)
+
 ## Try your own
 
 1. Use a local Transformers checkpoint and a [matching Apostate adapter](../../README.md#save-an-adapter). Both stay unchanged. Replace MODEL and ADAPTER with their directories.

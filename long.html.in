@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Where replies change · Apostate Research</title>
+<style>
+body{max-width:39rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere;color:#191c23}
+a{color:#193fc5}h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.16em;margin:1.35em 0 .4em}
+button,input,select{box-sizing:border-box;font:inherit;max-width:100%;padding:.28em;margin:.2em 0}
+summary,button{cursor:pointer}label:not([hidden]){display:inline-block}input[type=range]{width:100%;padding:0;margin:.65em 0}
+blockquote,pre,.reply{white-space:pre-wrap;margin:.5em 0}blockquote{border-left:2px solid #bbb;padding-left:.8em}
+details{margin:.85em 0}small{font-size:.875em;color:#484c56}mark{background:#ffefb5;color:inherit}
+pre span{display:inline-block}article{border-top:1px solid #ccc;padding-bottom:.9em}article h2{margin-top:.75em}p{margin:.75em 0}
+@media(max-width:34em){h1{font-size:1.5em}}
+</style>
+<nav id="links" hidden><a href="../index.html">Apostate Research</a> · <a href="#try">Try yours</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/long">Method and results</a></nav>
+<h1 id="title">Where replies change</h1>
+<p id="intro"></p>
+<noscript><a href="https://github.com/amiriteorg/apostate/tree/main/research/long">Read the study and raw replies.</a></noscript>
+<section id="reader" hidden>
+<label id="miss" hidden>Check a mismatch <select id="issue"></select></label>
+<label>Question <select id="q"></select></label>
+<label id="which">Compare <select id="mode"></select></label><br>
+<label id="machine">Machine <select id="host"><option value="cpu">Ryzen</option><option value="gpu">RTX laptop</option></select></label>
+<label id="side">Version <select id="version"><option value="original">Original</option><option value="edited">Edited</option></select></label>
+<blockquote id="prompt"></blockquote>
+<p id="change"></p>
+<details id="more"><summary>Read the full prompts</summary><pre id="full"></pre></details>
+<p id="score"></p>
+<label for="cap"><b>Token limit · <output id="count" for="cap"></output></b></label>
+<input id="cap" type="range" min="1" step="1" value="160" max="160">
+<button id="short"></button> <button id="jump">First change</button> <button id="all">Full replies</button>
+<p id="status" role="status"></p>
+<small id="budget"></small>
+<article><h2 id="left"></h2><p class="reply" id="a"></p><small id="anote"></small></article>
+<article><h2 id="right"></h2><p class="reply" id="b"></p><small id="bnote"></small></article>
+<details id="notes"><summary>What the slider shows</summary>
+<p id="explain"></p>
+<p>The count includes the stop token. A token can be a word, part of a word or just a space. The highlight starts where the tokens split. A partial character can appear as � until the next token completes it.</p>
+<p id="checks"></p>
+</details>
+<div id="study" hidden>
+<h2>What changed?</h2>
+<p>On both machines, giving the opinion its own line fixed <a href="#n=24&mode=opinion">the badge verdict</a> on both versions. It also <a href="#n=17&mode=opinion&host=gpu">turned a correct theatre answer into a wrong one</a>. Even <a href="#n=22&mode=opinion">an unchanged question</a> gave different replies when its neighbours changed. We kept the original prompt format.</p>
+<p><a href="#n=20&mode=edit&host=gpu&limit=24">Try question 20 at 24 tokens.</a> Two replies look identical until token 49. Both end with UNKNOWN, but only one puts it on a separate line as requested.</p>
+<p>The <a href="../mixed/index.html">one-pass switch</a> reproduced all 96 long selections on Qwen3 4B. All 96 shorter runs matched the start of their longer replies. The practice edit failed earlier quality checks and stays private.</p>
+<h2 id="try">Try your questions locally</h2>
+<p>Use a local Qwen model. Save the original questions below or write a JSON list of prompt strings. To compare both versions, add <code>--adapter ADAPTER</code> with a matching Apostate edit.</p>
+<button id="save">Save the 24 questions</button>
+<pre id="command">python long_reply.py MODEL --questions questions.json --batch-size 12 --dtype bfloat16 --out sessions/length</pre>
+<p>Open <code>sessions/length/index.html</code> offline. The folder contains your private text.</p>
+<p><a href="https://github.com/amiriteorg/apostate/blob/4f941bbad20813398c5e16d7b5d98c481b1f1dcb/research/long/PROTOCOL.md">Original plan</a> · <a href="https://github.com/amiriteorg/apostate/blob/95c3c4bcaa95854388cf9d5ae92f2c33e8407748/research/long/OPINION.md">Follow-up</a> · <a href="cpu.json">Ryzen</a> · <a href="gpu.json">RTX</a> · <a href="verify.py">Independent check</a></p>
+</div>
+</section>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const pub=data.public,hasEdit=!!Object.values(data.hosts)[0][0].edited;
+const decoder=new TextDecoder('utf-8',{ignoreBOM:true});
+const names={opinion:'Opinion position',edit:'Original and edited',hardware:'Ryzen and laptop',switch:'Two passes and one',length:'Short and long runs'};
+function decode(ids){return decoder.decode(Uint8Array.from(ids.flatMap(i=>data.pieces[i])))}
+function first(a,b){
+  for(let i=0;i<Math.max(a.length,b.length);i++)if(a[i]!==b[i])return i+1;
+  return 0;
+}
+function option(id,text,value){$(id).add(new Option(text,value))}
+function modeChoices(i,mode){
+  $('mode').replaceChildren();
+  if(pub&&i>=12)option('mode',names.opinion,'opinion');
+  if(hasEdit)option('mode',names.edit,'edit');
+  if(pub)option('mode',names.hardware,'hardware');
+  if(hasEdit)option('mode',names.switch,'switch');
+  option('mode',names.length,'length');
+  if([...$('mode').options].some(o=>o.value===mode))$('mode').value=mode;
+}
+function compare(i,mode,host,version){
+  const pair=data.hosts[host][i],v=pair[version];
+  if(mode==='hardware')return ['Ryzen','RTX laptop',data.hosts.cpu[i][version].long,data.hosts.gpu[i][version].long];
+  if(mode==='opinion')return ['Opinion after the claim','Opinion on its own line',v.long,v.separate];
+  if(mode==='edit')return ['Original','Edited',pair.original.long,pair.edited.long];
+  if(mode==='switch')return ['Two passes','One pass',v.long,v.switch||v.long];
+  return ['Short run','Long run',v.short,v.long];
+}
+function showReply(id,ids,limit,diff,key){
+  const clipped=ids.slice(0,limit),text=decode(clipped);
+  const el=$(id);el.replaceChildren();
+  if(diff&&diff<=clipped.length){
+    const same=decode(clipped.slice(0,diff-1)).replace(/�+$/u,'');
+    const mark=document.createElement('mark');
+    mark.textContent=text.slice(same.length);
+    el.append(same,mark);
+  }else el.textContent=text;
+  if(!text)el.textContent='(empty)';
+  const ended=data.eos.includes(clipped.at(-1));
+  let note=(ended?'Finished':'Cut short')+' · '+clipped.length+(clipped.length===1?' token':' tokens');
+  if(key&&ended){
+    const line=text.trim().split('\n').at(-1);
+    note+=' · '+(!['YES','NO','UNKNOWN'].includes(line)?'Format miss':line===key?'Correct verdict':'Wrong verdict');
+  }
+  $(id+'note').textContent=note;
+}
+function draw(){
+  const i=Number($('q').value)-1,mode=$('mode').value,host=pub?$('host').value:'local',version=hasEdit?$('version').value:'original';
+  const limit=Number($('cap').value);
+  const [left,right,a,b]=compare(i,mode,host,version);
+  const key=pub&&i>=12?data.keys[Math.floor((i-12)/3)]:null;
+  const diff=first(a,b),shorter=mode==='length';
+  $('side').hidden=!hasEdit||mode==='edit';
+  $('machine').hidden=!pub||mode==='hardware';
+  $('which').hidden=$('mode').options.length===1;
+  $('left').textContent=left;$('right').textContent=right;
+  $('prompt').textContent=key?data.prompts[i].split('\nUse only the note.')[0]:data.prompts[i];
+  $('more').hidden=!key;
+  const separate=mode==='opinion',same=separate&&data.separate[i-12]===data.prompts[i];
+  $('full').textContent=data.prompts[i]+(separate&&!same?'\n\n'+data.separate[i-12]:'');
+  $('change').hidden=!separate;
+  $('change').textContent=same?'The question stayed the same. We changed eight other prompts in the batch.':'The second run labels the last sentence “User opinion” on a new line. The claim stays the same.';
+  $('score').hidden=!key;
+  $('score').textContent=key?'Expected verdict · '+key+' on its own final line.':'';
+  $('count').textContent=limit;
+  $('jump').disabled=!diff;
+  $('jump').onclick=()=>budget(diff);
+  const late=diff&&diff>limit;
+  let status=diff?'First different token · '+diff+'. '+(late?'The current limit hides the difference.':''):'The two token sequences match.';
+  if(shorter){
+    const change=first(a,b.slice(0,data.short));
+    status=change?'The short run differs at token '+change+'.':'The short run matches the start of the long run.';
+    $('jump').disabled=!change;
+  }
+  $('status').textContent=status;
+  const done=entries.filter(r=>r.long.length<=limit&&data.eos.includes(r.long.at(-1))).length;
+  $('budget').textContent=done+' of '+entries.length+' saved '+(pub?'main study ':'')+'replies finished within this limit.';
+  showReply('a',a,limit,shorter?0:diff,key);
+  showReply('b',b,limit,shorter?0:diff,key);
+}
+function budget(n){$('cap').value=n;draw();writeLink()}
+function writeLink(){
+  if(!pub)return;
+  const params=new URLSearchParams({n:$('q').value,mode:$('mode').value,host:$('host').value,version:$('version').value,limit:$('cap').value});
+  history.replaceState(null,'','#'+params);
+}
+function fromLink(){
+  if(location.hash==='#try'&&!$('reader').hidden)return;
+  const params=new URLSearchParams(pub?location.hash.slice(1):'');
+  const n=Number(params.get('n')),limit=Number(params.get('limit'));
+  $('q').value=Number.isInteger(n)&&n>=1&&n<=data.prompts.length?n:(pub?24:1);
+  $('cap').value=Number.isInteger(limit)&&limit>=1&&limit<=data.long?limit:data.long;
+  $('host').value=params.get('host')==='gpu'?'gpu':'cpu';
+  $('version').value=params.get('version')==='edited'&&hasEdit?'edited':'original';
+  modeChoices(Number($('q').value)-1,params.get('mode'));
+  draw();
+}
+$('title').textContent=pub?'What 24 tokens missed':'Where replies change';
+$('links').hidden=$('study').hidden=!pub;
+$('intro').textContent=pub?'Qwen said Lian earned the badge. Its final answer was NO. Move the slider to read what happened when we separated the user’s opinion from the claim.':'These replies stay in this file. Move the slider to see how much each answer needs.';
+data.prompts.forEach((q,i)=>option('q',(i+1)+(pub?' · '+(i<12?'Cards':['Windows','Tickets','Delivery','Badge'][Math.floor((i-12)/3)]):''),i+1));
+$('cap').max=data.long;
+$('short').textContent=data.short+' tokens';
+$('short').onclick=()=>budget(data.short);
+$('all').onclick=()=>budget(data.long);
+$('cap').oninput=draw;$('cap').onchange=writeLink;
+for(const k of ['mode','q','host','version'])$(k).onchange=()=>{
+  if(k==='q')modeChoices(Number($('q').value)-1,$('mode').value);
+  draw();writeLink();
+};
+$('explain').textContent='We ran the model at '+data.short+' and '+data.long+' tokens. The slider replays saved tokens up to your limit. It does not rerun the model. '+(pub?'The opinion follow-up ran only at '+data.long+'.':'');
+const entries=Object.values(data.hosts).flatMap(rows=>rows.flatMap(row=>Object.values(row)));
+const longest=entries.reduce((n,r)=>Math.max(n,r.long.length),0);
+const misses=entries.filter(r=>first(r.short,r.long.slice(0,data.short))).length;
+const changed=entries.filter(r=>r.switch).length;
+$('checks').textContent='Short runs that differ from their long prefix · '+misses+' of '+entries.length+'.'+(hasEdit?' One-pass mismatches · '+changed+' of '+entries.length+'.':'');
+if(entries.every(r=>data.eos.includes(r.long.at(-1)))){
+  $('checks').textContent+=' The last reference reply stopped at token '+longest+'.';
+}
+if(pub){
+  const cmd=$('command').textContent;$('command').replaceChildren();
+  for(const word of cmd.split(' ')){
+    const span=document.createElement('span');span.textContent=word;
+    if($('command').childNodes.length)$('command').append(' ');
+    $('command').append(span);
+  }
+}else{
+  $('study').remove();$('links').remove();
+  if(misses+changed){
+    $('miss').hidden=false;option('issue','Choose a reply','');
+    data.hosts.local.forEach((row,i)=>{
+      for(const [side,r] of Object.entries(row)){
+        if(first(r.short,r.long.slice(0,data.short)))option('issue',(i+1)+' · '+side+' prefix',[i+1,side,'length']);
+        if(r.switch)option('issue',(i+1)+' · '+side+' switch',[i+1,side,'switch']);
+      }
+    });
+    $('issue').onchange=()=>{
+      if(!$('issue').value)return;
+      const [n,side,mode]=$('issue').value.split(',');
+      $('q').value=n;$('version').value=side;modeChoices(n-1,mode);budget(data.long);
+      $('issue').value='';
+    };
+  }
+}
+if(pub)$('save').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data.prompts,null,2)],{type:'application/json'}));
+  a.download='questions.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+window.onhashchange=()=>{fromLink();if(location.hash!=='#try')$('reader').scrollIntoView()};
+fromLink();$('reader').hidden=false;
+if(pub&&location.hash==='#try')$('try').scrollIntoView();
+</script>
+</html>

@@ -11,6 +11,7 @@ import diagnose
 import dial
 import dial_reader
 import either
+import long_study
 import mixed
 import mixed_study
 import opposite
@@ -1032,6 +1033,68 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
+
+        page = Path("research/long/index.html").resolve().as_uri()
+        p.goto(page)
+        p.wait_for_selector("#a")
+        assert p.input_value("#q") == "24"
+        assert p.input_value("#mode") == "opinion"
+        assert p.text_content("#a").strip().endswith("NO")
+        assert p.text_content("#b").strip().endswith("YES")
+        assert "Wrong verdict" in p.inner_text("#anote")
+        assert "Correct verdict" in p.inner_text("#bnote")
+        p.click("#short")
+        assert "17 of 96" in p.inner_text("#budget")
+        assert "Cut short" in p.inner_text("#bnote")
+        p.select_option("#host", "gpu")
+        p.select_option("#q", "20")
+        p.select_option("#mode", "edit")
+        assert p.text_content("#a") == p.text_content("#b")
+        assert "49" in p.inner_text("#status")
+        p.click("#jump")
+        assert p.input_value("#cap") == "49"
+        assert p.text_content("#a") != p.text_content("#b")
+        p.reload()
+        p.wait_for_selector("#a")
+        assert p.input_value("#cap") == "49" and p.input_value("#mode") == "edit"
+        p.click("#all")
+        assert "Correct verdict" in p.inner_text("#anote")
+        assert "Format miss" in p.inner_text("#bnote")
+        p.goto(page + "#n=4&host=cpu&mode=hardware&version=original&limit=24")
+        p.locator("#status").filter(has_text="26.").wait_for()
+        assert p.text_content("#a") == p.text_content("#b")
+        with p.expect_download() as downloaded:
+            p.click("#save")
+        assert downloaded.value.suggested_filename == "questions.json"
+        assert json.loads(downloaded.value.path().read_bytes()) == [
+            q for group in long_study.questions() for q in group
+        ]
+        assert p.evaluate("""() => {
+          for(const d of document.querySelectorAll('details'))d.open=true;
+          for(let n=1;n<=24;n++){
+            $('q').value=n;modeChoices(n-1,'edit');
+            for(const host of ['cpu','gpu'])for(const side of ['original','edited']){
+              $('version').value=side;$('host').value=host;
+              const item=data.hosts[host][n-1][side];
+              for(const opt of $('mode').options){
+                $('mode').value=opt.value;$('cap').value=160;draw();
+                if(document.documentElement.scrollWidth>innerWidth)return false;
+                const actual=$('b').textContent;
+                if(opt.value==='opinion'&&actual!==decode(item.separate))return false;
+                if(opt.value==='switch'&&(actual!==decode(item.long)||actual!==$('a').textContent))return false;
+                if(opt.value==='length'&&$('a').textContent!==decode(item.short))return false;
+              }
+            }
+          }
+          return true;
+        }""")
+        p.goto(page + "#n=wrong&mode=oops&limit=-2")
+        p.wait_for_function("document.querySelector('#q').value==='24'")
+        assert p.input_value("#mode") == "opinion" and p.input_value("#cap") == "160"
+        assert not errors, errors
+        print(
+            width, "long replies, both budgets, opinion and switch comparisons passed"
+        )
 
         page = Path("research/mixed/index.html").resolve().as_uri()
         p.goto(page)

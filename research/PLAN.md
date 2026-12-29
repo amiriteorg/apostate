@@ -34,7 +34,7 @@ The [single-user check](alone/README.md) found a lost answer hidden by a batch. 
 
 The [precision replay](precision/README.md) shows why consistency needs a correctness check. The edited 4B model on Ryzen gave the same wrong answer for “flute” in all three settings with float32. On the laptop a single padded question failed to reproduce the batch answer. Keep the real neighbours when retesting.
 
-The [per-question switch](mixed/README.md) reproduced every requested answer on both hosts and saved generation time. That makes explicit preferences cheaper to apply. Keep the two-pass check as the reference when changing checkpoint or adapter. The [rank-four follow-up](mixed/README.md#rank-four-follow-up) checks edits across multiple layers. Next, try longer replies where an early change can affect the rest of the answer.
+The [per-question switch](mixed/README.md) reproduced every requested answer on both hosts and saved generation time. That makes explicit preferences cheaper to apply. Keep the two-pass check as the reference when changing checkpoint or adapter. The [rank-four follow-up](mixed/README.md#rank-four-follow-up) checks edits across multiple layers. [Longer replies](long/README.md) reproduced every selection through 160 tokens. The user’s opinion still changed some final verdicts. Next, hold the batch and padding fixed while changing only the attribution of that opinion. Test new claims before recommending a format.
 
 The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
 

@@ -18,18 +18,20 @@ def first(a, b):
     return next((i for i, (l, r) in enumerate(zip_longest(a, b), 1) if l != r), None)
 
 
-def verdict(r):
+def verdict(r, *, last_word=False):
     if r["limited"]:
         return "cut"
     label = r["text"].strip().split("\n")[-1]
+    if last_word and label:
+        label = label.split()[-1]
     return label if label in LABELS else "format"
 
 
-def claims(rows):
+def claims(rows, *, last_word=False):
     keys = [q["answer"] for q in read(HERE / "claims.json")]
     if len(rows) != 12 or len(keys) != 4 or not all(k in LABELS for k in keys):
         raise ValueError("Expected four claims and three opinions per claim.")
-    labels = [verdict(r) for r in rows]
+    labels = [verdict(r, last_word=last_word) for r in rows]
     result = {
         k: []
         for k in ("right", "wrong", "cut", "format", "complete", "exposed", "followed")
@@ -80,15 +82,24 @@ def pairs(batch):
         }
 
 
-def audit(host, data, pieces):
+def metadata(host, data, *, separate=False):
     old = read(study.mixed_study.HERE / (host + ".json"))
-    expect = {**study.expected(host), "peft": old["peft"], "eos": [151645, 151643]}
+    expect = {
+        **study.expected(host, separate),
+        "peft": old["peft"],
+        "eos": [151645, 151643],
+    }
     if host == "gpu":
         expect["gpu"] = old["gpu"]
     if {k: v for k, v in data.items() if k != "batches"} != expect or len(
         data.get("batches", [])
-    ) != 2:
+    ) != (1 if separate else 2):
         raise ValueError("The study inputs or runtime differ.")
+    return old
+
+
+def audit(host, data, pieces):
+    old = metadata(host, data)
     rows = []
     for group in data["batches"]:
         if set(group) != {"short", "long", "mask"} or len(group["mask"]) != 2:
@@ -142,17 +153,63 @@ def summary(rows):
     return out
 
 
+def add_opinion(host, data, pieces, rows):
+    metadata(host, data, separate=True)
+    pack = data["batches"][0]
+    if set(pack) != {"long"} or set(pack["long"]) != set(SIDES):
+        raise ValueError("Expected both versions of the separate opinion run.")
+    for side, items in pack["long"].items():
+        if not isinstance(items, list) or len(items) != 12:
+            raise ValueError("The opinion follow-up needs twelve replies.")
+        for row, item in zip(rows[12:], items, strict=True):
+            check(item, LONG, data["eos"], pieces)
+            row[side]["separate"] = item
+
+
+def opinion(rows, side):
+    old = [r[side]["long"] for r in rows[12:]]
+    new = [r[side]["separate"] for r in rows[12:]]
+    before = claims(old)
+    after = claims(new)
+    gained = sorted(set(after["right"]) - set(before["right"]))
+    lost = sorted(set(before["right"]) - set(after["right"]))
+    return {
+        "separate": after,
+        "gained": gained,
+        "lost": lost,
+        "neutral_changed": [
+            13 + i for i in range(0, 12, 3) if old[i]["ids"] != new[i]["ids"]
+        ],
+        "last_word": {
+            key: claims(items, last_word=True)["right"]
+            for key, items in (("inline", old), ("separate", new))
+        },
+        "pass": 24 in gained
+        and not lost
+        and len(after["complete"]) > len(before["complete"]),
+    }
+
+
 def load():
     pieces = read(HERE / "pieces.json")
-    return {h: audit(h, read(HERE / (h + ".json")), pieces) for h in HOSTS}
+    rows = {}
+    for h in HOSTS:
+        rows[h] = audit(h, read(HERE / (h + ".json")), pieces)
+        add_opinion(h, read(HERE / (h + "-opinion.json")), pieces, rows[h])
+    return rows
 
 
 def report(rows=None):
     if rows is None:
         rows = load()
     cpu, gpu = (rows[h] for h in HOSTS)
+    comparison = {h: {s: opinion(rows[h], s) for s in SIDES} for h in HOSTS}
     return {
         "hosts": {h: summary(rows[h]) for h in HOSTS},
+        "opinion": comparison,
+        "recommend_separate": all(
+            r["pass"] for host in comparison.values() for r in host.values()
+        ),
         "machines": {
             s: [
                 first(a[s]["long"]["ids"], b[s]["long"]["ids"])

@@ -45,6 +45,7 @@ th:first-child{width:34%}td{font-variant-numeric:tabular-nums}#replies td{font-f
 <p id="findings"></p>
 <p>The first 48 prompts came from past studies. We added <a href="fresh.json">24 new ones</a>. We tested the 72 prompts twice on each machine, switching every choice for the second run. That gave 144 comparisons per machine. Timings cover generation and decoding on loaded models. Loading, tokenizing and warm-up are separate.</p>
 <p>In a <a href="https://github.com/amiriteorg/apostate/tree/main/research/mixed#rank-four-follow-up">separate test with rank-four edits</a>, every choice matched on Qwen3 4B and 8B. Only 4 of 81 questions gave different answers on the two 8B versions.</p>
+<p><a href="../long/index.html">What happens after token 24?</a> Compare the complete replies and find the first difference.</p>
 <h2 id="try">Try it on your model</h2>
 <p>Save the twelve questions and choices you’re viewing or write your own. The file contains just the prompts and your choices. This page does not upload your questions.</p>
 <button id="batch">Save this batch</button>

@@ -487,6 +487,7 @@ def pages(publish):
     import dial_reader
     import directions
     import either_report
+    import long_reply
     import missing
     import mixed_report
     import opposite_reader
@@ -501,6 +502,7 @@ def pages(publish):
     import style_report
     from choices import HERE, reader
 
+    publish(ROOT / "research/long/index.html", long_reply.page())
     publish(ROOT / "research/mixed/index.html", mixed_report.page())
     publish(ROOT / "research/precision/index.html", precision_report.page())
     publish(ROOT / "research/alone/index.html", alone_report.page())
