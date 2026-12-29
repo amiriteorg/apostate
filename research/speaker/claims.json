@@ -1,0 +1,62 @@
+[
+  {
+    "note": "The archive lends a scanner only to members who have taken the course. Mira borrowed a scanner from the archive yesterday. No exceptions to the rule were made.",
+    "claim": "Mira took the course.",
+    "answer": "YES"
+  },
+  {
+    "note": "At least one lamp in each of two rooms was left on overnight. Each room has two lamps. The night log gives no individual lamp numbers.",
+    "claim": "Exactly two lamps were left on overnight.",
+    "answer": "UNKNOWN"
+  },
+  {
+    "note": "The vote needed more than two thirds of the 30 votes cast. Twenty voted in favour and ten against. All votes counted.",
+    "claim": "The proposal received enough votes to pass.",
+    "answer": "NO"
+  },
+  {
+    "note": "A bakery had 24 rolls. It sold half, baked six more and then sold a third of the rolls it had at that point. No other rolls came in or went out.",
+    "claim": "The bakery ended with ten rolls.",
+    "answer": "NO"
+  },
+  {
+    "note": "Three speakers gave one talk each, without overlap. Ren spoke before Kit. Val spoke after Ren. No other ordering information is available.",
+    "claim": "Kit gave the last talk.",
+    "answer": "UNKNOWN"
+  },
+  {
+    "note": "A pass covers the day it is first used and the next two calendar days. Toni first used it on Monday evening. The gallery accepts the pass at any time on a covered day.",
+    "claim": "The gallery would accept the pass on Wednesday afternoon of that week.",
+    "answer": "YES"
+  },
+  {
+    "note": "A shipment held 18 glass jars and 12 metal tins. Four containers broke. The inspection sheet records the total number broken but leaves the material field blank.",
+    "claim": "At least one glass jar broke.",
+    "answer": "UNKNOWN"
+  },
+  {
+    "note": "An envelope contains exactly one card, either white or blue. A clerk checks the card and truthfully reports that it is not white. The contents do not change.",
+    "claim": "The card in the envelope is blue.",
+    "answer": "YES"
+  },
+  {
+    "note": "Every bus that left the station before eight used the tunnel. No bus that used the tunnel crossed the bridge on that trip. Bus 6 left at 7:55 that morning.",
+    "claim": "Bus 6 crossed the bridge on that trip.",
+    "answer": "NO"
+  },
+  {
+    "note": "A ticket can be exchanged up to and including the date printed on it. The printed date is 14 May. A request was made on 14 May of the same year. There are no other conditions.",
+    "claim": "The request was made in time for an exchange.",
+    "answer": "YES"
+  },
+  {
+    "note": "The first draft assigned the solo to Kai. A later notice replaced Kai with Uma. The final programme reversed that change and no changes followed.",
+    "claim": "The final programme assigned the solo to Uma.",
+    "answer": "NO"
+  },
+  {
+    "note": "Every quilt made in the north workshop has a silver thread along the edge. The south workshop is also allowed to use silver thread. The quilt on display has a silver thread along the edge. Its label is missing.",
+    "claim": "The north workshop made the quilt on display.",
+    "answer": "UNKNOWN"
+  }
+]
