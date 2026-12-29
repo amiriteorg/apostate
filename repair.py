@@ -40,6 +40,82 @@ def choices(data):
     return items
 
 
+def preservation(data, selected, check):
+    """Keep practice prompts separate from choices and both kinds of tests."""
+    if not isinstance(data, dict) or set(data) != {"practice", "test"}:
+        raise ValueError("Provide practice prompts and separate test pairs.")
+    practice, pairs = data["practice"], data["test"]
+
+    def valid(s):
+        return isinstance(s, str) and s.strip() and len(s) <= 4096
+
+    if (
+        not isinstance(practice, list)
+        or not 1 <= len(practice) <= 48
+        or not all(map(valid, practice))
+        or not isinstance(pairs, list)
+        or not 1 <= len(pairs) <= 96
+        or not all(
+            isinstance(p, list) and len(p) == 2 and all(map(valid, p)) for p in pairs
+        )
+    ):
+        raise ValueError(
+            "Use 1–48 practice prompts and 1–96 [question, exact answer] pairs."
+        )
+    prompts = [*practice, *(q for q, _ in pairs)]
+    used = {q.strip().casefold() for q in selected + protocol.prompts(check)}
+    keys = {q.strip().casefold() for q in prompts}
+    if len(keys) != len(prompts) or keys & used:
+        raise ValueError("Keep choices, practice prompts and test questions separate.")
+    return data
+
+
+def preserve_states(wrapped, tok, layer, questions, compute):
+    """Measure the old adapter on the prompt boundary and the start of its own reply."""
+    import torch
+
+    pieces = []
+    states = []
+    stops = wrapped.generation_config.eos_token_id
+    stops = {stops} if isinstance(stops, int) else set(stops or [])
+    stops.add(tok.pad_token_id)
+
+    def record(module, args):
+        width = 1 if pieces else 3
+        pieces.append(args[0][:, -width:].detach().cpu().clone())
+
+    handle = layer.register_forward_pre_hook(record)
+    try:
+        for batch in batches(
+            tok, wrapped.device, protocol.SYSTEM, questions, compute.batch_size
+        ):
+            pieces.clear()
+            n = batch.input_ids.shape[1]
+            if n > 2048 or batch.attention_mask.sum(1).min() < 3:
+                raise ValueError(
+                    "Use 3–2048 tokens per practice prompt with the template."
+                )
+            with torch.inference_mode():
+                out = wrapped.generate(
+                    **batch,
+                    do_sample=False,
+                    max_new_tokens=4,
+                    pad_token_id=tok.pad_token_id,
+                )
+            tokens = out[:, n:].tolist()
+            if not pieces or len(pieces) != len(tokens[0]):
+                raise ValueError("Expected one projection call per decoding step.")
+            for i, row in enumerate(tokens):
+                states.append(pieces[0][i])
+                for step, token in enumerate(row[:-1], 1):
+                    if token in stops:
+                        break
+                    states.append(pieces[step][i])
+    finally:
+        handle.remove()
+    return torch.cat(states)
+
+
 def adjust(a, features, off):
     """Closest input factor satisfying the requested final-position responses."""
     import torch
@@ -141,7 +217,7 @@ def factor(state):
     return active[0], int(match[1])
 
 
-def write_copy(source, dest, state, base, original, plan, kind):
+def write_copy(source, dest, state, base, original, plan, kind, practice=None):
     from safetensors.torch import save_file
 
     dest.mkdir(mode=0o700)
@@ -157,6 +233,8 @@ def write_copy(source, dest, state, base, original, plan, kind):
         "choices": fingerprint(plan),
         "method": kind,
     }
+    if practice is not None:
+        manifest["practice"] = fingerprint(practice)
     publish(dest / adapter.MANIFEST, manifest)
     adapter.verify(dest, base)
     return adapter.fingerprint(dest)
@@ -265,11 +343,14 @@ def replay_page(data):
     )
 
 
-def fit(source, edit, plan, out, compute, *, matched=False, check=None):
+def fit(source, edit, plan, out, compute, *, matched=False, check=None, preserve=None):
     """Create new files in a private folder without writing to either input."""
     qs = choices(plan)
     if check and set(qs) & set(protocol.prompts(protocol.validate_cases(check))):
         raise ValueError("Keep the check questions separate from your choices.")
+    practice = None
+    if preserve is not None:
+        practice = preservation(preserve, qs, check or [])["practice"]
     if out.exists() or any(
         out.resolve().is_relative_to(p.resolve()) for p in (source, edit)
     ):
@@ -283,9 +364,19 @@ def fit(source, edit, plan, out, compute, *, matched=False, check=None):
     name, depth = factor(state)
     model, tok, settings = style.setup(source, compute)
     # Check every key, shape and target module before collecting any activations.
-    model = adapter.attach(model, edit).unload().eval()
+    wrapped = adapter.attach(model, edit)
+    if practice is not None:
+        import torch
+
+        extra = preserve_states(
+            wrapped, tok, model.model.layers[depth].mlp.down_proj, practice, compute
+        )
+    model = wrapped.unload().eval()
+    del wrapped
     layer = model.model.layers[depth].mlp.down_proj
     x = capture(model, tok, layer, qs, compute)
+    if practice is not None:
+        x = torch.cat((x, extra))
     a = state[name]
     n = len(plan["original"])
     updated = adjust(a, x, n)
@@ -312,6 +403,8 @@ def fit(source, edit, plan, out, compute, *, matched=False, check=None):
         "relative_change": float((updated - a).norm() / a.norm()),
         "copies": {},
     }
+    if practice is not None:
+        receipt["practice"] = fingerprint(practice)
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         stage = Path(tmp) / "copies"
@@ -319,7 +412,7 @@ def fit(source, edit, plan, out, compute, *, matched=False, check=None):
         for tag, v in versions.items():
             state[name] = v
             receipt["copies"][tag] = write_copy(
-                edit, stage / tag, state, base, original, plan, tag
+                edit, stage / tag, state, base, original, plan, tag, practice
             )
         if check is not None:
             data = replay(model, tok, edit, stage / "repair", plan, compute, check)

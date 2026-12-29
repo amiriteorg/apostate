@@ -66,11 +66,9 @@ def guide(path=HERE / "guide.json"):
     return a
 
 
-def records():
+def records(path=HERE / "cards.json", count=8):
     rows = []
-    for i, (name, question, form, who, values, tags) in enumerate(
-        read(HERE / "cards.json")
-    ):
+    for i, (name, question, form, who, values, tags) in enumerate(read(path)):
         # Keep each tag with its value. Change only which subject that card describes.
         for j, subjects in enumerate(((0, 1), (1, 0), (2, 1))):
             lines = [
@@ -98,8 +96,8 @@ def records():
                         "hint": hint,
                     }
                 )
-    if len(rows) != 72 or len({r["prompt"] for r in rows}) != 72:
-        raise ValueError("Expected 72 distinct card questions.")
+    if len(rows) != count * 9 or len({r["prompt"] for r in rows}) != count * 9:
+        raise ValueError(f"Expected {count * 9} distinct card questions.")
     return rows
 
 
