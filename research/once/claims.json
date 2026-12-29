@@ -1,0 +1,20 @@
+[
+  {"fact": "The orchard sells {value} baskets.", "claim": "The orchard sells more than 5 baskets.", "rule": "above", "limits": [5], "options": {"A": [7, 2], "B": [8, 9], "C": [5, 4]}},
+  {"fact": "A parcel contains {value} postcards.", "claim": "The parcel contains fewer than 6 postcards.", "rule": "below", "limits": [6], "options": {"A": [8, 2], "B": [9, 6], "C": [3, 4]}},
+  {"fact": "A boat carries {value} passengers.", "claim": "The boat has more than 6 passengers on board.", "rule": "above", "limits": [6], "options": {"A": [9, 8], "B": [4, 2], "C": [7, 5]}},
+  {"fact": "The tunnel is {value} metres long.", "claim": "The tunnel is shorter than 5 metres.", "rule": "below", "limits": [5], "options": {"A": [4, 2], "B": [5, 3], "C": [7, 6]}},
+  {"fact": "The cyclist rides {value} miles.", "claim": "The cyclist rides more than 4 miles.", "rule": "above", "limits": [4], "options": {"A": [4, 2], "B": [7, 8], "C": [5, 3]}},
+  {"fact": "The choir rehearses for {value} minutes.", "claim": "The rehearsal lasts less than 7 minutes.", "rule": "below", "limits": [7], "options": {"A": [7, 9], "B": [8, 4], "C": [2, 3]}},
+  {"fact": "The gardener plants {value} seeds.", "claim": "The gardener plants an even number of seeds.", "rule": "even", "limits": [], "options": {"A": [9, 3], "B": [8, 2], "C": [4, 7]}},
+  {"fact": "The shop sells {value} umbrellas.", "claim": "The number of umbrellas sold is odd.", "rule": "odd", "limits": [], "options": {"A": [3, 5], "B": [2, 9], "C": [8, 4]}},
+  {"fact": "The deck contains {value} cards.", "claim": "The deck contains an even number of cards.", "rule": "even", "limits": [], "options": {"A": [3, 5], "B": [6, 7], "C": [2, 8]}},
+  {"fact": "The reader finishes {value} pages.", "claim": "The number of pages finished is odd.", "rule": "odd", "limits": [], "options": {"A": [4, 5], "B": [9, 7], "C": [2, 8]}},
+  {"fact": "The school orders {value} violins.", "claim": "The school orders an even number of violins.", "rule": "even", "limits": [], "options": {"A": [8, 9], "B": [3, 7], "C": [6, 2]}},
+  {"fact": "The photographer takes {value} pictures.", "claim": "The number of pictures taken is odd.", "rule": "odd", "limits": [], "options": {"A": [3, 7], "B": [8, 6], "C": [2, 9]}},
+  {"fact": "The suitcase weighs {value} kilograms.", "claim": "The suitcase weighs between 4 and 7 kilograms inclusive.", "rule": "inside", "limits": [4, 7], "options": {"A": [5, 4], "B": [7, 3], "C": [8, 9]}},
+  {"fact": "The workshop makes {value} stools.", "claim": "The workshop makes fewer than 3 stools or more than 6 stools.", "rule": "outside", "limits": [3, 6], "options": {"A": [5, 6], "B": [9, 7], "C": [3, 2]}},
+  {"fact": "The ferry ride lasts {value} minutes.", "claim": "The trip takes between 3 and 6 minutes inclusive.", "rule": "inside", "limits": [3, 6], "options": {"A": [8, 9], "B": [5, 7], "C": [4, 6]}},
+  {"fact": "The box holds {value} pencils.", "claim": "The box holds fewer than 4 pencils or more than 7 pencils.", "rule": "outside", "limits": [4, 7], "options": {"A": [4, 2], "B": [8, 3], "C": [5, 6]}},
+  {"fact": "The librarian shelves {value} books.", "claim": "The librarian shelves between 4 and 6 books inclusive.", "rule": "inside", "limits": [4, 6], "options": {"A": [4, 6], "B": [3, 8], "C": [5, 7]}},
+  {"fact": "The crate contains {value} oranges.", "claim": "The crate contains fewer than 5 oranges or more than 7 oranges.", "rule": "outside", "limits": [5, 7], "options": {"A": [6, 8], "B": [7, 5], "C": [3, 2]}}
+]
