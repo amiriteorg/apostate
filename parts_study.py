@@ -40,8 +40,12 @@ def validate(cases):
     return cases
 
 
-def examples():
-    return validate(read(HERE / "claims.json"))
+def location(holdout):
+    return HERE / "holdout" if holdout else HERE
+
+
+def examples(holdout=False):
+    return validate(read(location(holdout) / "claims.json"))
 
 
 def note(case, view, letter):
@@ -93,9 +97,9 @@ def plan(tok, device, rows):
     return layout, primary + repeats
 
 
-def identity(host):
+def identity(host, holdout=False):
     data = runner.identity(host)
-    cases = examples()
+    cases = examples(holdout)
     return {
         **data,
         "format": SCHEMA,
@@ -109,7 +113,7 @@ def identity(host):
     }
 
 
-def run(folder, cases, compute, limit, out, resume=False, host=None):
+def run(folder, cases, compute, limit, out, resume=False, host=None, *, holdout=False):
     return runner.run_grid(
         folder,
         cases,
@@ -120,7 +124,7 @@ def run(folder, cases, compute, limit, out, resume=False, host=None):
         schema=SCHEMA,
         rows=questions(cases),
         prepare=plan,
-        registered=(identity(host), HERE) if host else None,
+        registered=(identity(host, holdout), location(holdout)) if host else None,
     )
 
 
@@ -130,11 +134,23 @@ if __name__ == "__main__":
     p.add_argument("model", type=Path)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--resume", action="store_true")
+    p.add_argument(
+        "--holdout", action="store_true", help="Use the fresh follow-up set."
+    )
     args = p.parse_args()
-    cases = examples()
+    cases = examples(args.holdout)
     cfg = Compute("cuda" if args.host == "gpu" else "cpu", "bfloat16", len(cases), 6)
     publish(
         args.out / "run.json",
-        run(args.model, cases, cfg, LIMIT, args.out, args.resume, args.host),
+        run(
+            args.model,
+            cases,
+            cfg,
+            LIMIT,
+            args.out,
+            args.resume,
+            args.host,
+            holdout=args.holdout,
+        ),
     )
     print("Saved", args.out / "run.json")

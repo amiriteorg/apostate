@@ -7,7 +7,7 @@ from pathlib import Path
 
 import parts_study as study
 import verdict_report as base
-from parts_study import ARMS, BLOCKS, HERE, HOSTS, VIEWS
+from parts_study import ARMS, BLOCKS, HOSTS, VIEWS
 from rerank import read
 
 KEYS = study.numeric.KEYS
@@ -32,12 +32,12 @@ def check_inputs(variants):
             raise ValueError("Pair does not match the two singles.")
 
 
-def audit(h, data, pieces):
+def audit(h, data, pieces, holdout=False):
     return base.audit_grid(
         data,
         pieces,
-        study.identity(h),
-        HERE,
+        study.identity(h, holdout),
+        study.location(holdout),
         ARMS,
         study.MIXED,
         check_inputs,
@@ -45,9 +45,10 @@ def audit(h, data, pieces):
     )
 
 
-def load():
-    pieces = read(HERE / "pieces.json")
-    return {h: audit(h, read(HERE / (h + ".json")), pieces) for h in HOSTS}
+def load(holdout=False):
+    here = study.location(holdout)
+    pieces = read(here / "pieces.json")
+    return {h: audit(h, read(here / (h + ".json")), pieces, holdout) for h in HOSTS}
 
 
 def label(reply):
@@ -89,12 +90,12 @@ def matrix(items):
     return counts
 
 
-def changes(items, method):
+def changes(items, method, baseline="pair"):
     events = {"gains": [], "losses": [], "flips": []}
     delta = {}
     for ident, item in items.items():
         labels = item["labels"]
-        old, new = labels["pair"], labels[method]
+        old, new = labels[baseline], labels[method]
         key = item["keys"]["pair"]
         claim = ident.split("-")[0]
         delta[claim] = delta.get(claim, 0) + (new == key) - (old == key)
@@ -165,8 +166,70 @@ def score(cases, rows):
     }
 
 
+def follow(ask, order="pair"):
+    """Request only the views needed for the decision. No key or reference labels."""
+    if order not in ("pair", "reverse"):
+        raise ValueError("Choose pair or reverse.")
+    answer = ask(order)
+    if answer != "UNKNOWN":
+        return answer
+    first, second = ("first", "second") if order == "pair" else ("second", "first")
+    value = ask(first)
+    if value in ("YES", "NO") and ask(second) == value:
+        return value
+    return answer
+
+
+def trace(labels, order):
+    asked = []
+
+    def ask(view):
+        asked.append(view)
+        return labels[view]
+
+    answer = follow(ask, order)
+    return answer, asked
+
+
+def replay(items, order, lengths=None):
+    """Simulate the extra calls on stored replies, in the order actually needed."""
+    rows = {}
+    calls = 0
+    tokens = 0
+    errors = []
+    for ident, item in items.items():
+        labels = item["labels"]
+        answer, asked = trace(labels, order)
+        calls += len(asked)
+        if lengths is not None:
+            tokens += sum(lengths[ident][v] for v in asked)
+        key = item["keys"]["pair"]
+        if answer != labels[order] and answer != key:
+            errors.append(ident)
+        rows[ident] = {**item, "labels": {**labels, "follow": answer}}
+    return {
+        "labels": {i: x["labels"]["follow"] for i, x in rows.items()},
+        "correct": sum(
+            x["labels"]["follow"] == x["keys"]["pair"] for x in rows.values()
+        ),
+        "calls": calls,
+        "tokens": None if lengths is None else tokens,
+        "new_errors": errors,
+        **changes(rows, "follow", order),
+    }
+
+
 def summary(cases, rows, data=None):
     s = score(cases, rows)
+    lengths = None
+    if data is not None:
+        groups = [(g, i) for g in data["groups"] for i in range(len(g[ARMS[0]]))]
+        lengths = {
+            f"{n}-{k}": {v: len(g[v + "-" + k][i]) for v in VIEWS}
+            for n, (g, i) in enumerate(groups, 1)
+            for k in "ABC"
+        }
+    s["follow"] = {v: replay(s["items"], v, lengths) for v in ("pair", "reverse")}
     if data is None:
         return {**s, "controls": "unverified"}
     misses = base.check_repeats(data, ARMS, blocks=BLOCKS)
@@ -199,23 +262,49 @@ def shared(hosts):
     }
 
 
-def report(records=None):
+def decision(hosts):
+    """A check on one checkpoint requires shared gains and no new wrong definite answers."""
+    cpu, gpu, small = (hosts[h] for h in HOSTS)
+
+    def clean(run):
+        return run["stable"] and all(
+            not v["new_errors"] and len(v["improved"]) > len(v["harmed"])
+            for v in run["follow"].values()
+        )
+
+    def gains(run):
+        return set.intersection(*(set(v["gains"]) for v in run["follow"].values()))
+
+    common = sorted(gains(cpu) & gains(gpu)) if cpu["stable"] and gpu["stable"] else []
+    return {
+        "shared_gains": common,
+        "4b": clean(cpu) and clean(gpu) and bool(common),
+        "small": clean(small) and bool(gains(small)),
+    }
+
+
+def report(records=None, holdout=False):
     if records is None:
-        records = load()
+        records = load(holdout)
     hosts = {
-        h: summary(study.examples(), base.pairs(records[h], ARMS), records[h])
+        h: summary(study.examples(holdout), base.pairs(records[h], ARMS), records[h])
         for h in HOSTS
     }
-    return {"hosts": hosts, "shared": shared(hosts)}
+    return {
+        "hosts": hosts,
+        "shared": shared(hosts),
+        "decision": decision(hosts) if holdout else None,
+    }
 
 
-def examples():
+def examples(holdout=False):
     """Each external prompt has an ID in acquisition order and one expected answer."""
-    cases = study.examples()
+    cases = study.examples(holdout)
+    prefix = "parts-test" if holdout else "parts"
     for arm in ARMS:
         view, letter = arm.split("-")
         for i, c in enumerate(cases, 1):
-            ident = f"parts-{i:02d}"
+            ident = f"{prefix}-{i:02d}"
             yield {
                 "id": f"{ident}-{arm.lower()}",
                 "case_id": ident,
@@ -229,8 +318,8 @@ def examples():
             }
 
 
-def imported(path):
-    return base.read_rows(path, list(examples()), len(study.examples()))
+def imported(path, holdout=False):
+    return base.read_rows(path, list(examples(holdout)), len(study.examples(holdout)))
 
 
 if __name__ == "__main__":
@@ -240,12 +329,23 @@ if __name__ == "__main__":
     source.add_argument(
         "--tokenizers", nargs=2, type=Path, metavar=("QWEN_4B", "QWEN_1_7B")
     )
+    p.add_argument(
+        "--holdout", action="store_true", help="Use the fresh follow-up set."
+    )
     args = p.parse_args()
     if args.replies:
-        result = summary(study.examples(), imported(args.replies))
+        result = summary(
+            study.examples(args.holdout), imported(args.replies, args.holdout)
+        )
     else:
-        data = load()
+        data = load(args.holdout)
         if args.tokenizers:
-            base.check_tokenizers(args.tokenizers, data, study)
-        result = report(data)
+            base.check_tokenizers(
+                args.tokenizers,
+                data,
+                study,
+                cases=study.examples(args.holdout),
+                here=study.location(args.holdout),
+            )
+        result = report(data, args.holdout)
     print(json.dumps(result, indent=2))

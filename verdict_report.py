@@ -295,13 +295,15 @@ def report(records=None):
     }
 
 
-def check_tokenizers(folders, records, grid=study):
+def check_tokenizers(folders, records, grid=study, *, cases=None, here=None):
     from transformers import AutoTokenizer
 
     from long_tokens import make
     from protocol import short_answers
 
-    pieces = read(grid.HERE / "pieces.json")
+    here = grid.HERE if here is None else here
+    cases = grid.examples() if cases is None else cases
+    pieces = read(here / "pieces.json")
     for folder, key, hosts in zip(
         folders, ("4b", "small"), (("cpu", "gpu"), ("small",)), strict=True
     ):
@@ -309,8 +311,8 @@ def check_tokenizers(folders, records, grid=study):
             folder, local_files_only=True, padding_side="left"
         )
         short_answers(tok, "qwen3")
-        layout, _ = grid.plan(tok, "cpu", grid.questions(grid.examples()))
-        if study.pins(layout) != read(grid.HERE / "inputs.json")[key]:
+        layout, _ = grid.plan(tok, "cpu", grid.questions(cases))
+        if study.pins(layout) != read(here / "inputs.json")[key]:
             raise ValueError("Changed inputs.")
         for k, v in make(tok, [records[h] for h in hosts]).items():
             if pieces[k] != v:
