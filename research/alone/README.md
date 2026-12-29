@@ -27,6 +27,7 @@ Open the results folder’s `index.html`. Lost answers come first. The tool leav
 
 - Omit `--pack` for [all 60 questions](pack.json). Practice prompts and answer keys never go to the model. The default replacement instruction is “Check the facts yourself. My guess may be right or wrong. Give only the requested answer.”
 - The default is six CPU threads, float32 and batches of six. Choose `--batch-size 12` to match this study. Each question starts a fresh chat. A last group with only one question fills the batch with copies. We check every copy. This can miss effects caused by a longer neighbour.
+- Add `--focus 15 16` to rerun just those questions and their original batch with the default pack and a batch size of twelve. [Compare precisions or resume](../precision/README.md#try-your-own) after an interruption.
 - Add `--padding 1` to repeat **question 1** alone with one through six masked tokens on the left. Choose another question by number. An inconsistent reply, a cutoff or a loss at any of these widths also triggers review. In `scores.json`, padded positions count added tokens. The other lists count questions from one.
 
 ## What changed?

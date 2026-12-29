@@ -8,3 +8,5 @@ scorers = [
 
 [scorer.Alone]
 pack = "research/alone/pack.json"
+# Optional. Keep full batches but score only these questions and ask only these singly.
+# focus = [15, 16, 31, 32, 40, 42, 55, 56]

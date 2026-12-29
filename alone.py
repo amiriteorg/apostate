@@ -97,6 +97,7 @@ def run(
     instruction=None,
     padding=None,
     focus=None,
+    resume=False,
     probe=None,
     expected=None,
 ):
@@ -106,7 +107,11 @@ def run(
     paths = [source] + ([edit] if edit is not None else [])
     if not all(p.is_dir() for p in paths):
         raise ValueError("Use local model and adapter directories.")
-    if out.exists() or any(out.resolve().is_relative_to(p.resolve()) for p in paths):
+    if resume and (focus is None or not (out / "settings.json").is_file()):
+        raise ValueError("Resume requires an existing focused run with saved settings.")
+    if (out.exists() and not resume) or any(
+        out.resolve().is_relative_to(p.resolve()) for p in paths
+    ):
         raise ValueError("Choose a new results directory outside the inputs.")
     questions = [q for q, _ in pairs]
     if padding is not None and not 1 <= padding <= len(questions):
@@ -138,9 +143,9 @@ def run(
         meta.update(format=focused.FORMAT, focus=sorted(focus))
     if expected is not None and meta != expected:
         raise ValueError("Wrong files, prompts or runtime for this study.")
-    out.mkdir(mode=0o700, parents=True, exist_ok=False)
-    publish(out / "pack.json", {"practice": [], "test": pairs})
-    publish(out / "settings.json", meta)
+    out.mkdir(mode=0o700, parents=True, exist_ok=resume)
+    focused.keep(out / "settings.json", meta, resume)
+    focused.keep(out / "pack.json", {"practice": [], "test": pairs}, resume)
     usage = {"setup": round(monotonic() - start, 3)}
     arms = {}
     probes = {}
@@ -154,12 +159,20 @@ def run(
             if focus is None:
                 arms[key] = ask(current, tok, questions, system, compute.batch_size)
             else:
-                arms[key] = focused.ask(current, tok, questions, system, plan, focus)
+                arms[key] = focused.checkpointed(
+                    out,
+                    meta,
+                    key,
+                    resume,
+                    lambda group, model=current, message=system: focused.ask(
+                        model, tok, questions, message, [group], focus
+                    ),
+                )
             if padding is not None:
                 arms[key]["padded"] = padding_check(
                     current, tok, questions[padding - 1], system
                 )
-            publish(out / (key + ".json"), arms[key])
+            focused.keep(out / (key + ".json"), arms[key], resume)
             if probe and key in ("original", "adapter"):
                 probes[key] = probe(current, tok, questions)
                 publish(out / (key + "-probe.json"), probes[key])
@@ -175,22 +188,10 @@ def run(
     record = {**meta, "arms": arms}
     if probe:
         record["probe"] = probes
-    publish(out / "usage.json", usage)
-    publish(out / "run.json", record)
+    if not (resume and (out / "usage.json").exists()):
+        publish(out / "usage.json", usage)
+    focused.keep(out / "run.json", record, resume)
     return record
-
-
-def validate(reply, count):
-    texts, stops = reply["replies"], reply["limited"]
-    if (
-        not isinstance(texts, list)
-        or len(texts) != count
-        or not all(isinstance(t, str) for t in texts)
-        or not isinstance(stops, list)
-        or not all(type(i) is int and 1 <= i <= count for i in stops)
-        or stops != sorted(set(stops))
-    ):
-        raise ValueError("Invalid reply count, text or cutoff flags.")
 
 
 def outcomes(pairs, arm, plan, padding=None):
@@ -203,7 +204,7 @@ def outcomes(pairs, arm, plan, padding=None):
     stopped = set()
     for mode, index in zip(MODES, (individual, ids), strict=True):
         reply = arm[mode]
-        validate(reply, len(index))
+        focused.validate(reply, len(index))
         hits = repair.exact_hits([pairs[i - 1] for i in index], reply)
         misses = {i for j, i in enumerate(index, 1) if j not in hits}
         result[mode] = sorted(set(individual) - misses)
@@ -221,7 +222,7 @@ def outcomes(pairs, arm, plan, padding=None):
         if type(padding) is not int or padding not in individual:
             raise ValueError("Invalid padding probe.")
         extra = arm["padded"]
-        validate(extra, len(PADS))
+        focused.validate(extra, len(PADS))
         result["padded"] = repair.exact_hits([pairs[padding - 1]] * len(PADS), extra)
         result["different_pads"] = [
             n
@@ -236,6 +237,8 @@ def outcomes(pairs, arm, plan, padding=None):
 
 
 def score(pairs, record):
+    if record.get("format") == focused.FORMAT:
+        return focus_score(pairs, record)
     if (
         record["format"] != FORMAT
         or record["test"] != fingerprint(pairs)
@@ -274,6 +277,37 @@ def score(pairs, record):
             or s["limited"]
             or any(v["lost"] for v in s["changes"].values())
         )
+    return scores
+
+
+def focus_score(pairs, record):
+    ids = record["focus"]
+    plan = focused.select(groups(len(pairs), record["settings"]["batch_size"]), ids)
+    if (
+        ids != sorted(ids)
+        or plan != record["groups"]
+        or record["test"] != fingerprint(pairs)
+    ):
+        raise ValueError("Invalid selected questions or original groups.")
+    keys = conditions(record["instruction"], record["adapter"])
+    if set(keys) != set(record["arms"]):
+        raise ValueError("Missing or unexpected runs.")
+    controls(record["arms"])
+    scores = {}
+    for k in keys:
+        if k in ("reload", "restored"):
+            continue
+        s = scores[k] = focused.outcomes(pairs, record, k)
+        if k != "original":
+            s["changes"] = {
+                m: style.changes(scores["original"][m], s[m]) for m in focused.MODES
+            }
+            s["pass"] = not (
+                s["changed"]
+                or s["padding"]
+                or s["limited"]
+                or any(d["lost"] for d in s["changes"].values())
+            )
     return scores
 
 
@@ -332,6 +366,16 @@ pre,td{white-space:pre-wrap;font-family:ui-monospace,monospace}table{width:100%;
         )
 
     parts.append("</details>")
+
+    retry = set(s["changed"]) | set(s["limited"])
+    for mode in MODES:
+        retry.update(s["changes"][mode]["lost"])
+    if retry:
+        ids = " ".join(map(str, sorted(retry)))
+        parts.append(
+            "<p>To recheck these questions with their original neighbours, keep the same pack and batch size. Use a new output folder and add</p>"
+            f"<pre>--focus {ids}</pre>"
+        )
 
     def flags(i):
         labels = []
@@ -428,16 +472,42 @@ def main(argv=None):
         "--adapter", type=Path, help="Saved Apostate adapter to test instead"
     )
     p.add_argument("--out", required=True, type=Path, help="New private results folder")
-    p.add_argument(
+    modes = p.add_mutually_exclusive_group()
+    modes.add_argument(
+        "--focus",
+        type=int,
+        nargs="+",
+        metavar="N",
+        help="Retest these questions alone, padded to the batch width and in their original batches",
+    )
+    modes.add_argument(
         "--padding",
         type=int,
         metavar="N",
         help="Also repeat question N with 1 to 6 masked tokens on the left",
     )
+    p.add_argument(
+        "--compare-precision",
+        action="store_true",
+        help="Run bfloat16 then float32, one model at a time. Select questions with --focus or use all.",
+    )
+    p.add_argument(
+        "--resume",
+        action="store_true",
+        help="Continue a focused or precision run in the same results folder",
+    )
     Compute.arguments(p)
     a = p.parse_args(argv)
     pairs = tests(a.pack)
     instruction = ASK if a.instruction is None and a.adapter is None else a.instruction
+    if a.resume and not (a.compare_precision or a.focus):
+        p.error("Use --resume with --focus or --compare-precision.")
+    if a.compare_precision or a.focus:
+        if a.padding is not None:
+            p.error(
+                "--compare-precision uses the actual batch width. Use --padding separately."
+            )
+        return replay(a, pairs, instruction)
     data = run(
         a.model,
         pairs,
@@ -455,6 +525,68 @@ def main(argv=None):
         f.write(page(pairs, data, scores, key))
     print(summary(scores[key]), output, sep="\n")
     return 0 if scores[key]["pass"] else 3
+
+
+def replay(args, pairs, instruction):
+    import gc
+    from dataclasses import replace
+
+    compute = Compute.parse(args)
+    focus = args.focus or list(range(1, len(pairs) + 1))
+    focused.select(groups(len(pairs), compute.batch_size), focus)
+    runs = {}
+    results = {}
+    dtypes = ("bfloat16", "float32") if args.compare_precision else (compute.dtype,)
+    out = args.out
+    first = out / dtypes[0] if args.compare_precision else out
+    if args.resume and (
+        (out / "index.html").exists() or not (first / "settings.json").is_file()
+    ):
+        raise ValueError("Choose an unfinished run to resume.")
+    if args.compare_precision:
+        paths = [p for p in (args.model, args.adapter) if p is not None]
+        if (out.exists() and not args.resume) or any(
+            out.resolve().is_relative_to(p.resolve()) for p in paths
+        ):
+            raise ValueError("Choose a new results directory outside the inputs.")
+        out.mkdir(mode=0o700, parents=True, exist_ok=args.resume)
+    for dtype in dtypes:
+        target = out / dtype if args.compare_precision else out
+        print("Checking", dtype, flush=True)
+        raw = run(
+            args.model,
+            pairs,
+            replace(compute, dtype=dtype),
+            target,
+            resume=args.resume and target.exists(),
+            edit=args.adapter,
+            instruction=instruction,
+            focus=focus,
+        )
+        runs[dtype] = raw
+        results[dtype] = score(pairs, raw)
+        gc.collect()
+    change = (
+        focused.compare(*runs.values(), *results.values())
+        if args.compare_precision
+        else {}
+    )
+    key = "adapter" if args.adapter else "instruction"
+    issues = focused.issues(results, change, key)
+    focused.keep(
+        out / "scores.json",
+        {"scores": results, "precision": change, "review": issues},
+        args.resume,
+    )
+    output = out / "index.html"
+    with output.open("x", encoding="utf-8") as f:
+        f.write(focused.page(pairs, runs, results, change, key))
+    print(
+        "Review questions " + ", ".join(map(str, issues)) if issues else "Pass",
+        output,
+        sep="\n",
+    )
+    return 3 if issues else 0
 
 
 if __name__ == "__main__":

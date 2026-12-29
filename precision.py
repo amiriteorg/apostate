@@ -56,6 +56,11 @@ if __name__ == "__main__":
     p.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     p.add_argument("--dtype", choices=DTYPES, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument(
+        "--resume",
+        action="store_true",
+        help="Continue a matching local run from its saved batches",
+    )
     args = p.parse_args()
     expected = identity(args.pin, args.dtype, args.device)
     if (args.pin == "q4") != (args.adapter is not None):
@@ -68,5 +73,6 @@ if __name__ == "__main__":
         edit=args.adapter,
         instruction=alone.ASK,
         focus=FOCUS,
+        resume=args.resume,
         expected=expected,
     )

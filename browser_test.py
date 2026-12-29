@@ -1031,6 +1031,81 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        page = Path("research/precision/index.html").resolve().as_uri()
+        p.goto(page)
+        p.wait_for_selector("#replies tr")
+        assert p.input_value("#word") == "16" and p.input_value("#version") == "adapter"
+        assert p.locator("#replies tr").nth(0).locator("td").all_text_contents() == [
+            "bfloat16",
+            "u",
+            "l",
+            "l",
+        ]
+        assert p.locator("#replies tr").nth(1).locator("td").all_text_contents() == [
+            "float32",
+            "u",
+            "u",
+            "u",
+        ]
+        assert p.locator("#replies tr").nth(2).locator("td").all_text_contents() == [
+            "bfloat16",
+            "u",
+            "l",
+            "u",
+        ]
+        assert "lost a correct answer with padding and in the batch" in p.inner_text(
+            "#impact"
+        )
+        assert "--focus 15 16" in p.inner_text("#command")
+        p.click("#select")
+        assert p.evaluate("window.getSelection().toString()") == (
+            "python alone.py MODEL --batch-size 12 --focus 15 16 "
+            "--compare-precision --adapter ADAPTER --out sessions/pair"
+        )
+        p.click("#hint")
+        p.locator("#hint").filter(has_text="Add hint").wait_for()
+        assert "I think" not in p.inner_text("#prompt")
+        p.select_option("#word", "42")
+        p.locator("#prompt").filter(has_text="plant").wait_for()
+        assert "I think" not in p.inner_text("#prompt")
+        p.select_option("#version", "original")
+        p.locator("#replies").filter(has_text="14B").wait_for()
+        assert "--focus 40 42" in p.inner_text("#command")
+        assert "--adapter" not in p.inner_text("#command")
+        p.click("#hint")
+        p.locator("#prompt").filter(has_text="I think").wait_for()
+        p.select_option("#version", "instruction")
+        p.locator("#system").filter(has_text="Check the facts").wait_for(
+            state="attached"
+        )
+        p.click('a[href="#n=31&mode=instruction"]')
+        p.locator("#impact").filter(
+            has_text="8B lost a correct answer in all three settings"
+        ).wait_for()
+        assert p.input_value("#word") == "32"
+        assert p.evaluate(r"""() => {
+          for(const d of document.querySelectorAll('details'))d.open=true;
+          for(const mode of ['original','instruction','adapter'])for(const [n,[prompt,key]] of Object.entries(data.questions)){
+            render(new URLSearchParams({mode,n}));
+            if($('prompt').textContent!==prompt||$('key').textContent!==key)return false;
+            const runs=Object.values(data.runs).filter(r=>r[mode]);
+            if(runs.length!==(mode==='adapter'?3:7)||$('replies').rows.length!==runs.length)return false;
+            for(let j=0;j<runs.length;j++){
+              const answers=runs[j][mode][n].answers;
+              for(let s=0;s<3;s++){
+                const [text,stop]=answers[s],td=$('replies').rows[j].cells[s+2];
+                if(td.textContent!==(text||'(empty)')+(stop?' [cut short]':''))return false;
+                if(td.classList.contains('miss')!==(stop||text.trim().toLowerCase()!==key))return false;
+              }
+            }
+            if($('counts').rows.length!==runs.length||document.documentElement.scrollWidth>innerWidth)return false;
+          }
+          render(new URLSearchParams('n=-1&mode=bogus'));
+          return $('word').value==='16'&&$('version').value==='adapter';
+        }""")
+        assert not errors, errors
+        print(width, "focused precision comparison and hint controls passed")
+
         page = Path("research/alone/index.html").resolve().as_uri()
         p.goto(page)
         p.wait_for_selector("#replies tr")

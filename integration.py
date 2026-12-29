@@ -12,6 +12,7 @@ from heretic.evaluator import Evaluator
 from heretic.modifier import Modifier
 from heretic.plugin import Context, load_plugin
 
+import alone_study
 import authority
 import corrections
 import diagnose
@@ -20,6 +21,7 @@ import directions
 import either
 import history
 import opposite
+import precision_report
 import preserve
 import preserve_report
 import repair_reader
@@ -479,11 +481,8 @@ def check_preservation():
 check_preservation()
 
 
-def check_alone():
-    import alone_study
-
+def check_alone(runs):
     pairs = alone_study.pairs()
-    questions = [q for q, _ in pairs]
 
     class BothModes:
         def __init__(self, system, replies):
@@ -493,28 +492,33 @@ def check_alone():
         def get_responses_batched(self, prompts, skip_special_tokens):
             assert skip_special_tokens and all(p.system == self.system for p in prompts)
             if len(prompts) == 1:
-                return [
-                    self.replies["alone"]["replies"][questions.index(prompts[0].user)]
-                ]
-            assert [p.user for p in prompts] == questions
+                return [self.replies["alone"]["replies"][single.index(prompts[0].user)]]
+            assert [p.user for p in prompts] == batch
             return self.replies["batch"]["replies"]
 
     count = 0
     config = tomllib.loads((ROOT / "config.alone.toml").read_text())
-    for host in alone_study.HOSTS:
-        run = alone_study.read(alone_study.HERE / (host + ".json"))
+    for run in runs:
+        ids = run.get("focus", list(range(1, len(pairs) + 1)))
+        single = [pairs[i - 1][0] for i in ids]
+        batch = [pairs[i - 1][0] for group in run["groups"] for i in group]
+        if "focus" in run:
+            config["scorer"]["Alone"]["focus"] = ids
+        else:
+            config["scorer"]["Alone"].pop("focus", None)
         for k, arm in run["arms"].items():
             system = run["instruction" if k == "instruction" else "system"]
             config["scorer"]["Alone"]["system"] = system
             a, b = (arm[mode]["replies"] for mode in ("alone", "batch"))
             passed = sum(
-                x == y and x.strip().casefold() == answer.strip().casefold()
-                for (_, answer), x, y in zip(pairs, a, b, strict=True)
+                x == b[batch.index(question)]
+                and x.strip().casefold() == pairs[i - 1][1].strip().casefold()
+                for i, question, x in zip(ids, single, a, strict=True)
             )
             check(
                 Settings(model="replay", **config),
                 BothModes(system, arm),
-                passed / len(pairs),
+                passed / len(ids),
             )
             count += len(a) + len(b)
     print(
@@ -522,4 +526,7 @@ def check_alone():
     )
 
 
-check_alone()
+check_alone(
+    alone_study.read(alone_study.HERE / (host + ".json")) for host in alone_study.HOSTS
+)
+check_alone(precision_report.load().values())

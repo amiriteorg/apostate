@@ -38,6 +38,7 @@ li{margin-bottom:.7em;white-space:pre-wrap}pre{white-space:pre-wrap}summary{curs
 <details><summary>Check the same question alone and in a batch</summary>
 <p>Use your own system instruction or replace the instruction option with <code>--adapter ADAPTER</code> for a saved Apostate edit. The command checks every question both ways. For a single test it makes copies to fill a batch.</p>
 <pre>python alone.py MODEL --pack preserve.json --instruction "Give just the value." --out sessions/both</pre>
+<p>Add <code>--focus 1</code> to retest the first question with its original neighbours. Add <code>--compare-precision</code> to <a href="../precision/index.html">check bfloat16 and float32</a>. Use a fresh output folder, or add <code>--resume</code> to continue an interrupted focused run.</p>
 <p>Exit 3 means the check found something to review. Open <code>sessions/both/index.html</code>. Add <code>--padding 1</code> to <a href="../alone/index.html">check the first question with different amounts of padding</a>.</p></details>
 <details><summary>Test a change to an adapter</summary>
 <p>Add at least one separate practice question above before saving. Save your <a href="../dial/index.html#n=5&amp;level=100&amp;host=cpu&amp;pick=1">reply choices</a> separately. Use your local Qwen3 model and matching rank-one preference adapter.</p>

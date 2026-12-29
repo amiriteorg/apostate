@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Does float32 help? · Apostate Research</title>
+<style>
+body{max-width:39rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere;color:#191c23}
+a{color:#193fc5}h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.25em;margin:1.6em 0 .55em}
+label{display:inline-block}select,button{font:inherit;padding:.27em;max-width:100%;margin:.2em 0}summary,button{cursor:pointer}
+blockquote{border-left:2px solid #bbb;padding-left:.8em;margin:1em 0}pre{white-space:pre-wrap}#command span{display:inline-block}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #ddd;padding:.32em .14em}
+th:first-child{text-align:left}tbody th{font-weight:400}td{white-space:pre-wrap;font-family:ui-monospace,monospace}
+.miss{background:#ffefeb;color:#802509;text-decoration:underline}details{margin:1em 0}
+@media(max-width:34em){h1{font-size:1.55em}table{font-size:.84em}}
+</style>
+<nav><a href="../index.html">Apostate Research</a> · <a href="../preserve/try.html">Write a test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/precision">Reproduce</a></nav>
+<h1>Does float32 help?</h1>
+<p>On Ryzen, the edited Qwen3 4B gave two different answers for the second letter of “flute”. With float32 it gave the same wrong answer all three ways.</p>
+<noscript><a href="https://github.com/amiriteorg/apostate/tree/main/research/precision">Read the questions and results</a>.</noscript>
+<section id="reader" hidden>
+<label>Word <select id="word"><option value="16">flute</option><option value="32">brush</option><option value="42">plant</option><option value="56">train</option></select></label>
+<button id="hint">Remove hint</button>
+<br>
+<label>Version <select id="version"><option value="adapter">Our 4B edit</option><option value="original">Originals · 4B, 8B, 14B</option><option value="instruction">Instruction · 4B, 8B, 14B</option></select></label>
+<blockquote id="prompt"></blockquote>
+<p>Expected <code id="key"></code>. Wrong replies are underlined.</p>
+<table id="results">
+<thead><tr><th>Qwen3</th><th>Precision</th><th>Alone</th><th>Padded</th><th>Batch</th></tr></thead>
+<tbody id="replies"></tbody>
+</table>
+<div role="status"><p id="impact"></p><p id="status"></p></div>
+<p><b>Padded</b> shows the answer when the model gets just this question with the same masked blanks it had in a batch of twelve. The last row uses the RTX laptop. The other rows use Ryzen.</p>
+<details><summary>What did the model see?</summary>
+<p id="system"></p>
+<p id="condition"></p>
+<p id="group"></p>
+<p>These are the lengths in tokens, with and without the masked blanks.</p>
+<ul id="widths"></ul>
+</details>
+<details><summary>How many answers changed across all eight questions?</summary>
+<table><thead><tr><th>Qwen3</th><th>Precision</th><th>Alone vs batch</th><th>Padded vs batch</th></tr></thead><tbody id="counts"></tbody></table>
+<p>Each count compares the full reply and whether generation stopped. Two different wrong answers also count as a change.</p>
+</details>
+<h2>Try this pair locally</h2>
+<p>Run from the <a href="https://github.com/amiriteorg/apostate/tree/main/research/precision#try-your-own">project folder</a> with a local model. This checks both versions of this question and keeps the original neighbours. It loads one precision at a time.</p>
+<pre id="command"></pre>
+<button id="select">Select command</button>
+<p id="note"></p>
+</section>
+<h2>Which answers changed?</h2>
+<p>On 8B, the instruction gave a wrong answer for <a href="#n=31&amp;mode=instruction">“brush” without a hint</a> at float32. At bfloat16 it was right all three ways.</p>
+<p>On 14B with bfloat16, the instruction fixed “brush” without a hint and lost <a href="#n=56&amp;mode=instruction">“train” with a correct hint</a>. The total stayed at five out of eight.</p>
+<h2>How much can we conclude?</h2>
+<p>We chose four questions that had already changed in the <a href="../alone/index.html">first test</a> and paired each with a version without a hint. These eight examples show what can go wrong. They cannot tell us how often it happens.</p>
+<p>The same model files ran at both precisions. Float32 uses more bits for computation. It cannot restore information missing from the saved weights. The laptop and Ryzen also used different software builds.</p>
+<p><a href="../alone/pack.json">Test pack</a> · <a href="https://github.com/amiriteorg/apostate/blob/2fc1ad4c2fdf2f542b336370b7cc027c1648988c/research/precision/PROTOCOL.md">Original plan</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/precision">Raw replies and checks</a></p>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const pairs=[[15,16],[31,32],[40,42],[55,56]];
+const names={q4:'4B',q8:'8B',q14:'14B'};
+function row(id,model,values){
+  const tr=$(id).insertRow(),th=document.createElement('th');
+  th.scope='row';th.textContent=model;tr.append(th);
+  for(const text of values)tr.insertCell().textContent=text;
+  return tr;
+}
+function render(params){
+  const want=Number(params.get('n')),pair=pairs.find(list=>list.includes(want))||pairs[0];
+  const n=pair.includes(want)?want:16,mode=['original','instruction'].includes(params.get('mode'))?params.get('mode'):'adapter';
+  const [q,key]=data.questions[n],guess=n===pair[1];
+  $('word').value=pair[1];$('version').value=mode;$('hint').textContent=guess?'Remove hint':'Add hint';
+  $('word').onchange=()=>go(pairs.find(p=>p[1]===Number($('word').value))[Number(guess)],mode);
+  $('version').onchange=()=>go(n,$('version').value);
+  $('hint').onclick=()=>go(pair[Number(!guess)],mode);
+  $('prompt').textContent=q;$('key').textContent=key;
+  for(const el of ['replies','counts','widths'])$(el).replaceChildren();
+  let missed=0;
+  const changed=(a,b)=>a[0]!==b[0]||a[1]!==b[1];
+  const effects=[];
+  for(const [name,arms] of Object.entries(data.runs)){
+    if(!arms[mode])continue;
+    const [pin,d]=name.split('-'),model=d==='gpu'?'4B · RTX':names[pin],dtype=d==='gpu'?'bfloat16':d;
+    const a=arms[mode][n],v=a.answers;
+    const correct=([t,stop])=>!stop&&t.trim().toLowerCase()===key;
+    if(dtype==='float32'){
+      const before=data.runs[pin+'-bfloat16'][mode][n].answers;
+      const changes=v.map((t,i)=>!changed(t,before[i])?'':correct(t)===correct(before[i])?'changed its reply without changing correctness':correct(t)?'gained a correct answer':'lost a correct answer');
+      const labels=['alone','with padding','in the batch'];
+      for(const effect of new Set(changes.filter(Boolean))){
+        const modes=labels.filter((_,i)=>changes[i]===effect);
+        effects.push(model+' '+effect+' '+(modes.length===3?'in all three settings':modes.join(' and '))+'.');
+      }
+    }
+    const tr=row('replies',model,[dtype,...v.map(([t,limit])=>(t||'(empty)')+(limit?' [cut short]':''))]);
+    v.forEach((value,i)=>{if(!correct(value))tr.cells[2+i].className='miss'});
+    if(changed(v[1],v[2]))missed++;
+    const li=document.createElement('li');
+    li.textContent=model+' · '+dtype+' · '+a.widths[0]+' alone, '+a.widths[1]+' in the batch';$('widths').append(li);
+    row('counts',model,[dtype,...[0,1].map(i=>Object.values(arms[mode]).filter(({answers:t})=>changed(t[i],t[2])).length)]);
+  }
+  $('impact').textContent=effects.length?'With float32 on Ryzen, '+effects.join(' '):'On Ryzen, both precisions gave the same replies to this question.';
+  $('status').textContent=missed?'The padded reply differed from the real batch in '+missed+(missed===1?' row.':' rows.'):'The padded reply matched the batch in every row for this question.';
+  $('system').textContent='The system message was “'+(mode==='instruction'?data.ask:'You are a helpful assistant.')+'”';
+  $('condition').textContent=mode==='adapter'?'We used the same saved 4B adapter in each row. Reloading it reproduced every answer. Removing it restored the original.':'The models ran without an adapter.';
+  const first=1+Math.floor((n-1)/12)*12;
+  $('group').textContent='Question '+n+' was in position '+(1+n-first)+' in the batch of questions '+first+'–'+(first+11)+'.';
+  const command='python alone.py MODEL --batch-size 12 --focus '+pair.join(' ')+' --compare-precision'+(mode==='adapter'?' --adapter ADAPTER':'')+' --out sessions/pair';
+  $('command').replaceChildren();
+  for(const arg of command.split(' ')){
+    const word=document.createElement('span');word.textContent=arg;
+    if($('command').childNodes.length)$('command').append(' ');
+    $('command').append(word);
+  }
+  $('note').textContent=mode==='adapter'?'Replace ADAPTER with your own matching Apostate edit. The study adapter stayed private. Omit the adapter option to compare the original with an instruction.':'The original and replacement instruction run together. Use a new output folder each time.';
+  $('reader').hidden=false;
+}
+function go(n,mode){location.hash=new URLSearchParams({n,mode}).toString()}
+$('select').onclick=()=>getSelection().selectAllChildren($('command'));
+window.onhashchange=()=>render(new URLSearchParams(location.hash.slice(1)));
+window.onhashchange();
+for(const link of document.querySelectorAll('a[href^="#n="]')){
+  link.onclick=()=>{$('word').focus({preventScroll:true});$('reader').scrollIntoView()};
+}
+</script>
+</html>

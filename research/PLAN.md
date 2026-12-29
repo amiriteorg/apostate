@@ -32,6 +32,8 @@ The [six-choice test](repair/README.md) recovered the two failures without givin
 
 The [single-user check](alone/README.md) found a lost answer hidden by a batch. Both versions of the edited run on Ryzen scored 35 of 60. Compare replies one by one before keeping a change. Next, test whether the same failures recur on a second checkpoint before expanding the study.
 
+The [precision replay](precision/README.md) shows why consistency needs a correctness check. The edited 4B model on Ryzen gave the same wrong answer for “flute” in all three settings with float32. On the laptop a single padded question failed to reproduce the batch answer. Keep the real neighbours when retesting.
+
 The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
 
 ## What the lab should release

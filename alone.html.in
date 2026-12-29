@@ -35,6 +35,7 @@ th:first-child{text-align:left}tbody th{font-weight:400}td{font-family:ui-monosp
 <table><thead><tr><th>Correct out of 60</th><th>Alone</th><th>Batch</th><th>Changed*</th></tr></thead><tbody id="counts"></tbody></table>
 <p>*The full reply changed between settings. Even two wrong answers can differ.</p>
 </details>
+<p><a href="../precision/index.html">Does higher precision help?</a> We asked about “flute” again on three sizes of Qwen3.</p>
 <h2>What if the question stays alone?</h2>
 <p>Take <a id="flute" href="#host=cpu&amp;n=16">“flute”</a> again. The answer is <code>l</code>. To fit different questions into one batch, software adds blank positions on the left and masks them. We added those positions to a single question. The words stayed the same.</p>
 <table>

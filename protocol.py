@@ -389,3 +389,16 @@ def question_batches(count, size):
         group = list(range(start, min(start + size, count + 1)))
         result.append(group * size if len(group) == 1 else group)
     return result
+
+
+def selected_batches(plan, focus):
+    valid = {i for group in plan for i in group}
+    if (
+        not focus
+        or any(type(i) is not int or i not in valid for i in focus)
+        or len(focus) != len(set(focus))
+    ):
+        raise ValueError(
+            "Choose distinct question numbers from this pack, starting at one."
+        )
+    return [group for group in plan if set(group).intersection(focus)]

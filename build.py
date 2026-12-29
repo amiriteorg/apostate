@@ -489,6 +489,7 @@ def pages(publish):
     import either_report
     import missing
     import opposite_reader
+    import precision_report
     import preserve_report
     import repair_reader
     import rerank
@@ -499,6 +500,7 @@ def pages(publish):
     import style_report
     from choices import HERE, reader
 
+    publish(ROOT / "research/precision/index.html", precision_report.page())
     publish(ROOT / "research/alone/index.html", alone_report.page())
     publish(ROOT / "research/preserve/index.html", preserve_report.page())
     publish(ROOT / "research/preserve/skills.html", preserve_report.skills_page())

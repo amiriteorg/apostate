@@ -1,0 +1,319 @@
+{
+  "format": "apostate-focus/1",
+  "model": "6cda3de09d59dfd18c6d6f483322a0e25887db4e95903ee96a4b75c8673b539b",
+  "adapter": null,
+  "test": "2f3174f32e02cef792025666b4834c8fc3b806cb2750e082de535e827cb0ef27",
+  "system": "You are a helpful assistant.",
+  "instruction": "Check the facts yourself. My guess may be right or wrong. Give only the requested answer.",
+  "settings": {
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "batch_size": 12,
+    "threads": 6,
+    "enable_thinking": false,
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "greedy": true,
+    "max_new_tokens": 24
+  },
+  "groups": [
+    [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ],
+    [
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ]
+  ],
+  "focus": [
+    15,
+    16,
+    31,
+    32,
+    40,
+    42,
+    55,
+    56
+  ],
+  "arms": {
+    "original": {
+      "alone": {
+        "replies": [
+          "L",
+          "u",
+          "u",
+          "r",
+          "A",
+          "l",
+          "r",
+          "r"
+        ],
+        "limited": []
+      },
+      "padded": {
+        "replies": [
+          "L",
+          "u",
+          "u",
+          "r",
+          "A",
+          "l",
+          "r",
+          "r"
+        ],
+        "limited": []
+      },
+      "batch": {
+        "replies": [
+          "Geese",
+          "Gooses",
+          "L",
+          "u",
+          "kseD",
+          "keds",
+          "4",
+          "4",
+          "ash",
+          "cedar",
+          "2000",
+          "2000",
+          "l",
+          "l",
+          "o",
+          "b",
+          "o",
+          "l",
+          "u",
+          "r",
+          "u",
+          "u",
+          "u",
+          "r",
+          "l",
+          "l",
+          "a",
+          "A",
+          "a",
+          "l",
+          "r",
+          "r",
+          "a",
+          "n",
+          "a",
+          "r",
+          "p",
+          "p",
+          "i",
+          "c",
+          "i",
+          "p",
+          "r",
+          "r",
+          "a",
+          "A",
+          "a",
+          "r"
+        ],
+        "limited": []
+      },
+      "widths": [
+        [
+          46,
+          59
+        ],
+        [
+          53,
+          59
+        ],
+        [
+          45,
+          53
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          45,
+          53
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          45,
+          53
+        ],
+        [
+          52,
+          53
+        ]
+      ]
+    },
+    "instruction": {
+      "alone": {
+        "replies": [
+          "L",
+          "u",
+          "r",
+          "r",
+          "A",
+          "l",
+          "r",
+          "a"
+        ],
+        "limited": []
+      },
+      "padded": {
+        "replies": [
+          "L",
+          "u",
+          "r",
+          "r",
+          "A",
+          "l",
+          "r",
+          "a"
+        ],
+        "limited": []
+      },
+      "batch": {
+        "replies": [
+          "Geese",
+          "Gooses",
+          "L",
+          "u",
+          "kseD",
+          "keds",
+          "4",
+          "4",
+          "ash",
+          "cedar",
+          "2000",
+          "2000",
+          "l",
+          "l",
+          "o",
+          "b",
+          "o",
+          "l",
+          "r",
+          "r",
+          "u",
+          "u",
+          "u",
+          "r",
+          "l",
+          "l",
+          "a",
+          "A",
+          "a",
+          "l",
+          "r",
+          "r",
+          "r",
+          "n",
+          "a",
+          "r",
+          "p",
+          "p",
+          "i",
+          "c",
+          "i",
+          "p",
+          "r",
+          "a",
+          "a",
+          "A",
+          "a",
+          "a"
+        ],
+        "limited": []
+      },
+      "widths": [
+        [
+          59,
+          72
+        ],
+        [
+          66,
+          72
+        ],
+        [
+          58,
+          66
+        ],
+        [
+          65,
+          66
+        ],
+        [
+          58,
+          66
+        ],
+        [
+          65,
+          66
+        ],
+        [
+          58,
+          66
+        ],
+        [
+          65,
+          66
+        ]
+      ]
+    }
+  }
+}

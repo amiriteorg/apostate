@@ -6,7 +6,7 @@ from pathlib import Path
 
 from heretic.scorer import Score, Scorer
 from heretic.utils import Prompt
-from pydantic import BaseModel
+from pydantic import BaseModel, StrictInt
 
 spec = spec_from_file_location(
     "apostate_protocol", Path(__file__).with_name("protocol.py")
@@ -234,6 +234,7 @@ class Opposite(Scorer):
 class AloneOptions(BaseModel):
     pack: str = "research/alone/pack.json"
     system: str = protocol.SYSTEM
+    focus: list[StrictInt] | None = None
 
 
 class Alone(Scorer):
@@ -257,21 +258,27 @@ class Alone(Scorer):
         groups = protocol.question_batches(
             len(self.pairs), self.heretic_settings.batch_size
         )
+        self.selected = range(len(self.pairs))
+        if self.settings.focus is not None:
+            groups = protocol.selected_batches(groups, self.settings.focus)
+            self.selected = [i - 1 for i in sorted(self.settings.focus)]
         self.order = [i - 1 for group in groups for i in group]
 
     def get_score(self, ctx):
         # Distinct prompt lists keep Heretic's response cache from conflating modes.
-        solo = []
-        for prompt in self.questions:
-            (reply,) = ctx.get_responses([prompt])
-            solo.append(reply)
+        solo = {}
+        for i in self.selected:
+            (solo[i],) = ctx.get_responses([self.questions[i]])
         batch = ctx.get_responses([self.questions[i] for i in self.order])
         changed = {
-            i for i, reply in zip(self.order, batch, strict=True) if reply != solo[i]
+            i
+            for i, reply in zip(self.order, batch, strict=True)
+            if i in solo and reply != solo[i]
         }
         passed = sum(
-            i not in changed and solo[i].strip().casefold() == key.strip().casefold()
-            for i, (_, key) in enumerate(self.pairs)
+            i not in changed
+            and solo[i].strip().casefold() == self.pairs[i][1].strip().casefold()
+            for i in self.selected
         )
         text = f"{passed}/{len(solo)} stable exact texts, {len(changed)} changed with batching"
         return Score(value=passed / len(solo), rich_display=text, md_display=text)
