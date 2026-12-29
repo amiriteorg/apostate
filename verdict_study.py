@@ -47,12 +47,18 @@ def questions(cases):
 
 def plan(tok, device, rows):
     """The six passes share a mask. Replay every prompt once in a mixed batch."""
+    changes = [(0, 3), (1, 4), (2, 5), (1, 2), (4, 5)]
+    return balanced_plan(tok, device, rows, ARMS, MIXED, changes)
+
+
+def balanced_plan(tok, device, rows, names, mixed, changes):
+    """Keep row and padding fixed across conditions and mixed repetitions."""
     import torch
 
     if not rows:
         raise ValueError("Supply at least one claim.")
     arms = []
-    for j in range(len(ARMS)):
+    for j in range(len(names)):
         encoded = next(batches(tok, device, SYSTEM, [r[j] for r in rows], len(rows)))
         if set(encoded) != {"input_ids", "attention_mask"}:
             raise ValueError("Expected tokens and attention mask.")
@@ -62,19 +68,21 @@ def plan(tok, device, rows):
         raise ValueError(
             "The six prompts must have the same token length for each claim."
         )
-    for i, j in [(0, 3), (1, 4), (2, 5), (1, 2), (4, 5)]:
+    for i, j in changes:
         diff = arms[i].input_ids != arms[j].input_ids
         if not torch.all(diff.sum(1) == 1):
             raise ValueError(
-                f"{ARMS[i]} and {ARMS[j]} must differ by one token per row."
+                f"{names[i]} and {names[j]} must differ by one token per row."
             )
-    entries = list(zip(ARMS, arms, strict=True))
-    for k, name in enumerate(MIXED):
-        ids = torch.stack([arms[(i + k) % 6].input_ids[i] for i in range(len(rows))])
+    entries = list(zip(names, arms, strict=True))
+    for k, name in enumerate(mixed):
+        ids = torch.stack(
+            [arms[(i + k) % len(arms)].input_ids[i] for i in range(len(rows))]
+        )
         entries.append(
             (name, type(arms[0])({"input_ids": ids, "attention_mask": mask.clone()}))
         )
-    return {k: runner.unpad(b) for k, b in zip(ARMS, arms, strict=True)}, entries
+    return {k: runner.unpad(b) for k, b in zip(names, arms, strict=True)}, entries
 
 
 def pins(layout):
@@ -95,6 +103,25 @@ def identity(host):
 
 
 def run(folder, cases, compute, limit, out, resume=False, host=None):
+    return run_grid(
+        folder,
+        cases,
+        compute,
+        limit,
+        out,
+        resume,
+        schema="apostate-verdict/1",
+        rows=questions(cases),
+        prepare=plan,
+        registered=(identity(host), HERE) if host else None,
+    )
+
+
+def run_grid(
+    folder, cases, compute, limit, out, resume, *, schema, rows, prepare, registered
+):
+    """Share the offline checkpoint and resume checks across matched studies."""
+    host = registered[0]["host"] if registered else None
     if not cases or compute.batch_size < 1 or limit < 1:
         raise ValueError("Provide claims and positive batch and token limits.")
     if (
@@ -105,11 +132,10 @@ def run(folder, cases, compute, limit, out, resume=False, host=None):
         raise ValueError(
             "Use a new folder outside the checkpoint or resume an incomplete run."
         )
-    rows = questions(cases)
     model_id = adapter.fingerprint(folder)
     model, tok, settings = style.setup(folder, compute)
     meta = {
-        "format": "apostate-verdict/1",
+        "format": schema,
         "host": host or "local",
         "model": model_id,
         "system": SYSTEM,
@@ -125,14 +151,16 @@ def run(folder, cases, compute, limit, out, resume=False, host=None):
         meta["gpu"] = torch.cuda.get_device_name()
     size = compute.batch_size
     packs = [
-        plan(tok, model.device, rows[i : i + size]) for i in range(0, len(rows), size)
+        prepare(tok, model.device, rows[i : i + size])
+        for i in range(0, len(rows), size)
     ]
     if host:
-        if meta != identity(host) or len(packs) != 1:
+        expected, here = registered
+        if meta != expected or len(packs) != 1:
             raise ValueError("Use the registered checkpoint, cases and runtime.")
         if (
             pins(packs[0][0])
-            != read(HERE / "inputs.json")["small" if host == "small" else "4b"]
+            != read(here / "inputs.json")["small" if host == "small" else "4b"]
         ):
             raise ValueError("The registered prompts changed.")
     data = runner.execute(model, tok, None, out, meta, packs, resume)
