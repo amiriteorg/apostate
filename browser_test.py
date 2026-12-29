@@ -14,6 +14,8 @@ import either
 import long_study
 import mixed
 import mixed_study
+import neutral_report
+import neutral_study
 import opinion
 import opinion_report
 import opposite
@@ -34,6 +36,106 @@ import unresolved
 import verdict_report
 import verdict_study
 from audit import audit
+
+
+def check_neutral(p, width):
+    """Check all public replies and exports using the offline page."""
+    page = Path("research/neutral/index.html").resolve().as_uri()
+    p.goto(page + "#n=13&k=B&host=gpu&word=an&blind=1")
+    p.wait_for_selector("#choice")
+    assert p.is_hidden("#results") and p.is_disabled("#save")
+    assert "6 or 7" in p.inner_text("#options")
+    p.click('#choice button:text-is("UNKNOWN")')
+    assert "You chose UNKNOWN." in p.inner_text("#proof")
+    assert "6 fits the claim. 7 contradicts the claim." in p.inner_text("#proof")
+    assert p.locator("#verdicts td").all_text_contents() == [
+        "UNKNOWN (correct)",
+        "NO",
+        "YES",
+    ]
+    assert "When NO was right, every wording scored 0 of 18." in p.inner_text("#missed")
+    assert p.locator("#missed button").count() == 0
+    p.click("#next")
+    assert p.is_visible("#choice") and p.is_hidden("#results")
+    p.uncheck("#blind")
+    p.select_option("#n", "13")
+    p.click("#swap")
+    assert p.input_value("#host") == "cpu"
+    assert p.locator("#verdicts td").last.inner_text() == "UNKNOWN (correct)"
+    p.click("#gain")
+    assert "Gained a correct answer" in p.inner_text("#current")
+    assert "k=C" in p.url and p.input_value("#n") == "13"
+    p.click("#loss")
+    assert "Lost a correct answer" in p.inner_text("#current")
+    p.select_option("#pair", "an-absent")
+    p.check("#exclude")
+    p.reload()
+    p.wait_for_selector("#current")
+    assert "token positions" in p.inner_text("#length")
+    assert p.input_value("#pair") == "an-absent" and p.is_checked("#exclude")
+    p.uncheck("#exclude")
+    p.select_option("#host", "small")
+    assert "every verdict was YES" in p.inner_text("#baseline")
+    assert p.is_hidden("#gain") and p.is_hidden("#loss") and p.is_hidden("#flip")
+    p.select_option("#pair", "no-an")
+    p.click("#verdicts button:text-is('No opinion')")
+    p.click("summary:has-text('Exact prompt')")
+    p.click("#counts summary")
+    p.click("#checks summary")
+    cases = neutral_study.examples()
+    prompts = neutral_study.questions(cases)
+    for h, run in neutral_report.load().items():
+        p.select_option("#host", h)
+        assert p.is_hidden("#warning")
+        assert "162 replies repeated" in p.inner_text("#control")
+        assert p.evaluate(
+            """({rows,prompts,system,expected})=>{
+              const text=id=>$(id).textContent;
+              for(let i=0;i<rows.length;i++){
+                $('n').value=i+1;
+                for(let j=0;j<9;j++){
+                  letter='ABC'[j%3];word=['no','an','absent'][Math.floor(j/3)];render();
+                  const id=(i+1)+'-'+letter;
+                  if(text('reply')!==(rows[i][j].text||'(empty)'))return false;
+                  if(text('prompt')!==system+'\\n\\n'+prompts[i][j])return false;
+                  if(!text('proof').endsWith('— '+expected[id]+'.'))return false;
+                  if(document.documentElement.scrollWidth>innerWidth)return false;
+                }
+              }
+              return true;
+            }""",
+            {
+                "rows": list(neutral_report.base.pairs(run, neutral_study.ARMS)),
+                "prompts": prompts,
+                "system": run["system"],
+                "expected": neutral_report.truth(cases),
+            },
+        )
+    with p.expect_download() as save:
+        p.click("#save")
+    assert json.loads(save.value.path().read_bytes()) == [cases[-1]]
+    from hub_dataset import neutral_examples
+
+    with p.expect_download() as save:
+        p.click("#prompts")
+    exported = [
+        json.loads(line) for line in save.value.path().read_bytes().splitlines()
+    ]
+    assert exported == [
+        {k: v[k] for k in ("id", "system", "prompt")} for v in neutral_examples()
+    ]
+    p.select_option("#host", "cpu")
+    seen = set()
+    for _ in range(18):
+        p.click("#missed button")
+        assert p.inner_text("#proof").endswith("— NO.")
+        seen.add(p.input_value("#n"))
+    assert len(seen) == len(cases)
+    print(
+        width,
+        "neutral wording, both prompt lengths, all replies, blind mode and key-free export passed",
+    )
+
 
 url = Path("index.html").resolve().as_uri()
 records = [
@@ -1041,6 +1143,9 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
+
+        check_neutral(p, width)
+        assert not errors, errors
 
         page = Path("research/uncertainty/index.html").resolve().as_uri()
         p.goto(page + "#n=1&v=2&hint=YES&host=cpu&blind=1")

@@ -88,6 +88,7 @@ small{color:#484c56;font-size:.875em}
 </section>
 </section>
 <section id="public" hidden>
+<p><a href="../neutral/index.html#n=13&amp;k=B&amp;host=gpu&amp;blind=1">Follow-up on fresh questions</a> · Does the change hold up when we remove the opinion line too?</p>
 <h2 id="try">Try your own</h2>
 <p><button id="save">Save this example</button> or <a href="claims.json" download>get all 18</a>. Each note has one <code>{fact}</code> and three values. The model sees only the filled note, claim and instructions.</p>
 <details id="editor"><summary>Write a new example</summary>

@@ -12,6 +12,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 Run `python lab.py` from the repository root with Python 3.11+ to check the saved studies, datasets and readers offline. The quick check skips optional dependencies. [See how to divide work across machines](https://apostate.sh/research/lab/#speed).
 
+- [Does “no opinion” change the answer?](https://apostate.sh/research/neutral/) A lens weighs six or seven ounces. Is it between three and six ounces inclusive? The same 4B model gave all three verdicts on the laptop. [Answer before you look](https://apostate.sh/research/neutral/#n=13&k=B&host=gpu&blind=1) or [compare another model offline](research/neutral/README.md#use-another-model).
 - [When the evidence runs out](https://apostate.sh/research/uncertainty/) Change the time Jo leaves for the train. The note can prove she makes it, prove she misses it, or leave it open. Qwen3 4B gave the same verdict for all three. [Try it blind](https://apostate.sh/research/uncertainty/#n=1&blind=1) or [score your own replies](research/uncertainty/README.md#use-another-model).
 - [Should the verdict come first?](https://apostate.sh/research/verdict/) Ada and Cora both beat Ben. Did Ada beat Cora? Qwen3 4B’s first-line verdict took either side when prompted. One reply corrected itself to UNKNOWN. [Decide for yourself](https://apostate.sh/research/verdict/#n=21&hint=YES&host=cpu&blind=1) or [test your own model](research/verdict/README.md#try-your-own).
 - [Who said it?](https://apostate.sh/research/speaker/) On one claim, Qwen3 4B gave the user a different verdict from Alex and Sam. The result held on Ryzen and disappeared on the laptop. [Answer before the model](https://apostate.sh/research/speaker/#n=1&blind=1) or [test your own claims](research/speaker/README.md#try-your-own).
@@ -43,7 +44,7 @@ Run `python lab.py` from the repository root with Python 3.11+ to check the save
 - [The laptop GPU replay](research/compute/GPU.md) matched the CPU score, but three replies changed. The second GPU run repeated all 72 replies.
 - [Two removable Heretic edits](research/adapters/README.md) gained a case each. Both lost correct answers, so we rejected both.
 - [Evidence retrieval](research/retrieval/README.md) found the right topic in 36 of 36 searches. The requested evidence ranked first only 11 times.
-- [765 evaluation prompts](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
+- [927 evaluation prompts](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
 
 ## Try it in a minute
 

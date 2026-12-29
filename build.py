@@ -490,6 +490,7 @@ def pages(publish):
     import long_reply
     import missing
     import mixed_report
+    import neutral
     import opinion
     import opposite_reader
     import precision_report
@@ -506,6 +507,7 @@ def pages(publish):
     import verdict
     from choices import HERE, reader
 
+    publish(ROOT / "research/neutral/index.html", neutral.published())
     publish(ROOT / "research/uncertainty/index.html", uncertainty.published())
     publish(ROOT / "research/verdict/index.html", verdict.published())
     publish(ROOT / "research/speaker/index.html", speaker.published())

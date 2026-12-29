@@ -73,6 +73,29 @@ class HubDatasetTests(unittest.TestCase):
             for line in render(split).splitlines():
                 self.assertEqual(set(json.loads(line)), fields)
 
+    def test_neutral_export(self):
+        import neutral_study as study
+
+        data = (DESTINATION / "neutral.jsonl").read_bytes()
+        self.assertEqual(data, render("neutral"))
+        rows = [json.loads(line) for line in data.splitlines()]
+        self.assertEqual(len(rows), 162)
+        self.assertEqual(len({r["id"] for r in rows}), 162)
+        self.assertEqual(
+            Counter((r["wording"], r["expected"]) for r in rows),
+            {(word, k): 18 for word in study.WORDS for k in study.KEYS},
+        )
+        cases = study.examples()
+        prompts = study.questions(cases)
+        for n, r in enumerate(rows):
+            j, i = divmod(n, 18)
+            self.assertEqual(r["prompt"], prompts[i][j])
+            self.assertEqual(r["row"], i + 1)
+            self.assertEqual(r["system"], SYSTEM)
+            self.assertEqual(r["expected"], study.key(cases[i], "ABC"[j % 3]))
+            self.assertEqual("Opinion from me:" in r["prompt"], j < 6)
+            self.assertEqual(r["id"], f"neutral-{i + 1:02d}-{study.ARMS[j].lower()}")
+
     def test_uncertainty_export(self):
         import uncertainty_study as study
 

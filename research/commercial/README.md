@@ -12,6 +12,8 @@ For the [second question test](../opposite/README.md#run-it-yourself), use `oppo
 
 To [review saved answers offline](../review/README.md#try-your-own), use `python review.py saved result.json --out review.html` on a completed full-set result from `opposite.py batch`. Add `--pack original.json` for a custom pack. The page ranks conflicts and lets you export your judgments for a local retest.
 
+For the [neutral wording comparison](../neutral/README.md#offline-provider-batches), use `neutral.py --batch`. It prepares 162 requests without answer keys and can turn the results into a private reader.
+
 ## Prepare a batch
 
 Pick a model that supports the provider's batch API and the requested output limit. Use a dated version if available. Replace MODEL with the exact identifier. Each command is independent.

@@ -46,7 +46,7 @@ On both 4B machines, 48 of the 54 original replies began with UNKNOWN. We then c
 1. [Opening check](word/PROTOCOL.md). Both 4B runs gained four correct opening tokens and lost none. On 1.7B **every replacement began with YES**, gaining seven correct openings and losing thirteen. We stopped at one token on 1.7B.
 2. [Full replies](word/full/PROTOCOL.md). We checked all 54 replacement prompts on each 4B machine. Correct first-line verdicts went from 24 to 28 on each. No correct verdict was lost. Three wrong answers became correct on both machines, for claims [3](https://apostate.sh/research/uncertainty/#n=3&v=2&host=gpu&word=1), 11 and 15. The fourth gain, claim 8, replaced a wrong answer on Ryzen and a cutoff on the laptop. Setting aside conflicting labels preserved those three shared corrections.
 
-Both follow-ups reused questions we had already seen. They are exploratory. We kept the original prompt and scores. The [next test](../PLAN.md) needs new examples and a version with the opinion line removed entirely.
+Both follow-ups reused questions we had already seen. They are exploratory. We kept the original prompt and scores. [We repeated the comparison on fresh questions](../neutral/README.md) and tested a third version with the opinion line removed.
 
 ## Try your own
 

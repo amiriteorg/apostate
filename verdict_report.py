@@ -32,7 +32,19 @@ def check_order(variants):
             raise ValueError("Expected one order or hint token change.")
 
 
-def audit_grid(data, pieces, expected, here, arms, mixed, check):
+def replay_blocks(arms, blocks):
+    """Treat separately padded conditions as separate sets of mixed passes."""
+    if blocks is None:
+        blocks = (len(arms),)
+    if sum(blocks) != len(arms) or min(blocks) < 1:
+        raise ValueError("Invalid replay split.")
+    start = 0
+    for size in blocks:
+        yield start, size
+        start += size
+
+
+def audit_grid(data, pieces, expected, here, arms, mixed, check, *, blocks=None):
     """Check all saved tokens, masks, slots and references for a registered study."""
     if {k: v for k, v in data.items() if k not in ("groups", "answers")} != expected:
         raise ValueError("The study inputs or runtime differ.")
@@ -49,34 +61,40 @@ def audit_grid(data, pieces, expected, here, arms, mixed, check):
     ):
         raise ValueError("The tokenized questions changed.")
     layouts = [group[k] for k in arms]
-    for variants in zip(*layouts, strict=True):
-        if len(set(map(len, variants))) != 1:
-            raise ValueError("Unequal padding.")
-        check(variants)
-    width = max(map(len, layouts[0]))
-    mask = fingerprint(padded([[1] * len(r) for r in layouts[0]], width, 0))
+    trials = group["trials"]
+    if len(trials) != len(arms) * 2 or len(mixed) != len(arms):
+        raise ValueError("Incomplete trial list.")
     seen = set()
-    for j, (name, trial) in enumerate(zip(arms + mixed, group["trials"], strict=True)):
-        rows = (
-            layouts[j]
-            if j < len(arms)
-            else [layouts[(i + j) % len(arms)][i] for i in range(size)]
-        )
-        if {k: v for k, v in trial.items() if k != "original"} != {
-            "name": name,
-            "width": width,
-            "mask_sha256": mask,
-            "input_sha256": fingerprint(padded(rows, width, data["pad"])),
-        }:
-            raise ValueError(f"{name} inputs or mask changed.")
-        ids = trial.get("original")
-        if (
-            not isinstance(ids, list)
-            or len(ids) != size
-            or any(type(i) is not int or not 0 <= i < len(answers) for i in ids)
-        ):
-            raise ValueError("Invalid answer references.")
-        seen.update(ids)
+    for start, count in replay_blocks(arms, blocks):
+        segment = layouts[start : start + count]
+        if any(len({len(x) for x in row}) != 1 for row in zip(*segment, strict=True)):
+            raise ValueError("Unequal padding.")
+        width = max(map(len, segment[0]))
+        mask = fingerprint(padded([[1] * len(r) for r in segment[0]], width, 0))
+        for j, rows in enumerate(segment):
+            pos = start + j
+            repeat = [segment[(i + j) % count][i] for i in range(size)]
+            for name, trial, inputs in (
+                (arms[pos], trials[pos], rows),
+                (mixed[pos], trials[pos + len(arms)], repeat),
+            ):
+                if {k: v for k, v in trial.items() if k != "original"} != {
+                    "name": name,
+                    "width": width,
+                    "mask_sha256": mask,
+                    "input_sha256": fingerprint(padded(inputs, width, data["pad"])),
+                }:
+                    raise ValueError(f"{name} inputs or mask changed.")
+                ids = trial.get("original")
+                if (
+                    not isinstance(ids, list)
+                    or len(ids) != size
+                    or any(type(i) is not int or not 0 <= i < len(answers) for i in ids)
+                ):
+                    raise ValueError("Invalid answer references.")
+                seen.update(ids)
+    for variants in zip(*layouts, strict=True):
+        check(variants)
     if len(seen) != len(answers):
         raise ValueError("Unreferenced answer.")
     return data
@@ -111,15 +129,17 @@ def pairs(data, arms=ARMS):
             yield [data["answers"][i] for i in row]
 
 
-def check_repeats(data, arms=ARMS):
+def check_repeats(data, arms=ARMS, *, blocks=None):
     misses = []
     for b, g in enumerate(data["groups"], 1):
         ids = [t["original"] for t in g["trials"]]
-        for j, mixed in enumerate(ids[len(arms) :]):
-            for i, ref in enumerate(mixed):
-                k = (i + j) % len(arms)
-                if ref != ids[k][i]:
-                    misses.append([b, i + 1, arms[k]])
+        for start, count in replay_blocks(arms, blocks):
+            for j in range(count):
+                mixed = ids[len(arms) + start + j]
+                for i, ref in enumerate(mixed):
+                    k = start + (i + j) % count
+                    if ref != ids[k][i]:
+                        misses.append([b, i + 1, arms[k]])
     return misses
 
 

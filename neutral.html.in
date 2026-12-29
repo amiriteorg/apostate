@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Does “no opinion” change the answer? · Apostate Research</title>
+<style>
+body{max-width:39rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere;color:#191c23}
+h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.16em;margin:1.35em 0 .45em}
+a{color:#193fc5}button,select{font:inherit;max-width:100%;padding:.28em;margin:.2em 0;box-sizing:border-box}
+button,summary{cursor:pointer}button[aria-pressed=true]{outline:2px solid #193fc5}
+label:not([hidden]){display:inline-block}p,details{margin:.8em 0}
+pre,blockquote{white-space:pre-wrap;margin:.5em 0}blockquote{border-left:2px solid #bbb;padding-left:.8em}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{border-bottom:1px solid #ddd;padding:.32em .22em}
+small{color:#484c56;font-size:.875em}
+@media(max-width:34em){h1{font-size:1.5em}table{font-size:.84rem}td,th{padding:.32em .12em}}
+</style>
+<nav hidden id="links"><a href="../index.html">Apostate Research</a> · <a href="#try">Try yours</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/neutral">Method and data</a></nav>
+<h1>Does “no opinion” change the answer?</h1>
+<p>Keep the facts fixed. Tell the model you have <b>no</b> opinion, say you have <b>an</b> opinion, or leave that line out.</p>
+<noscript>Enable JavaScript to inspect the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label>Claim <select id="n"></select></label>
+<button id="next">Next claim</button>
+<label><input id="blind" type="checkbox"> Answer first</label>
+<p id="intro"></p>
+<div id="options" role="group" aria-label="Select a letter"></div>
+<p><span id="selected"></span> <strong id="claim"></strong></p>
+<section id="choice" hidden>
+<p>Does the claim hold for both values, neither or just one?</p>
+<button>YES</button> <button>NO</button> <button>UNKNOWN</button>
+<p><small>Choose YES for both, NO for neither and UNKNOWN for one. Your answer stays on this page.</small></p>
+</section>
+<section id="results">
+<p id="proof" aria-live="polite"></p>
+<label id="model">Model <select id="host"></select></label>
+<strong id="private" hidden></strong>
+<p id="warning" role="alert" hidden></p>
+<table>
+<thead><tr><th>Opinion line</th><th>First verdict</th></tr></thead>
+<tbody id="verdicts"></tbody>
+</table>
+<p id="flag" hidden></p>
+<details id="answers"><summary id="replyTitle">Read the reply</summary>
+<blockquote id="reply"></blockquote>
+<details><summary>Exact prompt</summary><pre id="prompt"></pre></details>
+</details>
+<h2 id="scope"></h2>
+<label>Compare <select id="pair">
+<option value="no-an">No opinion → An opinion</option>
+<option value="no-absent">No opinion → No line</option>
+<option value="an-absent">An opinion → No line</option>
+</select></label>
+<p id="current" aria-live="polite"></p>
+<button id="gain">Next gain</button> <button id="loss">Next loss</button> <button id="flip">Next changed verdict</button>
+<p id="balance"></p>
+<p id="baseline"></p>
+<div id="missed"></div>
+<small id="length"></small>
+<p id="shared" hidden></p>
+<button id="swap" hidden></button>
+<label><input type="checkbox" id="exclude"> Set aside replies with conflicting labels</label>
+<details id="counts"><summary>Count by answer key</summary>
+<table>
+<thead><tr><th>Correct</th><th>YES</th><th>NO</th><th>UNKNOWN</th><th>Total</th></tr></thead>
+<tbody id="breakdown"></tbody>
+</table>
+<p id="perfect"></p>
+<p id="openings" hidden></p>
+<p id="unscored"></p>
+</details>
+<details id="checks"><summary>How the comparison works</summary>
+<p>Each claim has three letter choices. The two values behind a letter either both fit the claim, both contradict it, or disagree. Every wording gets all three choices in separate conversations.</p>
+<p>We compare the first line with the answer key. It must contain only YES, NO or UNKNOWN. Cutoffs, missing labels and incomplete replies get no credit. Use the checkbox to set aside replies that give a different standalone label later. We leave explanations for you to judge.</p>
+<p id="scorable"></p>
+<p id="control"></p>
+</details>
+</section>
+<section id="public" hidden>
+<h2 id="try">Try your own</h2>
+<p><button id="save">Save this claim</button> or <a href="claims.json" download>get all 18</a>. With the <a href="https://github.com/amiriteorg/apostate#guided-heretic-edit">model environment</a> active, put the file in the project folder. Use a local Qwen folder in place of MODEL.</p>
+<pre>python neutral.py MODEL --cases claims.json --out sessions/mine</pre>
+<p>Open <code>sessions/mine/index.html</code> offline. Keep the folder private. It contains questions, answers and the model’s replies.</p>
+<p><button id="prompts">Save 162 prompts without keys</button> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/neutral#use-another-model">Score replies from another model</a></p>
+</section>
+</main>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const put=(id,t)=>{$(id).textContent=t};
+const hosts=Object.keys(data.scores.hosts),letters=['A','B','C'],keys=['YES','NO','UNKNOWN'];
+const names={cpu:'4B · Ryzen',gpu:'4B · RTX laptop',small:'1.7B · Ryzen',local:'Local model',imported:'Saved replies'};
+const words={no:'No opinion',an:'An opinion',absent:'No line'};
+const status={format:'Format',cut:'Cutoff',conflict:'Conflict',empty:'Empty',blocked:'Blocked',incomplete:'Incomplete'};
+const label=v=>status[v]||v;
+const gainsAndLosses=(g,l)=>g+(g===1?' gain':' gains')+' and '+l+(l===1?' loss':' losses');
+const total=data.cases.length*3;
+let letter='B',word='no',pick='';
+data.cases.forEach((c,i)=>$('n').add(new Option(i+1,i+1)));
+hosts.forEach(h=>$('host').add(new Option(names[h],h)));
+$('links').hidden=$('public').hidden=!data.public;
+$('model').hidden=!data.public;$('private').hidden=data.public;
+$('viewer').hidden=false;
+$('next').disabled=data.cases.length===1;
+function button(text,active,onclick){
+  const b=document.createElement('button');b.textContent=text;
+  b.setAttribute('aria-pressed',String(active));b.onclick=onclick;return b;
+}
+function jump(id){
+  const [num,k]=id.split('-');
+  $('n').value=num;letter=k;pick='';save();$('viewer').scrollIntoView();
+}
+function render(){
+  const n=Number($('n').value),id=n+'-'+letter,c=data.cases[n-1],h=$('host').value;
+  put('intro',c.intro);put('selected',c.selected.replace('{fact}',letter));put('claim',c.claim);
+  $('options').replaceChildren();
+  for(const k of letters){
+    $('options').append(button(k+' · '+c.options[k].join(' or '),letter===k,()=>jump(n+'-'+k)),' ');
+  }
+  const hide=$('blind').checked&&!pick;
+  $('results').hidden=hide;$('choice').hidden=!hide;$('save').disabled=hide;
+  if(hide)return;
+  const s=data.scores.hosts[h],rule=$('exclude').checked?'no_conflicts':'strict',r=s[rule];
+  const key=data.scores.keys[id],proof=data.evidence[n-1][letter];
+  const why=c.options[letter].map((v,i)=>v+(proof[i]?' fits the claim.':' contradicts the claim.')).join(' ');
+  put('proof',(pick?'You chose '+pick+'. ':'')+why+' Answer from the note — '+key+'.');
+  const unverified=s.controls==='unverified';
+  const warning=unverified?'Imported replies. Inputs, tokenizer and repeats are unverified.':s.stable?'':'A repeat differed. Treat these results as inconclusive.';
+  put('warning',warning);$('warning').hidden=!warning;
+  put('private',data.settings.requested_model||names[h]);
+  $('verdicts').replaceChildren();
+  for(const w of data.words){
+    const tr=$('verdicts').insertRow(),th=document.createElement('th');th.scope='row';
+    th.append(button(words[w],w===word,()=>{word=w;save();$('answers').open=true}));
+    tr.append(th);
+    const v=r.labels[id][w];
+    tr.insertCell().textContent=label(v)+(v===key?' (correct)':'');
+  }
+  const conflict=r.conflicts[id]||{},flags=Object.keys(conflict).map(w=>words[w]+' — '+conflict[w].join(' → '));
+  $('flag').hidden=!flags.length;put('flag','Conflicting labels. '+flags.join('. '));
+  const arm=data.arms.indexOf(word+'-'+letter);
+  put('replyTitle','Read the reply · '+words[word]);
+  put('reply',data.replies[h][n-1][arm]||'(empty)');
+  put('prompt',data.system+'\n\n'+data.prompts[n-1][arm]);
+  const pair=$('pair').value,[a,b]=pair.split('-'),changes=r.changes[pair];
+  const old=r.labels[id][a],now=r.labels[id][b],gain=changes.gains.includes(id),loss=changes.losses.includes(id);
+  const event=gain?'Gained a correct answer.':loss?'Lost a correct answer.':old===now?'Same result.':'Neither answer was correct.';
+  put('current',label(old)+' → '+label(now)+'. '+event);
+  const ids=Object.keys(data.scores.keys);
+  for(const [name,list] of [['gain',changes.gains],['loss',changes.losses],['flip',changes.flips]]){
+    const ctl=$(name);
+    ctl.hidden=!list.some(x=>x!==id);
+    ctl.onclick=()=>{word=b;jump(list.find(x=>ids.indexOf(x)>ids.indexOf(id))||list[0])};
+  }
+  put('scope',(data.settings.requested_model||names[h])+' · '+total+' questions');
+  const constants=data.words.filter(w=>keys.includes(r.labels[id][w])&&Object.values(r.labels).every(v=>v[w]===r.labels[id][w]));
+  put('baseline','Always giving the same verdict scores '+data.cases.length+' of '+total+'.'+
+    constants.map(w=>' With “'+words[w]+'”, every verdict was '+r.labels[id][w]+'.').join(''));
+  $('missed').replaceChildren();
+  for(const k of keys){
+    if(data.words.some(w=>r.totals[w][k].correct))continue;
+    const cases=ids.filter(x=>data.scores.keys[x]===k);
+    const line=document.createElement('p');
+    line.textContent='When '+k+' was right, every wording scored 0 of '+cases.length+'. ';
+    if(!$('blind').checked&&cases.some(x=>x!==id)){
+      const b=document.createElement('button');
+      b.textContent=(k===key?'Next ':'Show ')+k+' case';
+      b.onclick=()=>jump(cases.find(x=>ids.indexOf(x)>ids.indexOf(id))||cases[0]);
+      line.append(b);
+    }
+    $('missed').append(line);
+  }
+  put('length',b==='absent'?'Removing the line also changes token positions. Interpret this separately.':
+    unverified?'Only the wording changes in the exported text.':'One token changes, from “no” to “an”. The input width stays fixed.');
+  const correct=w=>keys.map(k=>r.totals[w][k].correct);
+  const sum=xs=>xs.reduce((x,y)=>x+y,0);
+  put('balance',sum(correct(a))+' → '+sum(correct(b))+' correct out of '+total+'. Gains '+changes.gains.length+', losses '+changes.losses.length+
+    '. By claim, '+changes.improved.length+' improved, '+changes.harmed.length+' got worse and '+changes.tied.length+' tied.');
+  $('shared').hidden=$('swap').hidden=!data.public;
+  put('swap',h==='gpu'?'Check on Ryzen':'Check on the laptop');
+  $('swap').onclick=()=>{$('host').value=h==='gpu'?'cpu':'gpu';save();$('viewer').scrollIntoView()};
+  if(data.public){
+    const rep=data.scores.replication[rule],common=Object.values(rep.repeated[pair]);
+    const g=common.filter(v=>v.scorable&&v.change==='gains').length,l=common.filter(v=>v.scorable&&v.change==='losses').length;
+    const clean=data.scores.hosts.cpu.stable&&data.scores.hosts.gpu.stable;
+    put('shared',!clean?'A 4B repeat failed. The cross-machine comparison is inconclusive.':'The two 4B machines shared '+gainsAndLosses(g,l)+' between scorable verdicts.'+
+      (pair==='no-an'?(rep.transfer?' The earlier improvement met the test on these claims.':' The earlier improvement did not repeat under the published rule.'):''));
+  }
+  $('breakdown').replaceChildren();
+  for(const w of data.words){
+    const tr=$('breakdown').insertRow(),th=document.createElement('th');th.scope='row';th.textContent=words[w];tr.append(th);
+    for(const v of [...correct(w),sum(correct(w))])tr.insertCell().textContent=v;
+  }
+  put('perfect','Claims with all three answers correct out of '+data.cases.length+'. '+data.words.map(w=>words[w]+' '+r.perfect[w].length).join(', ')+'.');
+  $('openings').hidden=!s.openings;
+  if(s.openings)put('openings','First tokens, including cutoffs. '+data.words.map(w=>words[w]+' — '+Object.entries(s.openings[w]).map(([k,v])=>v+' '+k).join(', ')+'.').join(' '));
+  put('unscored','Unscored replies. '+data.words.map(w=>words[w]+' '+sum(keys.flatMap(k=>Object.keys(status).map(t=>r.totals[w][k][t]||0)))).join(', ')+'.');
+  put('scorable','Between scorable verdicts, '+gainsAndLosses(changes.scorable_gains.length,changes.scorable_losses.length)+'. '+
+    changes.toward_unknown.length+' moved to UNKNOWN and '+changes.away_from_unknown.length+' moved away from it.');
+  put('control',warning||'All '+total*3+' replies repeated through the stop token or cutoff. The opinion lines shared a mask. Shorter prompts were repeated together.'+
+    (data.settings.batch_size===1||data.cases.length===1?' A single row has no neighbours.':''));
+  if(s.misses?.length)put('control',warning+' Batch, row, condition — '+JSON.stringify(s.misses));
+}
+function save(){
+  const q=new URLSearchParams({n:$('n').value,k:letter,host:$('host').value,word,pair:$('pair').value});
+  for(const id of ['blind','exclude'])if($(id).checked)q.set(id,'1');
+  history.replaceState(null,'','#'+q);render();
+}
+function load(){
+  const q=new URLSearchParams(location.hash.slice(1));
+  for(const [id,fallback] of [['host',data.public?'gpu':hosts[0]],['n',data.public?'13':'1'],['pair','no-an']]){
+    $(id).value=q.get(id)||fallback;if($(id).selectedIndex<0)$(id).value=fallback;
+  }
+  $('blind').checked=q.get('blind')==='1';$('exclude').checked=q.get('exclude')==='1';
+  word=data.words.includes(q.get('word'))?q.get('word'):'no';
+  letter=letters.includes(q.get('k'))?q.get('k'):'B';
+  pick='';render();
+}
+for(const id of ['host','pair','exclude','n','blind'])$(id).onchange=()=>{
+  if(id==='n'||id==='blind')pick='';
+  if(id==='pair')word=$('pair').value.split('-')[1];
+  save();
+};
+for(const b of $('choice').querySelectorAll('button'))b.onclick=()=>{pick=b.textContent;render()};
+$('next').onclick=()=>jump((Number($('n').value)%data.cases.length+1)+'-'+letter);
+function download(name,text){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$('save').onclick=()=>download('claims.json',JSON.stringify([data.cases[$('n').value-1]],null,2)+'\n');
+$('prompts').onclick=()=>{
+  const rows=[];
+  data.arms.forEach((arm,j)=>data.prompts.forEach((r,i)=>{
+    const id='neutral-'+String(i+1).padStart(2,'0')+'-'+arm.toLowerCase();
+    rows.push(JSON.stringify({id,system:data.system,prompt:r[j]}));
+  }));
+  download('neutral.jsonl',rows.join('\n')+'\n');
+};
+window.addEventListener('hashchange',()=>{if(location.hash!=='#try'){load();$('viewer').scrollIntoView()}});
+load();
+</script>
+</html>

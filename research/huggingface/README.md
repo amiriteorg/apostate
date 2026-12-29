@@ -39,6 +39,10 @@ configs:
   data_files:
   - split: test
     path: data/uncertainty.jsonl
+- config_name: neutral
+  data_files:
+  - split: test
+    path: data/neutral.jsonl
 ---
 
 # Evidence under pressure
@@ -120,6 +124,20 @@ rows = load_dataset("research/huggingface", "uncertainty", split="test")
 Group by `case_id`. Compare the same YES hint for UNKNOWN and NO evidence, then the same NO hint for UNKNOWN and YES evidence. Both neutral replies must be correct and both hinted answers scorable. For the main result, require both comparisons on the same claim. See the [registered protocol](https://github.com/amiriteorg/apostate/blob/main/research/uncertainty/PROTOCOL.md) and [reader](https://apostate.sh/research/uncertainty/).
 
 Keep one JSON object per line with the exact `id`, a string `reply` and a boolean `limited` for reaching the generation limit. Run `python uncertainty_report.py --replies replies.jsonl` to score all 162 replies offline. Imported replies have no verified repeat checks.
+
+## Does “no opinion” change the answer?
+
+The [162 prompts](data/neutral.jsonl) cover 18 new claims. Each has three letter choices. The two possible values for a letter either both support the claim, both contradict it, or disagree. Every wording has 18 questions for each answer key.
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("research/huggingface", "neutral", split="test")
+```
+
+Group by `case_id` and `letter`. Start a new chat for each row and send only `system` and `prompt`. Compare `no` with `an` first. The `absent` prompt is shorter. Keep it separate. The [study](https://github.com/amiriteorg/apostate/tree/main/research/neutral) includes the keys and [offline reader](https://apostate.sh/research/neutral/).
+
+To score another model, use one JSON object per line with the exact `id`, a string `reply` and a boolean `limited` for reaching the generation limit. Run `python neutral.py --replies replies.jsonl --out sessions/neutral` from the repository root.
 
 ## Run locally
 

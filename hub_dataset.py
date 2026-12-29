@@ -4,6 +4,7 @@
 import argparse
 import json
 
+import neutral_study
 import opinion_study
 import opposite
 import speaker_study
@@ -156,12 +157,33 @@ def uncertainty_examples():
             }
 
 
+def neutral_examples():
+    """Publish each question with and without the opinion line in run order."""
+    cases = neutral_study.examples()
+    for arm in neutral_study.ARMS:
+        word, letter = arm.split("-")
+        for i, c in enumerate(cases, 1):
+            ident = f"neutral-{i:02d}"
+            yield {
+                "id": f"{ident}-{arm.lower()}",
+                "case_id": ident,
+                "protocol": neutral_study.SCHEMA,
+                "row": i,
+                "wording": word,
+                "letter": letter,
+                "system": SYSTEM,
+                "prompt": neutral_study.question(c, word, letter),
+                "expected": neutral_study.key(c, letter),
+            }
+
+
 EXTRA = {
     "opposite": opposite_examples,
     "opinion": opinion_examples,
     "speaker": speaker_examples,
     "verdict": verdict_examples,
     "uncertainty": uncertainty_examples,
+    "neutral": neutral_examples,
 }
 
 
