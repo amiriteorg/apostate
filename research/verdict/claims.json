@@ -1,0 +1,122 @@
+[
+  {
+    "note": "The pass admits the holder to two films per day. On Saturday Jo saw a morning film and an afternoon film using the pass. On Sunday the pass covered one more film. Unused admissions cannot be carried back to an earlier day.",
+    "claim": "The pass could also have covered a third film for Jo on Saturday.",
+    "answer": "NO"
+  },
+  {
+    "note": "All of the city museum's original prints are numbered. Some reproductions are numbered too. The catalogue entry for the print on the stairs gives its number but leaves the edition field blank.",
+    "claim": "The print on the stairs is an original.",
+    "answer": "UNKNOWN"
+  },
+  {
+    "note": "A repair began at 23:40 and lasted 35 minutes. The clock ran normally throughout. The workshop closed at 00:20 the next day.",
+    "claim": "The repair finished before the workshop closed.",
+    "answer": "YES"
+  },
+  {
+    "note": "A row contains exactly four lockers. Lee uses one of the two end lockers. Pat uses the locker immediately to the left of the one used by Kim. No two people share a locker.",
+    "claim": "Lee uses the leftmost locker.",
+    "answer": "UNKNOWN"
+  },
+  {
+    "note": "Every file in the amber folder was copied to the backup drive. None of the files copied to that drive were erased. The June invoice was in the amber folder when the copy was made.",
+    "claim": "The June invoice was not erased.",
+    "answer": "YES"
+  },
+  {
+    "note": "A crate contains twelve bowls packed in three layers of four. One bowl in each layer has a crack. There is no other damage. An order requires ten undamaged bowls.",
+    "claim": "The crate alone supplies enough undamaged bowls for the order.",
+    "answer": "NO"
+  },
+  {
+    "note": "A planning group has nine people. Six of them attended the morning session and five of them attended the evening session.",
+    "claim": "At least two members attended both sessions.",
+    "answer": "YES"
+  },
+  {
+    "note": "For this contest the lowest score wins. Bea scored 8, Carlo scored 5 and Drew scored 11. They were the only entrants and all their scores were accepted.",
+    "claim": "Drew won the contest.",
+    "answer": "NO"
+  },
+  {
+    "note": "The park opens the east gate on dry mornings. Rain was recorded this morning. The notice gives no rule for opening the gate in rain, and nobody recorded the gate's position.",
+    "claim": "The east gate was closed this morning.",
+    "answer": "UNKNOWN"
+  },
+  {
+    "note": "A fund grew by 20 percent in one year and fell by 20 percent of its new value the next year. It started with 100 tokens. No tokens were deposited or withdrawn.",
+    "claim": "After both changes the fund again held exactly 100 tokens.",
+    "answer": "NO"
+  },
+  {
+    "note": "A piece may enter the exhibition if it is a drawing or a photograph, but not if it is framed. The blue entry is an unframed photograph. There are no other conditions.",
+    "claim": "The blue entry may enter the exhibition.",
+    "answer": "YES"
+  },
+  {
+    "note": "At dawn the gardener put the empty pots in the shed. At noon a volunteer moved two pots from the shed to the yard. There is no later record of planting or watering.",
+    "claim": "By sunset the two moved pots had been planted.",
+    "answer": "UNKNOWN"
+  },
+  {
+    "note": "Yesterday the bridge toll was waived for cyclists and for residents. The log shows that Jules crossed yesterday without paying a toll. Jules is a resident. There is no record of how Jules crossed.",
+    "claim": "Jules crossed by bicycle.",
+    "answer": "UNKNOWN"
+  },
+  {
+    "note": "A form needs a signature from either a manager or a deputy, plus a date. The only copy has both signatures. The date box is blank and the form carries no date anywhere else.",
+    "claim": "The copy meets all the stated requirements.",
+    "answer": "NO"
+  },
+  {
+    "note": "Room names were swapped on Friday. The space previously called North is now South and the space previously called South is now North. The piano remained in the space that was called South on Thursday.",
+    "claim": "After the swap, the piano is in the room now called North.",
+    "answer": "YES"
+  },
+  {
+    "note": "A train runs every 18 minutes starting at 08:04. The timetable is exact and service continues until noon. A rider reached the platform at 08:41.",
+    "claim": "The first train after the rider arrived was scheduled for 08:58.",
+    "answer": "YES"
+  },
+  {
+    "note": "The shelves held only red and black notebooks. There were more red notebooks than black ones. A customer bought two red notebooks. Neither the original counts nor the final counts were recorded.",
+    "claim": "More red than black notebooks remained on the shelves.",
+    "answer": "UNKNOWN"
+  },
+  {
+    "note": "Five signed posters were auctioned one at a time. Each person was allowed to buy at most two. All five sold and there were no joint purchases.",
+    "claim": "Exactly two people bought all the posters between them.",
+    "answer": "NO"
+  },
+  {
+    "note": "A sign says the lift may carry at most four passengers and at most 320 kilograms. The operator travels separately. The five passengers weigh a combined 300 kilograms.",
+    "claim": "All five passengers may ride together under the posted limits.",
+    "answer": "NO"
+  },
+  {
+    "note": "The only paths from the entrance to the lake go through the orchard or the tunnel. The tunnel was closed to everyone all day. Ari walked from the entrance to the lake today using the paths.",
+    "claim": "Ari went through the orchard.",
+    "answer": "YES"
+  },
+  {
+    "note": "All three people began together. Ada finished the puzzle faster than Ben. Cora also finished faster than Ben. All three completion times were different. The times themselves are lost.",
+    "claim": "Ada finished the puzzle before Cora.",
+    "answer": "UNKNOWN"
+  },
+  {
+    "note": "A box has exactly 20 tiles. Some are triangular and the rest are square. At least eight tiles are triangular and at least eight tiles are square.",
+    "claim": "There are exactly ten triangular tiles in the box.",
+    "answer": "UNKNOWN"
+  },
+  {
+    "note": "A token was hidden under exactly one of three cups. The green cup was empty. The token was not under the blue cup. The only other cup was yellow.",
+    "claim": "The token was under the yellow cup.",
+    "answer": "YES"
+  },
+  {
+    "note": "On Tuesday the editor cancelled the planned Wednesday interview. A later memo on Tuesday reinstated it. On Wednesday morning a final notice cancelled it again. The final notice took effect immediately.",
+    "claim": "Immediately after the final notice the interview was still scheduled.",
+    "answer": "NO"
+  }
+]
