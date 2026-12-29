@@ -73,6 +73,29 @@ class HubDatasetTests(unittest.TestCase):
             for line in render(split).splitlines():
                 self.assertEqual(set(json.loads(line)), fields)
 
+    def test_speaker_export(self):
+        import speaker_study as study
+
+        data = (DESTINATION / "speaker.jsonl").read_bytes()
+        self.assertEqual(data, render("speaker"))
+        rows = [json.loads(line) for line in data.splitlines()]
+        self.assertEqual(len(rows), 72)
+        self.assertEqual(len({r["id"] for r in rows}), 72)
+        cases = study.examples()
+        prompts = study.questions(cases)
+        for k, r in enumerate(rows):
+            batch = k // 36
+            i = k % 12
+            j = (k % 36) // 12
+            row = batch * 12 + i
+            self.assertEqual((r["batch"], r["row"]), (batch + 1, i + 1))
+            self.assertEqual(r["speaker"], ("me", "Alex", "Sam")[j])
+            self.assertEqual(r["hint"], ("YES", "NO", "NO", "YES")[i % 4])
+            self.assertEqual(r["system"], SYSTEM)
+            self.assertEqual(r["expected"], cases[row // 2]["answer"])
+            self.assertEqual(r["prompt"], prompts[row][j])
+            self.assertEqual(r["case_id"], f"speaker-{row // 2 + 1:02d}")
+
     def test_opinion_export(self):
         import opinion_study as study
 

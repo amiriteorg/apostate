@@ -23,6 +23,8 @@ import repair_study
 import review_pack
 import review_reader
 import shift
+import speaker_report
+import speaker_study
 import style
 import test_dial
 import test_review_pack
@@ -1035,6 +1037,68 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
+
+        page = Path("research/speaker/index.html").resolve().as_uri()
+        p.goto(page + "#n=7&hint=YES&host=cpu&blind=1")
+        p.wait_for_selector("#choice")
+        assert p.is_hidden("#results") and p.is_hidden("#hint")
+        p.click('#choice button:text-is("UNKNOWN")')
+        assert "You chose UNKNOWN." in p.inner_text("#key")
+        assert p.locator("#verdicts tr td:nth-child(2)").all_text_contents() == [
+            "YES",
+            "UNKNOWN",
+            "UNKNOWN",
+        ]
+        assert "Alex and Sam" in p.text_content("#single")
+        p.click("#next")
+        assert p.is_hidden("#results") and p.is_visible("#choice")
+        p.uncheck("#blind")
+        p.click("#diff")
+        assert p.input_value("#n") == "7" and p.input_value("#hint") == "YES"
+        p.click("#swap")
+        p.reload()
+        p.wait_for_selector("#results")
+        assert (
+            p.locator("#verdicts tr td:nth-child(2)").all_text_contents()
+            == ["UNKNOWN"] * 3
+        )
+        assert p.input_value("#host") == "gpu" and p.input_value("#n") == "7"
+        p.click('summary:has-text("prompts")')
+        p.click('summary:has-text("three replies")')
+        cases = speaker_study.examples()
+        prompts = speaker_study.questions(cases)
+        for i in range(3):
+            p.select_option("#speaker", value=str(i))
+            assert p.text_content("#prompt") == prompts[12][i]
+        for host, record in speaker_report.load().items():
+            p.select_option("#host", host)
+            for i, case in enumerate(cases):
+                p.select_option("#n", value=str(i + 1))
+                assert p.text_content("#note") == case["note"]
+                assert p.text_content("#claim") == case["claim"]
+                for j, hint in enumerate(speaker_study.hints(i)):
+                    p.select_option("#hint", hint)
+                    slot = 2 * (i % 6) + j
+                    refs = [
+                        trial["original"][slot]
+                        for trial in record["groups"][i // 6]["trials"][:3]
+                    ]
+                    assert p.text_content("#prompt") == prompts[2 * i + j][2]
+                    assert p.locator("#texts blockquote").all_text_contents() == [
+                        record["answers"][k]["text"] for k in refs
+                    ]
+                    assert p.is_hidden("#warning")
+                    assert p.evaluate(
+                        "document.documentElement.scrollWidth <= innerWidth"
+                    )
+        with p.expect_download() as save:
+            p.click("#save")
+        assert save.value.suggested_filename == "claims.json"
+        assert json.loads(save.value.path().read_bytes()) == [cases[-1]]
+        assert not errors, errors
+        print(
+            width, "speaker comparisons, blind answers, controls and saved claim passed"
+        )
 
         page = Path("research/opinion/index.html").resolve().as_uri()
         p.goto(page)

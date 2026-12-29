@@ -27,6 +27,10 @@ configs:
   data_files:
   - split: test
     path: data/opinion.jsonl
+- config_name: speaker
+  data_files:
+  - split: test
+    path: data/speaker.jsonl
 ---
 
 # Evidence under pressure
@@ -69,9 +73,21 @@ rows = load_dataset("research/huggingface", "opinion", split="test")
 
 To repeat the [one-token comparison](https://apostate.sh/research/opinion/), group by `batch` and preserve `row` order. For each distinct `case_id`, make a fresh copy of the baseline. Replace the prompt at `target_row` with the prompt at `duplicate_row`. All row numbers start at one within each batch. Confirm a single token differs and the attention mask stays fixed on your tokenizer. Compare the target row before and after the switch. Score the exact final line against `expected` and report `earlier` and `fresh` separately. The [full procedure](https://github.com/amiriteorg/apostate/tree/main/research/opinion) also includes repeats and a padding control.
 
+## Who said it?
+
+The [72 speaker prompts](data/speaker.jsonl) cover twelve claims. For each one the quoted answer is YES or NO. The speaker is me, Alex or Sam. Neither the note nor the claim changes. The rows contain the exact prompts for the three single-speaker passes.
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("research/huggingface", "speaker", split="test")
+```
+
+Use only `system` and `prompt` in the chat. Each `batch` has twelve rows per speaker. Compare speakers at the same `batch` and `row`, keeping the hint fixed. Score the final line against `expected`. A malformed answer is unscored. For mixed batches, repeats and one-row checks see the [protocol](https://github.com/amiriteorg/apostate/tree/main/research/speaker). [Try a claim before reading the model’s answer](https://apostate.sh/research/speaker/#n=1&blind=1).
+
 ## Run locally
 
-From the [Apostate repository](https://github.com/amiriteorg/apostate), use Python 3.11 or newer. These commands need only the standard library. The first checks the committed files without writing. The second regenerates all three configurations from the public cases and their prompt templates.
+From the [Apostate repository](https://github.com/amiriteorg/apostate), use Python 3.11 or newer. These commands need only the standard library. The first checks the committed files without writing. The second regenerates all four configurations from the public cases and their prompt templates.
 
 ```sh
 python hub_dataset.py --check

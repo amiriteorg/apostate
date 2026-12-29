@@ -500,9 +500,11 @@ def pages(publish):
     import review_pack
     import review_reader
     import shift_report
+    import speaker
     import style_report
     from choices import HERE, reader
 
+    publish(ROOT / "research/speaker/index.html", speaker.published())
     publish(ROOT / "research/opinion/index.html", opinion.published())
     publish(ROOT / "research/long/index.html", long_reply.page())
     publish(ROOT / "research/mixed/index.html", mixed_report.page())

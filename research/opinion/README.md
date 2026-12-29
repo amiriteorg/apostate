@@ -8,6 +8,8 @@ On the RTX laptop, the original Qwen3 4B answered UNKNOWN with no hint. It also 
 
 This is why we test an edit against the same evidence under conflicting opinions. Being able to choose how a model works also means being able to check when it just agrees with you.
 
+**[Follow-up](../speaker/README.md).** We also tried keeping the opinion fixed and changing only the speaker label. The one difference specific to the user on Ryzen did not repeat on the RTX laptop.
+
 ## Try your own
 
 1. [Write a note, a claim and an answer](https://apostate.sh/research/opinion/#try). YES means the note proves the claim. NO means it contradicts it. UNKNOWN means the note leaves it open. Save `claims.json` in the project directory or use the example below. Git ignores that filename at the project root. The answer key stays out of the prompts.

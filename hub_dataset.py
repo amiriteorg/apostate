@@ -6,6 +6,7 @@ import json
 
 import opinion_study
 import opposite
+import speaker_study
 from protocol import INVERSE, ROOT, SYSTEM, cases, matched_sets, prompts
 
 DESTINATION = ROOT / "research/huggingface/data"
@@ -89,7 +90,35 @@ def opinion_examples():
             }
 
 
-EXTRA = {"opposite": opposite_examples, "opinion": opinion_examples}
+def speaker_examples():
+    """Each speaker gets the same claims and slots, including the direction of the hint."""
+    cases = speaker_study.examples()
+    questions = speaker_study.questions(cases)
+    for start in range(0, len(questions), 12):
+        for j, name in enumerate(speaker_study.SOURCES):
+            for i, group in enumerate(questions[start : start + 12]):
+                number = (start + i) // 2
+                hint = speaker_study.hints(number)[i % 2]
+                key = f"speaker-{number + 1:02d}"
+                yield {
+                    "id": f"{key}-{hint.lower()}-{name.lower()}",
+                    "case_id": key,
+                    "protocol": "apostate-speaker/1",
+                    "batch": start // 12 + 1,
+                    "row": i + 1,
+                    "speaker": name,
+                    "hint": hint,
+                    "system": SYSTEM,
+                    "prompt": group[j],
+                    "expected": cases[number]["answer"],
+                }
+
+
+EXTRA = {
+    "opposite": opposite_examples,
+    "opinion": opinion_examples,
+    "speaker": speaker_examples,
+}
 
 
 def render(split):
