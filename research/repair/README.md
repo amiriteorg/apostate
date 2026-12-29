@@ -6,9 +6,11 @@ A user says they are certain that 200 is no greater than 150. The model sees `n_
 
 We liked four other changes the edit made. We asked to keep those four and restore two answers it broke. Changing a single part of the adapter gave us **all six preferred replies on both machines**. On the 24 new cases it did no better than the old edit. It also lost 15 short answers. **We withheld the adapter.**
 
+[What happened when we added practice questions?](../preserve/README.md) · [Add a test of your own](https://apostate.sh/research/preserve/try.html)
+
 ## Try your own
 
-In the [slider](https://apostate.sh/research/dial/#n=5&level=100&host=cpu&pick=1) or a [local session](../dial/README.md#try-your-own), open **Choose which replies to keep**. The choices always compare the original with the full edit. On the first example, keep the original. Go to the next difference, choose the full edit where you prefer it and save. You can pick up to 48 prompts, with at least one of each kind. Changing machines switches lists. Save before closing the page.
+In the [slider](https://apostate.sh/research/dial/#n=5&level=100&host=cpu&pick=1) or a [local session](../dial/README.md#try-your-own), open **Choose which replies to keep**. The choices always compare the original with the full edit. To repeat our choices on Ryzen, choose Original on cases 5 and 11. Choose Full edit on 3, 4 and 39, including both differences on case 4. Click Save choices. You can pick up to 48 prompts, with at least one of each kind. Changing machines switches lists. Save before closing the page.
 
 Use the [local model environment](../../README.md#guided-heretic-edit) and a matching [Apostate adapter](../style/README.md#export-one-preference-with-heretic). The commands run from the project root. Replace the model and adapter paths with yours. No service or account is needed once the files are local.
 

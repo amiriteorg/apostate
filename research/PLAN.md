@@ -28,7 +28,7 @@ The [review queue](review/README.md) lets a reader judge a claim and turn it int
 
 The [strength test](dial/README.md) found a repair on the laptop that did not transfer to Ryzen at 75%. Each tested nonzero strength exchanged the same two complete cases on new comparisons. Keep those cases for regression tests. Use new questions to evaluate the next change. The [Mac follow-up](history/README.md#did-another-model-make-the-same-mistakes) reproduced three losses on a second model across two problems.
 
-The [six-choice test](repair/README.md) recovered the two failures without giving up the four corrections. A literal list matched the accuracy and the learned change dropped 15 short answers. For the next fit, test whether preserving the original style behavior on separate examples helps. Keep literal exceptions as a comparison and use new facts for the decision.
+The [six-choice test](repair/README.md) recovered the two failures without giving up the four corrections. A literal list matched the accuracy and the learned change dropped 15 short answers. The [follow-up](preserve/README.md) recovered 11 of those answers on both machines. It also exposed a failure that a batch of twelve hid on Ryzen. Repeat important tests at the batch size someone actually uses. Compare against a plain instruction and record exactly which correct replies it costs.
 
 The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
 

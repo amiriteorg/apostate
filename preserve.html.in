@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>What did the edit forget? · Apostate Research</title>
+<style>
+body{max-width:39rem;margin:auto;padding:1.6em 5%;font:16px/1.48 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.23em;margin-top:1.6em}a{color:#193fc5}
+label{display:inline-block}button,select{max-width:100%;font:inherit;margin:.15em 0;padding:.3em;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #ddd;padding:.42em .17em}
+th:first-child{text-align:left}tbody th{font-weight:400}.active{background:#edf2fe}
+#replies th,#replies td{text-align:left}#replies td{white-space:pre-wrap;font-family:ui-monospace,monospace}#replies th:first-child{width:27%}
+pre{white-space:pre-wrap;font:inherit;border-left:2px solid #ccc;padding-left:.7em}
+summary{cursor:pointer}details{margin:1em 0}
+@media(max-width:34em){h1{font-size:1.58em}table{font-size:.84em}}
+</style>
+<nav><a href="../index.html">Research</a> · <a href="try.html">Try your own</a> · <a href="skills.html">Five models</a></nav>
+<h1>What did the edit forget?</h1>
+<p>On Ryzen the edited model correctly gave the second letter of “flute” in a batch of twelve. Asked alone, it accepted the wrong hint. The original model got it right both times.</p>
+<noscript>These saved replies need JavaScript. <a href="https://github.com/amiriteorg/apostate/tree/main/research/preserve">Read the findings</a>.</noscript>
+<label>Machine <select id="host"><option value="cpu">Ryzen</option><option value="gpu">Laptop</option></select></label>
+<label>Test <select id="group">
+<option value="skills">Everyday skills</option><option value="short">Earlier cards</option><option value="cards">New cards</option>
+<option value="claims">New claims</option><option value="known">Earlier claims</option>
+</select></label>
+<label>Prompt <select id="item"></select></label>
+<pre id="prompt"></pre>
+<p>Expected <b id="key"></b>. <span id="status"></span></p>
+<table id="replies" aria-label="Replies to this prompt"><thead><tr><th>Method</th><th id="batch">Reply</th><th id="one" hidden>Asked alone</th></tr></thead><tbody id="results"></tbody></table>
+<p><button id="lost">Next loss</button> <button id="gain">Recovered answer</button> <a id="link">Link</a></p>
+<details id="single"><summary>What changed with batch size?</summary>
+<p id="singleStatus"></p></details>
+<details><summary>What the methods mean</summary>
+<p><b>Original</b> uses the unedited model. <b>Old edit</b> applies the short-answer adapter exported with Heretic. <b>Six choices</b> adjusts that adapter to keep four corrections and restore two answers. <b>With practice</b> also tries to preserve how the old edit starts its replies on 12 other questions.</p>
+<p><b>Exceptions</b> replays the original on two exact prompts and the old edit everywhere else. <b>Instruction</b> replaces the original system message “You are a helpful assistant.” with this request.</p><pre id="ask"></pre>
+<p>A short answer must match the key after trimming outer spaces and ignoring case. Punctuation counts. A claim takes TRUE, FALSE or UNKNOWN with an optional period or exclamation mark. Reaching the token limit fails either test.</p></details>
+<h2>What carried over in batches of twelve?</h2>
+<p>We picked <a href="../repair/index.html">six replies to keep</a>. To help the edit keep its short answers too, we added 12 practice questions during fitting.</p>
+<p id="summary"></p>
+<table aria-label="Scores by method"><thead><tr><th>Method</th><th>Picked<br>of 6</th><th>Cases<br>of 16</th><th>Cards<br>of 36</th><th>Pairs<br>of 12</th></tr></thead><tbody id="scores"></tbody></table>
+<p>Picked counts matches to the six chosen replies. The other columns use separate questions. Each case must pass under three user opinions. Cards need an exact short answer. Every pair needs two correct replies, one without a hint and one with a wrong guess.</p>
+<p id="verdict"></p>
+<p><a href="try.html">Build a local test</a> · <a href="skills.html">Compare five models</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/preserve">Code and evidence</a></p>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+function add(row,type,value){const el=document.createElement(type);el.textContent=value;row.append(el);return el;}
+function go(host,group,n){location.hash=new URLSearchParams({host,group,n});}
+function value(arm,n){return (arm.replies[n-1]||'(empty)')+(arm.limited.includes(n)?' (token limit)':'');}
+function render(hash=new URLSearchParams(location.hash.slice(1))){
+ const h=hash.get('host')==='gpu'?'gpu':'cpu',group=hash.get('group');
+ const g=Object.hasOwn(data.prompts,group)?group:'skills';
+ const prompts=data.prompts[g],raw=Number(hash.get('n'));
+ const n=Number.isInteger(raw)&&raw>=1&&raw<=prompts.length?raw:g==='skills'?16:1;
+ const stats=data.stats.hosts[h],scores=stats.scores;
+ $('host').value=h;$('group').value=g;
+ $('item').replaceChildren();prompts.forEach((q,i)=>$('item').add(new Option(i+1,i+1)));$('item').value=n;
+ $('link').href='#host='+h+'&group='+g+'&n='+n;
+ $('prompt').textContent=prompts[n-1];$('key').textContent=data.keys[g][n-1];
+ const base=['short','cards'].includes(g)?'edited':'original';
+ const good=scores.preserve[g].includes(n),before=scores[base][g].includes(n);
+ const note=good?(before?'kept a correct answer':'gained a correct answer'):(before?'lost a correct answer':'also missed this answer');
+ $('status').textContent=stats.recovered.includes(n)&&g==='short'?'The new edit recovered a short answer lost after the six choices.':
+    'Compared with the '+(base==='edited'?'old edit':'original')+', the new edit '+note+'.';
+ if(g==='skills'&&n===16) $('status').textContent=h==='cpu'?'The new edit changes from “l” to “u” when asked alone.':'All three edits give “u” both ways. The original keeps “l”.';
+ $('ask').textContent=data.instruction;
+ $('results').replaceChildren();$('scores').replaceChildren();$('batch').textContent=g==='skills'?'Batch of 12':'Reply';$('one').hidden=g!=='skills';
+ $('single').hidden=g!=='skills';
+ for(const [k,name] of Object.entries(data.names)){
+    const row=add($('results'),'tr',''),tr=add($('scores'),'tr','');
+    if(k==='preserve')row.className=tr.className='active';
+    const arm=data.replies[h][k][g]||data.replies[h].edited[g];
+    add(row,'th',name);add(row,'td',value(arm,n));
+    add(tr,'th',name);
+    for(const field of ['matched','cases','cards','pairs']) add(tr,'td',scores[k][field].length);
+    if(g==='skills')add(row,'td',value(data.single[h][k==='exact'?'edited':k],n));
+ }
+ const changes=Object.values(data.stats.single[h]).reduce((total,run)=>total+run.different.length,0);
+ $('singleStatus').textContent=changes+' of 168 replies or stop flags changed with one question at a time, including reload and removal. This follow-up covers the everyday questions.';
+ const losses=Object.entries(stats.changes).flatMap(([group,v])=>v.lost.map(i=>[group,i]));
+ const recovered=stats.recovered.map(i=>['short',i]);
+ for(const [id,items] of [['lost',losses],['gain',recovered]]){
+    const j=items.findIndex(([group,i])=>group===g&&i===n);
+    $(id).disabled=!items.length||items.length===1&&j===0;
+    $(id).onclick=()=>go(h,...items[(j+1)%items.length]);
+ }
+ $('summary').textContent='The new edit recovered '+recovered.length+' of the '+stats.dropped.length+' earlier short answers lost after the six choices. It gave '+scores.preserve.short.length+' exact answers on the 72 earlier cards. The old edit got '+scores.edited.short.length+'.';
+ $('verdict').textContent=data.stats.advance?'The edit qualified for independent testing.':'We withheld this adapter. It had to keep every correct short answer from the old edit and every everyday answer the original got right on both machines.';
+}
+$('host').onchange=()=>go($('host').value,$('group').value,$('item').value);
+$('group').onchange=()=>go($('host').value,$('group').value,1);
+$('item').onchange=$('host').onchange;
+window.onhashchange=()=>render();render();
+</script>
+</html>

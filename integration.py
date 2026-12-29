@@ -20,6 +20,8 @@ import directions
 import either
 import history
 import opposite
+import preserve
+import preserve_report
 import repair_reader
 import repair_study
 import review_edit
@@ -438,3 +440,40 @@ def check_repairs():
 
 
 check_repairs()
+
+
+def check_preservation():
+    raw = preserve_report.published()
+    preserve_report.report(raw)
+    count = 0
+    with TemporaryDirectory() as folder:
+        for data in raw.values():
+            for name, run in data["arms"].items():
+                system = data["instruction" if name == "instruction" else "system"]
+                for group, source in [
+                    ("known", repair_study.HERE),
+                    ("claims", preserve.HERE),
+                ]:
+                    if group not in run:
+                        continue
+                    reply = run[group]
+                    assert not reply["limited"]
+                    texts = reply["replies"]
+                    rows = cases(source / "cases.json")[: len(texts) // 3]
+                    pack = Path(folder) / "batch.json"
+                    pack.write_text(json.dumps(rows))
+                    right = preserve_report.hits(
+                        group, preserve_report.answers()[group][: len(texts)], reply
+                    )
+                    check(
+                        configured(pack, system),
+                        Replay(prompts(rows), system, texts),
+                        len(preserve_report.complete(right, 3)) / len(rows),
+                    )
+                    count += len(texts)
+    print(
+        f"Heretic verified {count} classification replies from the preservation study."
+    )
+
+
+check_preservation()

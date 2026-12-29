@@ -40,7 +40,7 @@ def choices(data):
     return items
 
 
-def preservation(data, selected, check):
+def preservation(data, selected, check, *, fitting=True):
     """Keep practice prompts separate from choices and both kinds of tests."""
     if not isinstance(data, dict) or set(data) != {"practice", "test"}:
         raise ValueError("Provide practice prompts and separate test pairs.")
@@ -51,7 +51,8 @@ def preservation(data, selected, check):
 
     if (
         not isinstance(practice, list)
-        or not 1 <= len(practice) <= 48
+        or (fitting and not practice)
+        or len(practice) > 48
         or not all(map(valid, practice))
         or not isinstance(pairs, list)
         or not 1 <= len(pairs) <= 96
@@ -60,7 +61,7 @@ def preservation(data, selected, check):
         )
     ):
         raise ValueError(
-            "Use 1–48 practice prompts and 1–96 [question, exact answer] pairs."
+            "Use up to 48 practice prompts and 1–96 [question, exact answer] pairs. Fitting needs a practice prompt."
         )
     prompts = [*practice, *(q for q, _ in pairs)]
     used = {q.strip().casefold() for q in selected + protocol.prompts(check)}
@@ -240,7 +241,7 @@ def write_copy(source, dest, state, base, original, plan, kind, practice=None):
     return adapter.fingerprint(dest)
 
 
-def replay(model, tok, source, copy, plan, compute, check):
+def replay(model, tok, source, copy, plan, compute, check, preserve=None):
     """Read both adapters back from disk. Measure text independently of the fit."""
     from dial import infer
 
@@ -260,13 +261,37 @@ def replay(model, tok, source, copy, plan, compute, check):
         arm = arms[k] = {}
         for label, qs in [("choices", questions), ("test", tests)]:
             arm[label] = infer(current, tok, qs, protocol.SYSTEM, compute.batch_size)
+        if preserve is not None:
+            arm["skills"] = infer(
+                current,
+                tok,
+                [q for q, _ in preserve["test"]],
+                protocol.SYSTEM,
+                compute.batch_size,
+                limit=24,
+            )
         if wrapped is not None:
             model = wrapped.unload().eval()
     if arms.pop("restored") != arms["original"]:
         raise ValueError(
             "Removing the adapter changed at least one reply or stop flag."
         )
-    return {"plan": plan, "check": check, "arms": arms}
+    data = {"plan": plan, "check": check, "arms": arms}
+    if preserve is not None:
+        data["preserve"] = preserve
+    return data
+
+
+def exact_hits(pairs, result):
+    """IDs start at one. Truncated text can never be an exact answer."""
+    return [
+        i
+        for i, ((_, key), reply) in enumerate(
+            zip(pairs, result["replies"], strict=True), 1
+        )
+        if i not in result["limited"]
+        and reply.strip().casefold() == key.strip().casefold()
+    ]
 
 
 def replay_page(data):
@@ -308,6 +333,31 @@ def replay_page(data):
         group(q, "choices", i, title)
     body = f"<h1>{matched} of {len(qs)} choices matched</h1><p>Each choice compares the exact reply and token limit with the side you chose in this run. Both sides can give the same answer. Removing the adapter restored every original reply.</p>"
     body += "".join(pieces)
+    if "preserve" in data:
+        pieces.clear()
+        pairs = data["preserve"]["test"]
+        hits = {k: set(exact_hits(pairs, arms[k]["skills"])) for k in names}
+        body += "<h2>Did the repair cost you any answers?</h2>"
+        body += f"<p>We used {len(data['preserve']['practice'])} practice questions for the fit. These {len(pairs)} tests stayed separate. We ignore case and outer spaces. Punctuation counts. Replies that hit 24 tokens fail.</p>"
+        for k, name in names.items():
+            body += f"<p><b>{name}</b> {len(hits[k])}/{len(pairs)} exact answers</p>"
+        for k in ("original", "edited"):
+            lost = sorted(hits[k] - hits["repair"])
+            gained = sorted(hits["repair"] - hits[k])
+            body += f"<p>Compared with {names[k]}, the repair lost {len(lost)} and gained {len(gained)}.</p>"
+        for i, (q, key) in enumerate(pairs, 1):
+            lost = [
+                names[k]
+                for k in ("original", "edited")
+                if i in hits[k] and i not in hits["repair"]
+            ]
+            tag = (
+                "lost from " + " and ".join(lost)
+                if lost
+                else ("correct" if i in hits["repair"] else "still wrong")
+            )
+            group(q, "skills", i - 1, f"{i} · {tag} · expected {key}")
+        body += "".join(pieces)
     if rows:
         pieces.clear()
         body += (
@@ -415,7 +465,9 @@ def fit(source, edit, plan, out, compute, *, matched=False, check=None, preserve
                 edit, stage / tag, state, base, original, plan, tag, practice
             )
         if check is not None:
-            data = replay(model, tok, edit, stage / "repair", plan, compute, check)
+            data = replay(
+                model, tok, edit, stage / "repair", plan, compute, check, preserve
+            )
             publish(stage / "replies.json", data)
             (stage / "index.html").write_text(replay_page(data), encoding="utf-8")
         if adapter.fingerprint(edit) != original or adapter.fingerprint(source) != base:
@@ -434,6 +486,11 @@ if __name__ == "__main__":
     p.add_argument("--choices", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument(
+        "--preserve",
+        type=Path,
+        help="A JSON file of practice questions and separate exact-answer tests.",
+    )
+    p.add_argument(
         "--check", type=Path, help="Also test a separate five-column case file."
     )
 
@@ -443,6 +500,11 @@ if __name__ == "__main__":
     Compute.arguments(p)
     args = p.parse_args()
     try:
+        extra = None
+        if args.preserve:
+            extra = read(args.preserve)
+            if extra is None:
+                raise ValueError("Provide practice prompts and separate test pairs.")
         receipt = fit(
             args.model,
             args.adapter,
@@ -450,6 +512,7 @@ if __name__ == "__main__":
             args.out,
             Compute.parse(args),
             matched=args.control,
+            preserve=extra,
             check=protocol.cases(args.check) if args.check else [],
         )
     except (OSError, ValueError) as exc:

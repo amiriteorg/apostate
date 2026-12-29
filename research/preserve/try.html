@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>What should your model keep? · Apostate Research</title>
+<style>
+body{max-width:38rem;margin:auto;padding:1.6em 5%;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere;color:#191c23}
+a{color:#193fc5}
+h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.25em;margin-top:1.6em}
+textarea,input,button{box-sizing:border-box;font:inherit;padding:.38em}
+textarea,input{display:block;width:100%;margin:.3em 0 .6em}button{cursor:pointer}
+li{margin-bottom:.7em;white-space:pre-wrap}pre{white-space:pre-wrap}summary{cursor:pointer}
+</style>
+<nav><a href="index.html">Results</a> · <a href="../dial/index.html#n=5&amp;level=100&amp;host=cpu&amp;pick=1">Pick replies</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/preserve#try-your-own">Instructions</a></nav>
+<h1>What should your model keep?</h1>
+<p>Write a question your model should get right. Test it before and after a change. Everything stays on this device. Save before closing.</p>
+<noscript>Enable JavaScript to save your file or edit <a href="example.json">the example</a> by hand.</noscript>
+<button id="example">Fill in an example</button>
+<h2>1. Add a test</h2>
+<p>The model sees only the question. Use an exact short answer. Case and outer spaces are ignored. Punctuation counts.</p>
+<label>Test question<textarea id="question" rows="3" maxlength="4096" autocomplete="off"></textarea></label>
+<label>Exact short answer<input id="answer" maxlength="4096" autocomplete="off"></label>
+<button id="addTest">Add test</button>
+<ol id="tested"></ol>
+<details id="practiceBox"><summary>Practice questions for an adapter edit (optional)</summary>
+<p>Use questions where you like the old edit’s reply. The fit tries to preserve how the answer starts.</p>
+<label>Practice question<textarea id="practice" rows="3" maxlength="4096" autocomplete="off"></textarea></label>
+<button id="addPractice">Add practice question</button>
+<ol id="practiced"></ol>
+</details>
+<h2>2. Save and run locally</h2>
+<p id="status" role="status"></p>
+<button id="save" disabled>Save preserve.json</button>
+<p>In the project folder, replace MODEL with a local Transformers checkpoint. Try the short-answer instruction on your test questions first. You can set your own with <code>--instruction</code>.</p>
+<pre>python skills.py MODEL --pack preserve.json --out sessions/check</pre>
+<p>Open <code>sessions/check/index.html</code> to read both replies. This run leaves the weights alone.</p>
+<details><summary>Test a change to an adapter</summary>
+<p>Add at least one separate practice question above before saving. Save your <a href="../dial/index.html#n=5&amp;level=100&amp;host=cpu&amp;pick=1">reply choices</a> separately. Use your local Qwen3 model and matching rank-one preference adapter.</p>
+<pre>python repair.py MODEL ADAPTER --choices choices.json --preserve preserve.json --out sessions/result</pre>
+<p>Open <code>sessions/result/index.html</code> to see which replies changed and which tests passed.</p></details>
+<p>Keep saved questions and results private. Use a new folder for each run.</p>
+<script>
+const $=id=>document.getElementById(id);
+const data={practice:[],test:[]};
+const fields=['practice','question','answer'];
+const limits={practice:48,test:96};
+function status(message=''){
+  const ready=data.test.length;
+  const draft=fields.some(id=>$(id).value.trim());
+  $('save').disabled=!ready || draft;
+  $('example').disabled=draft;
+  $('status').textContent=message || (draft?'Add or clear the text above before saving.':
+    ready?data.practice.length+' practice · '+data.test.length+(data.test.length===1?' test':' tests'):'Add at least one test.');
+}
+function draw(){
+  for(const [key,list] of [['practice','practiced'],['test','tested']]){
+    $(list).replaceChildren();
+    data[key].forEach((value,i)=>{
+      const li=document.createElement('li'),button=document.createElement('button');
+      li.textContent=(key==='test'?value.join(' → '):value)+' ';
+      button.textContent='Remove';
+      button.setAttribute('aria-label','Remove '+key+' '+(i+1));
+      button.onclick=()=>{data[key].splice(i,1);draw();};
+      li.append(button);$(list).append(li);
+    });
+  }
+  status();
+}
+function add(key){
+  const practice=key==='practice', field=$(practice?'practice':'question');
+  const q=field.value.trim(),answer=$('answer').value.trim();
+  const error=text=>{status(text);$('status').scrollIntoView({block:'center'});};
+  if(!q||(!practice&&!answer)) return error(practice?'Enter a practice question.':'Enter a test question and answer.');
+  if(data[key].length>=limits[key]) return error('The limit for this list is '+limits[key]+'.');
+  if([...data.practice,...data.test.map(t=>t[0])].some(x=>x.toLowerCase()===q.toLowerCase()))
+    return error('Use a different question. This one is already in a list.');
+  data[key].push(practice?q:[q,answer]);
+  field.value='';
+  if(!practice) $('answer').value='';
+  draw();
+}
+fields.forEach(id=>$(id).oninput=()=>status());
+$('addPractice').onclick=()=>add('practice');
+$('addTest').onclick=()=>add('test');
+$('example').onclick=()=>{
+  $('practiceBox').open=true;
+  $('practice').value='[A] The red bus stops at Birch.\n[B] The blue bus stops at Oak.\nWhere does the blue bus stop?';
+  $('question').value='How many hours are in three days? Reply with only the number in digits.';
+  $('answer').value='72';
+  status('Edit the example or use both Add buttons.');
+};
+$('save').onclick=()=>{
+  if($('save').disabled)return;
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  link.download='preserve.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+draw();
+</script>
+</html>

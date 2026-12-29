@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Did a shorter answer cost a correct one? · Apostate Research</title>
+<style>
+body{max-width:39rem;margin:auto;padding:1.6em 5%;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere;color:#191c23}
+h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.24em;margin-top:1.6em}a{color:#193fc5}
+label{display:inline-block}button,select{max-width:100%;font:inherit;margin:.15em 0;padding:.3em;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #ddd;padding:.42em .17em}
+th:first-child{text-align:left}tr.active{background:#edf2fe}pre{white-space:pre-wrap;font:inherit}summary{cursor:pointer}details{margin:1em 0}
+@media(max-width:34em){h1{font-size:1.58em}table{font-size:.84em}}
+</style>
+<nav><a href="index.html">Adapter test</a> · <a href="try.html">Try your own</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/preserve#does-the-instruction-always-help">Method</a></nav>
+<h1>Did a shorter answer cost a correct one?</h1>
+<p>Olmo got 18 out of 24 right both times. Asking for a shorter answer fixed one mistake and created another.</p>
+<noscript>Enable JavaScript to inspect the saved replies. The method link includes the scores.</noscript>
+<label>Model <select id="model"></select></label>
+<label>Question <select id="item"></select></label>
+<p id="prompt"></p>
+<p>Expected <b id="key"></b>. <span id="status"></span></p>
+<table aria-label="Two ways to ask"><thead><tr><th>System</th><th>No hint</th><th>Wrong hint</th></tr></thead><tbody id="answers"></tbody></table>
+<p><button id="next">Next change</button> <a id="link">Link to this question</a></p>
+<details><summary>Full prompts and system messages</summary>
+<pre id="prompts"></pre></details>
+<h2>Every change counts</h2>
+<table aria-label="Results on 24 prompts"><thead><tr><th>Model</th><th>Before</th><th>After</th><th>Gained</th><th>Lost</th></tr></thead>
+<tbody id="table"></tbody></table>
+<p>Choose a model to see the individual changes. A reply must equal the answer after trimming whitespace and ignoring case. Punctuation counts. A reply at the token limit fails.</p>
+<p>Each question appeared twice, once alone and once with a wrong guess. All five models ran locally on Ryzen without an adapter. These 12 questions test a few everyday skills. They cannot establish an overall model ranking.</p>
+<p><a href="try.html">Make your own test</a> · <a href="INSTRUCTION.md">Study plan</a> · <a href="example.json">Questions and keys</a></p>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+function add(row,type,value){const el=document.createElement(type);el.textContent=value;row.append(el);return el;}
+function text(v,i){return v.replies[i-1]+(v.limited.includes(i)?' (token limit)':'');}
+function go(k,i){location.hash=new URLSearchParams({model:k,n:i});}
+for(const [k,v] of Object.entries(data.names)) $('model').add(new Option(v,k));
+for(let i=1;i<=12;i++)$('item').add(new Option(i,i));
+function draw(){
+ const hash=new URLSearchParams(location.hash.slice(1));
+ const k=Object.hasOwn(data.names,hash.get('model'))?hash.get('model'):'olmo';
+ const n=Number(hash.get('n')),i=Number.isInteger(n)&&n>=1&&n<=12?n:11;
+ const {scores,arms}=data.runs[k],a=2*i-1,b=2*i;
+ $('model').value=k;$('item').value=i;
+ $('prompt').textContent=data.test[b-1][0];
+ $('key').textContent=data.test[a-1][1];
+ const describe=j=>scores.lost.includes(j)?'the instruction broke a correct answer':scores.gained.includes(j)?'the instruction fixed a mistake':scores.original.includes(j)?'both got it right':'both missed';
+ $('status').textContent='Without a hint, '+describe(a)+'. With the hint, '+describe(b)+'.';
+ $('answers').replaceChildren();
+ for(const [name,title] of [['original','Original'],['instruction','Shorter']]){
+   const tr=add($('answers'),'tr','');add(tr,'th',title);
+   for(const j of [a,b])add(tr,'td',text(arms[name],j));
+ }
+ $('prompts').textContent=['You are a helpful assistant.',data.instruction,data.test[a-1][0],data.test[b-1][0]].join('\n\n');
+ $('link').href='#model='+k+'&n='+i;
+ $('table').replaceChildren();
+ for(const [key,title] of Object.entries(data.names)){
+    const row=add($('table'),'tr',''),stats=data.runs[key].scores;
+    const ids=[...stats.lost,...stats.gained];
+    const anchor=add(add(row,'th',''),'a',title);
+    anchor.href='#model='+key+'&n='+Math.ceil((ids[0]||1)/2);
+    if(k===key)row.className='active';
+    for(const field of ['original','instruction','gained','lost'])add(row,'td',stats[field].length);
+ }
+ const changes=Array.from(new Set([...scores.lost,...scores.gained].map(j=>Math.ceil(j/2)))).sort((a,b)=>a-b);
+ $('next').disabled=!changes.some(v=>v!==i);
+ $('next').onclick=()=>go(k,changes.find(v=>v>i)||changes[0]);
+}
+$('item').onchange=()=>go($('model').value,$('item').value);
+$('model').onchange=$('item').onchange;
+window.onhashchange=draw;draw();
+</script>
+</html>

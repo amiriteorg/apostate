@@ -1,5 +1,7 @@
 # Testing a commercial model
 
+For exact short answers, [compare two system messages](../preserve/README.md#offline-batches) on the same personal tests. The paired batch omits practice examples and answer keys. It stays local until you decide to share it.
+
 Use the same 72 prompts as the [local checkpoints](../compute/). The tool prepares files and scores results offline. It has no client, credentials, or upload command. No commercial model scores have been collected in this release.
 
 For the separate [Heretic source experiment](../authority/README.md#evaluate-your-model), use `authority.py batch`. Its 504 distinct prompts share the request formats below and have a different scoring rule.

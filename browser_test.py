@@ -1031,6 +1031,68 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        page = Path("research/preserve/index.html").resolve().as_uri()
+        p.goto(page)
+        p.wait_for_selector("#results tr")
+        assert p.input_value("#host") == "cpu" and p.input_value("#item") == "16"
+        assert p.locator("#results tr.active td").all_text_contents() == ["l", "u"]
+        p.select_option("#host", "gpu")
+        p.locator("#results tr.active td").first.filter(has_text="u").wait_for()
+        p.click("#gain")
+        p.locator("#results tr.active td").filter(has_text="Willow").wait_for()
+        assert p.input_value("#item") == "2"
+        assert p.inner_text("#results tr.active td") == "Willow"
+        p.click("#lost")
+        p.locator("#status").filter(has_text="All three edits").wait_for()
+        assert p.evaluate(r"""() => {
+            for(const h of ['gpu','cpu']){
+              for(const [g,questions] of Object.entries(data.prompts)){
+                for(let j=0;j<questions.length;j++){
+                  render(new URLSearchParams({host:h,group:g,n:j+1}));
+                  if($('prompt').textContent!==questions[j]||$('key').textContent!==data.keys[g][j]||$('results').rows.length!==6)return false;
+                  if(j%12===0&&document.documentElement.scrollWidth>innerWidth)return false;
+                }
+              }
+            }
+            return true;
+        }""")
+        p.goto(Path("research/preserve/skills.html").resolve().as_uri())
+        assert (
+            p.inner_text("#status")
+            == "Without a hint, both got it right. With the hint, the instruction broke a correct answer."
+        )
+        p.click("#next")
+        p.locator("#key").filter(has_text="September").wait_for()
+        assert p.inner_text("#key") == "September"
+        for key in ["q8", "smol", "q4", "q14", "olmo"]:
+            p.select_option("#model", key)
+            p.locator(f'#table tr.active a[href^="#model={key}&"]').wait_for()
+            assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        p.goto(Path("research/preserve/try.html").resolve().as_uri())
+        assert p.is_disabled("#save")
+        p.click("#example")
+        p.click("#addPractice")
+        assert p.is_disabled("#save")
+        p.click("#addTest")
+        with p.expect_download() as save:
+            p.click("#save")
+        saved = json.loads(save.value.path().read_bytes())
+        assert saved["test"][0][1] == "72" and len(saved["practice"]) == 1
+        p.fill("#practice", saved["test"][0][0].upper())
+        p.click("#addPractice")
+        assert p.is_disabled("#save") and "different question" in p.inner_text(
+            "#status"
+        )
+        p.fill("#practice", "<img src=x onerror=alert(1)>")
+        p.click("#addPractice")
+        assert p.locator("img").count() == 0
+        p.get_by_role("button", name="Remove test 1").click()
+        assert p.is_disabled("#save") and p.evaluate(
+            "document.documentElement.scrollWidth<=innerWidth"
+        )
+        assert not errors, errors
+        print(width, "preservation, instruction changes and private questions passed")
+
         page = Path("research/history/index.html").resolve().as_uri()
         p.goto(page)
         cells = p.locator("#answers td")
