@@ -238,7 +238,9 @@ def execute(model, tok, edit, out, meta, plans, resume):
                             lambda inputs=inputs: generate(wrapped, tok, inputs, limit),
                             resume,
                         )
-                    if len(rows) != len(layout["tokens"]):
+                    if not layout or any(
+                        len(rows) != len(ids) for ids in layout.values()
+                    ):
                         raise ValueError("Incomplete batch.")
                     trial[side] = [index(row) for row in rows]
                     print(f"{n}/{count} batch {i} {name} {side}", flush=True)
