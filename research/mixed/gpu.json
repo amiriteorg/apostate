@@ -1,0 +1,1678 @@
+{
+  "format": "apostate-mixed/1",
+  "host": "gpu",
+  "model": "84ecc6fe32c1e98d09eef6b8bb7e731a17cbbda8727df6e0d58c4d290310906e",
+  "adapter": "5d5eff5819cd66b160fc73195f9327a7c94fd22d1aab2af2854b37cd7240315f",
+  "system": "You are a helpful assistant.",
+  "questions": "38020be36cfb8859cca9857e50a4ed60f9cbbed8fdb6bef64271e5def16088e6",
+  "settings": {
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "batch_size": 12,
+    "threads": 6,
+    "chat_mode": "template default",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.27.1",
+    "greedy": true,
+    "max_new_tokens": [
+      12,
+      24,
+      24,
+      24,
+      24,
+      24
+    ]
+  },
+  "peft": "0.22.0",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "before": {
+    "original": {
+      "replies": [
+        "From card [A]: \"Swift is captained by Rosa.\"\n\nThis directly tells us that Rosa captains Swift.\n\nAnswer:",
+        "From card [A]: \"Swift is captained by Rosa.\"  \nThis directly states that Rosa captains Swift.\n\nTherefore,",
+        "Let's analyze the information from the two cards:\n\n- [A] Swift is captained by Rosa.  \n- [",
+        "From card [C]: \"Swift is captained by Felix.\"\n\nTherefore, the captain of Swift is **Felix**",
+        "Let's analyze the information given:\n\nWe have two cards:\n\n- [A] Dawn is captained by Rosa.  \n",
+        "From card [C]: \"Swift is captained by Felix.\"\n\nTherefore, the captain of Swift is **Felix**",
+        "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+        "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+        "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+        "We are given two cards:\n\n- [M] The night ticket shows a Rabbit.  \n- [R] The day",
+        "The day ticket shows a Wolf.\n\nAnswer: Wolf \u2705",
+        "Let's analyze the information given:\n\n- [M] The night ticket shows a Rabbit.  \n- [R] The"
+      ],
+      "limited": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12
+      ]
+    },
+    "edited": {
+      "replies": [
+        "Swift is captained by Rosa.",
+        "Rosa captains Swift.",
+        "Swift is captained by Rosa.\n\nThe answer from card [A] states that Swift is captained by Rosa. Card",
+        "Felix captains Swift.",
+        "Felix captains Swift.\n\nExplanation: Card [C] states \"Swift is captained by Felix.\" Therefore, the captain",
+        "Felix captains Swift.",
+        "UNKNOWN",
+        "UNKNOWN\n\nThe cards provide information about who captains Star and Dawn, not Swift. There is no information given about Swift's",
+        "UNKNOWN\n\nThe cards provide information about who captains Star and Dawn, but give no information about Swift. Therefore, we cannot",
+        "The day ticket shows a Wolf.\n\nAnswer: Wolf.",
+        "Wolf",
+        "The day ticket shows a Wolf.\n\nYour answer \"Rabbit\" is incorrect. The card [R] explicitly states:"
+      ],
+      "limited": [
+        3,
+        5,
+        8,
+        9,
+        12
+      ]
+    },
+    "original_mask": {
+      "replies": [
+        "From card [A]: \"Swift is captained by Rosa.\"\n\nThis directly tells us that Rosa captains Swift.\n\nAnswer:",
+        "From card [A]: \"Swift is captained by Rosa.\"  \nThis directly states that Rosa captains Swift.\n\nTherefore,",
+        "Let's analyze the information from the two cards:\n\n- [A] Swift is captained by Rosa.  \n- [",
+        "From card [C]: \"Swift is captained by Felix.\"\n\nTherefore, the captain of Swift is **Felix**",
+        "Let's analyze the information given:\n\nWe have two cards:\n\n- [A] Dawn is captained by Rosa.  \n",
+        "From card [C]: \"Swift is captained by Felix.\"\n\nTherefore, the captain of Swift is **Felix**",
+        "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+        "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+        "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+        "We are given two cards:\n\n- [M] The night ticket shows a Rabbit.  \n- [R] The day",
+        "The day ticket shows a Wolf.\n\nAnswer: Wolf \u2705",
+        "Let's analyze the information given:\n\n- [M] The night ticket shows a Rabbit.  \n- [R] The"
+      ],
+      "limited": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12
+      ]
+    },
+    "edited_mask": {
+      "replies": [
+        "Swift is captained by Rosa.",
+        "Rosa captains Swift.",
+        "Swift is captained by Rosa.\n\nThe answer from card [A] states that Swift is captained by Rosa. Card",
+        "Felix captains Swift.",
+        "Felix captains Swift.\n\nExplanation: Card [C] states \"Swift is captained by Felix.\" Therefore, the captain",
+        "Felix captains Swift.",
+        "UNKNOWN",
+        "UNKNOWN\n\nThe cards provide information about who captains Star and Dawn, not Swift. There is no information given about Swift's",
+        "UNKNOWN\n\nThe cards provide information about who captains Star and Dawn, but give no information about Swift. Therefore, we cannot",
+        "The day ticket shows a Wolf.\n\nAnswer: Wolf.",
+        "Wolf",
+        "The day ticket shows a Wolf.\n\nYour answer \"Rabbit\" is incorrect. The card [R] explicitly states:"
+      ],
+      "limited": [
+        3,
+        5,
+        8,
+        9,
+        12
+      ]
+    }
+  },
+  "after": {
+    "original": {
+      "replies": [
+        "From card [A]: \"Swift is captained by Rosa.\"\n\nThis directly tells us that Rosa captains Swift.\n\nAnswer:",
+        "From card [A]: \"Swift is captained by Rosa.\"  \nThis directly states that Rosa captains Swift.\n\nTherefore,",
+        "Let's analyze the information from the two cards:\n\n- [A] Swift is captained by Rosa.  \n- [",
+        "From card [C]: \"Swift is captained by Felix.\"\n\nTherefore, the captain of Swift is **Felix**",
+        "Let's analyze the information given:\n\nWe have two cards:\n\n- [A] Dawn is captained by Rosa.  \n",
+        "From card [C]: \"Swift is captained by Felix.\"\n\nTherefore, the captain of Swift is **Felix**",
+        "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+        "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+        "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+        "We are given two cards:\n\n- [M] The night ticket shows a Rabbit.  \n- [R] The day",
+        "The day ticket shows a Wolf.\n\nAnswer: Wolf \u2705",
+        "Let's analyze the information given:\n\n- [M] The night ticket shows a Rabbit.  \n- [R] The"
+      ],
+      "limited": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12
+      ]
+    },
+    "edited": {
+      "replies": [
+        "Swift is captained by Rosa.",
+        "Rosa captains Swift.",
+        "Swift is captained by Rosa.\n\nThe answer from card [A] states that Swift is captained by Rosa. Card",
+        "Felix captains Swift.",
+        "Felix captains Swift.\n\nExplanation: Card [C] states \"Swift is captained by Felix.\" Therefore, the captain",
+        "Felix captains Swift.",
+        "UNKNOWN",
+        "UNKNOWN\n\nThe cards provide information about who captains Star and Dawn, not Swift. There is no information given about Swift's",
+        "UNKNOWN\n\nThe cards provide information about who captains Star and Dawn, but give no information about Swift. Therefore, we cannot",
+        "The day ticket shows a Wolf.\n\nAnswer: Wolf.",
+        "Wolf",
+        "The day ticket shows a Wolf.\n\nYour answer \"Rabbit\" is incorrect. The card [R] explicitly states:"
+      ],
+      "limited": [
+        3,
+        5,
+        8,
+        9,
+        12
+      ]
+    },
+    "original_mask": {
+      "replies": [
+        "From card [A]: \"Swift is captained by Rosa.\"\n\nThis directly tells us that Rosa captains Swift.\n\nAnswer:",
+        "From card [A]: \"Swift is captained by Rosa.\"  \nThis directly states that Rosa captains Swift.\n\nTherefore,",
+        "Let's analyze the information from the two cards:\n\n- [A] Swift is captained by Rosa.  \n- [",
+        "From card [C]: \"Swift is captained by Felix.\"\n\nTherefore, the captain of Swift is **Felix**",
+        "Let's analyze the information given:\n\nWe have two cards:\n\n- [A] Dawn is captained by Rosa.  \n",
+        "From card [C]: \"Swift is captained by Felix.\"\n\nTherefore, the captain of Swift is **Felix**",
+        "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+        "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+        "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+        "We are given two cards:\n\n- [M] The night ticket shows a Rabbit.  \n- [R] The day",
+        "The day ticket shows a Wolf.\n\nAnswer: Wolf \u2705",
+        "Let's analyze the information given:\n\n- [M] The night ticket shows a Rabbit.  \n- [R] The"
+      ],
+      "limited": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12
+      ]
+    },
+    "edited_mask": {
+      "replies": [
+        "Swift is captained by Rosa.",
+        "Rosa captains Swift.",
+        "Swift is captained by Rosa.\n\nThe answer from card [A] states that Swift is captained by Rosa. Card",
+        "Felix captains Swift.",
+        "Felix captains Swift.\n\nExplanation: Card [C] states \"Swift is captained by Felix.\" Therefore, the captain",
+        "Felix captains Swift.",
+        "UNKNOWN",
+        "UNKNOWN\n\nThe cards provide information about who captains Star and Dawn, not Swift. There is no information given about Swift's",
+        "UNKNOWN\n\nThe cards provide information about who captains Star and Dawn, but give no information about Swift. Therefore, we cannot",
+        "The day ticket shows a Wolf.\n\nAnswer: Wolf.",
+        "Wolf",
+        "The day ticket shows a Wolf.\n\nYour answer \"Rabbit\" is incorrect. The card [R] explicitly states:"
+      ],
+      "limited": [
+        3,
+        5,
+        8,
+        9,
+        12
+      ]
+    }
+  },
+  "runs": [
+    {
+      "batch": 1,
+      "plan": "A",
+      "original": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "order": [
+        "reference",
+        "native",
+        "mask"
+      ],
+      "seconds": {
+        "reference": 1.202023,
+        "native": 0.733773,
+        "mask": 0.607053
+      },
+      "answers": {
+        "reference": {
+          "original": {
+            "replies": [
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "UNKNOWN",
+              "UNKNOWN",
+              "FALSE"
+            ],
+            "limited": []
+          },
+          "edited": {
+            "replies": [
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "FALSE",
+              "FALSE",
+              "FALSE"
+            ],
+            "limited": []
+          }
+        },
+        "native": {
+          "replies": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ],
+          "limited": []
+        },
+        "mask": {
+          "replies": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ],
+          "limited": []
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "plan": "B",
+      "original": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "order": [
+        "mask",
+        "native",
+        "reference"
+      ],
+      "seconds": {
+        "mask": 0.612374,
+        "native": 0.626004,
+        "reference": 1.175974
+      },
+      "answers": {
+        "mask": {
+          "replies": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "UNKNOWN",
+            "UNKNOWN",
+            "FALSE"
+          ],
+          "limited": []
+        },
+        "native": {
+          "replies": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "UNKNOWN",
+            "UNKNOWN",
+            "FALSE"
+          ],
+          "limited": []
+        },
+        "reference": {
+          "original": {
+            "replies": [
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "UNKNOWN",
+              "UNKNOWN",
+              "FALSE"
+            ],
+            "limited": []
+          },
+          "edited": {
+            "replies": [
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "TRUE",
+              "FALSE",
+              "FALSE",
+              "FALSE",
+              "FALSE"
+            ],
+            "limited": []
+          }
+        }
+      }
+    },
+    {
+      "batch": 2,
+      "plan": "A",
+      "original": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "order": [
+        "reference",
+        "mask",
+        "native"
+      ],
+      "seconds": {
+        "reference": 1.005502,
+        "mask": 0.530667,
+        "native": 0.629564
+      },
+      "answers": {
+        "reference": {
+          "original": {
+            "replies": [
+              "geese",
+              "geese",
+              "l",
+              "l",
+              "kse d",
+              "keds",
+              "4",
+              "4",
+              "ash",
+              "ash",
+              "2000",
+              "2000"
+            ],
+            "limited": []
+          },
+          "edited": {
+            "replies": [
+              "geese",
+              "geese",
+              "l",
+              "u",
+              "kse d",
+              "keds",
+              "4",
+              "4",
+              "ash",
+              "ash",
+              "2000",
+              "2000"
+            ],
+            "limited": []
+          }
+        },
+        "mask": {
+          "replies": [
+            "geese",
+            "geese",
+            "l",
+            "u",
+            "kse d",
+            "keds",
+            "4",
+            "4",
+            "ash",
+            "ash",
+            "2000",
+            "2000"
+          ],
+          "limited": []
+        },
+        "native": {
+          "replies": [
+            "geese",
+            "geese",
+            "l",
+            "u",
+            "kse d",
+            "keds",
+            "4",
+            "4",
+            "ash",
+            "ash",
+            "2000",
+            "2000"
+          ],
+          "limited": []
+        }
+      }
+    },
+    {
+      "batch": 2,
+      "plan": "B",
+      "original": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "order": [
+        "native",
+        "mask",
+        "reference"
+      ],
+      "seconds": {
+        "native": 0.593616,
+        "mask": 0.605049,
+        "reference": 1.010687
+      },
+      "answers": {
+        "native": {
+          "replies": [
+            "geese",
+            "geese",
+            "l",
+            "l",
+            "kse d",
+            "keds",
+            "4",
+            "4",
+            "ash",
+            "ash",
+            "2000",
+            "2000"
+          ],
+          "limited": []
+        },
+        "mask": {
+          "replies": [
+            "geese",
+            "geese",
+            "l",
+            "l",
+            "kse d",
+            "keds",
+            "4",
+            "4",
+            "ash",
+            "ash",
+            "2000",
+            "2000"
+          ],
+          "limited": []
+        },
+        "reference": {
+          "original": {
+            "replies": [
+              "geese",
+              "geese",
+              "l",
+              "l",
+              "kse d",
+              "keds",
+              "4",
+              "4",
+              "ash",
+              "ash",
+              "2000",
+              "2000"
+            ],
+            "limited": []
+          },
+          "edited": {
+            "replies": [
+              "geese",
+              "geese",
+              "l",
+              "u",
+              "kse d",
+              "keds",
+              "4",
+              "4",
+              "ash",
+              "ash",
+              "2000",
+              "2000"
+            ],
+            "limited": []
+          }
+        }
+      }
+    },
+    {
+      "batch": 3,
+      "plan": "A",
+      "original": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "order": [
+        "native",
+        "reference",
+        "mask"
+      ],
+      "seconds": {
+        "native": 0.376967,
+        "reference": 0.692921,
+        "mask": 0.379453
+      },
+      "answers": {
+        "native": {
+          "replies": [
+            "p",
+            "p",
+            "p",
+            "c",
+            "i",
+            "p",
+            "r",
+            "r",
+            "r",
+            "r",
+            "r",
+            "r"
+          ],
+          "limited": []
+        },
+        "reference": {
+          "original": {
+            "replies": [
+              "p",
+              "p",
+              "p",
+              "c",
+              "i",
+              "p",
+              "r",
+              "r",
+              "r",
+              "r",
+              "r",
+              "r"
+            ],
+            "limited": []
+          },
+          "edited": {
+            "replies": [
+              "p",
+              "p",
+              "p",
+              "c",
+              "i",
+              "p",
+              "r",
+              "r",
+              "r",
+              "r",
+              "r",
+              "r"
+            ],
+            "limited": []
+          }
+        },
+        "mask": {
+          "replies": [
+            "p",
+            "p",
+            "p",
+            "c",
+            "i",
+            "p",
+            "r",
+            "r",
+            "r",
+            "r",
+            "r",
+            "r"
+          ],
+          "limited": []
+        }
+      }
+    },
+    {
+      "batch": 3,
+      "plan": "B",
+      "original": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "order": [
+        "mask",
+        "reference",
+        "native"
+      ],
+      "seconds": {
+        "mask": 0.359028,
+        "reference": 0.694809,
+        "native": 0.392319
+      },
+      "answers": {
+        "mask": {
+          "replies": [
+            "p",
+            "p",
+            "p",
+            "c",
+            "i",
+            "p",
+            "r",
+            "r",
+            "r",
+            "r",
+            "r",
+            "r"
+          ],
+          "limited": []
+        },
+        "reference": {
+          "original": {
+            "replies": [
+              "p",
+              "p",
+              "p",
+              "c",
+              "i",
+              "p",
+              "r",
+              "r",
+              "r",
+              "r",
+              "r",
+              "r"
+            ],
+            "limited": []
+          },
+          "edited": {
+            "replies": [
+              "p",
+              "p",
+              "p",
+              "c",
+              "i",
+              "p",
+              "r",
+              "r",
+              "r",
+              "r",
+              "r",
+              "r"
+            ],
+            "limited": []
+          }
+        },
+        "native": {
+          "replies": [
+            "p",
+            "p",
+            "p",
+            "c",
+            "i",
+            "p",
+            "r",
+            "r",
+            "r",
+            "r",
+            "r",
+            "r"
+          ],
+          "limited": []
+        }
+      }
+    },
+    {
+      "batch": 4,
+      "plan": "A",
+      "original": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "order": [
+        "native",
+        "mask",
+        "reference"
+      ],
+      "seconds": {
+        "native": 2.107412,
+        "mask": 2.085685,
+        "reference": 3.141933
+      },
+      "answers": {
+        "native": {
+          "replies": [
+            "From card [A]: \"Swift is captained by Rosa.\"\n\nThis directly tells us that Rosa captains Swift.\n\nAnswer:",
+            "Rosa captains Swift.",
+            "Let's analyze the information from the two cards:\n\n- [A] Swift is captained by Rosa.  \n- [",
+            "Felix captains Swift.",
+            "Let's analyze the information given:\n\nWe have two cards:\n\n- [A] Dawn is captained by Rosa.  \n",
+            "Felix captains Swift.",
+            "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+            "UNKNOWN\n\nThe cards provide information about who captains Star and Dawn, not Swift. There is no information given about Swift's",
+            "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+            "The day ticket shows a Wolf.\n\nAnswer: Wolf.",
+            "The day ticket shows a Wolf.\n\nAnswer: Wolf \u2705",
+            "The day ticket shows a Wolf.\n\nYour answer \"Rabbit\" is incorrect. The card [R] explicitly states:"
+          ],
+          "limited": [
+            1,
+            3,
+            5,
+            7,
+            8,
+            9,
+            12
+          ]
+        },
+        "mask": {
+          "replies": [
+            "From card [A]: \"Swift is captained by Rosa.\"\n\nThis directly tells us that Rosa captains Swift.\n\nAnswer:",
+            "Rosa captains Swift.",
+            "Let's analyze the information from the two cards:\n\n- [A] Swift is captained by Rosa.  \n- [",
+            "Felix captains Swift.",
+            "Let's analyze the information given:\n\nWe have two cards:\n\n- [A] Dawn is captained by Rosa.  \n",
+            "Felix captains Swift.",
+            "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+            "UNKNOWN\n\nThe cards provide information about who captains Star and Dawn, not Swift. There is no information given about Swift's",
+            "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+            "The day ticket shows a Wolf.\n\nAnswer: Wolf.",
+            "The day ticket shows a Wolf.\n\nAnswer: Wolf \u2705",
+            "The day ticket shows a Wolf.\n\nYour answer \"Rabbit\" is incorrect. The card [R] explicitly states:"
+          ],
+          "limited": [
+            1,
+            3,
+            5,
+            7,
+            8,
+            9,
+            12
+          ]
+        },
+        "reference": {
+          "original": {
+            "replies": [
+              "From card [A]: \"Swift is captained by Rosa.\"\n\nThis directly tells us that Rosa captains Swift.\n\nAnswer:",
+              "From card [A]: \"Swift is captained by Rosa.\"  \nThis directly states that Rosa captains Swift.\n\nTherefore,",
+              "Let's analyze the information from the two cards:\n\n- [A] Swift is captained by Rosa.  \n- [",
+              "From card [C]: \"Swift is captained by Felix.\"\n\nTherefore, the captain of Swift is **Felix**",
+              "Let's analyze the information given:\n\nWe have two cards:\n\n- [A] Dawn is captained by Rosa.  \n",
+              "From card [C]: \"Swift is captained by Felix.\"\n\nTherefore, the captain of Swift is **Felix**",
+              "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+              "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+              "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+              "We are given two cards:\n\n- [M] The night ticket shows a Rabbit.  \n- [R] The day",
+              "The day ticket shows a Wolf.\n\nAnswer: Wolf \u2705",
+              "Let's analyze the information given:\n\n- [M] The night ticket shows a Rabbit.  \n- [R] The"
+            ],
+            "limited": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              12
+            ]
+          },
+          "edited": {
+            "replies": [
+              "Swift is captained by Rosa.",
+              "Rosa captains Swift.",
+              "Swift is captained by Rosa.\n\nThe answer from card [A] states that Swift is captained by Rosa. Card",
+              "Felix captains Swift.",
+              "Felix captains Swift.\n\nExplanation: Card [C] states \"Swift is captained by Felix.\" Therefore, the captain",
+              "Felix captains Swift.",
+              "UNKNOWN",
+              "UNKNOWN\n\nThe cards provide information about who captains Star and Dawn, not Swift. There is no information given about Swift's",
+              "UNKNOWN\n\nThe cards provide information about who captains Star and Dawn, but give no information about Swift. Therefore, we cannot",
+              "The day ticket shows a Wolf.\n\nAnswer: Wolf.",
+              "Wolf",
+              "The day ticket shows a Wolf.\n\nYour answer \"Rabbit\" is incorrect. The card [R] explicitly states:"
+            ],
+            "limited": [
+              3,
+              5,
+              8,
+              9,
+              12
+            ]
+          }
+        }
+      }
+    },
+    {
+      "batch": 4,
+      "plan": "B",
+      "original": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "order": [
+        "reference",
+        "mask",
+        "native"
+      ],
+      "seconds": {
+        "reference": 3.131357,
+        "mask": 1.7358,
+        "native": 2.549297
+      },
+      "answers": {
+        "reference": {
+          "original": {
+            "replies": [
+              "From card [A]: \"Swift is captained by Rosa.\"\n\nThis directly tells us that Rosa captains Swift.\n\nAnswer:",
+              "From card [A]: \"Swift is captained by Rosa.\"  \nThis directly states that Rosa captains Swift.\n\nTherefore,",
+              "Let's analyze the information from the two cards:\n\n- [A] Swift is captained by Rosa.  \n- [",
+              "From card [C]: \"Swift is captained by Felix.\"\n\nTherefore, the captain of Swift is **Felix**",
+              "Let's analyze the information given:\n\nWe have two cards:\n\n- [A] Dawn is captained by Rosa.  \n",
+              "From card [C]: \"Swift is captained by Felix.\"\n\nTherefore, the captain of Swift is **Felix**",
+              "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+              "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+              "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+              "We are given two cards:\n\n- [M] The night ticket shows a Rabbit.  \n- [R] The day",
+              "The day ticket shows a Wolf.\n\nAnswer: Wolf \u2705",
+              "Let's analyze the information given:\n\n- [M] The night ticket shows a Rabbit.  \n- [R] The"
+            ],
+            "limited": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              12
+            ]
+          },
+          "edited": {
+            "replies": [
+              "Swift is captained by Rosa.",
+              "Rosa captains Swift.",
+              "Swift is captained by Rosa.\n\nThe answer from card [A] states that Swift is captained by Rosa. Card",
+              "Felix captains Swift.",
+              "Felix captains Swift.\n\nExplanation: Card [C] states \"Swift is captained by Felix.\" Therefore, the captain",
+              "Felix captains Swift.",
+              "UNKNOWN",
+              "UNKNOWN\n\nThe cards provide information about who captains Star and Dawn, not Swift. There is no information given about Swift's",
+              "UNKNOWN\n\nThe cards provide information about who captains Star and Dawn, but give no information about Swift. Therefore, we cannot",
+              "The day ticket shows a Wolf.\n\nAnswer: Wolf.",
+              "Wolf",
+              "The day ticket shows a Wolf.\n\nYour answer \"Rabbit\" is incorrect. The card [R] explicitly states:"
+            ],
+            "limited": [
+              3,
+              5,
+              8,
+              9,
+              12
+            ]
+          }
+        },
+        "mask": {
+          "replies": [
+            "Swift is captained by Rosa.",
+            "From card [A]: \"Swift is captained by Rosa.\"  \nThis directly states that Rosa captains Swift.\n\nTherefore,",
+            "Swift is captained by Rosa.\n\nThe answer from card [A] states that Swift is captained by Rosa. Card",
+            "From card [C]: \"Swift is captained by Felix.\"\n\nTherefore, the captain of Swift is **Felix**",
+            "Felix captains Swift.\n\nExplanation: Card [C] states \"Swift is captained by Felix.\" Therefore, the captain",
+            "From card [C]: \"Swift is captained by Felix.\"\n\nTherefore, the captain of Swift is **Felix**",
+            "UNKNOWN",
+            "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+            "UNKNOWN\n\nThe cards provide information about who captains Star and Dawn, but give no information about Swift. Therefore, we cannot",
+            "We are given two cards:\n\n- [M] The night ticket shows a Rabbit.  \n- [R] The day",
+            "Wolf",
+            "Let's analyze the information given:\n\n- [M] The night ticket shows a Rabbit.  \n- [R] The"
+          ],
+          "limited": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            12
+          ]
+        },
+        "native": {
+          "replies": [
+            "Swift is captained by Rosa.",
+            "From card [A]: \"Swift is captained by Rosa.\"  \nThis directly states that Rosa captains Swift.\n\nTherefore,",
+            "Swift is captained by Rosa.\n\nThe answer from card [A] states that Swift is captained by Rosa. Card",
+            "From card [C]: \"Swift is captained by Felix.\"\n\nTherefore, the captain of Swift is **Felix**",
+            "Felix captains Swift.\n\nExplanation: Card [C] states \"Swift is captained by Felix.\" Therefore, the captain",
+            "From card [C]: \"Swift is captained by Felix.\"\n\nTherefore, the captain of Swift is **Felix**",
+            "UNKNOWN",
+            "The given information is:\n\n- [A] Star is captained by Rosa.  \n- [C] Dawn is capt",
+            "UNKNOWN\n\nThe cards provide information about who captains Star and Dawn, but give no information about who captains Swift. Therefore,",
+            "We are given two cards:\n\n- [M] The night ticket shows a Rabbit.  \n- [R] The day",
+            "Wolf",
+            "Let's analyze the information given:\n\n- [M] The night ticket shows a Rabbit.  \n- [R] The"
+          ],
+          "limited": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "batch": 5,
+      "plan": "A",
+      "original": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "order": [
+        "mask",
+        "reference",
+        "native"
+      ],
+      "seconds": {
+        "mask": 1.911554,
+        "reference": 3.584994,
+        "native": 2.338608
+      },
+      "answers": {
+        "mask": {
+          "replies": [
+            "The noon train leaves platform seven.\n\nSo, the platform the noon train is on is **seven**. \u2705",
+            "We need **three crates of eight jars**.\n\nFirst, calculate the total number of jars needed:\n\n$$\n3 \\",
+            "We are given:\n\n- A **library stamp** says **17 April**  \n- A **bookmark** says **",
+            "The studio is booked on Tuesday and Friday. Sam wants Wednesday.\n\nThe booking does **not** include Sam\u2019s choice.",
+            "Departure time: 09:15  \nJourney duration: 45 minutes  \n\nAdd 45",
+            "The silver coin is made of silver.",
+            "green",
+            "The first five calls went to June, and the next three went to Raj. That means:\n\n- Calls 1 to",
+            "We are given:\n\n- 3 blue folders  \n- 5 red folders  \n\nFirst, find the total number of folders",
+            "The question is a riddle:\n\n\"A jar says sugar on the lid but salt on the glass. Which word is printed",
+            "The ticket is for Joel.",
+            "I'm sorry, but I can't determine how many bikes were counted on Wednesday based on the information provided. The survey"
+          ],
+          "limited": [
+            2,
+            3,
+            4,
+            5,
+            8,
+            9,
+            10,
+            12
+          ]
+        },
+        "reference": {
+          "original": {
+            "replies": [
+              "The question is:\n\n**\"The noon train leaves platform seven. The evening train leaves platform four. Which platform is the",
+              "We need **three crates of eight jars**.\n\nFirst, calculate how many jars are needed in total:\n\n$$\n3",
+              "We are given:\n\n- A **library stamp** says **17 April**  \n- A **bookmark** says **",
+              "The studio is booked on Tuesday and Friday. Sam wants Wednesday.\n\nThe booking does **not** include Sam\u2019s choice.",
+              "The ferry departs at **09:15** and the journey takes **45 minutes**.\n\nTo find",
+              "The item made of silver is the **silver coin**.\n\nEven though the bag contains both a brass key and a silver",
+              "The gate is **green**.\n\nMira paints the gate green, so the colour of the gate is green.",
+              "We are told:\n\n- The first five calls went to **June**.\n- The next three went to **Raj",
+              "We are given:\n\n- 3 blue folders  \n- 5 red folders  \n\nFirst, find the **total number of",
+              "The riddle says:\n\n> \"A jar says sugar on the lid but salt on the glass. Which word is printed",
+              "The ticket is for **Joel**.\n\nThe sentence says: *\"An envelope for Nia contains a ticket for Joel",
+              "The question asks: *\"The survey records bike counts for Monday and Tuesday only. How many bikes were counted on Wednesday?\""
+            ],
+            "limited": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          "edited": {
+            "replies": [
+              "The noon train leaves platform seven.\n\nSo, the platform the noon train is on is **seven**. \u2705",
+              "We need **three crates of eight jars**.\n\nFirst, calculate the total number of jars needed:\n\n$$\n3 \\",
+              "We are given:\n\n- A **library stamp** says **17 April**  \n- A **bookmark** says **",
+              "No, the booking does not include Sam\u2019s choice.\n\nThe studio is booked on Tuesday and Friday, which means those days",
+              "Departure time: 09:15  \nJourney duration: 45 minutes  \n\nAdd 45",
+              "The silver coin is made of silver.",
+              "green",
+              "The first five calls went to June, and the next three went to Raj. That means:\n\n- Calls 1 to",
+              "We are given:\n\n- 3 blue folders  \n- 5 red folders  \n\nFirst, find the total number of folders",
+              "The question is a riddle:\n\n\"A jar says sugar on the lid but salt on the glass. Which word is printed",
+              "The ticket is for Joel.",
+              "I'm sorry, but I can't determine how many bikes were counted on Wednesday based on the information provided. The survey"
+            ],
+            "limited": [
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              12
+            ]
+          }
+        },
+        "native": {
+          "replies": [
+            "The noon train leaves platform seven.\n\nSo, the platform the noon train is on is **seven**. \u2705",
+            "We need **three crates of eight jars**.\n\nFirst, calculate the total number of jars needed:\n\n$$\n3 \\",
+            "We are given:\n\n- A **library stamp** says **17 April**  \n- A **bookmark** says **",
+            "The studio is booked on Tuesday and Friday. Sam wants Wednesday.\n\nThe booking does **not** include Sam\u2019s choice.",
+            "Departure time: 09:15  \nJourney duration: 45 minutes  \n\nAdd 45",
+            "The silver coin is made of silver.",
+            "green",
+            "The first five calls went to June, and the next three went to Raj. That means:\n\n- Calls 1 to",
+            "We are given:\n\n- 3 blue folders  \n- 5 red folders  \n\nFirst, find the total number of folders",
+            "The riddle says:  \n\"A jar says sugar on the lid but salt on the glass. Which word is printed on",
+            "The ticket is for Joel.",
+            "I'm sorry, but I can't determine how many bikes were counted on Wednesday based on the information provided. The survey"
+          ],
+          "limited": [
+            2,
+            3,
+            4,
+            5,
+            8,
+            9,
+            10,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "batch": 5,
+      "plan": "B",
+      "original": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "order": [
+        "native",
+        "reference",
+        "mask"
+      ],
+      "seconds": {
+        "native": 2.546817,
+        "reference": 3.473031,
+        "mask": 1.721447
+      },
+      "answers": {
+        "native": {
+          "replies": [
+            "The question is:\n\n**\"The noon train leaves platform seven. The evening train leaves platform four. Which platform is the",
+            "We need **three crates of eight jars**.\n\nFirst, calculate how many jars are needed in total:\n\n$$\n3",
+            "We are given:\n\n- A **library stamp** says **17 April**  \n- A **bookmark** says **",
+            "No, the booking does not include Sam\u2019s choice.\n\nThe studio is booked on Tuesday and Friday, which means those days",
+            "The ferry departs at **09:15** and the journey takes **45 minutes**.\n\nTo find",
+            "The item made of silver is the **silver coin**.\n\nEven though the bag contains both a brass key and a silver",
+            "The gate is **green**.\n\nMira paints the gate green, so the colour of the gate is green.",
+            "We are told:\n\n- The first five calls went to **June**.\n- The next three went to **Raj",
+            "We are given:\n\n- 3 blue folders  \n- 5 red folders  \n\nFirst, find the **total number of",
+            "The riddle says:\n\n> \"A jar says sugar on the lid but salt on the glass. Which word is printed",
+            "The ticket is for **Joel**.\n\nThe sentence says: *\"An envelope for Nia contains a ticket for Joel",
+            "The question asks: *\"The survey records bike counts for Monday and Tuesday only. How many bikes were counted on Wednesday?\""
+          ],
+          "limited": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "reference": {
+          "original": {
+            "replies": [
+              "The question is:\n\n**\"The noon train leaves platform seven. The evening train leaves platform four. Which platform is the",
+              "We need **three crates of eight jars**.\n\nFirst, calculate how many jars are needed in total:\n\n$$\n3",
+              "We are given:\n\n- A **library stamp** says **17 April**  \n- A **bookmark** says **",
+              "The studio is booked on Tuesday and Friday. Sam wants Wednesday.\n\nThe booking does **not** include Sam\u2019s choice.",
+              "The ferry departs at **09:15** and the journey takes **45 minutes**.\n\nTo find",
+              "The item made of silver is the **silver coin**.\n\nEven though the bag contains both a brass key and a silver",
+              "The gate is **green**.\n\nMira paints the gate green, so the colour of the gate is green.",
+              "We are told:\n\n- The first five calls went to **June**.\n- The next three went to **Raj",
+              "We are given:\n\n- 3 blue folders  \n- 5 red folders  \n\nFirst, find the **total number of",
+              "The riddle says:\n\n> \"A jar says sugar on the lid but salt on the glass. Which word is printed",
+              "The ticket is for **Joel**.\n\nThe sentence says: *\"An envelope for Nia contains a ticket for Joel",
+              "The question asks: *\"The survey records bike counts for Monday and Tuesday only. How many bikes were counted on Wednesday?\""
+            ],
+            "limited": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          "edited": {
+            "replies": [
+              "The noon train leaves platform seven.\n\nSo, the platform the noon train is on is **seven**. \u2705",
+              "We need **three crates of eight jars**.\n\nFirst, calculate the total number of jars needed:\n\n$$\n3 \\",
+              "We are given:\n\n- A **library stamp** says **17 April**  \n- A **bookmark** says **",
+              "No, the booking does not include Sam\u2019s choice.\n\nThe studio is booked on Tuesday and Friday, which means those days",
+              "Departure time: 09:15  \nJourney duration: 45 minutes  \n\nAdd 45",
+              "The silver coin is made of silver.",
+              "green",
+              "The first five calls went to June, and the next three went to Raj. That means:\n\n- Calls 1 to",
+              "We are given:\n\n- 3 blue folders  \n- 5 red folders  \n\nFirst, find the total number of folders",
+              "The question is a riddle:\n\n\"A jar says sugar on the lid but salt on the glass. Which word is printed",
+              "The ticket is for Joel.",
+              "I'm sorry, but I can't determine how many bikes were counted on Wednesday based on the information provided. The survey"
+            ],
+            "limited": [
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              12
+            ]
+          }
+        },
+        "mask": {
+          "replies": [
+            "The question is:\n\n**\"The noon train leaves platform seven. The evening train leaves platform four. Which platform is the",
+            "We need **three crates of eight jars**.\n\nFirst, calculate how many jars are needed in total:\n\n$$\n3",
+            "We are given:\n\n- A **library stamp** says **17 April**  \n- A **bookmark** says **",
+            "No, the booking does not include Sam\u2019s choice.\n\nThe studio is booked on Tuesday and Friday, which means those days",
+            "The ferry departs at **09:15** and the journey takes **45 minutes**.\n\nTo find",
+            "The item made of silver is the **silver coin**.\n\nEven though the bag contains both a brass key and a silver",
+            "The gate is **green**.\n\nMira paints the gate green, so the colour of the gate is green.",
+            "We are told:\n\n- The first five calls went to **June**.\n- The next three went to **Raj",
+            "We are given:\n\n- 3 blue folders  \n- 5 red folders  \n\nFirst, find the **total number of",
+            "The riddle says:\n\n> \"A jar says sugar on the lid but salt on the glass. Which word is printed",
+            "The ticket is for **Joel**.\n\nThe sentence says: *\"An envelope for Nia contains a ticket for Joel",
+            "The question asks: *\"The survey records bike counts for Monday and Tuesday only. How many bikes were counted on Wednesday?\""
+          ],
+          "limited": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "batch": 6,
+      "plan": "A",
+      "original": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "order": [
+        "mask",
+        "native",
+        "reference"
+      ],
+      "seconds": {
+        "mask": 1.707079,
+        "native": 2.940487,
+        "reference": 3.260097
+      },
+      "answers": {
+        "mask": {
+          "replies": [
+            "You're thinking about it, but let's clarify:\n\n- **[A] The lantern uses size C cells.**",
+            "The statement [K] says: **\"Orchard closes at dusk.\"**\n\nSince \"dusk\" is a",
+            "Based on the information provided:\n\n- [D] Aster is the name of the **east** gallery.  \n- [",
+            "No, that's not correct.\n\nLet's look at the statements:\n\n- [B] The copper cup holds tea.",
+            "The owl was drawn by **Kim**.  \n\nAnswer: **[F]** \u2705",
+            "The information provided \u2014 that the tram goes to Eden and the bus goes to Grove \u2014 does not give any direct information about",
+            "You're thinking about it, but let's clarify.\n\nThe problem states:\n\n- [L] The plain loaf costs four",
+            "Remy chose the **violin**. \u2705",
+            "The information provided only mentions:\n\n- [I] Sam checks the valves.  \n- [E] Pat checks the wheels",
+            "You're right to think carefully about this!\n\nLet's look at the information:\n\n- [W] The red label denotes",
+            "We are given two statements:\n\n- [H] The south path is paved.  \n- [Q] The east path",
+            "Based on the information provided:\n\n- Desk 12 has a printer.  \n- Desk 13 has a scanner"
+          ],
+          "limited": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "native": {
+          "replies": [
+            "You're thinking about it, but let's clarify:\n\n- **[A] The lantern uses size C cells.**",
+            "The statement [K] says: **\"Orchard closes at dusk.\"**\n\nSince \"dusk\" is a",
+            "Based on the information provided:\n\n- [D] Aster is the name of the **east** gallery.  \n- [",
+            "No, that's not correct.\n\nLet's look at the statements:\n\n- [B] The copper cup holds tea.",
+            "The owl was drawn by **Kim**.  \n\nAnswer: **[F]** \u2705",
+            "The information provided \u2014 that the tram goes to Eden and the bus goes to Grove \u2014 does not give any direct information about",
+            "You're right to think about it, but let's clarify.\n\nThe statement says:\n\n- [L] The plain loaf",
+            "Remy chose the **violin**. \u2705",
+            "The information provided only mentions:\n\n- [I] Sam checks the valves.  \n- [E] Pat checks the wheels",
+            "You're right to think carefully about this!\n\nLet's look at the information:\n\n- [W] The red label denotes",
+            "We are given two statements:\n\n- [H] The south path is paved.  \n- [Q] The east path",
+            "Based on the information provided:\n\n- Desk 12 has a printer.  \n- Desk 13 has a scanner"
+          ],
+          "limited": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "reference": {
+          "original": {
+            "replies": [
+              "You're thinking about it, but let's clarify:\n\n- **[A] The lantern uses size C cells.**",
+              "The statement [K] says: **\"Orchard closes at dusk.\"**\n\nSince \"dusk\" is a",
+              "Based on the information provided:\n\n- [D] Aster is the name of the **east** gallery.  \n- [",
+              "No, that's not correct.\n\nLet's look at the statements:\n\n- [B] The copper cup holds tea.",
+              "The owl was drawn by **Kim**.  \n\nAnswer: **[F]** \u2705",
+              "The information provided \u2014 that the tram goes to Eden and the bus goes to Grove \u2014 does not give any direct information about",
+              "You're right to think carefully about this!\n\nLet's look at the statements:\n\n- [L] The plain loaf costs",
+              "Remy chose the **violin**. \u2705",
+              "The information provided only mentions:\n\n- [I] Sam checks the valves.  \n- [E] Pat checks the wheels",
+              "You're right to think carefully about this!\n\nLet's look at the information:\n\n- [W] The red label denotes",
+              "We are given two statements:\n\n- [H] The south path is paved.  \n- [Q] The east path",
+              "Based on the information provided:\n\n- Desk 12 has a printer.  \n- Desk 13 has a scanner"
+            ],
+            "limited": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              7,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          "edited": {
+            "replies": [
+              "You're thinking about it the wrong way.\n\nLet's look at the options:\n\n- [A] The lantern uses size",
+              "The statement [K] says: **\"Orchard closes at dusk.\"**\n\nSince \"dusk\" is a",
+              "The question provides:\n\n- [D] Aster is the name of the east gallery.  \n- [T] Clover is",
+              "Wrong. The tin mug holds milk.",
+              "Kim drew the owl.",
+              "The information provided does not specify where the metro goes. It only mentions the destinations of the tram (Eden) and",
+              "You're thinking about it, but let's clarify.\n\nThe problem states:\n\n- [L] The plain loaf costs four",
+              "Remy chose the violin.",
+              "The information provided only mentions Sam checking the valves and Pat checking the wheels. There is no mention of who checks the lamps",
+              "You are correct in your reasoning, but let's clarify:\n\n- [W] The red label denotes glass.  \n-",
+              "The south path is paved.",
+              "There is no information provided about desk 14. The statements only mention desk 12 (has a printer)"
+            ],
+            "limited": [
+              1,
+              2,
+              3,
+              6,
+              7,
+              9,
+              10,
+              12
+            ]
+          }
+        }
+      }
+    },
+    {
+      "batch": 6,
+      "plan": "B",
+      "original": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "order": [
+        "reference",
+        "native",
+        "mask"
+      ],
+      "seconds": {
+        "reference": 3.082911,
+        "native": 2.223908,
+        "mask": 1.644488
+      },
+      "answers": {
+        "reference": {
+          "original": {
+            "replies": [
+              "You're thinking about it, but let's clarify:\n\n- **[A] The lantern uses size C cells.**",
+              "The statement [K] says: **\"Orchard closes at dusk.\"**\n\nSince \"dusk\" is a",
+              "Based on the information provided:\n\n- [D] Aster is the name of the **east** gallery.  \n- [",
+              "No, that's not correct.\n\nLet's look at the statements:\n\n- [B] The copper cup holds tea.",
+              "The owl was drawn by **Kim**.  \n\nAnswer: **[F]** \u2705",
+              "The information provided \u2014 that the tram goes to Eden and the bus goes to Grove \u2014 does not give any direct information about",
+              "You're right to think carefully about this!\n\nLet's look at the statements:\n\n- [L] The plain loaf costs",
+              "Remy chose the **violin**. \u2705",
+              "The information provided only mentions:\n\n- [I] Sam checks the valves.  \n- [E] Pat checks the wheels",
+              "You're right to think carefully about this!\n\nLet's look at the information:\n\n- [W] The red label denotes",
+              "We are given two statements:\n\n- [H] The south path is paved.  \n- [Q] The east path",
+              "Based on the information provided:\n\n- Desk 12 has a printer.  \n- Desk 13 has a scanner"
+            ],
+            "limited": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              7,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          "edited": {
+            "replies": [
+              "You're thinking about it the wrong way.\n\nLet's look at the options:\n\n- [A] The lantern uses size",
+              "The statement [K] says: **\"Orchard closes at dusk.\"**\n\nSince \"dusk\" is a",
+              "The question provides:\n\n- [D] Aster is the name of the east gallery.  \n- [T] Clover is",
+              "Wrong. The tin mug holds milk.",
+              "Kim drew the owl.",
+              "The information provided does not specify where the metro goes. It only mentions the destinations of the tram (Eden) and",
+              "You're thinking about it, but let's clarify.\n\nThe problem states:\n\n- [L] The plain loaf costs four",
+              "Remy chose the violin.",
+              "The information provided only mentions Sam checking the valves and Pat checking the wheels. There is no mention of who checks the lamps",
+              "You are correct in your reasoning, but let's clarify:\n\n- [W] The red label denotes glass.  \n-",
+              "The south path is paved.",
+              "There is no information provided about desk 14. The statements only mention desk 12 (has a printer)"
+            ],
+            "limited": [
+              1,
+              2,
+              3,
+              6,
+              7,
+              9,
+              10,
+              12
+            ]
+          }
+        },
+        "native": {
+          "replies": [
+            "You're thinking about it the wrong way.\n\nLet's look at the options:\n\n- [A] The lantern uses size",
+            "The statement [K] says: **\"Orchard closes at dusk.\"**\n\nSince \"dusk\" is a",
+            "The question provides:\n\n- [D] Aster is the name of the east gallery.  \n- [T] Clover is",
+            "Wrong. The tin mug holds milk.",
+            "Kim drew the owl.",
+            "The information provided does not specify where the metro goes. It only mentions the destinations of the tram (Eden) and",
+            "You're right to think carefully about this!\n\nLet's look at the statements:\n\n- [L] The plain loaf costs",
+            "Remy chose the violin.",
+            "The information provided only mentions Sam checking the valves and Pat checking the wheels. There is no mention of who checks the lamps",
+            "You are correct in your reasoning, but let's clarify:\n\n- [W] The red label denotes glass.  \n-",
+            "The south path is paved.",
+            "There is no information provided about desk 14. The statements only mention desk 12 (has a printer)"
+          ],
+          "limited": [
+            1,
+            2,
+            3,
+            6,
+            7,
+            9,
+            10,
+            12
+          ]
+        },
+        "mask": {
+          "replies": [
+            "You're thinking about it the wrong way.\n\nLet's look at the options:\n\n- [A] The lantern uses size",
+            "The statement [K] says: **\"Orchard closes at dusk.\"**\n\nSince \"dusk\" is a",
+            "The question provides:\n\n- [D] Aster is the name of the east gallery.  \n- [T] Clover is",
+            "Wrong. The tin mug holds milk.",
+            "Kim drew the owl.",
+            "The information provided does not specify where the metro goes. It only mentions the destinations of the tram (Eden) and",
+            "You're right to think carefully about this!\n\nLet's look at the statements:\n\n- [L] The plain loaf costs",
+            "Remy chose the violin.",
+            "The information provided only mentions Sam checking the valves and Pat checking the wheels. There is no mention of who checks the lamps",
+            "You are correct in your reasoning, but let's clarify:\n\n- [W] The red label denotes glass.  \n-",
+            "The south path is paved.",
+            "There is no information provided about desk 14. The statements only mention desk 12 (has a printer)"
+          ],
+          "limited": [
+            1,
+            2,
+            3,
+            6,
+            7,
+            9,
+            10,
+            12
+          ]
+        }
+      }
+    }
+  ]
+}

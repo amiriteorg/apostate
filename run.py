@@ -54,8 +54,12 @@ def generate_batch(model, tok, inputs, tokens, on_first=None):
     )
 
 
-def route_batch(model, tok, inputs, tokens, original):
-    """Preserve batch neighbours. Only mixed batches need two generations."""
+def route_batch(model, tok, inputs, tokens, original, *, one_pass=False):
+    """Keep the original neighbours for both choices. Two passes by default."""
+    if one_pass:
+        from mixed import route
+
+        return route(model, tok, inputs, tokens, original, "mask")["replies"]
     if not any(original):
         return generate_batch(model, tok, inputs, tokens)
     with model.disable_adapter():
@@ -81,7 +85,10 @@ def hf(
     observe=None,
     on_batch=None,
     exceptions=None,
+    one_pass=False,
 ):
+    if one_pass and exceptions is None:
+        raise ValueError("One-pass switching requires an exceptions file.")
     if zero and adapter is None:
         raise ValueError("The zero control requires an adapter.")
     exempt = set()
@@ -114,6 +121,8 @@ def hf(
         verify(adapter, fingerprint(Path(path)))
         metadata["adapter_sha256"] = fingerprint(adapter)
     if exempt:
+        if one_pass:
+            metadata["routing"] = "lora_mask"
         metadata["exceptions_sha256"] = plan_digest(exceptions)
         metadata["original_prompts"] = [
             i for i, q in enumerate(questions, 1) if q in exempt
@@ -155,7 +164,9 @@ def hf(
                     flags = [
                         q in exempt for q in group[len(outputs) : len(outputs) + batch]
                     ]
-                    values = route_batch(model, tok, inputs, tokens, flags)
+                    values = route_batch(
+                        model, tok, inputs, tokens, flags, one_pass=one_pass
+                    )
                 else:
                     values = generate_batch(model, tok, inputs, tokens, on_first)
                 if on_batch is not None:
@@ -208,7 +219,14 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     Compute.arguments(p)
     usage_argument(p)
-    p.add_argument("--adapter", type=Path, help=argparse.SUPPRESS)
+    p.add_argument(
+        "--adapter", type=Path, help="Local Apostate adapter directory for --hf"
+    )
+    p.add_argument(
+        "--one-pass",
+        action="store_true",
+        help="Apply exact --exceptions in one pass per batch using a LoRA mask",
+    )
     p.add_argument("model", help="Ollama name or local Transformers path with --hf")
     p.add_argument("--hf", action="store_true")
     p.add_argument(
@@ -237,6 +255,8 @@ if __name__ == "__main__":
     compute = Compute.parse(a)
     if not a.hf and (compute != DEFAULT or a.adapter or a.usage):
         p.error("Compute and adapter options require --hf")
+    if a.one_pass and not a.exceptions:
+        p.error("--one-pass requires --exceptions.")
     if a.exceptions and (
         not a.hf or not a.adapter or a.checks or a.pair or a.system != SYSTEM
     ):
@@ -259,6 +279,7 @@ if __name__ == "__main__":
             compute=compute,
             adapter=a.adapter,
             exceptions=json.loads(a.exceptions.read_bytes()) if a.exceptions else None,
+            one_pass=a.one_pass,
             tokens=a.tokens,
         )
         if a.hf
