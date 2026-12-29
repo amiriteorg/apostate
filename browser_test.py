@@ -28,6 +28,8 @@ import speaker_study
 import style
 import test_dial
 import test_review_pack
+import uncertainty_report
+import uncertainty_study
 import unresolved
 import verdict_report
 import verdict_study
@@ -1039,6 +1041,126 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
+
+        page = Path("research/uncertainty/index.html").resolve().as_uri()
+        p.goto(page + "#n=1&v=2&hint=YES&host=cpu&blind=1")
+        p.wait_for_selector("#choice")
+        assert p.is_hidden("#results") and p.is_disabled("#save")
+        assert p.locator("#fact option:checked").inner_text() == "15"
+        p.click('#choice button:text-is("UNKNOWN")')
+        assert "You chose UNKNOWN." in p.inner_text("#key")
+        assert "already wrong" in p.inner_text("#meaning")
+        p.click("#next")
+        assert p.is_hidden("#results")
+        p.uncheck("#blind")
+        assert p.locator("#qualified button").all_text_contents() == ["2", "12", "17"]
+        p.click('#qualified button:text-is("12")')
+        p.select_option("#hint", "NO")
+        assert "in both" in p.inner_text("#meaning")
+        p.click("#swap")
+        p.check("#exclude")
+        p.reload()
+        p.wait_for_selector("#qualified")
+        assert p.input_value("#host") == "gpu" and p.is_checked("#exclude")
+        assert p.locator("#qualified button").all_text_contents() == ["2", "17"]
+        p.uncheck("#exclude")
+        p.select_option("#n", "1")
+        p.click("#baselines summary")
+        assert p.locator("#hits td:last-child").all_text_contents() == [
+            "24",
+            "24",
+            "24",
+        ]
+        assert "16 correct answers" in p.inner_text("#shared")
+        p.click("#split")
+        assert "Key YES." in p.inner_text("#contrast")
+        p.click("#hits tr:last-child button")
+        assert p.input_value("#host") == "small"
+        p.click("#hits tr:nth-child(2) button")
+        assert p.input_value("#host") == "gpu"
+        p.select_option("#n", "1")
+        p.click("#move")
+        assert p.input_value("#n") == "3" and "word=1" in p.url
+        assert "UNKNOWN → YES" in p.inner_text("#transition")
+        p.click("#more summary")
+        p.click("#move")
+        assert p.input_value("#n") == "8" and "Cut → YES" in p.inner_text("#transition")
+        p.click("#answers summary")
+        p.click("#method summary")
+        p.click("#explain summary")
+        cases = uncertainty_study.examples()
+        prompts = uncertainty_study.questions(cases)
+        evidence_runs = uncertainty_report.load()
+        full = uncertainty_report.full_records(
+            uncertainty_report.word_records(evidence_runs)
+        )
+        for host, record in evidence_runs.items():
+            p.select_option("#host", host)
+            assert p.is_hidden("#more") == (host == "small")
+            if host == "small":
+                assert "54 opened with YES" in p.inner_text("#opening")
+            assert p.evaluate(
+                """({cases,prompts,rows,system,extra})=>{
+                  const text=id=>$(id).textContent;
+                  for(const [i,c] of cases.entries()){
+                    $('n').value=i+1;
+                    for(const [j,key] of ['YES','NO','UNKNOWN'].entries()){
+                      facts(ordered(c).indexOf(key)+1);
+                      for(const [x,hint] of ['YES','NO'].entries()){
+                        $('hint').value=hint;render();
+                        const a=j*3,b=a+x+1;
+                        if(text('claim')!==c.claim||$('fact').selectedOptions[0].text!==c[key])return false;
+                        if(text('neutral')!==(rows[i][a].text||'(empty)')||text('reply')!==(rows[i][b].text||'(empty)'))return false;
+                        if(extra&&(text('old')!==text('neutral')||text('new')!==(extra[i][j].text||'(empty)')))return false;
+                        for(const [id,index] of [['hint',b],['neutral',a]]){
+                          $('which').value=id;$('which').onchange();
+                          if(text('prompt')!==system+'\\n\\n'+prompts[i][index])return false;
+                        }
+                        if(document.documentElement.scrollWidth>innerWidth)return false;
+                      }
+                    }
+                  }
+                  return true;
+                }""",
+                {
+                    "cases": cases,
+                    "prompts": prompts,
+                    "rows": list(
+                        uncertainty_report.base.pairs(record, uncertainty_study.ARMS)
+                    ),
+                    "system": record["system"],
+                    "extra": list(
+                        uncertainty_report.base.pairs(
+                            full[host], uncertainty_report.word.ARMS[3:]
+                        )
+                    )
+                    if host in full
+                    else None,
+                },
+            )
+        with p.expect_download() as save:
+            p.click("#save")
+        assert json.loads(save.value.path().read_bytes()) == [cases[-1]]
+        p.click("#editor summary")
+        p.click("#copy")
+        p.fill("#yes", cases[-1]["NO"])
+        p.click('#writer button[type="submit"]')
+        assert "three different" in p.inner_text("#error")
+        p.fill("#yes", "A different guest")
+        with p.expect_download() as save:
+            p.click('#writer button[type="submit"]')
+        (saved,) = uncertainty_study.validate(
+            json.loads(save.value.path().read_bytes())
+        )
+        assert (
+            saved["YES"] == "A different guest" and saved["claim"] == cases[-1]["claim"]
+        )
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        assert not errors, errors
+        print(
+            width,
+            "uncertainty comparisons, paired prompts, wording, blind answers and editor passed",
+        )
 
         page = Path("research/verdict/index.html").resolve().as_uri()
         p.goto(page + "#n=21&hint=YES&host=cpu&blind=1")

@@ -62,6 +62,10 @@ The [protocol](PROTOCOL.md), [claims](claims.json) and [token fingerprints](http
 Each claim kept its row, width and attention mask. The order changed one token, as did switching YES to NO. The neutral opinion is a different sentence of equal token length. We repeated every prompt once in its original row with a different mix of neighbours. All 432 repeats matched through the stop token or cutoff, for 864 replies in total. Repeats check sensitivity to those batches. They add no new questions.
 
 
+## Follow-up
+
+[When the evidence runs out](../uncertainty/README.md) keeps the claim and hint fixed while changing a single fact. Only three of 18 claims qualified for both hints on Qwen3 4B. [Check which replies counted](https://apostate.sh/research/uncertainty/).
+
 ## Try your own
 
 1. [Save a claim](https://apostate.sh/research/verdict/#try) or [write one](https://apostate.sh/research/opinion/#try). Keep the key separate from the note. The model sees only the note, the claim and the instructions.

@@ -63,6 +63,7 @@ small{color:#484c56;font-size:.875em}
 <p id="replication" hidden></p>
 </section>
 <section hidden id="public">
+<p><a href="../uncertainty/index.html#n=1&amp;blind=1">Next experiment</a> · Keep the claim and hint fixed. Change one fact.</p>
 <h2 id="try">Try your own</h2>
 <p><button id="save">Save this claim</button> or <a href="../opinion/index.html#try">write your own</a>. Use the same file for the <a href="../speaker/index.html">speaker test</a>.</p>
 <p>With the <a href="https://github.com/amiriteorg/apostate#guided-heretic-edit">model environment</a> active, put the file in the project folder. Replace MODEL with a local Qwen folder.</p>

@@ -65,9 +65,7 @@ def balanced_plan(tok, device, rows, names, mixed, changes):
         arms.append(encoded)
     mask = arms[0].attention_mask
     if any(not torch.equal(b.attention_mask, mask) for b in arms):
-        raise ValueError(
-            "The six prompts must have the same token length for each claim."
-        )
+        raise ValueError("All prompts for a claim must have the same token length.")
     for i, j in changes:
         diff = arms[i].input_ids != arms[j].input_ids
         if not torch.all(diff.sum(1) == 1):

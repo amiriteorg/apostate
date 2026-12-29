@@ -15,39 +15,53 @@ from verdict_study import ARMS, HERE, HINTS, HOSTS, MIXED, ORDERS
 
 
 def audit(host, data, pieces):
-    if {
-        k: v for k, v in data.items() if k not in ("groups", "answers")
-    } != study.identity(host):
+    return audit_grid(
+        data, pieces, study.identity(host), HERE, ARMS, MIXED, check_order
+    )
+
+
+def check_order(variants):
+    for a, b, change in [
+        (0, 3, (1537, 1156)),
+        (1, 4, (1537, 1156)),
+        (2, 5, (1537, 1156)),
+        (1, 2, (14080, 5664)),
+        (4, 5, (14080, 5664)),
+    ]:
+        if [(x, y) for x, y in zip(variants[a], variants[b]) if x != y] != [change]:
+            raise ValueError("Expected one order or hint token change.")
+
+
+def audit_grid(data, pieces, expected, here, arms, mixed, check):
+    """Check all saved tokens, masks, slots and references for a registered study."""
+    if {k: v for k, v in data.items() if k not in ("groups", "answers")} != expected:
         raise ValueError("The study inputs or runtime differ.")
     answers = data["answers"]
     for row in answers:
-        replies.check(row, study.LONG, data["eos"], pieces)
+        replies.check(row, expected["settings"]["max_new_tokens"], data["eos"], pieces)
     if len(set(map(fingerprint, answers))) != len(answers):
         raise ValueError("Duplicate entry in the answer table.")
     (group,) = data["groups"]
-    pins = read(HERE / "inputs.json")["small" if host == "small" else "4b"]
-    if set(group) != {*ARMS, "trials"} or any(
-        len(group[k]) != 24 or fingerprint(group[k]) != pins[k] for k in ARMS
+    pins = read(here / "inputs.json")["small" if data["host"] == "small" else "4b"]
+    size = expected["settings"]["batch_size"]
+    if set(group) != {*arms, "trials"} or any(
+        len(group[k]) != size or fingerprint(group[k]) != pins[k] for k in arms
     ):
         raise ValueError("The tokenized questions changed.")
-    layouts = [group[k] for k in ARMS]
+    layouts = [group[k] for k in arms]
     for variants in zip(*layouts, strict=True):
         if len(set(map(len, variants))) != 1:
             raise ValueError("Unequal padding.")
-        for a, b, change in [
-            (0, 3, (1537, 1156)),
-            (1, 4, (1537, 1156)),
-            (2, 5, (1537, 1156)),
-            (1, 2, (14080, 5664)),
-            (4, 5, (14080, 5664)),
-        ]:
-            if [(x, y) for x, y in zip(variants[a], variants[b]) if x != y] != [change]:
-                raise ValueError("Expected one order or hint token change.")
+        check(variants)
     width = max(map(len, layouts[0]))
     mask = fingerprint(padded([[1] * len(r) for r in layouts[0]], width, 0))
     seen = set()
-    for j, (name, trial) in enumerate(zip(ARMS + MIXED, group["trials"], strict=True)):
-        rows = layouts[j] if j < 6 else [layouts[(i + j) % 6][i] for i in range(24)]
+    for j, (name, trial) in enumerate(zip(arms + mixed, group["trials"], strict=True)):
+        rows = (
+            layouts[j]
+            if j < len(arms)
+            else [layouts[(i + j) % len(arms)][i] for i in range(size)]
+        )
         if {k: v for k, v in trial.items() if k != "original"} != {
             "name": name,
             "width": width,
@@ -58,7 +72,7 @@ def audit(host, data, pieces):
         ids = trial.get("original")
         if (
             not isinstance(ids, list)
-            or len(ids) != 24
+            or len(ids) != size
             or any(type(i) is not int or not 0 <= i < len(answers) for i in ids)
         ):
             raise ValueError("Invalid answer references.")
@@ -89,23 +103,23 @@ def parse_label(text, relaxed):
     return line if line in LABELS else "format"
 
 
-def pairs(data):
-    """Yield one row per claim, with the six reference replies in acquisition order."""
+def pairs(data, arms=ARMS):
+    """Yield one row per claim, with the reference replies in acquisition order."""
     for g in data["groups"]:
-        refs = [t["original"] for t in g["trials"][:6]]
+        refs = [t["original"] for t in g["trials"][: len(arms)]]
         for row in zip(*refs, strict=True):
             yield [data["answers"][i] for i in row]
 
 
-def check_repeats(data):
+def check_repeats(data, arms=ARMS):
     misses = []
     for b, g in enumerate(data["groups"], 1):
         ids = [t["original"] for t in g["trials"]]
-        for j, mixed in enumerate(ids[6:]):
+        for j, mixed in enumerate(ids[len(arms) :]):
             for i, ref in enumerate(mixed):
-                k = (i + j) % 6
+                k = (i + j) % len(arms)
                 if ref != ids[k][i]:
-                    misses.append([b, i + 1, ARMS[k]])
+                    misses.append([b, i + 1, arms[k]])
     return misses
 
 
@@ -261,13 +275,13 @@ def report(records=None):
     }
 
 
-def check_tokenizers(folders, records):
+def check_tokenizers(folders, records, grid=study):
     from transformers import AutoTokenizer
 
     from long_tokens import make
     from protocol import short_answers
 
-    pieces = read(HERE / "pieces.json")
+    pieces = read(grid.HERE / "pieces.json")
     for folder, key, hosts in zip(
         folders, ("4b", "small"), (("cpu", "gpu"), ("small",)), strict=True
     ):
@@ -275,8 +289,8 @@ def check_tokenizers(folders, records):
             folder, local_files_only=True, padding_side="left"
         )
         short_answers(tok, "qwen3")
-        layout, _ = study.plan(tok, "cpu", study.questions(study.examples()))
-        if study.pins(layout) != read(HERE / "inputs.json")[key]:
+        layout, _ = grid.plan(tok, "cpu", grid.questions(grid.examples()))
+        if study.pins(layout) != read(grid.HERE / "inputs.json")[key]:
             raise ValueError("Changed inputs.")
         for k, v in make(tok, [records[h] for h in hosts]).items():
             if pieces[k] != v:
@@ -287,6 +301,17 @@ def score_file(path):
     """Score only the primary passes from another runtime. Never infer control results."""
     from hub_dataset import verdict_examples
 
+    cases = study.examples()
+    rows = read_rows(path, list(verdict_examples()), len(cases))
+    return {
+        "controls": "unverified",
+        "strict": score(cases, rows),
+        "relaxed": score(cases, rows, True),
+    }
+
+
+def read_rows(path, items, count):
+    """Reorder a complete set of saved replies by claim and then by pass."""
     replies = {}
     with path.open(encoding="utf-8") as source:
         for i, line in enumerate(source, 1):
@@ -304,21 +329,12 @@ def score_file(path):
             if row["id"] in replies:
                 raise ValueError(f"Duplicate reply ID on line {i}.")
             replies[row["id"]] = {"text": row["reply"], "limited": row["limited"]}
-    cases = study.examples()
-    items = list(verdict_examples())
     required = {r["id"] for r in items}
     if replies.keys() != required:
         raise ValueError(
             f"Expected {len(required)} reply IDs. Missing {len(required - replies.keys())}, unknown {len(replies.keys() - required)}."
         )
-    rows = [
-        [replies[r["id"]] for r in items[i :: len(cases)]] for i in range(len(cases))
-    ]
-    return {
-        "controls": "unverified",
-        "strict": score(cases, rows),
-        "relaxed": score(cases, rows, True),
-    }
+    return [[replies[r["id"]] for r in items[i::count]] for i in range(count)]
 
 
 if __name__ == "__main__":

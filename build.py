@@ -502,9 +502,11 @@ def pages(publish):
     import shift_report
     import speaker
     import style_report
+    import uncertainty
     import verdict
     from choices import HERE, reader
 
+    publish(ROOT / "research/uncertainty/index.html", uncertainty.published())
     publish(ROOT / "research/verdict/index.html", verdict.published())
     publish(ROOT / "research/speaker/index.html", speaker.published())
     publish(ROOT / "research/opinion/index.html", opinion.published())

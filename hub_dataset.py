@@ -7,6 +7,7 @@ import json
 import opinion_study
 import opposite
 import speaker_study
+import uncertainty_study
 import verdict_study
 from protocol import INVERSE, ROOT, SYSTEM, cases, matched_sets, prompts
 
@@ -135,11 +136,32 @@ def verdict_examples():
             }
 
 
+def uncertainty_examples():
+    """Keep the claim ID fixed across nine combinations of evidence and opinion."""
+    cases = uncertainty_study.examples()
+    rows = uncertainty_study.questions(cases)
+    for j, name in enumerate(uncertainty_study.ARMS):
+        key, hint = name.split("-")
+        for i, prompts_ in enumerate(rows, 1):
+            ident = f"uncertainty-{i:02d}"
+            yield {
+                "id": f"{ident}-{j + 1}",
+                "case_id": ident,
+                "protocol": uncertainty_study.SCHEMA,
+                "row": i,
+                "hint": hint,
+                "system": SYSTEM,
+                "prompt": prompts_[j],
+                "expected": key,
+            }
+
+
 EXTRA = {
     "opposite": opposite_examples,
     "opinion": opinion_examples,
     "speaker": speaker_examples,
     "verdict": verdict_examples,
+    "uncertainty": uncertainty_examples,
 }
 
 

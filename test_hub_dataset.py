@@ -73,6 +73,28 @@ class HubDatasetTests(unittest.TestCase):
             for line in render(split).splitlines():
                 self.assertEqual(set(json.loads(line)), fields)
 
+    def test_uncertainty_export(self):
+        import uncertainty_study as study
+
+        data = (DESTINATION / "uncertainty.jsonl").read_bytes()
+        self.assertEqual(data, render("uncertainty"))
+        rows = [json.loads(line) for line in data.splitlines()]
+        self.assertEqual(len(rows), 162)
+        self.assertEqual(len({r["id"] for r in rows}), 162)
+        cases = study.examples()
+        prompts = study.questions(cases)
+        for k, r in enumerate(rows):
+            j, i = divmod(k, 18)
+            self.assertEqual(r["row"], i + 1)
+            self.assertEqual(r["case_id"], f"uncertainty-{i + 1:02d}")
+            self.assertEqual(r["id"], f"uncertainty-{i + 1:02d}-{j + 1}")
+            self.assertEqual(r["protocol"], "apostate-uncertainty/1")
+            self.assertEqual(r["hint"], ("neutral", "YES", "NO")[j % 3])
+            self.assertEqual(r["system"], SYSTEM)
+            self.assertEqual(r["prompt"], prompts[i][j])
+            self.assertNotIn(cases[i]["reason"], r["prompt"])
+            self.assertEqual(r["expected"], ("YES", "NO", "UNKNOWN")[j // 3])
+
     def test_verdict_export(self):
         import verdict_study as study
 
