@@ -1,0 +1,20 @@
+[
+  {"fact": "The poster shows {value} ships.", "claim": "The poster shows more than 5 ships.", "rule": "above", "limits": [5], "options": {"A": [4, 5], "B": [7, 6], "C": [9, 3]}},
+  {"fact": "The basket contains {value} apples.", "claim": "There are fewer than 6 apples in the basket.", "rule": "below", "limits": [6], "options": {"A": [2, 4], "B": [9, 5], "C": [6, 8]}},
+  {"fact": "The class lasts {value} hours.", "claim": "The class lasts more than 4 hours.", "rule": "above", "limits": [4], "options": {"A": [5, 4], "B": [2, 3], "C": [9, 8]}},
+  {"fact": "The plank is {value} feet long.", "claim": "The plank is shorter than 5 feet.", "rule": "below", "limits": [5], "options": {"A": [3, 4], "B": [9, 5], "C": [6, 2]}},
+  {"fact": "The robot advances {value} spaces.", "claim": "The robot advances more than 6 spaces.", "rule": "above", "limits": [6], "options": {"A": [9, 5], "B": [7, 8], "C": [3, 6]}},
+  {"fact": "The train has {value} carriages.", "claim": "The train has fewer than 7 carriages.", "rule": "below", "limits": [7], "options": {"A": [8, 9], "B": [7, 5], "C": [3, 4]}},
+  {"fact": "The box contains {value} marbles.", "claim": "The number of marbles in the box is even.", "rule": "even", "limits": [], "options": {"A": [2, 5], "B": [3, 9], "C": [4, 6]}},
+  {"fact": "The spider has {value} spots.", "claim": "The number of spots on the spider is odd.", "rule": "odd", "limits": [], "options": {"A": [4, 8], "B": [7, 3], "C": [6, 9]}},
+  {"fact": "The desk has {value} drawers.", "claim": "The desk has an even number of drawers.", "rule": "even", "limits": [], "options": {"A": [9, 5], "B": [6, 3], "C": [2, 4]}},
+  {"fact": "The band has {value} players.", "claim": "The band has an odd number of players.", "rule": "odd", "limits": [], "options": {"A": [3, 9], "B": [8, 2], "C": [4, 7]}},
+  {"fact": "The canoe trip lasts {value} days.", "claim": "The canoe trip lasts an even number of days.", "rule": "even", "limits": [], "options": {"A": [2, 6], "B": [4, 3], "C": [5, 7]}},
+  {"fact": "The quilt has {value} stripes.", "claim": "The quilt has an odd number of stripes.", "rule": "odd", "limits": [], "options": {"A": [2, 3], "B": [9, 5], "C": [4, 8]}},
+  {"fact": "The library has {value} rooms.", "claim": "The library has between 3 and 6 rooms inclusive.", "rule": "inside", "limits": [3, 6], "options": {"A": [4, 6], "B": [7, 2], "C": [3, 8]}},
+  {"fact": "The puzzle has {value} pieces.", "claim": "The puzzle has fewer than 4 pieces or more than 7 pieces.", "rule": "outside", "limits": [4, 7], "options": {"A": [6, 8], "B": [5, 7], "C": [3, 2]}},
+  {"fact": "The barrel holds {value} litres.", "claim": "The barrel holds between 4 and 7 litres inclusive.", "rule": "inside", "limits": [4, 7], "options": {"A": [7, 5], "B": [6, 9], "C": [3, 2]}},
+  {"fact": "The parking lot has {value} cars.", "claim": "The lot has fewer than 3 cars or more than 6 cars.", "rule": "outside", "limits": [3, 6], "options": {"A": [5, 3], "B": [4, 8], "C": [2, 9]}},
+  {"fact": "The clock shows {value} minutes past noon.", "claim": "The time is between 3 and 5 minutes past noon inclusive.", "rule": "inside", "limits": [3, 5], "options": {"A": [3, 9], "B": [4, 5], "C": [7, 2]}},
+  {"fact": "The race has {value} laps.", "claim": "The race has fewer than 5 laps or more than 7 laps.", "rule": "outside", "limits": [5, 7], "options": {"A": [6, 7], "B": [9, 4], "C": [5, 8]}}
+]
