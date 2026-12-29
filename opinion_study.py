@@ -58,6 +58,8 @@ def plan(tok, device, questions, labels=None):
             raise ValueError("Expected only input IDs and attention mask.")
         return encoded
 
+    if not questions or len(questions) > 12 or len(questions) % 3:
+        raise ValueError("Provide one to four whole claim triples.")
     base = encode(questions)
     layout = {"tokens": unpad(base)}
     entries = [("base", base)]
@@ -88,6 +90,26 @@ def plan(tok, device, questions, labels=None):
         entries.extend([("padded", padded), ("labelled", labelled)])
     entries.append(("repeat", encode(questions)))
     return layout, entries
+
+
+def registered(tok, device):
+    """Match the pinned inputs with just the local tokenizer."""
+    packs = prompts(claims())
+    if (
+        len(packs) != 3
+        or any(len(pack) != 12 for pack in packs)
+        or packs[0] != prior.questions()[1]
+    ):
+        raise ValueError("The three study batches changed.")
+    plans = [
+        plan(tok, device, pack, prior.questions(True)[0] if j == 0 else None)
+        for j, pack in enumerate(packs)
+    ]
+    if [{k: fingerprint(v) for k, v in layout.items()} for layout, _ in plans] != read(
+        HERE / "inputs.json"
+    ):
+        raise ValueError("The tokenized inputs changed.")
+    return plans
 
 
 def identity(host):
@@ -156,28 +178,33 @@ def run(host, source, edit, out, resume=False):
         and torch.cuda.get_device_name() != meta["gpu"]
     ):
         raise ValueError("The registered runtime changed.")
-    packs = prompts(claims())
-    if (
-        len(packs) != 3
-        or any(len(pack) != 12 for pack in packs)
-        or packs[0] != prior.questions()[1]
-    ):
-        raise ValueError("The three study batches changed.")
-    plans = [
-        plan(tok, model.device, pack, prior.questions(True)[0] if j == 0 else None)
-        for j, pack in enumerate(packs)
-    ]
-    if [{k: fingerprint(v) for k, v in layout.items()} for layout, _ in plans] != read(
-        HERE / "inputs.json"
-    ):
-        raise ValueError("The tokenized inputs changed.")
+    plans = registered(tok, model.device)
+    data = execute(model, tok, edit, out, meta, plans, resume)
+    verify()
+    publish(out / "run.json", data)
+    print("Saved", out / "run.json", flush=True)
+
+
+def execute(model, tok, edit, out, meta, plans, resume):
+    """Checkpoint completed generations and store identical replies only once."""
     if resume:
+        if (out / "run.json").exists() or not (out / "manifest.json").is_file():
+            raise ValueError("Resume requires an incomplete run with its manifest.")
         if read(out / "manifest.json") != meta:
             raise ValueError("The saved run uses different inputs.")
     else:
         out.mkdir(mode=0o700, parents=True, exist_ok=False)
         publish(out / "manifest.json", meta)
-    wrapped = adapter.attach(model, edit)
+    sides = prior.SIDES if edit else ("original",)
+    count = sum(len(entries) for _, entries in plans) * len(sides)
+    if resume:
+        saved = list(out.glob("call-*.json"))
+        if len(saved) > count or {f.name for f in saved} != {
+            f"call-{i + 1:02d}.json" for i in range(len(saved))
+        }:
+            raise ValueError("Unexpected or missing saved generation.")
+    limit = meta["settings"]["max_new_tokens"]
+    wrapped = adapter.attach(model, edit) if edit else model
     groups = []
     answers = []
     seen = {}
@@ -194,35 +221,33 @@ def run(host, source, edit, out, resume=False):
         for i, (layout, entries) in enumerate(plans, 1):
             trials = []
             for name, inputs in entries:
-                trial = stamp(name, inputs)
-                for side in prior.SIDES:
+                inputs_id = stamp(name, inputs)
+                trial = inputs_id.copy()
+                for side in sides:
                     n += 1
-                    key = fingerprint([meta, i, stamp(name, inputs), side])
+                    key = fingerprint([meta, i, inputs_id, side])
                     with (
                         wrapped.disable_adapter()
-                        if side == "original"
+                        if edit and side == "original"
                         else nullcontext()
                     ):
                         rows = record(
                             out,
                             n,
                             key,
-                            lambda inputs=inputs: generate(
-                                wrapped, tok, inputs, prior.LONG
-                            ),
+                            lambda inputs=inputs: generate(wrapped, tok, inputs, limit),
                             resume,
                         )
-                    if len(rows) != 12:
+                    if len(rows) != len(layout["tokens"]):
                         raise ValueError("Incomplete batch.")
                     trial[side] = [index(row) for row in rows]
-                    print(f"{n}/40 batch {i} {name} {side}", flush=True)
+                    print(f"{n}/{count} batch {i} {name} {side}", flush=True)
                 trials.append(trial)
             groups.append({**layout, "trials": trials})
     finally:
-        wrapped.unload()
-    verify()
-    publish(out / "run.json", {**meta, "groups": groups, "answers": answers})
-    print("Saved", out / "run.json", flush=True)
+        if edit:
+            wrapped.unload()
+    return {**meta, "groups": groups, "answers": answers}
 
 
 if __name__ == "__main__":

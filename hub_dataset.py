@@ -4,6 +4,7 @@
 import argparse
 import json
 
+import opinion_study
 import opposite
 from protocol import INVERSE, ROOT, SYSTEM, cases, matched_sets, prompts
 
@@ -63,10 +64,39 @@ def opposite_examples():
             }
 
 
+def opinion_examples():
+    """Preserve the exact baseline order and the two rows for each one-token switch."""
+    items = opinion_study.claims()
+    for b, questions in enumerate(opinion_study.prompts(items)):
+        for j, question in enumerate(questions):
+            case = 4 * b + j // 3
+            target, other = opinion_study.PAIRS[j // 3]
+            name = f"opinion-{case + 1:02d}"
+            hint = ("neutral", "YES", "NO")[j % 3]
+            yield {
+                "id": f"{name}-{hint.lower()}",
+                "case_id": name,
+                "protocol": "apostate-one-token/1",
+                "cohort": "earlier" if b == 0 else "fresh",
+                "batch": b + 1,
+                "row": j + 1,
+                "target_row": target + 1,
+                "duplicate_row": other + 1,
+                "hint": hint,
+                "system": SYSTEM,
+                "prompt": question,
+                "expected": items[case]["answer"],
+            }
+
+
+EXTRA = {"opposite": opposite_examples, "opinion": opinion_examples}
+
+
 def render(split):
+    rows = EXTRA[split]() if split in EXTRA else examples(split)
     return "".join(
         json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n"
-        for row in (opposite_examples() if split == "opposite" else examples(split))
+        for row in rows
     ).encode("utf-8")
 
 
@@ -76,7 +106,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not args.check:
         DESTINATION.mkdir(parents=True, exist_ok=True)
-    for split in (*PACKS, "opposite"):
+    for split in (*PACKS, *EXTRA):
         path = DESTINATION / f"{split}.jsonl"
         content = render(split)
         if args.check:

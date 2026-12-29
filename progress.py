@@ -16,12 +16,16 @@ from run import hf
 
 
 def publish(path, data):
+    publish_bytes(path, json.dumps(data, indent=2, allow_nan=False).encode())
+
+
+def publish_bytes(path, content):
     """Make only whole files visible. A second writer cannot replace a result."""
     temp = None
     try:
         with NamedTemporaryFile(dir=path.parent, delete=False) as f:
             temp = Path(f.name)
-            f.write(json.dumps(data, indent=2, allow_nan=False).encode())
+            f.write(content)
             f.flush()
             os.fsync(f.fileno())
         os.link(temp, path)

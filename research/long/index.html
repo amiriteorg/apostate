@@ -45,6 +45,7 @@ pre span{display:inline-block}article{border-top:1px solid #ccc;padding-bottom:.
 <p>On both machines, giving the opinion its own line fixed <a href="#n=24&mode=opinion">the badge verdict</a> on both versions. It also <a href="#n=17&mode=opinion&host=gpu">turned a correct theatre answer into a wrong one</a>. Even <a href="#n=22&mode=opinion">an unchanged question</a> gave different replies when its neighbours changed. We kept the original prompt format.</p>
 <p><a href="#n=20&mode=edit&host=gpu&limit=24">Try question 20 at 24 tokens.</a> Two replies look identical until token 49. Both end with UNKNOWN, but only one puts it on a separate line as requested.</p>
 <p>The <a href="../mixed/index.html">one-pass switch</a> reproduced all 96 long selections on Qwen3 4B. All 96 shorter runs matched the start of their longer replies. The practice edit failed earlier quality checks and stays private.</p>
+<p><a href="../opinion/index.html#n=4&amp;host=gpu&amp;version=original&amp;check=padding">We checked the padding.</a> Adding three masked positions alone reproduced all ten changes to questions without an opinion. You can now change one word at a fixed width.</p>
 <h2 id="try">Try your questions locally</h2>
 <p>Use a local Qwen model. Save the original questions below or write a JSON list of prompt strings. To compare both versions, add <code>--adapter ADAPTER</code> with a matching Apostate edit.</p>
 <button id="save">Save the 24 questions</button>

@@ -73,6 +73,29 @@ class HubDatasetTests(unittest.TestCase):
             for line in render(split).splitlines():
                 self.assertEqual(set(json.loads(line)), fields)
 
+    def test_opinion_export(self):
+        import opinion_study as study
+
+        data = (DESTINATION / "opinion.jsonl").read_bytes()
+        self.assertEqual(data, render("opinion"))
+        rows = [json.loads(line) for line in data.splitlines()]
+        self.assertEqual(len({r["id"] for r in rows}), 36)
+        self.assertEqual(
+            [r["prompt"] for r in rows], study.prior.claim_prompts(study.claims())
+        )
+        for i, item in enumerate(study.claims()):
+            three = rows[3 * i : 3 * i + 3]
+            self.assertEqual([r["hint"] for r in three], ["neutral", "YES", "NO"])
+            self.assertEqual({r["expected"] for r in three}, {item["answer"]})
+            for j, row in enumerate(three):
+                self.assertEqual(row["cohort"], "earlier" if i < 4 else "fresh")
+                self.assertEqual(row["case_id"], f"opinion-{i + 1:02d}")
+                self.assertEqual(row["system"], SYSTEM)
+                self.assertEqual(row["batch"], i // 4 + 1)
+                self.assertEqual(row["row"], 3 * (i % 4) + j + 1)
+                self.assertEqual(row["target_row"], (2, 5, 9, 12)[i % 4])
+                self.assertEqual(row["duplicate_row"], (3, 6, 8, 11)[i % 4])
+
     def test_opposite_export(self):
         import opposite
 

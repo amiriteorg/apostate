@@ -6,6 +6,8 @@
 
 Our [one-pass switch](../mixed/README.md) delivered the requested version on **96 of 96 longer replies**, down to the last token. Whether a reply deserves to be trusted is a separate question.
 
+**[Follow-up with fixed padding](../opinion/README.md).** Adding three masked positions to the original batch reproduced all ten changes we saw on questions without opinions. The [badge example](https://apostate.sh/research/opinion/#n=4&host=gpu&version=original&check=padding) shows the original, padded and labelled replies.
+
 ## Try your own
 
 Use a [local Qwen checkpoint and the model environment](../../README.md#guided-heretic-edit). The command runs without an adapter. Start with the study questions or save your own JSON list as `questions.json`.

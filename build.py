@@ -490,6 +490,7 @@ def pages(publish):
     import long_reply
     import missing
     import mixed_report
+    import opinion
     import opposite_reader
     import precision_report
     import preserve_report
@@ -502,6 +503,7 @@ def pages(publish):
     import style_report
     from choices import HERE, reader
 
+    publish(ROOT / "research/opinion/index.html", opinion.published())
     publish(ROOT / "research/long/index.html", long_reply.page())
     publish(ROOT / "research/mixed/index.html", mixed_report.page())
     publish(ROOT / "research/precision/index.html", precision_report.page())

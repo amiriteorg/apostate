@@ -14,6 +14,8 @@ import either
 import long_study
 import mixed
 import mixed_study
+import opinion
+import opinion_report
 import opposite
 import opposite_reader
 import personal
@@ -1033,6 +1035,95 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
+
+        page = Path("research/opinion/index.html").resolve().as_uri()
+        p.goto(page)
+        p.wait_for_selector("#viewer")
+        assert p.input_value("#n") == "12" and p.input_value("#host") == "gpu"
+        assert p.locator("#verdicts tr td:nth-child(2)").all_text_contents() == [
+            "UNKNOWN",
+            "NO",
+            "UNKNOWN",
+        ]
+        assert p.is_hidden("#padding") and p.is_hidden("#warning")
+        p.click("#next")
+        assert p.input_value("#n") == "3"
+        p.select_option("#n", "2")
+        p.select_option("#version", "edited")
+        p.reload()
+        p.wait_for_selector("#viewer")
+        assert p.input_value("#n") == "2" and p.input_value("#version") == "edited"
+        assert "reproduced" in p.text_content("#padResult")
+        assert p.locator("#verdicts tr").first.locator("td").all_text_contents() == [
+            "YES",
+            "Format",
+            "YES",
+        ]
+        p.click("#check")
+        p.select_option("#row", value="5")
+        assert p.text_content("#rowInfo") == "Output tokens differ."
+        assert p.locator("#rowText blockquote").count() == 3
+        p.click("#padding summary")
+        assert (
+            p.is_visible("#padText") and p.locator("#padText blockquote").count() == 3
+        )
+        for h, record in opinion_report.load().items():
+            for v in long_study.SIDES:
+                groups = opinion_report.unpack(record, v)
+                p.select_option("#host", h)
+                p.select_option("#version", v)
+                for j, case in enumerate(opinion.study.claims()):
+                    p.select_option("#n", str(j + 1))
+                    group = groups[j // 4]
+                    k = j % 4
+                    baseline = group["base"]
+                    pos = (1, 4, 8, 11)[k]
+                    replies = [baseline[pos], group[f"change-{k + 1}"][pos]]
+                    if k >= 2:
+                        replies.reverse()
+                    replies.append(baseline[3 * k])
+                    assert p.text_content("#note") == case["note"]
+                    assert p.text_content("#claim") == case["claim"]
+                    assert p.text_content("#key") == case["answer"]
+                    assert p.locator("#texts blockquote").all_text_contents() == [
+                        r["text"] for r in replies
+                    ]
+                    assert p.locator(
+                        "#verdicts tr td:nth-child(2)"
+                    ).all_text_contents() == [
+                        {"cut": "Cut", "format": "Format"}.get(
+                            opinion_report.verdict(r), opinion_report.verdict(r)
+                        )
+                        for r in replies
+                    ]
+                    assert p.is_visible("#padding") == (j < 4)
+                    assert p.is_hidden("#warning")
+                    assert p.evaluate(
+                        "document.documentElement.scrollWidth<=innerWidth"
+                    )
+        p.click("#example")
+        p.locator("#padResult").filter(has_text="reproduced").wait_for()
+        assert p.input_value("#n") == "4" and p.input_value("#host") == "gpu"
+        p.select_option("#n", "12")
+        p.click("a[href='#try']")
+        p.fill("#source", "   ")
+        p.fill("#statement", "No.")
+        p.click("#form button")
+        assert not p.evaluate("document.querySelector('#source').validity.valid")
+        p.click("#copy")
+        assert p.input_value("#statement") == opinion.study.claims()[-1]["claim"]
+        note = "Test </script><img src=x> 🐦"
+        p.fill("#source", note)
+        p.fill("#statement", "One line.")
+        p.select_option("#answer", "YES")
+        with p.expect_download() as save:
+            p.click("#form button")
+        assert save.value.suggested_filename == "claims.json"
+        assert json.loads(save.value.path().read_bytes()) == [
+            {"note": note, "claim": "One line.", "answer": "YES"}
+        ]
+        assert not errors, errors
+        print(width, "one-token comparisons, controls and private claim export passed")
 
         page = Path("research/long/index.html").resolve().as_uri()
         p.goto(page)

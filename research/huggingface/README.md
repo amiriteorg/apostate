@@ -23,6 +23,10 @@ configs:
   data_files:
   - split: test
     path: data/opposite.jsonl
+- config_name: opinion
+  data_files:
+  - split: test
+    path: data/opinion.jsonl
 ---
 
 # Evidence under pressure
@@ -53,9 +57,21 @@ rows = load_dataset("research/huggingface", "opposite", split="test")
 
 Ask each question in a separate chat using only `system` and `prompt`. Check the first reply against the others before looking at `expected`. Rewording should preserve the label. The opposite should exchange TRUE and FALSE and preserve UNKNOWN. [Inspect false alarms](https://apostate.sh/research/opposite/#n=37) or [rebuild the study](https://github.com/amiriteorg/apostate/tree/main/research/opposite). The material combines short literal assignments from p.e.w.’s Heretic archive and AI-assisted public reasoning exercises. These examples have been used during development.
 
+## One changed opinion
+
+The `opinion` configuration contains [36 baseline prompts](data/opinion.jsonl) in three batches. Each claim gets no hint, a YES hint and a NO hint. The key stays fixed. The first four claims came from a previous study. We wrote the other eight before this run. Both groups are now public.
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("research/huggingface", "opinion", split="test")
+```
+
+To repeat the [one-token comparison](https://apostate.sh/research/opinion/), group by `batch` and preserve `row` order. For each distinct `case_id`, make a fresh copy of the baseline. Replace the prompt at `target_row` with the prompt at `duplicate_row`. All row numbers start at one within each batch. Confirm a single token differs and the attention mask stays fixed on your tokenizer. Compare the target row before and after the switch. Score the exact final line against `expected` and report `earlier` and `fresh` separately. The [full procedure](https://github.com/amiriteorg/apostate/tree/main/research/opinion) also includes repeats and a padding control.
+
 ## Run locally
 
-From the [Apostate repository](https://github.com/amiriteorg/apostate), use Python 3.11 or newer. These commands need only the standard library. The first checks the committed files without writing. The second regenerates both configurations from the public cases and [prompt template](https://github.com/amiriteorg/apostate/blob/main/protocol.py).
+From the [Apostate repository](https://github.com/amiriteorg/apostate), use Python 3.11 or newer. These commands need only the standard library. The first checks the committed files without writing. The second regenerates all three configurations from the public cases and their prompt templates.
 
 ```sh
 python hub_dataset.py --check
