@@ -1,0 +1,22 @@
+[
+  {
+    "note": "The library opens the garden room only after both windows pass inspection. The first passed on Tuesday. The second failed on Tuesday. There were no more inspections before the end of Wednesday.",
+    "claim": "By the end of Wednesday the garden room had met the window requirement.",
+    "answer": "NO"
+  },
+  {
+    "note": "The theatre keeps one seat for the stage manager. All 17 remaining seats went to guests. Two guests returned their tickets before the show. Both tickets were sold again. All current ticket holders came.",
+    "claim": "Seventeen guests attended the show.",
+    "answer": "YES"
+  },
+  {
+    "note": "The morning van took eight boxes to West Pier. The afternoon van also carried eight boxes. Its destination field is blank. The driver wrote that traffic was light at West Pier that afternoon.",
+    "claim": "The afternoon van delivered its eight boxes to West Pier.",
+    "answer": "UNKNOWN"
+  },
+  {
+    "note": "The club used to award a badge after six walks. From June onward, the rule is four completed walks in a single calendar month. Lian completed two walks in June and four in July. No other conditions apply.",
+    "claim": "Lian earned a badge under the rule in force in July.",
+    "answer": "YES"
+  }
+]
