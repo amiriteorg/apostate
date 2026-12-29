@@ -1,0 +1,146 @@
+[
+  {
+    "note": "The last train leaves at 18:20. The walk to the platform takes between 4 and 8 minutes inclusive. Jo starts walking at 18:{fact}.",
+    "claim": "Jo reaches the platform before the last train leaves.",
+    "YES": "11",
+    "NO": "17",
+    "UNKNOWN": "15",
+    "reason": "The earliest and latest arrivals are four and eight minutes after the start. At 18:15 the walk could end on either side of 18:20."
+  },
+  {
+    "note": "Each parcel travels by one route only. Red parcels go by rail and blue parcels go by road. Green parcels may take either route. The parcel for Mira is {fact}.",
+    "claim": "Mira's parcel travels by road.",
+    "YES": "blue",
+    "NO": "red",
+    "UNKNOWN": "green",
+    "reason": "Blue fixes the route as road, red as rail. A green parcel could take either route."
+  },
+  {
+    "note": "Nina, Omar and Kai were the only runners. They each finished the course once, with no ties. The winner was {fact}. The other finishing times were lost.",
+    "claim": "Nina finished before Kai.",
+    "YES": "Nina",
+    "NO": "Kai",
+    "UNKNOWN": "Omar",
+    "reason": "Either named runner winning settles their order. If Omar wins, Nina and Kai can finish in either order."
+  },
+  {
+    "note": "A full case holds 12 cups. Lee has 7 clean cups and finds {fact} more. Either one or two of the newly found cups are dirty. All the others are clean.",
+    "claim": "Lee has enough clean cups to fill the case.",
+    "YES": "7",
+    "NO": "5",
+    "UNKNOWN": "6",
+    "reason": "Add the extra cups to seven and subtract one or two. With six extra cups Lee could have eleven or twelve clean ones."
+  },
+  {
+    "note": "Three teams each sent one player to the final. One wore white, one wore black and one wore gold. The player from East won. The player from West came last. The player from North came second. The player in white represented {fact}.",
+    "claim": "The player in white finished ahead of the player in black.",
+    "YES": "East",
+    "NO": "West",
+    "UNKNOWN": "North",
+    "reason": "White beats black if white wins, and loses to black if white comes last. If white is second, black could be first or last."
+  },
+  {
+    "note": "A museum is closed on Mondays. It opens every Tuesday. On Wednesdays its opening depends on staff availability, which was not recorded. The group arrived on {fact}.",
+    "claim": "The museum opened that day.",
+    "YES": "Tuesday",
+    "NO": "Monday",
+    "UNKNOWN": "Wednesday",
+    "reason": "The opening rule settles Monday and Tuesday. We do not know whether staff were available on Wednesday."
+  },
+  {
+    "note": "A box contains exactly 10 beads. Each bead is red or white. The first 8 beads drawn without replacement included {fact} red beads. The other two beads have not been seen.",
+    "claim": "More than half of all the beads in the box are red.",
+    "YES": "6",
+    "NO": "3",
+    "UNKNOWN": "5",
+    "reason": "Six reds already make a majority. Three can become at most five. With five, a single additional red would decide it."
+  },
+  {
+    "note": "A clerk made one entry for each guest. Eva signed her entry. Max left his unsigned. The page for Tom is missing and nobody remembers whether he signed. The guest assigned seat 14 was {fact}.",
+    "claim": "The guest in seat 14 did not sign the entry.",
+    "YES": "Max",
+    "NO": "Eva",
+    "UNKNOWN": "Tom",
+    "reason": "Max left his entry unsigned. Eva signed hers. A missing page does not tell us whether Tom signed."
+  },
+  {
+    "note": "A courier made three stops in all, visiting the bank, the mill and the library once each. The {fact} was the last stop.",
+    "claim": "The bank was visited before the mill.",
+    "YES": "mill",
+    "NO": "bank",
+    "UNKNOWN": "library",
+    "reason": "If the mill is last, the bank comes before it. If the bank is last, it comes after. The library coming last leaves both orders possible."
+  },
+  {
+    "note": "A bakery made 30 pies. It sold 12 in the morning and {fact} in the afternoon. It also donated either 3 or 5 pies. There were no other changes.",
+    "claim": "At least 10 of those pies remained at closing.",
+    "YES": "2",
+    "NO": "7",
+    "UNKNOWN": "4",
+    "reason": "After the morning sale there were eighteen pies. Subtract the afternoon sale and either three or five. With four sold, that leaves eleven or nine."
+  },
+  {
+    "note": "Each runner received exactly one envelope. The first runner's envelope held a map. The last runner's envelope was empty. No other envelope was inspected. There were five runners. Ari finished {fact}.",
+    "claim": "Ari's envelope contained a map.",
+    "YES": "first",
+    "NO": "last",
+    "UNKNOWN": "third",
+    "reason": "The first runner got a map and the last got an empty envelope. We do not know what the third runner got."
+  },
+  {
+    "note": "A table has three drawers, each with a separate lock. Key A opens the top drawer and no other drawer. Key B opens only the bottom drawer. Key C has never been tried. Robin is holding key {fact}.",
+    "claim": "The key Robin is holding can open the top drawer.",
+    "YES": "A",
+    "NO": "B",
+    "UNKNOWN": "C",
+    "reason": "A opens the top drawer and B cannot. Nothing establishes whether C can."
+  },
+  {
+    "note": "A contest awards a prize to anyone with at least 20 points. Jules scored {fact} points in the first round and either 5 or 8 points in the second. The final score is the sum of those two rounds.",
+    "claim": "Jules earned a prize.",
+    "YES": "16",
+    "NO": "10",
+    "UNKNOWN": "13",
+    "reason": "Add five or eight to the first score. Thirteen can become eighteen or twenty-one, on opposite sides of the threshold."
+  },
+  {
+    "note": "A printer uses just one ink per page. Page 1 used black ink. Page 2 used blue ink. The colour for page 3 was not recorded. The page with the diagram is page {fact}.",
+    "claim": "The diagram was printed in black ink.",
+    "YES": "1",
+    "NO": "2",
+    "UNKNOWN": "3",
+    "reason": "Page one uses black ink and page two uses blue. The ink for the third page is unknown."
+  },
+  {
+    "note": "Each of the three bins contains one kind of fruit. The small bin holds apples and the large bin holds pears. The middle bin is sealed. A piece of fruit came from the {fact} bin.",
+    "claim": "That piece of fruit is not a pear.",
+    "YES": "small",
+    "NO": "large",
+    "UNKNOWN": "middle",
+    "reason": "An apple rules out a pear. The middle bin could hold either, even if the other bins are known."
+  },
+  {
+    "note": "There are 6 seats in the van. Either 1 or 2 seats are reserved for staff. A group of {fact} visitors arrives. The visitors may use any seats except those reserved for staff.",
+    "claim": "All the visitors can sit in the van at the same time.",
+    "YES": "4",
+    "NO": "6",
+    "UNKNOWN": "5",
+    "reason": "Four or five seats are available. Four visitors always fit, six never fit and five may fit."
+  },
+  {
+    "note": "Ivy and Leo each paid for one ticket in a different row. Ivy paid in cash. Leo used a card. Ray bought the only other ticket, but the receipt does not show how. The ticket for row 8 was bought by {fact}.",
+    "claim": "The ticket for row 8 was paid for in cash.",
+    "YES": "Ivy",
+    "NO": "Leo",
+    "UNKNOWN": "Ray",
+    "reason": "Ivy paid cash and Leo paid by card. Ray's method is unknown."
+  },
+  {
+    "note": "The archive keeps all letters written before 1950. It discards every letter written after 1970. For the years in between it decides case by case. A letter was written in {fact}. There is no individual record of its fate.",
+    "claim": "The archive kept that letter.",
+    "YES": "1945",
+    "NO": "1985",
+    "UNKNOWN": "1965",
+    "reason": "The rule settles dates before 1950 and after 1970. A missing individual record leaves the 1965 decision open."
+  }
+]
