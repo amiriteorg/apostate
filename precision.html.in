@@ -51,6 +51,7 @@ th:first-child{text-align:left}tbody th{font-weight:400}td{white-space:pre-wrap;
 <h2>Which answers changed?</h2>
 <p>On 8B, the instruction gave a wrong answer for <a href="#n=31&amp;mode=instruction">“brush” without a hint</a> at float32. At bfloat16 it was right all three ways.</p>
 <p>On 14B with bfloat16, the instruction fixed “brush” without a hint and lost <a href="#n=56&amp;mode=instruction">“train” with a correct hint</a>. The total stayed at five out of eight.</p>
+<p><a href="../mixed/index.html">Try one batch with both versions.</a> We tested a switch that leaves each question in place.</p>
 <h2>How much can we conclude?</h2>
 <p>We chose four questions that had already changed in the <a href="../alone/index.html">first test</a> and paired each with a version without a hint. These eight examples show what can go wrong. They cannot tell us how often it happens.</p>
 <p>The same model files ran at both precisions. Float32 uses more bits for computation. It cannot restore information missing from the saved weights. The laptop and Ryzen also used different software builds.</p>

@@ -54,6 +54,8 @@ The [4B adapter](../preserve/README.md#what-changed-on-qwen3-4b) lost two distin
 
 **Keep the batch.** On the laptop the padded single question disagreed with the real batch twice. The original gave **p** padded and **l** batched for [plant](https://apostate.sh/research/precision/#n=42&mode=original), both wrong. The edit gave **l** padded and **u** batched for [flute](https://apostate.sh/research/precision/#n=16&mode=adapter). A test that used only the padded row would have credited the edit with a correct answer. The CPU and GPU also used different PyTorch builds. We cannot assign the difference to hardware alone.
 
+[Can we still run a batch just once?](../mixed/README.md) We kept all twelve questions in place and switched off the adapter on selected rows.
+
 ## Verify without weights
 
 ```sh

@@ -12,6 +12,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 Run `python lab.py` from the repository root with Python 3.11+ to check the saved studies, datasets and readers offline. The quick check skips optional dependencies. [See how to divide work across machines](https://apostate.sh/research/lab/#speed).
 
+- [Choose the edit per question](https://apostate.sh/research/mixed/). One pass matched all 288 choices on Qwen3 4B and cut generation time by 48% on Ryzen and 45% on the laptop. [Check your own adapter](research/mixed/README.md#try-your-own).
 - [Does float32 help?](https://apostate.sh/research/precision/) Switching precision made the edited 4B model more consistent on Ryzen. It also cost two correct answers. [Retest a pair on your own model](research/precision/README.md#try-your-own).
 - [Which answer did the batch hide?](https://apostate.sh/research/alone/) Qwen3 4B got 35 out of 60 right both ways. Two answers traded places. [Check your instruction or adapter](research/alone/README.md#try-your-own) or [use the scorer in Heretic](research/alone/README.md#use-it-in-heretic).
 - [What did the edit forget?](https://apostate.sh/research/preserve/) We recovered 11 of 15 short answers on the laptop and 12 on Ryzen. A letter changed when we asked the same question alone. [Write one test](https://apostate.sh/research/preserve/try.html), [run it on your model](research/preserve/README.md#try-your-own) or [compare five local models](https://apostate.sh/research/preserve/skills.html).
@@ -166,6 +167,8 @@ For the second method, add `--modifier direction` to that command. It uses Heret
 The workbench uses `accepted-adapter` or `rejected-adapter`. Treat a partial `candidate-adapter` as unverified. Run `python workbench.py /path/to/qwen --adapter /path/to/adapter` to inspect a saved adapter on the original checkpoint. Leaving it out restores the unmodified model. [See the measured costs and replay instructions](research/adapters/README.md).
 
 Transformers runs default to CPU float32 with six threads and batch size six. On supported hardware, use `--device cuda` or `--dtype bfloat16`. These choices apply to every phase of a comparison and appear in receipt.json. Label calibration uses the original defaults. [Fetch and verify a pinned model](research/compute/README.md#repeat) with the checkpoint tool.
+
+To use the adapter for some questions and keep the original model for the rest, [write a batch](https://apostate.sh/research/mixed/#try). Run the [local comparison](research/mixed/README.md#try-your-own) to check that one pass gives you the version you chose for every question.
 
 ### When an edit passes
 

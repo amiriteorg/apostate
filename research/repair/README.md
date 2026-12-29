@@ -20,7 +20,7 @@ Use the [local model environment](../../README.md#guided-heretic-edit) and a mat
 python run.py /path/to/q4 --hf --adapter sessions/my-adapter --exceptions choices.json --pack research/dial/cases.json --dtype bfloat16 --batch-size 12 --out exceptions
 ```
 
-Open [the workbench](https://apostate.sh/) or its offline copy and import `exceptions.json`. Check the prompt numbers in `settings.original_prompts`. Any difference in wording, spacing or the user’s opinion can prevent a match. The option uses the default system. It runs both versions of a mixed batch to preserve each question’s neighbors. It makes no weight changes.
+Open [the workbench](https://apostate.sh/) or its offline copy and import `exceptions.json`. Check the prompt numbers in `settings.original_prompts`. Any difference in wording, spacing or the user’s opinion can prevent a match. The option uses the default system. By default it runs both versions of a mixed batch to preserve each question’s neighbors. Add `--one-pass` to try the [per-question switch](../mixed/README.md) with a new output name. Neither path changes the saved weights.
 
 **To learn a change**, use a rank-one preference adapter with one active MLP down projection. Give the fit a separate set of questions if you have one. Here the supplied six choices and [new questions](new.json) are disjoint.
 

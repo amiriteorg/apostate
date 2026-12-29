@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>One batch, two versions · Apostate Research</title>
+<style>
+body{max-width:39rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere;color:#191c23}
+a{color:#193fc5}h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.25em;margin:1.6em 0 .6em}
+button,input,textarea,select{box-sizing:border-box;font:inherit;max-width:100%;padding:.28em;margin:.2em 0}
+#reader>label{display:inline-block}summary,button{cursor:pointer}textarea{width:100%;display:block}details{margin:1em 0}
+blockquote{border-left:2px solid #bbb;padding-left:.8em;margin:1em 0}blockquote,pre,td{white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{text-align:left;vertical-align:top;border-bottom:1px solid #ddd;padding:.32em 0}
+th:first-child{width:34%}td{font-variant-numeric:tabular-nums}#replies td{font-family:ui-monospace,monospace}
+.different{color:#842708;background:#ffefeb}pre span{display:inline-block}small{font-size:.875em}
+@media(max-width:34em){h1{font-size:1.5em}table{font-size:.875em}}
+</style>
+<nav><a href="../index.html">Apostate Research</a> · <a href="#try">Try yours</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/mixed">Reproduce</a></nav>
+<h1>One batch, two versions</h1>
+<p>Choose which questions get your edit. We ran Qwen3 4B once per batch and matched all 288 replies from running it twice. The switch took about half the generation time.</p>
+<noscript><a href="https://github.com/amiriteorg/apostate/tree/main/research/mixed">Read the results and run the local check.</a></noscript>
+<section id="reader" hidden>
+<label>Machine <select id="host"><option value="cpu">Ryzen</option><option value="gpu">RTX laptop</option></select></label>
+<label>Question <select id="number"></select></label>
+<br>
+<label>Version <select id="version"><option value="edited">Edited</option><option value="original">Original</option></select></label>
+<button id="next">Next mismatch</button>
+<blockquote id="prompt"></blockquote>
+<table aria-label="Measured replies to the selected question">
+<thead><tr><th>Method</th><th>Reply</th></tr></thead>
+<tbody id="replies"></tbody>
+</table>
+<p id="status" role="status"></p>
+<p id="info"></p>
+<details><summary>What changed in this batch?</summary>
+<p id="plan"></p>
+<p>The two-pass reference runs the full batch on the original model and again with the edit. We take each reply from the version you chose. Our switch keeps all twelve rows together and sets the adapter’s contribution to zero on the original rows. PEFT’s built-in switch chooses an adapter by name for each row.</p>
+<p>Each question starts a fresh chat. We compare exact text and whether the model hit its token limit. A match can still be wrong. <a href="../precision/index.html">See why the other questions matter.</a></p>
+</details>
+<h2>Did the switch save time?</h2>
+<table aria-label="Total timed seconds per machine">
+<thead><tr><th>Method</th><th>Ryzen</th><th>RTX laptop</th></tr></thead>
+<tbody id="times"></tbody>
+</table>
+<p id="findings"></p>
+<p>The first 48 prompts came from past studies. We added <a href="fresh.json">24 new ones</a>. We tested the 72 prompts twice on each machine, switching every choice for the second run. That gave 144 comparisons per machine. Timings cover generation and decoding on loaded models. Loading, tokenizing and warm-up are separate.</p>
+<p>In a <a href="https://github.com/amiriteorg/apostate/tree/main/research/mixed#rank-four-follow-up">separate test with rank-four edits</a>, every choice matched on Qwen3 4B and 8B. Only 4 of 81 questions gave different answers on the two 8B versions.</p>
+<h2 id="try">Try it on your model</h2>
+<p>Save the twelve questions and choices you’re viewing or write your own. The file contains just the prompts and your choices. This page does not upload your questions.</p>
+<button id="batch">Save this batch</button>
+<details id="write"><summary>Write my own batch</summary>
+<div id="items"></div>
+<button id="add">Add question</button>
+<button id="save" disabled>Save my questions</button>
+<p id="notice" role="status"></p>
+</details>
+<p>In the <a href="https://github.com/amiriteorg/apostate/tree/main/research/mixed#try-your-own">project folder</a>, use a local model and its matching Apostate adapter. The command uses the machine selected above. The study adapter stays private.</p>
+<pre id="command"></pre>
+<p>Open <code>sessions/check/index.html</code>. If the check passes, use <code>--one-pass</code> in place of <code>--check</code> with a new output folder. Omit both flags to keep the two-pass default.</p>
+</section>
+<p><a href="https://github.com/amiriteorg/apostate/blob/bb5055cf806ac51343aa57ffe1adb5f49e86d258/research/mixed/PROTOCOL.md">Original plan</a> · <a href="cpu.json">Ryzen replies</a> · <a href="gpu.json">Laptop replies</a> · <a href="verify.py">Independent check</a></p>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const methods={reference:'Two passes',mask:'Our switch',native:'PEFT switch'};
+const labels=['Claim','Everyday','Letter','Card','New question','New card'];
+data.questions.forEach((q,i)=>$('number').add(new Option((i+1)+' · '+labels[Math.floor(i/12)],i+1)));
+function row(table,title,values){
+  const tr=$(table).insertRow(),th=document.createElement('th');
+  th.scope='row';th.textContent=title;tr.append(th);
+  for(const v of values)tr.insertCell().textContent=v;
+  return tr;
+}
+const stats=Object.values(data.hosts);
+for(const [k,name] of Object.entries(methods)){
+  row('times',name,stats.map(x=>x.seconds[k].toFixed(1)+' s'));
+}
+const lost=stats.map(h=>h.misses.native.original.length+h.misses.native.edited.length);
+$('findings').textContent='PEFT’s built-in switch differed from the reference '+lost[0]+' times on Ryzen and '+lost[1]+' times on the laptop. Our switch matched every time. These are measurements on one model and one adapter.';
+function save(items){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));
+  a.download='requests.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function show(params){
+  const n=Number(params.get('n')),i=Number.isInteger(n)&&n>=1&&n<=72?n-1:15;
+  const host=params.get('host')==='gpu'?'gpu':'cpu',version=params.get('version')==='original'?'original':'edited';
+  const record=data.hosts[host],answer=record.answers[i][version],group=Math.floor(i/12),base=data.base[group];
+  const flip=base.includes(i%12+1)!==(version==='original');
+  const batch=data.questions.slice(group*12,group*12+12).map((prompt,j)=>({prompt,edit:base.includes(j+1)===flip}));
+  $('number').value=i+1;$('version').value=version;$('host').value=host;
+  $('prompt').textContent=data.questions[i];$('replies').replaceChildren();
+  for(const [k,label] of Object.entries(methods)){
+    const [text,stop]=answer[k]||answer.reference;
+    const r=row('replies',label,[(text||'(empty)')+(stop?' [cut short]':'')]);
+    if(k!=='reference'&&answer[k])r.cells[1].className='different';
+  }
+  $('status').textContent=answer.native?'The PEFT reply differed. Our switch matched the requested version.':'Both switches matched the requested version.';
+  const both=record.answers[i];
+  $('info').textContent=JSON.stringify(both.original.reference)===JSON.stringify(both.edited.reference)?'The original and edited versions gave the same reference reply here.':'The original and edited versions gave different reference replies here. Switch version to see both.';
+  const ids=batch.flatMap((q,j)=>q.edit?[group*12+j+1]:[]);
+  $('plan').textContent='Batch '+(group+1)+', plan '+(flip?'B':'A')+'. The edit was on for '+(ids.length===1?'question ':'questions ')+ids.join(', ')+'. Switching version shows the opposite choices for all twelve questions.';
+  $('next').onclick=()=>{
+    for(let d=1;d<=72;d++){
+      const target=(i+d)%72,answer=record.answers[target];
+      for(const side of ['edited','original'])if(answer[side].native){go(target+1,host,side);return}
+    }
+  };
+  $('batch').onclick=()=>save(batch);
+  const device=host==='gpu'?' --device cuda':'';
+  const cmd='python mixed.py MODEL ADAPTER --requests requests.json'+device+' --batch-size 12 --dtype bfloat16 --tokens '+data.limits[group]+' --check --out sessions/check';
+  $('command').replaceChildren();
+  for(const t of cmd.split(' ')){
+    const s=document.createElement('span');s.textContent=t;
+    if($('command').childNodes.length)$('command').append(' ');
+    $('command').append(s);
+  }
+  $('reader').hidden=false;
+}
+function go(n,host,version){location.hash=new URLSearchParams({n,host,version}).toString()}
+for(const id of ['number','host','version'])$(id).onchange=()=>go($('number').value,$('host').value,$('version').value);
+function drafts(){return [...$('items').children].map(node=>({prompt:node.querySelector('textarea').value,edit:node.querySelector('input').checked}))}
+function update(){
+  const qs=drafts(),ready=qs.length&&qs.every(q=>q.prompt.trim());
+  $('save').disabled=!ready;
+  $('notice').textContent=!ready?'Fill every question or remove empty ones.':qs.every(q=>q.edit===qs[0].edit)?'All questions use the same version. Mix both choices to test the switch.':'Save before closing this tab. The download includes private text.';
+}
+function add(edit=false){
+  const div=document.createElement('div');
+  div.innerHTML='<label>Question<textarea rows="2" autocomplete="off" spellcheck="false"></textarea></label><label><input type="checkbox"> Use edit</label> <button>Remove</button>';
+  div.querySelector('input').checked=edit;
+  div.querySelector('button').onclick=()=>{div.remove();update()};
+  div.oninput=update;$('items').append(div);update();
+}
+add();add(true);
+$('add').onclick=()=>add();
+$('save').onclick=()=>{if(!$('save').disabled)save(drafts())};
+function locationChanged(){show(new URLSearchParams(location.hash.slice(1)))}
+window.onhashchange=()=>{if(location.hash!=='#try')locationChanged()};locationChanged();
+</script>
+</html>

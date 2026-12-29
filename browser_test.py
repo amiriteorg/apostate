@@ -11,6 +11,8 @@ import diagnose
 import dial
 import dial_reader
 import either
+import mixed
+import mixed_study
 import opposite
 import opposite_reader
 import personal
@@ -1030,6 +1032,76 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
+
+        page = Path("research/mixed/index.html").resolve().as_uri()
+        p.goto(page)
+        p.wait_for_selector("#replies tr")
+        assert p.locator("#replies td").all_text_contents() == ["l", "l", "u"]
+        assert p.locator(".different").count() == 1
+        assert p.locator("#number").input_value() == "16"
+        with p.expect_download() as downloaded:
+            p.click("#batch")
+        batch = json.loads(downloaded.value.path().read_bytes())
+        assert downloaded.value.suggested_filename == "requests.json"
+        assert mixed.requests(batch) == [
+            {"prompt": q, "edit": (j % 2 == 1)}
+            for j, q in enumerate(mixed_study.questions()[1])
+        ]
+        p.select_option("#version", "original")
+        p.locator("#status").filter(has_text="Both switches").wait_for()
+        assert p.locator("#replies td").all_text_contents() == ["l", "l", "l"]
+        p.select_option("#host", "gpu")
+        p.locator("#plan").filter(has_text="plan B").wait_for(state="attached")
+        p.wait_for_url(page + "#n=16&host=gpu&version=original")
+        p.click("#next")
+        p.wait_for_url(page + "#n=45&host=gpu&version=edited")
+        p.locator("#status").filter(has_text="PEFT reply differed").wait_for()
+        assert "cut short" in p.inner_text("#replies")
+        with p.expect_download() as downloaded:
+            p.click("#batch")
+        assert json.loads(downloaded.value.path().read_bytes()) == [
+            {"prompt": q, "edit": (j % 2 == 0)}
+            for j, q in enumerate(mixed_study.questions()[3])
+        ]
+        p.click("#write summary")
+        assert p.is_disabled("#save")
+        qs = p.locator("#items textarea")
+        p.click("#add")
+        qs.nth(0).fill("<b>Hello</b>\nNext line")
+        qs.nth(1).fill("   ")
+        qs.nth(2).fill("Q2")
+        assert p.is_disabled("#save")
+        p.locator("#items button").nth(1).click()
+        assert "same version" in p.inner_text("#notice")
+        p.locator("#items input").nth(1).check()
+        assert "private text" in p.inner_text("#notice")
+        with p.expect_download() as downloaded:
+            p.click("#save")
+        personal_rows = json.loads(downloaded.value.path().read_bytes())
+        assert mixed.requests(personal_rows) == [
+            {"prompt": "<b>Hello</b>\nNext line", "edit": False},
+            {"prompt": "Q2", "edit": True},
+        ]
+        assert p.evaluate("""() => {
+          for(const d of document.querySelectorAll('details'))d.open=true;
+          for(const host of ['cpu','gpu'])for(const version of ['edited','original'])for(let i=0;i<72;i++){
+            show(new URLSearchParams({host,n:i+1,version}));
+            const row=data.hosts[host].answers[i][version];
+            for(const [j,key] of ['reference','mask','native'].entries()){
+              const [text,stop]=row[key]||row.reference,cell=$('replies').rows[j].cells[1];
+              if(cell.textContent!==(text||'(empty)')+(stop?' [cut short]':''))return false;
+              if(cell.classList.contains('different')!==(key!=='reference'&&!!row[key]))return false;
+            }
+            if($('command').textContent.includes('--device cuda')!==(host==='gpu'))return false;
+            if($('prompt').textContent!==data.questions[i]||!$('command').textContent.includes('--tokens '+(i<12?12:24)))return false;
+            if(document.documentElement.scrollWidth>innerWidth)return false;
+          }
+          show(new URLSearchParams('host=no&n=0&version=invalid'));
+          return $('number').value==='16'&&$('host').value==='cpu'&&$('version').value==='edited';
+        }""")
+        assert qs.nth(1).input_value() == "Q2"
+        assert not errors, errors
+        print(width, "mixed batches, 288 switches and private downloads passed")
 
         page = Path("research/precision/index.html").resolve().as_uri()
         p.goto(page)

@@ -150,7 +150,7 @@ def page(data):
 <h1>My replies</h1>"""
     ]
     review = [i for i, row in enumerate(data["rows"], 1) if row["different"]]
-    if data["method"] == "check":
+    if data["method"] == "check" and (data["mixed_batches"] or review):
         parts.append(
             "<p>"
             + (
@@ -160,7 +160,7 @@ def page(data):
             )
             + "</p>"
         )
-    else:
+    elif data["method"] != "check":
         parts.append(
             "<p>Showing the requested versions. This run did not compare methods.</p>"
         )
@@ -170,12 +170,24 @@ def page(data):
             "<p>All batches used a single version. The switch was never needed. To test it, put both choices in the same batch.</p>"
         )
     elif data["method"] == "check":
-        changed = sum(
-            r["answers"]["original"] != r["answers"]["edited"] for r in data["rows"]
-        )
+        size = data["settings"]["batch_size"]
+        rows = data["rows"]
+        tested = changed = 0
+        for start in range(0, len(rows), size):
+            group = rows[start : start + size]
+            if len({r["edit"] for r in group}) == 2:
+                tested += len(group)
+                changed += sum(
+                    r["answers"]["original"] != r["answers"]["edited"] for r in group
+                )
         parts.append(
-            f"<p>Mixed batches · {data['mixed_batches']}<br>Questions with different original and edited replies or stop flags · {changed} of {len(data['rows'])}</p>"
+            f"<p>The switch ran on {tested} of {len(rows)} questions. "
+            f"On {changed} of those, the two versions gave different replies or cutoff flags.</p>"
         )
+        if not changed:
+            parts.append(
+                "<p>These replies cannot tell you whether the edit was on. Try a question where the edit changes the answer.</p>"
+            )
 
     def reply(a):
         return (

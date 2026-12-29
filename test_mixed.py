@@ -16,7 +16,7 @@ import mixed
 import mixed_report as report
 import mixed_study as study
 import run
-from research.mixed import verify
+from research.mixed import rank4, verify
 
 
 def replies(*texts, limited=()):
@@ -125,7 +125,7 @@ class Switch(unittest.TestCase):
                 patch("adapter.fingerprint", return_value="local"),
                 patch("adapter.verify"),
                 patch("adapter.attach", return_value=model),
-                patch("style.setup", return_value=(model, None, {})),
+                patch("style.setup", return_value=(model, None, {"batch_size": 6})),
                 patch("run.batches", return_value=[batch]),
                 patch(
                     "mixed.generate",
@@ -149,6 +149,37 @@ class Switch(unittest.TestCase):
             self.assertIn("Cut short", html)
             self.assertNotIn("<script>", html)
             self.assertIn("&lt;script&gt;B", html)
+
+    def test_only_mixed_groups_can_demonstrate_switching(self):
+        def row(edit, edited):
+            a = {"text": "same", "limited": False}
+            return {
+                "prompt": "Q",
+                "edit": edit,
+                "different": False,
+                "answers": {
+                    "original": a,
+                    "edited": {**a, "text": edited},
+                    "requested": a,
+                    "mask": a,
+                },
+            }
+
+        data = {
+            "method": "check",
+            "mixed_batches": 1,
+            "settings": {"batch_size": 2},
+            "rows": [row(True, "same"), row(False, "same"), row(False, "different")],
+        }
+        html = mixed.page(data)
+        self.assertIn("switch ran on 2 of 3", html)
+        self.assertIn("On 0 of those", html)
+        self.assertIn("cannot tell", html)
+        data["mixed_batches"] = 0
+        data["settings"]["batch_size"] = 1
+        html = mixed.page(data)
+        self.assertIn("switch was never needed", html)
+        self.assertNotIn("matched every", html)
 
     @unittest.skipUnless(importlib.util.find_spec("torch"), "optional torch")
     def test_mask_every_layer_every_step_then_restore(self):
@@ -206,6 +237,44 @@ class Evidence(unittest.TestCase):
         data = report.report()
         self.assertEqual(data, verify.verify())
         self.assertEqual(study.expected("cpu")["questions"], verify.check_prompts())
+
+    def test_rank_four_choices_and_controls(self):
+        for model in ("q4", "q8"):
+            with self.subTest(model=model):
+                result = rank4.verify(model)
+                before = rank4.prior(model, "before")["replies"]
+                after = rank4.prior(model, "after")["replies"]
+                changed = [
+                    i
+                    for i, (a, b) in enumerate(zip(before, after, strict=True), 1)
+                    if a != b
+                ]
+                self.assertEqual(result["changed"], changed)
+                self.assertEqual(result["first"], [])
+                self.assertEqual(result["reverse"], [])
+                for reverse, name in [(False, "check"), (True, "one-pass")]:
+                    data = report.read(rank4.HERE / f"{model}-{name}.json")
+                    self.assertEqual(
+                        rank4.requests(model, reverse),
+                        [
+                            {"prompt": r["prompt"], "edit": r["edit"]}
+                            for r in data["rows"]
+                        ],
+                    )
+
+    def test_rank_four_catches_wrong_stop_or_wrong_choice(self):
+        data = report.read(rank4.HERE / "q4-one-pass.json")
+        row = data["rows"][-1]
+        answer = row["answers"]["requested"]
+        answer["limited"] = not answer["limited"]
+        self.assertEqual(rank4.verify("q4", reverse=data)["reverse"], [81])
+        row["edit"] = not row["edit"]
+        with self.assertRaises(AssertionError):
+            rank4.verify("q4", reverse=data)
+        data = report.read(rank4.HERE / "q4-check.json")
+        data["adapter"] = "different"
+        with self.assertRaises(AssertionError):
+            rank4.verify("q4", first=data)
 
     def test_invalid_study_inputs(self):
         raw = report.read(report.HERE / "gpu.json")
