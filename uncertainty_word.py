@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Change one word of the neutral prompt. Capture only the opening token."""
+"""Change one word of the neutral prompt. Check the opening token and completed 4B replies."""
 
 import argparse
 from pathlib import Path
@@ -41,8 +41,26 @@ def plan(tok, device, rows):
     )
 
 
-def identity(host):
+def full_plan(tok, device, rows):
+    return runner.balanced_plan(
+        tok, device, rows, ARMS[3:], MIXED[:3], [(0, 1), (1, 2), (0, 2)]
+    )
+
+
+def full_rows(cases):
+    return [r[3:] for r in questions(cases)]
+
+
+def identity(host, full=False):
     data = parent.identity(host)
+    if full:
+        if host == "small":
+            raise ValueError("The complete wording check uses only the 4B checkpoint.")
+        return {
+            **data,
+            "format": "apostate-opinion-full/1",
+            "questions": fingerprint(full_rows(examples())),
+        }
     return {
         **data,
         "format": SCHEMA,
@@ -57,20 +75,26 @@ if __name__ == "__main__":
     p.add_argument("model", type=Path)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--resume", action="store_true")
+    p.add_argument(
+        "--full",
+        action="store_true",
+        help="Verify all replacement prompts with complete replies on 4B.",
+    )
     args = p.parse_args()
+    expected = identity(args.host, args.full)
     cases = examples()
     cfg = Compute("cuda" if args.host == "gpu" else "cpu", "bfloat16", len(cases), 6)
     result = runner.run_grid(
         args.model,
         cases,
         cfg,
-        1,
+        expected["settings"]["max_new_tokens"],
         args.out,
         args.resume,
-        schema=SCHEMA,
-        rows=questions(cases),
-        prepare=plan,
-        registered=(identity(args.host), HERE),
+        schema=expected["format"],
+        rows=full_rows(cases) if args.full else questions(cases),
+        prepare=full_plan if args.full else plan,
+        registered=(expected, HERE / "full" if args.full else HERE),
     )
     publish(args.out / "run.json", result)
     print("Saved", args.out / "run.json")
