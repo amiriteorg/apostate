@@ -66,10 +66,7 @@ def diagnose(model, tok, questions):
         if pad < 0 or int(batch.attention_mask[target].sum()) != 49:
             raise ValueError("Unexpected token lengths.")
         if pad:
-            for k, tensor in batch.items():
-                batch[k] = torch.nn.functional.pad(
-                    tensor, (pad, 0), value=tok.pad_token_id if k == "input_ids" else 0
-                )
+            alone.pad_left(batch, tok, pad)
         with torch.inference_mode():
             out = model.generate(
                 **batch,

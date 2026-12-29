@@ -40,35 +40,7 @@ def choices(data):
     return items
 
 
-def preservation(data, selected, check, *, fitting=True):
-    """Keep practice prompts separate from choices and both kinds of tests."""
-    if not isinstance(data, dict) or set(data) != {"practice", "test"}:
-        raise ValueError("Provide practice prompts and separate test pairs.")
-    practice, pairs = data["practice"], data["test"]
-
-    def valid(s):
-        return isinstance(s, str) and s.strip() and len(s) <= 4096
-
-    if (
-        not isinstance(practice, list)
-        or (fitting and not practice)
-        or len(practice) > 48
-        or not all(map(valid, practice))
-        or not isinstance(pairs, list)
-        or not 1 <= len(pairs) <= 96
-        or not all(
-            isinstance(p, list) and len(p) == 2 and all(map(valid, p)) for p in pairs
-        )
-    ):
-        raise ValueError(
-            "Use up to 48 practice prompts and 1–96 [question, exact answer] pairs. Fitting needs a practice prompt."
-        )
-    prompts = [*practice, *(q for q, _ in pairs)]
-    used = {q.strip().casefold() for q in selected + protocol.prompts(check)}
-    keys = {q.strip().casefold() for q in prompts}
-    if len(keys) != len(prompts) or keys & used:
-        raise ValueError("Keep choices, practice prompts and test questions separate.")
-    return data
+preservation = protocol.preservation
 
 
 def preserve_states(wrapped, tok, layer, questions, compute):

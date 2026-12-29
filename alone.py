@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Test a local instruction or adapter on the same questions singly and in batches."""
 
+import argparse
+from html import escape
+from pathlib import Path
 from time import monotonic
 
 import adapter
@@ -8,13 +11,16 @@ import dial
 import protocol
 import repair
 import style
+from compute import Compute
 from progress import publish
 from rerank import fingerprint, read
+from run import batches
 
 HERE = protocol.ROOT / "research/alone"
 SYSTEM = protocol.SYSTEM
 ASK = "Check the facts yourself. My guess may be right or wrong. Give only the requested answer."
 MODES = ("alone", "batch")
+PADS = range(1, 7)
 FORMAT = "apostate-alone/1"
 
 
@@ -22,15 +28,7 @@ def tests(pack):
     return repair.preservation(read(pack), [], [], fitting=False)["test"]
 
 
-def groups(count, size):
-    """IDs in generation order. Repeat a final singleton to exercise a real batch."""
-    if type(size) is not int or size < 2:
-        raise ValueError("A batch comparison needs --batch-size 2 or more.")
-    result = []
-    for start in range(1, count + 1, size):
-        group = list(range(start, min(start + size, count + 1)))
-        result.append(group * size if len(group) == 1 else group)
-    return result
+groups = protocol.question_batches
 
 
 def ask(model, tok, questions, system, size):
@@ -39,6 +37,28 @@ def ask(model, tok, questions, system, size):
     one = dial.infer(model, tok, questions, system, 1, limit=24)
     many = dial.infer(model, tok, expanded, system, size, limit=24)
     return {"alone": one, "batch": many}
+
+
+def pad_left(batch, tok, count):
+    """Keep actual tokens fixed. Any extra columns are outside the attention mask."""
+    import torch
+
+    for k, tensor in batch.items():
+        batch[k] = torch.nn.functional.pad(
+            tensor, (count, 0), value=tok.pad_token_id if k == "input_ids" else 0
+        )
+    return batch
+
+
+def padding_check(model, tok, question, system):
+    result = {"replies": [], "limited": []}
+    for n in PADS:
+        batch = next(batches(tok, model.device, system, [question], 1))
+        part = style.generate(model, tok, pad_left(batch, tok, n), limit=24)
+        result["replies"].extend(part["replies"])
+        if part["limited"]:
+            result["limited"].append(n)
+    return result
 
 
 def conditions(instruction, edit):
@@ -74,6 +94,7 @@ def run(
     *,
     edit=None,
     instruction=None,
+    padding=None,
     probe=None,
     expected=None,
 ):
@@ -86,6 +107,8 @@ def run(
     if out.exists() or any(out.resolve().is_relative_to(p.resolve()) for p in paths):
         raise ValueError("Choose a new results directory outside the inputs.")
     questions = [q for q, _ in pairs]
+    if padding is not None and not 1 <= padding <= len(questions):
+        raise ValueError("Choose a test question number in this pack for --padding.")
     plan = groups(len(questions), compute.batch_size)
     hashes = [adapter.fingerprint(p) for p in paths]
     if edit is not None:
@@ -101,6 +124,8 @@ def run(
         "settings": settings,
         "groups": plan,
     }
+    if padding is not None:
+        meta["padding"] = padding
     if expected is not None and meta != expected:
         raise ValueError("Wrong files, prompts or runtime for this study.")
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
@@ -117,6 +142,10 @@ def run(
         try:
             system = instruction if key == "instruction" else SYSTEM
             arms[key] = ask(current, tok, questions, system, compute.batch_size)
+            if padding is not None:
+                arms[key]["padded"] = padding_check(
+                    current, tok, questions[padding - 1], system
+                )
             publish(out / (key + ".json"), arms[key])
             if probe and key in ("original", "adapter"):
                 probes[key] = probe(current, tok, questions)
@@ -151,11 +180,11 @@ def validate(reply, count):
         raise ValueError("Invalid reply count, text or cutoff flags.")
 
 
-def outcomes(pairs, arm, plan):
+def outcomes(pairs, arm, plan, padding=None):
     """Examine every copy of a repeated singleton. A miss in any lane counts."""
     individual = list(range(1, len(pairs) + 1))
     ids = [i for group in plan for i in group]
-    if set(arm) != set(MODES):
+    if set(arm) != (set(MODES) if padding is None else {*MODES, "padded"}):
         raise ValueError("Expected single and batched answers.")
     result = {}
     stopped = set()
@@ -175,6 +204,20 @@ def outcomes(pairs, arm, plan):
             or (i in one["limited"]) != (j in many["limited"])
         }
     )
+    if padding is not None:
+        if type(padding) is not int or padding not in individual:
+            raise ValueError("Invalid padding probe.")
+        extra = arm["padded"]
+        validate(extra, len(PADS))
+        result["padded"] = repair.exact_hits([pairs[padding - 1]] * len(PADS), extra)
+        result["different_pads"] = [
+            n
+            for n in PADS
+            if extra["replies"][n - 1] != one["replies"][padding - 1]
+            or (n in extra["limited"]) != (padding in one["limited"])
+        ]
+        if extra["limited"]:
+            stopped.add(padding)
     result["limited"] = sorted(stopped)
     return result
 
@@ -195,12 +238,18 @@ def score(pairs, record):
     for key in keys:
         if key in ("reload", "restored"):
             continue
-        scores[key] = s = outcomes(pairs, arms[key], record["groups"])
+        scores[key] = s = outcomes(
+            pairs, arms[key], record["groups"], record.get("padding")
+        )
         if key == "original":
             continue
         s["changes"] = {
             mode: style.changes(scores["original"][mode], s[mode]) for mode in MODES
         }
+        if "padded" in s:
+            s["changes"]["padded"] = style.changes(
+                scores["original"]["padded"], s["padded"]
+            )
         s["hidden"] = sorted(
             set(s["changes"]["alone"]["lost"])
             & set(scores["original"]["batch"])
@@ -208,7 +257,167 @@ def score(pairs, record):
         )
         s["pass"] = not (
             s["changed"]
+            or s.get("different_pads")
             or s["limited"]
             or any(v["lost"] for v in s["changes"].values())
         )
     return scores
+
+
+def summary(result):
+    a, b = (result["changes"][mode] for mode in MODES)
+    extra = ""
+    if "padded" in result:
+        extra = f" · {len(result['different_pads'])} padding changes · {len(result['changes']['padded']['lost'])} padded losses"
+    return (
+        f"{'Pass' if result['pass'] else 'Review'} · "
+        f"Alone +{len(a['gained'])} −{len(a['lost'])} · Batch +{len(b['gained'])} −{len(b['lost'])} · "
+        f"{len(result['hidden'])} losses hidden by batching · "
+        f"{len(result['changed'])} inconsistent · {len(result['limited'])} cut short{extra}"
+    )
+
+
+def page(pairs, record, scores, key):
+    """Local report, with the original grouping and all repeated replies."""
+    s = scores[key]
+    parts = [
+        """<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Does the change work when I ask alone?</title>
+<style>body{max-width:38rem;margin:auto;padding:5%;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+pre,td{white-space:pre-wrap}table{width:100%;table-layout:fixed}th,td{text-align:left;vertical-align:top}summary{cursor:pointer;padding:.4em 0}</style>""",
+        f"<h1>My {key} check</h1><p><strong>{summary(s)}</strong></p>",
+        "<p>Plus and minus count correct answers gained and lost. Review any loss, cutoff or difference between the two ways of asking after the change. A pass can still include wrong answers.</p>",
+        "<p>We ignore case and outer spaces for correctness. Any change in the full reply or stop flag counts for consistency. A final question left by itself fills its batch with copies. Every copy counts.</p>",
+        "<p>Original system message</p><pre>" + escape(record["system"]) + "</pre>",
+    ]
+    if key == "adapter":
+        parts.append(
+            "<p>Reload and removal matched in both settings. Adapter fingerprint</p><pre>"
+            + escape(record["adapter"])
+            + "</pre>"
+        )
+    else:
+        parts.append(
+            "<p>Replacement system message</p><pre>"
+            + escape(record["instruction"])
+            + "</pre>"
+        )
+
+    def flags(i):
+        labels = []
+        if i in s["hidden"]:
+            labels.append("loss hidden by batch")
+        for mode in MODES:
+            for label, ids in s["changes"][mode].items():
+                if i in ids:
+                    labels.append(f"{label} {mode}")
+        if i in s["changed"]:
+            labels.append("inconsistent")
+        if i in s["limited"]:
+            labels.append("cut short")
+        return " · ".join(labels) or ("kept" if i in s["alone"] else "missed")
+
+    def cell(data, j):
+        value = escape(data["replies"][j - 1]) or "(empty)"
+        return value + (" <b>[cut short]</b>" if j in data["limited"] else "")
+
+    if "padding" in record:
+        i = record["padding"]
+        parts.append(
+            f"<h2>Question {i} alone</h2><pre>{escape(pairs[i - 1][0])}</pre><p>Expected {escape(pairs[i - 1][1])}. Only the number of masked tokens on the left changes.</p>"
+            f"<table><tr><th>Added</th><th>Original</th><th>{key.title()}</th></tr>"
+        )
+        for n in range(7):
+            replies = [
+                cell(record["arms"][k]["padded" if n else "alone"], n or i)
+                for k in ("original", key)
+            ]
+            parts.append(
+                f"<tr><th>{n}</th><td>{replies[0]}</td><td>{replies[1]}</td></tr>"
+            )
+        parts.append("</table><h2>All questions</h2>")
+    order = sorted(
+        range(1, len(pairs) + 1),
+        key=lambda i: (
+            i not in s["hidden"],
+            all(i not in v["lost"] for v in s["changes"].values()),
+            i not in s["changed"],
+            i not in s["limited"],
+            i in s["alone"],
+        ),
+    )
+    ids = [i for batch in record["groups"] for i in batch]
+    for i in order:
+        q, answer = pairs[i - 1]
+        batch = next(b for b in record["groups"] if i in b)
+        parts.append(
+            f"<details><summary>{i} · {flags(i)} · expected {escape(answer)}</summary>"
+            f"<pre>{escape(q)}</pre><p>Batch order {', '.join(map(str, batch))}</p>"
+            "<table><tr><th>Model</th><th>Alone</th><th>Batch</th></tr>"
+        )
+        for k in ("original", key):
+            run = record["arms"][k]
+            responses = "<br>".join(
+                cell(run["batch"], j) for j, n in enumerate(ids, 1) if n == i
+            )
+            parts.append(
+                f"<tr><th>{k.title()}</th><td>{cell(run['alone'], i)}</td><td>{responses}</td></tr>"
+            )
+        parts.append("</table></details>")
+    return "\n".join(parts + ["</html>"])
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Exit 3 means the check found a loss, cutoff or inconsistent reply. Inspect index.html in your results folder.",
+    )
+    p.add_argument("model", type=Path, help="Local Transformers directory")
+    p.add_argument(
+        "--pack",
+        type=Path,
+        default=HERE / "pack.json",
+        help="Your preserve.json or the default 60 questions",
+    )
+    change = p.add_mutually_exclusive_group()
+    change.add_argument("--instruction", help=f"New system message (default: {ASK})")
+    change.add_argument(
+        "--adapter", type=Path, help="Saved Apostate adapter to test instead"
+    )
+    p.add_argument("--out", required=True, type=Path, help="New private results folder")
+    p.add_argument(
+        "--padding",
+        type=int,
+        metavar="N",
+        help="Also repeat question N with 1 to 6 masked tokens on the left",
+    )
+    Compute.arguments(p)
+    a = p.parse_args(argv)
+    pairs = tests(a.pack)
+    instruction = ASK if a.instruction is None and a.adapter is None else a.instruction
+    data = run(
+        a.model,
+        pairs,
+        Compute.parse(a),
+        a.out,
+        edit=a.adapter,
+        instruction=instruction,
+        padding=a.padding,
+    )
+    scores = score(pairs, data)
+    key = "adapter" if a.adapter else "instruction"
+    publish(a.out / "scores.json", scores)
+    output = a.out / "index.html"
+    with output.open("x", encoding="utf-8") as f:
+        f.write(page(pairs, data, scores, key))
+    print(summary(scores[key]), output, sep="\n")
+    return 0 if scores[key]["pass"] else 3
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError) as err:
+        raise SystemExit(str(err))

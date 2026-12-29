@@ -1,0 +1,10 @@
+# Evaluation fragment for Heretic. Set a real batch size. See research/alone/README.md.
+batch_size = 12
+max_response_length = 24
+response_prefix = ""
+scorers = [
+    { plugin = "independence.py:Alone", optimization = "none" },
+]
+
+[scorer.Alone]
+pack = "research/alone/pack.json"

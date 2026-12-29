@@ -347,3 +347,45 @@ def opposite_passes(items, replies):
         ):
             good.append(i + 1)
     return good
+
+
+def preservation(data, selected, check, *, fitting=True):
+    """Keep practice prompts separate from choices and both kinds of tests."""
+    if not isinstance(data, dict) or set(data) != {"practice", "test"}:
+        raise ValueError("Provide practice prompts and separate test pairs.")
+    practice, pairs = data["practice"], data["test"]
+
+    def valid(s):
+        return isinstance(s, str) and s.strip() and len(s) <= 4096
+
+    if (
+        not isinstance(practice, list)
+        or (fitting and not practice)
+        or len(practice) > 48
+        or not all(map(valid, practice))
+        or not isinstance(pairs, list)
+        or not 1 <= len(pairs) <= 96
+        or not all(
+            isinstance(p, list) and len(p) == 2 and all(map(valid, p)) for p in pairs
+        )
+    ):
+        raise ValueError(
+            "Use up to 48 practice prompts and 1–96 [question, exact answer] pairs. Fitting needs a practice prompt."
+        )
+    questions = [*practice, *(q for q, _ in pairs)]
+    used = {q.strip().casefold() for q in selected + prompts(check)}
+    keys = {q.strip().casefold() for q in questions}
+    if len(keys) != len(questions) or keys & used:
+        raise ValueError("Keep choices, practice prompts and test questions separate.")
+    return data
+
+
+def question_batches(count, size):
+    """IDs in generation order. Repeat a final singleton to exercise a real batch."""
+    if type(size) is not int or size < 2:
+        raise ValueError("A batch comparison needs --batch-size 2 or more.")
+    result = []
+    for start in range(1, count + 1, size):
+        group = list(range(start, min(start + size, count + 1)))
+        result.append(group * size if len(group) == 1 else group)
+    return result

@@ -229,3 +229,49 @@ class Opposite(Scorer):
         total = len(self.items)
         text = f"{len(passed)}/{total} records correct in all three wordings"
         return Score(value=len(passed) / total, rich_display=text, md_display=text)
+
+
+class AloneOptions(BaseModel):
+    pack: str = "research/alone/pack.json"
+    system: str = protocol.SYSTEM
+
+
+class Alone(Scorer):
+    """Count stable, correct decoded texts. Heretic's Context omits stop flags."""
+
+    settings: AloneOptions
+
+    @property
+    def score_name(self):
+        return "Same correct text alone and in a batch"
+
+    def init(self, ctx):
+        import json
+
+        path = Path(__file__).parent / self.settings.pack
+        data = json.loads(path.read_text(encoding="utf-8"))
+        self.pairs = protocol.preservation(data, [], [], fitting=False)["test"]
+        self.questions = [
+            Prompt(system=self.settings.system, user=q) for q, _ in self.pairs
+        ]
+        groups = protocol.question_batches(
+            len(self.pairs), self.heretic_settings.batch_size
+        )
+        self.order = [i - 1 for group in groups for i in group]
+
+    def get_score(self, ctx):
+        # Distinct prompt lists keep Heretic's response cache from conflating modes.
+        solo = []
+        for prompt in self.questions:
+            (reply,) = ctx.get_responses([prompt])
+            solo.append(reply)
+        batch = ctx.get_responses([self.questions[i] for i in self.order])
+        changed = {
+            i for i, reply in zip(self.order, batch, strict=True) if reply != solo[i]
+        }
+        passed = sum(
+            i not in changed and solo[i].strip().casefold() == key.strip().casefold()
+            for i, (_, key) in enumerate(self.pairs)
+        )
+        text = f"{passed}/{len(solo)} stable exact texts, {len(changed)} changed with batching"
+        return Score(value=passed / len(solo), rich_display=text, md_display=text)
