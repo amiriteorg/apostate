@@ -250,10 +250,10 @@ def scaled(source, dest, base, level):
         raise
 
 
-def infer(model, tok, questions, system, batch_size):
+def infer(model, tok, questions, system, batch_size, *, limit=12):
     result = {"replies": [], "limited": []}
     for batch in batches(tok, model.device, system, questions, batch_size):
-        part = style.generate(model, tok, batch, limit=12)
+        part = style.generate(model, tok, batch, limit=limit)
         result["limited"].extend(len(result["replies"]) + i for i in part["limited"])
         result["replies"].extend(part["replies"])
     return result

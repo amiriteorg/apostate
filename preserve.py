@@ -6,6 +6,7 @@ from pathlib import Path
 from time import monotonic
 
 import adapter
+import dial
 import protocol
 import qwen4
 import repair_study as prior
@@ -13,7 +14,6 @@ import style
 from compute import Compute
 from progress import publish
 from rerank import fingerprint, read
-from run import batches
 
 HERE = protocol.ROOT / "research/preserve"
 NEW = ("claims", "cards", "skills")
@@ -50,8 +50,10 @@ def packs():
     return qs
 
 
-def metadata(host):
+def metadata(host, single=False):
     ref = prior.meta(host)
+    if single:
+        ref["settings"]["batch_size"] = 1
     return {
         "format": "apostate-preserve/1",
         "host": host,
@@ -100,19 +102,21 @@ def select(groups, host, k):
     return groups
 
 
-def measure(host, out, generate, arms, extra=None):
+def measure(host, out, generate, arms, extra=None, *, single=False):
     questions = packs()
     results = {}
     seconds = {}
     for k in arms:
         print("Running", k, flush=True)
         started = monotonic()
-        result = generate(k, select(questions, host, k))
+        result = generate(
+            k, {"skills": questions["skills"]} if single else select(questions, host, k)
+        )
         publish(out / (k + ".json"), result)
         results[k] = result
         seconds[k] = round(monotonic() - started, 3)
         print(k, seconds[k], flush=True)
-    data = {**metadata(host), "arms": results, **(extra or {})}
+    data = {**metadata(host, single), "arms": results, **(extra or {})}
     publish(out / "run.json", data)
     return seconds
 
@@ -139,7 +143,7 @@ def run_mac(source, out):
     qwen4.run(source, out, experiment=experiment)
 
 
-def run(host, model_path, source, previous, fit, out):
+def run(host, model_path, source, previous, fit, out, *, single=False):
     start = monotonic()
     info = read(fit / "fit.json")
     verify_fit(info)
@@ -172,10 +176,12 @@ def run(host, model_path, source, previous, fit, out):
 
     check()
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
-    cfg = Compute("cuda" if host == "gpu" else "cpu", "bfloat16", 12, 6)
+    cfg = Compute(
+        "cuda" if host == "gpu" else "cpu", "bfloat16", 1 if single else 12, 6
+    )
     model, tok, settings = style.setup(model_path, cfg)
     settings["max_new_tokens"] = 12
-    if settings != metadata(host)["settings"]:
+    if settings != metadata(host, single)["settings"]:
         raise ValueError("The study runtime changed.")
 
     def generate(k, groups):
@@ -183,22 +189,24 @@ def run(host, model_path, source, previous, fit, out):
         wrapped = adapter.attach(model, paths[k]) if k in paths else None
         current = model if wrapped is None else wrapped
         system = prior.ASK if k == "instruction" else protocol.SYSTEM
-        result = {}
-        for group, qs in groups.items():
-            item = result[group] = {"replies": [], "limited": []}
-            for batch in batches(tok, model.device, system, qs, cfg.batch_size):
-                part = style.generate(current, tok, batch, limit=LIMITS[group])
-                item["limited"].extend(
-                    len(item["replies"]) + i for i in part["limited"]
-                )
-                item["replies"].extend(part["replies"])
+        result = {
+            g: dial.infer(current, tok, qs, system, cfg.batch_size, limit=LIMITS[g])
+            for g, qs in groups.items()
+        }
         if wrapped is not None:
             model = wrapped.unload().eval()
         return result
 
     usage = {"setup": round(monotonic() - start, 3)}
     usage.update(
-        measure(host, out, generate, ARMS, {"fit": info, "previous": previous_id})
+        measure(
+            host,
+            out,
+            generate,
+            ARMS,
+            {"fit": info, "previous": previous_id},
+            single=single,
+        )
     )
     check()
     publish(out / "usage.json", usage)
@@ -211,6 +219,11 @@ def main():
         sub = commands.add_parser(host)
         sub.add_argument("model", type=Path)
         if host != "mac":
+            sub.add_argument(
+                "--single",
+                action="store_true",
+                help="Repeat only the everyday questions one at a time.",
+            )
             sub.add_argument("adapter", type=Path)
             sub.add_argument("previous", type=Path)
             sub.add_argument("fit", type=Path)
@@ -221,7 +234,7 @@ def main():
     if a.host == "mac":
         run_mac(a.model, a.out)
     else:
-        run(a.host, a.model, a.adapter, a.previous, a.fit, a.out)
+        run(a.host, a.model, a.adapter, a.previous, a.fit, a.out, single=a.single)
 
 
 if __name__ == "__main__":
