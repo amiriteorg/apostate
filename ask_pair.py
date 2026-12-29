@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Try the experimental UNKNOWN follow-up on two possible values, one call at a time."""
+"""Try two possible values with the UNKNOWN follow-up or a single two-word reply."""
 
 import argparse
 from pathlib import Path
 
 import adapter
+import once_report
+import once_study
 import parts_report as report
 import parts_study as study
 import style
@@ -16,25 +18,33 @@ from rerank import fingerprint
 from run import batches
 
 
+def call(view, prompt, generate_one):
+    tokens, reply = generate_one(prompt)
+    return {
+        "view": view,
+        "input": fingerprint(tokens),
+        "tokens": len(tokens),
+        "reply": reply,
+    }
+
+
 def ask_pair(case, letter, generate_one):
     """The decision sees only verdicts. The prompt needs no reference answer."""
     calls = []
 
     def ask(view):
-        prompt = study.question(case, view, letter)
-        tokens, reply = generate_one(prompt)
-        calls.append(
-            {
-                "view": view,
-                "input": fingerprint(tokens),
-                "tokens": len(tokens),
-                "reply": reply,
-            }
-        )
-        return report.label(reply)
+        record = call(view, study.question(case, view, letter), generate_one)
+        calls.append(record)
+        return report.label(record["reply"])
 
     answer = report.follow(ask)
     return {"answer": answer, "calls": calls}
+
+
+def ask_once(case, letter, generate_one):
+    record = call("both", once_study.question(case, "both", letter), generate_one)
+    words = once_report.parse(record["reply"])
+    return {"answer": once_report.verdict(words), "calls": [record]}
 
 
 def custom(fact, first, second, claim):
@@ -60,6 +70,11 @@ def main(argv=None):
         action="store_true",
         help="Run the fresh 54 pairs and save a recording.",
     )
+    p.add_argument(
+        "--once",
+        action="store_true",
+        help="Ask for two judgments in one call. With --test, also run the original methods on the 54 new pairs.",
+    )
     p.add_argument("--out", type=Path, help="New JSON file for --test")
     p.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     p.add_argument("--dtype", choices=("bfloat16", "float32"), default="bfloat16")
@@ -70,7 +85,11 @@ def main(argv=None):
     if a.test:
         if a.out.exists() or a.out.resolve().is_relative_to(a.model.resolve()):
             p.error("Use a new file outside the checkpoint.")
-        cases = study.examples(True)
+        if a.once:
+            cases = once_study.examples()
+            cases = cases[: len(cases) // 2]
+        else:
+            cases = study.examples(True)
         model_id = adapter.fingerprint(a.model)
     else:
         case = custom(*a.pair)
@@ -87,14 +106,17 @@ def main(argv=None):
         records = {}
         for i, c in enumerate(cases, 1):
             for k in "ABC":
-                records[f"{i}-{k}"] = ask_pair(c, k, predict)
+                item = ask_pair(c, k, predict)
+                if a.once:
+                    item["once"] = ask_once(c, k, predict)
+                records[f"{i}-{k}"] = item
             print(f"{i}/{len(cases)} claims", flush=True)
         if adapter.fingerprint(a.model) != model_id:
             raise ValueError("Local checkpoint changed.")
         publish(
             a.out,
             {
-                "format": "apostate-ask-pair/1",
+                "format": "apostate-ask-once/1" if a.once else "apostate-ask-pair/1",
                 "model": model_id,
                 "system": SYSTEM,
                 "cases": fingerprint(cases),
@@ -102,6 +124,13 @@ def main(argv=None):
                 "records": records,
             },
         )
+    elif a.once:
+        result = ask_once(case, "A", predict)
+        reply = result["calls"][0]["reply"]
+        print("Model reply", repr(reply["text"]))
+        if reply["limited"]:
+            print("Token limit reached")
+        print("Final answer", result["answer"])
     else:
         result = ask_pair(case, "A", predict)
         for call in result["calls"]:

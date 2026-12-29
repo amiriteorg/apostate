@@ -38,6 +38,89 @@ import verdict_study
 from audit import audit
 
 
+def check_once(p, width):
+    """The saved questions, swapped answers and call counts must match the audit."""
+    import once_report as report
+
+    study = report.study
+    p.goto((study.HERE / "index.html").resolve().as_uri() + "#n=2&k=A&host=gpu&blind=1")
+    p.wait_for_selector("#choice")
+    assert p.is_hidden("#results") and p.is_disabled("#prompts")
+    assert "8 or 2" in p.inner_text("#fact")
+    p.click('#choice button[value="UNKNOWN"]')
+    assert "both judgments wrong" in p.inner_text("#reason")
+    assert "You chose UNKNOWN." in p.inner_text("#proof")
+    assert p.is_hidden("#jumps")
+    p.check("#reverse")
+    assert p.is_hidden("#results")
+    p.uncheck("#blind")
+    assert "2 or 8" in p.inner_text("#fact")
+    assert "Both judgments are right." == p.inner_text("#reason")
+    p.click("#exact summary")
+    assert p.inner_text("#prompt").endswith(
+        study.question(study.examples()[1], "back", "A")
+    )
+    assert p.inner_text("#reply") == '"YES NO"'
+    p.check("#shift")
+    assert "22 or 28" in p.inner_text("#fact") and "26 postcards" in p.inner_text(
+        "#claim"
+    )
+    p.reload()
+    p.wait_for_selector("#costs tr")
+    assert p.is_checked("#reverse") and p.is_checked("#shift")
+    p.uncheck("#shift")
+    p.uncheck("#reverse")
+    p.select_option("#filter", label="New wrong YES or NO vs direct")
+    assert p.is_disabled("#jump")
+    p.select_option("#filter", label="Fixed a follow-up answer")
+    p.click("#jump")
+    assert "4 or 2 passengers" in p.inner_text("#fact")
+    assert p.locator("#answers td").all_text_contents() == ["NO"] * 6
+    p.click("#next")
+    assert p.input_value("#k") == "C"
+    with p.expect_download() as save:
+        p.click("#prompts")
+    rows = [json.loads(line) for line in save.value.path().read_bytes().splitlines()]
+    assert rows == [
+        {k: x[k] for k in ("id", "system", "prompt")} for x in report.examples()
+    ]
+    scores = report.report()
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.click("#firstError")
+    assert p.input_value("#host") == "cpu" and p.is_checked("#shift")
+    assert "27 or 22" in p.inner_text("#fact")
+    assert p.locator("#answers td").all_text_contents() == [
+        "YES",
+        "NO",
+        "UNKNOWN",
+        "YES",
+        "YES",
+        "YES",
+    ]
+    assert 'RTX laptop replied "YES NO"' in p.inner_text("#compare")
+    p.uncheck("#shift")
+    for h, host in scores["hosts"].items():
+        p.select_option("#host", h)
+        p.uncheck("#shift")
+        p.uncheck("#reverse")
+        assert p.is_visible("#live") == (h != "gpu")
+        for order in report.ORDERS:
+            p.set_checked("#reverse", order == "reverse")
+            for name in ("original", "shifted"):
+                p.set_checked("#shift", name == "shifted")
+                s = host["orders"][order][name]
+                assert p.locator("#costs td").all_text_contents() == [
+                    f"{s[m][key]:,}"
+                    for m in report.METHODS
+                    for key in ("correct", "calls", "input", "output")
+                ]
+                assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    print(
+        width,
+        "one-call study, token counts, blind review and 648 key-free prompts passed",
+    )
+
+
 def check_parts(p, width):
     """Match the reader and downloads against both recorded datasets."""
     import parts_report as report
@@ -1257,6 +1340,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_once(p, width)
         check_parts(p, width)
         check_neutral(p, width)
         assert not errors, errors

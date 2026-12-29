@@ -13,6 +13,8 @@ Both heights fall outside the interval. Qwen3 4B got them right separately on Ry
 
 **We tested a way to ask again.** Keep the original answer unless it is UNKNOWN. Ask about the first number alone. If the answer is YES or NO, ask about the second number alone. Only change UNKNOWN when the two answers agree on YES or on NO. Each question starts a new conversation. The rule never sees the expected answer.
 
+[Can a single call replace the extra questions?](../once/README.md) We tested a two-word answer on fresh pairs with the same input length. Try swapping the numbers to check what the model got right.
+
 ## Fresh test
 
 We [wrote down the rule, questions and criteria](https://github.com/amiriteorg/apostate/tree/952bce50ff964bbc698d1999265b0073f29bf8c1/research/parts/holdout) before running the second set. All 54 pairs count, including missing answers.

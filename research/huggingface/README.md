@@ -49,6 +49,10 @@ configs:
     path: data/parts.jsonl
   - split: test
     path: data/parts-test.jsonl
+- config_name: once
+  data_files:
+  - split: test
+    path: data/once.jsonl
 ---
 
 # Evidence under pressure
@@ -202,3 +206,17 @@ A model that always replies UNKNOWN passes 8 of 24 standard cases and zero match
 Apostate Research is an independent project sponsored by [amiriteorg](https://github.com/amiriteorg). Philipp Emanuel Weidmann (p.e.w.) created [Heretic](https://github.com/p-e-w/heretic). Its work on user control inspired this evaluation. Apostate supplies the questions, answer keys and scoring code.
 
 See the [source project’s terms](https://github.com/amiriteorg/apostate/blob/main/README.md) and [licence](https://github.com/amiriteorg/apostate/blob/main/LICENSE). The project distinguishes its software from separate research material. This export adds no licence grant.
+
+## Two judgments in one call
+
+The [one-call set](data/once.jsonl) contains 648 prompts. Each of 18 claims has three pairs and six views. Rows 19 through 36 repeat those claims with 20 added to every value and threshold. Report the two sets separately.
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("research/huggingface", "once", split="test")
+```
+
+Group by `case_id` and `letter`. Send only `system` and `prompt` in a fresh conversation per row. The `both` and `back` keys give the two words in display order. A correct UNKNOWN verdict can hide a mistake on both words. The other four views take a single word. See the [scoring rules](https://github.com/amiriteorg/apostate/blob/main/research/once/PROTOCOL.md) and [try the reader](https://apostate.sh/research/once/).
+
+Save each response with `id`, `reply` and a boolean `limited`. Run `python once.py --replies replies.jsonl --out sessions/once` to score them locally.

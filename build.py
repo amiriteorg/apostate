@@ -491,6 +491,7 @@ def pages(publish):
     import missing
     import mixed_report
     import neutral
+    import once
     import opinion
     import opposite_reader
     import parts
@@ -508,6 +509,7 @@ def pages(publish):
     import verdict
     from choices import HERE, reader
 
+    publish(ROOT / "research/once/index.html", once.published())
     publish(ROOT / "research/parts/index.html", parts.published())
     publish(ROOT / "research/parts/holdout/index.html", parts.published(True))
     publish(ROOT / "research/neutral/index.html", neutral.published())

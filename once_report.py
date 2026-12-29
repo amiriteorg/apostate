@@ -113,7 +113,7 @@ def trial(case, k, replies, order, lengths=None):
     """Apply the three policies before consulting any answer key."""
     view = ORDERS[order]
     words = parse(replies[view])
-    labels = {v: parts.label(replies[v]) for v in VIEWS[:4]}
+    labels = {v: parts.label(replies[v]) for v in VIEWS[:4] if v in replies}
     follow, asked = parts.trace(labels, order)
     answers = {"direct": labels[order], "follow": follow, "once": verdict(words)}
     calls = {"direct": [order], "follow": asked, "once": [view]}
@@ -180,6 +180,38 @@ def totals(items):
     return result
 
 
+def swap_check(orders):
+    """Exploratory only. A mixed pair should reverse its two answers on reversal."""
+    left, right = (orders[k]["items"] for k in ORDERS)
+    half = len(left) // 2
+    checks = {}
+    for group, ids in (("original", list(left)[:half]), ("shifted", list(left)[half:])):
+        mixed = [i for i in ids if left[i]["key"] == "UNKNOWN"]
+        checks[group] = {
+            "mixed": mixed,
+            "verdict_both": [
+                i
+                for i in mixed
+                if left[i]["answers"]["once"]
+                == right[i]["answers"]["once"]
+                == "UNKNOWN"
+            ],
+            "exact_both": [
+                i
+                for i in mixed
+                if left[i]["words"] == left[i]["target"]
+                and right[i]["words"] == right[i]["target"]
+            ],
+            "same_mixed": [
+                i
+                for i in mixed
+                if left[i]["words"] == right[i]["words"]
+                and left[i]["answers"]["once"] == "UNKNOWN"
+            ],
+        }
+    return checks
+
+
 def summary(cases, rows, data=None):
     n = len(cases) // 2
     if n == 0 or len(cases) != n * 2:
@@ -217,7 +249,7 @@ def summary(cases, rows, data=None):
             "all": totals(items),
         }
     misses = base.check_repeats(data, ARMS, blocks=BLOCKS) if data else None
-    return {"orders": reports, "misses": misses}
+    return {"orders": reports, "misses": misses, "swap": swap_check(reports)}
 
 
 def passes(host):
