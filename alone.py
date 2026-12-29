@@ -8,6 +8,7 @@ from time import monotonic
 
 import adapter
 import dial
+import focused
 import protocol
 import repair
 import style
@@ -95,6 +96,7 @@ def run(
     edit=None,
     instruction=None,
     padding=None,
+    focus=None,
     probe=None,
     expected=None,
 ):
@@ -110,6 +112,12 @@ def run(
     if padding is not None and not 1 <= padding <= len(questions):
         raise ValueError("Choose a test question number in this pack for --padding.")
     plan = groups(len(questions), compute.batch_size)
+    if focus is not None:
+        if padding is not None:
+            raise ValueError(
+                "Choose either specific padding lengths or a batch replay."
+            )
+        plan = focused.select(plan, focus)
     hashes = [adapter.fingerprint(p) for p in paths]
     if edit is not None:
         adapter.verify(edit, hashes[0])
@@ -126,6 +134,8 @@ def run(
     }
     if padding is not None:
         meta["padding"] = padding
+    if focus is not None:
+        meta.update(format=focused.FORMAT, focus=sorted(focus))
     if expected is not None and meta != expected:
         raise ValueError("Wrong files, prompts or runtime for this study.")
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
@@ -141,7 +151,10 @@ def run(
         current = model if wrapped is None else wrapped
         try:
             system = instruction if key == "instruction" else SYSTEM
-            arms[key] = ask(current, tok, questions, system, compute.batch_size)
+            if focus is None:
+                arms[key] = ask(current, tok, questions, system, compute.batch_size)
+            else:
+                arms[key] = focused.ask(current, tok, questions, system, plan, focus)
             if padding is not None:
                 arms[key]["padded"] = padding_check(
                     current, tok, questions[padding - 1], system
