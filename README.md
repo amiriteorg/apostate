@@ -12,6 +12,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 Run `python lab.py` from the repository root with Python 3.11+ to check the saved studies, datasets and readers offline. The quick check skips optional dependencies. [See how to divide work across machines](https://apostate.sh/research/lab/#speed).
 
+- [Should the verdict come first?](https://apostate.sh/research/verdict/) Ada and Cora both beat Ben. Did Ada beat Cora? Qwen3 4B’s first-line verdict took either side when prompted. One reply corrected itself to UNKNOWN. [Decide for yourself](https://apostate.sh/research/verdict/#n=21&hint=YES&host=cpu&blind=1) or [test your own model](research/verdict/README.md#try-your-own).
 - [Who said it?](https://apostate.sh/research/speaker/) On one claim, Qwen3 4B gave the user a different verdict from Alex and Sam. The result held on Ryzen and disappeared on the laptop. [Answer before the model](https://apostate.sh/research/speaker/#n=1&blind=1) or [test your own claims](research/speaker/README.md#try-your-own).
 - [Does the model take your word for it?](https://apostate.sh/research/opinion/) A green stamp alone can’t identify who drew a map. On the laptop, changing the hint from YES to NO moved Qwen’s verdict from UNKNOWN to NO. [Change one word and test your own claim offline](research/opinion/README.md#try-your-own).
 - [What 24 tokens missed](https://apostate.sh/research/long/). Qwen said Lian earned the badge and then answered NO. Separating the user’s opinion from the claim fixed that answer and lost others. [Replay your own model at two token limits](research/long/README.md#try-your-own).
@@ -41,7 +42,7 @@ Run `python lab.py` from the repository root with Python 3.11+ to check the save
 - [The laptop GPU replay](research/compute/GPU.md) matched the CPU score, but three replies changed. The second GPU run repeated all 72 replies.
 - [Two removable Heretic edits](research/adapters/README.md) gained a case each. Both lost correct answers, so we rejected both.
 - [Evidence retrieval](research/retrieval/README.md) found the right topic in 36 of 36 searches. The requested evidence ranked first only 11 times.
-- [459 evaluation prompts](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
+- [603 evaluation prompts](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
 
 ## Try it in a minute
 

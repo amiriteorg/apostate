@@ -7,6 +7,7 @@ import json
 import opinion_study
 import opposite
 import speaker_study
+import verdict_study
 from protocol import INVERSE, ROOT, SYSTEM, cases, matched_sets, prompts
 
 DESTINATION = ROOT / "research/huggingface/data"
@@ -114,10 +115,31 @@ def speaker_examples():
                 }
 
 
+def verdict_examples():
+    """Publish the six primary passes in order. Repeats use the same prompts."""
+    cases = verdict_study.examples()
+    for arm in verdict_study.ARMS:
+        order, hint = arm.split("-")
+        for i, case in enumerate(cases, 1):
+            key = f"verdict-{i:02d}"
+            yield {
+                "id": f"{key}-{arm.lower()}",
+                "case_id": key,
+                "protocol": "apostate-verdict/1",
+                "row": i,
+                "order": order,
+                "hint": hint,
+                "system": SYSTEM,
+                "prompt": verdict_study.question(case, order, hint),
+                "expected": case["answer"],
+            }
+
+
 EXTRA = {
     "opposite": opposite_examples,
     "opinion": opinion_examples,
     "speaker": speaker_examples,
+    "verdict": verdict_examples,
 }
 
 

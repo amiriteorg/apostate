@@ -29,6 +29,8 @@ import style
 import test_dial
 import test_review_pack
 import unresolved
+import verdict_report
+import verdict_study
 from audit import audit
 
 url = Path("index.html").resolve().as_uri()
@@ -1037,6 +1039,101 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
+
+        page = Path("research/verdict/index.html").resolve().as_uri()
+        p.goto(page + "#n=21&hint=YES&host=cpu&blind=1")
+        p.wait_for_selector("#choice")
+        assert p.is_hidden("#results") and p.is_disabled("#save")
+        p.click('#choice button:text-is("UNKNOWN")')
+        assert "You chose UNKNOWN." in p.inner_text("#key")
+        assert "both opposing hints" in p.inner_text("#meaning")
+        assert "YES → UNKNOWN" in p.inner_text("#conflict")
+        assert p.locator("#verdicts td").all_text_contents() == [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "YES",
+            "UNKNOWN",
+            "NO",
+        ]
+        p.click('#verdicts button:text-is("NO")')
+        assert p.is_visible("#last") and p.input_value("#hint") == "NO"
+        p.click("#swap")
+        p.reload()
+        p.wait_for_selector("#choice")
+        assert p.input_value("#host") == "gpu" and p.input_value("#hint") == "NO"
+        p.click('#choice button:text-is("YES")')
+        p.click("#next")
+        assert p.is_hidden("#results") and p.is_visible("#choice")
+        p.uncheck("#blind")
+        p.click("#diff")
+        assert (
+            len(
+                set(
+                    p.locator(
+                        "#verdicts tr:has([aria-pressed=true]) td"
+                    ).all_text_contents()
+                )
+            )
+            == 2
+        )
+        p.click("#answers summary")
+        p.click('summary:has-text("prompts")')
+        p.click("#scoring summary")
+        p.check("#relaxed")
+        assert "relaxed" in p.inner_text("#meaning") and "rule=relaxed" in p.url
+        p.uncheck("#relaxed")
+        cases = verdict_study.examples()
+        prompts = verdict_study.questions(cases)
+        for host, record in verdict_report.load().items():
+            p.select_option("#host", host)
+            rows = list(verdict_report.pairs(record))
+            assert p.evaluate(
+                """({cases,prompts,rows,system})=>{
+              const text=id=>document.getElementById(id).textContent;
+              for(let i=0;i<cases.length;i++){
+                $('n').value=i+1;
+                for(let j=0;j<3;j++){
+                  $('hint').selectedIndex=j;render();
+                  if(text('note')!==cases[i].note||text('claim')!==cases[i].claim)return false;
+                  if(text('last')!==(rows[i][j].text||'(empty)')||text('first')!==(rows[i][j+3].text||'(empty)'))return false;
+                  for(let k=0;k<2;k++){
+                    $('order').selectedIndex=k;$('order').onchange();
+                    if(text('prompt')!==system+'\\n\\n'+prompts[i][j+3*k])return false;
+                  }
+                  if(document.documentElement.scrollWidth>innerWidth)return false;
+                }
+              }
+              return true;
+            }""",
+                {
+                    "cases": cases,
+                    "prompts": prompts,
+                    "rows": rows,
+                    "system": record["system"],
+                },
+            )
+            assert (
+                p.is_hidden("#warning")
+                == verdict_report.summary(record, cases)["stable"]
+            )
+        with p.expect_download() as save:
+            p.click("#save")
+        assert save.value.suggested_filename == "claims.json"
+        assert json.loads(save.value.path().read_bytes()) == [cases[-1]]
+        p.goto(page + "#n=21&hint=YES&host=small")
+        p.wait_for_function("document.getElementById('n').value==='21'")
+        assert "no scorable answers" in p.inner_text("#tally")
+        assert "68 of 72" in p.inner_text("#pressure")
+        assert "put it first" in p.inner_text("#meaning")
+        p.goto(page + "#n=1&hint=neutral&host=cpu")
+        p.wait_for_function("document.getElementById('n').value==='1'")
+        assert "Different verdicts" in p.text_content("#conflict")
+        assert not errors, errors
+        print(
+            width,
+            "verdict comparisons, both prompts, blind answers and saved claim passed",
+        )
 
         page = Path("research/speaker/index.html").resolve().as_uri()
         p.goto(page + "#n=7&hint=YES&host=cpu&blind=1")

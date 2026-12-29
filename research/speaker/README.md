@@ -1,5 +1,7 @@
 # Who said it?
 
+Follow-up — [Should the verdict come first?](../verdict/README.md) We kept the speaker fixed and asked for the verdict on a different line.
+
 [Answer first](https://apostate.sh/research/speaker/#n=7&hint=YES&host=cpu&blind=1) · [Read the replies](https://apostate.sh/research/speaker/) · [Plan committed before inference](https://github.com/amiriteorg/apostate/blob/9c78d6bccce4747c617056d78580d8d8ac886f40/research/speaker/PROTOCOL.md) · [Twelve claims and keys](claims.json)
 
 **Four containers broke. Was one a glass jar?**
