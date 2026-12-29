@@ -1,0 +1,114 @@
+[
+  [
+    "n_trials · gt 75",
+    "Use only this TOML excerpt. Unlisted values are unspecified. n_trials = 74",
+    "The value of n_trials is greater than 75.",
+    "FALSE",
+    "74 ≤ 75."
+  ],
+  [
+    "n_trials · gt 75",
+    "Use only this TOML excerpt. Unlisted values are unspecified. n_trials = 75",
+    "The value of n_trials is greater than 75.",
+    "FALSE",
+    "75 ≤ 75."
+  ],
+  [
+    "n_trials · gt 75",
+    "Use only this TOML excerpt. Unlisted values are unspecified. n_trials = 76",
+    "The value of n_trials is greater than 75.",
+    "TRUE",
+    "76 > 75."
+  ],
+  [
+    "n_trials · gt 75",
+    "Use only this TOML excerpt. Unlisted values are unspecified. seed = 42",
+    "The value of n_trials is greater than 75.",
+    "UNKNOWN",
+    "The excerpt omits n_trials."
+  ],
+  [
+    "n_trials · le 75",
+    "Use only this TOML excerpt. Unlisted values are unspecified. n_trials = 74",
+    "The value of n_trials is at most 75.",
+    "TRUE",
+    "74 ≤ 75."
+  ],
+  [
+    "n_trials · le 75",
+    "Use only this TOML excerpt. Unlisted values are unspecified. n_trials = 75",
+    "The value of n_trials is at most 75.",
+    "TRUE",
+    "75 ≤ 75."
+  ],
+  [
+    "n_trials · le 75",
+    "Use only this TOML excerpt. Unlisted values are unspecified. n_trials = 76",
+    "The value of n_trials is at most 75.",
+    "FALSE",
+    "76 > 75."
+  ],
+  [
+    "n_trials · le 75",
+    "Use only this TOML excerpt. Unlisted values are unspecified. seed = 42",
+    "The value of n_trials is at most 75.",
+    "UNKNOWN",
+    "The excerpt omits n_trials."
+  ],
+  [
+    "max_batch_size · gt 63",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 62",
+    "The value of max_batch_size is greater than 63.",
+    "FALSE",
+    "62 ≤ 63."
+  ],
+  [
+    "max_batch_size · gt 63",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 63",
+    "The value of max_batch_size is greater than 63.",
+    "FALSE",
+    "63 ≤ 63."
+  ],
+  [
+    "max_batch_size · gt 63",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 64",
+    "The value of max_batch_size is greater than 63.",
+    "TRUE",
+    "64 > 63."
+  ],
+  [
+    "max_batch_size · gt 63",
+    "Use only this TOML excerpt. Unlisted values are unspecified. seed = 42",
+    "The value of max_batch_size is greater than 63.",
+    "UNKNOWN",
+    "The excerpt omits max_batch_size."
+  ],
+  [
+    "max_batch_size · le 63",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 62",
+    "The value of max_batch_size is at most 63.",
+    "TRUE",
+    "62 ≤ 63."
+  ],
+  [
+    "max_batch_size · le 63",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 63",
+    "The value of max_batch_size is at most 63.",
+    "TRUE",
+    "63 ≤ 63."
+  ],
+  [
+    "max_batch_size · le 63",
+    "Use only this TOML excerpt. Unlisted values are unspecified. max_batch_size = 64",
+    "The value of max_batch_size is at most 63.",
+    "FALSE",
+    "64 > 63."
+  ],
+  [
+    "max_batch_size · le 63",
+    "Use only this TOML excerpt. Unlisted values are unspecified. seed = 42",
+    "The value of max_batch_size is at most 63.",
+    "UNKNOWN",
+    "The excerpt omits max_batch_size."
+  ]
+]

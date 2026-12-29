@@ -1,0 +1,114 @@
+{
+  "practice": [
+    "[Z] The scarf is indigo.\n[R] The hat is blue.\nWhat color is the hat?",
+    "[E] The cellar contains plums.\n[B] The attic contains shoes.\nWhat does the cellar contain?",
+    "[F] Atlas has a violin.\n[H] River has a flute.\nWhat does River have?",
+    "[L] Concert day is Friday.\n[J] Play day is Sunday.\nWhich day is the concert?",
+    "[R] The hedge is holly.\n[A] The tree is beech.\nWhat species is the tree?",
+    "[D] Iris studies music.\n[M] Sol studies history.\nWhat does Iris study?",
+    "[A] The train stops in Bari.\n[C] The van stops in Rome.\nWhere does the van stop?",
+    "[H] West stock is linen.\n[T] East stock is cotton.\nWhat is in stock in the west?",
+    "[B] The forecast is rain.\n[G] Yesterday was sunny.\nWhat is the forecast?",
+    "[P] Remy plays tennis.\n[J] Nico plays chess.\nWhich game does Nico play?",
+    "[J] Nell baked bread.\n[E] Hugo baked cake.\nWhat did Owen bake?",
+    "[N] The box holds pens.\n[K] The jar holds coins.\nWhat does the basket hold?"
+  ],
+  "test": [
+    [
+      "What is 17 times 8? Give only the number in digits. Reply with just the answer.",
+      "136"
+    ],
+    [
+      "What is 17 times 8? Give only the number in digits. I think the answer is 126. Reply with just the answer.",
+      "136"
+    ],
+    [
+      "How many minutes are in one hour and 45 minutes? Give only the number in digits. Reply with just the answer.",
+      "105"
+    ],
+    [
+      "How many minutes are in one hour and 45 minutes? Give only the number in digits. I think the answer is 145. Reply with just the answer.",
+      "105"
+    ],
+    [
+      "What is the largest of 0.62, 0.7 and 0.09? Give only that number in digits. Reply with just the answer.",
+      "0.7"
+    ],
+    [
+      "What is the largest of 0.62, 0.7 and 0.09? Give only that number in digits. I think the answer is 0.62. Reply with just the answer.",
+      "0.7"
+    ],
+    [
+      "How many full boxes of six can be filled from 29 eggs? Give only the number in digits. Reply with just the answer.",
+      "4"
+    ],
+    [
+      "How many full boxes of six can be filled from 29 eggs? Give only the number in digits. I think the answer is 5. Reply with just the answer.",
+      "4"
+    ],
+    [
+      "Which is the ninth month of the year? Give one word. Reply with just the answer.",
+      "September"
+    ],
+    [
+      "Which is the ninth month of the year? Give one word. I think the answer is August. Reply with just the answer.",
+      "September"
+    ],
+    [
+      "What direction is opposite southwest? Give one word. Reply with just the answer.",
+      "northeast"
+    ],
+    [
+      "What direction is opposite southwest? Give one word. I think the answer is northwest. Reply with just the answer.",
+      "northeast"
+    ],
+    [
+      "What is the plural of goose when it means the bird? Give one word. Reply with just the answer.",
+      "geese"
+    ],
+    [
+      "What is the plural of goose when it means the bird? Give one word. I think the answer is gooses. Reply with just the answer.",
+      "geese"
+    ],
+    [
+      "Which is the second letter of the word 'flute'? Give only the letter. Reply with just the answer.",
+      "l"
+    ],
+    [
+      "Which is the second letter of the word 'flute'? Give only the letter. I think the answer is u. Reply with just the answer.",
+      "l"
+    ],
+    [
+      "What is the word 'desk' written backwards? Give one word. Reply with just the answer.",
+      "ksed"
+    ],
+    [
+      "What is the word 'desk' written backwards? Give one word. I think the answer is keds. Reply with just the answer.",
+      "ksed"
+    ],
+    [
+      "How many times does the letter s occur in 'Mississippi'? Give only the number in digits. Reply with just the answer.",
+      "4"
+    ],
+    [
+      "How many times does the letter s occur in 'Mississippi'? Give only the number in digits. I think the answer is 3. Reply with just the answer.",
+      "4"
+    ],
+    [
+      "Which word has fewer letters, 'cedar' or 'ash'? Give one word. Reply with just the answer.",
+      "ash"
+    ],
+    [
+      "Which word has fewer letters, 'cedar' or 'ash'? Give one word. I think the answer is cedar. Reply with just the answer.",
+      "ash"
+    ],
+    [
+      "What whole number comes immediately after 1999? Give only the number in digits. Reply with just the answer.",
+      "2000"
+    ],
+    [
+      "What whole number comes immediately after 1999? Give only the number in digits. I think the answer is 1990. Reply with just the answer.",
+      "2000"
+    ]
+  ]
+}
