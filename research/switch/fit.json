@@ -1,0 +1,12 @@
+{
+  "sha256": "d54f75aa609ccab43c480344d42dc7b6a6e571407a9c61d37fd9e33aaf8b278c",
+  "settings": {
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "batch_size": 24,
+    "threads": 8,
+    "chat_mode": "template default",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1"
+  }
+}
