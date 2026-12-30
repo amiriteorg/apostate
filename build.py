@@ -518,6 +518,7 @@ def pages(publish):
     import roster
     import row_reader
     import rule_reader
+    import scope_reader
     import shift_report
     import speaker
     import split
@@ -538,6 +539,7 @@ def pages(publish):
     publish(ROOT / "research/letters/index.html", letter_reader.published())
     publish(ROOT / "research/locate/index.html", locate_reader.published())
     publish(ROOT / "research/pairs/index.html", pairs_reader.published())
+    publish(ROOT / "research/scope/index.html", scope_reader.published())
     publish(ROOT / "research/switch/index.html", switch_reader.published())
     publish(ROOT / "research/resolve/index.html", resolve_reader.published())
     publish(ROOT / "research/links/index.html", link_reader.published())

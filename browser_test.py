@@ -38,6 +38,80 @@ import verdict_study
 from audit import audit
 
 
+def check_scope(p, width):
+    """Trace one lost control, replay the matched names and save a local batch."""
+    import scope
+    import scope_check
+    import scope_reference
+
+    uri = (scope.HERE / "index.html").resolve().as_uri()
+    p.goto(uri + "#host=gpu&view=spill&id=sum-09")
+    p.wait_for_selector("#viewer")
+    assert p.inner_text("#link") == "sum-09"
+    assert "119 plus 20" in p.inner_text("#prompt")
+    assert p.locator("#replies tbody tr").nth(3).locator("td").all_inner_texts() == [
+        '"yes"',
+        "wrong",
+        "9693 151645",
+    ]
+    p.click("#back")
+    assert p.inner_text("#link") == "mention-22"
+    p.click("#next")
+    assert p.inner_text("#link") == "sum-09"
+    assert not p.is_visible("#versions")
+    p.goto(uri + "#host=gpu&view=fixed&id=name-24-1-1-ny")
+    p.click("#versions summary")
+    p.wait_for_selector("#family tbody tr[aria-current]")
+    assert p.locator("#family tbody tr").count() == 8
+    assert (
+        p.locator("#family tbody tr td:last-child").all_inner_texts() == ["right"] * 8
+    )
+    assert (
+        p.locator("#family tbody tr td:nth-child(3)").all_inner_texts() == ["right"] * 8
+    )
+    assert p.locator("#family [aria-current] a").inner_text() == "Both · no first"
+    p.locator("#family a").first.click()
+    assert p.inner_text("#link") == "name-24-0-0-ny"
+    assert p.input_value("#view") == "all"
+    p.select_option("#view", "fixed")
+    item = p.inner_text("#link")
+    p.select_option("#format", "old")
+    expected = next(
+        r["prompt"]
+        for g in scope_reference.groups().values()
+        for r in g
+        if r["id"] == item
+    )
+    assert p.text_content("#prompt") == expected
+    assert p.locator("#replies tbody tr").count() == 3
+    p.reload()
+    p.wait_for_selector("#viewer")
+    assert p.input_value("#format") == "old" and p.inner_text("#link") == item
+    p.select_option("#host", "cpu")
+    p.select_option("#view", "doc0")
+    p.select_option("#format", "simple")
+    p.click("#method summary")
+    assert p.locator("#formats tbody tr").count() == 6
+    assert p.locator("#formats tbody tr").last.locator("td").all_inner_texts() == [
+        "0",
+        "1",
+        "1",
+    ]
+    p.click("#try summary")
+    p.click("#add")
+    p.locator("#requests textarea").nth(1).fill("Who said “yes”?\nCheck the document.")
+    p.locator("#requests button").nth(2).click()
+    with p.expect_download() as save:
+        p.click("#save")
+    assert save.value.suggested_filename == "requests.jsonl"
+    rows = list(scope_check.requests(save.value.path()))
+    assert [r["edit"] for r in rows] == [True, False, False]
+    assert rows[-1]["prompt"] == p.text_content("#prompt")
+    assert rows[1]["prompt"] == "Who said “yes”?\nCheck the document."
+    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    print(width, "request selection, matched formats and local batch export passed")
+
+
 def check_switch(p, width):
     """Trace a lost answer, its strongest competitor and the independent follow-up."""
     import switch
@@ -3010,6 +3084,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_scope(p, width)
         check_switch(p, width)
         check_pairs(p, width)
         check_locate(p, width)

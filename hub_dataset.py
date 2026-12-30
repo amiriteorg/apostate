@@ -26,6 +26,7 @@ import roster
 import roster_report
 import row_check
 import rule_check
+import scope_report
 import speaker_study
 import split_report
 import step_check
@@ -229,6 +230,7 @@ EXTRA = {
     "locate": locate_report.items,
     "pairs": pairs_report.items,
     "switch": switch_report.items,
+    "scope": scope_report.items,
 }
 
 

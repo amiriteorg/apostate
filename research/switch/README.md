@@ -4,6 +4,8 @@
 
 We tried to teach Qwen3 4B Instruct 2507 to follow changes in a list. A small edit helped it tell which names belong together. It also made it accept wrong sums. **Keep the edit off by default.**
 
+[Test it on unfamiliar records and choose which requests get the edit.](../scope/README.md)
+
 ## The question
 
 Two people each go by two names. Each line names one person.

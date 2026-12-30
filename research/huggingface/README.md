@@ -133,6 +133,10 @@ configs:
   data_files:
   - split: test
     path: data/switch.jsonl
+- config_name: scope
+  data_files:
+  - split: test
+    path: data/scope.jsonl
 ---
 
 # Evidence under pressure
@@ -576,3 +580,17 @@ practice = load_dataset("research/huggingface", "pairs", split="test")
 practice = practice.filter(lambda row: row["wording"] == "person")
 test = load_dataset("research/huggingface", "switch", split="test")
 ```
+
+## Can you choose which requests an edit touches?
+
+The [480 distinct prompts](data/scope.jsonl) cover six document formats written by two independent AI writers. Each of 24 groups has eight identity questions per wording. The 96 control prompts appear once. Keep the two wordings with the same `request_id` together. The original, selected, always-on and restored passes all use `wording == "prompt"`. For the simpler wording, keep the same controls and use `wording == "simple"` on selected requests. Preserve `batch` and `row` to reproduce the mixed batches.
+
+```python
+from datasets import load_dataset
+
+test = load_dataset("research/huggingface", "scope", split="test")
+original = test.filter(lambda row: row["wording"] == "prompt")
+simple = test.filter(lambda row: not row["selected"] or row["wording"] == "simple")
+```
+
+Only `system` and `prompt` enter the chat. The caller supplies `selected` separately. [Study protocol](https://github.com/amiriteorg/apostate/blob/main/research/scope/PROTOCOL.md)

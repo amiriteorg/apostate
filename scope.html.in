@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Where does the edit work? · Apostate Research</title>
+<style>
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.5em}
+button,select,textarea{max-width:100%;font:inherit;padding:.27em;box-sizing:border-box;margin:.2em 0}
+summary,button{cursor:pointer}thead th{white-space:nowrap}tr[aria-current]{background:#edf1fb}textarea{display:block;width:100%;height:6em}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}
+td,th{padding:.32em .2em;border-bottom:1px solid #ddd;vertical-align:top}th:first-child{text-align:left}
+details,p{margin:.85em 0}pre{white-space:pre-wrap;overflow-wrap:break-word}small{color:#4b505b}
+@media(max-width:34em){table{font-size:.84rem}h1{font-size:1.65rem}td,th{padding:.35em .1em}#formats thead th+th,#family thead th+th{padding-left:.5em}}
+</style>
+<nav><a href="../index.html">Research</a> · <a href="../switch/index.html">Previous</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/scope">Files</a></nav>
+<h1>Where does the edit work?</h1>
+<p>Can a 10 KB edit help Qwen3 tell when two names belong to one person? We tried six new kinds of records, then put the same names on two numbered lines.</p>
+<noscript>Enable JavaScript to inspect the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label>Run <select id="host"></select></label>
+<p id="finding"></p>
+<table id="scores">
+<thead><tr><th>Pass</th><th>New records</th><th>Two lines</th><th>Controls</th></tr></thead>
+<tbody></tbody>
+</table>
+<p><small>Complete questions out of 24. Each needs eight correct replies. Controls show correct replies out of 96 in the new batches. A dash means the pass was omitted.</small></p>
+<details id="method">
+<summary>What changed?</summary>
+<p>Two independent AI writers supplied six formats. Each has four groups of names. Swap partners to change the answer. Reverse two roles or the option order to keep it the same.</p>
+<p>Simple uses another question from the writer. Selected applies the edit to 16 identity requests per batch. Always applies it to all 24, including eight other questions. Restored uses the original model again.</p>
+<p id="controls"></p>
+<p>After seeing the laptop result, we ran the same names in the familiar two-line format. This changed both the document and the question wording.</p>
+<table id="formats">
+<thead><tr><th>All 8 right</th><th>Original</th><th>Simple</th><th>Selected</th></tr></thead>
+<tbody></tbody>
+</table>
+</details>
+<h2>Inspect the replies</h2>
+<label>Show <select id="view"></select></label><br>
+<button id="back">Previous</button> <button id="next">Next</button> <small id="count"></small>
+<p><a id="link"></a> · <span id="case"></span></p>
+<label>Prompt <select id="format"><option value="original">New record</option><option value="simple">Simpler question</option><option value="old">Two-line replay</option></select></label>
+<pre id="prompt"></pre>
+<p id="key" role="status"></p>
+<table id="replies">
+<thead><tr><th>Pass</th><th>Reply</th><th>Result</th><th>Token IDs</th></tr></thead>
+<tbody></tbody>
+</table>
+<p><small id="note"></small></p>
+<details id="versions" hidden>
+<summary>Compare all eight versions</summary>
+<p>Choose a version to inspect it above. The last two columns grade the selected edit on each record format. A question passes only with eight right answers.</p>
+<table id="family">
+<thead><tr><th>Version</th><th>Key</th><th>New</th><th>Two lines</th></tr></thead>
+<tbody></tbody>
+</table>
+</details>
+<details id="try">
+<summary>Try a batch on your machine</summary>
+<p>Start with the same question twice. Enable the edit for one copy and leave the other alone. Replace the text with your own short questions if you like. The first two copies use a known example from the previous study. This page sends nothing.</p>
+<div id="requests"></div>
+<button id="add">Add displayed prompt</button> <button id="save">Save requests</button>
+<small id="status" role="status"></small>
+<p>From the project directory with the <a href="https://github.com/amiriteorg/apostate/tree/main/research/scope#try-it">local model installed</a>, run</p>
+<pre>python scope_check.py MODEL_FOLDER requests.jsonl --out answers.jsonl</pre>
+<p>The tool runs three passes and checks whether every unselected and restored reply matches the original. It does not grade the answers.</p>
+</details>
+<p><a href="../huggingface/data/scope.jsonl" download>Prompts and keys</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/scope">Method and results</a></p>
+</main>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const labels={original:'Original',simple:'Simple',selected:'Selected',always:'Always',restored:'Restored'};
+const all=Object.keys(data.rows).sort();
+let host,views,current;
+function row(table,items){
+  const tr=$(table).tBodies[0].insertRow();
+  items.forEach((v,i)=>{
+    const cell=document.createElement(i?'td':'th');
+    if(!i)cell.scope='row';
+    cell.append(v);
+    tr.append(cell);
+  });
+  return tr;
+}
+function list(k,title,ids){
+  if(ids.length){
+    views[k]=ids;
+    $('view').add(new Option(title+' ('+ids.length+')',k));
+  }
+}
+function start(h,view,id,format){
+  $('host').value=Object.hasOwn(data.hosts,h)?h:'gpu';
+  host=data.hosts[$('host').value];
+  const a=host.new,b=host.old,c=a.changes,s=c.selected;
+  $('finding').textContent='With the edit selected, '+a.totals.selected.complete+' of 24 questions passed every version on new records and '+b.totals.selected.complete+' of 24 passed on two lines. Leaving the edit on broke '+c.always.controls.lost.length+(c.always.controls.lost.length===1?' other answer.':' other answers.')+' Selecting requests preserved '+(96-s.changed_controls.length)+' of 96 control replies.';
+  $('controls').textContent='The selected edit fixed '+s.correct.gained.length+' identity replies and broke '+s.correct.lost.length+'. After removal, '+(288-c.restored.changed_names.length-c.restored.changed_controls.length)+' of 288 replies matched token for token.';
+  $('scores').tBodies[0].replaceChildren();
+  $('formats').tBodies[0].replaceChildren();
+  for(const [k,v] of Object.entries(labels)){
+    row('scores',[v,a.totals[k].complete,b.totals[k]?.complete??'–',a.totals[k].controls]);
+  }
+  data.titles.forEach((title,i)=>row('formats',[title,...['original','simple','selected'].map(k=>a.totals[k].templates[i])]));
+  views={};$('view').replaceChildren();
+  list('spill','Other replies changed by Always',c.always.changed_controls);
+  list('fixed','Identity replies fixed',s.correct.gained);
+  list('broken','Identity replies broken',s.correct.lost);
+  list('simple','Changes with simpler wording',c.simple.changed_names);
+  list('old','Changes on two lines',b.changes.selected.changed_names);
+  list('all','All identity requests',all.filter(t=>t.startsWith('name-')));
+  list('other','All other requests',all.filter(t=>!t.startsWith('name-')));
+  data.titles.forEach((t,i)=>list('doc'+i,t,all.filter(id=>id.startsWith('name-')&&data.rows[id][0].split('-')[1]==i+1)));
+  if(!Object.hasOwn(views,view))view=Object.keys(views)[0];
+  if(id&&Object.hasOwn(data.rows,id)&&!views[view].includes(id))view=id.startsWith('name-')?'all':'other';
+  $('view').value=view;
+  choose(views[view].includes(id)?id:views[view][0],format);
+}
+function grade(r,key){
+  return r.limited?'cut off':r.text.trim()===key?'right':'wrong';
+}
+function family(id,format){
+  $('family').tBodies[0].replaceChildren();
+  const question=id.split('-')[1];
+  for(const tag of all.filter(t=>t.startsWith('name-'+question+'-'))){
+    const [col,i,,,,,key]=data.rows[tag];
+    const [,,swap,reverse,order]=tag.split('-');
+    const change=['Original','Reverse roles','Swap partners','Both'][2*swap+Number(reverse)];
+    const a=document.createElement('a');
+    a.textContent=change+' · '+(order==='yn'?'yes':'no')+' first';
+    a.href='#host='+$('host').value+'&view=all&id='+tag+'&format='+format;
+    a.onclick=e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      $('view').value='all';
+      choose(tag,format);
+      $('link').focus();
+    };
+    const cells=[host.new,host.old].map(s=>grade(s.answers[s.runs.selected[col][i]],key));
+    const tr=row('family',[a,key,...cells]);
+    if(tag===id)tr.setAttribute('aria-current','true');
+  }
+}
+function choose(id,format){
+  current=id;
+  const control=!id.startsWith('name-'),view=$('view').value,ids=views[view];
+  const [col,i,block,q,simple,old,key]=data.rows[id];
+  $('format').options[0].textContent=control?'Main study':'New record';
+  $('count').textContent=(ids.indexOf(id)+1)+' of '+ids.length;
+  $('back').disabled=$('next').disabled=ids.length===1;
+  $('format').options[1].disabled=control;
+  if(!['original','simple','old'].includes(format))format=view==='old'?'old':view==='simple'?'simple':'original';
+  if(control&&format==='simple')format='original';
+  $('format').value=format;
+  const hash='#host='+$('host').value+'&view='+view+'&id='+id+'&format='+format;
+  if(location.hash!==hash)history.replaceState(null,'',hash);
+  $('link').href=hash;$('link').textContent=id;
+  $('case').textContent=control?'Unselected request':data.titles[Number(col.split('-')[1])-1];
+  $('prompt').textContent=control?q:format==='old'?old:data.records[block]+'\n'+(format==='simple'?simple:q);
+  $('key').textContent='Expected “'+key+'”';
+  const study=format==='old'?host.old:host.new;
+  $('replies').tBodies[0].replaceChildren();
+  for(const k of Object.keys(labels)){
+    const runs=study.runs[k];
+    if(!runs)continue;
+    const r=study.answers[runs[col][i]];
+    row('replies',[labels[k],JSON.stringify(r.text),grade(r,key),r.ids.join(' ')]);
+  }
+  $('versions').hidden=control;
+  if(!control&&$('versions').open)family(id,format);
+  $('note').textContent=(format==='old'||control?'':'Only Simple uses the alternative question. ')+'Each reply starts a fresh chat. System message “'+data.system+'”';
+}
+$('versions').ontoggle=()=>{
+  if($('versions').open&&!$('versions').hidden)family(current,$('format').value);
+};
+function readHash(){
+  const p=new URLSearchParams(location.hash.slice(1));
+  start(p.get('host'),p.get('view'),p.get('id'),p.get('format'));
+}
+function add(text,edit=false){
+  const container=document.createElement('div'),label=document.createElement('label');
+  const box=document.createElement('input'),area=document.createElement('textarea'),remove=document.createElement('button');
+  box.type='checkbox';box.checked=edit;
+  area.value=text;area.setAttribute('aria-label','Prompt text');
+  label.append(box,' Apply edit ');
+  remove.textContent='Remove';remove.onclick=()=>container.remove();
+  container.append(label,remove,area);
+  $('requests').append(container);
+  return area;
+}
+data.example.forEach(r=>add(r.prompt,r.edit));
+$('add').onclick=()=>add($('prompt').textContent).focus();
+$('save').onclick=()=>{
+  const rows=Array.from($('requests').children,(el,i)=>({id:String(i+1),prompt:el.querySelector('textarea').value,edit:el.querySelector('input').checked}));
+  if(!rows.length||rows.some(r=>!r.prompt.trim())){$('status').textContent='Enter a prompt in each row.';return}
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([rows.map(r=>JSON.stringify(r)+'\n').join('')],{type:'application/x-ndjson'}));
+  link.download='requests.jsonl';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  $('status').textContent='Saved '+rows.length+' requests.';
+};
+for(const [k,v] of Object.entries(data.hosts))$('host').add(new Option(v.label,k));
+$('host').onchange=()=>start($('host').value,$('view').value,current,$('format').value);
+$('view').onchange=()=>choose(views[$('view').value][0]);
+$('format').onchange=()=>choose(current,$('format').value);
+for(const [id,n] of [['back',-1],['next',1]])$(id).onclick=()=>{
+  const ids=views[$('view').value];
+  choose(ids[(ids.indexOf(current)+n+ids.length)%ids.length],$('format').value);
+};
+window.onhashchange=readHash;readHash();
+$('viewer').hidden=false;
+</script></html>

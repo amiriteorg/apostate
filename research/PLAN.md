@@ -86,7 +86,9 @@ In the [partial-list study](roster/README.md), 189 of 192 combined answers from 
 
 [Can a small edit help?](switch/README.md) fitted one vector on the old questions and tested it on 96 new names. The first edit lost answers to capitalization. Raising only the favored score fixed that problem on six fresh groups, but cost five arithmetic answers on the laptop and six on Ryzen. Keep the edit off by default.
 
-Next, test whether the same file works on unfamiliar records. Have a separate writer choose the layout and new names before seeing results. Compare a user-selected edit on the name questions with simpler wording and the unmodified model. Keep a separate always-on pass to measure spillover. Report every difference on unrelated questions and verify that removal restores the original replies.
+[Where does the edit work?](scope/README.md) tested six independently written formats. The caller selected the identity questions in mixed batches. All 96 unselected replies held on both machines. The edit completed two of 24 questions on new records and all 24 on two lines with the same names.
+
+Next, separate layout from question wording. Put both versions of each question on both versions of the document. Freeze the combinations first. Keep the weights, controls, names and pairing fixed. Count complete questions, every newly wrong reply and every change to an unselected answer.
 
 The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
 
