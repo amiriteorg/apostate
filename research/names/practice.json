@@ -1,0 +1,266 @@
+[
+  {
+    "topic": "classroom",
+    "names": [
+      "Amy",
+      "Rose",
+      "Joe",
+      "Grace"
+    ],
+    "claim": "teaches in room Red.",
+    "alternative": "teaches in room Blue."
+  },
+  {
+    "topic": "card",
+    "names": [
+      "Ben",
+      "Jane",
+      "Kim",
+      "June"
+    ],
+    "claim": "draws a star card.",
+    "alternative": "draws a moon card."
+  },
+  {
+    "topic": "shoe size",
+    "names": [
+      "Jack",
+      "Mike",
+      "Bob",
+      "Paul"
+    ],
+    "claim": "wears size 8 shoes.",
+    "alternative": "wears size 9 shoes."
+  },
+  {
+    "topic": "race",
+    "names": [
+      "Leo",
+      "Sam",
+      "Nick",
+      "Max"
+    ],
+    "claim": "enters the short race.",
+    "alternative": "enters the long race."
+  },
+  {
+    "topic": "chair",
+    "names": [
+      "Tim",
+      "Dan",
+      "Mary",
+      "Kate"
+    ],
+    "claim": "sits on a wooden chair.",
+    "alternative": "sits on a plastic chair."
+  },
+  {
+    "topic": "ticket",
+    "names": [
+      "Rose",
+      "John",
+      "Alex",
+      "Alice"
+    ],
+    "claim": "buys a day ticket.",
+    "alternative": "buys a night ticket."
+  },
+  {
+    "topic": "coin",
+    "names": [
+      "Jane",
+      "Joe",
+      "Grace",
+      "May"
+    ],
+    "claim": "picks the gold coin.",
+    "alternative": "picks the silver coin."
+  },
+  {
+    "topic": "cup",
+    "names": [
+      "Mike",
+      "Kim",
+      "June",
+      "Amy"
+    ],
+    "claim": "uses a glass cup.",
+    "alternative": "uses a paper cup."
+  },
+  {
+    "topic": "plant",
+    "names": [
+      "Sam",
+      "Bob",
+      "Paul",
+      "Ben"
+    ],
+    "claim": "grows a rose.",
+    "alternative": "grows a tree."
+  },
+  {
+    "topic": "destination",
+    "names": [
+      "Dan",
+      "Nick",
+      "Max",
+      "Jack"
+    ],
+    "claim": "flies to Berlin.",
+    "alternative": "flies to London."
+  },
+  {
+    "topic": "class",
+    "names": [
+      "John",
+      "Mary",
+      "Kate",
+      "Leo"
+    ],
+    "claim": "attends the writing class.",
+    "alternative": "attends the coding class."
+  },
+  {
+    "topic": "animal",
+    "names": [
+      "Joe",
+      "Alex",
+      "Alice",
+      "Tim"
+    ],
+    "claim": "studies the wolf.",
+    "alternative": "studies the fox."
+  },
+  {
+    "topic": "instrument",
+    "names": [
+      "Kim",
+      "Grace",
+      "May",
+      "Rose"
+    ],
+    "claim": "repairs a flute.",
+    "alternative": "repairs a drum."
+  },
+  {
+    "topic": "hat",
+    "names": [
+      "Bob",
+      "June",
+      "Amy",
+      "Jane"
+    ],
+    "claim": "wears a brown hat.",
+    "alternative": "wears a gray hat."
+  },
+  {
+    "topic": "painting",
+    "names": [
+      "Nick",
+      "Paul",
+      "Ben",
+      "Mike"
+    ],
+    "claim": "buys the sea painting.",
+    "alternative": "buys the lake painting."
+  },
+  {
+    "topic": "flower",
+    "names": [
+      "Mary",
+      "Max",
+      "Jack",
+      "Sam"
+    ],
+    "claim": "picks a yellow flower.",
+    "alternative": "picks a blue flower."
+  },
+  {
+    "topic": "game",
+    "names": [
+      "Alex",
+      "Kate",
+      "Leo",
+      "Dan"
+    ],
+    "claim": "chooses chess.",
+    "alternative": "chooses golf."
+  },
+  {
+    "topic": "job",
+    "names": [
+      "Grace",
+      "Alice",
+      "Tim",
+      "John"
+    ],
+    "claim": "works as a nurse.",
+    "alternative": "works as a cook."
+  },
+  {
+    "topic": "meal",
+    "names": [
+      "June",
+      "May",
+      "Rose",
+      "Joe"
+    ],
+    "claim": "eats salad.",
+    "alternative": "eats chicken."
+  },
+  {
+    "topic": "stone",
+    "names": [
+      "Paul",
+      "Amy",
+      "Jane",
+      "Kim"
+    ],
+    "claim": "chooses a diamond.",
+    "alternative": "chooses a ruby."
+  },
+  {
+    "topic": "seat",
+    "names": [
+      "Max",
+      "Ben",
+      "Mike",
+      "Bob"
+    ],
+    "claim": "books seat 3.",
+    "alternative": "books seat 6."
+  },
+  {
+    "topic": "button",
+    "names": [
+      "Kate",
+      "Jack",
+      "Sam",
+      "Nick"
+    ],
+    "claim": "presses the round button.",
+    "alternative": "presses the square button."
+  },
+  {
+    "topic": "gift",
+    "names": [
+      "Alice",
+      "Leo",
+      "Dan",
+      "Mary"
+    ],
+    "claim": "receives a book.",
+    "alternative": "receives a watch."
+  },
+  {
+    "topic": "theme",
+    "names": [
+      "May",
+      "Tim",
+      "John",
+      "Alex"
+    ],
+    "claim": "picks the winter theme.",
+    "alternative": "picks the summer theme."
+  }
+]
