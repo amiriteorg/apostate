@@ -51,6 +51,24 @@ class TestOr(unittest.TestCase):
 
         self.assertIsNone(ask_or.ask([row], cutoff)["results"][0]["answer"])
 
+    def test_answer_only(self):
+        rows = list(ask_or.records())[:4]
+        data = ask_or.answer_only(
+            rows, fake(["YES", "NO", "YES", "NO", "NO", "YES.", "YES"])
+        )
+        hits = data["results"]
+        self.assertEqual(len(data["calls"]), 7)
+        self.assertEqual(
+            hits[0], {"left": "YES", "right": None, "skipped": True, "answer": "YES"}
+        )
+        self.assertEqual([x["answer"] for x in hits], ["YES", "YES", "NO", None])
+        self.assertEqual([x["skipped"] for x in hits], [True, False, False, False])
+        truncated = ask_or.answer_only(
+            rows[:1], lambda p: ([1], {"text": "YES", "limited": True})
+        )
+        self.assertIsNone(truncated["results"][0]["answer"])
+        self.assertFalse(truncated["results"][0]["skipped"])
+
     def test_records(self):
         base = {
             "record": "There is a tree.",

@@ -89,6 +89,27 @@ def ask(rows, predict, *, one_call=False):
     return {"calls": calls, "results": results}
 
 
+def answer_only(rows, predict):
+    """Short-circuit inclusive OR. A skipped second judgment remains unknown."""
+    calls = []
+    results = []
+    for row in rows:
+        queries = prompts(row)
+        first = call("left", queries["left"], predict)
+        calls.append(first)
+        a = word(first["reply"])
+        if a == "YES":
+            results.append({"left": a, "right": None, "skipped": True, "answer": "YES"})
+            continue
+        second = call("right", queries["right"], predict)
+        calls.append(second)
+        b = word(second["reply"])
+        results.append(
+            {"left": a, "right": b, "skipped": False, "answer": combine(a, b)}
+        )
+    return {"calls": calls, "results": results}
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("model", type=Path)
@@ -97,16 +118,24 @@ def main(argv=None):
         "--records", type=Path, help="Local JSON Lines with record, left, right"
     )
     source.add_argument(
-        "--test", action="store_true", help="Run both parts of all 96 published facts"
+        "--test", action="store_true", help="Run the previous 96 numeric examples"
     )
-    p.add_argument(
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--answer-only",
+        action="store_true",
+        help="Stop after a valid first YES. The second judgment is then skipped.",
+    )
+    mode.add_argument(
         "--one-call",
         action="store_true",
         help="Ask for two YES or NO judgments in a single reply. Default uses two fresh chats.",
     )
     a = ask_split.arguments(p, argv)
     rows = ask_split.load_records(a, records, prompts)
-    if a.one_call:
+    if a.answer_only:
+        data = ask_split.run_local(a, rows, "apostate-ask-or-short/1", answer_only)
+    elif a.one_call:
         data = ask_split.run_local(
             a,
             rows,
@@ -121,7 +150,7 @@ def main(argv=None):
                 i,
                 row["left"] or "invalid",
                 "OR",
-                row["right"] or "invalid",
+                "skipped" if row.get("skipped") else row["right"] or "invalid",
                 "=",
                 row["answer"] or "invalid",
             )
