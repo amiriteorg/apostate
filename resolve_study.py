@@ -11,6 +11,7 @@ import entry_study
 import opinion_study as runner
 import owners
 import resolve
+import reversal
 import roster_brief
 import rows as row_study
 import rules
@@ -187,6 +188,7 @@ if __name__ == "__main__":
         "brief-rows": brief_rows,
         "absence": absence,
         "owners": owners,
+        "reversal": reversal,
         "visible": visible,
     }
     p.add_argument("--study", choices=studies, default="resolve")
