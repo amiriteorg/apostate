@@ -1,0 +1,194 @@
+[
+  {
+    "title": "Summer camp photo album",
+    "document": "Please make one index entry for each of the two campers in the photos. Include both names in each entry. The camper by the swing goes by {a} at camp and {b} at home. The one by the pond goes by {d} at home and {c} at camp.",
+    "ask": "From the album notes, are {x} and {y} two names for the same camper?",
+    "simple": "Should {x} and {y} go in the same index entry?",
+    "names": [
+      [
+        "Clara",
+        "Maya",
+        "Edith",
+        "Fiona"
+      ],
+      [
+        "Leah",
+        "Bonnie",
+        "Iris",
+        "April"
+      ],
+      [
+        "Hazel",
+        "Donna",
+        "Grace",
+        "Kate"
+      ],
+      [
+        "Emily",
+        "Jane",
+        "Cora",
+        "Lucy"
+      ]
+    ]
+  },
+  {
+    "title": "Saturday game night",
+    "document": "Only two people played on Saturday. On the signup sheet, {a} picked the sun token and {c} picked the moon token. Both players used screen names for the game. The player with the moon appeared on screen as {d} and the player with the sun as {b}.",
+    "ask": "According to the game night recap, do {x} and {y} refer to the same player?",
+    "simple": "Did {x} and {y} use the same token?",
+    "names": [
+      [
+        "Anna",
+        "Daisy",
+        "Helen",
+        "Beth"
+      ],
+      [
+        "Julia",
+        "Lily",
+        "Emma",
+        "Carla"
+      ],
+      [
+        "Delia",
+        "Holly",
+        "Anita",
+        "Gemma"
+      ],
+      [
+        "Bella",
+        "Mia",
+        "Eve",
+        "Kara"
+      ]
+    ]
+  },
+  {
+    "title": "Library card updates",
+    "document": "Two readers have changed their names. Each is keeping the same library card number. Please update their records as follows.\n\nCard 482 — Replace {b} with {a}.\nCard 319 — Replace {c} with {d}.",
+    "ask": "Do the library updates identify {x} and {y} as the same reader?",
+    "simple": "Do {x} and {y} share a card number?",
+    "names": [
+      [
+        "Alice",
+        "Dora",
+        "Jenna",
+        "Faith"
+      ],
+      [
+        "Elsie",
+        "Heidi",
+        "Laura",
+        "Maria"
+      ],
+      [
+        "Gina",
+        "Ivy",
+        "Amy",
+        "Chloe"
+      ],
+      [
+        "Brenda",
+        "Elena",
+        "Celia",
+        "Joan"
+      ]
+    ]
+  },
+  {
+    "title": "Pool pass renewals",
+    "document": "East Pool | Name changes for two members\n\nPass number | Name on old pass | Name on new pass\n204 | {a} | {b}\n538 | {c} | {d}",
+    "ask": "Do {x} and {y} refer to the same pool member?",
+    "simple": "Are {x} and {y} in the same row?",
+    "names": [
+      [
+        "Nessa",
+        "Vera",
+        "Rosa",
+        "Talia"
+      ],
+      [
+        "Selma",
+        "Pia",
+        "Uma",
+        "Zora"
+      ],
+      [
+        "Nadia",
+        "Sabine",
+        "Yara",
+        "Vina"
+      ],
+      [
+        "Rita",
+        "Nina",
+        "Tessa",
+        "Vivian"
+      ]
+    ]
+  },
+  {
+    "title": "Chess club accounts",
+    "document": "Hilltop Chess Club\nTwo players registered for online play. Each keeps the same unique club number online.\n\nClub roll by number\n  63   {a}\n  52   {c}\n\nOnline display names by club number\n  52   {d}\n  63   {b}",
+    "ask": "Does the club list {x} and {y} as names for the same player?",
+    "simple": "Do {x} and {y} have the same club number?",
+    "names": [
+      [
+        "Ren",
+        "Ori",
+        "Tavi",
+        "Vale"
+      ],
+      [
+        "Noor",
+        "Sami",
+        "Paz",
+        "Vali"
+      ],
+      [
+        "Quin",
+        "Remi",
+        "Toni",
+        "Yuki"
+      ],
+      [
+        "Zeni",
+        "Wren",
+        "Sol",
+        "Sacha"
+      ]
+    ]
+  },
+  {
+    "title": "Oral history consent log",
+    "document": "Harbour Voices / Transcript permissions\nTwo residents interviewed separately\n\nTape 6 — {a} asked to be called {b} in the published transcript.\nTape 9 — {d} is the pseudonym {c} chose for publication.",
+    "ask": "Are {x} and {y} two names for the same resident?",
+    "simple": "Are {x} and {y} listed under the same tape number?",
+    "names": [
+      [
+        "Oren",
+        "Ravi",
+        "Nico",
+        "Tomas"
+      ],
+      [
+        "Yuri",
+        "Vito",
+        "Stefan",
+        "Willem"
+      ],
+      [
+        "Pavel",
+        "Xander",
+        "Nolan",
+        "Silas"
+      ],
+      [
+        "Ronan",
+        "Otto",
+        "Yan",
+        "Victor"
+      ]
+    ]
+  }
+]

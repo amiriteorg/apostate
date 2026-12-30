@@ -47,7 +47,14 @@ def groups():
 
 
 @contextmanager
-def install(head, ids, change):
+def install(head, ids, change, *, selected=None):
+    """Apply the edit once to each selected row. The original study selects all rows."""
+    if selected is not None:
+        if not isinstance(selected, (list, tuple)) or not all(
+            type(v) is bool for v in selected
+        ):
+            raise ValueError("Choose true or false for each request.")
+        selected = tuple(selected)
     w, b = change
     active = True
 
@@ -57,6 +64,13 @@ def install(head, ids, change):
             return
         active = False
         amount = args[0][:, -1, :].float() @ w + b
+        if selected is not None:
+            import torch
+
+            if len(selected) != len(amount):
+                raise ValueError("Expected one selection per row.")
+            mask = torch.tensor(selected, dtype=torch.bool, device=amount.device)
+            amount = amount.masked_fill(~mask, 0)
         out = output.clone()
         for token, movement in zip(ids, (amount, -amount), strict=True):
             out[:, -1, token] = (
