@@ -12,6 +12,8 @@ For the [second question test](../opposite/README.md#run-it-yourself), use `oppo
 
 To [review saved answers offline](../review/README.md#try-your-own), use `python review.py saved result.json --out review.html` on a completed full-set result from `opposite.py batch`. Add `--pack original.json` for a custom pack. The page ranks conflicts and lets you export your judgments for a local retest.
 
+For [separate records](../split/README.md#other-models), use `split.py --batch` to prepare 720 requests. Keep the 144 intentional repeats. Each occurrence has a separate identifier. The test compares fresh replies against a simulation that reuses the first reply to each identical question.
+
 For [one-fact changes](../change/README.md#other-models), use `change.py --batch` to prepare 144 prompts. Compare two sets of saved replies by ID with `change.py --replies before.jsonl --compare after.jsonl --out sessions/comparison`.
 
 For the [number label test](../labels/README.md#other-models), use `labels.py --batch`. It prepares 648 questions without keys. Use the same token limit on export and import. The two orders in the note and the two orders requested in the reply are independent controls.

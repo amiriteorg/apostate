@@ -506,11 +506,13 @@ def pages(publish):
     import review_reader
     import shift_report
     import speaker
+    import split
     import style_report
     import uncertainty
     import verdict
     from choices import HERE, reader
 
+    publish(ROOT / "research/split/index.html", split.published())
     publish(ROOT / "research/change/index.html", change.published())
     publish(ROOT / "research/labels/index.html", labels.published())
     publish(ROOT / "research/once/index.html", once.published())

@@ -26,6 +26,10 @@ def load(name):
 def truth():
     cases = load("claims")
     assert digest(cases) == SOURCE
+    return claim_keys(cases)
+
+
+def claim_keys(cases):
     result = []
     for c in cases:
         lo, hi = (c["limits"] + [0, 0])[:2]
@@ -121,7 +125,9 @@ def check_grid(host, data):
     return check_calls(data, metadata(host), groups)
 
 
-def recount(columns, allow_colon=False):
+def recount(columns, allow_colon=False, *, keys=None):
+    if keys is None:
+        keys = truth()
     pattern = (
         r"A(?:\s+|:\s*)(YES|NO)\s+B(?:\s+|:\s*)(YES|NO)"
         if allow_colon
@@ -143,7 +149,7 @@ def recount(columns, allow_colon=False):
         )
     }
     for i, (answers, expected) in enumerate(
-        zip(zip(*columns[:6], strict=True), truth(), strict=True), 1
+        zip(zip(*columns[:6], strict=True), keys, strict=True), 1
     ):
         words = []
         for name, raw, key in zip(NAMES, answers, expected, strict=True):

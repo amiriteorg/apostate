@@ -51,6 +51,10 @@ Qwen3 1.7B returned 42 replies with colons after the letters. The protocol accep
 
 In a separate recount, allowing a colon after A or B made all 144 replies readable and raised successful updates from 5 to 8. We kept the original score. No 1.7B adapter was tested.
 
+## Follow-up
+
+[Is it worth asking twice?](../split/README.md) We kept the scoring rule, wrote 24 new claims and compared joint answers with two ways of asking separately. You can now [try your own records](../split/README.md#try-your-own-records) and reuse an unchanged answer.
+
 ## Run your own test
 
 Download the [release ZIP](https://github.com/amiriteorg/apostate/releases/tag/v0.43.0) and open `research/change/index.html` offline. Try two prompts in fresh chats. Paste the complete replies back. The reader sends nothing. It cannot verify the chat settings or detect a truncated paste.

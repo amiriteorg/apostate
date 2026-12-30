@@ -38,6 +38,119 @@ import verdict_study
 from audit import audit
 
 
+def check_split(p, width):
+    """Check all three prompt formats, loss filters, token charges and no-key downloads."""
+    import ask_split
+    import split_report as report
+
+    study = report.study
+    uri = (study.HERE / "index.html").resolve().as_uri()
+    p.goto(uri + "#n=10&e=1&host=cpu&blind=1")
+    p.wait_for_selector("#quiz")
+    assert p.is_hidden("#results") and p.is_hidden("#export")
+    assert "5 passengers" in p.inner_text(
+        "#records"
+    ) and "8 passengers" in p.inner_text("#records")
+    p.click('#quiz button[value="YES YES"]')
+    assert p.inner_text("#why").startswith("Correct.")
+    p.uncheck("#blind")
+    assert "answer for B changed" in p.inner_text("#verdict")
+    p.click("#manual summary")
+    prompts = p.locator("#practice textarea[readonly]")
+    c = study.examples()[9]
+    assert prompts.evaluate_all("nodes=>nodes.map(el=>el.value)") == [
+        study.question(c, "solo-" + k, a) for a in ("start", "a") for k in "AB"
+    ]
+    fields = p.locator("#practice textarea:not([readonly])")
+    for f, v in zip(fields.all(), ("NO", "YES", "YES", "YES"), strict=True):
+        f.fill(v)
+    assert "correct before and after" in p.inner_text("#grade")
+    fields.nth(1).fill("NO")
+    assert "answer for B changed" in p.inner_text("#grade")
+    fields.nth(0).fill("NO.")
+    assert "invalid" in p.inner_text("#grade")
+    p.select_option("#trial", "joint")
+    assert fields.count() == 2 and not fields.nth(0).input_value()
+    fields.nth(0).fill("A NO\nB YES")
+    fields.nth(1).fill("A YES B YES")
+    assert "correct before and after" in p.inner_text("#grade")
+    assert "YES" not in p.url and "NO" not in p.url
+    p.click("#manual summary")
+    for button, expected in [
+        ("example", list(ask_split.records())[54:56]),
+        (
+            "save",
+            [{k: x[k] for k in ("id", "prompt", "system")} for x in report.examples()],
+        ),
+    ]:
+        with p.expect_download() as save:
+            p.click("#" + button)
+        assert [
+            json.loads(line) for line in save.value.path().read_bytes().splitlines()
+        ] == expected
+    p.select_option("#filter", label="Separate lost an update")
+    p.click("#jump")
+    assert p.input_value("#n") == "9" and p.input_value("#e") == "4"
+    assert not fields.nth(0).input_value()
+    p.select_option("#filter", label="Separate lost a control")
+    p.click("#jump")
+    assert p.input_value("#n") == "3" and p.input_value("#e") == "5"
+    assert "stay the same" in p.inner_text("#why")
+    p.click("#cost summary")
+    p.click("#order summary")
+    assert "8 plants" in p.inner_text("#datum")
+    assert "11 of 24" in p.inner_text("#changed")
+    assert p.locator("#swaps td").all_inner_texts() == ["NO", "YES"]
+    p.select_option("#which", index=0)
+    assert p.locator("#swaps td").all_inner_texts() == ["YES", "NO"]
+    assert p.locator("#range td").all_inner_texts() == [
+        "6/6",
+        "0/6",
+        "12/12",
+        "12/12",
+        "1/6",
+        "6/6",
+    ]
+    p.click("#alone summary")
+    p.click("#exact summary")
+    for host, scores in report.report()["hosts"].items():
+        p.select_option("#host", host)
+        assert p.is_visible("#alone") == (host != "small")
+        expected = [
+            str(len(scores[m][k])) + "/" + str(n)
+            for m in report.METHODS
+            for k, n in (("update", 96), ("control", 48), ("complete", 24))
+        ]
+        assert p.locator("#totals td").all_inner_texts() == expected
+        for i, m in enumerate(report.METHODS):
+            budget = scores["costs"][m]
+            actual = p.locator("#costs tr").nth(i).locator("td").all_inner_texts()
+            assert actual[:3] == [str(budget[k]) for k in ("calls", "input", "output")]
+            assert (
+                abs(
+                    float(actual[3])
+                    - 1000
+                    * len(scores[m]["update"])
+                    / (budget["input"] + budget["output"])
+                )
+                < 0.006
+            )
+        p.select_option("#mode", "focus")
+        assert p.locator("#raw pre").count() == 4
+        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.goto(uri + "#n=9&e=4&host=gpu&alone")
+    p.reload()
+    p.wait_for_selector("#solo")
+    assert "platforms" in p.inner_text("#claim") and "144 calls" in p.inner_text(
+        "#serial"
+    )
+    print(
+        width,
+        "separate records, exact repeats, serial cache and 720 public prompts passed",
+        flush=True,
+    )
+
+
 def check_change(p, width):
     """Check all paired scores, raw prompts, individual calls and exports offline."""
     import change_report as report
@@ -1555,6 +1668,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_split(p, width)
         check_change(p, width)
         check_labels(p, width)
         check_once(p, width)

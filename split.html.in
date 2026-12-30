@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Is it worth asking twice? · Apostate Research</title>
+<style>
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.16;letter-spacing:-.03em}h2{font-size:1.15em;margin-top:1.6em}
+button,select{max-width:100%;font:inherit;padding:.27em;margin:.2em 0}button,summary{cursor:pointer}label{display:inline-block;max-width:100%}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left;table-layout:fixed}
+td,th{padding:.35em .2em;border-bottom:1px solid #ddd;vertical-align:top}
+#facts th:first-child{width:1.55em}#answers th:first-child,#solo th:first-child{width:25%}#counts,#budget{font-size:.92em}#counts td,#budget td,#counts thead th,#budget thead th{text-align:right}
+#counts th:first-child,#budget th:first-child{width:23%;text-align:left}
+p,details{margin:.8em 0}pre{white-space:pre-wrap}small{color:#4b505b}
+textarea{width:100%;box-sizing:border-box;font:inherit}#practice label{display:block}
+@media(max-width:34em){table{font-size:.87rem}#counts,#budget{font-size:.78rem}h1{font-size:1.65rem}#answers,#solo{font-size:.8rem}}
+</style>
+<nav hidden id="nav"><a href="../index.html">Research</a> · <a href="../change/index.html">Previous test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/split">Evidence</a></nav>
+<h1>Is it worth asking twice?</h1>
+<p>Change a number in one record. Can the model update the right answer and leave the other alone?</p>
+<noscript>Enable JavaScript to compare the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label>Claim <select id="n"></select></label>
+<label>Change <select id="e"></select></label>
+<button id="next">Next</button>
+<label><input id="blind" type="checkbox"> Answer first</label>
+<p><strong id="claim"></strong></p>
+<table id="facts">
+<thead><tr><th></th><th>Before</th><th>After</th></tr></thead>
+<tbody id="records"></tbody>
+</table>
+<div id="quiz" hidden>
+<p>Which records satisfy the claim after the change?</p>
+<button value="YES NO">A only</button> <button value="NO YES">B only</button>
+<button value="YES YES">Both</button> <button value="NO NO">Neither</button>
+</div>
+<section id="results">
+<p id="why" role="status"></p>
+<label id="selectHost">Run <select id="host"></select></label>
+<table>
+<thead><tr><th>Answers</th><th>Before</th><th>After</th></tr></thead>
+<tbody id="answers"></tbody>
+</table>
+<p id="verdict"></p>
+<p><b>Together</b> asks for both answers at once. <b>Focus</b> asks twice and shows both records each time. <b>Separate</b> shows only the record being judged.</p>
+<div id="search">
+<label>Find <select id="filter"></select></label>
+<button id="jump">Next match</button> <small id="count"></small>
+</div>
+<details id="order" hidden><summary>What if the two conditions trade places?</summary>
+<p>We saw errors on claims with “or” and retested all 24 distinct questions of that kind, one at a time. This follow-up uses the same facts in each order.</p>
+<label>Record <select id="which"></select></label>
+<p id="datum"></p>
+<table><thead><tr><th style="width:72%">Claim</th><th>Answer</th></tr></thead><tbody id="swaps"></tbody></table>
+<p id="changed"></p>
+<table><thead><tr><th>Correct</th><th>Lower first</th><th>Upper first</th></tr></thead><tbody id="range"></tbody></table>
+<p>Below and above the range, the right answer is YES. Inside the range, including the endpoints, it is NO.</p>
+</details>
+<details id="exact"><summary>Read the prompts and replies</summary>
+<label>Method <select id="mode"></select></label>
+<p>System message <code id="system"></code></p>
+<div id="raw"></div></details>
+<details id="manual"><summary>Try this in any chat</summary>
+<p>Start a new chat for each prompt, including repeats. If you can set a system message, use “You are a helpful assistant.” Paste complete replies below. Nothing is sent. Switching examples or methods clears your replies.</p>
+<label>Method <select id="trial"></select></label>
+<div id="practice"></div>
+<p id="grade" role="status"></p><button id="clear">Clear replies</button>
+</details>
+<h2 id="heading"></h2>
+<p>Count an update only when both answers are right before and after. On controls the number changes but both correct answers stay the same.</p>
+<table id="counts">
+<thead><tr><th>Method</th><th>Updates</th><th>Controls</th><th>All six right</th></tr></thead>
+<tbody id="totals"></tbody>
+</table>
+<p id="trade"></p><p id="decision"></p>
+<p id="warning" role="alert" hidden></p>
+<details id="cost"><summary>Calls, tokens and reuse</summary>
+<p>Reuse keeps the first Separate reply to each exact question within a claim, including mistakes. It simulates asking about six versions of the same records.</p>
+<table id="budget"><thead><tr id="columns"></tr></thead><tbody id="costs"></tbody></table>
+<p id="basis"></p>
+<p id="cache"></p>
+</details>
+<details id="alone" hidden><summary>What happened one call at a time?</summary>
+<p>After the batch test, we ran the joint questions and a real cache on the same 24 claims, one request at a time. These checks are separate from the decision above.</p>
+<table><thead><tr><th>Answers</th><th>Before</th><th>After</th></tr></thead><tbody id="solo"></tbody></table>
+<p id="serial"></p></details>
+<details id="method"><summary>Errors, repeats and scoring rules</summary>
+<div id="metrics"></div>
+<p id="checks"></p>
+<p>Together requires A, YES or NO, B, YES or NO in order. Separate and Focus require one YES or NO each. Only whitespace may separate words. Invalid or cut-off answers receive no credit.</p>
+<p>Each claim has four updates and two controls built from six pairs of answers. Comparisons share answers. The test counts claims with all six right.</p>
+<p id="gate"></p>
+</details>
+</section>
+<section id="export" hidden>
+<h2>Run it yourself</h2>
+<button id="save">Save 720 prompts without answers</button>
+<p>Test your own records with a local model. Reuse an identical question when one fact changes.</p>
+<button id="example">Save these two records before and after</button>
+<pre>python ask_split.py MODEL --records records.jsonl --out answers.json</pre>
+<p>Or compare all three methods on the full test.</p>
+<pre>python split.py MODEL --dtype bfloat16 --out sessions/split</pre>
+</section>
+</main>
+<script>
+'use strict';
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const text=(id,v)=>{$(id).textContent=v};
+const hosts=Object.keys(data.runs),size=data.cases.length,pub=data.passed!==null;
+const names={gpu:'Qwen3 4B · RTX laptop',cpu:'Qwen3 4B · Ryzen',small:'Qwen3 1.7B · Ryzen',local:'Local',imported:'Saved replies'};
+const methods={joint:'Together',focus:'Focus',solo:'Separate',reuse:'Reuse'};
+const live={joint:methods.joint,focus:methods.focus,solo:methods.solo};
+const params=new URLSearchParams(location.hash.slice(1));
+const same=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1];
+const show=w=>w?'A\u00a0'+w[0]+' · B\u00a0'+w[1]:'Invalid';
+function promptFor(c,index){
+  const v=Math.floor(index/6),[a,b]=c.notes[index%6];
+  return [v!==4?'A: '+a:'',v!==3?'B: '+b:'','Claim: '+c.claim,data.instructions[v]].filter(Boolean).join('\n');
+}
+function options(id,values,selected){
+  $(id).replaceChildren();
+  for(const [key,value] of Object.entries(values))$(id).add(new Option(value,key));
+  if(Object.hasOwn(values,selected))$(id).value=selected;
+}
+function row(id,values){
+  const tr=$(id).insertRow();
+  for(const [i,v] of values.entries()){
+    const cell=document.createElement(i?'td':'th');
+    cell.textContent=v;
+    if(!i)cell.scope='row';
+    tr.append(cell);
+  }
+  return tr;
+}
+function add(parent,tag,value){
+  const el=document.createElement(tag);el.textContent=value;$(parent).append(el);return el;
+}
+function parse(raw){
+  if(raw.length===1){
+    const t=raw[0].trim().split(/\s+/);
+    if(t.length!==4||t[0]!=='A'||t[2]!=='B')return null;
+    raw=[t[1],t[3]];
+  }
+  const pair=raw.map(x=>x.trim());
+  return pair.every(x=>x==='YES'||x==='NO')?pair:null;
+}
+function judgment(labels){
+  return labels.every(Boolean)?(labels.length===1?labels[0]:labels):null;
+}
+function reason([a,b]){
+  if(!a||!b)return 'At least one reply is invalid.';
+  const i=1-pos;
+  if(same(a,c.keys[u])&&same(b,c.keys[v]))return 'Both records are correct before and after.';
+  if(a[i]!==b[i])return 'The answer for '+('AB'[i])+' changed even though its record stayed the same.';
+  const before=!same(a,c.keys[u]);
+  const wrong=(before?a[0]!==c.keys[u][0]:b[0]!==c.keys[v][0])?'A':'B';
+  return 'The answer for '+wrong+' is wrong '+(before?'before':'after')+' the change.';
+}
+let current='',choice='',matches=[],c,u,v,pos,run,n;
+function practice(){
+  const m=$('trial').value,inputs=[];
+  $('practice').replaceChildren();
+  function grade(){
+    const answers=inputs.map(fields=>fields.map(f=>f.value));
+    text('grade',answers.flat().every(s=>s.trim())?reason(answers.map(parse)):'Paste each reply to check the change.');
+  }
+  for(const j of [u,v]){
+    const fields=[];
+    for(const k of data.routes[m][j]){
+      const label=(j===u?'Before':'After')+(m==='joint'?'':' · '+data.names[k].split('-')[1]);
+      add('practice','strong',label);
+      const box=add('practice','textarea','');box.rows=5;box.readOnly=true;box.value=promptFor(c,k);
+      box.setAttribute('aria-label',label+' prompt');
+      add('practice','button','Select prompt').onclick=()=>box.select();
+      const f=document.createElement('textarea');
+      f.rows=1;f.autocomplete='off';f.spellcheck=false;f.oninput=grade;
+      add('practice','label',label+' reply').append(f);fields.push(f);
+    }
+    inputs.push(fields);
+  }
+  $('clear').onclick=()=>{inputs.flat().forEach(f=>{f.value=''});grade()};grade();
+}
+function raw(){
+  const m=$('mode').value;
+  $('raw').replaceChildren();
+  for(const j of [u,v]){
+    add('raw','h3',j===u?'Before':'After');
+    for(const k of data.routes[m][j]){
+      const [x,status]=run.replies[run.refs[n-1][k]];
+      add('raw','pre',promptFor(c,k));
+      add('raw','p',JSON.stringify(x)+(status?' ('+status+')':''));
+    }
+  }
+}
+function compareOrder(){
+  const [num,k,value,key,a,b]=run.order.items[Number($('which').value)];
+  const example=data.cases[num-1],sides=example.claim.slice(0,-1).split(' has ');
+  const reversed=sides[0]+' has '+sides[1].split(' or ').reverse().join(' or ')+'.';
+  const position=k==='A'?0:1,index=example.digits.findIndex(pair=>pair[position]===value);
+  text('datum',k+' · '+example.notes[index][position]+' Correct answer in both orders — '+key+'.');
+  $('swaps').replaceChildren();row('swaps',[example.claim,a||'Invalid']);row('swaps',[reversed,b||'Invalid']);
+  text('changed',run.order.items.filter(r=>r[4]!==r[5]).length+' of 24 answers changed when we reversed the conditions.');
+  $('range').replaceChildren();
+  for(const [id,title] of [['below','Below'],['within','Within'],['above','Above']]){
+    const [x,y,t]=run.order.totals[id];row('range',[title,x+'/'+t,y+'/'+t]);
+  }
+}
+function render(){
+  n=Number($('n').value);
+  const e=Number($('e').value),id=n+'-'+e,host=$('host').value;
+  c=data.cases[n-1];run=data.runs[host];[u,v,pos]=data.edges[e-1];
+  const s=run.scores,blind=$('blind').checked,lock=blind&&!choice;
+  const url=new URLSearchParams({n,e,host});
+  if(blind)url.set('blind','1');
+  history.replaceState(null,'','#'+url);
+  text('claim',c.claim);
+  for(const [idx,[a,b,k]] of data.edges.entries()){
+    const x=c.digits[a],y=c.digits[b];
+    $('e').options[idx].text='AB'[k]+' '+x[k]+' → '+y[k]+' ('+'AB'[1-k]+' '+x[1-k]+')';
+  }
+  $('records').replaceChildren();
+  for(let k=0;k<2;k++){
+    const r=row('records',['AB'[k],c.notes[u][k],c.notes[v][k]]);
+    if(k===pos)r.cells[2].style.fontWeight='bold';
+  }
+  if(current!==id){current=id;practice()}
+  $('results').hidden=lock;$('quiz').hidden=!lock;$('search').hidden=blind;
+  $('export').hidden=!pub||blind;
+  if(lock)return;
+  text('why',(choice?(choice===c.keys[v].join(' ')?'Correct. ':'Check the answers below. '):'')+
+      (e>4?'Both answers should stay the same.':'Only the answer for '+('AB'[pos])+' should change.'));
+  const pairs={};
+  $('answers').replaceChildren();row('answers',['Correct',show(c.keys[u]),show(c.keys[v])]);
+  for(const [m,title] of Object.entries(methods)){
+    pairs[m]=[u,v].map(j=>judgment(data.routes[m][j].map(k=>run.replies[run.refs[n-1][k]][2])));
+    if(m!=='reuse'||JSON.stringify(pairs[m])!==JSON.stringify(pairs.solo))
+      row('answers',[title,...pairs[m].map(show)]);
+  }
+  text('verdict','Together — '+reason(pairs.joint)+' Separate — '+reason(pairs.solo));
+  raw();
+  const filters={
+    'Separate gained an update':s.changes.solo.update.gained,
+    'Separate lost an update':s.changes.solo.update.lost,
+    'Separate lost a control':s.changes.solo.control.lost,
+    'Together changed the untouched answer':s.joint.drift,
+    'Focus changed the untouched answer':s.focus.drift,
+    'Separate changed the untouched answer':s.solo.drift,
+    'All three missed an update':data.cases.flatMap((_,i)=>[1,2,3,4].map(t=>(i+1)+'-'+t)).filter(x=>Object.keys(live).every(m=>!s[m].update.includes(x)))
+  };
+  for(const [m,title] of Object.entries(live))filters[title+' had an invalid reply']=s[m].unscored;
+  options('filter',Object.fromEntries(Object.keys(filters).map(k=>[k,k])),$('filter').value);
+  matches=filters[$('filter').value];$('jump').disabled=!matches.length;
+  text('count',matches.length+(matches.length===1?' match':' matches'));
+  text('heading',size+(size===1?' claim':' claims')+' · '+names[host]);
+  const measured=!!s.costs.joint.input;
+  $('columns').replaceChildren();
+  for(const col of measured?['Method','Calls','Input','Output','Per 1k']:['Method','Calls'])add('columns','th',col);
+  for(const k of ['totals','costs','metrics'])$(k).replaceChildren();
+  for(const [m,title] of Object.entries(methods)){
+    const z=s[m],t=s.costs[m],bad=z.unscored.filter(i=>Number(i.split('-')[1])<=4).length;
+    row('totals',[title,z.update.length+'/'+4*size,z.control.length+'/'+2*size,z.complete.length+'/'+size]);
+    row('costs',[title,t.calls,...(measured?[t.input,t.output,(1000*z.update.length/(t.input+t.output)).toFixed(2)]:[])]);
+    add('metrics','p',title+' — '+z.correct.length+' of '+6*size+' pairs right. '+z.invalid.length+
+      ' invalid. The untouched answer changed on '+z.drift.length+' of '+(4*size-bad)+' valid updates.');
+  }
+  const recovered=s.joint.invalid.length-run.colon.invalid;
+  if(recovered>0)add('metrics','p','In an exploratory recount, allowing a colon after A or B made '+recovered+' more joint replies readable. That gave '+run.colon.update+' successful updates. The published scores keep the original rule.');
+  text('basis',measured?'Per 1k means successful updates per 1,000 input and output tokens across all six states. Counts include the chat template, controls and stop tokens. They exclude padding and replays. They cannot tell us how fast the model ran.':'Token costs require a local recording. Calls count requested prompts, including errors.');
+  text('cache',s.duplicates.length+' of '+6*size+' repeated Separate requests differed from their first reply. Reuse always keeps the first one.');
+  const diff=s.changes.solo;
+  text('trade','Compared with Together, Separate gained '+diff.update.gained.length+' successful updates and lost '+diff.update.lost.length+'. It gained '+diff.control.gained.length+' controls and lost '+diff.control.lost.length+'.');
+  text('decision',pub&&host!=='small'?'Separate '+(data.passed?'passed':'failed')+' the registered test across both 4B machines.':'');
+  text('gate',pub?'Separate had to gain updates and keep every successful update and control. Both 4B runs also needed exact repeats, no new invalid pairs or changes to untouched answers, and at least as many complete claims and successes per token.':'');
+  $('warning').hidden=!s.misses?.length;
+  text('warning',(s.misses?.length||0)+' replies changed on replay. Treat the results as unstable.');
+  text('checks',s.misses===null?'Imported replies have no verified token or repeat checks.':s.misses.length?'Some replays differed.':'All replies matched on replay.');
+  $('order').hidden=!run.order;
+  if(run.order){
+    const choices=run.order.items;
+    const match=choices.findIndex(([num,k,value])=>num===n&&k==='AB'[pos]&&c.digits[v][pos]===value);
+    const start=match>=0?match:choices.findIndex(([num,k,value])=>num===3&&k==='A'&&value===8);
+    options('which',Object.fromEntries(choices.map(([num,k,value],i)=>[i,'Claim '+num+' · '+k+' · '+value])),start);
+    compareOrder();
+  }
+  const one=run.serial;
+  $('alone').hidden=!one;
+  if(one){
+    $('solo').replaceChildren();
+    for(const [k,title] of [['joint','Together'],['reuse','Reuse']]){
+      row('solo',[title,...[u,v].map(j=>show(one[k].answers[n-1][j]))]);
+    }
+    text('serial',one.joint.updates+' of 96 updates succeeded together and '+one.reuse.updates+' with reuse. Each used 144 calls. '+one.changed+' of 288 calls differed from the first batch replies.');
+  }
+}
+function pick(n,e){
+  $('n').value=String(n);$('e').value=String(e);choice='';render();
+}
+function save(rows,name){
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([rows.map(x=>JSON.stringify(x)).join('\n')+'\n'],{type:'application/x-ndjson'}));
+  link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+$('save').onclick=()=>{
+  if(!pub||$('blind').checked)return;
+  save(data.names.flatMap((v,j)=>data.cases.map((c,i)=>({
+    id:'split-'+String(i+1).padStart(2,'0')+'-'+v.toLowerCase(),system:data.system,prompt:promptFor(c,j)
+  }))),'split.jsonl');
+};
+$('example').onclick=()=>{
+  if(pub&&!$('blind').checked)save([u,v].map(j=>({claim:c.claim,A:c.notes[j][0],B:c.notes[j][1]})),'records.jsonl');
+};
+$('next').onclick=()=>pick(Number($('e').value)===6?n%size+1:n,Number($('e').value)%6+1);
+$('jump').onclick=()=>{
+  const id=$('n').value+'-'+$('e').value;
+  pick(...matches[(matches.indexOf(id)+1)%matches.length].split('-'));
+  $('claim').scrollIntoView({block:'center'});
+};
+for(const id of ['n','e','blind'])$(id).onchange=()=>{choice='';render()};
+$('host').onchange=$('filter').onchange=render;
+$('which').onchange=compareOrder;
+$('mode').onchange=raw;$('trial').onchange=practice;
+for(const button of $('quiz').querySelectorAll('button'))button.onclick=()=>{choice=button.value;render()};
+text('system',data.system);
+$('nav').hidden=!pub;
+$('selectHost').hidden=hosts.length===1;
+options('n',Object.fromEntries(data.cases.map((c,i)=>[i+1,i+1])),params.get('n')||(pub?'10':'1'));
+options('e',Object.fromEntries(data.edges.map((v,i)=>[i+1,i+1])),params.get('e')||'1');
+options('host',Object.fromEntries(hosts.map(k=>[k,names[k]])),params.get('host')||'cpu');
+options('mode',methods,'joint');options('trial',live,'solo');
+$('blind').checked=params.get('blind')==='1';
+render();$('viewer').hidden=false;
+for(const id of ['manual','cost','alone','order','method','exact']){
+  if(params.has(id)&&!$('results').hidden&&!$(id).hidden){$(id).open=true;$(id).scrollIntoView()}
+}
+if(params.has('export')&&!$('export').hidden)$('export').scrollIntoView();
+</script>
+</html>

@@ -61,6 +61,10 @@ configs:
   data_files:
   - split: test
     path: data/change.jsonl
+- config_name: split
+  data_files:
+  - split: test
+    path: data/split.jsonl
 ---
 
 # Evidence under pressure
@@ -257,3 +261,19 @@ assert len(rows) == 144
 Compare start → a, b → both, start → b and a → both. Score one point only if both judgments are correct at both ends. Report start → same-a and start → same-b separately as controls. These comparisons share replies. A complete claim requires six correct replies.
 
 Run `python change.py --replies before.jsonl --compare after.jsonl --out sessions/comparison` to see what changed between two sets of saved replies. [Inspect a lost update](https://apostate.sh/research/change/#n=9&e=2&host=cpu) or [read the study](https://github.com/amiriteorg/apostate/tree/main/research/change).
+
+## Separate records
+
+The [split set](data/split.jsonl) has 720 requests for 24 claims. For each of six states, ask both judgments together, ask twice with both records visible, then ask twice showing only the relevant record. Each call starts a new conversation with `system` and `prompt` only.
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("research/huggingface", "split", split="test")
+assert len(rows) == 720
+assert len(set(rows["prompt"])) == 576
+```
+
+Preserve all IDs. The 144 repeats measure what happens when one input remains identical. Group by `case_id` and `state` to compare methods. Use `view` for the method and requested letter. Only `joint` expects two judgments. Follow the [registered scoring rule](https://github.com/amiriteorg/apostate/blob/main/research/split/PROTOCOL.md).
+
+Save one JSON object per line with `id`, `reply` and boolean `limited`. Run `python split.py --replies replies.jsonl --out sessions/split`. [Inspect the results](https://apostate.sh/research/split/) or [try your own records](https://github.com/amiriteorg/apostate/tree/main/research/split#try-your-own-records).

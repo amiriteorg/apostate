@@ -115,7 +115,9 @@ def private(cases, host, rows, *, data=None, settings=None, second=None):
 
 
 def main(argv=None):
-    return study_cli.run(argv, __doc__, report, private, study.LIMIT, compare=True)
+    return study_cli.run(
+        argv, __doc__, report, private, study.LIMIT, compare=True, batch_size=24
+    )
 
 
 if __name__ == "__main__":

@@ -73,6 +73,29 @@ class HubDatasetTests(unittest.TestCase):
             for line in render(split).splitlines():
                 self.assertEqual(set(json.loads(line)), fields)
 
+    def test_separate_judgments(self):
+        import change_report
+        import split_study as study
+
+        data = (DESTINATION / "split.jsonl").read_bytes()
+        self.assertEqual(data, render("split"))
+        rows = [json.loads(line) for line in data.splitlines()]
+        self.assertEqual(len({r["id"] for r in rows}), 720)
+        self.assertEqual(len({r["prompt"] for r in rows}), 576)
+        cases = study.examples()
+        for i, row in enumerate(rows):
+            j, n = divmod(i, 24)
+            view, state = row["view"], row["state"]
+            self.assertEqual(study.ARMS[j], f"{view}-{state}")
+            self.assertEqual(row["id"], f"split-{n + 1:02d}-{view.lower()}-{state}")
+            self.assertEqual(row["system"], SYSTEM)
+            self.assertEqual(row["prompt"], study.question(cases[n], view, state))
+            a, b = change_report.target(cases[n], state)
+            want = (
+                f"A {a} B {b}" if view == "joint" else (a if view.endswith("A") else b)
+            )
+            self.assertEqual(row["expected"], want)
+
     def test_single_changes(self):
         import change_report as report
         import change_study as study

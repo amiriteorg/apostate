@@ -12,6 +12,7 @@ import opinion_study
 import opposite
 import parts_report
 import speaker_study
+import split_report
 import uncertainty_study
 import verdict_study
 from protocol import INVERSE, ROOT, SYSTEM, cases, matched_sets, prompts
@@ -193,6 +194,7 @@ EXTRA = {
     "once": once_report.examples,
     "labels": labels_report.examples,
     "change": change_report.examples,
+    "split": split_report.examples,
 }
 
 

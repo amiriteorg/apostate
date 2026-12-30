@@ -15,15 +15,35 @@ def requests(rows, provider, model, tokens=12, *, system=SYSTEM, zero=False):
     return prepare(prompts(rows), provider, model, tokens, system=system, zero=zero)
 
 
-def prepare(questions, provider, model, tokens=12, *, system=SYSTEM, zero=False):
+def prepare(
+    questions,
+    provider,
+    model,
+    tokens=12,
+    *,
+    system=SYSTEM,
+    zero=False,
+    request_ids=None,
+):
     if provider not in PROVIDERS or not model.strip() or tokens < 1:
         raise ValueError("Choose a provider, model revision and positive token budget.")
     batch = {}
-    for q in questions:
+    # Only protocols with intentional repeats supply a stable, key-free ID per occurrence.
+    if request_ids is None:
+        items = ((q, None) for q in questions)
+    else:
+        ids = list(request_ids)
+        if any(not isinstance(x, str) or not x.strip() for x in ids) or len(
+            set(ids)
+        ) != len(ids):
+            raise ValueError("Each repeated request needs a unique identifier.")
+        items = zip(questions, ids, strict=True)
+    for q, ident in items:
         # Bind the ID to the submitted settings without exporting a key or position.
         descriptor = json.dumps(
             ["lens/1", provider, model, tokens, system, q]
             + (["temperature=0"] if zero else [])
+            + (["occurrence", ident] if ident is not None else [])
         )
         key = hashlib.sha256(descriptor.encode()).hexdigest()[:32]
         if key in batch:

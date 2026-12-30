@@ -10,7 +10,7 @@ from progress import publish, publish_bytes
 from rerank import read
 
 
-def provider_batch(questions, provider, model, tokens):
+def provider_batch(questions, provider, model, tokens, *, request_ids=None):
     if provider not in ("openai", "anthropic", "gemini"):
         raise ValueError(
             "Choose openai, anthropic or gemini. Use --replies for other models."
@@ -20,6 +20,7 @@ def provider_batch(questions, provider, model, tokens):
         provider,
         model,
         tokens,
+        request_ids=request_ids,
     )
 
 
@@ -53,6 +54,9 @@ def run(
     allow_holdout=False,
     instruction=None,
     compare=False,
+    batch_size=18,
+    save_scores=False,
+    request_ids=None,
 ):
     study = report.study
     p = argparse.ArgumentParser(
@@ -113,7 +117,7 @@ def run(
             "--compare", type=Path, help="Compare --replies with a second response file"
         )
     Compute.arguments(p)
-    p.set_defaults(batch_size=24 if compare else 18)
+    p.set_defaults(batch_size=batch_size)
     args = p.parse_args(argv)
     if (args.cases or args.resume) and not args.model:
         raise ValueError("Custom cases and resume require local weights.")
@@ -145,7 +149,13 @@ def run(
     data = None
     if args.batch:
         provider, model = args.batch
-        batch = provider_batch(study.questions(cases), provider, model, args.tokens)
+        batch = provider_batch(
+            study.questions(cases),
+            provider,
+            model,
+            args.tokens,
+            request_ids=request_ids,
+        )
         if not args.responses:
             publish_bytes(dest, commercial.export(batch, provider).encode())
             print(f"Wrote {len(batch)} requests to {dest}. No requests were sent.")
@@ -188,7 +198,7 @@ def run(
         if settings:
             publish(dest / "provider.json", settings)
         print("Saved replies. Tokenization and repeats are unverified.")
-    elif compare:
+    elif compare or save_scores:
         path = dest / "scores.json"
         if not (args.resume and path.exists() and read(path) == scores):
             publish(path, scores)
