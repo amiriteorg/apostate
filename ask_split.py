@@ -94,21 +94,7 @@ def checkpoints(folder, manifest):
         publish(path, manifest)
 
 
-def main(argv=None):
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("model", type=Path)
-    src = p.add_mutually_exclusive_group(required=True)
-    src.add_argument(
-        "--records", type=Path, help="Local JSON Lines with claim, A and B"
-    )
-    src.add_argument(
-        "--test",
-        action="store_true",
-        help="Check the published records alone, also asking jointly",
-    )
-    p.add_argument(
-        "--fresh", action="store_true", help="Disable reuse on your own records"
-    )
+def arguments(p, argv):
     p.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     p.add_argument("--threads", type=int, default=6)
     p.add_argument("--dtype", choices=("bfloat16", "float32"), default="bfloat16")
@@ -126,29 +112,36 @@ def main(argv=None):
         p.error(
             "Choose a checkpoint directory separate from the model and output file."
         )
-    if a.test and a.fresh:
-        p.error("--fresh is for your own records.")
     if a.out.exists() or a.out.resolve().is_relative_to(a.model.resolve()):
         p.error("Choose a new file outside the checkpoint.")
+    return a
+
+
+def load_records(a, examples, validate):
     if a.test:
-        rows = list(records())
+        rows = list(examples())
     else:
         with a.records.open(encoding="utf-8") as f:
             rows = [json.loads(line) for line in f if line.strip()]
         if not rows:
-            p.error("Provide at least one pair of records.")
+            raise ValueError("Provide at least one record.")
         for row in rows:
-            prompts(row)
+            validate(row)
+    return rows
+
+
+def run_local(a, rows, schema, respond, **extra):
+    """Use one unpadded request per call, with optional per-call checkpoints."""
     model_id = adapter.fingerprint(a.model)
     model, tok, settings = style.setup(
         a.model, Compute(a.device, a.dtype, 1, a.threads)
     )
     meta = {
-        "format": "apostate-ask-split/1",
+        "format": schema,
         "model": model_id,
         "system": SYSTEM,
         "questions": fingerprint(rows),
-        "reuse": not a.fresh,
+        **extra,
         "settings": {**settings, "max_new_tokens": study.LIMIT},
     }
     if a.checkpoints:
@@ -172,11 +165,41 @@ def main(argv=None):
             print(count, "calls", flush=True)
         return batch.input_ids[0].tolist(), reply
 
-    data = ask(rows, predict, compare=a.test, fresh=a.fresh)
+    data = respond(rows, predict)
     if adapter.fingerprint(a.model) != model_id:
         raise ValueError("The checkpoint changed.")
     a.out.parent.mkdir(parents=True, exist_ok=True)
     publish(a.out, {**meta, **data})
+    return data
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("model", type=Path)
+    src = p.add_mutually_exclusive_group(required=True)
+    src.add_argument(
+        "--records", type=Path, help="Local JSON Lines with claim, A and B"
+    )
+    src.add_argument(
+        "--test",
+        action="store_true",
+        help="Check the published records alone, also asking jointly",
+    )
+    p.add_argument(
+        "--fresh", action="store_true", help="Disable reuse on your own records"
+    )
+    a = arguments(p, argv)
+    if a.test and a.fresh:
+        p.error("--fresh is for your own records.")
+    rows = load_records(a, records, prompts)
+    data = run_local(
+        a,
+        rows,
+        "apostate-ask-split/1",
+        lambda rows, predict: ask(rows, predict, compare=a.test, fresh=a.fresh),
+        reuse=not a.fresh,
+    )
+    count = len(data["calls"])
     if not a.test:
         for i, row in enumerate(data["results"], 1):
             print(i, "A", row["A"] or "invalid", "B", row["B"] or "invalid")
