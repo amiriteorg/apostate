@@ -6,6 +6,7 @@ from pathlib import Path
 
 import ask_split
 import clauses_study as study
+import partial_or
 from ask_pair import call
 from clauses_report import combine, word
 
@@ -131,9 +132,31 @@ def main(argv=None):
         action="store_true",
         help="Ask for two YES or NO judgments in a single reply. Default uses two fresh chats.",
     )
+    mode.add_argument(
+        "--allow-unknown",
+        action="store_true",
+        help="Allow YES, NO or UNKNOWN for each claim about a partial record.",
+    )
+    mode.add_argument(
+        "--roster",
+        action="store_true",
+        help="Use structured partial rosters. Assign UNKNOWN to absent names without asking the model.",
+    )
     a = ask_split.arguments(p, argv)
-    rows = ask_split.load_records(a, records, prompts)
-    if a.answer_only:
+    if a.roster and a.test:
+        p.error("--roster needs --records with rule, entries, left and right.")
+    rows = ask_split.load_records(
+        a, records, partial_or.roster if a.roster else prompts
+    )
+    if a.roster or a.allow_unknown:
+        schema = "apostate-ask-or-roster/1" if a.roster else "apostate-ask-or-partial/1"
+        data = ask_split.run_local(
+            a,
+            rows,
+            schema,
+            lambda rows, predict: partial_or.ask(rows, predict, lookup=a.roster),
+        )
+    elif a.answer_only:
         data = ask_split.run_local(a, rows, "apostate-ask-or-short/1", answer_only)
     elif a.one_call:
         data = ask_split.run_local(

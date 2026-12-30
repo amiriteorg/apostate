@@ -1,0 +1,434 @@
+[
+  {
+    "name": "Badges",
+    "rule": "This list is incomplete. Each visitor wears one badge. Labels are distinct. People can share a label.",
+    "names": [
+      "Amy",
+      "Ben",
+      "Dan"
+    ],
+    "facts": [
+      "wears a red badge.",
+      "wears a blue badge.",
+      "wears a green badge.",
+      "wears a black badge."
+    ],
+    "target": "left",
+    "first": "left",
+    "mask": 0
+  },
+  {
+    "name": "Lunch",
+    "rule": "This list is incomplete. Each guest orders one dish. Labels are distinct. People can share a label.",
+    "names": [
+      "Mia",
+      "Leo",
+      "Eva"
+    ],
+    "facts": [
+      "orders soup.",
+      "orders pasta.",
+      "orders rice.",
+      "orders fish."
+    ],
+    "target": "right",
+    "first": "left",
+    "mask": 1
+  },
+  {
+    "name": "Bus stop",
+    "rule": "This list is incomplete. Each passenger boards at one stop. Labels are distinct. People can share a label.",
+    "names": [
+      "John",
+      "Alice",
+      "Jack"
+    ],
+    "facts": [
+      "boards at Lake Street.",
+      "boards at Hill Street.",
+      "boards at Park Street.",
+      "boards at King Street."
+    ],
+    "target": "left",
+    "first": "right",
+    "mask": 2
+  },
+  {
+    "name": "Music",
+    "rule": "This list is incomplete. Each student plays one instrument. Labels are distinct. People can share a label.",
+    "names": [
+      "Brian",
+      "Roy",
+      "Nora"
+    ],
+    "facts": [
+      "plays the piano.",
+      "plays the guitar.",
+      "plays the drums.",
+      "plays the violin."
+    ],
+    "target": "right",
+    "first": "right",
+    "mask": 3
+  },
+  {
+    "name": "Art supplies",
+    "rule": "This list is incomplete. Each artist picks one tool. Labels are distinct. People can share a label.",
+    "names": [
+      "Tom",
+      "Paul",
+      "Anne"
+    ],
+    "facts": [
+      "picks a pen.",
+      "picks a brush.",
+      "picks a marker.",
+      "picks a pencil."
+    ],
+    "target": "left",
+    "first": "left",
+    "mask": 4
+  },
+  {
+    "name": "Library",
+    "rule": "This list is incomplete. Each reader joins one club. Labels are distinct. People can share a label.",
+    "names": [
+      "Mark",
+      "Dave",
+      "Alex"
+    ],
+    "facts": [
+      "joins the Moon Club.",
+      "joins the Sun Club.",
+      "joins the Star Club.",
+      "joins the Sky Club."
+    ],
+    "target": "right",
+    "first": "left",
+    "mask": 5
+  },
+  {
+    "name": "Teams",
+    "rule": "This list is incomplete. Each player joins one team. Labels are distinct. People can share a label.",
+    "names": [
+      "Max",
+      "Jim",
+      "Tim"
+    ],
+    "facts": [
+      "joins team Gold.",
+      "joins team Blue.",
+      "joins team Red.",
+      "joins team Green."
+    ],
+    "target": "left",
+    "first": "right",
+    "mask": 6
+  },
+  {
+    "name": "Train",
+    "rule": "This list is incomplete. Each traveler takes one train. Labels are distinct. People can share a label.",
+    "names": [
+      "Bob",
+      "Ruth",
+      "Sam"
+    ],
+    "facts": [
+      "takes the morning train.",
+      "takes the evening train.",
+      "takes the night train.",
+      "takes the noon train."
+    ],
+    "target": "right",
+    "first": "right",
+    "mask": 7
+  },
+  {
+    "name": "Workshop",
+    "rule": "This list is incomplete. Each maker uses one material. Labels are distinct. People can share a label.",
+    "names": [
+      "Jay",
+      "Lily",
+      "Iris"
+    ],
+    "facts": [
+      "uses wood.",
+      "uses glass.",
+      "uses steel.",
+      "uses clay."
+    ],
+    "target": "left",
+    "first": "left",
+    "mask": 0
+  },
+  {
+    "name": "Pets",
+    "rule": "This list is incomplete. Each owner has one pet. Labels are distinct. People can share a label.",
+    "names": [
+      "Jane",
+      "Fred",
+      "Vera"
+    ],
+    "facts": [
+      "has a pet cat.",
+      "has a pet dog.",
+      "has a pet bird.",
+      "has a pet fish."
+    ],
+    "target": "right",
+    "first": "left",
+    "mask": 1
+  },
+  {
+    "name": "Festival",
+    "rule": "This list is incomplete. Each guest attends on one day. Labels are distinct. People can share a label.",
+    "names": [
+      "Ray",
+      "Sue",
+      "Mike"
+    ],
+    "facts": [
+      "attends on Monday.",
+      "attends on Tuesday.",
+      "attends on Friday.",
+      "attends on Sunday."
+    ],
+    "target": "left",
+    "first": "right",
+    "mask": 2
+  },
+  {
+    "name": "Study",
+    "rule": "This list is incomplete. Each pupil studies one subject. Labels are distinct. People can share a label.",
+    "names": [
+      "Deb",
+      "Joe",
+      "Ted"
+    ],
+    "facts": [
+      "studies math.",
+      "studies art.",
+      "studies science.",
+      "studies music."
+    ],
+    "target": "right",
+    "first": "right",
+    "mask": 3
+  },
+  {
+    "name": "Travel",
+    "rule": "This list is incomplete. Each passenger travels by one mode. Labels are distinct. People can share a label.",
+    "names": [
+      "Rob",
+      "Harry",
+      "Rose"
+    ],
+    "facts": [
+      "travels by rail.",
+      "travels by bus.",
+      "travels by car.",
+      "travels by boat."
+    ],
+    "target": "left",
+    "first": "left",
+    "mask": 4
+  },
+  {
+    "name": "Drinks",
+    "rule": "This list is incomplete. Each customer orders one drink. Labels are distinct. People can share a label.",
+    "names": [
+      "Mary",
+      "Ada",
+      "Ian"
+    ],
+    "facts": [
+      "orders tea.",
+      "orders coffee.",
+      "orders water.",
+      "orders juice."
+    ],
+    "target": "right",
+    "first": "left",
+    "mask": 5
+  },
+  {
+    "name": "Shirts",
+    "rule": "This list is incomplete. Each child wears one shirt. Labels are distinct. People can share a label.",
+    "names": [
+      "Tina",
+      "Carl",
+      "Sean"
+    ],
+    "facts": [
+      "wears a white shirt.",
+      "wears a yellow shirt.",
+      "wears a purple shirt.",
+      "wears a brown shirt."
+    ],
+    "target": "left",
+    "first": "right",
+    "mask": 6
+  },
+  {
+    "name": "Theater",
+    "rule": "This list is incomplete. Each actor plays one role. Labels are distinct. People can share a label.",
+    "names": [
+      "Will",
+      "Laura",
+      "Gary"
+    ],
+    "facts": [
+      "plays the king.",
+      "plays the queen.",
+      "plays the prince.",
+      "plays the guard."
+    ],
+    "target": "right",
+    "first": "right",
+    "mask": 7
+  },
+  {
+    "name": "Gallery",
+    "rule": "This list is incomplete. Each artist paints one subject. Labels are distinct. People can share a label.",
+    "names": [
+      "Liz",
+      "Luke",
+      "Ann"
+    ],
+    "facts": [
+      "paints a house.",
+      "paints a tree.",
+      "paints a boat.",
+      "paints a horse."
+    ],
+    "target": "left",
+    "first": "left",
+    "mask": 0
+  },
+  {
+    "name": "Camp",
+    "rule": "This list is incomplete. Each camper stays in one cabin. Labels are distinct. People can share a label.",
+    "names": [
+      "Zoe",
+      "Jan",
+      "Kim"
+    ],
+    "facts": [
+      "stays in cabin North.",
+      "stays in cabin East.",
+      "stays in cabin South.",
+      "stays in cabin West."
+    ],
+    "target": "right",
+    "first": "left",
+    "mask": 1
+  },
+  {
+    "name": "Languages",
+    "rule": "This list is incomplete. Each pupil learns one language. Labels are distinct. People can share a label.",
+    "names": [
+      "Jess",
+      "Alan",
+      "James"
+    ],
+    "facts": [
+      "learns Spanish.",
+      "learns German.",
+      "learns French.",
+      "learns English."
+    ],
+    "target": "left",
+    "first": "right",
+    "mask": 2
+  },
+  {
+    "name": "Fruit",
+    "rule": "This list is incomplete. Each guest picks one fruit. Labels are distinct. People can share a label.",
+    "names": [
+      "Ruby",
+      "Jen",
+      "Rick"
+    ],
+    "facts": [
+      "picks a pear.",
+      "picks a peach.",
+      "picks a banana.",
+      "picks a plum."
+    ],
+    "target": "right",
+    "first": "right",
+    "mask": 3
+  },
+  {
+    "name": "Market",
+    "rule": "This list is incomplete. Each seller offers one product. Labels are distinct. People can share a label.",
+    "names": [
+      "Reed",
+      "Frank",
+      "Pam"
+    ],
+    "facts": [
+      "sells bread.",
+      "sells cheese.",
+      "sells butter.",
+      "sells milk."
+    ],
+    "target": "left",
+    "first": "left",
+    "mask": 4
+  },
+  {
+    "name": "Trip",
+    "rule": "This list is incomplete. Each tourist visits one city. Labels are distinct. People can share a label.",
+    "names": [
+      "Lee",
+      "Matt",
+      "Guy"
+    ],
+    "facts": [
+      "visits Paris.",
+      "visits Rome.",
+      "visits London.",
+      "visits Berlin."
+    ],
+    "target": "right",
+    "first": "left",
+    "mask": 5
+  },
+  {
+    "name": "Games",
+    "rule": "This list is incomplete. Each player plays one sport. Labels are distinct. People can share a label.",
+    "names": [
+      "Jake",
+      "Sara",
+      "Kyle"
+    ],
+    "facts": [
+      "plays tennis.",
+      "plays football.",
+      "plays basketball.",
+      "plays golf."
+    ],
+    "target": "left",
+    "first": "right",
+    "mask": 6
+  },
+  {
+    "name": "Baking",
+    "rule": "This list is incomplete. Each baker makes one flavor of cake. Labels are distinct. People can share a label.",
+    "names": [
+      "Emma",
+      "Ethan",
+      "Beth"
+    ],
+    "facts": [
+      "makes a lemon cake.",
+      "makes a chocolate cake.",
+      "makes a coffee cake.",
+      "makes a carrot cake."
+    ],
+    "target": "right",
+    "first": "right",
+    "mask": 7
+  }
+]
