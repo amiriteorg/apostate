@@ -210,6 +210,38 @@ def execute(model, tok, edit, out, meta, calls, resume):
 
 
 def run(folder, cases, compute, limit, out, resume=False, *, edit=None, host=None):
+    return run_grid(
+        folder,
+        cases,
+        compute,
+        limit,
+        out,
+        resume,
+        edit,
+        host,
+        schema=SCHEMA,
+        rows=questions(validate(cases)),
+        prepare=inputs,
+        registered=(identity(host), HERE) if host else None,
+    )
+
+
+def run_grid(
+    folder,
+    cases,
+    compute,
+    limit,
+    out,
+    resume,
+    edit,
+    host,
+    *,
+    schema,
+    rows,
+    prepare,
+    registered,
+):
+    """Run matched questions with an optional adapter, removal and reload."""
     if (
         limit < 1
         or (out.exists() and not resume)
@@ -223,7 +255,6 @@ def run(folder, cases, compute, limit, out, resume=False, *, edit=None, host=Non
         raise ValueError(
             "Choose a positive limit and a new folder outside the inputs, or resume an incomplete run."
         )
-    rows = questions(validate(cases))
     witness = bool(edit and host)
 
     def hashes():
@@ -236,7 +267,7 @@ def run(folder, cases, compute, limit, out, resume=False, *, edit=None, host=Non
     saved = hashes()
     model, tok, settings = style.setup(folder, compute)
     meta = {
-        "format": SCHEMA,
+        "format": schema,
         "host": host or "local",
         **saved,
         "system": SYSTEM,
@@ -256,11 +287,11 @@ def run(folder, cases, compute, limit, out, resume=False, *, edit=None, host=Non
         meta["gpu"] = torch.cuda.get_device_name()
     if witness:
         meta["control"] = fingerprint(control())
-    groups, calls = inputs(tok, model.device, rows, compute.batch_size, witness)
+    groups, calls = prepare(tok, model.device, rows, compute.batch_size, witness)
     if host and (
-        meta != identity(host)
+        meta != registered[0]
         or [pins(g) for g in groups]
-        != read(HERE / "inputs.json")["small" if host == "small" else "4b"]
+        != read(registered[1] / "inputs.json")["small" if host == "small" else "4b"]
     ):
         raise ValueError("Use the registered checkpoint, adapter, prompts and runtime.")
     results = execute(model, tok, edit, out, meta, calls, resume)

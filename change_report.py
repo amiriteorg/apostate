@@ -119,24 +119,21 @@ def compare(before, after):
     }
 
 
-def pairs(data, side="original"):
+def pairs(data, side="original", *, arms=ARMS):
     calls = data["runs"][side]
-    for i in range(0, len(calls), len(ARMS)):
-        group = calls[i : i + len(ARMS)]
+    for i in range(0, len(calls), len(arms)):
+        group = calls[i : i + len(arms)]
         if group[0]["name"] == "control":
             break
-        if [b["name"] for b in group] != list(ARMS):
+        if [b["name"] for b in group] != list(arms):
             raise ValueError("Missing or reordered conditions.")
         yield from zip(*(b["rows"] for b in group), strict=True)
 
 
-def summarize(cases, rows, data=None):
-    out = {"original": score(cases, rows), "misses": None}
-    if data is None:
-        return out
+def replay_misses(data):
     runs = data["runs"]
+    misses = []
     edited = "edited" in runs
-    out["misses"] = []
     checks = (
         [("original", "removed"), ("edited", "reloaded")]
         if edited
@@ -148,7 +145,17 @@ def summarize(cases, rows, data=None):
                 raise ValueError("Different inputs on replay.")
             for j, (x, y) in enumerate(zip(a["rows"], b["rows"], strict=True), 1):
                 if x != y:
-                    out["misses"].append([after, i, j])
+                    misses.append([after, i, j])
+    return misses
+
+
+def summarize(cases, rows, data=None):
+    out = {"original": score(cases, rows), "misses": None}
+    if data is None:
+        return out
+    runs = data["runs"]
+    edited = "edited" in runs
+    out["misses"] = replay_misses(data)
     if edited:
         out["edited"] = score(cases, pairs(data, "edited"))
         out["changes"] = compare(out["original"], out["edited"])
@@ -187,7 +194,12 @@ def audit(h, data, pieces):
         for a, b in zip(groups[0][u], groups[0][v], strict=True):
             if sum(x != y for x, y in zip(a, b, strict=True)) != 1:
                 raise ValueError("Expected one changed input token.")
-    order = list(ARMS) + (["control"] if h != "small" else [])
+    return check_calls(data, meta, pieces, ARMS)
+
+
+def check_calls(data, meta, pieces, arms):
+    groups = data["groups"]
+    order = list(arms) + (["control"] if "control" in meta else [])
     for run in data["runs"].values():
         for name, call in zip(order, run, strict=True):
             ids = groups[int(name == "control")][name]
