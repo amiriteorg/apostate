@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Paper-128 · Apostate Research</title>
+<style>
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.6em}
+button,select,input{font:inherit;max-width:100%;padding:.28em;box-sizing:border-box;margin:.18em 0}
+summary,button{cursor:pointer}input{width:100%}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}
+td,th{padding:.32em .2em;border-bottom:1px solid #ddd}th:first-child{text-align:left}
+tr[aria-current]{background:#edf1fb}small{color:#4b505b}li{margin-bottom:.55em}pre{white-space:pre-wrap}
+@media(max-width:34em){table{font-size:.84rem}h1{font-size:1.6rem}td,th{padding:.24em .13em}}
+</style>
+<nav><a href="../index.html">Research</a> · <a href="https://huggingface.co/Apostate-Research/paper-128">Model</a> · <a href="https://huggingface.co/datasets/Apostate-Research/paper-retrieval-2026-12">Dataset</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/paper">Source</a></nav>
+<h1>Paper-128</h1>
+<p>Find papers or search your notes on a CPU. We trained a small model that turns 768 numbers from Google’s EmbeddingGemma 2 into 128. Each saved vector takes one sixth of the space. You still need the base model to encode new text.</p>
+<p><a href="https://huggingface.co/Apostate-Research/paper-128#try-it-locally">Run it locally</a> · <a href="#titles">Browse the 992 titles</a></p>
+<h2>Did the smaller index work?</h2>
+<p>For each of 128 searches we knew which paper the three keyword phrases came from. Paper-128 put it first 58 times. The full model did so 62 times. Simply centering the first 128 numbers gave 59.</p>
+<noscript>Enable JavaScript to inspect the saved results offline.</noscript>
+<main id="viewer" hidden>
+<table id="results">
+<thead><tr><th>Method</th><th>First</th><th>Top 5</th><th>Top 10</th></tr></thead>
+<tbody></tbody>
+</table>
+<details><summary>How we tested it</summary>
+<p>We collected titles and machine-generated keywords from Hugging Face Daily Papers for December 1–30, 2026. We used 444 pairs from the first 22 days for training and development. We held out the last eight days and ranked all 992 titles. Other relevant papers get no credit.</p>
+<p>We compared the full vector, its first 128 numbers, the same 128 with the average subtracted, and our learned projection. Sparse uses OpenSearch’s separate query and document encoders. The last row combines its rankings with ours.</p>
+<p>These results describe a single collection of paper titles. People may search very differently. <a href="https://huggingface.co/Apostate-Research/paper-128#training-and-evaluation">Training details</a></p>
+</details>
+<h2>Check one search</h2>
+<label>Compare Paper-128 with <select id="method"></select></label><br>
+<label>Show <select id="filter"></select></label><br>
+<button id="prev">Previous</button> <button id="next">Next</button> <a id="link">Link to this search</a>
+<p id="query" role="status"></p>
+<p>Source paper<br><a id="key"></a></p>
+<p><span id="rank"></span><br><a id="top"></a></p>
+<p><span id="other"></span><br><a id="match"></a></p>
+<h2 id="titles">Browse the 992 titles</h2>
+<label>Find words in a title<input type="search" id="find" autocomplete="off"></label>
+<p><small>Word matching runs on this page. Use the local model for similarity search. Opening a paper takes you to Hugging Face.</small></p>
+<p id="count" role="status"></p>
+<ol id="list"></ol>
+<button id="more">Show more</button>
+<p><a href="results.json" download>All recorded ranks</a> · <a href="papers.jsonl" download>Titles and keywords</a></p>
+</main>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+function link(el,id){
+ el.textContent=data.titles[id];el.href='https://huggingface.co/papers/'+id;
+}
+for(const [key,name] of Object.entries(data.methods)){
+ const tr=$('results').tBodies[0].insertRow();
+ if(key==='paper')tr.setAttribute('aria-current','true');
+ else $('method').add(new Option(name,key));
+ const th=document.createElement('th');th.scope='row';th.textContent=name;tr.append(th);
+ for(const n of [1,5,10])tr.insertCell().textContent=data.cases.filter(c=>c.rank[key]<=n).length;
+}
+let items,position;
+function show(i){
+ position=(i+items.length)%items.length;
+ const r=items[position],m=$('method').value;
+ $('query').textContent=(position+1)+' of '+items.length+' · '+data.keys[r.id];
+ link($('key'),r.id);link($('top'),r.prediction.paper);link($('match'),r.prediction[m]);
+ $('rank').textContent='Paper-128 ranked the source #'+r.rank.paper+'. Its first result was';
+ $('other').textContent=data.methods[m]+' ranked the source #'+r.rank[m]+'. Its first result was';
+ $('link').href='#id='+r.id+'&method='+m+'&filter='+$('filter').value;
+ if(location.hash!=='#titles')history.replaceState(null,'',$('link').hash);
+}
+function choose(group,id){
+ const m=$('method').value;
+ const choices={
+  all:['All searches',data.cases],
+  gained:['Only Paper-128 placed it first',data.cases.filter(r=>r.rank.paper===1&&r.rank[m]>1)],
+  lost:['Only the other method placed it first',data.cases.filter(r=>r.rank[m]===1&&r.rank.paper>1)],
+  neither:['Both missed first place',data.cases.filter(r=>r.rank[m]>1&&r.rank.paper>1)]
+ };
+ $('filter').replaceChildren();
+ for(const [k,[name,rows]] of Object.entries(choices))if(rows.length)$('filter').add(new Option(name+' ('+rows.length+')',k));
+ $('filter').value=Object.hasOwn(choices,group)&&choices[group][1].length?group:'all';
+ items=choices[$('filter').value][1];show(Math.max(0,items.findIndex(r=>r.id===id)));
+}
+function openCase(){
+ const params=new URLSearchParams(location.hash.slice(1)),method=params.get('method');
+ $('method').value=method!=='paper'&&Object.hasOwn(data.methods,method)?method:'prefix';
+ choose(params.get('filter')||'lost',params.get('id'));
+}
+$('prev').onclick=()=>show(position-1);$('next').onclick=()=>show(position+1);
+$('filter').onchange=()=>choose($('filter').value);
+$('method').onchange=()=>choose('all',items[position].id);
+window.onhashchange=()=>{if(location.hash!=='#titles')openCase()};
+function find(n=10){
+ const words=$('find').value.toLowerCase().trim().split(/\s+/);
+ const matches=Object.keys(data.titles).reverse().filter(k=>words.every(w=>data.titles[k].toLowerCase().includes(w)));
+ $('list').replaceChildren();
+ for(const k of matches.slice(0,n)){
+  const li=document.createElement('li'),a=document.createElement('a');link(a,k);li.append(a);$('list').append(li);
+ }
+ $('count').textContent='Showing '+Math.min(n,matches.length)+' of '+matches.length+' matches';
+ $('more').hidden=n>=matches.length;
+ $('more').onclick=()=>find(n+20);
+}
+$('find').oninput=()=>find();
+$('viewer').hidden=false;openCase();find();
+</script>
+</html>

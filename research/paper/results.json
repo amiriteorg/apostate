@@ -1,0 +1,2488 @@
+{
+  "titles": 992,
+  "queries": 128,
+  "metrics": {
+    "full": {
+      "top1": 62,
+      "top5": 88,
+      "top10": 94,
+      "mrr": 0.5752159037047143,
+      "gains_vs_prefix": 9,
+      "losses_vs_prefix": 1
+    },
+    "prefix": {
+      "top1": 54,
+      "top5": 75,
+      "top10": 81,
+      "mrr": 0.4955374618317221,
+      "gains_vs_prefix": 0,
+      "losses_vs_prefix": 0
+    },
+    "centered": {
+      "top1": 59,
+      "top5": 77,
+      "top10": 88,
+      "mrr": 0.5290274931678917,
+      "gains_vs_prefix": 7,
+      "losses_vs_prefix": 2
+    },
+    "paper": {
+      "top1": 58,
+      "top5": 78,
+      "top10": 90,
+      "mrr": 0.5308812442122143,
+      "gains_vs_prefix": 6,
+      "losses_vs_prefix": 2
+    },
+    "sparse": {
+      "top1": 54,
+      "top5": 83,
+      "top10": 87,
+      "mrr": 0.5192972500470111,
+      "gains_vs_prefix": 14,
+      "losses_vs_prefix": 14
+    },
+    "hybrid": {
+      "top1": 60,
+      "top5": 84,
+      "top10": 96,
+      "mrr": 0.5591882499851502,
+      "gains_vs_prefix": 12,
+      "losses_vs_prefix": 6
+    }
+  },
+  "cases": [
+    {
+      "id": "2607.27465",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 3,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2607.27465",
+        "prefix": "2607.27465",
+        "centered": "2607.27465",
+        "paper": "2607.27465",
+        "sparse": "2612.24482",
+        "hybrid": "2607.27465"
+      }
+    },
+    {
+      "id": "2612.15424",
+      "rank": {
+        "full": 65,
+        "prefix": 51,
+        "centered": 46,
+        "paper": 48,
+        "sparse": 12,
+        "hybrid": 19
+      },
+      "prediction": {
+        "full": "2612.02432",
+        "prefix": "2612.16321",
+        "centered": "2612.16321",
+        "paper": "2612.16321",
+        "sparse": "2606.31093",
+        "hybrid": "2612.16321"
+      }
+    },
+    {
+      "id": "2612.18237",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.18237",
+        "prefix": "2612.18237",
+        "centered": "2612.18237",
+        "paper": "2612.18237",
+        "sparse": "2612.18237",
+        "hybrid": "2612.18237"
+      }
+    },
+    {
+      "id": "2612.23584",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.23584",
+        "prefix": "2612.23584",
+        "centered": "2612.23584",
+        "paper": "2612.23584",
+        "sparse": "2612.23584",
+        "hybrid": "2612.23584"
+      }
+    },
+    {
+      "id": "2612.28209",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.28209",
+        "prefix": "2612.28209",
+        "centered": "2612.28209",
+        "paper": "2612.28209",
+        "sparse": "2612.28209",
+        "hybrid": "2612.28209"
+      }
+    },
+    {
+      "id": "2612.29375",
+      "rank": {
+        "full": 5,
+        "prefix": 2,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 15,
+        "hybrid": 6
+      },
+      "prediction": {
+        "full": "2612.29867",
+        "prefix": "2612.29867",
+        "centered": "2612.29375",
+        "paper": "2612.29375",
+        "sparse": "2612.18985",
+        "hybrid": "2612.18985"
+      }
+    },
+    {
+      "id": "2612.31345",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.31345",
+        "prefix": "2612.31345",
+        "centered": "2612.31345",
+        "paper": "2612.31345",
+        "sparse": "2612.31345",
+        "hybrid": "2612.31345"
+      }
+    },
+    {
+      "id": "2612.33016",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 2,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.33016",
+        "prefix": "2612.33016",
+        "centered": "2612.33016",
+        "paper": "2612.33016",
+        "sparse": "2612.34255",
+        "hybrid": "2612.33016"
+      }
+    },
+    {
+      "id": "2612.33075",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.33075",
+        "prefix": "2612.33075",
+        "centered": "2612.33075",
+        "paper": "2612.33075",
+        "sparse": "2612.33075",
+        "hybrid": "2612.33075"
+      }
+    },
+    {
+      "id": "2612.34253",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.34253",
+        "prefix": "2612.34253",
+        "centered": "2612.34253",
+        "paper": "2612.34253",
+        "sparse": "2612.34253",
+        "hybrid": "2612.34253"
+      }
+    },
+    {
+      "id": "2612.34425",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.34425",
+        "prefix": "2612.34425",
+        "centered": "2612.34425",
+        "paper": "2612.34425",
+        "sparse": "2612.34425",
+        "hybrid": "2612.34425"
+      }
+    },
+    {
+      "id": "2612.34997",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.34997",
+        "prefix": "2612.34997",
+        "centered": "2612.34997",
+        "paper": "2612.34997",
+        "sparse": "2612.34997",
+        "hybrid": "2612.34997"
+      }
+    },
+    {
+      "id": "2612.35151",
+      "rank": {
+        "full": 4,
+        "prefix": 50,
+        "centered": 30,
+        "paper": 17,
+        "sparse": 75,
+        "hybrid": 18
+      },
+      "prediction": {
+        "full": "2612.00577",
+        "prefix": "2612.25872",
+        "centered": "2612.25872",
+        "paper": "2612.25872",
+        "sparse": "2612.18324",
+        "hybrid": "2612.45943"
+      }
+    },
+    {
+      "id": "2612.35385",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 4,
+        "hybrid": 2
+      },
+      "prediction": {
+        "full": "2612.35385",
+        "prefix": "2612.35385",
+        "centered": "2612.35385",
+        "paper": "2612.35385",
+        "sparse": "2612.03282",
+        "hybrid": "2612.03282"
+      }
+    },
+    {
+      "id": "2612.35410",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.35410",
+        "prefix": "2612.35410",
+        "centered": "2612.35410",
+        "paper": "2612.35410",
+        "sparse": "2612.35410",
+        "hybrid": "2612.35410"
+      }
+    },
+    {
+      "id": "2612.35476",
+      "rank": {
+        "full": 2,
+        "prefix": 3,
+        "centered": 13,
+        "paper": 8,
+        "sparse": 3,
+        "hybrid": 3
+      },
+      "prediction": {
+        "full": "2612.02557",
+        "prefix": "2612.02425",
+        "centered": "2612.27713",
+        "paper": "2612.27713",
+        "sparse": "2612.41432",
+        "hybrid": "2612.25872"
+      }
+    },
+    {
+      "id": "2612.35528",
+      "rank": {
+        "full": 5,
+        "prefix": 38,
+        "centered": 15,
+        "paper": 9,
+        "sparse": 4,
+        "hybrid": 4
+      },
+      "prediction": {
+        "full": "2612.13504",
+        "prefix": "2612.04174",
+        "centered": "2612.04174",
+        "paper": "2612.04174",
+        "sparse": "2612.07837",
+        "hybrid": "2612.04174"
+      }
+    },
+    {
+      "id": "2612.36271",
+      "rank": {
+        "full": 4,
+        "prefix": 14,
+        "centered": 14,
+        "paper": 16,
+        "sparse": 3,
+        "hybrid": 3
+      },
+      "prediction": {
+        "full": "2612.10935",
+        "prefix": "2612.10935",
+        "centered": "2612.10935",
+        "paper": "2612.10935",
+        "sparse": "2612.10935",
+        "hybrid": "2612.10935"
+      }
+    },
+    {
+      "id": "2612.36354",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.36354",
+        "prefix": "2612.36354",
+        "centered": "2612.36354",
+        "paper": "2612.36354",
+        "sparse": "2612.36354",
+        "hybrid": "2612.36354"
+      }
+    },
+    {
+      "id": "2612.36623",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.36623",
+        "prefix": "2612.36623",
+        "centered": "2612.36623",
+        "paper": "2612.36623",
+        "sparse": "2612.36623",
+        "hybrid": "2612.36623"
+      }
+    },
+    {
+      "id": "2612.36757",
+      "rank": {
+        "full": 2,
+        "prefix": 14,
+        "centered": 10,
+        "paper": 7,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.16782",
+        "prefix": "2612.14085",
+        "centered": "2612.16694",
+        "paper": "2612.14085",
+        "sparse": "2612.36757",
+        "hybrid": "2612.36757"
+      }
+    },
+    {
+      "id": "2612.36899",
+      "rank": {
+        "full": 767,
+        "prefix": 921,
+        "centered": 554,
+        "paper": 474,
+        "sparse": 475,
+        "hybrid": 512
+      },
+      "prediction": {
+        "full": "2612.06285",
+        "prefix": "2612.26255",
+        "centered": "2612.26255",
+        "paper": "2612.26255",
+        "sparse": "2612.06285",
+        "hybrid": "2612.06285"
+      }
+    },
+    {
+      "id": "2612.36998",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 33,
+        "hybrid": 7
+      },
+      "prediction": {
+        "full": "2612.36998",
+        "prefix": "2612.36998",
+        "centered": "2612.36998",
+        "paper": "2612.36998",
+        "sparse": "2612.00577",
+        "hybrid": "2612.34280"
+      }
+    },
+    {
+      "id": "2612.37373",
+      "rank": {
+        "full": 2,
+        "prefix": 2,
+        "centered": 2,
+        "paper": 2,
+        "sparse": 23,
+        "hybrid": 7
+      },
+      "prediction": {
+        "full": "2612.37753",
+        "prefix": "2612.37753",
+        "centered": "2612.37753",
+        "paper": "2612.37753",
+        "sparse": "2612.37753",
+        "hybrid": "2612.37753"
+      }
+    },
+    {
+      "id": "2612.37516",
+      "rank": {
+        "full": 10,
+        "prefix": 5,
+        "centered": 6,
+        "paper": 5,
+        "sparse": 33,
+        "hybrid": 12
+      },
+      "prediction": {
+        "full": "2612.13193",
+        "prefix": "2612.13193",
+        "centered": "2612.13193",
+        "paper": "2612.13193",
+        "sparse": "2611.34778",
+        "hybrid": "2611.34778"
+      }
+    },
+    {
+      "id": "2612.37697",
+      "rank": {
+        "full": 47,
+        "prefix": 35,
+        "centered": 43,
+        "paper": 39,
+        "sparse": 32,
+        "hybrid": 31
+      },
+      "prediction": {
+        "full": "2612.31529",
+        "prefix": "2612.31529",
+        "centered": "2612.31529",
+        "paper": "2612.31529",
+        "sparse": "2612.05396",
+        "hybrid": "2612.45348"
+      }
+    },
+    {
+      "id": "2612.37715",
+      "rank": {
+        "full": 20,
+        "prefix": 24,
+        "centered": 15,
+        "paper": 13,
+        "sparse": 4,
+        "hybrid": 7
+      },
+      "prediction": {
+        "full": "2612.04334",
+        "prefix": "2612.04334",
+        "centered": "2612.04334",
+        "paper": "2612.04334",
+        "sparse": "2612.06312",
+        "hybrid": "2612.04334"
+      }
+    },
+    {
+      "id": "2612.37736",
+      "rank": {
+        "full": 1,
+        "prefix": 15,
+        "centered": 13,
+        "paper": 11,
+        "sparse": 5,
+        "hybrid": 4
+      },
+      "prediction": {
+        "full": "2612.37736",
+        "prefix": "2612.19892",
+        "centered": "2612.19892",
+        "paper": "2612.19892",
+        "sparse": "2612.43363",
+        "hybrid": "2612.19892"
+      }
+    },
+    {
+      "id": "2612.37737",
+      "rank": {
+        "full": 3,
+        "prefix": 8,
+        "centered": 4,
+        "paper": 4,
+        "sparse": 6,
+        "hybrid": 3
+      },
+      "prediction": {
+        "full": "2612.35523",
+        "prefix": "2612.35523",
+        "centered": "2612.29130",
+        "paper": "2612.35523",
+        "sparse": "2612.35523",
+        "hybrid": "2612.35523"
+      }
+    },
+    {
+      "id": "2612.37754",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.37754",
+        "prefix": "2612.37754",
+        "centered": "2612.37754",
+        "paper": "2612.37754",
+        "sparse": "2612.37754",
+        "hybrid": "2612.37754"
+      }
+    },
+    {
+      "id": "2612.20083",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 3,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.20083",
+        "prefix": "2612.20083",
+        "centered": "2612.20083",
+        "paper": "2612.20083",
+        "sparse": "2612.00725",
+        "hybrid": "2612.20083"
+      }
+    },
+    {
+      "id": "2612.23287",
+      "rank": {
+        "full": 20,
+        "prefix": 38,
+        "centered": 72,
+        "paper": 88,
+        "sparse": 15,
+        "hybrid": 11
+      },
+      "prediction": {
+        "full": "2612.05870",
+        "prefix": "2612.05870",
+        "centered": "2605.10764",
+        "paper": "2612.05870",
+        "sparse": "2612.35519",
+        "hybrid": "2612.13385"
+      }
+    },
+    {
+      "id": "2612.32044",
+      "rank": {
+        "full": 1,
+        "prefix": 3,
+        "centered": 2,
+        "paper": 2,
+        "sparse": 4,
+        "hybrid": 2
+      },
+      "prediction": {
+        "full": "2612.32044",
+        "prefix": "2612.29446",
+        "centered": "2612.29446",
+        "paper": "2612.29446",
+        "sparse": "2612.00725",
+        "hybrid": "2612.00725"
+      }
+    },
+    {
+      "id": "2612.34691",
+      "rank": {
+        "full": 69,
+        "prefix": 121,
+        "centered": 63,
+        "paper": 26,
+        "sparse": 38,
+        "hybrid": 16
+      },
+      "prediction": {
+        "full": "2612.24280",
+        "prefix": "2612.02425",
+        "centered": "2612.02425",
+        "paper": "2611.39809",
+        "sparse": "2612.45943",
+        "hybrid": "2612.34082"
+      }
+    },
+    {
+      "id": "2612.35372",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 21,
+        "hybrid": 2
+      },
+      "prediction": {
+        "full": "2612.35372",
+        "prefix": "2612.35372",
+        "centered": "2612.35372",
+        "paper": "2612.35372",
+        "sparse": "2612.18270",
+        "hybrid": "2612.18270"
+      }
+    },
+    {
+      "id": "2612.36232",
+      "rank": {
+        "full": 2,
+        "prefix": 13,
+        "centered": 6,
+        "paper": 8,
+        "sparse": 2,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.41456",
+        "prefix": "2612.15467",
+        "centered": "2611.38050",
+        "paper": "2611.38050",
+        "sparse": "2611.41874",
+        "hybrid": "2612.36232"
+      }
+    },
+    {
+      "id": "2612.37032",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.37032",
+        "prefix": "2612.37032",
+        "centered": "2612.37032",
+        "paper": "2612.37032",
+        "sparse": "2612.37032",
+        "hybrid": "2612.37032"
+      }
+    },
+    {
+      "id": "2612.37438",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.37438",
+        "prefix": "2612.37438",
+        "centered": "2612.37438",
+        "paper": "2612.37438",
+        "sparse": "2612.37438",
+        "hybrid": "2612.37438"
+      }
+    },
+    {
+      "id": "2612.37536",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 2,
+        "hybrid": 2
+      },
+      "prediction": {
+        "full": "2612.37536",
+        "prefix": "2612.37536",
+        "centered": "2612.37536",
+        "paper": "2612.37536",
+        "sparse": "2612.24625",
+        "hybrid": "2612.24625"
+      }
+    },
+    {
+      "id": "2612.37874",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.37874",
+        "prefix": "2612.37874",
+        "centered": "2612.37874",
+        "paper": "2612.37874",
+        "sparse": "2612.37874",
+        "hybrid": "2612.37874"
+      }
+    },
+    {
+      "id": "2612.38306",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.38306",
+        "prefix": "2612.38306",
+        "centered": "2612.38306",
+        "paper": "2612.38306",
+        "sparse": "2612.38306",
+        "hybrid": "2612.38306"
+      }
+    },
+    {
+      "id": "2612.38446",
+      "rank": {
+        "full": 4,
+        "prefix": 2,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 2,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.38306",
+        "prefix": "2612.38306",
+        "centered": "2612.38446",
+        "paper": "2612.38446",
+        "sparse": "2611.38866",
+        "hybrid": "2612.38446"
+      }
+    },
+    {
+      "id": "2612.38570",
+      "rank": {
+        "full": 2,
+        "prefix": 2,
+        "centered": 3,
+        "paper": 3,
+        "sparse": 25,
+        "hybrid": 4
+      },
+      "prediction": {
+        "full": "2612.37536",
+        "prefix": "2612.37536",
+        "centered": "2612.37536",
+        "paper": "2612.37536",
+        "sparse": "2612.39241",
+        "hybrid": "2612.24625"
+      }
+    },
+    {
+      "id": "2612.38632",
+      "rank": {
+        "full": 2,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 2,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.06322",
+        "prefix": "2612.38632",
+        "centered": "2612.38632",
+        "paper": "2612.38632",
+        "sparse": "2612.16918",
+        "hybrid": "2612.38632"
+      }
+    },
+    {
+      "id": "2612.38896",
+      "rank": {
+        "full": 1,
+        "prefix": 29,
+        "centered": 46,
+        "paper": 34,
+        "sparse": 1,
+        "hybrid": 5
+      },
+      "prediction": {
+        "full": "2612.38896",
+        "prefix": "2612.02557",
+        "centered": "2612.02557",
+        "paper": "2612.02557",
+        "sparse": "2612.38896",
+        "hybrid": "2612.43363"
+      }
+    },
+    {
+      "id": "2612.39286",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.39286",
+        "prefix": "2612.39286",
+        "centered": "2612.39286",
+        "paper": "2612.39286",
+        "sparse": "2612.39286",
+        "hybrid": "2612.39286"
+      }
+    },
+    {
+      "id": "2612.39322",
+      "rank": {
+        "full": 1,
+        "prefix": 6,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 28,
+        "hybrid": 9
+      },
+      "prediction": {
+        "full": "2612.39322",
+        "prefix": "2612.41896",
+        "centered": "2612.39322",
+        "paper": "2612.39322",
+        "sparse": "2612.18631",
+        "hybrid": "2612.41896"
+      }
+    },
+    {
+      "id": "2612.39464",
+      "rank": {
+        "full": 498,
+        "prefix": 633,
+        "centered": 696,
+        "paper": 786,
+        "sparse": 587,
+        "hybrid": 760
+      },
+      "prediction": {
+        "full": "2612.30465",
+        "prefix": "2612.39608",
+        "centered": "2612.13428",
+        "paper": "2612.13428",
+        "sparse": "2612.03216",
+        "hybrid": "2612.21257"
+      }
+    },
+    {
+      "id": "2612.39594",
+      "rank": {
+        "full": 1,
+        "prefix": 6,
+        "centered": 6,
+        "paper": 6,
+        "sparse": 1,
+        "hybrid": 2
+      },
+      "prediction": {
+        "full": "2612.39594",
+        "prefix": "2612.21970",
+        "centered": "2612.18291",
+        "paper": "2612.04814",
+        "sparse": "2612.39594",
+        "hybrid": "2612.18291"
+      }
+    },
+    {
+      "id": "2612.39604",
+      "rank": {
+        "full": 8,
+        "prefix": 9,
+        "centered": 5,
+        "paper": 5,
+        "sparse": 25,
+        "hybrid": 9
+      },
+      "prediction": {
+        "full": "2612.32684",
+        "prefix": "2612.32684",
+        "centered": "2612.32684",
+        "paper": "2612.32684",
+        "sparse": "2612.32684",
+        "hybrid": "2612.32684"
+      }
+    },
+    {
+      "id": "2612.39608",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 3,
+        "paper": 3,
+        "sparse": 3,
+        "hybrid": 2
+      },
+      "prediction": {
+        "full": "2612.39608",
+        "prefix": "2612.39608",
+        "centered": "2612.24815",
+        "paper": "2612.24815",
+        "sparse": "2612.24815",
+        "hybrid": "2612.24815"
+      }
+    },
+    {
+      "id": "2612.39633",
+      "rank": {
+        "full": 21,
+        "prefix": 85,
+        "centered": 42,
+        "paper": 51,
+        "sparse": 78,
+        "hybrid": 44
+      },
+      "prediction": {
+        "full": "2612.12528",
+        "prefix": "2612.12528",
+        "centered": "2612.12528",
+        "paper": "2612.12528",
+        "sparse": "2612.12528",
+        "hybrid": "2612.12528"
+      }
+    },
+    {
+      "id": "2612.39740",
+      "rank": {
+        "full": 765,
+        "prefix": 578,
+        "centered": 231,
+        "paper": 186,
+        "sparse": 304,
+        "hybrid": 234
+      },
+      "prediction": {
+        "full": "2612.03790",
+        "prefix": "2612.03790",
+        "centered": "2612.03790",
+        "paper": "2612.03790",
+        "sparse": "2612.03790",
+        "hybrid": "2612.03790"
+      }
+    },
+    {
+      "id": "2507.14503",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2507.14503",
+        "prefix": "2507.14503",
+        "centered": "2507.14503",
+        "paper": "2507.14503",
+        "sparse": "2507.14503",
+        "hybrid": "2507.14503"
+      }
+    },
+    {
+      "id": "2612.30876",
+      "rank": {
+        "full": 2,
+        "prefix": 4,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.39846",
+        "prefix": "2611.38227",
+        "centered": "2612.30876",
+        "paper": "2612.30876",
+        "sparse": "2612.30876",
+        "hybrid": "2612.30876"
+      }
+    },
+    {
+      "id": "2612.31967",
+      "rank": {
+        "full": 26,
+        "prefix": 22,
+        "centered": 7,
+        "paper": 9,
+        "sparse": 158,
+        "hybrid": 26
+      },
+      "prediction": {
+        "full": "2612.26255",
+        "prefix": "2612.22951",
+        "centered": "2612.22951",
+        "paper": "2612.22951",
+        "sparse": "2612.37946",
+        "hybrid": "2612.06455"
+      }
+    },
+    {
+      "id": "2612.34280",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 3,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.34280",
+        "prefix": "2612.34280",
+        "centered": "2612.34280",
+        "paper": "2612.34280",
+        "sparse": "2612.21959",
+        "hybrid": "2612.34280"
+      }
+    },
+    {
+      "id": "2612.34295",
+      "rank": {
+        "full": 338,
+        "prefix": 511,
+        "centered": 380,
+        "paper": 292,
+        "sparse": 482,
+        "hybrid": 409
+      },
+      "prediction": {
+        "full": "2612.45073",
+        "prefix": "2612.45073",
+        "centered": "2612.45073",
+        "paper": "2612.45073",
+        "sparse": "2612.45073",
+        "hybrid": "2612.45073"
+      }
+    },
+    {
+      "id": "2612.37326",
+      "rank": {
+        "full": 2,
+        "prefix": 2,
+        "centered": 1,
+        "paper": 2,
+        "sparse": 2,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.07331",
+        "prefix": "2612.07331",
+        "centered": "2612.37326",
+        "paper": "2612.07331",
+        "sparse": "2612.14234",
+        "hybrid": "2612.37326"
+      }
+    },
+    {
+      "id": "2612.37946",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.37946",
+        "prefix": "2612.37946",
+        "centered": "2612.37946",
+        "paper": "2612.37946",
+        "sparse": "2612.37946",
+        "hybrid": "2612.37946"
+      }
+    },
+    {
+      "id": "2612.38897",
+      "rank": {
+        "full": 45,
+        "prefix": 26,
+        "centered": 8,
+        "paper": 7,
+        "sparse": 96,
+        "hybrid": 27
+      },
+      "prediction": {
+        "full": "2612.24502",
+        "prefix": "2612.24502",
+        "centered": "2612.24502",
+        "paper": "2612.24502",
+        "sparse": "2612.24502",
+        "hybrid": "2612.24502"
+      }
+    },
+    {
+      "id": "2612.38977",
+      "rank": {
+        "full": 34,
+        "prefix": 73,
+        "centered": 33,
+        "paper": 43,
+        "sparse": 12,
+        "hybrid": 6
+      },
+      "prediction": {
+        "full": "2612.08204",
+        "prefix": "2612.31817",
+        "centered": "2612.31817",
+        "paper": "2612.31817",
+        "sparse": "2612.33738",
+        "hybrid": "2611.36547"
+      }
+    },
+    {
+      "id": "2612.39025",
+      "rank": {
+        "full": 221,
+        "prefix": 222,
+        "centered": 186,
+        "paper": 188,
+        "sparse": 142,
+        "hybrid": 172
+      },
+      "prediction": {
+        "full": "2612.33016",
+        "prefix": "2612.33016",
+        "centered": "2612.33016",
+        "paper": "2612.33016",
+        "sparse": "2612.34255",
+        "hybrid": "2612.33016"
+      }
+    },
+    {
+      "id": "2612.39741",
+      "rank": {
+        "full": 53,
+        "prefix": 71,
+        "centered": 22,
+        "paper": 17,
+        "sparse": 7,
+        "hybrid": 8
+      },
+      "prediction": {
+        "full": "2611.41862",
+        "prefix": "2611.41862",
+        "centered": "2611.41862",
+        "paper": "2611.41862",
+        "sparse": "2611.41862",
+        "hybrid": "2611.41862"
+      }
+    },
+    {
+      "id": "2612.39800",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.39800",
+        "prefix": "2612.39800",
+        "centered": "2612.39800",
+        "paper": "2612.39800",
+        "sparse": "2612.39800",
+        "hybrid": "2612.39800"
+      }
+    },
+    {
+      "id": "2612.39846",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.39846",
+        "prefix": "2612.39846",
+        "centered": "2612.39846",
+        "paper": "2612.39846",
+        "sparse": "2612.39846",
+        "hybrid": "2612.39846"
+      }
+    },
+    {
+      "id": "2612.40097",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.40097",
+        "prefix": "2612.40097",
+        "centered": "2612.40097",
+        "paper": "2612.40097",
+        "sparse": "2612.40097",
+        "hybrid": "2612.40097"
+      }
+    },
+    {
+      "id": "2612.40954",
+      "rank": {
+        "full": 1,
+        "prefix": 4,
+        "centered": 5,
+        "paper": 5,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.40954",
+        "prefix": "2612.03212",
+        "centered": "2612.03212",
+        "paper": "2612.03212",
+        "sparse": "2612.40954",
+        "hybrid": "2612.40954"
+      }
+    },
+    {
+      "id": "2612.40964",
+      "rank": {
+        "full": 587,
+        "prefix": 501,
+        "centered": 715,
+        "paper": 802,
+        "sparse": 547,
+        "hybrid": 720
+      },
+      "prediction": {
+        "full": "2611.39719",
+        "prefix": "2611.39719",
+        "centered": "2612.05419",
+        "paper": "2611.41909",
+        "sparse": "2612.05419",
+        "hybrid": "2612.05419"
+      }
+    },
+    {
+      "id": "2612.41057",
+      "rank": {
+        "full": 106,
+        "prefix": 398,
+        "centered": 263,
+        "paper": 251,
+        "sparse": 620,
+        "hybrid": 423
+      },
+      "prediction": {
+        "full": "2611.41862",
+        "prefix": "2611.41862",
+        "centered": "2611.41862",
+        "paper": "2611.41862",
+        "sparse": "2611.41862",
+        "hybrid": "2611.41862"
+      }
+    },
+    {
+      "id": "2612.41084",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.41084",
+        "prefix": "2612.41084",
+        "centered": "2612.41084",
+        "paper": "2612.41084",
+        "sparse": "2612.41084",
+        "hybrid": "2612.41084"
+      }
+    },
+    {
+      "id": "2612.41229",
+      "rank": {
+        "full": 113,
+        "prefix": 75,
+        "centered": 23,
+        "paper": 44,
+        "sparse": 131,
+        "hybrid": 56
+      },
+      "prediction": {
+        "full": "2612.20086",
+        "prefix": "2612.20086",
+        "centered": "2612.20086",
+        "paper": "2612.20086",
+        "sparse": "2612.01413",
+        "hybrid": "2612.03355"
+      }
+    },
+    {
+      "id": "2612.41332",
+      "rank": {
+        "full": 204,
+        "prefix": 131,
+        "centered": 75,
+        "paper": 42,
+        "sparse": 55,
+        "hybrid": 34
+      },
+      "prediction": {
+        "full": "2612.15482",
+        "prefix": "2612.04778",
+        "centered": "2612.04778",
+        "paper": "2612.04778",
+        "sparse": "2612.00725",
+        "hybrid": "2612.11792"
+      }
+    },
+    {
+      "id": "2612.41432",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.41432",
+        "prefix": "2612.41432",
+        "centered": "2612.41432",
+        "paper": "2612.41432",
+        "sparse": "2612.41432",
+        "hybrid": "2612.41432"
+      }
+    },
+    {
+      "id": "2612.41443",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.41443",
+        "prefix": "2612.41443",
+        "centered": "2612.41443",
+        "paper": "2612.41443",
+        "sparse": "2612.41443",
+        "hybrid": "2612.41443"
+      }
+    },
+    {
+      "id": "2612.41450",
+      "rank": {
+        "full": 7,
+        "prefix": 10,
+        "centered": 11,
+        "paper": 13,
+        "sparse": 14,
+        "hybrid": 11
+      },
+      "prediction": {
+        "full": "2611.41879",
+        "prefix": "2612.33075",
+        "centered": "2612.33075",
+        "paper": "2612.33075",
+        "sparse": "2612.25663",
+        "hybrid": "2611.36706"
+      }
+    },
+    {
+      "id": "2612.32646",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 5,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.32646",
+        "prefix": "2612.32646",
+        "centered": "2612.32646",
+        "paper": "2612.32646",
+        "sparse": "2612.21257",
+        "hybrid": "2612.32646"
+      }
+    },
+    {
+      "id": "2612.34357",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.34357",
+        "prefix": "2612.34357",
+        "centered": "2612.34357",
+        "paper": "2612.34357",
+        "sparse": "2612.34357",
+        "hybrid": "2612.34357"
+      }
+    },
+    {
+      "id": "2612.35525",
+      "rank": {
+        "full": 114,
+        "prefix": 165,
+        "centered": 164,
+        "paper": 152,
+        "sparse": 23,
+        "hybrid": 62
+      },
+      "prediction": {
+        "full": "2612.22396",
+        "prefix": "2611.39719",
+        "centered": "2611.39719",
+        "paper": "2612.22396",
+        "sparse": "2611.38678",
+        "hybrid": "2612.22396"
+      }
+    },
+    {
+      "id": "2612.37545",
+      "rank": {
+        "full": 10,
+        "prefix": 13,
+        "centered": 9,
+        "paper": 15,
+        "sparse": 2,
+        "hybrid": 4
+      },
+      "prediction": {
+        "full": "2611.36272",
+        "prefix": "2612.24815",
+        "centered": "2612.29437",
+        "paper": "2612.29437",
+        "sparse": "2612.24815",
+        "hybrid": "2612.24815"
+      }
+    },
+    {
+      "id": "2612.37610",
+      "rank": {
+        "full": 69,
+        "prefix": 89,
+        "centered": 129,
+        "paper": 187,
+        "sparse": 34,
+        "hybrid": 61
+      },
+      "prediction": {
+        "full": "2612.11416",
+        "prefix": "2612.41454",
+        "centered": "2612.41454",
+        "paper": "2612.41454",
+        "sparse": "2612.15996",
+        "hybrid": "2612.41454"
+      }
+    },
+    {
+      "id": "2612.38166",
+      "rank": {
+        "full": 2,
+        "prefix": 4,
+        "centered": 5,
+        "paper": 2,
+        "sparse": 2,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.04177",
+        "prefix": "2612.04177",
+        "centered": "2612.04177",
+        "paper": "2612.04177",
+        "sparse": "2612.26372",
+        "hybrid": "2612.38166"
+      }
+    },
+    {
+      "id": "2612.39241",
+      "rank": {
+        "full": 42,
+        "prefix": 107,
+        "centered": 40,
+        "paper": 66,
+        "sparse": 20,
+        "hybrid": 9
+      },
+      "prediction": {
+        "full": "2612.24280",
+        "prefix": "2612.15931",
+        "centered": "2612.16984",
+        "paper": "2612.16984",
+        "sparse": "2612.21257",
+        "hybrid": "2612.29217"
+      }
+    },
+    {
+      "id": "2612.40074",
+      "rank": {
+        "full": 927,
+        "prefix": 956,
+        "centered": 349,
+        "paper": 465,
+        "sparse": 731,
+        "hybrid": 656
+      },
+      "prediction": {
+        "full": "2612.45073",
+        "prefix": "2612.01413",
+        "centered": "2612.01413",
+        "paper": "2612.01413",
+        "sparse": "2612.15631",
+        "hybrid": "2612.15631"
+      }
+    },
+    {
+      "id": "2612.40707",
+      "rank": {
+        "full": 2,
+        "prefix": 2,
+        "centered": 2,
+        "paper": 2,
+        "sparse": 21,
+        "hybrid": 6
+      },
+      "prediction": {
+        "full": "2612.34082",
+        "prefix": "2612.34082",
+        "centered": "2612.34082",
+        "paper": "2612.34082",
+        "sparse": "2612.34082",
+        "hybrid": "2612.34082"
+      }
+    },
+    {
+      "id": "2612.40783",
+      "rank": {
+        "full": 345,
+        "prefix": 322,
+        "centered": 156,
+        "paper": 163,
+        "sparse": 360,
+        "hybrid": 234
+      },
+      "prediction": {
+        "full": "2612.19034",
+        "prefix": "2612.34071",
+        "centered": "2612.34071",
+        "paper": "2612.34071",
+        "sparse": "2612.19034",
+        "hybrid": "2612.18192"
+      }
+    },
+    {
+      "id": "2612.40950",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.40950",
+        "prefix": "2612.40950",
+        "centered": "2612.40950",
+        "paper": "2612.40950",
+        "sparse": "2612.40950",
+        "hybrid": "2612.40950"
+      }
+    },
+    {
+      "id": "2612.41456",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.41456",
+        "prefix": "2612.41456",
+        "centered": "2612.41456",
+        "paper": "2612.41456",
+        "sparse": "2612.41456",
+        "hybrid": "2612.41456"
+      }
+    },
+    {
+      "id": "2612.21216",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.21216",
+        "prefix": "2612.21216",
+        "centered": "2612.21216",
+        "paper": "2612.21216",
+        "sparse": "2612.21216",
+        "hybrid": "2612.21216"
+      }
+    },
+    {
+      "id": "2612.27445",
+      "rank": {
+        "full": 1,
+        "prefix": 2,
+        "centered": 2,
+        "paper": 2,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.27445",
+        "prefix": "2612.21487",
+        "centered": "2612.21487",
+        "paper": "2612.21487",
+        "sparse": "2612.27445",
+        "hybrid": "2612.27445"
+      }
+    },
+    {
+      "id": "2612.31986",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.31986",
+        "prefix": "2612.31986",
+        "centered": "2612.31986",
+        "paper": "2612.31986",
+        "sparse": "2612.31986",
+        "hybrid": "2612.31986"
+      }
+    },
+    {
+      "id": "2612.37636",
+      "rank": {
+        "full": 348,
+        "prefix": 128,
+        "centered": 39,
+        "paper": 42,
+        "sparse": 154,
+        "hybrid": 70
+      },
+      "prediction": {
+        "full": "2612.21511",
+        "prefix": "2612.36354",
+        "centered": "2612.36354",
+        "paper": "2612.36354",
+        "sparse": "2612.39241",
+        "hybrid": "2612.36354"
+      }
+    },
+    {
+      "id": "2612.37771",
+      "rank": {
+        "full": 617,
+        "prefix": 815,
+        "centered": 383,
+        "paper": 378,
+        "sparse": 956,
+        "hybrid": 655
+      },
+      "prediction": {
+        "full": "2612.38888",
+        "prefix": "2612.30317",
+        "centered": "2612.38888",
+        "paper": "2612.38888",
+        "sparse": "2612.06003",
+        "hybrid": "2612.30317"
+      }
+    },
+    {
+      "id": "2612.41896",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.41896",
+        "prefix": "2612.41896",
+        "centered": "2612.41896",
+        "paper": "2612.41896",
+        "sparse": "2612.41896",
+        "hybrid": "2612.41896"
+      }
+    },
+    {
+      "id": "2612.41976",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.41976",
+        "prefix": "2612.41976",
+        "centered": "2612.41976",
+        "paper": "2612.41976",
+        "sparse": "2612.41976",
+        "hybrid": "2612.41976"
+      }
+    },
+    {
+      "id": "2612.42338",
+      "rank": {
+        "full": 3,
+        "prefix": 4,
+        "centered": 4,
+        "paper": 3,
+        "sparse": 16,
+        "hybrid": 7
+      },
+      "prediction": {
+        "full": "2612.07966",
+        "prefix": "2612.12528",
+        "centered": "2612.07966",
+        "paper": "2612.07966",
+        "sparse": "2612.18985",
+        "hybrid": "2612.18985"
+      }
+    },
+    {
+      "id": "2612.42665",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.42665",
+        "prefix": "2612.42665",
+        "centered": "2612.42665",
+        "paper": "2612.42665",
+        "sparse": "2612.42665",
+        "hybrid": "2612.42665"
+      }
+    },
+    {
+      "id": "2612.42984",
+      "rank": {
+        "full": 2,
+        "prefix": 4,
+        "centered": 3,
+        "paper": 3,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.11322",
+        "prefix": "2611.34397",
+        "centered": "2612.11322",
+        "paper": "2612.11322",
+        "sparse": "2612.42984",
+        "hybrid": "2612.42984"
+      }
+    },
+    {
+      "id": "2612.44071",
+      "rank": {
+        "full": 4,
+        "prefix": 11,
+        "centered": 10,
+        "paper": 9,
+        "sparse": 3,
+        "hybrid": 4
+      },
+      "prediction": {
+        "full": "2612.37032",
+        "prefix": "2612.37032",
+        "centered": "2612.37032",
+        "paper": "2612.37032",
+        "sparse": "2612.24835",
+        "hybrid": "2612.37032"
+      }
+    },
+    {
+      "id": "2612.44197",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.44197",
+        "prefix": "2612.44197",
+        "centered": "2612.44197",
+        "paper": "2612.44197",
+        "sparse": "2612.44197",
+        "hybrid": "2612.44197"
+      }
+    },
+    {
+      "id": "2612.44265",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.44265",
+        "prefix": "2612.44265",
+        "centered": "2612.44265",
+        "paper": "2612.44265",
+        "sparse": "2612.44265",
+        "hybrid": "2612.44265"
+      }
+    },
+    {
+      "id": "2612.44391",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.44391",
+        "prefix": "2612.44391",
+        "centered": "2612.44391",
+        "paper": "2612.44391",
+        "sparse": "2612.44391",
+        "hybrid": "2612.44391"
+      }
+    },
+    {
+      "id": "2612.44397",
+      "rank": {
+        "full": 10,
+        "prefix": 5,
+        "centered": 5,
+        "paper": 5,
+        "sparse": 8,
+        "hybrid": 6
+      },
+      "prediction": {
+        "full": "2612.03907",
+        "prefix": "2612.03907",
+        "centered": "2612.11533",
+        "paper": "2612.11533",
+        "sparse": "2612.03907",
+        "hybrid": "2612.03907"
+      }
+    },
+    {
+      "id": "2612.44439",
+      "rank": {
+        "full": 3,
+        "prefix": 15,
+        "centered": 22,
+        "paper": 10,
+        "sparse": 1,
+        "hybrid": 4
+      },
+      "prediction": {
+        "full": "2612.45443",
+        "prefix": "2612.15683",
+        "centered": "2612.45443",
+        "paper": "2612.45443",
+        "sparse": "2612.44439",
+        "hybrid": "2612.45443"
+      }
+    },
+    {
+      "id": "2612.44518",
+      "rank": {
+        "full": 18,
+        "prefix": 25,
+        "centered": 46,
+        "paper": 20,
+        "sparse": 1,
+        "hybrid": 5
+      },
+      "prediction": {
+        "full": "2611.37932",
+        "prefix": "2612.31059",
+        "centered": "2612.31059",
+        "paper": "2612.13205",
+        "sparse": "2612.44518",
+        "hybrid": "2612.31059"
+      }
+    },
+    {
+      "id": "2612.44940",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.44940",
+        "prefix": "2612.44940",
+        "centered": "2612.44940",
+        "paper": "2612.44940",
+        "sparse": "2612.44940",
+        "hybrid": "2612.44940"
+      }
+    },
+    {
+      "id": "2612.45079",
+      "rank": {
+        "full": 4,
+        "prefix": 34,
+        "centered": 41,
+        "paper": 29,
+        "sparse": 2,
+        "hybrid": 3
+      },
+      "prediction": {
+        "full": "2612.14598",
+        "prefix": "2612.14598",
+        "centered": "2612.14598",
+        "paper": "2612.14598",
+        "sparse": "2612.11533",
+        "hybrid": "2612.14598"
+      }
+    },
+    {
+      "id": "2612.45136",
+      "rank": {
+        "full": 2,
+        "prefix": 5,
+        "centered": 3,
+        "paper": 2,
+        "sparse": 2,
+        "hybrid": 2
+      },
+      "prediction": {
+        "full": "2611.36487",
+        "prefix": "2611.36487",
+        "centered": "2611.36487",
+        "paper": "2611.36487",
+        "sparse": "2611.36487",
+        "hybrid": "2611.36487"
+      }
+    },
+    {
+      "id": "2612.45296",
+      "rank": {
+        "full": 122,
+        "prefix": 145,
+        "centered": 48,
+        "paper": 30,
+        "sparse": 37,
+        "hybrid": 27
+      },
+      "prediction": {
+        "full": "2612.12517",
+        "prefix": "2612.12517",
+        "centered": "2612.12517",
+        "paper": "2612.12517",
+        "sparse": "2612.12517",
+        "hybrid": "2612.12517"
+      }
+    },
+    {
+      "id": "2612.45387",
+      "rank": {
+        "full": 22,
+        "prefix": 53,
+        "centered": 50,
+        "paper": 34,
+        "sparse": 9,
+        "hybrid": 17
+      },
+      "prediction": {
+        "full": "2612.03212",
+        "prefix": "2612.03212",
+        "centered": "2612.17541",
+        "paper": "2612.17541",
+        "sparse": "2612.37736",
+        "hybrid": "2612.19892"
+      }
+    },
+    {
+      "id": "2609.35806",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 2,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2609.35806",
+        "prefix": "2609.35806",
+        "centered": "2609.35806",
+        "paper": "2609.35806",
+        "sparse": "2612.06456",
+        "hybrid": "2609.35806"
+      }
+    },
+    {
+      "id": "2612.43363",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 4,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.43363",
+        "prefix": "2612.43363",
+        "centered": "2612.43363",
+        "paper": "2612.43363",
+        "sparse": "2612.13675",
+        "hybrid": "2612.43363"
+      }
+    },
+    {
+      "id": "2612.43639",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 4,
+        "hybrid": 2
+      },
+      "prediction": {
+        "full": "2612.43639",
+        "prefix": "2612.43639",
+        "centered": "2612.43639",
+        "paper": "2612.43639",
+        "sparse": "2612.15996",
+        "hybrid": "2612.36781"
+      }
+    },
+    {
+      "id": "2612.43752",
+      "rank": {
+        "full": 23,
+        "prefix": 59,
+        "centered": 127,
+        "paper": 136,
+        "sparse": 2,
+        "hybrid": 26
+      },
+      "prediction": {
+        "full": "2612.19990",
+        "prefix": "2612.05419",
+        "centered": "2612.05419",
+        "paper": "2612.23913",
+        "sparse": "2612.06392",
+        "hybrid": "2612.06392"
+      }
+    },
+    {
+      "id": "2612.43785",
+      "rank": {
+        "full": 10,
+        "prefix": 13,
+        "centered": 6,
+        "paper": 7,
+        "sparse": 299,
+        "hybrid": 34
+      },
+      "prediction": {
+        "full": "2612.46915",
+        "prefix": "2612.13385",
+        "centered": "2612.13385",
+        "paper": "2612.13385",
+        "sparse": "2612.35377",
+        "hybrid": "2612.08857"
+      }
+    },
+    {
+      "id": "2612.43893",
+      "rank": {
+        "full": 113,
+        "prefix": 279,
+        "centered": 84,
+        "paper": 89,
+        "sparse": 113,
+        "hybrid": 90
+      },
+      "prediction": {
+        "full": "2612.11416",
+        "prefix": "2612.11416",
+        "centered": "2612.35524",
+        "paper": "2612.35524",
+        "sparse": "2612.11416",
+        "hybrid": "2612.41332"
+      }
+    },
+    {
+      "id": "2612.44936",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.44936",
+        "prefix": "2612.44936",
+        "centered": "2612.44936",
+        "paper": "2612.44936",
+        "sparse": "2612.44936",
+        "hybrid": "2612.44936"
+      }
+    },
+    {
+      "id": "2612.45348",
+      "rank": {
+        "full": 5,
+        "prefix": 6,
+        "centered": 7,
+        "paper": 7,
+        "sparse": 5,
+        "hybrid": 5
+      },
+      "prediction": {
+        "full": "2612.07890",
+        "prefix": "2612.07890",
+        "centered": "2612.07890",
+        "paper": "2612.07890",
+        "sparse": "2612.07890",
+        "hybrid": "2612.07890"
+      }
+    },
+    {
+      "id": "2612.45409",
+      "rank": {
+        "full": 144,
+        "prefix": 49,
+        "centered": 40,
+        "paper": 31,
+        "sparse": 175,
+        "hybrid": 57
+      },
+      "prediction": {
+        "full": "2612.19990",
+        "prefix": "2612.02428",
+        "centered": "2612.05419",
+        "paper": "2612.05419",
+        "sparse": "2611.34292",
+        "hybrid": "2612.05419"
+      }
+    },
+    {
+      "id": "2612.45443",
+      "rank": {
+        "full": 39,
+        "prefix": 58,
+        "centered": 59,
+        "paper": 63,
+        "sparse": 3,
+        "hybrid": 15
+      },
+      "prediction": {
+        "full": "2612.02428",
+        "prefix": "2612.02428",
+        "centered": "2612.02428",
+        "paper": "2612.02428",
+        "sparse": "2612.02428",
+        "hybrid": "2612.02428"
+      }
+    },
+    {
+      "id": "2612.45943",
+      "rank": {
+        "full": 2,
+        "prefix": 3,
+        "centered": 2,
+        "paper": 2,
+        "sparse": 1,
+        "hybrid": 2
+      },
+      "prediction": {
+        "full": "2611.37432",
+        "prefix": "2611.37432",
+        "centered": "2611.37432",
+        "paper": "2611.37432",
+        "sparse": "2612.45943",
+        "hybrid": "2611.37432"
+      }
+    },
+    {
+      "id": "2612.46070",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.46070",
+        "prefix": "2612.46070",
+        "centered": "2612.46070",
+        "paper": "2612.46070",
+        "sparse": "2612.46070",
+        "hybrid": "2612.46070"
+      }
+    },
+    {
+      "id": "2612.46308",
+      "rank": {
+        "full": 65,
+        "prefix": 36,
+        "centered": 4,
+        "paper": 4,
+        "sparse": 12,
+        "hybrid": 2
+      },
+      "prediction": {
+        "full": "2611.40610",
+        "prefix": "2612.01153",
+        "centered": "2612.01153",
+        "paper": "2612.01153",
+        "sparse": "2612.18324",
+        "hybrid": "2612.15943"
+      }
+    },
+    {
+      "id": "2612.46632",
+      "rank": {
+        "full": 1,
+        "prefix": 4,
+        "centered": 6,
+        "paper": 7,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.46632",
+        "prefix": "2612.34577",
+        "centered": "2612.36757",
+        "paper": "2612.36757",
+        "sparse": "2612.46632",
+        "hybrid": "2612.46632"
+      }
+    },
+    {
+      "id": "2612.46746",
+      "rank": {
+        "full": 2,
+        "prefix": 2,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2611.39694",
+        "prefix": "2611.39694",
+        "centered": "2612.46746",
+        "paper": "2612.46746",
+        "sparse": "2612.46746",
+        "hybrid": "2612.46746"
+      }
+    },
+    {
+      "id": "2612.46915",
+      "rank": {
+        "full": 1,
+        "prefix": 1,
+        "centered": 2,
+        "paper": 2,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.46915",
+        "prefix": "2612.46915",
+        "centered": "2612.07718",
+        "paper": "2612.07718",
+        "sparse": "2612.46915",
+        "hybrid": "2612.46915"
+      }
+    },
+    {
+      "id": "2612.46997",
+      "rank": {
+        "full": 1,
+        "prefix": 4,
+        "centered": 1,
+        "paper": 1,
+        "sparse": 1,
+        "hybrid": 1
+      },
+      "prediction": {
+        "full": "2612.46997",
+        "prefix": "2612.06312",
+        "centered": "2612.46997",
+        "paper": "2612.46997",
+        "sparse": "2612.46997",
+        "hybrid": "2612.46997"
+      }
+    },
+    {
+      "id": "2612.47029",
+      "rank": {
+        "full": 2,
+        "prefix": 17,
+        "centered": 4,
+        "paper": 4,
+        "sparse": 1,
+        "hybrid": 2
+      },
+      "prediction": {
+        "full": "2612.18922",
+        "prefix": "2612.18922",
+        "centered": "2612.18922",
+        "paper": "2612.18922",
+        "sparse": "2612.47029",
+        "hybrid": "2612.18922"
+      }
+    }
+  ]
+}

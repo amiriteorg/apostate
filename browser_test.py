@@ -38,6 +38,43 @@ import verdict_study
 from audit import audit
 
 
+def check_paper(p, width):
+    """Compare first results, move among losses and filter titles with no network."""
+    import paper_reader
+
+    p.goto((paper_reader.HERE / "index.html").resolve().as_uri())
+    p.wait_for_selector("#viewer")
+    assert p.locator("#results tr[aria-current] td").all_text_contents() == [
+        "58",
+        "78",
+        "90",
+    ]
+    assert p.input_value("#filter") == "lost"
+    assert p.inner_text("#query").startswith("1 of 2")
+    assert p.get_attribute("#key", "href") == p.get_attribute("#match", "href")
+    p.click("#next")
+    url = p.url
+    p.reload()
+    p.wait_for_selector("#viewer")
+    assert p.url == url and p.inner_text("#query").startswith("2 of 2")
+    p.select_option("#filter", "gained")
+    assert p.inner_text("#query").startswith("1 of 6")
+    assert p.get_attribute("#key", "href") == p.get_attribute("#top", "href")
+    p.select_option("#method", "full")
+    assert p.inner_text("#other").startswith("Full 768")
+    p.click("a[href='#titles']")
+    p.fill("#find", "zzzzzzzzzz")
+    assert p.inner_text("#count") == "Showing 0 of 0 matches"
+    p.fill("#find", "model")
+    assert p.locator("#list li").count() == 10
+    p.click("#more")
+    assert p.locator("#list li").count() == 30
+    p.fill("#find", "")
+    assert p.inner_text("#count") == "Showing 10 of 992 matches"
+    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    print(width, "paper retrieval, gains, losses and title search passed")
+
+
 def check_layout(p, width):
     """Check all three layouts, the separate camp test and a private file round trip."""
     import layout
@@ -3210,6 +3247,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_paper(p, width)
         check_layout(p, width)
         check_cross(p, width)
         check_scope(p, width)
