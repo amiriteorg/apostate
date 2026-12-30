@@ -36,22 +36,25 @@ def compact(raw):
     return saved
 
 
-def load(host):
-    data = read(study.HERE / f"{host}.json")
-    pins = read(study.HERE / "inputs.json")
-    groups = study.groups()
+def load(host, experiment=study, *, data=None):
+    if host not in runner.HOSTS:
+        raise ValueError("Unknown study host.")
+    if data is None:
+        data = read(experiment.HERE / f"{host}.json")
+    pins = read(experiment.HERE / "inputs.json")
+    groups = experiment.groups()
     if (
         fingerprint(groups) != pins["groups"]
-        or fingerprint(read(study.HERE / "cases.json")) != pins["cases"]
+        or fingerprint(read(experiment.HERE / "cases.json")) != pins["cases"]
     ):
         raise ValueError("The registered prompts changed.")
     return name_report.validate(
         data,
-        runner.identity(host),
+        runner.identity(host, experiment),
         groups,
         runner.MODES,
         pins["small" if host == "small" else "4b"],
-        read(study.HERE / "pieces.json"),
+        read(experiment.HERE / "pieces.json"),
     )
 
 

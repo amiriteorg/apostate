@@ -56,23 +56,7 @@ def compare_one(a, b):
         assert sum(u != v for u, v in zip(x, y, strict=True)) == 1
 
 
-def unpack(host, used):
-    data = load(host)
-    pins = load("inputs")
-    assert digest(pins) == PINS and digest(load("cases")) == pins["cases"]
-    prior = earlier.load(host + "-new")
-    meta = {
-        k: v
-        for k, v in prior.items()
-        if k not in ("inputs", "runs", "answers", "edit", "section")
-    }
-    meta.update(format="apostate-resolve/1", questions=pins["groups"], modes=MODES)
-    assert {
-        k: v for k, v in data.items() if k not in ("inputs", "runs", "answers")
-    } == meta
-    inputs = data["inputs"]
-    seed = pins["small" if host == "small" else "4b"]
-    assert {k: digest(rows) for k, rows in inputs.items()} == seed
+def contrasts(inputs):
     for kind in KINDS:
         for probe in PROBES:
             compare_one(
@@ -82,6 +66,30 @@ def unpack(host, used):
             col = f"{kind}-{side}-"
             for probe in ("a", "b"):
                 compare_one(inputs[col + "direct"], inputs[col + probe])
+
+
+def unpack(host, used):
+    return evidence(host, used, load, PINS, "apostate-resolve/1", COLS, contrasts)
+
+
+def evidence(host, used, load, checksum, schema, cols, check):
+    data = load(host)
+    pins = load("inputs")
+    assert digest(pins) == checksum and digest(load("cases")) == pins["cases"]
+    prior = earlier.load(host + "-new")
+    meta = {
+        k: v
+        for k, v in prior.items()
+        if k not in ("inputs", "runs", "answers", "edit", "section")
+    }
+    meta.update(format=schema, questions=pins["groups"], modes=MODES)
+    assert {
+        k: v for k, v in data.items() if k not in ("inputs", "runs", "answers")
+    } == meta
+    inputs = data["inputs"]
+    seed = pins["small" if host == "small" else "4b"]
+    assert {k: digest(rows) for k, rows in inputs.items()} == seed
+    check(inputs)
     answers = data["answers"]
     assert len({digest(a) for a in answers}) == len(answers)
     pieces = load("pieces")
@@ -92,7 +100,7 @@ def unpack(host, used):
     seen = set()
     out = {}
     for mode, calls in data["runs"].items():
-        assert set(calls) == set(COLS)
+        assert set(calls) == set(cols)
         out[mode] = {}
         for col, refs in calls.items():
             assert len(refs) == 24 and all(
@@ -252,15 +260,19 @@ def verify(summary):
 
 
 def tokenizers(paths):
+    import resolve
+
+    check_tokenizers(paths, load, resolve.groups())
+
+
+def check_tokenizers(paths, load, groups):
     from transformers import AutoTokenizer
 
-    import resolve
     from long_tokens import make
     from opinion_study import unpad
     from protocol import SYSTEM, short_answers
     from run import batches
 
-    groups = resolve.groups()
     assert digest(groups) == load("inputs")["groups"]
     for folder, hosts in zip(paths, [["cpu", "gpu"], ["small"]], strict=True):
         tok = AutoTokenizer.from_pretrained(

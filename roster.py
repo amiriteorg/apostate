@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Test partial records. Add --brief for the one-word follow-up or --report for both published studies. Use --exact FILE for exclusive labels without a model."""
+"""Test partial records. Add --brief for the one-word follow-up or --report for both published studies. Use --exact FILE for literal labels without a model. Set exclusive to false per row for multiple labels."""
 
 import argparse
 import json
@@ -112,10 +112,15 @@ def published():
 
 
 def exact(row):
-    """For single-valued lists only. The supplied strings must be exact, exclusive labels."""
+    """Each label is exclusive unless the structured record explicitly permits several."""
+    if not row or not isinstance(row, dict):
+        raise ValueError("Provide a structured record.")
+    row = row.copy()
+    exclusive = row.pop("exclusive", True)
+    if type(exclusive) is not bool:
+        raise ValueError("exclusive must be true or false.")
     aliases = {}
-    if isinstance(row, dict) and "aliases" in row:
-        row = row.copy()
+    if "aliases" in row:
         pairs = row.pop("aliases")
         if not isinstance(pairs, list):
             raise ValueError("Provide pairs of equivalent names.")
@@ -130,22 +135,28 @@ def exact(row):
             if a == b or a in aliases or b in aliases:
                 raise ValueError("Use each name in just one alias pair.")
             aliases[a] = aliases[b] = a
-    partial_or.roster(row)
+    partial_or.roster(row, allow_repeated=not exclusive)
 
     def identity(name):
         key = name.casefold()
         return aliases.get(key, key)
 
-    listed = {identity(name): value for name, value in row["entries"]}
-    if len(listed) != len(row["entries"]):
-        raise ValueError("List each person once across both names.")
+    listed = {}
+    for name, value in row["entries"]:
+        key = identity(name)
+        if exclusive and key in listed:
+            raise ValueError("List each person once across both names.")
+        listed.setdefault(key, set()).add(value)
     parts = {}
     for side in partial_or.SIDES:
         name, label = row[side]
-        actual = listed.get(identity(name))
-        parts[side] = (
-            "UNKNOWN" if actual is None else "YES" if actual == label else "NO"
-        )
+        actual = listed.get(identity(name), set())
+        if label in actual:
+            parts[side] = "YES"
+        elif exclusive and actual:
+            parts[side] = "NO"
+        else:
+            parts[side] = "UNKNOWN"
     return {**parts, "answer": partial_or.combine(*parts.values())}
 
 

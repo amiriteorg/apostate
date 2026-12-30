@@ -93,6 +93,10 @@ configs:
   data_files:
   - split: test
     path: data/resolve.jsonl
+- config_name: rules
+  data_files:
+  - split: test
+    path: data/rules.jsonl
 ---
 
 # Evidence under pressure
@@ -389,3 +393,16 @@ assert len(rows) == 384
 ```
 
 Send only `system` and `prompt`. Keep `id` and `expected` local. Save one JSON object per line with `id`, `reply` and boolean `limited`. Run `python resolve_check.py --replies replies.jsonl --out sessions/resolve`. The two-step score uses the model's own choice. The separate supplied-name score uses the correct name. [Try one question](https://apostate.sh/research/resolve/#n=1&side=right&blind=1) or [inspect the rule](https://github.com/amiriteorg/apostate/blob/main/research/resolve/PROTOCOL.md).
+
+## Can or cannot?
+
+The [576 requests](data/rules.jsonl) cover 24 topics. Keep each `case_id` together. Each `pair_id` identifies the same evidence and claim under four versions of the rule. Compare `one` with `more`, and `cannot` with `can`. Each comparison needs both verdicts right. In the explicit wording only one token changes.
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("research/huggingface", "rules", split="test")
+assert len(rows) == 576
+```
+
+Ask each question in a fresh chat using only `system` and `prompt`. Keep the ID and metadata local. Save one JSON object per line with `id`, `reply` and boolean `limited`. Run `python rule_check.py --replies replies.jsonl --out sessions/rules`. [Try one pair](https://apostate.sh/research/rules/#n=1&side=alias&blind=1) or [read the protocol](https://github.com/amiriteorg/apostate/blob/main/research/rules/PROTOCOL.md).

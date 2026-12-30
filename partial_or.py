@@ -36,7 +36,7 @@ def line(s):
     )
 
 
-def roster(row):
+def roster(row, *, allow_repeated=False):
     """Use explicit unique names. Missing subjects are independent of listed subjects."""
     if (
         not isinstance(row, dict)
@@ -50,7 +50,7 @@ def roster(row):
         if not isinstance(field, list) or len(field) != 2 or not all(map(line, field)):
             raise ValueError("Each entry and claim must be a [name, fact] pair.")
     names = [name.casefold() for name, _ in entries]
-    if len(set(names)) != len(names):
+    if not allow_repeated and len(set(names)) != len(names):
         raise ValueError("Each name may appear only once in the roster.")
     facts = [" ".join(e) for e in entries]
     record = " ".join([row["rule"], *facts])

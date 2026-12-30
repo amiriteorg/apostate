@@ -68,6 +68,8 @@ python roster.py --exact research/roster/sample.jsonl
 
 Each line in [the sample](sample.jsonl) is one record. Entries and claims are pairs of a name and a label. Each person must have **one exclusive label**. People may share a label. Missing entries must be independent of listed entries. Names ignore case. Labels match literally, including punctuation. The code cannot interpret synonyms or validate the rule in English. With these assumptions, exact matching solves all 192 examples without inference.
 
+For **multiple labels**, use the command-line lookup with `"exclusive": false` on that record. A different label then leaves a claim UNKNOWN. A literal match under either name still gives YES. Repeated entries for one person are allowed in this mode. If the field is omitted, the original one-label rule applies. [Compare three records](../rules/sample.jsonl) with `python roster.py --exact research/rules/sample.jsonl`. The English rule is descriptive. The boolean controls the lookup.
+
 For model judgments, replace MODEL with a [local Qwen checkpoint](../../README.md#repeat-with-local-models). Both commands cover the same 32 decisions. The second skips 16 calls.
 
 ```sh

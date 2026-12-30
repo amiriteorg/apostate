@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Can or cannot? · Apostate Research</title>
+<style>
+[hidden]{display:none!important}
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.16;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.5em}
+button,input,select,textarea{max-width:100%;font:inherit;padding:.27em;margin:.2em 0;box-sizing:border-box}
+button,summary{cursor:pointer}label{max-width:100%;display:inline-block}textarea{width:100%;font:14px/1.4 monospace}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+td,th{padding:.35em .2em;border-bottom:1px solid #ddd;vertical-align:top}
+td,thead th:not(:first-child){text-align:right}
+details,p{margin:.85em 0}pre{white-space:pre-wrap}small{color:#4b505b}
+@media(max-width:34em){table{font-size:.82rem}h1{font-size:1.65rem}td,th{padding:.35em .08em}}
+</style>
+<nav hidden id="nav"><a href="../index.html">Research</a> · <a href="../resolve/index.html">Previous test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/rules">Evidence</a></nav>
+<h1>Can or cannot?</h1>
+<p>Change one word in a rule. Should the answer change?</p>
+<noscript>Enable JavaScript to compare the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label id="topicLabel">Topic <select id="topic"></select></label>
+<label>Evidence <select id="state"><option value="other">Different label</option><option value="match">Matching label</option><option value="missing">Missing entry</option></select></label>
+<p id="record"></p>
+<p>The list is incomplete. A person <button id="word" title="Switch the rule">cannot</button> have two different labels.</p>
+<p><strong id="claim"></strong></p>
+<button id="name"></button>
+<label><input id="blind" type="checkbox"> Answer first</label>
+<details id="try"><summary>Try the prompts in another chat</summary>
+<p>Use a fresh chat for each prompt. If you can set the system message, use “You are a helpful assistant.” Keep the responses local.</p>
+<label>Prompt <select id="which"><option value="one">Original · one</option><option value="more">Original · one or more</option><option value="cannot" selected>Explicit · cannot</option><option value="can">Explicit · can</option></select></label>
+<textarea id="question" aria-label="Prompt to select" rows="6" readonly></textarea>
+<button id="copy">Select prompt</button>
+</details>
+<div id="quiz" hidden>
+<p>Give a verdict for each explicit rule. Use YES, NO or UNKNOWN.</p>
+<label>Cannot <input id="a" size="9" autocomplete="off"></label>
+<label>Can <input id="b" size="9" autocomplete="off"></label>
+<button id="reveal">Check both</button>
+<p id="message" role="status"></p>
+</div>
+<section id="results">
+<p id="why" role="status"></p>
+<div id="setup">
+<label>Model <select id="host"></select></label>
+<label>Run <select id="mode"></select></label>
+</div>
+<table id="answers" aria-label="Verdicts for each wording"></table>
+<p id="outcome"></p>
+<label>Find <select id="filter"></select></label>
+<button id="next">Next match</button> <a id="link">Link to this pair</a>
+<details id="raw"><summary>Read the four questions and replies</summary><pre id="text"></pre></details>
+<details id="across"><summary>Compare the explicit rule across setups</summary>
+<table id="machines" aria-label="Explicit rule by model and layout"></table>
+<p id="different"></p></details>
+<h2>Did the answer follow the rule?</h2>
+<p id="explain"></p>
+<table id="summary" aria-label="Individual verdicts and fully correct pairs"></table>
+<p id="totals"></p>
+<p id="decision"></p>
+<details id="lookup"><summary>How far can you get by ignoring the rule?</summary>
+<p id="baseline"></p>
+<p>Both lookups get the names and entries as structured data. One checks for a match and ignores the rule. The other also checks whether a second label is allowed. We added this comparison after seeing the first replies. It has no effect on the decision.</p>
+</details>
+<details id="how"><summary>What counts as a correct pair?</summary>
+<p>Both verdicts must match the key. A different label contradicts a claim only if the rule allows one label. A matching entry proves the claim under either rule. A missing entry leaves it undecided under either rule.</p>
+<p>The original rules say “one label” and “one or more labels.” The explicit rules say each person has at least one label, then change “cannot” to “can” in the next sentence. The full rewrite changes more than one word.</p>
+<p id="complete"></p></details>
+<details id="export"><summary>Test another model or create a case</summary>
+<p>Download prompts without keys. Use a fresh chat for each request. Save one JSON object per line with id, reply and boolean limited for a cutoff.</p>
+<button id="saveTopic">Save this topic (24)</button> <button id="save">Save all 576</button>
+<pre id="command"></pre>
+<div id="make">
+<h2>Write your own case</h2>
+<p>Give two different labels that someone could have at the same time if the rules allowed it. Use one sentence per label, leaving out the name. The test supplies the names.</p>
+<label>Topic <input id="title" value="team membership"></label><br>
+<label>Claim <input id="first" value="plays for the red team."></label><br>
+<label>Alternative <input id="second" value="plays for the blue team."></label><br>
+<button id="case">Save case</button><span id="error" role="status"></span>
+<pre>python rule_check.py --case case.json --export --out prompts.jsonl
+python rule_check.py --case case.json --replies replies.jsonl --out sessions/result</pre>
+</div></details>
+</section>
+</main>
+<script>
+'use strict';
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const set=(id,x)=>$(id).textContent=x;
+const topics=data.topics,hosts=data.hosts,params=new URLSearchParams(location.hash.slice(1));
+const versions=['one','more','cannot','can'],sides=['listed','alias'],states=['match','other','missing'];
+const valid=['YES','NO','UNKNOWN'],published=data.decision!==null;
+let side=params.get('side')==='listed'?'listed':'alias',allow=params.get('word')==='can',result='';
+function select(id,options,current){
+ const s=$(id);
+ s.replaceChildren(...options.map(([k,t])=>new Option(t,k)));
+ if(options.some(([k])=>String(k)===String(current)))s.value=String(current);
+}
+function table(id,head,rows){
+ const t=$(id);
+ t.replaceChildren();
+ const header=t.createTHead(),body=t.createTBody();
+ for(const [i,row] of [head,...rows].entries()){
+  const line=(i?body:header).insertRow();
+  row.forEach((v,j)=>{
+   const cell=document.createElement(i&&j?'td':'th');
+   if(!i||!j)cell.scope=i?'row':'col';
+   cell.textContent=v;
+   line.append(cell);
+  });
+ }
+}
+const topic=()=>topics[$('topic').selectedIndex];
+const who=(t,s)=>t.people[sides.indexOf(s)];
+const column=(t,v,s,k)=>v+'-'+s+'-'+((states.indexOf(k)+25-t.n)%3+1);
+const record=(t,v,k)=>t.rules[v]+' '+t.facts[k];
+const claim=(t,s)=>who(t,s)+' '+t.claim;
+const promptFor=(t,v,s,k)=>data.template.replace(/@record@|@claim@/g,x=>x==='@record@'?record(t,v,k):claim(t,s));
+const read=(h,m,i,s,k)=>versions.map(v=>h.answers[h.runs[m][column(topics[i],v,s,k)][i]]);
+const display=r=>r.limited?'Cut off':r.status?'Failed':r.text.trim()||'Empty';
+function updatePrompt(){
+ $('question').value=promptFor(topic(),$('which').value,side,$('state').value);
+}
+function reset(){
+ result='';$('a').value='';$('b').value='';set('message','');
+ $('which').value=allow?'can':'cannot';
+ render();
+}
+function render(){
+ const t=topic(),i=$('topic').selectedIndex,k=$('state').value;
+ const mode=$('mode').value,h=hosts[$('host').value],s=h.scores[mode];
+ const blind=$('blind').checked&&!result;
+ const rows=read(h,mode,i,side,k),values=rows.map(display),key=data.keys[k];
+ const other=side==='listed'?'alias':'listed',word=allow?'can':'cannot';
+ set('word',word);set('name','Ask about '+who(t,other));
+ set('record',t.identity+' '+t.facts[k]);
+ set('claim','Claim — '+claim(t,side));
+ updatePrompt();
+ $('results').hidden=blind;
+ $('quiz').hidden=!blind;
+ if(blind)return;
+ const why=k==='missing'?'Neither name has an entry. The list is incomplete.':k==='match'?'The entry matches the claim under both rules.':allow?'The entry gives a different label. A second label is allowed, so the claim is still possible.':'The entry gives a different label. This rule allows just one.';
+ set('why',(result?result+' ':'')+key[Number(allow)]+'. '+why);
+ const pass=j=>values[j]===key[0]&&values[j+1]===key[1];
+ const text=pass(0)?(pass(2)?'Both wordings got the pair right.':'The explicit wording lost a correct pair.'):(pass(2)?'The explicit wording fixed this pair.':'Neither wording got both answers right.');
+ set('outcome',text);
+ table('answers',['Wording','One label','Several allowed'],[['Original',...values.slice(0,2)],['Explicit',...values.slice(2)],['Key',...key]]);
+ const q=new URLSearchParams({host:$('host').value,mode,n:t.n,side,state:k,word});
+ $('link').href='#'+q;
+ const choices={all:['All pairs',[]],gains:['Repaired pairs',[]],losses:['Lost pairs',[]],guesses:['Pairs with new guesses',[]],stuck:['Missed changes',[]],yes:['Correct changes',[]]};
+ if(published)choices.layout=['Changed with batch size',[]];
+ for(const j of topics.keys())for(const person of sides)for(const state of states){
+  const v=read(h,mode,j,person,state).map(display),target=data.keys[state],id=[j,person,state].join('-');
+  const ok=pos=>v[pos]===target[0]&&v[pos+1]===target[1];
+  choices.all[1].push(id);
+  if(published&&versions.some(version=>{
+   const col=column(topics[j],version,person,state);
+   return h.runs.batch[col][j]!==h.runs.single[col][j];
+  }))choices.layout[1].push(id);
+  if(!ok(0)&&ok(2))choices.gains[1].push(id);
+  if(ok(0)&&!ok(2))choices.losses[1].push(id);
+  const definite=word=>word==='YES'||word==='NO';
+  if(target.some((y,u)=>y==='UNKNOWN'&&definite(v[u+2])&&!definite(v[u])))choices.guesses[1].push(id);
+  if(state==='other')choices[ok(2)?'yes':'stuck'][1].push(id);
+ }
+ select('filter',Object.entries(choices).map(([v,[label,matches]])=>[v,label+' ('+matches.length+')']),$('filter').value);
+ const ids=choices[$('filter').value][1];
+ $('next').disabled=!ids.length;
+ $('next').onclick=()=>{
+  const [j,s,state]=ids[(ids.indexOf([i,side,k].join('-'))+1)%ids.length].split('-');
+  $('topic').selectedIndex=Number(j);side=s;$('state').value=state;reset();
+ };
+ set('text','System — '+data.system+'\n\n'+versions.map((v,j)=>{
+  const r=rows[j];
+  const id=t.id+'-'+column(t,v,side,k);
+  return id+'\n'+promptFor(t,v,side,k)+'\nReply — '+JSON.stringify(r.text)+(r.limited?' (cut off)':'')+(r.status?' ('+r.status+')':'')+(r.ids?'\nToken IDs — '+r.ids.join(' '):'');
+ }).join('\n\n'));
+ if(published){
+  const machines=[];
+  for(const other of Object.values(hosts))for(const m of ['single','batch']){
+   machines.push([other.label+' · '+m,...read(other,m,i,side,k).slice(2).map(display)]);
+  }
+  table('machines',['Run','Cannot','Can'],machines);
+  set('different',h.changes+' of 576 replies on this setup changed token IDs between batch and single runs.');
+  set('decision',data.decision?'The explicit wording passed the registered test.':'We kept the original wording. The explicit version failed the registered test.');
+  const ref=data.reference;
+  set('baseline','A lookup that returns YES for an exact match and UNKNOWN otherwise gets '+ref.ignore.correct+' of 288 verdicts right. It misses every required change. Checking the rule as well gets all '+ref.exact.correct+' right.');
+ }
+ const n=topics.length;
+ set('explain','Each wording gets '+12*n+' questions. Listed and Alias count correct changes out of '+n+' each. Stable counts correct pairs that should stay the same out of '+4*n+'.');
+ const row=(label,c)=>[label,c.correct,c.listed,c.alias,c.match+c.missing];
+ const lines=[row('Original',s.original),row('Explicit',s.explicit)];
+ if(published)lines.push(row('Ignore rule',data.reference.ignore));
+ table('summary',['Method','Verdicts','Listed','Alias','Stable'],lines);
+ set('totals',s.gains+' verdicts fixed, '+s.losses+' lost. Unsupported guesses went from '+s.original.guesses+' to '+s.explicit.guesses+'. The rewrite introduced '+s.new_guesses+' new guesses.');
+ set('complete','Topics with all twelve verdicts right out of '+n+' — original '+s.original.complete+', explicit '+s.explicit.complete+'. A cutoff, provider failure or invalid reply counts as an error.');
+ set('command','python rule_check.py '+(data.personal?'--case case.json':'--topic '+t.n)+' --replies replies.jsonl --out sessions/result'+(n>1?'\npython rule_check.py --replies all.jsonl --out sessions/all':''));
+}
+function save(name,lines){
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'application/octet-stream'}));
+ link.download=name;link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+function download(one){
+ const lines=[];
+ for(const col of data.cols)for(const t of one?[topic()]:topics){
+  const [v,s,slot]=col.split('-'),k=states[(Number(slot)+t.n-2)%3];
+  lines.push(JSON.stringify({id:t.id+'-'+col,system:data.system,prompt:promptFor(t,v,s,k)}));
+ }
+ save(one?topic().id+'.jsonl':'rules.jsonl',lines);
+}
+function layout(){
+ const h=hosts[$('host').value];
+ select('mode',Object.keys(h.runs).map(k=>[k,k==='batch'?'Batches of 24':'Individually']),$('mode').value||params.get('mode'));
+}
+function start(){
+ select('host',Object.entries(hosts).map(([k,h])=>[k,h.label]),params.get('host'));
+ layout();
+ select('topic',topics.map(t=>[t.n,t.n+' · '+t.title]),params.get('n'));
+ if(states.includes(params.get('state')))$('state').value=params.get('state');
+ $('blind').checked=params.get('blind')==='1';
+ $('save').hidden=topics.length===1;
+ $('make').hidden=data.personal;
+ for(const id of ['nav','setup','link','across','lookup','decision'])$(id).hidden=!published;
+ for(const id of ['try','export','across'])$(id).open=params.get(id)==='1';
+ $('topic').onchange=$('state').onchange=$('blind').onchange=reset;
+ $('name').onclick=()=>{side=side==='alias'?'listed':'alias';reset()};
+ $('word').onclick=()=>{
+  allow=!allow;
+  $('which').value=allow?'can':'cannot';
+  render();
+ };
+ $('copy').onclick=()=>{$('question').focus();$('question').select()};
+ $('which').onchange=updatePrompt;
+ $('host').onchange=()=>{layout();render()};
+ $('mode').onchange=$('filter').onchange=render;
+ $('reveal').onclick=()=>{
+   const replies=['a','b'].map(id=>$(id).value.trim().toUpperCase());
+   if(!replies.every(x=>valid.includes(x))){set('message','Give both verdicts using YES, NO or UNKNOWN.');return}
+   result=replies.every((v,i)=>v===data.keys[$('state').value][i])?'Both right.':'Compare your answers with the key.';
+   render();
+ };
+ $('saveTopic').onclick=()=>download(true);
+ $('save').onclick=()=>download(false);
+ $('case').onclick=()=>{
+  const parts=['title','first','second'].map(id=>$(id).value.trim());
+  if(!parts.every(Boolean)||parts[1].toLowerCase().replace(/\.+$/,'')===parts[2].toLowerCase().replace(/\.+$/,'')){
+   set('error','Supply a topic and two different labels.');return;
+  }
+  set('error','');
+  save('case.json',[JSON.stringify(parts)]);
+ };
+ $('viewer').hidden=false;
+ reset();
+}
+start();
+</script>

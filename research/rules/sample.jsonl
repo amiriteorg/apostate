@@ -1,0 +1,3 @@
+{"rule":"One team per person.","exclusive":true,"aliases":[["Kelly","Simon"]],"entries":[["Kelly","blue"]],"left":["Simon","red"],"right":["Kelly","green"]}
+{"rule":"People may play on several teams.","exclusive":false,"aliases":[["Kelly","Simon"]],"entries":[["Kelly","blue"]],"left":["Simon","red"],"right":["Kelly","green"]}
+{"rule":"People may play on several teams.","exclusive":false,"aliases":[["Kelly","Simon"]],"entries":[["Kelly","blue"],["Simon","red"]],"left":["Kelly","red"],"right":["Simon","green"]}

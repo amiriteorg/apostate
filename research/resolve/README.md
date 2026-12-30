@@ -35,6 +35,8 @@ Of the 34 direct errors per 4B run, both separate questions were answered correc
 
 Between individual questions and batches of 24, zero of 384 replies changed token IDs on Ryzen 4B, five on the RTX 5070 Ti laptop and three on Ryzen 1.7B. [Compare layouts](https://apostate.sh/research/resolve/#host=gpu&n=22&kind=same&mode=single&across=1).
 
+[Can or cannot?](../rules/README.md) follows up with new topics. A single word changes whether another label is possible. [Try it without seeing the key.](https://apostate.sh/research/rules/#n=1&side=alias&blind=1)
+
 ## Test your model
 
 Use Python 3.11+ from the repository root. Start with one topic. Omit `--topic 1` for all 384 prompts. Each scoring run saves an offline reader and the measurements in a new directory.

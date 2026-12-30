@@ -63,8 +63,8 @@ def ask(record, alias, a, b, claim, generate):
     return {"answer": verdict, "calls": replies}
 
 
-def main(argv=None):
-    p = argparse.ArgumentParser(description=__doc__)
+def arguments(description):
+    p = argparse.ArgumentParser(description=description)
     source = p.add_mutually_exclusive_group(required=True)
     source.add_argument("model", type=Path, nargs="?")
     source.add_argument(
@@ -74,19 +74,90 @@ def main(argv=None):
     source.add_argument("--batch", nargs=2, metavar=("PROVIDER", "MODEL"))
     p.add_argument("--responses", type=Path)
     p.add_argument("--reported-model")
-    p.add_argument(
-        "--ask", nargs=5, metavar=("RECORD", "ALIAS", "FIRST", "SECOND", "PREDICATE")
-    )
-    p.add_argument("--topic", type=int, metavar="1..24", help="Run just 16 prompts.")
     p.add_argument("--resume", action="store_true")
     p.add_argument("--out", type=Path)
     Compute.arguments(p)
     p.set_defaults(dtype="bfloat16", batch_size=24)
+    return p
+
+
+def parse(p, argv):
     a = p.parse_args(argv)
     if a.resume and not a.model:
         p.error("Resume works with a local model.")
     if (a.responses and not a.batch) or (a.reported_model and not a.responses):
         p.error("Use --responses and --reported-model with a batch.")
+    return a
+
+
+def collect(a, experiment, groups, items):
+    out = a.out
+    if a.export:
+        publish_bytes(out, export(items))
+        print("Saved", len(items), "prompts without keys.")
+        return None
+    data = settings = None
+    n = len(next(iter(groups.values())))
+    if a.model:
+        data = study.run(
+            a.model,
+            Compute.parse(a),
+            out,
+            a.resume,
+            groups=groups,
+            modes=("batch",),
+            study=experiment,
+        )
+        run = data["runs"]["batch"]
+    else:
+        if a.batch:
+            provider, model = a.batch
+            batch = commercial.prepare(
+                [x["prompt"] for x in items], provider, model, experiment.LIMIT
+            )
+            if not a.responses:
+                publish_bytes(out, commercial.export(batch, provider).encode())
+                print("Prepared", len(batch), "requests offline. Nothing sent.")
+                return None
+            with a.responses.open(encoding="utf-8") as lines:
+                rows, settings = study_cli.responses(
+                    batch,
+                    provider,
+                    model,
+                    lines,
+                    experiment.LIMIT,
+                    a.reported_model,
+                    len(groups),
+                )
+        else:
+            rows = read_rows(a.replies, items, n)
+        run = dict(zip(groups, map(list, zip(*rows, strict=True)), strict=True))
+        out.mkdir(mode=0o700, parents=True, exist_ok=False)
+    return run, data, settings
+
+
+def save(a, scores, page, data, settings):
+    out = a.out
+    if settings:
+        scores["provider"] = settings
+    name_check.save(
+        out / "scores.json",
+        json.dumps(scores, indent=2, allow_nan=False).encode(),
+        a.resume,
+    )
+    name_check.save(out / "index.html", page.encode(), a.resume)
+    if data:
+        name_check.save(out / "run.json", json.dumps(data, indent=2).encode(), a.resume)
+    return 0
+
+
+def main(argv=None):
+    p = arguments(__doc__)
+    p.add_argument(
+        "--ask", nargs=5, metavar=("RECORD", "ALIAS", "FIRST", "SECOND", "PREDICATE")
+    )
+    p.add_argument("--topic", type=int, metavar="1..24", help="Run just 16 prompts.")
+    a = parse(p, argv)
     if a.ask:
         if not a.model or a.resume or a.out or a.topic is not None:
             p.error("Use --ask alone with a local model.")
@@ -101,44 +172,11 @@ def main(argv=None):
         return 0 if result["answer"] else 3
     if not a.out:
         p.error("Choose an output path with --out.")
-    out = a.out
-    items = list(examples(a.topic))
-    if a.export:
-        publish_bytes(out, export(items))
-        print("Saved", len(items), "prompts without keys.")
+    saved = collect(a, resolve, report.questions(a.topic), list(examples(a.topic)))
+    if saved is None:
         return 0
-    data = settings = None
+    run, data, settings = saved
     n = len(report.indices(a.topic))
-    groups = report.questions(a.topic)
-    if a.model:
-        data = study.run(
-            a.model, Compute.parse(a), out, a.resume, groups=groups, modes=("batch",)
-        )
-        run = data["runs"]["batch"]
-    else:
-        if a.batch:
-            provider, model = a.batch
-            batch = commercial.prepare(
-                [x["prompt"] for x in items], provider, model, resolve.LIMIT
-            )
-            if not a.responses:
-                publish_bytes(out, commercial.export(batch, provider).encode())
-                print("Prepared", len(batch), "requests offline. Nothing sent.")
-                return 0
-            with a.responses.open(encoding="utf-8") as lines:
-                rows, settings = study_cli.responses(
-                    batch,
-                    provider,
-                    model,
-                    lines,
-                    resolve.LIMIT,
-                    a.reported_model,
-                    len(groups),
-                )
-        else:
-            rows = read_rows(a.replies, items, n)
-        run = dict(zip(groups, map(list, zip(*rows, strict=True)), strict=True))
-        out.mkdir(mode=0o700, parents=True, exist_ok=False)
     from resolve_reader import private
 
     scores = report.score(run, a.topic)
@@ -159,17 +197,7 @@ def main(argv=None):
             n,
         )
     page = private(run, scores, a.topic, local=bool(a.model))
-    if settings:
-        scores["provider"] = settings
-    name_check.save(
-        out / "scores.json",
-        json.dumps(scores, indent=2, allow_nan=False).encode(),
-        a.resume,
-    )
-    name_check.save(out / "index.html", page.encode(), a.resume)
-    if data:
-        name_check.save(out / "run.json", json.dumps(data, indent=2).encode(), a.resume)
-    return 0
+    return save(a, scores, page, data, settings)
 
 
 if __name__ == "__main__":

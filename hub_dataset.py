@@ -18,6 +18,7 @@ import parts_report
 import resolve_check
 import roster
 import roster_report
+import rule_check
 import speaker_study
 import split_report
 import uncertainty_study
@@ -209,6 +210,7 @@ EXTRA = {
     "names": name_check.examples,
     "links": link_check.examples,
     "resolve": resolve_check.examples,
+    "rules": rule_check.examples,
 }
 
 

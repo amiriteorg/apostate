@@ -38,6 +38,91 @@ import verdict_study
 from audit import audit
 
 
+def check_rules(p, width):
+    """Check that the only text change in the two explicit prompts is cannot vs can."""
+    import rule_check
+    import rules
+
+    uri = (rules.HERE / "index.html").resolve().as_uri()
+    p.goto(uri + "#n=1&host=cpu&mode=batch&side=alias&blind=1")
+    p.wait_for_selector("#quiz")
+    assert p.is_hidden("#results")
+    assert "Kelly and Simon" in p.inner_text("#record")
+    assert "Simon raises a red flag." in p.inner_text("#claim")
+    p.click("#try summary")
+    first = p.input_value("#question")
+    assert first == rules.groups()["cannot-alias-2"][0][0]
+    p.click("#reveal")
+    assert "both verdicts" in p.inner_text("#message")
+    p.fill("#a", "NO")
+    p.click("#word")
+    assert p.input_value("#question") == first.replace("cannot", "can")
+    assert p.input_value("#a") == "NO"
+    p.fill("#b", "UNKNOWN")
+    p.click("#reveal")
+    assert "Both right. UNKNOWN" in p.inner_text("#why")
+    p.click("#name")
+    assert "Kelly raises a red flag." in p.inner_text("#claim")
+    assert p.is_visible("#quiz") and not p.input_value("#a")
+    p.uncheck("#blind")
+    p.click("#word")
+    assert "NO." in p.inner_text("#why")
+    p.select_option("#state", "missing")
+    assert "Neither name" in p.inner_text("#why")
+    p.select_option("#state", "match")
+    assert p.locator("#answers tbody tr").last.locator("td").all_inner_texts() == [
+        "YES",
+        "YES",
+    ]
+    p.select_option("#filter", "losses")
+    p.click("#next")
+    assert "lost a correct pair" in p.inner_text("#outcome")
+    p.click("#across summary")
+    p.click("#raw summary")
+    assert p.locator("#machines tbody tr").count() == 6
+    assert "Token IDs" in p.inner_text("#text")
+    p.select_option("#filter", "layout")
+    p.click("#next")
+    batch = p.inner_text("#text")
+    assert "rules-" in batch
+    p.select_option("#mode", "single")
+    assert batch != p.inner_text("#text")
+    p.click("#lookup summary")
+    assert "240 of 288" in p.inner_text("#baseline")
+    for h in ("small", "cpu", "gpu"):
+        p.select_option("#host", h)
+        for mode in ("batch", "single"):
+            p.select_option("#mode", mode)
+            assert p.locator("#summary tbody tr").count() == 3
+            assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.select_option("#topic", "14")
+    assert "n=14" in p.get_attribute("#link", "href")
+    p.click("#export summary")
+    for selector, topic in (("#saveTopic", 14), ("#save", None)):
+        with p.expect_download() as job:
+            p.click(selector)
+        rows = [json.loads(line) for line in job.value.path().read_bytes().splitlines()]
+        assert rows == [
+            {k: x[k] for k in ("id", "system", "prompt")}
+            for x in rule_check.examples(topic)
+        ]
+    p.fill("#first", p.input_value("#second"))
+    p.click("#case")
+    assert "different" in p.inner_text("#error")
+    p.fill("#first", "plays for the red team.")
+    with p.expect_download() as job:
+        p.click("#case")
+    assert rule_check.personal(job.value.path()) == [
+        "team membership",
+        "plays for the red team.",
+        "plays for the blue team.",
+    ]
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    print(
+        width, "rule pairs, blind verdicts, reference, cases and all 576 exports passed"
+    )
+
+
 def check_resolve(p, width):
     """Check blind scoring, gains, wrong identities, the new guess and both exports."""
     import resolve
@@ -2211,6 +2296,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_rules(p, width)
         check_resolve(p, width)
         check_links(p, width)
         check_names(p, width)
