@@ -38,6 +38,79 @@ import verdict_study
 from audit import audit
 
 
+def check_cross(p, width):
+    """Change one part at a time and replay the private four-prompt export."""
+    import cross
+    import scope_check
+
+    path = (cross.HERE / "index.html").resolve().as_uri()
+    p.goto(path)
+    p.wait_for_selector("#viewer")
+    assert p.inner_text("#document-common") == "5 → 3"
+    assert p.inner_text("#lines-common") == "19 → 24"
+    assert "fixed 17" in p.inner_text("#finding") and "broke 17" in p.inner_text(
+        "#finding"
+    )
+    assert p.input_value("#pick") == "name-01-0-0-ny"
+    p.click("#jump")
+    assert p.locator("#try").evaluate("el=>el.open")
+    assert not p.is_checked("#edit")
+    with p.expect_download() as save:
+        p.click("#save")
+    assert all(not r["edit"] for r in scope_check.requests(save.value.path()))
+    p.check("#edit")
+    with p.expect_download() as save:
+        p.click("#save")
+    assert save.value.suggested_filename == "four.jsonl"
+    assert save.value.path().read_bytes() == (cross.HERE / "example.jsonl").read_bytes()
+    answers = cross.HERE / "example-results.jsonl"
+    p.set_input_files("#file", answers)
+    p.wait_for_selector("#mine tbody tr")
+    assert p.locator("#mine tbody tr").count() == 4
+    assert "cut off" in p.inner_text("#mine")
+    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    p.fill("#askB", "Changed question?")
+    assert not p.is_visible("#mine")
+    p.set_input_files("#file", answers)
+    p.wait_for_function(
+        "document.getElementById('message').textContent.startsWith('Cannot')"
+    )
+    assert not p.is_visible("#mine")
+    p.click("#use")
+    p.click("#try summary")
+    p.select_option("#view", "lost")
+    assert p.input_value("#pick") == "name-01-1-0-ny"
+    assert p.locator("#answers tbody tr").nth(1).locator("td").all_inner_texts()[
+        :2
+    ] == ['"yes"', "wrong"]
+    p.click("#variants summary")
+    p.wait_for_selector("#family tr[aria-current]")
+    assert p.locator("#family tbody tr").count() == 8
+    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    p.click("#lines-common")
+    assert p.input_value("#pick") == "name-01-1-0-ny"
+    assert p.text_content("#prompt").startswith("Two people each use two names.")
+    p.select_option("#host", "cpu")
+    p.click("#headed-local")
+    p.reload()
+    p.wait_for_selector("#viewer")
+    assert (
+        p.input_value("#host") == "cpu" and p.input_value("#pick") == "name-01-1-0-ny"
+    )
+    assert p.text_content("#prompt").startswith("Summer camp album notes\n")
+    assert "From the album notes" in p.text_content("#prompt")
+    p.select_option("#view", "controls")
+    assert p.is_disabled("#use") and not p.is_visible("#variants")
+    assert "Unselected" in p.inner_text("#answers")
+    p.click("#next")
+    p.click("#back")
+    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    print(
+        width,
+        "document swaps, both wordings, private export and stale result rejection passed",
+    )
+
+
 def check_scope(p, width):
     """Trace one lost control, replay the matched names and save a local batch."""
     import scope
@@ -3084,6 +3157,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_cross(p, width)
         check_scope(p, width)
         check_switch(p, width)
         check_pairs(p, width)

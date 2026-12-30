@@ -6,6 +6,7 @@ import json
 
 import change_report
 import clauses_report
+import cross_report
 import everyday_report
 import labels_report
 import letter_report
@@ -231,6 +232,7 @@ EXTRA = {
     "pairs": pairs_report.items,
     "switch": switch_report.items,
     "scope": scope_report.items,
+    "cross": cross_report.items,
 }
 
 

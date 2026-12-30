@@ -137,6 +137,10 @@ configs:
   data_files:
   - split: test
     path: data/scope.jsonl
+- config_name: cross
+  data_files:
+  - split: test
+    path: data/cross.jsonl
 ---
 
 # Evidence under pressure
@@ -594,3 +598,20 @@ simple = test.filter(lambda row: not row["selected"] or row["wording"] == "simpl
 ```
 
 Only `system` and `prompt` enter the chat. The caller supplies `selected` separately. [Study protocol](https://github.com/amiriteorg/apostate/blob/main/research/scope/PROTOCOL.md)
+
+## Does the record or question matter more?
+
+The [960 additional prompts](data/cross.jsonl) cover the familiar numbered list, the four new combinations and the same 192 identity requests per combination. The [scope export](data/scope.jsonl) already contains the writers’ original prompts and the 96 controls. Join on `request_id`. Keep the same `batch` and `row` in each comparison.
+
+```python
+from datasets import load_dataset
+
+source = load_dataset("research/huggingface", "scope", split="test")
+extra = load_dataset("research/huggingface", "cross", split="test")
+base = [row for row in source if row["wording"] == "prompt"]
+changed = {row["request_id"]: row for row in extra if row["cell"] == "document-common"}
+questions = [changed.get(row["request_id"], row)["prompt"] for row in base]
+assert len(questions) == 288
+```
+
+This example changes the question only. Replace `document-common` with `lines-local` for the record only. `lines-common` changes both. `headed-local` and `headed-common` put a setting above the numbered list. Use the same system message and send only prompt text to the model. The selection flag remains on the original row. [Comparison protocol](https://github.com/amiriteorg/apostate/blob/main/research/cross/PROTOCOL.md)

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Which change helps? · Apostate Research</title>
+<style>
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.5em}
+button,select,textarea{font:inherit;max-width:100%;padding:.28em;box-sizing:border-box;margin:.18em 0}
+#try label{display:block;margin:.5em 0}summary,button{cursor:pointer}textarea{display:block;width:100%;height:5.8em}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}
+td,th{padding:.32em .2em;border-bottom:1px solid #ddd}th:first-child{text-align:left}
+#matrix button{width:100%;min-height:2.4em;background:white;color:#193fc5;border:1px solid #c1c6ce}
+#matrix [aria-pressed=true]{border:2px solid #193fc5;color:#191c23;background:#edf1fb;font-weight:bold}
+#matrix td,#matrix th:not(:first-child){text-align:center;width:32%}
+tr[aria-current]{background:#edf1fb}small{color:#4b505b}pre{white-space:pre-wrap}details,p{margin:.85em 0}
+@media(max-width:34em){table{font-size:.84rem}h1{font-size:1.6rem}td,th{padding:.24em .13em}#family th+th,#family td{padding-left:.5em}}
+</style>
+<nav><a href="../index.html">Research</a> · <a href="#try" id="jump">Try your own</a> · <a href="../scope/index.html">Previous</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/cross">Files</a></nav>
+<h1>Which change helps?</h1>
+<p>Two people each use two names. Can Qwen3 tell which names belong together? We tried six ways to ask.</p>
+<noscript>Enable JavaScript to inspect the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<p>With the edit off, rewriting just the question helped more. With the edit on, rewriting just the record helped more. <strong>Changing both gave the best result.</strong></p>
+<label>Run <select id="host"></select></label>
+<p>Each result shows complete questions out of 24, <strong>before → after</strong> the edit. Choose one to inspect it.</p>
+<table id="matrix">
+<thead><tr><th>Record</th><th>Writer’s question</th><th>Common question</th></tr></thead>
+<tbody></tbody>
+</table>
+<p id="finding" role="status"></p>
+<details id="method">
+<summary>How to read this test</summary>
+<p>Every question needs eight right answers. We swapped partners to change the answer, reversed roles within one pair and changed which option came first. We counted cutoffs and extra text as wrong.</p>
+<p>The same 96 names appear in all six combinations. The common question always asks whether both names are listed for the same person. A short heading puts the numbered lines back in context for questions about a specific setting.</p>
+<p>We reused two combinations from the <a href="../scope/index.html">previous study</a> and collected the four missing combinations. The 10 KB edit was fitted on numbered lines with the common question. Each batch also includes eight unselected controls.</p>
+<p id="audit"></p>
+<p id="joint"></p>
+<p id="system"></p>
+</details>
+<h2>Check one answer</h2>
+<label>Show <select id="view"></select></label><br>
+<label>Request <select id="pick"></select></label><br>
+<button id="back">Previous</button> <button id="next">Next</button> <a id="link">Link to this answer</a>
+<p id="title"></p>
+<pre id="prompt"></pre>
+<p id="expected"></p>
+<table id="answers">
+<thead><tr><th>Pass</th><th>Reply</th><th>Result</th><th>Token IDs</th></tr></thead>
+<tbody></tbody>
+</table>
+<details id="variants">
+<summary>All eight versions of this question</summary>
+<table id="family">
+<thead><tr><th>Version</th><th>Key</th><th>Original</th><th>Edited</th></tr></thead>
+<tbody></tbody>
+</table>
+</details>
+<details id="try">
+<summary>Test your own two records and two questions</summary>
+<p>Write the same facts two ways. Ask the same question two ways. Keep the answer the same for all four combinations. Ask for short answers of up to 12 tokens. These fields stay on your machine.</p>
+<button id="use">Use the displayed example</button>
+<label>Record A<textarea id="docA"></textarea></label>
+<label>Record B<textarea id="docB"></textarea></label>
+<label>Question A<textarea id="askA"></textarea></label>
+<label>Question B<textarea id="askB"></textarea></label>
+<label><input id="edit" type="checkbox"> Also test the edit on these four prompts</label>
+<p><button id="save">Save four prompts</button> <small id="status" role="status"></small></p>
+<p>From the project directory with the <a href="https://github.com/amiriteorg/apostate/tree/main/research/scope#try-it">local model installed</a>, run</p>
+<pre>python scope_check.py MODEL_FOLDER four.jsonl --out answers.jsonl</pre>
+<label>Open answers.jsonl <input type="file" id="file"></label>
+<p id="message" role="status"></p>
+<table id="mine" hidden>
+<thead><tr><th>Record</th><th>Question</th><th>Original</th><th id="second">Edited</th></tr></thead>
+<tbody></tbody>
+</table>
+<p><small>This is a new batch of four. Padding and neighboring prompts can affect the answers. Compare each reply with your own key.</small></p>
+</details>
+<p><a href="../huggingface/data/cross.jsonl" download>Additional prompts</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/cross">Method and results</a></p>
+</main>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const docs={document:'Writer’s text',lines:'Two lines',headed:'With heading'};
+const words={local:'Writer’s question',common:'Common question'};
+const phases=['original','selected','restored'];
+const cells=Object.keys(docs).flatMap(d=>Object.keys(words).map(q=>d+'-'+q));
+const ids=Object.keys(data.questions).sort();
+const names=ids.filter(id=>id.startsWith('name-')),other=ids.filter(id=>!id.startsWith('name-'));
+const cases=Array.from({length:24},(_,i)=>names.slice(8*i,8*i+8));
+let host,cell,current,views;
+function row(table,items){
+  const tr=$(table).tBodies[0].insertRow();
+  items.forEach((v,i)=>{
+    const el=document.createElement(i?'td':'th');
+    if(!i)el.scope='row';
+    el.append(v);tr.append(el);
+  });
+  return tr;
+}
+function parts(id){
+  const [col,,block,q,p]=data.questions[id];
+  const index=Number(col.split('-')[1])-1;
+  const [document,lines]=data.records[block];
+  return {document,lines,headed:data.headings[index]+'\n'+lines,local:q,common:p,title:data.titles[index]};
+}
+function reply(id,arm,c=cell){
+  const [col,i]=data.questions[id];
+  return host.answers[host.runs[c+'/'+arm][col][i]];
+}
+function grade(id,arm,c=cell){
+  const r=reply(id,arm,c);
+  return r.limited?'cut off':r.text.trim()===data.questions[id][5]?'right':'wrong';
+}
+function right(id,arm,c=cell){return grade(id,arm,c)==='right'}
+function complete(group,c,arm){return group.every(id=>right(id,arm,c))}
+function count(c,arm){return cases.filter(g=>complete(g,c,arm)).length}
+function list(k,title,entries){
+  if(entries.length){
+    views[k]=entries;
+    $('view').add(new Option(title+' ('+entries.length+')',k));
+  }
+}
+function select(h,c,view,id){
+  $('host').value=Object.hasOwn(data.hosts,h)?h:'gpu';
+  host=data.hosts[$('host').value];
+  cell=cells.includes(c)?c:'document-common';
+  $('matrix').tBodies[0].replaceChildren();
+  for(const [d,title] of Object.entries(docs)){
+    const buttons=Object.keys(words).map(q=>{
+      const key=d+'-'+q,b=document.createElement('button');
+      b.id=key;
+      b.textContent=count(key,'original')+' → '+count(key,'selected');
+      b.setAttribute('aria-pressed',String(key===cell));
+      b.setAttribute('aria-label',title+', '+words[q]+', '+b.textContent);
+      b.onclick=()=>{select($('host').value,key,$('view').value,current);$(key).focus({preventScroll:true})};
+      return b;
+    });
+    row('matrix',[title,...buttons]);
+  }
+  const fixes=names.filter(k=>!right(k,'original')&&right(k,'selected'));
+  const losses=names.filter(k=>right(k,'original')&&!right(k,'selected'));
+  const diff=(k,arm)=>reply(k,arm)!==reply(k,'original');
+  const fixed=other.filter(k=>!diff(k,'selected')).length;
+  const restored=ids.filter(k=>!diff(k,'restored')).length;
+  const [doc,word]=cell.split('-');
+  const a=names.filter(k=>right(k,'original')).length,b=names.filter(k=>right(k,'selected')).length;
+  const total=a===b?'The total stayed at '+a:'The total went from '+a+' to '+b;
+  $('finding').textContent=docs[doc]+' · '+words[word].toLowerCase()+'. The edit fixed '+fixes.length+' individual replies and broke '+losses.length+'. '+total+' correct out of 192.';
+  $('audit').textContent='For this combination, '+fixed+' of 96 controls stayed identical. After removal, '+restored+' of 288 replies matched token for token.';
+  const joint=cases.filter(group=>complete(group,'lines-common','original')&&
+    ['document-local','document-common','lines-local'].every(key=>!complete(group,key,'original')));
+  $('joint').textContent='With the edit off, '+joint.length+' questions passed only when both the record and the question changed. This extra count excludes the heading check.';
+  $('system').textContent='Each prompt starts a new chat. System message “'+data.system+'”';
+  views={};$('view').replaceChildren();
+  list('names','All name questions',names);
+  list('lost','Answers the edit broke',losses);
+  list('fixed','Answers the edit fixed',fixes);
+  list('invalid','Invalid with the edit',names.filter(k=>!['yes','no'].includes(reply(k,'selected').text.trim())||reply(k,'selected').limited));
+  list('joint','Both changes · '+joint.length+' × 8 versions',joint.flat());
+  list('controls','Unselected checks',other);
+  if(!Object.hasOwn(views,view)||Object.hasOwn(data.questions,id)&&!views[view].includes(id)){
+    view=other.includes(id)?'controls':'names';
+  }
+  $('view').value=view;
+  populate(id);
+}
+function populate(id){
+  const visible=views[$('view').value];
+  $('pick').replaceChildren();
+  for(const k of visible)$('pick').add(new Option(k,k));
+  show(visible.includes(id)?id:visible[0]);
+}
+function show(id){
+  current=id;$('pick').value=id;
+  const v=$('view').value,control=other.includes(id),[doc,word]=cell.split('-');
+  const partsOfPrompt=parts(id);
+  const hash='#host='+$('host').value+'&cell='+cell+'&view='+v+'&id='+id;
+  if(location.hash!==hash)history.replaceState(null,'',hash);
+  $('link').href=hash;
+  $('title').textContent=control?'Unselected control':partsOfPrompt.title;
+  $('prompt').textContent=control?partsOfPrompt.document:partsOfPrompt[doc]+'\n'+partsOfPrompt[word];
+  $('expected').textContent='Expected “'+data.questions[id][5]+'”';
+  $('answers').tBodies[0].replaceChildren();
+  phases.forEach((k,i)=>{
+    const r=reply(id,k);
+    row('answers',[['Original',control?'Unselected':'Edited','Restored'][i],JSON.stringify(r.text),grade(id,k),r.ids.join(' ')]);
+  });
+  $('back').disabled=$('next').disabled=views[v].length===1;
+  $('variants').hidden=$('use').disabled=control;
+  if(!control&&$('variants').open)family();
+}
+function family(){
+  $('family').tBodies[0].replaceChildren();
+  for(const id of cases[Number(current.split('-')[1])-1]){
+    const [,,swap,reverse,order]=id.split('-');
+    const a=document.createElement('a');
+    a.textContent=['Original','Reverse roles','Swap partners','Both'][2*swap+Number(reverse)]+' · '+(order==='yn'?'yes':'no')+' first';
+    a.href='#host='+$('host').value+'&cell='+cell+'&view=names&id='+id;
+    const tr=row('family',[a,data.questions[id][5],grade(id,'original'),grade(id,'selected')]);
+    if(id===current)tr.setAttribute('aria-current','true');
+  }
+}
+function readHash(){
+  const p=new URLSearchParams(location.hash.slice(1));
+  select(p.get('host'),p.get('cell'),p.get('view'),p.get('id'));
+}
+for(const [k,v] of Object.entries(data.hosts))$('host').add(new Option(v.label,k));
+$('host').onchange=()=>select($('host').value,cell,$('view').value,current);
+$('view').onchange=()=>populate();
+$('pick').onchange=()=>show($('pick').value);
+$('variants').ontoggle=()=>{if($('variants').open&&!$('variants').hidden)family()};
+for(const [name,n] of [['back',-1],['next',1]])$(name).onclick=()=>{
+  const keys=views[$('view').value];
+  show(keys[(keys.indexOf(current)+n+keys.length)%keys.length]);
+};
+window.onhashchange=readHash;readHash();
+$('viewer').hidden=false;
+
+let revision=0;
+function reset(){
+  revision++;
+  $('status').textContent=$('message').textContent=$('file').value='';
+  $('mine').hidden=true;$('mine').tBodies[0].replaceChildren();
+}
+function example(id){
+  const r=parts(id);
+  $('docA').value=r.document;$('docB').value=cell.startsWith('headed-')?r.headed:r.lines;
+  $('askA').value=r.local;$('askB').value=r.common;
+  reset();
+}
+example(names.includes(current)?current:names[0]);
+$('jump').onclick=e=>{
+  e.preventDefault();
+  $('try').open=true;
+  $('try').scrollIntoView();
+  $('try').querySelector('summary').focus({preventScroll:true});
+};
+$('use').onclick=()=>example(current);
+for(const id of ['docA','docB','askA','askB','edit'])$(id).oninput=reset;
+async function four(){
+  const edit=$('edit').checked,rows=[];
+  for(const d of ['A','B'])for(const q of ['A','B']){
+    const doc=$('doc'+d).value.trim(),ask=$('ask'+q).value.trim();
+    if(!doc||!ask)throw Error('Fill in both records and both questions.');
+    const prompt=doc+'\n'+ask;
+    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(prompt));
+    const hash=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+    rows.push({id:d+q+'-'+hash,prompt,edit});
+  }
+  if(new Set(rows.map(r=>r.prompt)).size!==4)throw Error('Use two distinct records and two distinct questions.');
+  return rows;
+}
+$('save').onclick=async()=>{
+  const rev=revision;
+  try{
+    const rows=await four();
+    if(rev!==revision)return;
+    const a=document.createElement('a');
+    a.download='four.jsonl';
+    a.href=URL.createObjectURL(new Blob(rows.map(r=>JSON.stringify(r)+'\n'),{type:'application/x-ndjson'}));
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    $('status').textContent='Saved four prompts. Edit '+(rows[0].edit?'on.':'off.');
+  }catch(e){if(rev===revision)$('status').textContent=e.message}
+};
+function valid(r){
+  return r&&typeof r.text==='string'&&typeof r.limited==='boolean'&&Array.isArray(r.ids)&&r.ids.length>0&&r.ids.length<=12&&r.ids.every(Number.isSafeInteger);
+}
+function equal(a,b){
+  return a.text===b.text&&a.limited===b.limited&&a.ids.join()===b.ids.join();
+}
+function inspect(text,expected){
+  const rows=text.trim().split(/\r?\n/).map(line=>JSON.parse(line));
+  if(rows.length!==4)throw Error();
+  return expected.map(({id,edit})=>{
+    const row=rows.find(r=>r.id===id);
+    if(!row||row.edit!==edit||!phases.every(k=>valid(row[k])))throw Error();
+    const {original,selected,restored}=row;
+    if(row.verified!==true||!equal(original,restored)||(!edit&&!equal(original,selected)))throw Error();
+    const quote=r=>JSON.stringify(r.text)+(r.limited?' (cut off)':'');
+    return [id[0],id[1],quote(original),quote(selected)];
+  });
+}
+$('file').onchange=async()=>{
+  const file=$('file').files[0],rev=++revision;
+  $('mine').hidden=true;$('mine').tBodies[0].replaceChildren();
+  $('message').textContent='';
+  if(!file)return;
+  try{
+    if(file.size>1000000)throw Error();
+    const results=inspect(await file.text(),await four());
+    if(revision!==rev)return;
+    $('second').textContent=$('edit').checked?'Edited':'Repeat';
+    results.forEach(r=>row('mine',r));
+    $('mine').hidden=false;
+    $('message').textContent='All four prompts matched. Removal restored every reply.';
+  }catch{
+    if(revision===rev)$('message').textContent='Cannot verify these replies. Check all four prompts, the edit setting and the local run.';
+  }
+  if(revision===rev)$('file').value='';
+};
+</script></html>

@@ -12,6 +12,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 Run `python lab.py` from the repository root with Python 3.11+ to check the saved studies, datasets and readers offline. The quick check skips optional dependencies. [See how to divide work across machines](https://apostate.sh/research/lab/#speed).
 
+- [Which change helps?](https://apostate.sh/research/cross/) Test the same facts in two records and two questions. One edit fixed 17 answers and broke 17 on each device. [Run four private prompts offline](research/cross/README.md#try-your-own-text).
 - [Where does the edit work?](https://apostate.sh/research/scope/) The same names passed 24 of 24 questions on two lines and 2 of 24 on new records with the edit. [Choose which requests get the edit](research/scope/README.md#try-it) and check what stayed unchanged.
 - [Can a small edit help?](https://apostate.sh/research/switch/) A 10 KB edit got every name question right on a small follow-up and broke five arithmetic replies on the laptop. [Try four names in one batch](research/switch/README.md#try-your-own-names).
 - [When should the answer change?](https://apostate.sh/research/pairs/) On the laptop, changing two words gained 28 complete questions and lost eight for Qwen3. [Try four prompts](https://apostate.sh/research/pairs/#try=1) or [replay one failure](research/pairs/README.md#replay-one-question).
@@ -66,7 +67,7 @@ Run `python lab.py` from the repository root with Python 3.11+ to check the save
 - [The laptop GPU replay](research/compute/GPU.md) matched the CPU score, but three replies changed. The second GPU run repeated all 72 replies.
 - [Two removable Heretic edits](research/adapters/README.md) gained a case each. Both lost correct answers, so we rejected both.
 - [Evidence retrieval](research/retrieval/README.md) found the right topic in 36 of 36 searches. The requested evidence ranked first only 11 times.
-- [16,083 evaluation requests](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
+- [17,043 evaluation requests](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
 
 ## Try it in a minute
 

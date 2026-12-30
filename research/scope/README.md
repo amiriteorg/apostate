@@ -11,6 +11,8 @@ Consider this [transcript](https://apostate.sh/research/scope/#host=gpu&view=spi
 
 Does the record mention Pavel? Both machines correctly said “no” until we applied the edit to everything. Then both said “yes.” Selecting just the identity questions kept this answer intact, even though the same batch contained identity questions about the very same people.
 
+[See what happened when we changed the record and the question separately.](../cross/README.md)
+
 ## Try it
 
 In the [reader](https://apostate.sh/research/scope/), open **Try a batch on your machine**. Edit any prompt, tick the requests you want to change and save the file. The page works offline. You can also write JSONL directly. Each line needs a prompt. An optional string `id` must be unique. Only the boolean `"edit": true` enables the edit.
