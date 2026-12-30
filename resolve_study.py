@@ -4,6 +4,7 @@
 import argparse
 from pathlib import Path
 
+import absence
 import adapter
 import brief_rows
 import entry_study
@@ -182,6 +183,7 @@ if __name__ == "__main__":
         "entry": entry_study,
         "rows": row_study,
         "brief-rows": brief_rows,
+        "absence": absence,
     }
     p.add_argument("--study", choices=studies, default="resolve")
     p.add_argument("--side", choices=resolve.SIDES + rules.SIDES)
