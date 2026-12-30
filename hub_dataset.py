@@ -13,6 +13,8 @@ import once_report
 import opinion_study
 import opposite
 import parts_report
+import roster
+import roster_report
 import speaker_study
 import split_report
 import uncertainty_study
@@ -199,6 +201,8 @@ EXTRA = {
     "split": split_report.examples,
     "clauses": clauses_report.examples,
     "everyday": everyday_report.examples,
+    "roster": roster_report.examples,
+    "roster-brief": roster.brief_examples,
 }
 
 

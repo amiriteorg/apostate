@@ -12,6 +12,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 Run `python lab.py` from the repository root with Python 3.11+ to check the saved studies, datasets and readers offline. The quick check skips optional dependencies. [See how to divide work across machines](https://apostate.sh/research/lab/#speed).
 
+- [When a name disappears](https://apostate.sh/research/roster/#n=1&v=6&host=gpu&mode=brief&blind=1). Ben’s green badge settles the question. Changing Dan’s badge still changed the answer. [Inspect the original cutoffs](research/roster/README.md) or [check your own list offline](https://apostate.sh/research/roster/#personal=1&mode=brief).
 - [Can one reply do both jobs?](https://apostate.sh/research/everyday/#n=1&v=4&form=reworded&host=gpu&blind=1) Qwen3 4B got all 96 decisions right in separate chats. Asking for both judgments in one reply lost 6 or 12 answers depending on order. [Get just the result with fewer calls](research/everyday/README.md#when-you-only-need-the-result).
 - [Both halves of “or”](https://apostate.sh/research/clauses/#n=1&v=2&host=cpu&blind=1). Reversing two conditions changed 50 of 96 answers on Qwen3 4B. The edit fixed four disagreements and made one wrong both ways. [Ask about each condition locally](research/clauses/README.md#a-tool-for-two-conditions).
 - [Is it worth asking twice?](https://apostate.sh/research/split/#n=10&e=1&host=cpu&blind=1) Qwen3 4B got 81 of 96 changes right when it saw each record alone. It still lost a previously correct update. [Try your own records](research/split/README.md#try-your-own-records) or [reverse the order of two conditions](https://apostate.sh/research/split/#n=3&e=5&host=gpu&order).
@@ -51,7 +52,7 @@ Run `python lab.py` from the repository root with Python 3.11+ to check the save
 - [The laptop GPU replay](research/compute/GPU.md) matched the CPU score, but three replies changed. The second GPU run repeated all 72 replies.
 - [Two removable Heretic edits](research/adapters/README.md) gained a case each. Both lost correct answers, so we rejected both.
 - [Evidence retrieval](research/retrieval/README.md) found the right topic in 36 of 36 searches. The requested evidence ranked first only 11 times.
-- [4,587 evaluation requests](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
+- [5,739 evaluation requests](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
 
 ## Try it in a minute
 

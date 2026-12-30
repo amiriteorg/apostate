@@ -6,6 +6,8 @@ The red scarf is in the basket. The black hat is in the suitcase. Does the drawe
 
 We took the [earlier arithmetic result](../clauses/README.md) into everyday language. We [registered the prompts and scoring rules](https://github.com/amiriteorg/apostate/tree/c3d928b9cd91cda06c84899866efa185f2243d9b/research/everyday) before inference. On both 4B machines, asking separately recovered all missed results without losing any. The cheaper one-reply method failed the [registered test](PROTOCOL.md).
 
+The [next study](../roster/README.md) removes one person’s name from a list. A true second claim can still settle the answer. Try the three-way local tool for records that leave a question open.
+
 ## Results
 
 Each row covers 96 decisions. “Exact pairs” counts cases where the model judged both claims correctly. “Hidden errors” counts correct final answers with a wrong judgment. “Neither” counts correct answers on the 24 decisions where neither claim holds. Each cell with two values shows listed order / reversed order.

@@ -506,6 +506,7 @@ def pages(publish):
     import review_edit
     import review_pack
     import review_reader
+    import roster
     import shift_report
     import speaker
     import split
@@ -514,6 +515,7 @@ def pages(publish):
     import verdict
     from choices import HERE, reader
 
+    publish(ROOT / "research/roster/index.html", roster.published())
     publish(ROOT / "research/everyday/index.html", everyday.published())
     publish(ROOT / "research/clauses/index.html", clauses.published())
     publish(ROOT / "research/split/index.html", split.published())

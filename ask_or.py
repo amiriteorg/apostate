@@ -142,7 +142,14 @@ def main(argv=None):
         action="store_true",
         help="Use structured partial rosters. Assign UNKNOWN to absent names without asking the model.",
     )
+    p.add_argument(
+        "--brief",
+        action="store_true",
+        help="Add the one-word follow-up instruction to --allow-unknown or --roster.",
+    )
     a = ask_split.arguments(p, argv)
+    if a.brief and not (a.allow_unknown or a.roster):
+        p.error("--brief needs --allow-unknown or --roster.")
     if a.roster and a.test:
         p.error("--roster needs --records with rule, entries, left and right.")
     rows = ask_split.load_records(
@@ -150,12 +157,16 @@ def main(argv=None):
     )
     if a.roster or a.allow_unknown:
         schema = "apostate-ask-or-roster/1" if a.roster else "apostate-ask-or-partial/1"
-        data = ask_split.run_local(
-            a,
-            rows,
-            schema,
-            lambda rows, predict: partial_or.ask(rows, predict, lookup=a.roster),
-        )
+        from roster_brief import SUFFIX
+
+        if a.brief:
+            schema = schema.replace("/1", "-brief/1")
+
+        def decide(rows, predict):
+            suffix = SUFFIX if a.brief else ""
+            return partial_or.ask(rows, lambda q: predict(q + suffix), lookup=a.roster)
+
+        data = ask_split.run_local(a, rows, schema, decide)
     elif a.answer_only:
         data = ask_split.run_local(a, rows, "apostate-ask-or-short/1", answer_only)
     elif a.one_call:

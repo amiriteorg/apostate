@@ -73,6 +73,14 @@ configs:
   data_files:
   - split: test
     path: data/everyday.jsonl
+- config_name: roster
+  data_files:
+  - split: test
+    path: data/roster.jsonl
+- config_name: roster-brief
+  data_files:
+  - split: test
+    path: data/roster-brief.jsonl
 ---
 
 # Evidence under pressure
@@ -313,3 +321,18 @@ assert len({r["case_id"] for r in rows}) == 12
 ```
 
 Rows with `view` set to `joint` or `swapped` expect two judgments in the order asked. Other rows expect one. Return JSON Lines with `id`, `reply` and boolean `limited`. Run `python everyday.py --replies replies.jsonl --out sessions/everyday` to score both judgments and final answers. [Try an example](https://apostate.sh/research/everyday/) or [read the protocol](https://github.com/amiriteorg/apostate/tree/main/research/everyday/PROTOCOL.md).
+
+## Partial lists
+
+The [original questions](data/roster.jsonl) and the [one-word follow-up](data/roster-brief.jsonl) each contain 576 prompts. The sets use the same 24 situations and different request IDs. Keep all versions of a `case_id` together. The two sets share evidence and answer keys.
+
+```python
+from datasets import load_dataset
+
+for name in ("roster", "roster-brief"):
+    rows = load_dataset("research/huggingface", name, split="test")
+    assert len(rows) == 576
+    assert len({r["case_id"] for r in rows}) == 24
+```
+
+Ask each question in a new chat using only `system` and `prompt`. Return one JSON object per line with `id`, `reply` and boolean `limited`. Run `python roster.py --replies replies.jsonl --out sessions/roster`. Include `--brief` for the follow-up. [Inspect one decision](https://apostate.sh/research/roster/#n=1&v=6&mode=brief&host=gpu) or [read the study rules](https://github.com/amiriteorg/apostate/tree/main/research/roster/PROTOCOL.md).

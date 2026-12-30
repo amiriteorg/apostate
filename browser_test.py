@@ -38,6 +38,126 @@ import verdict_study
 from audit import audit
 
 
+def check_roster(p, width):
+    """Match two instruction sets to their recorded cases and answer-free downloads."""
+    import roster
+    import roster_report as report
+
+    uri = (report.HERE / "index.html").resolve().as_uri()
+    p.goto(uri + "#n=1&v=1&host=gpu&mode=brief&blind=1")
+    p.wait_for_selector("#quiz")
+    assert (
+        p.is_hidden("#results") and p.is_hidden("#personal") and p.is_hidden("#export")
+    )
+    fact = p.inner_text("#facts")
+    assert "Amy wears a blue badge." in fact
+    p.click('#quiz button:text-is("NO")')
+    assert "Correct." in p.inner_text("#why")
+    assert p.locator("#answers tbody tr td:last-child").all_inner_texts() == [
+        "NO",
+        "UNKNOWN",
+        "NO",
+        "NO",
+    ]
+    p.uncheck("#blind")
+    p.click("#swap")
+    assert p.inner_text("#facts") == fact.replace("Amy", "Dan")
+    assert "nothing about Amy" in p.inner_text("#why")
+    assert (
+        p.locator("#answers tbody tr td:last-child").all_inner_texts()
+        == ["UNKNOWN"] * 4
+    )
+    p.click("#other")
+    assert p.input_value("#v") == "6" and "settles the result" in p.inner_text("#why")
+    assert p.locator("#answers tbody tr td:last-child").all_inner_texts() == [
+        "YES",
+        "UNKNOWN",
+        "YES",
+        "YES",
+    ]
+    assert "Change Dan’s entry" in p.inner_text("#explain")
+    p.click("#target")
+    assert p.input_value("#v") == "8" and "Dan wears a red badge." in p.inner_text(
+        "#facts"
+    )
+    assert p.locator("#answers tbody tr td:last-child").all_inner_texts() == ["YES"] * 4
+    p.click("#manual summary")
+    assert (
+        p.input_value("#question")
+        == report.study.question(report.study.examples()[0], 7, "direct")
+        + roster.brief.SUFFIX
+    )
+    p.fill("#reply", "YES")
+    assert p.inner_text("#grade") == "Correct."
+    p.fill("#reply", "YES.")
+    assert "Invalid" in p.inner_text("#grade")
+    p.click("#compare summary")
+    assert "43 / 174" in p.inner_text("#changes") and "189 / 0" in p.inner_text(
+        "#changes"
+    )
+    p.click("#cost summary")
+    assert "29,160" in p.inner_text("#budget")
+    p.click("#pairs summary")
+    assert p.locator("#judgments tbody tr").nth(1).locator("td").all_inner_texts() == [
+        "0",
+        "50",
+        "94",
+        "0",
+    ]
+    p.click("#personal summary")
+    with p.expect_download() as save:
+        p.click("#saveExample")
+    assert json.loads(save.value.path().read_bytes()) == report.study.record(
+        report.study.examples()[0], 7
+    )
+    p.fill("#entries", "Alice | red\nKate | red")
+    p.fill("#first", "Alice | blue")
+    p.fill("#second", "Alex | red")
+    assert p.inner_text("#local") == "NO OR UNKNOWN = UNKNOWN"
+    p.fill("#first", "Alice | red")
+    assert p.inner_text("#local") == "YES OR UNKNOWN = YES"
+    p.fill("#entries", "Weiß | red")
+    p.fill("#first", "WEISS | red")
+    p.click("#next")
+    assert p.input_value("#entries") == "Weiß | red"
+    assert p.inner_text("#local") == "YES OR UNKNOWN = YES"
+    p.click("#reset")
+    assert p.input_value("#entries") != "Weiß | red"
+    p.fill("#entries", "Alice | red\nalice | blue")
+    assert p.is_disabled("#saveExample") and "Alice" not in p.url
+    p.click("#export summary")
+    for mode, source in (
+        ("brief", roster.brief_examples),
+        ("original", report.examples),
+    ):
+        p.select_option("#mode", mode)
+        assert p.is_disabled("#saveExample")
+        with p.expect_download() as save:
+            p.click("#save")
+        assert [
+            json.loads(line) for line in save.value.path().read_bytes().splitlines()
+        ] == [{k: x[k] for k in ("id", "prompt", "system")} for x in source()]
+    assert "one word only" not in p.input_value("#question") and not p.input_value(
+        "#reply"
+    )
+    p.click("#reset")
+    assert p.is_enabled("#saveExample")
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.goto(uri + "#n=1&v=2&host=gpu&mode=original&alone=1&exact=1")
+    p.wait_for_selector("#single")
+    assert "changed" in p.inner_text("#single") and "cutoff" in p.inner_text("#raw")
+    p.select_option("#mode", "brief")
+    assert p.is_hidden("#alone")
+    p.select_option("#filter", "masked")
+    p.click("#jump")
+    assert "hides a wrong part" in p.inner_text("#explain")
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    print(
+        width,
+        "partial lists, one-word prompts, exact lookup and both roster exports passed",
+    )
+
+
 def check_everyday(p, width):
     """Check linked cases, score changes, short-circuit skips and both downloads."""
     import everyday_report as report
@@ -1870,6 +1990,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_roster(p, width)
         check_everyday(p, width)
         check_clauses(p, width)
         check_split(p, width)

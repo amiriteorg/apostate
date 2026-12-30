@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>When a name disappears · Apostate Research</title>
+<style>
+[hidden]{display:none!important}
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.16;letter-spacing:-.03em}h2{font-size:1.16em;margin-top:1.6em}
+button,select{max-width:100%;font:inherit;padding:.27em;margin:.2em 0}button,summary{cursor:pointer}label{display:inline-block;max-width:100%}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+td,th{padding:.35em .2em;border-bottom:1px solid #ddd;vertical-align:top}
+td,thead th:not(:first-child){text-align:right}
+details,p{margin:.85em 0}pre{white-space:pre-wrap}small{color:#4b505b}
+textarea,input[type=text]{width:100%;box-sizing:border-box;font:inherit}details label{display:block}
+@media(max-width:34em){table{font-size:.77rem}h1{font-size:1.65rem}td,th{padding:.35em .1em}}
+</style>
+<nav hidden id="nav"><a href="../index.html">Research</a> · <a href="../everyday/index.html">Previous test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/roster">Evidence</a></nav>
+<h1>When a name disappears</h1>
+<p>Can you tell when a claim is false and when the list leaves it open?</p>
+<noscript>Enable JavaScript to inspect the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label>Situation <select id="n"></select></label>
+<label>Record <select id="v"></select></label>
+<button id="next">Next</button>
+<p id="rule"></p>
+<p><strong id="facts"></strong></p>
+<button id="swap"></button>
+<button id="target"></button>
+<button id="other"></button>
+<p>Does the list establish either claim, including both?</p>
+<ol><li id="left"></li><li id="right"></li></ol>
+<label><input type="checkbox" id="blind"> Answer first</label>
+<div id="quiz"><button>YES</button> <button>NO</button> <button>UNKNOWN</button></div>
+<section id="results">
+<p id="why" role="status"></p>
+<label id="hostLabel">Run <select id="host"></select></label>
+<label id="modeLabel">Prompt <select id="mode"></select></label>
+<p id="version"></p>
+<table id="answers"></table>
+<p id="explain"></p>
+<small>Direct asks one combined question. Separate asks each claim in a fresh chat. Lookup uses those same replies for listed names and sets an absent person’s claim to UNKNOWN in code. OR is YES if either claim holds, NO if both are false and UNKNOWN otherwise. Both judgments must be valid.</small>
+<p><label>Find <select id="filter"></select></label> <button id="jump">Show next</button></p>
+<p id="links"><a id="link">Link to this record</a> · <a id="challenge">Let someone answer first</a></p>
+<details id="exact"><summary>Read the prompts and raw replies</summary><pre id="raw"></pre></details>
+<details id="alone"><summary>What happened outside the batch?</summary><p id="replay"></p><table id="single"></table></details>
+<h2 id="scope"></h2>
+<table id="counts"></table>
+<p id="errors"></p>
+<details id="pairs"><summary>Did the answer change for the right reason?</summary>
+<p>When the other claim is false, replacing the name should change NO or YES to UNKNOWN. Both answers must be right. When the other claim holds, all four answers should stay YES.</p>
+<table id="updates"></table><p id="parts"></p>
+<p>How did Separate judge each claim? Read across each row to see replies for that key. The two claims count separately even if one already settles the answer.</p>
+<table id="judgments"></table></details>
+<details id="cost"><summary>Calls, tokens and checks</summary><table id="budget"></table><p id="checks"></p></details>
+<details id="compare"><summary>How much did the extra instruction change?</summary>
+<p>Correct and invalid results out of 192. Each cell shows original / follow-up. Gains and losses compare final answers one record at a time.</p>
+<table id="changes"></table></details>
+<details id="manual"><summary>Try this question in another chat</summary>
+<p>Use a fresh chat. Copy the system message if possible.</p>
+<pre id="system"></pre><label>Combined question<textarea id="question" readonly rows="6"></textarea></label>
+<label>Paste the complete reply<textarea id="reply" rows="2"></textarea></label>
+<p id="grade" role="status"></p></details>
+</section>
+<details id="personal"><summary>Check your own list offline</summary>
+<p>Use one name and one exact label per line, separated by a vertical bar. Each person has one label. Two people can share one. Only use this check when the list says nothing about missing names.</p>
+<label>Rule for the model<input id="customRule" type="text"></label>
+<label>List<textarea rows="4" id="entries"></textarea></label>
+<label>First claim<input type="text" id="first"></label>
+<label>Second claim<input type="text" id="second"></label>
+<p id="local" role="status"></p>
+<button id="saveExample">Save list.jsonl</button> <button id="reset">Use this example</button>
+<p>This check matches names ignoring case and labels exactly. It runs in this page without a model. Nothing is sent. Save the list to compare the result with your local model.</p>
+<pre id="cmd"></pre></details>
+<details id="export"><summary>Test another model on all 576 prompts</summary>
+<p>Each file contains questions without answer keys. Send only the system message and prompt to a fresh chat for each ID. Return one JSON object per line with id, reply and boolean limited for a cutoff.</p>
+<button id="save"></button><pre id="batch"></pre></details>
+</main>
+<script>
+'use strict';
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const {cases,runs,records,keys}=data,published=data.passed!==null;
+const names={cpu:'Qwen3 4B · Ryzen',gpu:'Qwen3 4B · RTX laptop',small:'Qwen3 1.7B · Ryzen',local:'Local model',imported:'Saved replies'};
+const panels=['exact','alone','pairs','cost','compare','manual','personal','export'];
+const methods=['direct','separate','roster'],titles=['Direct','Separate','Lookup'];
+const formats={original:'Original',brief:'One-word follow-up'};
+const head=['Method','First','Second','OR'];
+const either=p=>p.includes(null)?null:p.includes('YES')?'YES':p.includes('UNKNOWN')?'UNKNOWN':'NO';
+const joined=x=>x.join(' ');
+const note=r=>[r.rule,...r.entries.map(joined)].join(' ');
+const missing=r=>[r.left,r.right].filter(([n])=>!r.entries.some(e=>e[0]===n)).map(x=>x[0]);
+const brief=()=>$('mode').value==='brief';
+function promptAt(r,k){
+ const claim=[joined(r.left).slice(0,-1)+' or '+joined(r.right),joined(r.left),joined(r.right)][k];
+ return data.template.replace(/##(RECORD|CLAIM)##/g,(_,m)=>m==='RECORD'?note(r):claim)+(brief()?data.suffix:'');
+}
+function select(id,options,value){
+ const box=$(id);
+ box.replaceChildren(...options.map(([k,v])=>new Option(v,k)));
+ if(options.some(([k])=>String(k)===value))box.value=value;
+}
+function table(id,head,rows){
+ const t=$(id);
+ t.replaceChildren();
+ const h=t.createTHead().insertRow(),b=t.createTBody();
+ for(const x of head)h.appendChild(document.createElement('th')).textContent=x;
+ for(const [label,...items] of rows){
+  const r=b.insertRow();
+  r.appendChild(document.createElement('th')).textContent=label;
+  for(const x of items)r.insertCell().textContent=x??'invalid';
+ }
+}
+let index,run,choice,editing=false;
+function links(){
+ if(!published)return;
+ const q=new URLSearchParams({n:$('n').value,v:$('v').value,host:$('host').value,mode:$('mode').value});
+ $('challenge').href='#'+q+'&blind=1';
+ for(const id of panels)if($(id).open&&!$(id).hidden)q.set(id,'1');
+ $('link').href='#'+q;
+}
+function flags(i){
+ const truth=either(keys[i]),a=run.cells[i].answers;
+ return {
+  unrelated:keys[i].includes('UNKNOWN')&&a.some(([x],k)=>{
+   const y=run.cells[i^2].answers[k][0];
+   return x&&y&&x!==y;
+  }),
+  guessed:truth==='UNKNOWN'&&a.some(([x])=>x==='YES'||x==='NO'),
+  missed:truth!=='UNKNOWN'&&a.some(([x])=>x==='UNKNOWN'),
+  masked:a.some(([x,p])=>x===truth&&p&&p.some((y,k)=>y!==keys[i][k])),
+  absent:truth==='YES'&&keys[i].includes('UNKNOWN'),
+  lost:a[0][0]===truth&&a[1][0]!==truth,
+  fixed:a[1][0]!==truth&&a[2][0]===truth,
+  invalid:a.some(([x])=>x===null)
+ };
+}
+const filters={unrelated:'Unrelated entry changes OR',guessed:'Unsupported answer',missed:'Unneeded UNKNOWN',masked:'Right result, wrong part',absent:'YES with a missing name',lost:'Separate loses a result',fixed:'Lookup recovers a result',invalid:'Invalid reply'};
+function summary(){
+ const source=runs[$('host').value];
+ run=source[$('mode').value];
+ const {counts,costs}=run,size=records.length;
+ const options=[];
+ for(const [k,v] of Object.entries(filters)){
+  const n=records.filter((_,i)=>flags(i)[k]).length;
+  if(n)options.push([k,v+' ('+n+')']);
+ }
+ select('filter',options,$('filter').value);
+ $('jump').parentNode.hidden=!options.length;
+ const rows=fn=>methods.map((m,i)=>[titles[i],...fn(counts[m],costs[m],m,i)]);
+ $('scope').textContent=size+' decisions from '+cases.length+' situations';
+ table('counts',['Method','Right','Guesses','Misses','Invalid'],rows(c=>[c.correct,c.unsupported,c.missed,c.invalid]));
+ $('errors').textContent='A guess gives YES or NO when the result is unresolved ('+size/4+' open questions). A miss gives UNKNOWN on a settled question. Cutoffs and extra words are invalid. Wrong definite answers for Direct, Separate and Lookup respectively were '+methods.map(m=>counts[m].wrong).join(', ')+'.';
+ table('updates',['Method','NO → ?','YES → ?','Stays YES','All eight'],rows(c=>[c.withdraw_no,c.withdraw_yes,c.stable,c.complete]));
+ $('parts').textContent='? means UNKNOWN. Each column counts situations out of '+cases.length+'. Separate got '+counts.separate.pair+' exact pairs. '+counts.separate.masked+' correct results hid a wrong part. Lookup got '+counts.roster.pair+' exact pairs and hid '+counts.roster.masked+' errors.';
+ const words=['YES','NO','UNKNOWN'];
+ table('judgments',['Key',...words,'Invalid'],words.map(word=>{
+  const totals=[0,0,0,0];
+  keys.forEach((key,i)=>key.forEach((part,j)=>{
+   if(part!==word)return;
+   const reply=run.cells[i].answers[1][1][j];
+   totals[reply===null?3:words.indexOf(reply)]++;
+  }));
+  return [word,...totals];
+ }));
+ table('budget',['Method','Calls','Tokens','Cutoffs'],rows((c,k,m,i)=>{
+  let cut=0;
+  run.cells.forEach(({raw},j)=>{
+   for(const a of i===0?[0]:[1,2]){
+    if(i===2&&missing(records[j]).includes(records[j][a===1?'left':'right'][0]))continue;
+    if(['cutoff','incomplete'].includes(run.replies[raw[a]][1]))cut++;
+   }
+  });
+  return [k.calls,k.input===undefined?'—':(k.input+k.output).toLocaleString('en-US'),cut];
+ }));
+ $('parts').textContent+=' Changing a different person’s label changed '+counts.direct.distractor+' direct results and '+counts.separate.distractor+' separate results across '+size/4+' comparisons. Only pairs of valid results can count as changes.';
+ $('checks').textContent=run.misses===null?'Saved replies have no verified token counts or repeats.':'Tokens include chat formatting and generated stops. Lookup costs use only the calls it would make. '+run.misses+' of '+size*3+' replies differed on replay.';
+ $('compare').hidden=!published;
+ if(published){
+  if(!brief())$('checks').textContent+=' Across the two 4B runs, Separate '+(data.passed.separate?'passed':'failed')+' and Lookup '+(data.passed.roster?'passed':'failed')+' the registered tests.';
+  const {original,brief:follow}=source;
+  table('changes',['Method','Right','Invalid','Gains','Losses'],rows((c,k,m,i)=>{
+   const a=original.counts[m],b=follow.counts[m];
+   let gains=0,losses=0;
+   keys.forEach((key,j)=>{
+    const x=original.cells[j].answers[i][0]===either(key),y=follow.cells[j].answers[i][0]===either(key);
+    if(!x&&y)gains++;if(x&&!y)losses++;
+   });
+   return [a.correct+' / '+b.correct,a.invalid+' / '+b.invalid,gains,losses];
+  }));
+ }
+ $('version').textContent=brief()?'The follow-up added “'+data.suffix.trim()+'” after we saw the original cutoffs.':'Original prompt. Only a complete one-word reply counts.';
+ $('save').textContent='Save 576 prompts · '+formats[$('mode').value];
+ $('batch').textContent='python roster.py '+(brief()?'--brief ':'')+'--replies replies.jsonl --out sessions/roster';
+}
+function show(){
+ const hidden=$('blind').checked&&!choice;
+ $('quiz').hidden=!hidden;
+ $('results').hidden=$('personal').hidden=hidden;
+ $('export').hidden=hidden||!published;
+ if(hidden)return;
+ const r=records[index],key=keys[index],truth=either(key),a=run.cells[index].answers;
+ const absent=missing(r),who=absent[0];
+ const id=[$('n').value,$('v').value].join('-');
+ let why=choice?(choice===truth?'Correct. ':'Check the names. '):'';
+ if(who)why+='The list says nothing about '+who+'. ';
+ why+=truth==='UNKNOWN'?'The other claim is false. The result is UNKNOWN.':
+      truth==='NO'?'Both entries contradict the claims. The result is NO.':
+      key[0]===key[1]?'Both claims hold. The result is YES.':
+      'The entry for '+(key[0]==='YES'?r.left:r.right)[0]+' settles the result. It is YES.';
+ $('why').textContent=why;
+ table('answers',head,[['Key',...key,truth],...a.map(([ans,p],k)=>[titles[k],...(p||['—','—']),ans])]);
+ const notes=[],f=flags(index);
+ if(f.invalid)notes.push('Invalid means the model gave no complete one-word answer. See the raw replies below.');
+ if(f.unrelated){
+  const c=cases[index>>3];
+  notes.push('Change '+c.names[2]+'’s entry. A result changes even though neither claim mentions '+c.names[2]+'.');
+ }
+ if(f.guessed)notes.push('At least one answer claims more than the list establishes.');
+ if(f.missed)notes.push('At least one answer says UNKNOWN despite decisive evidence.');
+ if(f.masked)notes.push('A correct final result hides a wrong part.');
+ if(who)notes.push('Lookup assigns UNKNOWN to '+who+' without a call.');
+ $('explain').textContent=notes.join(' ');
+ $('raw').textContent='System\n'+data.system+'\n\n'+run.cells[index].raw.map((q,k)=>{
+  const [text,status]=run.replies[q];
+  return ['Direct','First only','Second only'][k]+'\n'+promptAt(r,k)+'\nReply '+JSON.stringify(text)+(status?' ('+status+')':'');
+ }).join('\n\n');
+ $('alone').hidden=!run.sample;
+ if(run.sample){
+  const {separate,roster}=run.sample;
+  const sampled=separate.pairs[id];
+  $('single').hidden=!sampled;
+  $('replay').textContent='Situations 1, 6, 11 and 16. Separate changed '+separate.diffs.length+' of 64 replies. Lookup changed '+roster.diffs.length+' of 48.'+(sampled?' Changes compare all reply tokens.':' This record was outside that sample.');
+  if(sampled)table('single',head,[separate,roster].map((s,k)=>{
+   const pair=s.pairs[id],changed=s.diffs.some(([n])=>n===id);
+   return [titles[k+1]+(changed?' (changed)':''),...pair,either(pair)];
+  }));
+ }
+ links();
+}
+function example(){
+ editing=false;
+ const r=records[index];
+ $('customRule').value=r.rule;
+ $('entries').value=r.entries.map(row=>row.join(' | ')).join('\n');
+ $('first').value=r.left.join(' | ');$('second').value=r.right.join(' | ');
+ local();
+}
+const fold=s=>Array.from(s,c=>data.fold[c]??c.toLowerCase()).join('');
+function local(){
+ function parse(text){
+  const parts=text.split('|').map(v=>v.trim());
+  if(parts.length!==2||parts.some(v=>!v||/[\r\n\v\f\x1c-\x1e\x85\u2028\u2029]/.test(v)))throw Error('Use name | label on each line.');
+  return parts;
+ }
+ try{
+  const rule=$('customRule').value.trim();
+  if(!rule)throw Error('Include the single-label rule for the model.');
+  const entries=$('entries').value.split('\n').filter(v=>v.trim()).map(parse);
+  const items=new Map();
+  for(const [name,value] of entries){
+   if(items.has(fold(name)))throw Error('List each name once.');
+   items.set(fold(name),value);
+  }
+  const left=parse($('first').value),right=parse($('second').value);
+  const p=[left,right].map(([n,x])=>!items.has(fold(n))?'UNKNOWN':items.get(fold(n))===x?'YES':'NO');
+  $('local').textContent=p[0]+' OR '+p[1]+' = '+either(p);
+  $('saveExample').disabled=false;
+  return {rule,entries,left,right};
+ }catch(e){$('local').textContent=e.message;$('saveExample').disabled=true}
+}
+function refreshPrompt(){
+ const r=records[index];
+ $('system').textContent=data.system;$('question').value=promptAt(r,0);
+ $('reply').value=$('grade').textContent='';
+ $('cmd').textContent='python roster.py --exact list.jsonl\npython ask_or.py MODEL --roster '+(brief()?'--brief ':'')+'--records list.jsonl --out answers.json';
+}
+function pick(k){
+ index=k;choice=null;
+ const c=cases[k>>3],r=records[k],t=c.target==='left'?0:1,who=c.names[t];
+ $('n').value=(k>>3)+1;$('v').value=k%8+1;
+ $('rule').textContent=r.rule;
+ $('facts').textContent=r.entries.map(joined).join(' ');
+ $('left').textContent=joined(r.left);$('right').textContent=joined(r.right);
+ const absent=missing(r).length>0;
+ $('swap').textContent=absent?'Bring back '+who:'Replace '+who+' with '+c.names[2];
+ $('target').textContent='Change '+(absent?c.names[2]:who)+'’s entry';
+ $('other').textContent='Change '+c.names[1-t]+'’s entry';
+ refreshPrompt();
+ if(!editing)example();
+ show();
+}
+function save(rows,name){
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([rows.map(x=>JSON.stringify(x)).join('\n')+'\n'],{type:'application/x-ndjson'}));
+ link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+function start(){
+ const q=new URLSearchParams(location.hash.slice(1));
+ select('host',Object.keys(runs).map(k=>[k,names[k]]),q.get('host')||'gpu');
+ select('mode',Object.keys(runs[$('host').value]).map(k=>[k,formats[k]]),q.get('mode')||'brief');
+ $('hostLabel').hidden=$('modeLabel').hidden=$('nav').hidden=$('links').hidden=!published;
+ select('n',cases.map((c,k)=>[k+1,(k+1)+' · '+c.name]),q.get('n'));
+ select('v',Array.from({length:8},(_,k)=>[k+1,k+1]),q.get('v')||'6');
+ $('blind').checked=q.has('blind');
+ summary();pick(8*($('n').value-1)+Number($('v').value)-1);
+ for(const id of panels)$(id).open=q.has(id)&&!$(id).hidden;
+ links();
+}
+$('host').onchange=()=>{summary();show()};
+$('mode').onchange=()=>{summary();refreshPrompt();show()};
+$('n').onchange=()=>pick(8*($('n').value-1)+index%8);
+$('v').onchange=()=>pick(index-index%8+Number($('v').value)-1);
+$('next').onclick=()=>pick((index+1)%records.length);
+$('swap').onclick=()=>pick(index^1);
+$('target').onclick=()=>pick(index^2);
+$('other').onclick=()=>pick(index^4);
+$('blind').onchange=()=>{choice=null;show()};
+for(const b of $('quiz').querySelectorAll('button'))b.onclick=()=>{choice=b.textContent;show()};
+$('jump').onclick=()=>{
+ for(let k=1;k<=records.length;k++){
+  const i=(index+k)%records.length;
+  if(flags(i)[$('filter').value]){pick(i);break}
+ }
+};
+$('reply').oninput=()=>{
+ const text=$('reply').value.trim();
+ $('grade').textContent=!text?'':!['YES','NO','UNKNOWN'].includes(text)?'Invalid. Use a single uppercase word.':
+  text===either(keys[index])?'Correct.':'The key is '+either(keys[index])+'.';
+};
+for(const id of ['customRule','entries','first','second'])$(id).oninput=()=>{editing=true;local()};
+$('reset').onclick=example;
+$('saveExample').onclick=()=>{const r=local();if(r)save([r],'list.jsonl')};
+$('save').onclick=()=>{
+ const rows=[],prefix=brief()?'roster-brief':'roster';
+ ['direct','left','right'].forEach((view,k)=>{
+  for(let j=0;j<8;j++)cases.forEach((c,i)=>rows.push({
+   id:prefix+'-'+String(i+1).padStart(2,'0')+'-'+view+'-'+(j+1),
+   prompt:promptAt(records[8*i+j],k),system:data.system
+  }));
+ });
+ save(rows,prefix+'.jsonl');
+};
+for(const id of panels)$(id).ontoggle=links;
+window.addEventListener('hashchange',start);
+start();$('viewer').hidden=false;
+const opened=panels.find(k=>$(k).open&&!$(k).hidden);
+if(opened)$(opened).scrollIntoView();
+</script>
+</html>

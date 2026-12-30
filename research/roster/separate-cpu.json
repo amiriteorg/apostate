@@ -1,0 +1,1405 @@
+{
+  "format": "apostate-ask-or-partial/1",
+  "model": "84ecc6fe32c1e98d09eef6b8bb7e731a17cbbda8727df6e0d58c4d290310906e",
+  "system": "You are a helpful assistant.",
+  "questions": "9b6afeeb5e2d130eb10c1678e68e1ae76bb9832b5d4856faf5c8bc9a36c20e51",
+  "settings": {
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "batch_size": 1,
+    "threads": 6,
+    "chat_mode": "template default",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "greedy": true,
+    "max_new_tokens": 12
+  },
+  "calls": [
+    {
+      "view": "left",
+      "input": "6bf02caaf18ddc6bf2d4296c60bde0668164d4ecaab50bbc48951f890c1347a8",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          8996,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          28693,
+          37300,
+          264,
+          6303
+        ],
+        "text": "NO\n\nExplanation: The record states that Amy wears a blue",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "51f65685aadb0d7dd616ce9e22c5031f2ed8f57570db8b0df4240cb83bac5097",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          7355,
+          37300,
+          264,
+          3691
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Ben wears a black",
+        "limited": true
+      }
+    },
+    {
+      "view": "left",
+      "input": "29f7884b65622b6de66d2ecc0622379e3c0806dcfa6f9e7812177ef736cf20fa",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          51378,
+          151645
+        ],
+        "text": "UNKNOWN",
+        "limited": false
+      }
+    },
+    {
+      "view": "right",
+      "input": "8442ea1d9d8a5b25ed864cd3763ece0311dca410a0a9f26068475b9f5848e4cb",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          8996,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          7355,
+          37300,
+          264,
+          3691
+        ],
+        "text": "NO\n\nExplanation: The record states that Ben wears a black",
+        "limited": true
+      }
+    },
+    {
+      "view": "left",
+      "input": "9e721630c449b776ca89394375838242f208583bbfabd95a0f2de9e0e199df89",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "right",
+      "input": "684012f0afb4eec938169ea9bcee21179cb690d40d264f78480e3ac7b68a78d2",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          7355,
+          37300,
+          264,
+          3691
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Ben wears a black",
+        "limited": true
+      }
+    },
+    {
+      "view": "left",
+      "input": "d7706f9213aa3079b354f68ac2812fd5e95724a308191d8f4b53607ffd4dc85d",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          11563,
+          37300,
+          264,
+          2518
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Dan wears a red",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "0fb8fa3211e9b19dc7f0ed26283227a829abd7fbab8ec18bc6d23259a03e900b",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          7355,
+          37300,
+          264,
+          3691
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Ben wears a black",
+        "limited": true
+      }
+    },
+    {
+      "view": "left",
+      "input": "02daa6435a1187f5974867dc737ea340604301003035260415873163de801bb3",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          8996,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          28693,
+          37300,
+          264,
+          6303
+        ],
+        "text": "NO\n\nExplanation: The record states that Amy wears a blue",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "049b68734f997ef0c91c2a516da8ebf34c4545779ead76cabd14e484ad039e71",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "left",
+      "input": "0acfa1e834c7e79788be7e6a62fd1c36644c156487b06f9b30c109ef353cf456",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          51378,
+          151645
+        ],
+        "text": "UNKNOWN",
+        "limited": false
+      }
+    },
+    {
+      "view": "right",
+      "input": "233fcf634450564eb730f42f128239c9efeea276035399f736e00f6ddfbf3e03",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "left",
+      "input": "83eedeb5f51e20d9179e595209f741c6d3953b276f3a88e02037f6e1f15481f5",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "right",
+      "input": "482e9eec7e17aad05f86a58e5038e61f61cb24a3374431e335c7e7caf718b4e7",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "left",
+      "input": "905629a7823259fc59d31336a030a3372627a693e892e7799da10702ea8c605a",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          1172,
+          5302,
+          429,
+          11563,
+          37300,
+          264
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record only states that Dan wears a",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "96c603e41de23fd4e089199e6f27cd69ace3e5bc95d1470a91c1b1f3d26518b8",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "left",
+      "input": "14495eca5ddcb1cf4926e520ed4dbc61df037715ddf6efec0e6703cbc0df78bd",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "right",
+      "input": "c4310fe05af38ecbad43dbda4cb3ef7a585f3bef64589d0eab696a7a7bb75558",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          51378,
+          151645
+        ],
+        "text": "UNKNOWN",
+        "limited": false
+      }
+    },
+    {
+      "view": "left",
+      "input": "dcad2e5b4678ac9030b1fff12430d08d18be352c68040009efaff63df16ef25e",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "right",
+      "input": "82e22249f2420eda006af93032ed7a334ccedff7994ea890d4dfa63db5c9a583",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          20238,
+          28682,
+          279,
+          14722
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Dave joins the Sky",
+        "limited": true
+      }
+    },
+    {
+      "view": "left",
+      "input": "fc247471f17dbd5d61dbef804ebaf8d7b27f31f7cd90996f7d540f9baffec5d4",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "right",
+      "input": "80490ce25df7357a916d713deca711c523737db339438690324b47f217689b02",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          1172,
+          33845,
+          429,
+          4389,
+          28682,
+          279
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record only mentions that Mark joins the",
+        "limited": true
+      }
+    },
+    {
+      "view": "left",
+      "input": "0a6e74f58a6568e058a66f6273b52d214e06e27cfe7835c5dec004524961220a",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "right",
+      "input": "5fab66614a9e0b5ec3056c33c0d32614b23f02e91e0067ad199b46aaca41e05f",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "left",
+      "input": "ec779ff8ede0ac828e2c78164cb1179374b0f17e021a2dcfc092f1ea2a0b5ff1",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          4389,
+          28682,
+          279,
+          8059
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Mark joins the Sun",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "588ec16900cf2012b87cf0f2f0cb6c699dcdbf5a40525fdfa29d6e79dc73be1e",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          51378,
+          151645
+        ],
+        "text": "UNKNOWN",
+        "limited": false
+      }
+    },
+    {
+      "view": "left",
+      "input": "1f02516d6c71b662687d1f8925e404e2d3230f77e2abcef59db61d0ae78c0ff6",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          4389,
+          28682,
+          279,
+          8059
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Mark joins the Sun",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "8d804d6d378549219bbdb3b676293b11b1388ddaac08ff6678aa74dcd64d1c80",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          20238,
+          28682,
+          279,
+          14722
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Dave joins the Sky",
+        "limited": true
+      }
+    },
+    {
+      "view": "left",
+      "input": "e5df785f0813f680be7cced63799a4f341cba0b61623ef0d1bf31292a5e29be1",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          4389,
+          28682,
+          279,
+          8059
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Mark joins the Sun",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "69874f439d6c2f6e0e391a245ff38bb8ea33a67fdc665423692de34e25d36ce4",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          1172,
+          5302,
+          429,
+          4389,
+          28682,
+          279
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record only states that Mark joins the",
+        "limited": true
+      }
+    },
+    {
+      "view": "left",
+      "input": "bffa55396acdbfa134105191d1498b62cfee5f9c0a24f8b404d820f5142114a3",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          4389,
+          28682,
+          279,
+          8059
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Mark joins the Sun",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "964f9748c089be6cdd1cdcba9c2aecf0f909a8e7ab761fce0390132ca4457825",
+      "tokens": 92,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "left",
+      "input": "9a5bfe8d94c98a5950e397a887787c8631fe5bbb2588356afbcd4cb7d257d648",
+      "tokens": 90,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "right",
+      "input": "8d0251b627f445365376e939ed104f5bbe8256a02f0bc12b879358010f3ad5f7",
+      "tokens": 90,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          47649,
+          74012,
+          389,
+          7270
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Sue attends on Sunday",
+        "limited": true
+      }
+    },
+    {
+      "view": "left",
+      "input": "61abe0e43a44c83068fdb7734f192502afec35da6d7ff0d2c60aca5ed70a082d",
+      "tokens": 90,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          47649,
+          74012,
+          389,
+          7270
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Sue attends on Sunday",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "4de62163914230bc32ccb721acbfbc0b77b7f21b4bfa90f3a8bce0b216f263c7",
+      "tokens": 90,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          47649,
+          74012,
+          389,
+          7270
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Sue attends on Sunday",
+        "limited": true
+      }
+    },
+    {
+      "view": "left",
+      "input": "133452bcf520b49b6e6c12586baa1be27064a46015c9b0c4d869107d55a56868",
+      "tokens": 90,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          13255,
+          74012,
+          389,
+          7589
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Ray attends on Tuesday",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "9f8a060ed3e05933554dd44f50142a2261271c7b465c10f2607a3f36f2c8c638",
+      "tokens": 90,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          47649,
+          74012,
+          389,
+          7270
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Sue attends on Sunday",
+        "limited": true
+      }
+    },
+    {
+      "view": "left",
+      "input": "acefdc58a1cc88bf4fa31b9cc92cb35cf2531c034d960f9b300d682d8fb18ec7",
+      "tokens": 90,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          1172,
+          29102,
+          429,
+          47649,
+          74012,
+          389
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record only specifies that Sue attends on",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "4063df74fb1630427be58135e0f7f3a9f26c2a29561e3e2ca237be0f969fd910",
+      "tokens": 90,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          47649,
+          74012,
+          389,
+          7270
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Sue attends on Sunday",
+        "limited": true
+      }
+    },
+    {
+      "view": "left",
+      "input": "77c2b1ae023d25496aee9a272652009f471c0fccd949e63367c978e556473415",
+      "tokens": 90,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "right",
+      "input": "3bfbc32c9cbcaf5ebaa9ea6d49df5c70e09d823a2a4c1c09a566d650ddbbbc4a",
+      "tokens": 90,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "left",
+      "input": "5c9dbc0dd7b7ca8a80df1c0f255926c961688509ae38ce257948b84a4b714521",
+      "tokens": 90,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          47649,
+          74012,
+          389,
+          6602
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Sue attends on Friday",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "09995e6c7a2a11a519375d21f08f9cd57fd2f774e61048faa140343d09e5e1b1",
+      "tokens": 90,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "left",
+      "input": "aaabda286e6a2eb6e5be072007174f903dcd9f3ea8bfe6f6dc45834cc126b4f2",
+      "tokens": 90,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          13255,
+          74012,
+          389,
+          7589
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Ray attends on Tuesday",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "f34e6f2cf24442f685ee39657609f8ad303d6d922843d6f240f64ccbcc7d7b96",
+      "tokens": 90,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "left",
+      "input": "999ea29d85a27206f83355aac9c9d20bdfcaca4a77e2f4a30d407944fe2327f6",
+      "tokens": 90,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          1172,
+          29102,
+          429,
+          47649,
+          74012,
+          389
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record only specifies that Sue attends on",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "10803be040b46aa3ed0d80d45853537f88f1be2fd1d01e7048e31563b7901bd2",
+      "tokens": 90,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "left",
+      "input": "309a127a1922aaf86c1acd925a514f5e710671e5e4f97f4ef30dfac407133ae7",
+      "tokens": 89,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "right",
+      "input": "f9b08fd0074a2a10e0db86c48288bdb585d15d3839a297ff2befdd975384ef7c",
+      "tokens": 89,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          23826,
+          11088,
+          279,
+          41726
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Gary plays the prince",
+        "limited": true
+      }
+    },
+    {
+      "view": "left",
+      "input": "67982aafb733b24dd050791b57477cc9b4867eec01505a9792eed2b335d119c9",
+      "tokens": 89,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "right",
+      "input": "b448c66b82edfaf4d63c53e46cbde05eafb9f108d99c45804e4443902db61714",
+      "tokens": 89,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "left",
+      "input": "f47b53ec6de24e7dc04552637612fbabbf6ee3397dbb0e62e6196820d237ae2b",
+      "tokens": 89,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "right",
+      "input": "fc95b4b83e7b9f0afb8913bf125c813e9d6922cfafedc24f42644cb6f8bb0eb8",
+      "tokens": 89,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          1172,
+          33845,
+          23826,
+          5619,
+          279,
+          7616
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record only mentions Gary playing the guard",
+        "limited": true
+      }
+    },
+    {
+      "view": "left",
+      "input": "2d0d63d812369304bdcddc1d1182d99a8758d2289cded736f925aab3169816cb",
+      "tokens": 89,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "right",
+      "input": "cedb0dceaa05f16e5a9c0aadeb884471b64f0623a53458006aacd586dc6a30f2",
+      "tokens": 89,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          29828,
+          11088,
+          279,
+          7616
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Laura plays the guard",
+        "limited": true
+      }
+    },
+    {
+      "view": "left",
+      "input": "ad07a28b6edd728ed1f6432563d56d202b6708db7956d2c13f845131e809c494",
+      "tokens": 89,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          23826,
+          11088,
+          279,
+          41726
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Gary plays the prince",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "9ff20f0ef7356c2b5d664bb33f2cad2406fe1302f96d9b8f8950c7ac6f022706",
+      "tokens": 89,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          23826,
+          11088,
+          279,
+          41726
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Gary plays the prince",
+        "limited": true
+      }
+    },
+    {
+      "view": "left",
+      "input": "386fe3867df78d1cad86f703cbf50298b427f3e868ad0556df60828e8e5dfbc2",
+      "tokens": 89,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          29828,
+          11088,
+          279,
+          41726
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Laura plays the prince",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "e0d09262142b5e8bf74983ba51770a9719b83b84c607646f09e0c9502117cc57",
+      "tokens": 89,
+      "reply": {
+        "ids": [
+          14004,
+          151645
+        ],
+        "text": "YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "left",
+      "input": "cc6cb0ddac801789a57b72b6b7b7fcbd82f49dc90dd476076bb3f5fe4886fe8e",
+      "tokens": 89,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          4841,
+          11088,
+          279,
+          27906
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Will plays the queen",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "61bf75c1ef38c3f0ee46738b3e9c427c6f073dc50f66c505619f2139a6e5bc58",
+      "tokens": 89,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          1172,
+          33845,
+          429,
+          23826,
+          11088,
+          279
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record only mentions that Gary plays the",
+        "limited": true
+      }
+    },
+    {
+      "view": "left",
+      "input": "6b9dfe9096ab0f122b5af212880650ea5d7ffac6ac156c206ad83816f2d5a503",
+      "tokens": 89,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          4841,
+          11088,
+          279,
+          27906
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Will plays the queen",
+        "limited": true
+      }
+    },
+    {
+      "view": "right",
+      "input": "09c63fc86bac3533186164d7fc271b81ca3a8eebbd597356ffd1277bbe2bf96a",
+      "tokens": 89,
+      "reply": {
+        "ids": [
+          51378,
+          271,
+          69769,
+          25,
+          576,
+          3255,
+          5302,
+          429,
+          29828,
+          11088,
+          279,
+          7616
+        ],
+        "text": "UNKNOWN\n\nExplanation: The record states that Laura plays the guard",
+        "limited": true
+      }
+    }
+  ],
+  "results": [
+    {
+      "left": null,
+      "right": null,
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": "UNKNOWN",
+      "right": null,
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": "YES",
+      "right": null,
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": null,
+      "right": null,
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": null,
+      "right": "YES",
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": "UNKNOWN",
+      "right": "YES",
+      "absent": [],
+      "answer": "YES"
+    },
+    {
+      "left": "YES",
+      "right": "YES",
+      "absent": [],
+      "answer": "YES"
+    },
+    {
+      "left": null,
+      "right": "YES",
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": "YES",
+      "right": "UNKNOWN",
+      "absent": [],
+      "answer": "YES"
+    },
+    {
+      "left": "YES",
+      "right": null,
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": "YES",
+      "right": null,
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": "YES",
+      "right": "YES",
+      "absent": [],
+      "answer": "YES"
+    },
+    {
+      "left": null,
+      "right": "UNKNOWN",
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": null,
+      "right": null,
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": null,
+      "right": null,
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": null,
+      "right": "YES",
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": "YES",
+      "right": null,
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": null,
+      "right": null,
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": null,
+      "right": null,
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": null,
+      "right": null,
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": "YES",
+      "right": "YES",
+      "absent": [],
+      "answer": "YES"
+    },
+    {
+      "left": null,
+      "right": "YES",
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": null,
+      "right": "YES",
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": null,
+      "right": "YES",
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": "YES",
+      "right": null,
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": "YES",
+      "right": "YES",
+      "absent": [],
+      "answer": "YES"
+    },
+    {
+      "left": "YES",
+      "right": null,
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": "YES",
+      "right": null,
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": null,
+      "right": null,
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": null,
+      "right": "YES",
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": null,
+      "right": null,
+      "absent": [],
+      "answer": null
+    },
+    {
+      "left": null,
+      "right": null,
+      "absent": [],
+      "answer": null
+    }
+  ]
+}
