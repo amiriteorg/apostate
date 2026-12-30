@@ -101,6 +101,10 @@ configs:
   data_files:
   - split: test
     path: data/steps.jsonl
+- config_name: rows
+  data_files:
+  - split: test
+    path: data/rows.jsonl
 ---
 
 # Evidence under pressure
@@ -423,3 +427,14 @@ assert len(rows) == 864
 ```
 
 Send only `system` and `prompt`. Keep the ID and metadata local. Save one JSON object per line with `id`, `reply` and boolean `limited`. Run `python step_check.py --replies replies.jsonl --out sessions/steps` to compare the direct verdict with the decision based on two replies. The [claim follow-up](https://github.com/amiriteorg/apostate/tree/main/research/steps/claim) is a separate laptop experiment.
+
+## Find the row
+
+The [672 prompts](data/rows.jsonl) cover 24 new topics. Two people have different entries. The question uses the listed name or an alias. Changing one owner removes the relevant entry, while both possible labels stay in the record. The [registered plan](https://github.com/amiriteorg/apostate/blob/23d125177839131c6c09acfb75b21ec2ac2899ff/research/rows/PROTOCOL.md) specifies how to compare source selection with direct answers.
+
+```python
+data = load_dataset("research/huggingface", "rows", split="test")
+assert len(data) == 672
+```
+
+Keep all 28 questions in each `case_id` together for analysis. Each `pair_id` has seven independent chats. Send just `system` and `prompt` each time. The `index` chat sees only the rule and names. The `before` chat adds labels. The `after1` and `after2` chats also see one of two claims. Keep the keys private. Save one JSON object per line with `id`, `reply` and boolean `limited`, then run `python row_check.py --replies replies.jsonl --out sessions/rows`.

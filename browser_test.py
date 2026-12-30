@@ -38,6 +38,77 @@ import verdict_study
 from audit import audit
 
 
+def check_rows(p, width):
+    """Check that the offline reader and the command line send identical prompts."""
+    import absence
+    import brief_rows
+    import row_check
+    import rows
+
+    uri = (rows.HERE / "index.html").resolve().as_uri()
+    p.goto(uri + "#n=1&host=gpu&mode=batch&side=alias&blind=1")
+    p.wait_for_selector("#quiz")
+    assert p.is_hidden("#results") and "morning" not in p.inner_text("body")
+    assert "Fred" in p.inner_text("#person")
+    p.click('#quiz button:text-is("1")')
+    p.wait_for_selector("#results")
+    assert "Row 1 belongs to Olivia" in p.inner_text("#why")
+    assert "morning" in p.inner_text("#answers")
+    p.click("#name")
+    assert p.is_visible("#quiz")
+    p.uncheck("#blind")
+    p.click("#change")
+    assert "Neither name" in p.inner_text("#why")
+    for el in ["source", "brief", "try", "across", "breakdown", "export"]:
+        p.click("#" + el + " summary")
+    p.click("#brief details summary")
+    for word in ("NO", "UNKNOWN", "NONE"):
+        p.select_option("#word", word)
+        shown = p.inner_text("#wordPrompt").split("\n\nLaptop")[0]
+        if word == "NONE":
+            expected = brief_rows.groups()["index-listed-2"][0][0]
+        else:
+            expected = absence.groups()[word.lower() + "-listed-2"][0][0]
+        assert shown == expected
+    for k in brief_rows.PROBES:
+        p.select_option("#extra", k)
+        shown = p.inner_text("#extraText").split("\n\nLaptop")[0]
+        assert shown == brief_rows.groups()[k + "-listed-2"][0][0]
+    p.select_option("#topic", "21")
+    assert p.locator("#machines tbody tr").count() == 6
+    for probe in rows.PROBES:
+        p.select_option("#probe", probe)
+        assert p.input_value("#question") == rows.groups()[probe + "-listed-2"][20][0]
+        assert "Token IDs" in p.inner_text("#reply")
+    p.click("#check")
+    assert "Enter 1" in p.inner_text("#feedback")
+    for el, txt in [("mine", "1"), ("mineA", "NONE"), ("mineB", "2")]:
+        p.fill("#" + el, txt)
+    p.click("#check")
+    assert "1 of 3" in p.inner_text("#feedback")
+    for selector, topic in (("#saveTopic", 21), ("#save", None)):
+        with p.expect_download() as job:
+            p.click(selector)
+        out = job.value.path().read_bytes()
+        assert out == row_check.cli.export(row_check.examples(topic))
+    for host in ("cpu", "gpu", "small"):
+        p.select_option("#host", host)
+        for layout in ("batch", "single"):
+            p.select_option("#mode", layout)
+            assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            for key in ["fixed", "invented", "switched", "conflict", "layout", "lost"]:
+                p.select_option("#filter", key)
+                if p.is_enabled("#next"):
+                    p.click("#next")
+                    assert p.evaluate(
+                        "result(topic(),side,state).filters[" + json.dumps(key) + "]"
+                    )
+    assert not p.input_value("#mine")
+    assert "host=small" in p.get_attribute("#link", "href")
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    print(width, "source choices, 672 exports and both laptop controls passed")
+
+
 def check_steps(p, width):
     """Check all prompt formats, key substitutions and the separate laptop comparison."""
     import step_check
@@ -2383,6 +2454,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_rows(p, width)
         check_steps(p, width)
         check_rules(p, width)
         check_resolve(p, width)

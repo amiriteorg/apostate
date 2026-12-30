@@ -18,6 +18,7 @@ import parts_report
 import resolve_check
 import roster
 import roster_report
+import row_check
 import rule_check
 import speaker_study
 import split_report
@@ -213,6 +214,7 @@ EXTRA = {
     "resolve": resolve_check.examples,
     "rules": rule_check.examples,
     "steps": step_check.examples,
+    "rows": row_check.examples,
 }
 
 

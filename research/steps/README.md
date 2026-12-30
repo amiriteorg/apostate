@@ -78,7 +78,7 @@ These are synthetic records with two supplied label choices. We measured the beh
 
 Of the 864 main prompts, 1 reply changed token IDs between layouts on 4B Ryzen, 6 on 4B RTX and 8 on 1.7B Ryzen. Use **Changed with batch size** in the reader to inspect these differences.
 
-The next experiment should test whether the model can tell if a person has any entry before it sees the claim or the possible labels. The cost of overlooking a real entry matters just as much as inventing one.
+[Find the row](../rows/README.md) tests whether the model can tell if a person has an entry before seeing the claim or the labels. It counts both missed and invented entries.
 
 ## Test your own model
 

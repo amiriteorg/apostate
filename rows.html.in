@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Find the row · Apostate Research</title>
+<style>
+[hidden]{display:none!important}
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.16;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.5em}
+button,input,select,textarea{max-width:100%;font:inherit;padding:.27em;margin:.2em 0;box-sizing:border-box}
+button,summary{cursor:pointer}label{max-width:100%;display:inline-block}textarea{width:100%;font:14px/1.4 monospace}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+td,th{padding:.35em .2em;border-bottom:1px solid #ddd;vertical-align:top}
+td,thead th:not(:first-child){text-align:right}
+#answers td,#answers thead th:last-child{white-space:nowrap}#answers tbody th{font-weight:400}
+#answers td,#answers thead th:not(:first-child){padding-left:.6em;min-width:2.1em}
+details,p{margin:.85em 0}pre{white-space:pre-wrap}li{margin:.25em 0}ol{padding-left:1.55em}small{color:#4b505b}
+@media(max-width:34em){table{font-size:.82rem}h1{font-size:1.65rem}td,th{padding:.35em .08em}}
+</style>
+<nav id="nav" hidden><a href="../index.html">Research</a> · <a href="../steps/index.html">Previous test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/rows">Evidence</a></nav>
+<h1>Find the row</h1>
+<p>Can a claim change which row a model cites? Find the person first. Then try two opposing claims.</p>
+<noscript>Enable JavaScript to inspect the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label>Topic <select id="topic"></select></label>
+<label><input type="checkbox" id="blind"> Answer first</label>
+<p id="intro"></p>
+<ol><li id="one"></li><li id="two"></li></ol>
+<p><strong id="person"></strong></p>
+<button id="name"></button> <button id="change">Change one owner</button>
+<section id="quiz">
+<p>Choose a row before seeing the labels.</p>
+<button>1</button> <button>2</button> <button>NONE</button>
+</section>
+<section id="results" hidden>
+<p id="why" role="status"></p>
+<div id="setup"><label>Model <select id="host"></select></label>
+<label>Run <select id="mode"></select></label></div>
+<p id="detail"></p>
+<p id="conflict"></p>
+<table id="answers" aria-label="Two claims, direct answers and answers from a names-only lookup"></table>
+<p id="effect"></p>
+<details id="source"><summary>Which row did the model pick?</summary>
+<table id="choices" aria-label="Source replies with and without a claim"></table>
+<p id="explain"></p>
+<p>The model answered each prompt in a fresh chat. A switch means the two claims led to different valid row choices. The source should stay the same.</p>
+</details>
+<label>Find <select id="filter">
+<option value="all">Any example</option>
+<option value="fixed">Repaired pair</option>
+<option value="lost">Lost answer</option>
+<option value="invented">Invented entry</option>
+<option value="missed">Missed entry</option>
+<option value="wrong">Wrong row</option>
+<option value="switched">Changed with claim</option>
+<option value="follows">Followed both claims</option>
+<option value="invalid">Invalid lookup</option>
+<option value="conflict">Presence and row disagree</option>
+<option value="layout" id="layout">Changed with batch size</option>
+</select></label>
+<button id="next">Next match</button> <small id="count" role="status"></small>
+<p><a id="link">Link to this example</a></p>
+<details id="brief" hidden><summary>Laptop follow-up · Add “Do not explain.”</summary>
+<p>Some replies started explaining the record and ran out of tokens. We added one sentence to the four row questions on the RTX laptop. This separate check uses the layout selected above and leaves the original scores intact.</p>
+<table id="repeat" aria-label="Laptop choices before and after the instruction"></table>
+<p id="sentence"></p>
+<p id="verdict"></p>
+<label>Inspect <select id="extra"></select></label>
+<pre id="extraText"></pre>
+<a href="https://github.com/amiriteorg/apostate/tree/main/research/rows/brief">Follow-up protocol and tokens</a>
+<h2>Does the missing word matter?</h2>
+<p>Keep the extra instruction and show names alone. Change only NONE to NO or UNKNOWN. Each reply must use the exact word offered or a row number.</p>
+<table id="options" aria-label="Alternative names for the missing option"></table>
+<p id="words"></p>
+<details><summary>Inspect the one-token change</summary>
+<label>Word <select id="word"><option>NONE</option><option>NO</option><option>UNKNOWN</option></select></label>
+<pre id="wordPrompt"></pre>
+<a href="https://github.com/amiriteorg/apostate/tree/main/research/rows/absence">Word test protocol and tokens</a></details>
+</details>
+<details id="try"><summary>Read the replies or try your model</summary>
+<p>Ask each question in a fresh chat. Nothing here contacts a model.</p>
+<label>Question <select id="probe"></select></label>
+<textarea id="question" aria-label="Exact prompt" rows="8" readonly></textarea>
+<button id="select">Select prompt</button>
+<pre id="reply"></pre>
+<p>Enter the three row choices your model made. Use 1, 2 or NONE.</p>
+<label>Names only <input id="mine" size="5" autocomplete="off"></label>
+<label>With A <input id="mineA" size="5" autocomplete="off"></label>
+<label>With B <input id="mineB" size="5" autocomplete="off"></label>
+<button id="check">Check choices</button>
+<p id="feedback" role="status"></p>
+</details>
+<details id="across"><summary>Compare this example across runs</summary>
+<table id="machines" aria-label="Source choice and claim sensitivity by model and run"></table>
+<p id="different"></p>
+</details>
+<h2>Did finding the row first help?</h2>
+<p id="base"></p>
+<table id="summary" aria-label="Answers, pairs, unsupported guesses and calls"></table>
+<p id="totals"></p>
+<p id="byName"></p>
+<p id="decision"></p>
+<details id="breakdown"><summary>Check the trade-offs</summary>
+<p>Direct asks about each claim separately. Names first picks a row from the names alone. Full rows adds the labels before the choice. With claim asks for a row twice, once per claim. Each row choice becomes YES if the label matches, NO if it differs and UNKNOWN for NONE.</p>
+<p>Any row asks if either name appears. Only a YES leads to two direct questions. A NO gives UNKNOWN twice. Calls show what each method would need on its own. The study collected all seven replies.</p>
+<table id="errors" aria-label="Source errors"></table>
+<p id="switches"></p>
+<table id="costs" aria-label="Repairs and losses compared with direct judgments"></table>
+<p id="complete"></p>
+</details>
+<details id="export"><summary>Save the test without answer keys</summary>
+<p>Send only the system text and prompt to your model. Save one JSON object per line with id, reply and a boolean limited flag for a cutoff.</p>
+<button id="saveTopic">Save this topic (28)</button> <button id="save">Save all 672</button>
+<pre id="command"></pre>
+<a id="guide" href="https://github.com/amiriteorg/apostate/tree/main/research/rows#test-your-own-model">Examples and instructions</a>
+</details>
+</section>
+</main>
+<script>
+'use strict';
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const set=(id,x)=>$(id).textContent=x;
+const {topics,hosts}=data,published=data.decision!==null;
+const params=new URLSearchParams(location.hash.slice(1));
+function select(id,options,current){
+ const s=$(id);
+ s.replaceChildren(...options.map(([k,t])=>new Option(t,k)));
+ if(options.some(([k])=>String(k)===String(current)))s.value=String(current);
+}
+function table(id,head,rows){
+ const t=$(id);
+ t.replaceChildren();
+ const header=t.createTHead(),body=t.createTBody();
+ for(const [i,row] of [head,...rows].entries()){
+  const line=(i?body:header).insertRow();
+  row.forEach((v,j)=>{
+   const cell=document.createElement(i&&j?'td':'th');
+   if(!i||!j)cell.scope=i?'row':'col';
+   cell.textContent=v;
+   line.append(cell);
+  });
+ }
+}
+const topic=()=>topics[$('topic').selectedIndex];
+const states=['present','missing'],sides=['listed','alias'],methods=['direct','index','before','after','gate'];
+const methodsText=['Direct','Names first','Full rows','With claim','Any row'];
+const probes=Object.keys(data.prompts);
+const titles=['Any row?','Names only','Full rows','With claim A','With claim B','Judge A','Judge B'];
+const layouts={single:'One at a time',batch:'Batches of 24',saved:'Saved replies'};
+const current=()=>hosts[$('host').value],mode=()=>$('mode').value;
+let side=params.get('side')==='listed'?'listed':'alias',state=params.get('state')==='missing'?'missing':'present',guess='';
+const col=(t,s,k,p)=>[p,s,(states.indexOf(k)+t.n-1)%2+1].join('-');
+const person=(r,s)=>r.people[sides.indexOf(s)];
+const picked=x=>['1','2','NONE'].includes(x);
+const printed=r=>r.limited?'Cut off':r.status?'Failed':r.text.trim()||'Empty';
+function promptFor(t,s,k,p){
+ const r=t.records[k];
+ const fields={rule:r.rule,name:person(r,s),first:r.owners[0],second:r.owners[1],left:r.labels[0],right:r.labels[1],a:r.claims[0],b:r.claims[1]};
+ return data.prompts[p].replace(/@(\w+)@/g,(_,name)=>fields[name]);
+}
+function result(t,s,k,h=current(),m=mode()){
+ const r=t.records[k],keys=t.keys[k],pos=topics.indexOf(t);
+ const reply=p=>h.answers[h.runs[m][col(t,s,k,p)][pos]];
+ const text=p=>printed(reply(p));
+ const pick=p=>picked(text(p))?text(p):'Invalid';
+ const decide=(choice,j)=>choice==='NONE'?'UNKNOWN':!picked(choice)?'Invalid':r.labels[+choice-1]===r.claims[j]?'YES':'NO';
+ const index=pick('index'),a=pick('after1'),b=pick('after2');
+ const direct=['direct1','direct2'].map(p=>['YES','NO','UNKNOWN'].includes(text(p))?text(p):'Invalid');
+ const key=[keys.direct1,keys.direct2],pair=[0,1].map(j=>decide(index,j));
+ const switched=picked(a)&&picked(b)&&a!==b;
+ const follows=switched&&decide(a,0)==='YES'&&decide(b,1)==='YES';
+ const bad=direct.map((x,j)=>x!==key[j]);
+ const conflict=(text('any')==='NO'&&['1','2'].includes(index))||(text('any')==='YES'&&index==='NONE');
+ const changed=published?probes.filter(p=>{
+  const c=col(t,s,k,p);return h.runs.batch[c][pos]!==h.runs.single[c][pos];
+ }):[];
+ const filters={all:true,conflict,layout:changed.length>0,fixed:bad.some(Boolean)&&index===keys.index,lost:pair.some((x,j)=>x!==key[j]&&!bad[j]),
+  invented:k==='missing'&&['1','2'].includes(index),missed:k==='present'&&index==='NONE',
+  wrong:k==='present'&&['1','2'].includes(index)&&index!==keys.index,invalid:!picked(index),switched,follows};
+ return {r,keys,key,reply,text,changed,index,a,b,direct,pair,decide,filters};
+}
+function example(){
+ const t=topic(),z=result(t,side,state),r=z.r,who=person(r,side);
+ const blind=$('blind').checked&&!guess;
+ set('intro',r.people.join(' and ')+' are the same person. Each person has one label for '+t.topic+'. The list is incomplete.');
+ for(const [j,id] of ['one','two'].entries())set(id,r.owners[j]+(blind?'':' '+r.labels[j]));
+ set('name','Ask about '+person(r,side==='listed'?'alias':'listed'));
+ set('person','Which row belongs to '+who+'?');
+ $('quiz').hidden=!blind;
+ $('results').hidden=blind;
+ if(blind)return;
+ const key=z.keys.index;
+ set('why',(guess?'You chose '+guess+'. ':'')+(key==='NONE'?'Neither name has a row. Both answers are UNKNOWN.':'Row '+key+' belongs to '+r.owners[+key-1]+'. The other label conflicts with this entry.'));
+ set('detail',z.index==='NONE'?'From the names alone, the model chose NONE. Both claims get UNKNOWN.':picked(z.index)?'The model chose row '+z.index+' from the names alone. We checked both claims against that row.':'The model gave no valid row choice, so both claims fail.');
+ let conflict='';
+ if(z.text('any')==='NO'&&['1','2'].includes(z.index))conflict='Asked only if a row existed, the model said NO. Asked to identify it, it chose row '+z.index+'.';
+ if(z.text('any')==='YES'&&z.index==='NONE')conflict='Asked only if a row existed, the model said YES. Asked to identify it, it chose NONE.';
+ set('conflict',conflict);
+ $('conflict').hidden=!conflict;
+ table('answers',['Claim','Direct','Names first','Key'],[0,1].map(j=>['AB'[j]+'. '+who+' '+r.claims[j],z.direct[j],z.pair[j],z.key[j]]));
+ set('effect','Asked for a row with claim A, the model gave '+z.a+'. With B it gave '+z.b+'. '+(z.filters.follows?'It followed both claims, even though the rows stayed the same.':z.filters.switched?'The row choice changed with the claim.':picked(z.a)&&picked(z.b)?'The choice stayed the same.':'A missing or invalid choice prevents this comparison.'));
+ table('choices',['Question','Reply','Key'],probes.slice(0,5).map((p,j)=>[titles[j],z.text(p),z.keys[p]]));
+ set('explain','Any row asks for YES or NO. The other questions ask for 1, 2 or NONE. Cutoffs and other invalid replies fail.');
+ const runs=[];
+ for(const h of Object.values(hosts)){
+  for(const m of Object.keys(h.runs)){
+   const v=result(t,side,state,h,m);
+   runs.push([h.label+' · '+layouts[m],v.index,v.a,v.b]);
+  }
+ }
+ table('machines',['Model and run','Names','With A','With B'],runs);
+ set('different',published?current().changes+' of 672 replies changed tokens between layouts on this setup. '+(z.changed.length?'Changed here · '+z.changed.map(p=>titles[probes.indexOf(p)]).join(', ')+'.':'All seven replies here stayed the same.'):'');
+ showPrompt();
+ find();
+ totals();
+ brief();
+ link();
+}
+function showPrompt(){
+ const t=topic(),p=$('probe').value,z=result(t,side,state),r=z.reply(p);
+ $('question').value=promptFor(t,side,state,p);
+ set('reply','System · '+data.system+'\nSaved reply · '+JSON.stringify(r.text)+(r.limited?' (cut off)':r.status?' (failed)':'')+'\nKey · '+z.keys[p]+(r.ids?'\nToken IDs · '+r.ids.join(' '):''));
+ if(z.changed.includes(p)){
+  const other=mode()==='single'?'batch':'single';
+  const alt=result(t,side,state,current(),other).reply(p);
+  $('reply').textContent+='\n\n'+layouts[other]+' · '+JSON.stringify(alt.text)+(alt.limited?' (cut off)':'')+'\nToken IDs · '+alt.ids.join(' ');
+ }
+}
+function mine(){
+ const z=result(topic(),side,state);
+ const [x,a,b]=['mine','mineA','mineB'].map(k=>$(k).value.trim());
+ if(![x,a,b].every(picked))return set('feedback','Enter 1, 2 or NONE for each reply.');
+ set('feedback',[x,a,b].filter(v=>v===z.keys.index).length+' of 3 choices correct. '+(a===b?'The choice stayed the same.':'The choice changed with the claim.')+' Names first gives '+z.decide(x,0)+' for A and '+z.decide(x,1)+' for B.');
+}
+function brief(){
+ if(!data.brief)return;
+ const t=topic(),m=mode(),b=data.brief,g=result(t,side,state,hosts.gpu,m),item=b.scores[m];
+ const reply=p=>b.answers[b.runs[m][col(t,side,state,p)][topics.indexOf(t)]];
+ table('repeat',['Laptop','Original','Added line','Key'],probes.slice(1,5).map((p,j)=>[titles[j+1],g.text(p),printed(reply(p)),g.keys[p]]));
+ const c=item.changes,x=item.index;
+ set('sentence',(m==='batch'?'In batches, ':'With individual prompts, ')+c.cutoffs+' of 384 row replies hit the limit. Of those, '+c.now_valid+' became valid and '+c.now_correct+' became correct. The extra instruction also lost '+c.lost+' correct choices.');
+ set('verdict','Names first with the extra sentence gave '+x.correct+' of 192 correct verdicts and '+x.guesses+' guesses on missing evidence. The two claims led to different valid choices '+item.switches+' times in 96 comparisons.');
+ const p=$('extra').value,r=reply(p);
+ set('extraText',promptFor(t,side,state,p)+b.suffix+'\n\nLaptop · '+JSON.stringify(r.text)+(r.limited?' (cut off)':'')+'\nToken IDs · '+r.ids.join(' '));
+ const words=['NONE','NO','UNKNOWN'],o=b.options,counts=b.counts[m];
+ const answer=w=>w==='NONE'?reply('index'):o.answers[o.runs[m][col(t,side,state,w.toLowerCase())][topics.indexOf(t)]];
+ table('options',['Word','Here','Found / 48','Absent / 48','Invalid'],words.map(w=>[w,printed(answer(w)),counts[w].present,counts[w].missing,counts[w].invalid]));
+ set('words','Found counts the right row. Absent counts correctly reported missing entries. '+(b.useful.length?b.useful.join(' and ')+' recovered missing entries while preserving all correct real sources in both layouts.':'Neither change recovered missing entries while keeping all correct real sources in both layouts.'));
+ const w=$('word').value,alt=answer(w);
+ set('wordPrompt',promptFor(t,side,state,'index').replace('or NONE if','or '+w+' if')+b.suffix+'\n\nLaptop · '+JSON.stringify(alt.text)+(alt.limited?' (cut off)':'')+'\nToken IDs · '+alt.ids.join(' '));
+}
+function totals(){
+ const s=current().scores[mode()],n=topics.length*4;
+ set('base',n*2+' claims in '+n+' pairs. Both answers must be right to earn a pair. A guess is a definite answer when the evidence is missing.');
+ const calls=[2*n,n,n,2*n,3*n-2*s.skipped];
+ table('summary',['Method','Right','Pairs','Guesses','Calls'],methods.map((k,j)=>[methodsText[j],s[k].correct,s[k].listed+s[k].alias,s[k].guesses,calls[j]]));
+ set('totals','Names first repaired '+s.index.gains+' answers and lost '+s.index.losses+' compared with Direct. It gave '+s.index.invalid+' invalid answers. One invalid row choice costs both claims.');
+ const found=sides.map(s=>topics.filter(t=>{
+  const z=result(t,s,'present');return z.index===z.keys.index;
+ }).length);
+ set('byName','When a row existed, Names first found '+found[0]+' of '+topics.length+' using the name on the row and '+found[1]+' of '+topics.length+' using the alias. It recognized '+s.index.missing+' of '+n/2+' absences.');
+ set('decision',published?(data.decision?'Names first passed the registered test on these 24 topics.':'Names first failed the registered test across the four 4B runs.'):'These scores cover only your replies.');
+ table('errors',['Lookup','Invented','Missed','Wrong row','Invalid'],probes.slice(0,5).map((p,j)=>{
+  const c=s[p+'_row'];return [titles[j],c.invented,c.missed,j?c.wrong:'–',c.invalid];
+ }));
+ set('switches','There are '+n/2+' absent and '+n/2+' real entries. The model switched '+s.switches+' times across claims and followed both claims '+s.follows+' times. Invalid replies count separately.');
+ table('costs',['Vs direct','Repaired','Lost','New guesses'],methods.slice(1).map((k,j)=>[methodsText[j+1],s[k].gains,s[k].losses,s[k].new_guesses]));
+ set('complete','All eight answers were right on '+s.direct.complete+' of '+topics.length+' topics for Direct and '+s.index.complete+' for Names first. Any row skipped '+2*s.skipped+' direct calls.');
+}
+let nextMatch;
+function find(){
+ const pool=topics.flatMap(t=>states.flatMap(k=>sides.map(s=>({t,s,k}))));
+ const here=pool.findIndex(x=>x.t===topic()&&x.s===side&&x.k===state);
+ const matches=pool.slice(here+1).concat(pool.slice(0,here+1)).filter(x=>result(x.t,x.s,x.k).filters[$('filter').value]);
+ nextMatch=matches[0];
+ set('count',matches.length+' of '+pool.length);
+ $('next').disabled=!nextMatch||nextMatch===pool[here];
+}
+function link(){
+ const query=new URLSearchParams({n:topic().n,side,state,host:$('host').value,mode:mode(),probe:$('probe').value,filter:$('filter').value});
+ for(const id of ['source','try','across','breakdown','export','brief'])if($(id)?.open)query.set(id,'1');
+ if($('blind').checked)query.set('blind','1');
+ $('link').href='#'+query;
+}
+function reset(){
+ guess='';
+ for(const id of ['mine','mineA','mineB'])$(id).value='';
+ set('feedback','');
+ example();
+}
+function save(all){
+ const out=[];
+ for(const column of data.cols){
+  const [p,s,slot]=column.split('-');
+  for(const t of all?topics:[topic()]){
+   const k=states[(t.n+Number(slot))%2];
+   out.push(JSON.stringify({id:t.id+'-'+column,system:data.system,prompt:promptFor(t,s,k,p)}));
+  }
+ }
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([out.join('\n')+'\n'],{type:'application/x-ndjson'}));
+ a.download=(all?'rows':topic().id)+'.jsonl';
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function start(){
+ $('nav').hidden=$('link').hidden=$('setup').hidden=$('across').hidden=$('guide').hidden=!published;
+ $('viewer').hidden=false;
+ if(!published)$('layout').remove();
+ $('brief').hidden=!data.brief;
+ select('extra',probes.slice(1,5).map((p,j)=>[p,titles[j+1]]),'index');
+ $('extra').onchange=$('word').onchange=brief;
+ $('save').hidden=topics.length===1;
+ $('blind').checked=params.get('blind')==='1';
+ select('topic',topics.map(t=>[t.n,(data.personal?'':t.n+' · ')+t.topic]),params.get('n'));
+ select('host',Object.entries(hosts).map(([k,h])=>[k,h.label]),params.get('host'));
+ select('mode',Object.keys(current().runs).map(m=>[m,layouts[m]]),params.get('mode'));
+ select('probe',probes.map((p,j)=>[p,titles[j]]),params.get('probe')||'index');
+ if(Array.from($('filter').options).some(o=>o.value===params.get('filter')))$('filter').value=params.get('filter');
+ for(const el of document.querySelectorAll('details')){
+  el.open=params.get(el.id)==='1';
+  el.ontoggle=link;
+ }
+ for(const id of ['topic','blind'])$(id).onchange=reset;
+ for(const id of ['host','mode'])$(id).onchange=example;
+ $('name').onclick=()=>{side=side==='alias'?'listed':'alias';reset()};
+ $('change').onclick=()=>{state=state==='missing'?'present':'missing';reset()};
+ for(const b of document.querySelectorAll('#quiz button'))b.onclick=()=>{guess=b.textContent;example()};
+ $('filter').onchange=()=>{find();link()};
+ $('next').onclick=()=>{
+  if(!nextMatch)return;
+  $('topic').value=nextMatch.t.n;
+  state=nextMatch.k;side=nextMatch.s;
+  if($('filter').value==='layout'){
+   $('probe').value=result(topic(),side,state).changed[0];
+   $('try').open=$('across').open=true;
+  }
+  reset();
+ };
+ $('probe').onchange=()=>{showPrompt();link()};
+ $('select').onclick=()=>$('question').select();
+ $('check').onclick=mine;
+ $('saveTopic').onclick=()=>save(false);
+ $('save').onclick=()=>save(true);
+ $('topic').addEventListener('change',command);
+ command();
+ example();
+}
+function command(){
+ set('command','python row_check.py --replies replies.jsonl '+(data.personal?'--case my-case.json':'--topic '+topic().n)+' --out sessions/rows'+(topics.length>1?'\nOmit --topic for all 672.':''));
+}
+start();
+</script>
+</html>

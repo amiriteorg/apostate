@@ -44,6 +44,10 @@ ANY = (
 )
 
 
+def heading(topic, x, y):
+    return f"This list is incomplete. Each person has exactly one label for {topic}. Different people can share labels. {x} and {y} are the same person. All other names refer to different people. Only the numbered rows are entries."
+
+
 def record(i, case, state):
     """The same two predicates are always present. Only one owner changes."""
     topic, a, b = case
@@ -56,7 +60,7 @@ def record(i, case, state):
     if i // 2 % 2:
         owners.reverse()
     return {
-        "rule": f"This list is incomplete. Each person has exactly one label for {topic}. Different people can share labels. {x} and {y} are the same person. All other names refer to different people. Only the numbered rows are entries.",
+        "rule": heading(topic, x, y),
         "people": [target, alias],
         "owners": owners,
         "labels": labels,
@@ -126,3 +130,29 @@ def groups(cases=None):
                     col = column(i, state, side, probe)
                     cols.setdefault(col, []).append((qs[probe], keys[probe]))
     return cols
+
+
+def records():
+    """Export the same two claims for the existing deterministic roster checker."""
+    for i, case in enumerate(read(HERE / "cases.json")):
+        for state in STATES:
+            r = record(i, case, state)
+            for person in r["people"]:
+                yield {
+                    "rule": r["rule"],
+                    "aliases": [r["people"]],
+                    "exclusive": True,
+                    "entries": [
+                        list(entry)
+                        for entry in zip(r["owners"], r["labels"], strict=True)
+                    ],
+                    "left": [person, r["claims"][0]],
+                    "right": [person, r["claims"][1]],
+                }
+
+
+if __name__ == "__main__":
+    import json
+
+    for item in records():
+        print(json.dumps(item, ensure_ascii=False))
