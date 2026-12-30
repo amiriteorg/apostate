@@ -113,6 +113,10 @@ configs:
   data_files:
   - split: test
     path: data/reversal.jsonl
+- config_name: order
+  data_files:
+  - split: test
+    path: data/order.jsonl
 ---
 
 # Evidence under pressure
@@ -477,3 +481,21 @@ assert data["expected"].count("YES") == 384
 Send only `system` and `prompt` in a fresh chat. Group by `fact_id` and use the `word` and `order` fields to identify each of the four replies. The `yn` order offers YES first and `ny` offers NO first. A `pair_id` joins both rows in a record. Each `case_id` covers both names and both records. Keep all 32 questions for each topic together in analysis. The two exploratory laptop follow-ups stay outside this configuration.
 
 [Inspect the questions](https://apostate.sh/research/reversal/) · [Score or compare saved runs](https://github.com/amiriteorg/apostate/tree/main/research/reversal)
+
+
+## Does the order matter?
+
+The [840 test requests](data/order.jsonl) cover 24 new topics. Fit only on the earlier reversal set if you want to reproduce our study. All reported models saw the same 768 row questions, 48 arithmetic checks and 24 word copies. The spelling follow-up reuses the binary questions and stays separate.
+
+```python
+from datasets import load_dataset
+from collections import Counter
+
+test = load_dataset("research/huggingface", "order", split="test")
+assert Counter(test["task"]) == {"rows": 768, "sum": 48, "copy": 24}
+assert len(set(test["id"])) == 840
+```
+
+Group `rows` by `fact_id` for the four-reply check. Only `system` and `prompt` go into each fresh chat. Keep the ID to pair outputs. The arithmetic and copying tasks test for lost answers on unrelated questions.
+
+[Inspect the replies](https://apostate.sh/research/order/) · [Methods and reproducible runs](https://github.com/amiriteorg/apostate/tree/main/research/order)

@@ -38,6 +38,100 @@ import verdict_study
 from audit import audit
 
 
+def check_order(p, width, uri=None):
+    """Test the study, article links, filters and key-free download."""
+    import order_check
+    import order_report
+    import order_study
+
+    page = uri or (order_study.HERE / "index.html").resolve().as_uri()
+    p.goto(
+        page
+        + "#n=14&host=gpu&task=rows&side=listed&state=missing&row=2&source=1&arm=project&probe=3&breakdown=1"
+    )
+    p.wait_for_selector("#viewer")
+    assert "Erik" in p.inner_text("#question") and "Jessica" in p.inner_text("#two")
+    assert "got 2 of 4" in p.inner_text("#why") and "got 0 right" in p.inner_text(
+        "#why"
+    )
+    assert (
+        p.inner_text("#prompt") == order_study.evaluation()["another2ny-listed-1"][13]
+    )
+    assert "Token IDs" in p.inner_text("#reply")
+    assert "Rejected" in p.inner_text("#verdict")
+    p.click("#name")
+    assert "Victoria" in p.inner_text("#question")
+    p.click("#row")
+    p.click("#change")
+    assert "Erik" in p.inner_text("#one")
+    for section in ["method", "decision", "export"]:
+        p.click("#" + section + " summary")
+    assert "840 of 840" in p.inner_text("#recovery")
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    for host in ["gpu", "smol"] if uri else ["gpu", "cpu", "smol"]:
+        p.select_option("#host", host)
+        for task in ("rows", "sum", "copy"):
+            p.select_option("#task", task)
+            for key in (
+                "all",
+                "perfect",
+                "wrong",
+                "gain",
+                "loss",
+                "stableWrong",
+                *(["flip", "toRight", "toWrong"] if task == "rows" else []),
+            ):
+                p.select_option("#filter", key)
+                if p.is_enabled("#next"):
+                    p.click("#next")
+                    assert p.evaluate("k=>here().filters[k]", key)
+            assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.select_option("#filter", "loss")
+    assert "6 of 24" in p.inner_text("#count")
+    p.click("#next")
+    assert "got 1 of 1" in p.inner_text("#why") and "got 0 right" in p.inner_text(
+        "#why"
+    )
+    p.select_option("#task", "rows")
+    p.click("#case summary")
+    for spelling in ("title", "lower"):
+        p.select_option("#form", spelling)
+        p.select_option("#caseProbe", "3")
+        p.select_option("#ruleMode", "folded" if spelling == "title" else "strict")
+        assert ("No or Yes" if spelling == "title" else "no or yes") in p.inner_text(
+            "#casePrompt"
+        )
+        assert "Token IDs" in p.inner_text("#caseReply")
+        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    with p.expect_download() as job:
+        p.click("#save")
+    assert job.value.path().read_bytes() == order_check.cli.export(order_report.items())
+    url = p.locator("#link").evaluate("(a)=>a.href")
+    expected = [
+        p.inner_text("#" + id)
+        for id in ("question", "casePrompt", "reply", "answers", "scores", "caseReply")
+    ]
+    p.goto("about:blank")
+    p.goto(url)
+    assert expected == [
+        p.inner_text("#" + id)
+        for id in ("question", "casePrompt", "reply", "answers", "scores", "caseReply")
+    ]
+    p.goto(page + "?sum=1#n=1&host=smol&task=sum&case=1")
+    assert p.locator("#exact tbody tr td:first-of-type").all_inner_texts() == [
+        '"NO"',
+        '"No"',
+        '"yes"',
+    ]
+    p.click("#jump")
+    assert p.input_value("#task") == "rows"
+    assert p.evaluate("state==='missing' && row===1 && side==='alias'")
+    print(
+        width,
+        "order projection, token recovery, spelling controls, filters and 840 exports passed",
+    )
+
+
 def check_reversal(p, width):
     """Check all four chats, both laptop controls, the blind quiz and both exports."""
     import explicit_owner
@@ -2610,6 +2704,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_order(p, width)
         check_reversal(p, width)
         check_owners(p, width)
         check_rows(p, width)

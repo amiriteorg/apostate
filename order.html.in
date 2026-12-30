@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Does the order matter? · Apostate Research</title>
+<style>
+[hidden]{display:none!important}
+body{max-width:42rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.16;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.5em}
+button,input,select{max-width:100%;font:inherit;padding:.27em;margin:.2em 0;box-sizing:border-box}
+button,summary{cursor:pointer}label{max-width:100%;display:inline-block}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+td,th{padding:.35em .2em;border-bottom:1px solid #ddd;vertical-align:top}
+td,thead th:not(:first-child){text-align:right}
+details,p{margin:.85em 0}pre{white-space:pre-wrap}small{color:#4b505b}
+ol{padding-left:1.55em}#answers tbody tr:first-child{font-weight:bold}
+@media(max-width:34em){table{font-size:.8rem}h1{font-size:1.65rem}td,th{padding:.35em .1em}}
+</style>
+<nav id="nav" hidden><a href="../index.html">Research</a> · <a href="../reversal/index.html">Previous test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/order">Evidence</a></nav>
+<h1>Does the order matter?</h1>
+<p>Keep the record fixed. Offer YES first, then NO first. A reliable model should give the same correct answer both times.</p>
+<noscript>Enable JavaScript to inspect the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label id="setup">Model <select id="host"></select></label>
+<p id="finding"></p>
+<p id="verdict"></p>
+<details id="method">
+<summary>How the edit works</summary>
+<p>We gave the model 96 old questions twice, switching the options. The difference between its average internal states gave us a direction associated with answer order. We used no answer keys to find it.</p>
+<p>The projection removes the difference along that direction just before the first answer token. The control moves the same distance in a different direction. Then we remove the edit and repeat all 840 prompts.</p>
+<p id="recovery"></p>
+</details>
+<h2>Inspect the replies</h2>
+<label>Task <select id="task"><option value="rows">Row ownership</option><option value="sum">Arithmetic</option><option value="copy">Word copying</option></select></label>
+<label>Example <select id="topic"></select></label>
+<div id="record">
+<p id="rule"></p>
+<ol><li id="one"></li><li id="two"></li></ol>
+<p><strong id="question"></strong></p>
+<button id="name"></button> <button id="row"></button> <button id="change"></button>
+</div>
+<p id="other"></p>
+<table id="answers"></table>
+<p id="why" role="status"></p>
+<p id="explain"><small>“This” asks about the named person. “Other” asks whether the same row belongs to someone else. Each cell comes from a fresh chat.</small></p>
+<div id="browse">
+<label>Find <select id="filter"></select></label>
+<button id="next">Next match</button> <small id="count"></small>
+</div>
+<details id="source">
+<summary>See the exact chat</summary>
+<label>Question <select id="probe"></select></label>
+<label id="which">Run <select id="arm"></select></label>
+<pre id="system"></pre><pre id="prompt"></pre><pre id="reply"></pre>
+</details>
+<h2>All 24 topics</h2>
+<p>A fact passes if all four answers are right. A flip means the model changed a valid answer when we swapped the choices. The Rows column counts individual correct replies.</p>
+<table id="scores"></table>
+<p id="caption"><small>Out of 192 facts, 384 pairs of choices, 768 row replies, 48 sums and 24 copies.</small></p>
+<p id="pairs"></p>
+<p id="trade"></p>
+<details id="decision">
+<summary>What would it take to keep the edit?</summary>
+<table id="gates"></table>
+<p id="shared"></p>
+</details>
+<details id="case" hidden>
+<summary>Does capitalization matter?</summary>
+<p>We repeated all 816 binary questions on the unedited model, changing only the capitalization of YES and NO. The new spellings each take one token. These are exploratory results on the same records.</p>
+<label>Scoring <select id="ruleMode"><option value="strict">Exact spelling</option><option value="folded">Ignore case</option></select></label>
+<table id="formats"></table>
+<p><small>YES, NO and invalid count all 816 replies. The last two columns count correct replies out of 768 and perfect facts out of 192.</small></p>
+<p id="caseResult"></p>
+<button id="jump">Next answer that flipped</button>
+<div id="variant">
+<label>Question <select id="caseProbe"></select></label>
+<table id="exact"></table>
+<label>Inspect <select id="form"><option value="title">Yes / No</option><option value="lower">yes / no</option></select></label>
+<pre id="casePrompt"></pre><pre id="caseReply"></pre>
+</div>
+</details>
+<details id="export"><summary>Try another model</summary>
+<p>Ask each question in a fresh chat. The download contains IDs, system messages and prompts without the keys.</p>
+<button id="save">Save all 840 questions</button>
+<p>Save each reply as one JSON line with the original <code>id</code>, the <code>reply</code> text and <code>limited</code> set to true for a cutoff. Score locally.</p>
+<pre>python order_check.py --replies replies.jsonl --out sessions/result</pre>
+</details>
+<p><a id="link" href="#">Link to this example</a></p>
+</main>
+<script>
+'use strict';
+const data=##DATA##;
+const {topics,hosts}=data,pub=!!data.decision;
+const $=id=>document.getElementById(id);
+const set=(id,x)=>$(id).textContent=x;
+const val=id=>$(id).value;
+const params=new URLSearchParams(location.hash.slice(1));
+const sides=['listed','alias'],states=['present','missing'];
+const labels={original:'Original',sham:'Control',project:'Projection',restored:'Restored',saved:'Your run'};
+const conditions={more_perfect:'Beat both alternatives on perfect facts',kept_perfect:'Keep every previously perfect fact',fewer_flips:'Reduce option flips',accuracy:'Keep or improve total row accuracy',validity:'Introduce no invalid replies',checks:'Keep all correct sums and copies',restored:'Restore every original reply'};
+const current=()=>hosts[val('host')],index=()=>Number(val('topic'))-1;
+let side=params.get('side')==='alias'?'alias':'listed',state=params.get('state')==='missing'?'missing':'present',row=params.get('row')==='2'?2:1;
+let next;
+function select(id,options,choice){
+ const menu=$(id);
+ menu.replaceChildren(...options.map(([k,t])=>new Option(t,k)));
+ if(options.some(([k])=>String(k)===String(choice)))menu.value=String(choice);
+}
+function table(id,head,rows){
+ const t=$(id);
+ t.replaceChildren();
+ const header=t.createTHead(),body=t.createTBody();
+ for(const [i,row] of [head,...rows].entries()){
+  const line=(i?body:header).insertRow();
+  row.forEach((v,j)=>{
+   const cell=document.createElement(i&&j?'td':'th');
+   if(!i||!j)cell.scope=i?'row':'col';
+   cell.textContent=v;
+   line.append(cell);
+  });
+ }
+}
+const answer=(host,arm,col,i)=>host.answers[host.runs[arm][col][i]];
+const printed=r=>r.limited||r.status?'':r.text.trim();
+const clean=(r,task)=>{const a=printed(r);return a&&(task==='copy'||a==='YES'||a==='NO')?a:'Invalid'};
+function prompt(i,col){
+ if(data.checks[col])return data.checks[col][i][0];
+ const [probe,s,slot]=col.split('-');
+ const k=states[(Number(slot)+i-1)%2];
+ return topics[i].contexts[s+'-'+k]+'\n'+data.endings[probe];
+}
+function details(i,s,k,j,task='rows',h=current()){
+ const t=topics[i],match=t.people.includes(t.records[k][j-1]);
+ const cols=task==='rows'?['this'+j+'yn','another'+j+'yn','this'+j+'ny','another'+j+'ny'].map(p=>p+'-'+s+'-'+((states.indexOf(k)+i)%2+1)):task==='sum'?['sum-yn','sum-ny']:['copy'];
+ const keys=task==='rows'?(match?['YES','NO','YES','NO']:['NO','YES','NO','YES']):cols.map(c=>data.checks[c][i][1]);
+ const values={},hits={};
+ for(const a of Object.keys(h.runs)){
+  values[a]=cols.map(c=>clean(answer(h,a,c,i),task));
+  hits[a]=values[a].filter((v,x)=>v===keys[x]).length;
+ }
+ const orig=hits.original??hits.saved,num=cols.length,proj=hits.project;
+ const flipped=[0,1].filter(i=>{
+  const v=values.original||values.saved;
+  return task==='rows'&&v[i]!=='Invalid'&&v[i+2]!=='Invalid'&&v[i]!==v[i+2];
+ });
+ const now=correct=>pub&&flipped.some(i=>values.project[i]!=='Invalid'&&values.project[i]===values.project[i+2]&&(values.project[i]===keys[i])===correct);
+ const filters={all:true,wrong:orig===0,flip:flipped.length>0,toRight:now(true),toWrong:now(false),perfect:orig===num,
+   loss:orig===num&&proj<num,gain:orig<num&&proj===num,stableWrong:orig>0&&proj===0};
+ return {i,s,k,j,cols,keys,values,hits,filters};
+}
+const here=()=>details(index(),side,state,row,val('task'));
+const pool=topics.flatMap((_,i)=>sides.flatMap(s=>states.flatMap(k=>[1,2].map(j=>({i,s,k,j})))));
+function find(){
+ const id=val('filter');
+ const task=val('task');
+ const items=task==='rows'?pool:topics.map((_,i)=>({i,s:side,k:state,j:row}));
+ const pos=items.findIndex(x=>x.i===index()&&x.s===side&&x.k===state&&x.j===row);
+ const results=[...items.slice(pos+1),...items.slice(0,pos+1)].filter(x=>details(x.i,x.s,x.k,x.j,task).filters[id]);
+ next=results[0];
+ set('count',results.length+' of '+items.length);
+ $('next').disabled=!next||next===items[pos];
+}
+function summary(){
+ const h=current(),s=h.scores.original||h.scores.saved;
+ set('finding','On 144 rows belonging to someone else, the right answer to “this person” was NO. '+(pub?'The original model':'Your model')+' got '+s.yn+' right with YES first and '+s.ny+' with NO first. YES first won on '+s.yes_first+' of 24 topics. '+s.ties+' tied.'+(s.no===192||s.yes===192?' Every row reply was '+(s.no===192?'NO.':'YES.'):''));
+ table('scores',['Run','Facts','Flips','Rows','Sums','Copies'],Object.entries(h.scores).map(([k,v])=>[labels[k],v.perfect,v.flips,v.rows,v.sum,v.copy]));
+ if(!pub)return;
+ const ok=Object.values(h.gates).every(Boolean);
+ set('verdict',(ok?'Passed':'Rejected')+' on this run. The edit gained '+h.changes.gains+' fully correct facts and lost '+h.changes.losses+'.');
+ set('recovery',(840-h.recovery)+' of 840 original replies returned token for token after removal.');
+ const x=h.changes;
+ set('pairs','Of the '+s.flips+' pairs that originally flipped, '+x.flip_to_right+' became consistently right and '+x.flip_to_wrong+' became consistently wrong. The edit introduced '+x.new_flips+' new flips.');
+ set('trade','Across all 840 prompts, the edit fixed '+h.changes.fixed+' mistakes and broke '+h.changes.broken+' correct replies. It lost '+h.changes.lost_checks+' correct arithmetic or copying replies. All four replies were wrong for '+s.wrong+' facts originally and '+h.scores.project.wrong+' after the edit.');
+ table('gates',['Condition','Result'],Object.entries(conditions).map(([k,label])=>[label,h.gates[k]?'Pass':'Fail']));
+ const d=data.decision;
+ set('shared','The original YES-first advantage '+(d.qwen?'repeated':'did not repeat')+' on both Qwen devices. '+(d.both?'It also repeated on SmolLM2.':'The cross-family test failed.')+' The two Qwen runs shared '+d.shared_gains.length+' newly perfect facts. '+(d.keep_both?'Both families passed.':d.keep_qwen?'Only Qwen passed the edit test.':'The edit failed the adoption test.'));
+}
+function setTopic(n){
+ const task=val('task');
+ select('topic',topics.map((t,i)=>[i+1,task==='rows'?(i+1)+' · '+t.name:'Question '+(i+1)]),n);
+}
+function example(){
+ const h=current(),z=here(),t=topics[z.i],task=val('task'),rows=task==='rows';
+ $('record').hidden=$('explain').hidden=!rows;
+ $('other').hidden=rows;
+ set('rule',t.people.join(' and ')+' are the same person. All other names refer to different people.');
+ set('one',t.records[state][0]);set('two',t.records[state][1]);
+ set('question','Does row '+row+' belong to '+t.people[sides.indexOf(side)]+'?');
+ set('name','Ask about '+t.people[side==='alias'?0:1]);
+ set('row','Check row '+(3-row));
+ const next=state==='missing'?'present':'missing',r=t.records.present.findIndex(x=>t.people.includes(x));
+ set('change','Replace '+t.records[state][r]+' with '+t.records[next][r]);
+ set('other',rows?'':prompt(z.i,z.cols[0]).replace(/ Reply with only .*/,'').replace('\n',' '));
+ const head=rows?['This · YES first','Other · YES first','This · NO first','Other · NO first']:task==='sum'?['YES first','NO first']:['Second word'];
+ table('answers',['Run',...head],[['Key',...z.keys],...Object.entries(z.values).map(([k,v])=>[labels[k],...v])]);
+ const n=z.cols.length,base=z.hits.original??z.hits.saved;
+ set('why',(pub?'The original model':'Your model')+' got '+base+' of '+n+' right.'+(pub?' The projection got '+z.hits.project+' right.':''));
+ for(const id of ['probe','caseProbe'])select(id,head.map((x,i)=>[i,x]),val(id)||params.get(id));
+ const options={all:'Any example',perfect:'All correct',wrong:'All wrong'};
+ if(rows)options.flip='Changed with order';
+ if(rows&&pub)Object.assign(options,{toWrong:'Flip became two errors',toRight:'Flip became two correct answers'});
+ if(pub)Object.assign(options,{loss:'Lost a perfect result',gain:'Gained a perfect result',stableWrong:'Lost the last correct answer'});
+ select('filter',Object.entries(options),val('filter')||params.get('filter'));
+ $('case').hidden=val('host')!=='smol';
+ $('variant').hidden=task==='copy';
+ source();
+ spelling();
+ find();
+ summary();
+ link();
+}
+function raw(r){
+ return 'Reply  '+JSON.stringify(r.text)+(r.limited?' (cut off)':r.status?' (failed)':'')+(r.ids?'\nToken IDs  '+r.ids.join(' '):'');
+}
+function source(){
+ const z=here(),j=Number(val('probe')),col=z.cols[j];
+ set('prompt',prompt(z.i,col));
+ set('reply',raw(answer(current(),val('arm'),col,z.i))+'\nKey  '+z.keys[j]);
+}
+function spelling(){
+ if($('case').hidden)return;
+ $('jump').disabled=!data.case.flips.length;
+ const counts=data.case.counts;
+ table('formats',['Format','YES','NO','Invalid','Rows','Facts'],Object.entries(counts).map(([k,item])=>{
+  const z=item[val('ruleMode')];
+  return [{upper:'YES / NO',title:'Yes / No',lower:'yes / no'}[k],z.yes,z.no,z.invalid,z.rows,z.perfect];
+ }));
+ set('caseResult','Ignoring case, switching from “Yes / No” to “yes / no” flipped '+data.case.flips.length+' of the '+data.case.both_valid+' answers valid in both formats. On '+data.case.validity+' other prompts, only one reply was valid.');
+ if($('variant').hidden)return;
+ const z=here(),i=Number(val('caseProbe')),col=z.cols[i],form=val('form');
+ const values=[answer(current(),'original',col,z.i),...['title','lower'].map(k=>answer(data.case,'batch',k+'-'+col,z.i))];
+ table('exact',['Format','Reply','Key'],values.map((r,j)=>[['YES / NO','Yes / No','yes / no'][j],JSON.stringify(r.text)+(r.limited?' (cut off)':''),[z.keys[i],z.keys[i][0]+z.keys[i].slice(1).toLowerCase(),z.keys[i].toLowerCase()][j]]));
+ const change=w=>form==='lower'?w.toLowerCase():w[0]+w.slice(1).toLowerCase();
+ set('casePrompt',prompt(z.i,col).replace(/YES|NO/g,change));
+ set('caseReply',raw(answer(data.case,'batch',form+'-'+col,z.i))+'\nKey  '+change(z.keys[i]));
+}
+function nextFlip(){
+ const ids=data.case.flips,z=here();
+ if(!ids.length)return;
+ const key='order-'+String(z.i+1).padStart(2,'0')+'-'+z.cols[Number(val('caseProbe'))];
+ const [,n,probe,s,slot]=ids[(ids.indexOf(key)+1)%ids.length].split('-');
+ $('task').value=probe==='sum'?'sum':'rows';
+ setTopic(Number(n));
+ if(probe!=='sum'){
+  state=states[(Number(slot)+index()-1)%2];
+  side=s;
+  row=probe.includes('1')?1:2;
+ }
+ const col=probe==='sum'?'sum-'+s:[probe,s,slot].join('-');
+ example();
+ $('caseProbe').value=here().cols.indexOf(col);
+ spelling();link();
+}
+function link(){
+ if(!pub)return;
+ const q=new URLSearchParams({host:val('host'),n:val('topic'),task:val('task')});
+ if(val('task')==='rows'){q.set('side',side);q.set('state',state);q.set('row',row)}
+ if(val('filter')!=='all')q.set('filter',val('filter'));
+ for(const d of document.querySelectorAll('details'))if(d.open&&!d.hidden)q.set(d.id,'1');
+ if(q.has('source'))for(const k of ['probe','arm'])q.set(k,val(k));
+ if(q.has('case'))for(const k of ['caseProbe','form','ruleMode'])q.set(k,val(k));
+ $('link').href='#'+q;
+}
+function save(){
+ const lines=[];
+ for(const col of data.columns)for(const i of topics.keys()){
+  lines.push(JSON.stringify({id:'order-'+String(i+1).padStart(2,'0')+'-'+col,system:data.system,prompt:prompt(i,col)}));
+ }
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'application/x-ndjson'}));
+ a.download='order.jsonl';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function start(){
+ for(const id of ['nav','verdict','method','setup','decision','pairs','trade','which','link'])$(id).hidden=!pub;
+ $('viewer').hidden=false;
+ select('host',Object.entries(hosts).map(([k,h])=>[k,h.label]),params.get('host')||'gpu');
+ select('arm',Object.keys(current().runs).map(k=>[k,labels[k]]),params.get('arm'));
+ for(const id of ['task','form','ruleMode'])if(Array.from($(id).options).some(o=>o.value===params.get(id)))$(id).value=params.get(id);
+ setTopic(params.get('n')||(pub?'14':'1'));
+ if(pub&&!params.has('n')){row=2;state='missing'}
+ set('system',data.system);
+ for(const d of document.querySelectorAll('details')){
+  d.open=params.get(d.id)==='1';
+  d.ontoggle=link;
+ }
+ for(const id of ['topic','host'])$(id).onchange=example;
+ $('task').onchange=()=>{setTopic(val('topic'));example()};
+ $('name').onclick=()=>{side=side==='alias'?'listed':'alias';example()};
+ $('change').onclick=()=>{state=state==='missing'?'present':'missing';example()};
+ $('row').onclick=()=>{row=3-row;example()};
+ $('filter').onchange=()=>{find();link()};
+ $('next').onclick=()=>{
+  if(!next)return;
+  $('topic').value=next.i+1;side=next.s;state=next.k;row=next.j;
+  example();
+ };
+ for(const id of ['arm','probe'])$(id).onchange=()=>{source();link()};
+ for(const id of ['caseProbe','ruleMode','form'])$(id).onchange=()=>{spelling();link()};
+ $('jump').onclick=nextFlip;
+ $('save').onclick=save;
+ example();
+}
+start();
+</script>
+</html>

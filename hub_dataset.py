@@ -14,6 +14,7 @@ import neutral_study
 import once_report
 import opinion_study
 import opposite
+import order_report
 import owner_check
 import parts_report
 import resolve_check
@@ -219,6 +220,7 @@ EXTRA = {
     "rows": row_check.examples,
     "owners": owner_check.examples,
     "reversal": reversal_check.examples,
+    "order": order_report.items,
 }
 
 

@@ -68,6 +68,8 @@ We used Qwen3 4B Instruct 2507 on Ryzen and an RTX 5070 Ti Laptop GPU, plus Qwen
 
 There are 4,608 main replies and 1,536 follow-up replies on **24 synthetic topics**. Repeats measure consistency on these records. They cannot establish a general model preference or reveal an internal mechanism. The follow-ups reuse the records that suggested them. Use fresh topics before judging a change to the weights.
 
+The [next study](../order/README.md) tested the option-order finding on 24 fresh topics, tried the same removable edit on two devices and checked a second model family.
+
 ## Compare two runs
 
 Run from the repository root with Python 3.11 or later. Replace BASE and EDIT with local model directories. The two commands below send 32 questions to each checkpoint. Keep the template, decoding settings and hardware fixed. Omit `--topic 1` from both for 768 questions each.
