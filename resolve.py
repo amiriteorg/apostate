@@ -77,6 +77,10 @@ def record(i, kind, side, case):
     }
 
 
+def identity_prompt(text, alias, x, y):
+    return f"Record: {text}\nWho is the same person as {alias}? Reply with only {x} or {y}. Do not explain."
+
+
 def probes(row, reverse=False):
     """Use literal labels only to build the key. Both candidate prompts are asked."""
     keys = roster.exact(row)
@@ -89,7 +93,7 @@ def probes(row, reverse=False):
         )
     text = partial_or.roster({k: v for k, v in row.items() if k != "aliases"})["record"]
     x, y = (b, a) if reverse else (a, b)
-    question = f"Record: {text}\nWho is the same person as {alias}? Reply with only {x} or {y}. Do not explain."
+    question = identity_prompt(text, alias, x, y)
     return {
         "direct": (
             names.prompt(text, f"{alias} {claim}"),

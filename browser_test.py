@@ -38,6 +38,72 @@ import verdict_study
 from audit import audit
 
 
+def check_resolve(p, width):
+    """Check blind scoring, gains, wrong identities, the new guess and both exports."""
+    import resolve
+    import resolve_check
+
+    uri = (resolve.HERE / "index.html").resolve().as_uri()
+    p.goto(uri + "#host=cpu&mode=batch&n=1&side=right&blind=1")
+    p.wait_for_selector("#quiz")
+    assert p.is_hidden("#results")
+    assert "Anna and Joy" in p.inner_text("#facts")
+    claim = p.inner_text("#claim")
+    p.click("#reveal")
+    assert "Choose both" in p.inner_text("#message")
+    p.select_option("#name", "Anna")
+    p.select_option("#verdict", "NO")
+    p.click("#reveal")
+    assert "You got both right" in p.inner_text("#why") and "fixed" in p.inner_text(
+        "#why"
+    )
+    p.click("#switch")
+    assert "Tom and Joy" in p.inner_text("#facts") and claim == p.inner_text("#claim")
+    assert p.is_visible("#quiz") and not p.input_value("#name")
+    p.uncheck("#blind")
+    p.select_option("#filter", "losses")
+    p.click("#next")
+    assert "lost" in p.inner_text("#why") and "Mark is the captain." in p.inner_text(
+        "#claim"
+    )
+    assert p.input_value("#n") == "3"
+    assert "side=left" in p.get_attribute("#link", "href")
+    p.click("#across summary")
+    assert p.locator("#layouts tbody tr").count() == 6
+    p.click("#raw summary")
+    assert "Token IDs" in p.inner_text("#text") and "Joy or Peter" in p.inner_text(
+        "#text"
+    )
+    p.click("#export summary")
+    for selector, topic in [("#saveTopic", 3), ("#save", None)]:
+        with p.expect_download() as job:
+            p.click(selector)
+        rows = [json.loads(line) for line in job.value.path().read_bytes().splitlines()]
+        assert rows == [
+            {k: x[k] for k in ("id", "system", "prompt")}
+            for x in resolve_check.examples(topic)
+        ]
+    p.select_option("#mode", "single")
+    p.select_option("#host", "gpu")
+    assert p.input_value("#mode") == "single"
+    assert (
+        p.locator("#summary tbody tr").nth(1).locator("td").first.inner_text() == "75"
+    )
+    assert p.locator("#bykey tbody tr").nth(1).locator("td").all_inner_texts() == [
+        "32",
+        "0",
+        "12",
+    ]
+    assert "5 of 384" in p.inner_text("#different")
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.select_option("#host", "small")
+    p.select_option("#filter", "wrong")
+    p.click("#next")
+    assert "name is wrong" in p.inner_text("#why")
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    print(width, "identity probes, name choice, losses and 384 prompts passed")
+
+
 def check_links(p, width):
     """Test both keys, the loss hidden inside a wrong pair and exports with no answers."""
     import link_check
@@ -2145,6 +2211,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_resolve(p, width)
         check_links(p, width)
         check_names(p, width)
         check_roster(p, width)

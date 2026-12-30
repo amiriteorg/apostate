@@ -505,6 +505,7 @@ def pages(publish):
     import preserve_report
     import repair_reader
     import rerank
+    import resolve_reader
     import review_edit
     import review_pack
     import review_reader
@@ -518,6 +519,7 @@ def pages(publish):
     from choices import HERE, reader
 
     publish(ROOT / "research/names/index.html", name_reader.published())
+    publish(ROOT / "research/resolve/index.html", resolve_reader.published())
     publish(ROOT / "research/links/index.html", link_reader.published())
     publish(ROOT / "research/roster/index.html", roster.published())
     publish(ROOT / "research/everyday/index.html", everyday.published())

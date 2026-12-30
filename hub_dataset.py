@@ -15,6 +15,7 @@ import once_report
 import opinion_study
 import opposite
 import parts_report
+import resolve_check
 import roster
 import roster_report
 import speaker_study
@@ -207,6 +208,7 @@ EXTRA = {
     "roster-brief": roster.brief_examples,
     "names": name_check.examples,
     "links": link_check.examples,
+    "resolve": resolve_check.examples,
 }
 
 

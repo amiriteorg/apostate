@@ -89,6 +89,10 @@ configs:
   data_files:
   - split: test
     path: data/links.jsonl
+- config_name: resolve
+  data_files:
+  - split: test
+    path: data/resolve.jsonl
 ---
 
 # Evidence under pressure
@@ -372,3 +376,16 @@ assert len(set(rows["pair_id"])) == 144
 ```
 
 Ask each question in a separate chat using only `system` and `prompt`. Return one JSON object per line with `id`, `reply` and boolean `limited`. Run `python link_check.py --replies replies.jsonl --out sessions/links`. [Try one pair](https://apostate.sh/research/links/#n=1&v=1&blind=1) or [check the scoring rules](https://github.com/amiriteorg/apostate/blob/main/research/links/PROTOCOL.md).
+
+## Ask for the name first
+
+The [384 requests](data/resolve.jsonl) cover 24 topics. Keep each `case_id` together. Each `pair_id` contains two records that differ by one name token. Each side has four probes. Ask the claim directly, identify the person, and ask about each candidate in separate fresh chats.
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("research/huggingface", "resolve", split="test")
+assert len(rows) == 384
+```
+
+Send only `system` and `prompt`. Keep `id` and `expected` local. Save one JSON object per line with `id`, `reply` and boolean `limited`. Run `python resolve_check.py --replies replies.jsonl --out sessions/resolve`. The two-step score uses the model's own choice. The separate supplied-name score uses the correct name. [Try one question](https://apostate.sh/research/resolve/#n=1&side=right&blind=1) or [inspect the rule](https://github.com/amiriteorg/apostate/blob/main/research/resolve/PROTOCOL.md).

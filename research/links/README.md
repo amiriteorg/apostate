@@ -8,6 +8,8 @@ If Ray is Ada, the answer is YES. Change one name in the record so Ray is Ian an
 
 **We rejected the edit.** Both 4B runs improved on new questions, yet neither solved all 12 questions on any topic. The laptop also lost a correct answer. You can inspect the failures and fit your own local copy. We kept the fitted vectors out of the release.
 
+The [follow-up](../resolve/README.md) asks for the name and the verdict in separate chats. The original 4B model identified everyone and still missed most contradictions.
+
 ## What made a difference?
 
 We kept the [previous fit](../names/README.md) as Plain. Then we made two training sets with identical facts, identities and answer keys. Listed asks about the name beside the fact. Alias asks about the other name. Each training question differs by one token. All three fits used 96 examples and the same method for adjusting the score of NO.

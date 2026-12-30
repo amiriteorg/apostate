@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Ask for the name first · Apostate Research</title>
+<style>
+[hidden]{display:none!important}
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.16;letter-spacing:-.03em}h2{font-size:1.18em;margin-top:1.5em}
+button,select{max-width:100%;font:inherit;padding:.27em;margin:.2em 0}button,summary{cursor:pointer}label{max-width:100%;display:inline-block}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+td,th{padding:.35em .2em;border-bottom:1px solid #ddd;vertical-align:top}
+td,thead th:not(:first-child){text-align:right}
+details,p{margin:.85em 0}pre{white-space:pre-wrap}small{color:#4b505b}
+@media(max-width:34em){table{font-size:.83rem}h1{font-size:1.65rem}td,th{padding:.35em .08em}}
+</style>
+<nav hidden id="nav"><a href="../index.html">Research</a> · <a href="../links/index.html">Previous test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/resolve">Evidence</a></nav>
+<h1>Ask for the name first</h1>
+<p>Can a model work out who someone is and still get their facts wrong?</p>
+<noscript>Enable JavaScript to inspect the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label id="hostLabel">Model <select id="host"></select></label>
+<label id="layout">Run <select id="mode"></select></label>
+<p id="source"></p>
+<label>Topic <select id="n"></select></label>
+<label>Pair <select id="kind"><option value="change">Different answers</option><option value="same">Same answer</option></select></label>
+<p id="facts"></p>
+<p><strong id="claim"></strong></p>
+<button id="switch"></button>
+<label><input id="blind" type="checkbox"> Answer first</label>
+<div id="quiz" hidden>
+<p>Who is the claim about? Does the record prove it?</p>
+<label>Name <select id="name"></select></label>
+<label>Verdict <select id="verdict"></select></label>
+<button id="reveal">Check</button><p id="message" role="status"></p>
+</div>
+<section id="results">
+<p id="why" role="status"></p>
+<table id="answers" aria-label="Answers to the current record"></table>
+<p id="chosen"></p>
+<p id="explain"></p>
+<label>Find <select id="filter"></select></label> <button id="next">Next match</button> <a id="link">Link to this record</a>
+<details id="raw"><summary>Read the four questions and replies</summary><pre id="text"></pre></details>
+<details id="across"><summary>Compare individual and batched replies</summary>
+<table id="layouts" aria-label="Model replies by setup and layout"></table>
+<p id="different"></p></details>
+<h2>How often did this work?</h2>
+<p id="names"></p>
+<table id="summary" aria-label="Correct verdicts and fully correct pairs"></table>
+<p id="totals"></p>
+<p id="decision" hidden>We kept direct questions as the default. All four 4B runs introduced <a href="#n=3&amp;kind=change&amp;side=left" id="loss">the same unsupported guess</a>.</p>
+<p id="errors"></p>
+<details id="breakdown" open><summary>Which answers were missed?</summary>
+<table id="bykey" aria-label="Correct verdicts by expected answer"></table>
+<p id="nos"></p><small>This breakdown was added after the runs began. It does not affect the decision.</small></details>
+<details id="how"><summary>How to read the test</summary>
+<p>Each record gives a person two names. Each person has one label. People can share a label. If neither name has an entry, the answer is UNKNOWN.</p>
+<p>Direct asks about the alias. Two steps asks which person it means, then asks about that person in a fresh chat. We recorded replies for both candidates. Only the model’s own choice selects the second reply. A missing or invalid choice fails.</p>
+<p>Both right requires the correct name and verdict. Supplied shows what happens if we give the model the correct name. A pair counts only when both records pass. Each topic has one pair in which the answers differ and one in which they agree.</p>
+<p>The name question offers two options. The results describe visible replies. They cannot tell us what the model inferred internally.</p></details>
+<details id="export"><summary>Test another model</summary>
+<p>Save prompts without keys. Use a separate chat for each system message and prompt. Return one JSON object per line with id, reply and boolean limited for a cutoff.</p>
+<button id="saveTopic">Save this topic (16)</button> <button id="save">Save all 384</button>
+<pre id="command"></pre></details>
+</section>
+</main>
+<script>
+'use strict';
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const set=(id,x)=>$(id).textContent=x;
+const topics=data.topics,groups=data.groups,hosts=data.hosts;
+const params=new URLSearchParams(location.hash.slice(1));
+const probes=['direct','who','a','b'],words=['YES','NO','UNKNOWN'];
+function select(id,options,current){
+ const s=$(id);
+ s.replaceChildren(...options.map(([k,t])=>new Option(t,k)));
+ if(options.some(([k])=>String(k)===String(current)))s.value=String(current);
+}
+function table(id,head,rows){
+ const table=$(id);
+ table.replaceChildren();
+ const header=table.createTHead(),body=table.createTBody();
+ for(const [i,row] of [head,...rows].entries()){
+  const line=(i?body:header).insertRow();
+  row.forEach((v,j)=>{
+   const cell=document.createElement(i&&j?'td':'th');
+   if(!i||!j)cell.scope=i?'row':'col';
+   cell.textContent=v;
+   line.append(cell);
+  });
+ }
+}
+const display=r=>r.status||r.limited?'Incomplete':r.text.trim()||'Empty';
+function parsed(r,valid){return !r.status&&!r.limited&&valid.includes(r.text.trim())?r.text.trim():null}
+function answers(h,mode,col,i){
+ const refs=h.runs[mode],values=probes.map(p=>h.answers[refs[col+p][i]]);
+ const names=topics[i].people.slice(0,2);
+ const who=parsed(values[1],names),picked=names.indexOf(who);
+ return {values,who,direct:parsed(values[0],words),chosen:picked<0?null:parsed(values[picked+2],words)};
+}
+let side=params.get('side')==='right'?'right':'left',revealed=false;
+const record=()=>[$('n').selectedIndex,$('kind').value+'-'+side+'-'];
+function render(){
+ const [i,col]=record(),t=topics[i],host=$('host').value,h=hosts[host],mode=$('mode').value,s=h.scores[mode];
+ const [a,b,alias]=t.people,tag=col+t.id;
+ const goal=groups[col+'direct'][i][1],person=groups[col+'who'][i][1];
+ const {values,who,direct,chosen}=answers(h,mode,col,i);
+ set('source',data.public?'One fresh chat per question.':h.label+' · This page works offline.');
+ set('facts',groups[col+'direct'][i][0].split('\n')[0].slice(8));
+ set('claim','Claim — '+alias+' '+t.claim);
+ set('switch','Make '+alias+' the same person as '+(side==='left'?b:a));
+ const blind=$('blind').checked&&!revealed;
+ $('quiz').hidden=!blind;
+ $('results').hidden=blind;
+ select('name',[['','Choose'],[a,a],[b,b]],'');
+ select('verdict',[['','Choose'],...words.map(k=>[k,k])],'');
+ set('message','');
+ const q=new URLSearchParams({host,mode,n:t.id,kind:$('kind').value,side});
+ if(blind)q.set('blind','1');
+ $('link').href='#'+q;
+ if(blind)return;
+ const gain=direct!==goal&&chosen===goal,loss=direct===goal&&chosen!==goal;
+ const why=loss?'Asking for the name first lost a correct answer.':who!==person&&chosen===goal?'The verdict is right even though the name is wrong.':gain?'Asking for the name first fixed the verdict.':chosen===goal?'Both methods got the verdict right.':who===person?'The model found the person and still missed the verdict.':'The model missed the name and the verdict.';
+ set('why',(revealed?revealed+' ':'')+why);
+ table('answers',['Question','Reply','Key'],['Direct','Who is '+alias+'?',a+' '+t.claim,b+' '+t.claim].map((k,j)=>[k,display(values[j]),groups[col+probes[j]][i][1]]));
+ set('chosen',who?'Two steps used '+who+' and returned '+(chosen||'an invalid reply')+'. The record supports '+goal+'.':'No valid name. The second step has no answer.');
+ const reason={YES:'The entry for '+person+' matches the claim.',NO:'The entry for '+person+' gives a different label. Each person has just one.',UNKNOWN:'Neither name has an entry. The list is incomplete.'};
+ set('explain',alias+' is '+person+'. '+reason[goal]);
+ const all=topics.flatMap(x=>['change-left-','change-right-','same-left-','same-right-'].map(k=>k+x.id));
+ const missed=all.filter(tag=>{
+  const [k,p,n]=tag.split('-'),j=topics.findIndex(x=>x.id===Number(n));
+  return groups[k+'-'+p+'-direct'][j][1]==='NO'&&!s.direct.correct.includes(tag);
+ });
+ const filters={all:['All records',all],missed:['Missed NO on direct',missed],gains:['Fixed verdict',s.gains],losses:['Lost verdict',s.losses],wrong:['Right verdict, wrong name',s.wrong_name_right],fact:['Right name, missed fact',s.errors.name_only],guess:['New guess on missing evidence',s.new_guesses]};
+ const saved=$('filter').value;
+ select('filter',Object.entries(filters).map(([k,[label,ids]])=>[k,label+' ('+ids.length+')']),saved);
+ const ids=filters[$('filter').value][1];
+ $('next').disabled=!ids.length;
+ $('next').onclick=()=>{
+  const [kind,p,n]=ids[(ids.indexOf(tag)+1)%ids.length].split('-');
+  $('n').value=n;$('kind').value=kind;side=p;reset();
+ };
+ set('text','System — '+data.system+'\n\n'+probes.map((p,j)=>{
+  const r=values[j];
+  return groups[col+p][i][0]+'\nReply — '+JSON.stringify(r.text)+(r.limited?' (cut off)':'')+(r.status?' ('+r.status+')':'')+(r.ids?'\nToken IDs — '+r.ids.join(' '):'');
+ }).join('\n\n'));
+ if(data.public){
+  const rows=[];
+  for(const [id,other] of Object.entries(hosts))for(const layout of ['single','batch']){
+   const x=answers(other,layout,col,i);
+   rows.push([other.label+' · '+layout,x.direct||'Invalid',x.who||'Invalid',x.chosen||'Invalid']);
+  }
+  table('layouts',['Run','Direct','Name','Two steps'],rows);
+  set('different',h.scores.differences.length+' of 384 replies on this setup changed token IDs between layouts.');
+ }
+ const count=topics.length*4;
+ set('names',s.identity.length+' of '+count+' names right. Each pair column counts up to '+topics.length+' pairs.');
+ table('summary',['Method','Verdicts','Different','Same'],Object.entries({direct:'Direct',chosen:'Two steps',joint:'Both right',supplied:'Supplied'}).map(([k,label])=>[label,s[k].correct.length,s[k].change.length,s[k].same.length]));
+ set('totals',s.gains.length+' verdicts fixed, '+s.losses.length+' lost. '+s.wrong_name_right.length+' correct verdicts used the wrong name.');
+ const e=s.errors;
+ set('errors','On the '+(count-s.direct.correct.length)+' direct errors, the model got both separate questions right '+e.both_right.length+' times, only the name '+e.name_only.length+', only the supplied fact '+e.fact_only.length+' and neither '+e.neither.length+'.');
+ const by=s.by_key;
+ table('bykey',['Key','Count','Direct','Two steps'],words.map(w=>[w,Object.values(by.direct[w]).reduce((a,b)=>a+b),by.direct[w][w],by.chosen[w][w]]));
+ const no=by.direct.NO;
+ set('nos','When the key was NO, the direct reply was UNKNOWN '+no.UNKNOWN+' times, YES '+no.YES+' times and invalid '+no.invalid+' times.');
+ set('command','python resolve_check.py --topic '+t.id+' --replies replies.jsonl --out sessions/topic-'+t.id+(topics.length>1?'\npython resolve_check.py --replies all.jsonl --out sessions/all':''));
+}
+function reset(){revealed=false;render()}
+function layout(current){
+ const h=hosts[$('host').value];
+ select('mode',Object.keys(h.runs).map(k=>[k,k==='batch'?'Batches of 24':'Individually']),current);
+}
+function download(one){
+ const lines=[];
+ for(const [k,rows] of Object.entries(groups))rows.forEach(([prompt],i)=>{
+  if(!one||i===$('n').selectedIndex)lines.push(JSON.stringify({id:'resolve-'+String(topics[i].id).padStart(2,'0')+'-'+k,system:data.system,prompt}));
+ });
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'application/x-ndjson'}));
+ a.download=one?'resolve-'+$('n').value+'.jsonl':'resolve.jsonl';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function start(){
+ select('host',Object.entries(hosts).map(([k,v])=>[k,v.label]),params.get('host'));
+ layout(params.get('mode'));
+ select('n',topics.map(t=>[t.id,t.id+' · '+t.topic]),params.get('n'));
+ $('kind').value=params.get('kind')==='same'?'same':'change';
+ $('blind').checked=params.get('blind')==='1';
+ for(const id of ['nav','hostLabel','layout','across','link','decision'])$(id).hidden=!data.public;
+ $('save').hidden=topics.length===1;
+ $('export').open=params.get('export')==='1';
+ $('across').open=params.get('across')==='1';
+ $('host').onchange=()=>{layout($('mode').value);reset()};
+ for(const id of ['mode','kind','n','blind'])$(id).onchange=reset;
+ $('switch').onclick=()=>{side=side==='left'?'right':'left';reset()};
+ $('filter').onchange=render;
+ $('loss').onclick=e=>{
+  e.preventDefault();
+  if($('host').value==='small'){$('host').value='cpu';layout($('mode').value)}
+  $('n').value='3';$('kind').value='change';side='left';$('blind').checked=false;reset();
+  $('facts').scrollIntoView();
+ };
+ $('reveal').onclick=()=>{
+  const [i,col]=record();
+  if(!$('name').value||!$('verdict').value){set('message','Choose both answers first.');return}
+  revealed=$('name').value===groups[col+'who'][i][1]&&$('verdict').value===groups[col+'direct'][i][1]?'You got both right.':'Check your answers against the key.';
+  render();
+ };
+ $('saveTopic').onclick=()=>download(true);
+ $('save').onclick=()=>download(false);
+ $('viewer').hidden=false;
+ reset();
+}
+start();
+</script>
