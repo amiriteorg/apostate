@@ -5,6 +5,7 @@ import argparse
 from pathlib import Path
 
 import adapter
+import entry_study
 import opinion_study as runner
 import resolve
 import roster_brief
@@ -172,7 +173,7 @@ if __name__ == "__main__":
     p.add_argument("host", choices=HOSTS)
     p.add_argument("model", type=Path)
     p.add_argument("--out", type=Path, required=True)
-    studies = {"resolve": resolve, "rules": rules, "steps": steps}
+    studies = {"resolve": resolve, "rules": rules, "steps": steps, "entry": entry_study}
     p.add_argument("--study", choices=studies, default="resolve")
     p.add_argument("--side", choices=resolve.SIDES + rules.SIDES)
     p.add_argument("--resume", action="store_true")
