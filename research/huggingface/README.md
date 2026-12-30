@@ -121,6 +121,10 @@ configs:
   data_files:
   - split: test
     path: data/letters.jsonl
+- config_name: locate
+  data_files:
+  - split: test
+    path: data/locate.jsonl
 ---
 
 # Evidence under pressure
@@ -522,3 +526,18 @@ assert set(Counter(test["question_id"]).values()) == {6}
 Send only the system message and prompt. The expected reply is the literal letter or word. Decode letters before comparing meanings. Group list questions by `case_id` and `code` to check all eight replies together.
 
 [Try your own question](https://apostate.sh/research/letters/#try=1) · [Study and verifier](https://github.com/amiriteorg/apostate/tree/main/research/letters)
+
+## Did it read the row?
+
+The [768 prompts](data/locate.jsonl) cover 24 two-row lists. Group by `case_id`. Each list has two requests to copy a name, six comparisons of two names and 24 verdicts. For the verdicts we repeat either the target row, the neighboring row or neither. Both repeated lines are true.
+
+```python
+from datasets import load_dataset
+
+test = load_dataset("research/huggingface", "locate", split="test")
+print(test[0]["prompt"])
+```
+
+Send only `system` and `prompt` in a fresh chat for each request. Preserve `id` for joining replies. Match the trimmed copy against the exact row name. Binary replies must be lowercase yes or no. The [study](https://github.com/amiriteorg/apostate/tree/main/research/locate) also reports results after ignoring capitalization. Use `python locate_check.py --export --out questions.jsonl` for a file without answer keys.
+
+[Inspect the original replies](https://apostate.sh/research/locate/) · [Try three prompts](https://apostate.sh/research/locate/#try=1)

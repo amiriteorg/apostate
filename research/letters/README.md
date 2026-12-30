@@ -90,3 +90,5 @@ python letter_report.py --run sessions/letters-smol/run.json
 ```
 
 For Qwen3 replace `smol` with `q4` in these commands. Add `--device cuda` to the study command on the laptop. Both small edits are included for reproducing the results.
+
+The [next study](../locate/README.md) asks whether a model can find the right row, compare two names and answer the question. It checks each reply against the original list.

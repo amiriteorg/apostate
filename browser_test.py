@@ -38,6 +38,81 @@ import verdict_study
 from audit import audit
 
 
+def check_locate(p, width, uri=None):
+    """Trace fixes, losses, right answers with a wrong source and key-free exports."""
+    import locate
+    import locate_check
+    import locate_report
+
+    page = uri or (locate.HERE / "index.html").resolve().as_uri()
+    p.goto(page)
+    p.wait_for_selector("#viewer")
+    assert "turned a right answer into an error" in p.inner_text("#finding")
+    assert "fixed 17 answers and broke 17" in p.inner_text("#effects")
+    assert p.locator("#scores tbody tr:last-child td").all_inner_texts() == [
+        "192/192",
+        "24/24",
+        "48",
+    ]
+    assert p.locator("#scores td").evaluate_all(
+        "cells=>cells.every(c=>{const r=document.createRange();r.selectNodeContents(c);return r.getClientRects().length===1})"
+    )
+    p.click("#answers button:text-is('Repeat row')")
+    assert p.inner_text("#prompt") == locate.groups()["target-0-another-ny"][0][0]
+    assert "Token IDs" in p.inner_text("#reply")
+    p.click("#fixed")
+    assert "fixed the answer" in p.inner_text("#finding")
+    p.click("#broken")
+    assert "turned a right answer" in p.inner_text("#finding")
+    p.select_option("#host", "smol")
+    p.select_option("#n", "11")
+    p.select_option("#slot", "0")
+    assert p.locator("#answers tbody tr:first-child td").all_inner_texts() == [
+        "3. Emily",
+        "Perry",
+        "Invalid",
+    ]
+    assert "stop here" in p.inner_text("#derived")
+    p.click("#miss")
+    assert p.input_value(
+        "#n"
+    ) == "22" and "right answer from the wrong row" in p.inner_text("#derived")
+    p.select_option("#word", "this")
+    p.select_option("#order", "yn")
+    p.click("#answers button:text-is('Copy row 1')")
+    assert "Polly" in p.inner_text("#reply")
+    saved = p.url
+    p.click("#try > summary")
+    p.fill("#OWNER", "<script>")
+    assert not p.locator("#manual input").count()
+    p.fill("#OWNER", "Anya")
+    for j, value in enumerate(["Anya", "yes", "no"]):
+        p.locator("#manual input").nth(j).fill(value)
+    assert p.inner_text("#verdict") == "Copy right. Comparison right. Verdict wrong."
+    p.check("#swap")
+    assert p.locator("#manual input").first.input_value() == ""
+    private = dict(locate.prompts(locate.case(["Anya", "Ann", "Jess", "Kim"]), 0))
+    assert p.locator("#manual pre").all_inner_texts() == [
+        private[k][0] for k in ("copy-1", "same-1-yn", "direct-1-this-yn")
+    ]
+    assert "Anya" not in p.url
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    with p.expect_download() as job:
+        p.click("#download")
+    assert job.value.path().read_bytes() == locate_check.cli.export(
+        locate_report.items()
+    )
+    p.goto("about:blank")
+    p.goto(saved)
+    assert p.is_visible("#reply") and "Polly" in p.inner_text("#reply")
+    assert p.input_value("#OWNER") == "Anna"
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    print(
+        width,
+        "row lookup, losses, wrong evidence, private prompts and 768 exports passed",
+    )
+
+
 def check_letters(p, width, uri=None):
     """Check all six formats, links, private input handling and the offline export."""
     import letter_check
@@ -2797,6 +2872,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_locate(p, width)
         check_letters(p, width)
         check_order(p, width)
         check_reversal(p, width)

@@ -10,6 +10,7 @@ import everyday_report
 import labels_report
 import letter_report
 import link_check
+import locate_report
 import name_check
 import neutral_study
 import once_report
@@ -223,6 +224,7 @@ EXTRA = {
     "reversal": reversal_check.examples,
     "order": order_report.items,
     "letters": letter_report.items,
+    "locate": locate_report.items,
 }
 
 

@@ -493,6 +493,7 @@ def pages(publish):
     import labels
     import letter_reader
     import link_reader
+    import locate_reader
     import long_reply
     import missing
     import mixed_report
@@ -533,6 +534,7 @@ def pages(publish):
     publish(ROOT / "research/reversal/index.html", reversal_reader.published())
     publish(ROOT / "research/order/index.html", order_reader.published())
     publish(ROOT / "research/letters/index.html", letter_reader.published())
+    publish(ROOT / "research/locate/index.html", locate_reader.published())
     publish(ROOT / "research/resolve/index.html", resolve_reader.published())
     publish(ROOT / "research/links/index.html", link_reader.published())
     publish(ROOT / "research/roster/index.html", roster.published())

@@ -12,6 +12,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 Run `python lab.py` from the repository root with Python 3.11+ to check the saved studies, datasets and readers offline. The quick check skips optional dependencies. [See how to divide work across machines](https://apostate.sh/research/lab/#speed).
 
+- [Did it read the row?](https://apostate.sh/research/locate/) Qwen3 copied all 48 names correctly. Repeating the right row fixed 17 answers on the laptop and broke 17 others. [Try three prompts](https://apostate.sh/research/locate/#try=1) or [verify the results](research/locate/README.md).
 - [What does A mean?](https://apostate.sh/research/letters/) Qwen3 answered B twice. The first B meant no and the second meant yes. [Try six prompts for your own question](https://apostate.sh/research/letters/#try=1) or [repeat the study](research/letters/README.md).
 - [Does the order matter?](https://apostate.sh/research/order/#n=14&host=gpu&row=2&side=listed&state=missing) A removable edit made Qwen3 more consistent and less accurate. [Inspect one of the losses](https://apostate.sh/research/order/#n=7&host=gpu&side=alias&row=2&state=present&filter=loss) or [see why capitalization matters](https://apostate.sh/research/order/#n=1&host=smol&task=sum&case=1). [Reproduce the study](research/order/README.md).
 - [This person or another?](https://apostate.sh/research/reversal/#n=1&host=gpu&mode=single&side=alias&row=2&blind=1) Change one word to reverse the answer, then swap YES and NO. [See four consistent mistakes](https://apostate.sh/research/reversal/#n=3&host=gpu&mode=single&row=1&side=alias) or [compare a model before and after an edit](research/reversal/README.md#compare-two-runs).
@@ -62,7 +63,7 @@ Run `python lab.py` from the repository root with Python 3.11+ to check the save
 - [The laptop GPU replay](research/compute/GPU.md) matched the CPU score, but three replies changed. The second GPU run repeated all 72 replies.
 - [Two removable Heretic edits](research/adapters/README.md) gained a case each. Both lost correct answers, so we rejected both.
 - [Evidence retrieval](research/retrieval/README.md) found the right topic in 36 of 36 searches. The requested evidence ranked first only 11 times.
-- [11,763 evaluation requests](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
+- [12,531 evaluation requests](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
 
 ## Try it in a minute
 

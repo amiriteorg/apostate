@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Did it read the row? · Apostate Research</title>
+<style>
+[hidden]{display:none!important}
+body{max-width:41rem;margin:auto;padding:1.55em 5%;font:16px/1.48 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a,.show{color:#193fc5}h1,h2{line-height:1.14;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.5em}
+button,input,select{max-width:100%;font:inherit;padding:.27em;box-sizing:border-box;margin:.2em 0}
+summary,button{cursor:pointer}label{max-width:100%;display:inline-block}input[type=text]{width:8em}
+.show{background:none;border:0;text-decoration:underline;text-align:left;padding:0;margin:0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+td,th{padding:.32em .16em;border-bottom:1px solid #ddd;vertical-align:top}
+td,thead th:not(:first-child){text-align:right}
+#scores td,#scores thead th{white-space:nowrap}
+details,p,ol{margin:.8em 0}pre{white-space:pre-wrap}small{color:#47515d}
+@media(max-width:34em){table{font-size:.86rem}h1{font-size:1.65rem}td,th{padding:.35em .1em}}
+</style>
+<nav id="nav" hidden><a href="../index.html">Research</a> · <a href="../letters/index.html">Previous study</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/locate">Methods and data</a></nav>
+<h1>Did it read the row?</h1>
+<p>Give a model a list and two names for one person. Can it copy the right name, match the names and answer a question about the list?</p>
+<noscript>Enable JavaScript to inspect the saved replies. The reader works offline.</noscript>
+<main id="viewer" hidden>
+<details id="try">
+<summary>Try three prompts with your model</summary>
+<p>Use four distinct names. The first two refer to the same person. Changing a name or swapping the owner clears your answers. This page sends nothing.</p>
+<div id="names">
+<label>Name <input type="text" id="OWNER" value="Anna" autocomplete="off"></label>
+<label>Also known as <input type="text" id="ALIAS" value="Ann" autocomplete="off"></label><br>
+<label>New owner <input type="text" id="NEW" value="Jess" autocomplete="off"></label>
+<label>Neighbor <input type="text" id="OTHER" value="Kim" autocomplete="off"></label><br>
+<label><input type="checkbox" id="swap"> Swap the owner on row 1</label>
+</div>
+<p>Use a fresh chat for each prompt. Enter each reply exactly as written.</p>
+<div id="manual"></div>
+<p id="verdict" role="status"></p>
+</details>
+<div id="filters">
+<label>Model <select id="host"></select></label>
+<label>List <select id="n"></select></label><br>
+<label>Version <select id="slot"><option value="0">First owner</option><option value="1">Swapped owner</option></select></label>
+<label>Ask about <select id="word"><option value="another">another person</option><option value="this">this person</option></select></label>
+<label>Order <select id="order"><option value="ny">no first</option><option value="yn">yes first</option></select></label>
+</div>
+<p id="rule"></p>
+<ol id="rows"></ol>
+<strong id="question"></strong>
+<p id="finding" aria-live="polite"></p>
+<table id="answers">
+<thead><tr><th>Independent chats</th><th>Reply</th><th>Key</th><th>Result</th></tr></thead>
+<tbody></tbody>
+</table>
+<details id="source">
+<summary>Exact prompt and reply</summary>
+<label>Chat <select id="probe"></select></label>
+<pre id="prompt"></pre>
+<button id="copy">Copy prompt</button> <small id="status" role="status"></small>
+<pre id="reply"></pre>
+</details>
+<p id="derived"></p>
+<p id="jumps"><button id="fixed">Next fix</button> <button id="broken">Next loss</button> <button id="miss">Next copy error</button></p>
+<h2 id="heading">Across all lists</h2>
+<p id="counts"></p>
+<table id="scores">
+<thead><tr><th>Method</th><th>Right</th><th>All 8 right</th><th>Calls</th></tr></thead>
+<tbody></tbody></table>
+<p id="effects"></p>
+<details id="explain">
+<summary>How to read these numbers</summary>
+<p>Each list has two owners in turn, two questions and two answer orders. A list passes when all eight answers are right. The copy and comparison checks are separate chats. They cannot tell us what happened inside the model.</p>
+<p>Repeat row and repeat neighbor each add one true line to the original question. With the correct name supplied, the model only compares two names. Copy then compare uses the model’s copy instead. Both reuse a saved comparison and reverse its answer in code for “another”.</p>
+<p>Copy then apply rule checks whether the copied name is one of the two aliases. It reuses one copy for four answers. Invalid copies stop both methods. A correct answer can come from the wrong copy. The calls column counts distinct prompts used, including reused answers only once. With structured lists like these, software can also read the row directly.</p>
+<p id="details"></p>
+<p id="costs"></p>
+</details>
+<p><button id="download">Save prompts</button> <small id="privacy">JSONL without answers. No network requests.</small></p>
+</main>
+<script type="application/json" id="data">##DATA##</script>
+<script>
+"use strict"
+const D=JSON.parse(document.getElementById("data").textContent), $=id=>document.getElementById(id)
+const say=(id,v)=>$(id).textContent=v, promptFor=(k,i)=>D.prompts[k][i].map(j=>D.lines[j]).join("\n")
+const methods={direct:"Direct",target:"Repeat row",other:"Repeat neighbor",given:"Compare given name",chain:"Copy then compare",rule:"Copy then apply rule"}
+const text=row=>row.limited||row.status?null:row.text.trim()
+const binary=x=>["yes","no"].includes(x)?x:null
+const answer=b=>b?"yes":"no"
+function tableRow(id,cells){
+  const tr=$(id).tBodies[0].insertRow()
+  for (const [j,v] of cells.entries()){
+    const td=document.createElement(j?"td":"th")
+    td.append(v)
+    tr.append(td)
+  }
+}
+async function copy(pre,feedback){
+  try{await navigator.clipboard.writeText(pre.textContent);feedback.textContent="Copied."}
+  catch{
+    const range=document.createRange(),selection=getSelection()
+    range.selectNodeContents(pre)
+    selection.removeAllRanges()
+    selection.addRange(range)
+    feedback.textContent="Selected. Use Copy."
+  }
+}
+for(const [k,h] of Object.entries(D.hosts))$("host").add(new Option(h.label,k))
+D.cases.forEach((c,i)=>$("n").add(new Option((i+1)+". "+c.title,i+1)))
+const fields=["host","n","slot","word","order"]
+function choose(k,v){
+  if([...$(k).options].some(o=>o.value===v))$(k).value=v
+}
+function updateLink(){
+  const p=new URLSearchParams()
+  for(const k of fields)p.set(k,$(k).value)
+  if($("source").open)p.set("probe",$("probe").value)
+  if($("try").open)p.set("try","1")
+  history.replaceState(null,"","#"+p)
+}
+function inspect(){
+  const i=+$("n").value-1,k=$("probe").value,h=D.hosts[$("host").value]
+  const row=h.answers[h.runs.batch[k][i]]
+  say("prompt",promptFor(k,i))
+  say("status","")
+  say("reply",[D.ids[i]+"-"+k,"System — "+D.system,"Reply — "+JSON.stringify(row.text),
+    row.status|| (row.limited?"Cut off":"Finished"),row.ids?"Token IDs — "+row.ids.join(" "):""].join("\n"))
+}
+function summarize(h){
+  const a=h.summary.exact,s=a.methods,m=D.cases.length,c=a.changes.target
+  say("heading",m===1?"One list, eight questions":"Across all "+m+" lists")
+  say("counts","Correct copies "+a.copies.correct+"/"+(m*2)+". In separate comparisons, the model recognized "+a.comparison_hits.yes+"/"+(m*2)+" matching pairs and "+a.comparison_hits.no+"/"+(m*4)+" different pairs.")
+  $("scores").tBodies[0].replaceChildren()
+  for(const [k,label] of Object.entries(methods)){
+    tableRow("scores",[label,s[k].correct+"/"+(m*8),s[k].complete+"/"+m,a.costs[k].calls])
+  }
+  say("effects","Repeating the row fixed "+c.fixed+" answers and broke "+c.broken+". On "+a.paths.both_right.errors+" direct errors, the separate copy and comparison were both correct.")
+  say("details","The rule produced "+s.rule.wrong_copy+" correct answers from a wrong copy and stopped "+s.rule.invalid+" times. Ignoring capitalization on yes and no gives "+h.summary.folded.methods.direct.correct+"/"+(m*8)+" direct answers right.")
+  say("costs",a.costs.rule.input?"Direct questions used "+a.costs.direct.input+" input tokens. Copies used "+a.costs.rule.input+". Counts exclude padding.":"")
+}
+
+function show(probe){
+  const i=+$("n").value-1,r=D.cases[i],slot=+$("slot").value,word=$("word").value,order=$("order").value
+  const h=D.hosts[$("host").value],suffix="-"+slot+"-"+word+"-"+order
+  const row=k=>h.answers[h.runs.batch[k][i]],read=k=>text(row(k))
+  const owner=(i+slot)%2?r.replacement:r.named
+  const same=name=>"same-"+((3+[r.named,r.replacement,r.other].indexOf(name)-i%3)%3)+"-"+order
+  const key=answer((word==="this")===(owner===r.named)),direct=read("direct"+suffix),repeat=read("target"+suffix)
+  const copied=read("copy-"+slot),belongs=owner===r.named
+  say("rule",r.named+" and "+r.alias+" are the same person. All other names refer to different people.")
+  $("rows").replaceChildren()
+  for(let n=1;n<=2;n++){
+    const line=document.createElement("li")
+    line.textContent=n===r.row?owner:r.other
+    $("rows").append(line)
+  }
+  say("question","Person — "+r.alias+". Does row "+r.row+" belong to "+word+" person?")
+  const change=repeat===key?(direct===key?"kept the right answer.":"fixed the answer."):(direct===key?"turned a right answer into an error.":"left the answer wrong.")
+  say("finding","Repeating row "+r.row+" "+change)
+  $("answers").tBodies[0].replaceChildren()
+  $("probe").replaceChildren()
+  function test(label,k,expected,visible=true){
+    $("probe").add(new Option(label,k))
+    if(!visible)return
+    const b=document.createElement("button")
+    b.className="show"
+    b.textContent=label
+    b.onclick=()=>{$("probe").value=k;$("source").open=true;inspect();updateLink()}
+    const value=read(k)
+    const valid=k.startsWith("copy")?[owner,r.other].includes(value):binary(value)
+    tableRow("answers",[b,value||"—",expected,value===expected?"Right":valid?"Wrong":"Invalid"])
+  }
+  test("Copy row "+r.row,"copy-"+slot,owner)
+  test(owner+" = "+r.alias+"?",same(owner),answer(belongs))
+  for(const name of [r.named,r.replacement,r.other])if(name!==owner)test(name+" = "+r.alias+"?",same(name),answer(name===r.named),false)
+  for(const method of ["direct","target","other"])test(methods[method],method+suffix,key)
+  const turn=v=>binary(v)?answer((v==="yes")===(word==="this")):"invalid"
+  const valid=copied===owner||copied===r.other
+  const rule=turn(answer(copied===r.named))
+  const warning=copied===owner?"":rule===key?" The rule got the right answer from the wrong row.":" The copied name came from the wrong row."
+  if(valid){
+    const comparison=read(same(copied))
+    const via=word==="another"?"Reversing the comparison for “another”":"Using the comparison for “this”"
+    say("derived",via+" gives “"+turn(comparison)+"”. Applying the rule in code to "+copied+" gives “"+rule+"”."+warning)
+  }else say("derived","The copy did not match either name. Both methods stop here.")
+  choose("probe",probe||"direct"+suffix)
+  inspect()
+  summarize(h)
+  const flags={fixed:[],broken:[],miss:[]}
+  for(let j=0;j<D.cases.length;j++){
+    const rec=D.cases[j],get=k=>text(h.answers[h.runs.batch[k][j]])
+    for(const slot of [0,1]){
+      const matches=(j+slot)%2===0
+      if(get("copy-"+slot)!==(matches?rec.named:rec.replacement))flags.miss.push([j,slot,word,order])
+      for(const w of ["this","another"])for(const o of ["yn","ny"]){
+        const ending="-"+slot+"-"+w+"-"+o,yes=answer(matches===(w==="this"))
+        const direct=get("direct"+ending)===yes,target=get("target"+ending)===yes
+        if(direct!==target)flags[target?"fixed":"broken"].push([j,slot,w,o])
+      }
+    }
+  }
+  for(const [id,items] of Object.entries(flags)){
+    $(id).disabled=!items.length
+    $(id).onclick=()=>{
+      const index=items.findIndex(v=>v.join("-")===[i,slot,word,order].join("-"))
+      const match=index<0?items.find(v=>v[0]>=i)||items[0]:items[(index+1)%items.length]
+      $("n").value=match[0]+1
+      $("slot").value=match[1]
+      $("word").value=match[2]
+      $("order").value=match[3]
+      show()
+      updateLink()
+    }
+  }
+}
+function init(){
+  const p=new URLSearchParams(location.hash.slice(1))
+  for(const k of fields){$(k).selectedIndex=0;choose(k,p.get(k))}
+  $("source").open=p.has("probe")
+  $("try").open=p.has("try")
+  show(p.get("probe"))
+}
+$("filters").onchange=()=>{show();updateLink()}
+$("source").ontoggle=$("try").ontoggle=updateLink
+$("probe").onchange=()=>{inspect();updateLink()}
+$("copy").onclick=()=>copy($("prompt"),$("status"))
+$("download").onclick=()=>{
+  const lines=[]
+  for(const k of Object.keys(D.prompts))D.ids.forEach((v,i)=>lines.push(JSON.stringify({id:v+"-"+k,system:D.system,prompt:promptFor(k,i)})+"\n"))
+  const a=document.createElement("a")
+  a.href=URL.createObjectURL(new Blob(lines,{type:"application/x-ndjson"}))
+  a.download="locate.jsonl"
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function example(){
+  $("manual").replaceChildren()
+  const names=["OWNER","ALIAS","NEW","OTHER"].map(k=>$(k).value.trim())
+  if(names.some(v=>!/^\p{L}+$/u.test(v))||new Set(names.map(s=>s.toLowerCase())).size!==4){
+    say("verdict","Choose four different names using letters only.")
+    return
+  }
+  const swap=$("swap").checked
+  const expected=[names[swap?2:0],answer(!swap),answer(!swap)]
+  const fields=[]
+  function check(){
+    const out=fields.map((v,i)=>v.value.trim()?(v.value.trim()===expected[i]?"right":"wrong"):"waiting")
+    say("verdict","Copy "+out[0]+". Comparison "+out[1]+". Verdict "+out[2]+".")
+  }
+  D.manual[+swap].forEach((q,i)=>{
+    const pre=document.createElement("pre"),label=document.createElement("label"),button=document.createElement("button")
+    const input=document.createElement("input"),note=document.createElement("small")
+    pre.textContent=q.replace(/\b(OWNER|ALIAS|NEW|OTHER)\b/g,k=>$(k).value.trim())
+    input.type="text"
+    input.autocomplete="off"
+    input.oninput=check
+    fields.push(input)
+    label.append(" Reply ",input)
+    button.textContent="Copy "+["row prompt","comparison","question"][i]
+    button.onclick=()=>copy(pre,note)
+    $("manual").append(pre,button,label," ",note)
+  })
+  check()
+}
+$("names").oninput=example
+example()
+window.onhashchange=init
+$("nav").hidden=!D.public
+say("download","Save "+(D.cases.length*32)+" prompts")
+init()
+$("viewer").hidden=false
+</script>
+</html>
