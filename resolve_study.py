@@ -16,6 +16,7 @@ import rows as row_study
 import rules
 import steps
 import style
+import visible
 from compute import Compute
 from progress import publish
 from protocol import SYSTEM
@@ -186,6 +187,7 @@ if __name__ == "__main__":
         "brief-rows": brief_rows,
         "absence": absence,
         "owners": owners,
+        "visible": visible,
     }
     p.add_argument("--study", choices=studies, default="resolve")
     p.add_argument("--side", choices=resolve.SIDES + rules.SIDES)
