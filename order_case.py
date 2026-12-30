@@ -9,6 +9,7 @@ import adapter
 import order_study as study
 import resolve_study
 from compute import Compute
+from progress import publish
 from rerank import fingerprint, read
 
 HERE = study.HERE / "case"
@@ -46,7 +47,7 @@ if __name__ == "__main__":
         p.error("Use the registered SmolLM2 1.7B Instruct checkpoint.")
     if fingerprint(groups()) != read(HERE / "inputs.json")["groups"]:
         p.error("Changed follow-up questions.")
-    resolve_study.run(
+    result = resolve_study.run(
         args.model,
         Compute("cpu", "bfloat16", 24, 8),
         args.out,
@@ -55,3 +56,6 @@ if __name__ == "__main__":
         modes=("batch",),
         study=sys.modules[__name__],
     )
+    if fingerprint(result["inputs"]) != read(HERE / "inputs.json")["tokens"]:
+        p.error("Changed input token IDs.")
+    publish(args.out / "run.json", result)
