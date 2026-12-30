@@ -1,18 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Test row copying, name comparison and the final judgment independently."""
 
-import argparse
 import sys
-from pathlib import Path
 
-import adapter
 import letters
-import resolve_study
-import style
-from compute import Compute
-from progress import publish
-from protocol import SYSTEM
-from rerank import fingerprint, read
+import registered
+from rerank import read
 
 HERE = letters.HERE.parent / "locate"
 FORMAT = "apostate-locate/1"
@@ -124,56 +117,8 @@ def groups(records=None):
 
 
 def run(key, folder, out, device, *, resume=False):
-    if (
-        out.exists() != resume
-        or out.resolve().is_relative_to(folder.resolve())
-        or (out / "run.json").exists()
-    ):
-        raise ValueError("Use a new folder or resume an interrupted run.")
-    pins = read(HERE / "inputs.json")
-    questions = groups()
-    base = adapter.fingerprint(folder)
-    if base != pins[key]["model"] or fingerprint(questions) != pins["questions"]:
-        raise ValueError("Use the registered checkpoint and prompts.")
-    if key == "smol" and device != "cpu":
-        raise ValueError("The registered SmolLM2 run uses the CPU.")
-    model, tok, settings = style.setup(folder, Compute(device, "bfloat16", SIZE, 8))
-    meta = {
-        "format": FORMAT,
-        "host": "small" if key == "smol" else ("gpu" if device == "cuda" else "cpu"),
-        "checkpoint": key,
-        "model": base,
-        "system": SYSTEM,
-        "questions": pins["questions"],
-        "tokens": pins[key]["tokens"],
-        "modes": ["batch"],
-        "settings": {**settings, "max_new_tokens": LIMIT},
-        "eos": model.generation_config.eos_token_id,
-    }
-    if device == "cuda":
-        import torch
-
-        meta["gpu"] = torch.cuda.get_device_name(model.device)
-    result = resolve_study.execute(
-        model, tok, questions, meta, out, resume, study=sys.modules[__name__]
-    )
-    if (
-        fingerprint(result.pop("inputs")) != meta["tokens"]
-        or adapter.fingerprint(folder) != base
-    ):
-        raise ValueError("Input tokens or checkpoint have changed.")
-    publish(out / "run.json", result)
+    registered.run(sys.modules[__name__], key, folder, out, device, resume=resume)
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("checkpoint", choices=("q4", "smol"))
-    p.add_argument("model", type=Path)
-    p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
-    p.add_argument("--resume", action="store_true")
-    args = p.parse_args()
-    try:
-        run(args.checkpoint, args.model, args.out, args.device, resume=args.resume)
-    except (OSError, ValueError, KeyError) as exc:
-        p.error(str(exc))
+    registered.main(sys.modules[__name__])
