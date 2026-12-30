@@ -57,10 +57,22 @@ def groups(cell):
     return rows
 
 
-def collect(folder, device, out, only, resume):
+def collect(
+    folder,
+    device,
+    out,
+    only,
+    resume,
+    *,
+    directory=HERE,
+    protocol=FORMAT,
+    variants=NEW,
+    build=groups,
+):
+    """Use one frozen checkpoint and the same three passes for each matched batch."""
     if out.resolve().is_relative_to(folder.resolve()):
         raise ValueError("Choose a results directory outside the checkpoint.")
-    if len(set(only)) != len(only) or not only or not set(only) <= set(NEW):
+    if len(set(only)) != len(only) or not only or not set(only) <= set(variants):
         raise ValueError("Select one or more distinct new combinations.")
     for cell in only:
         dest = out / cell
@@ -69,10 +81,10 @@ def collect(folder, device, out, only, resume):
                 f"{dest} already exists. Choose only unfinished combinations."
             )
     model, tok, settings, ids, edit = scope.setup(folder, device)
-    pins = read(HERE / "inputs.json")
+    pins = read(directory / "inputs.json")
     source = read(scope.HERE / "inputs.json")
     for cell in only:
-        rows = groups(cell)
+        rows = build(cell)
         batches, tokens = reference.plan(tok, model.device, rows)
         pin = pins[cell]
         if pin != {
@@ -82,7 +94,7 @@ def collect(folder, device, out, only, resume):
         }:
             raise ValueError("Changed model, edit, documents or questions.")
         meta = {
-            "format": FORMAT,
+            "format": protocol,
             "cell": cell,
             "system": scope.SYSTEM,
             **pin,
@@ -115,12 +127,12 @@ def collect(folder, device, out, only, resume):
         publish(dest / "run.json", {**meta, "runs": runs})
 
 
-if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
+def main(run, choices, description):
+    p = argparse.ArgumentParser(description=description)
     p.add_argument("model", type=Path)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
-    p.add_argument("--only", nargs="+", choices=NEW, default=NEW)
+    p.add_argument("--only", nargs="+", choices=choices, default=choices)
     p.add_argument(
         "--resume",
         action="store_true",
@@ -128,6 +140,10 @@ if __name__ == "__main__":
     )
     args = p.parse_args()
     try:
-        collect(args.model, args.device, args.out, args.only, args.resume)
+        run(args.model, args.device, args.out, args.only, args.resume)
     except (OSError, ValueError) as exc:
         p.error(str(exc))
+
+
+if __name__ == "__main__":
+    main(collect, NEW, __doc__)
