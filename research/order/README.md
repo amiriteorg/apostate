@@ -69,6 +69,8 @@ Ignoring case left the other two scores unchanged. Both rules trim whitespace an
 
 [Step through the 107 flips](https://apostate.sh/research/order/#n=1&host=smol&task=sum&case=1&form=lower&ruleMode=folded). Token count alone cannot explain this difference. The [follow-up](case/PROTOCOL.md) reuses the same questions on one model, so it did not enter the edit decision.
 
+The [next study](../letters/README.md) asked which changes came from the meaning of the labels and which came from their order. It also tried the same edit on fresh lists.
+
 ## Verify the evidence
 
 Run from the repository root with Python 3.11 or later. No model or network is needed. The [independent verifier](verify.py) reconstructs the keys from the question text, checks the token pieces, recomputes every decision and matches the [four original file hashes](raw.json). Omit `--restore original-runs` to skip writing files.

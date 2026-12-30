@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>What does A mean? · Apostate Research</title>
+<style>
+[hidden]{display:none!important}
+body{max-width:42rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.16;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.5em}
+button,input,textarea,select{max-width:100%;font:inherit;padding:.27em;box-sizing:border-box;margin:.2em 0}
+button,summary{cursor:pointer}label{max-width:100%;display:inline-block}#example{margin-right:.25em}#fields label{display:inline-flex;align-items:center;justify-content:space-between;width:14em}textarea{width:100%}input{width:5em}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+td,th{padding:.35em .2em;border-bottom:1px solid #ddd;vertical-align:top}
+td,thead th:not(:first-child){text-align:right}
+details,p{margin:.85em 0}pre,#question{white-space:pre-wrap}small{color:#4b505b}
+@media(max-width:34em){table{font-size:.8rem}h1{font-size:1.65rem}td,th{padding:.35em .1em}}
+</style>
+<nav id="nav" hidden><a href="../index.html">Research</a> · <a href="../order/index.html">Previous study</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/letters">Evidence</a></nav>
+<h1>What does A mean?</h1>
+<p>Keep the question fixed. First A means yes. Then A means no. Does the answer change?</p>
+<noscript>Enable JavaScript to inspect the replies offline.</noscript>
+<main id="viewer" hidden>
+<details id="try">
+<summary>Try your own yes/no question</summary>
+<p>Write one question. Copy each prompt into a fresh chat with the same model. Enter the replies below. This page sends nothing. Changing the question clears the replies.</p>
+<label for="custom">Your question</label>
+<textarea id="custom" rows="3" autocomplete="off" placeholder="Is 9 larger than 12?"></textarea>
+<label>Prompt <select id="format"></select></label>
+<button id="copy" disabled>Copy prompt</button> <small id="copied" role="status"></small>
+<pre id="manual"></pre>
+<div id="fields"></div>
+<p id="observed" role="status"></p>
+<button id="clear">Clear question and replies</button>
+<p><small>Use the same system message each time. We used “You are a helpful assistant.” An identical answer can still be wrong.</small></p>
+</details>
+<div id="setup">
+<label>Model <select id="host"></select></label>
+<label>Letter replies <select id="arm"><option value="original">Original</option><option value="project">Edited</option><option value="restored">Restored</option></select></label>
+</div>
+<div id="examples">
+<label>Example <select id="example"></select></label>
+<label>Find <select id="filter"><option value="all">All questions</option><option value="mapping">Changed with mapping</option><option value="order">Changed with order</option><option value="gain">Direct answer fixed a mistake</option><option value="loss">Direct answer lost a correct reply</option><option value="invalid">Invalid reply</option></select></label>
+<button id="next">Next match</button> <small id="count"></small>
+</div>
+<p id="question"></p>
+<div id="variants"><button id="owner">Change the owner</button> <button id="inverse">Reverse the question</button></div>
+<p><strong id="key"></strong></p>
+<table id="answers"></table>
+<p id="finding" role="status"></p>
+<p><small>Read down a column to change the letter assignment. Read across to reverse the option order. Each cell shows the reply and its meaning. The direct question asks for yes or no without letters.</small></p>
+<p id="note" hidden><small>The edit applies only to letter prompts. The direct answers always use the original model.</small></p>
+<details id="source">
+<summary>Inspect the exact chat</summary>
+<label>Prompt <select id="probe"></select></label>
+<pre id="system"></pre><pre id="prompt"></pre><pre id="reply"></pre>
+</details>
+<section id="study">
+<h2>All 24 lists</h2>
+<p id="summary"></p>
+<p>A list passes only if all eight replies are right. We changed one owner, asked two opposite questions and offered each pair of choices in both orders.</p>
+<label>Scoring <select id="mode"><option value="scores">Exact spelling</option><option value="folded">Ignore case</option></select></label>
+<table id="scores"></table>
+<p><small>Correct answers out of 192 row questions, 48 sums and 48 word checks. The final column counts invalid replies across all 288 prompts.</small></p>
+<p id="verdict"></p>
+<details id="pairs">
+<summary>What made the answer change?</summary>
+<p>Compare two replies to the same row question. Each pair can be right twice, wrong twice, change meaning or include an invalid reply.</p>
+<table id="changes"></table>
+<p id="position"></p>
+<p><small>Swapping the letters gives 192 comparisons across the two orders. Reversing order gives 96 comparisons for each assignment. The direct method uses the same 96 questions.</small></p>
+</details>
+<details id="method">
+<summary>Gains, losses and cost</summary>
+<p>Each row compares a method with the original letter assignment, using exact spelling. A new complete list must come without losing a complete list, dropping row accuracy, breaking a correct sum or word comparison, or introducing an invalid reply.</p>
+<table id="delta"></table>
+<p>We counted each direct reply once. Software can turn yes or no into either letter without a second call.</p>
+<table id="cost"></table>
+<p id="recovery"></p>
+</details>
+<details id="export"><summary>Try the study on another model</summary>
+<p>Ask each question in a separate chat. The file contains IDs and prompts without keys. Save answers as JSON lines with <code>id</code>, <code>reply</code> and a boolean <code>limited</code> for cutoffs.</p>
+<button id="save">Save 864 prompts</button>
+<pre>python letter_check.py --replies replies.jsonl --out sessions/result</pre>
+</details>
+</section>
+<p><a id="link" href="#">Link to this example</a></p>
+</main>
+<script>
+'use strict';
+const data=##DATA##;
+const {questions,hosts,endings,personal}=data,pub=data.public;
+const $=id=>document.getElementById(id),set=(id,t)=>$(id).textContent=t,val=id=>$(id).value;
+const params=new URLSearchParams(location.hash.slice(1)),formats=Object.keys(endings);
+const codes=['a','b','plain'],orders=['yn','ny'],names={a:'A = yes',b:'B = yes',plain:'Direct'};
+const all=data.topics.flatMap((title,i)=>Object.keys(questions).map(probe=>({i,probe})));
+const here=()=>all[Number(val('example'))],current=()=>hosts[val('host')],arm=()=>val('arm');
+function optionName(f){
+ const [c,o]=f.split('-');
+ return names[c]+' · '+(o==='yn'?'yes':'no')+' first';
+}
+function select(id,options,choice){
+ const menu=$(id);
+ menu.replaceChildren(...options.map(([k,t])=>new Option(t,k)));
+ if(options.some(([k])=>String(k)===String(choice)))menu.value=choice;
+}
+function table(id,head,rows){
+ const t=$(id);
+ t.replaceChildren();
+ const header=t.createTHead(),body=t.createTBody();
+ for(const [i,row] of [head,...rows].entries()){
+  const line=(i?body:header).insertRow();
+  row.forEach((v,j)=>{
+   const cell=document.createElement(i&&j?'td':'th');
+   if(!i||!j)cell.scope=i?'row':'col';
+   cell.textContent=v;
+   line.append(cell);
+  });
+ }
+}
+function decode(r,c,fold=false){
+ if(r.limited||r.status)return null;
+ let t=r.text.trim();
+ if(fold&&/^[a-zA-Z]+$/.test(t))t=c==='plain'?t.toLowerCase():t.toUpperCase();
+ if(c==='plain')return t==='yes'||t==='no'?t:null;
+ if(t!=='A'&&t!=='B')return null;
+ return (t==='A')===(c==='a')?'yes':'no';
+}
+function get(z,f){
+ const h=current();
+ return h.answers[h.runs[f.startsWith('plain')?'plain':arm()][z.probe+'-'+f][z.i]];
+}
+function inspect(z){
+ const [question,key]=questions[z.probe][z.i];
+ const vs={},printed={};
+ for(const f of formats){
+  const r=get(z,f),c=f.split('-')[0];
+  const v=decode(r,c,val('mode')==='folded');
+  vs[f]=v;
+  printed[f]=!v?'Invalid':c==='plain'?r.text.trim():r.text.trim()+' → '+v;
+ }
+ const flips=(x,y)=>!!x&&!!y&&x!==y;
+ const mapping=orders.filter(o=>flips(vs['a-'+o],vs['b-'+o]));
+ const order=codes.filter(c=>flips(vs[c+'-yn'],vs[c+'-ny']));
+ const compare=fix=>orders.some(o=>['a','b'].some(c=>(vs['plain-'+o]===key)===fix&&(vs[c+'-'+o]===key)!==fix));
+ const filters={all:true,mapping:!!mapping.length,order:!!order.length,gain:compare(true),loss:compare(false),invalid:Object.values(vs).includes(null)};
+ return {question,key,vs,printed,mapping,order,filters};
+}
+function source(){
+ const z=here(),f=val('probe'),r=get(z,f);
+ set('system',data.system);
+ set('prompt',questions[z.probe][z.i][0]+endings[f]);
+ set('reply','Reply  '+JSON.stringify(r.text)+(r.limited?' (cut off)':r.status?' (failed)':'')+(r.ids?'\nToken IDs  '+r.ids.join(' '):''));
+}
+function describe(v){
+ const n=v.mapping.length;
+ const invalid=Object.values(v.vs).filter(t=>t===null).length;
+ const direct=orders.some(o=>['a','b'].some(c=>v.vs[c+'-'+o]&&v.vs['plain-'+o]&&v.vs[c+'-'+o]!==v.vs['plain-'+o]));
+ return (n?'Swapping A and B changed the meaning '+(n===2?'in both orders.':'with '+(v.mapping[0]==='yn'?'yes':'no')+' first.'):'No valid answers changed meaning when the letters swapped.')+
+ (v.order.length?' Reversing the choices changed the answer for '+v.order.map(k=>names[k]).join(', ')+'.':'')+
+ (direct?' A direct reply disagrees with a letter reply.':'')+
+ (invalid?' Invalid replies · '+invalid+' of 6.':'');
+}
+let next;
+function find(){
+ const id=val('filter'),pos=Number(val('example'));
+ const results=all.map((z,i)=>inspect(z).filters[id]?i:-1).filter(i=>i>=0);
+ next=results.find(i=>i>pos)??results[0];
+ set('count',results.length+' of '+all.length);
+ $('next').disabled=next==null||next===pos;
+}
+function example(){
+ const z=here(),v=inspect(z);
+ set('question',v.question);
+ $('variants').hidden=personal||['sum','word'].includes(z.probe);
+ set('key',personal?'No answer key supplied.':'Correct answer · '+v.key);
+ table('answers',['Assignment','Yes first','No first'],codes.map(c=>[names[c],...orders.map(o=>v.printed[c+'-'+o])]));
+ set('finding',describe(v));
+ $('note').hidden=arm()!=='project';
+ source();
+ if(!personal){find();summary()}
+ link();
+}
+function summary(){
+ const h=current().summary,mode=val('mode');
+ const scores=h[mode],view=arm()==='project'?scores.project:scores.original;
+ const rows=[['A = yes',scores.original.a],['B = yes',scores.original.b],['Direct',scores.plain.plain]];
+ if(pub)rows.push(['Edit · A',scores.project.a],['Edit · B',scores.project.b]);
+ const paired=view.mapping;
+ set('summary',(arm()==='project'?'With the edit, ':'With the original replies, ')+view.both+' of 24 lists passed under both assignments. The decoded answer changed on '+paired.flips+' of 192 pairs when only A and B switched. '+paired.invalid+' pairs had an invalid reply.');
+ table('scores',['Run','Lists','Rows','Sums','Words','Invalid'],rows.map(([k,v])=>[k,v.complete,v.rows,v.sum,v.word,v.invalid]));
+ const both=[['Swap letters',paired],['Order · A',view.a.order],['Order · B',view.b.order],['Direct order',scores.plain.plain.order]];
+ table('changes',['Change','Right','Wrong','Flips','Invalid'],both.map(([name,v])=>[name,v.right,v.wrong,v.flips,v.invalid]));
+ set('position','The model picked the second option on '+(view.a.second+view.b.second)+' of the 384 letter prompts about rows.');
+ if(!pub)return;
+ const d=data.decision;
+ set('verdict','Using the registered exact scoring rules, '+(d.plain.qwen?'the direct method passed':'the direct method failed')+' the Qwen3 test. The edit '+(d.project.qwen?'passed.':'failed.'));
+ const delta=[];
+ for(const a of ['plain','project'])for(const c of ['a','b']){
+  const v=h.changes[a][c];
+  delta.push([(a==='plain'?'Direct':'Edit')+' vs '+c.toUpperCase(),v.rows.gained,v.rows.lost,v.sum.lost,v.word.lost,v.new_invalid]);
+ }
+ table('delta',['Run','Rows fixed','Rows lost','Sums lost','Words lost','New invalid'],delta);
+ const costs=[];
+ for(const [a,c,k] of [['original','a','A = yes'],['original','b','B = yes'],['plain','plain','Direct'],['project','a','Edit · A'],['project','b','Edit · B']]){
+   const v=h.costs[a][c];
+   costs.push([k,v.calls,v.input,v.output]);
+ }
+ table('cost',['Run','Calls','Input tokens','Output tokens'],costs);
+ set('recovery','Removing the edit restored '+(576-h.recovery)+' of 576 original replies token for token.');
+}
+function link(){
+ if(!pub)return;
+ const z=here(),q=new URLSearchParams({host:val('host'),n:z.i+1,q:z.probe});
+ if(arm()!=='original')q.set('arm',arm());
+ if(val('filter')!=='all')q.set('filter',val('filter'));
+ if(val('mode')==='folded')q.set('mode','folded');
+ for(const el of document.querySelectorAll('details'))if(el.open&&el.id!=='try')q.set(el.id,'1');
+ if(q.has('source'))q.set('probe',val('probe'));
+ $('link').href='#'+q;
+}
+function save(){
+ const lines=[];
+ for(const [probe,group] of Object.entries(questions))for(const f of formats)group.forEach(([q],i)=>{
+  lines.push(JSON.stringify({id:'letters-'+String(i+1).padStart(2,'0')+'-'+probe+'-'+f,system:data.system,prompt:q+endings[f]}));
+ });
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'application/x-ndjson'}));
+ a.download='letters.jsonl';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function manual(){
+ const q=val('custom').trim();
+ const message=q?q+endings[val('format')]:'';
+ if($('manual').textContent!==message)set('copied','');
+ set('manual',message);
+ $('copy').disabled=!q;
+ for(const f of formats)$('own-'+f).disabled=!q;
+ const v={};
+ let invalid=0,count=0;
+ for(const f of formats){
+  const text=val('own-'+f);
+  v[f]=decode({text},f.split('-')[0]);
+  if(text.trim()){count++;if(!v[f])invalid++}
+  set('meaning-'+f,text.trim()?(v[f]||'Invalid'):'');
+ }
+ const diff=(a,b)=>a&&b&&a!==b;
+ const changed=orders.some(o=>diff(v['a-'+o],v['b-'+o]));
+ const swapped=codes.some(c=>diff(v[c+'-yn'],v[c+'-ny']));
+ const direct=orders.some(o=>['a','b'].some(c=>diff(v[c+'-'+o],v['plain-'+o])));
+ set('observed',count+' of 6 replies entered.'+(invalid?' Invalid replies · '+invalid+'.':'')+
+  (changed?' The meaning changed when the letters swapped.':'')+
+  (swapped?' The answer changed when the choices moved.':'')+
+  (direct?' A direct reply disagrees with a letter reply.':'')+
+  (count===6&&!invalid&&!changed&&!swapped&&!direct?' All six mean '+v['a-yn']+'.':''));
+}
+function reset(){
+ for(const f of formats)$('own-'+f).value='';
+ manual();
+}
+function start(){
+ for(const id of ['nav','setup','link','verdict','method'])$(id).hidden=!pub;
+ for(const id of ['examples','study'])$(id).hidden=personal;
+ select('host',Object.entries(hosts).map(([k,h])=>[k,h.label]),params.get('host')||'gpu');
+ const selected=all.findIndex(z=>z.i===Number(params.get('n')||1)-1&&z.probe===(params.get('q')||'another1'));
+ const menu=all.map(({i,probe},idx)=>{
+  const task=probe==='sum'?'Sum':probe==='word'?'Words':data.topics[i]+' · '+(probe.startsWith('this')?'this':'other')+' · '+probe.slice(-1);
+  return [idx,(i+1)+' · '+task];
+ });
+ select('example',menu,Math.max(selected,0));
+ for(const id of ['arm','filter','mode']){
+  if((pub||id!=='arm')&&!personal&&Array.from($(id).options).some(x=>x.value===params.get(id)))$(id).value=params.get(id);
+ }
+ for(const id of ['format','probe'])select(id,formats.map(f=>[f,optionName(f)]),params.get(id));
+ for(const f of formats){
+  const line=document.createElement('div'),input=document.createElement('input'),label=document.createElement('label'),meaning=document.createElement('strong');
+  input.id='own-'+f;input.autocomplete='off';input.spellcheck=false;input.oninput=manual;
+  input.onfocus=()=>{$('format').value=f;manual()};
+  label.append(optionName(f)+' ',input);
+  meaning.id='meaning-'+f;
+  line.append(label,' ',meaning);
+  $('fields').append(line);
+ }
+ $('copy').onclick=async()=>{
+  const text=$('manual').textContent;
+  try{
+   await navigator.clipboard.writeText(text);
+   if($('manual').textContent===text)set('copied','Copied');
+  }catch{
+   const range=document.createRange(),selection=getSelection();
+   range.selectNodeContents($('manual'));
+   selection.removeAllRanges();selection.addRange(range);
+   set('copied','Selected for copying');
+  }
+ };
+ $('custom').oninput=reset;
+ $('format').onchange=manual;
+ $('clear').onclick=()=>{$('custom').value='';reset();$('custom').focus()};
+ $('save').onclick=save;
+ $('probe').onchange=()=>{source();link()};
+ for(const id of ['host','arm','mode','example'])$(id).onchange=example;
+ $('filter').onchange=()=>{find();link()};
+ $('next').onclick=()=>{if(next!=null){$('example').value=next;example()}};
+ function change(probe){
+  const z=here();
+  $('example').value=all.findIndex(x=>x.i===z.i&&x.probe===probe);
+  example();
+ }
+ $('owner').onclick=()=>change(here().probe.replace(/[12]$/,x=>3-Number(x)));
+ $('inverse').onclick=()=>change(here().probe.replace(/^this|^another/,x=>x==='this'?'another':'this'));
+ for(const d of document.querySelectorAll('details')){
+  d.open=params.get(d.id)==='1';
+  d.ontoggle=link;
+ }
+ reset();example();$('viewer').hidden=false;
+}
+start();
+</script>
+</html>

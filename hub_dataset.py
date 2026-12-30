@@ -8,6 +8,7 @@ import change_report
 import clauses_report
 import everyday_report
 import labels_report
+import letter_report
 import link_check
 import name_check
 import neutral_study
@@ -221,6 +222,7 @@ EXTRA = {
     "owners": owner_check.examples,
     "reversal": reversal_check.examples,
     "order": order_report.items,
+    "letters": letter_report.items,
 }
 
 

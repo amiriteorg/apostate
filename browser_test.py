@@ -38,6 +38,99 @@ import verdict_study
 from audit import audit
 
 
+def check_letters(p, width, uri=None):
+    """Check all six formats, links, private input handling and the offline export."""
+    import letter_check
+    import letter_report
+    import letters
+
+    page = uri or (letters.HERE / "index.html").resolve().as_uri()
+    p.goto(page + "#host=gpu&n=1&q=another1&source=1&probe=b-yn")
+    p.wait_for_selector("#viewer")
+    assert "Jennifer" in p.inner_text("#question")
+    assert p.inner_text("#prompt") == letters.groups()["another1-b-yn"][0][0]
+    assert p.locator("#answers tbody tr td:first-of-type").all_inner_texts() == [
+        "B → no",
+        "B → yes",
+        "no",
+    ]
+    assert "yes first" in p.inner_text("#finding") and "Token IDs" in p.inner_text(
+        "#reply"
+    )
+    p.click("#owner")
+    assert p.inner_text("#question") == letters.questions()["another2"][0][0]
+    assert p.inner_text("#key").endswith("yes")
+    p.click("#inverse")
+    assert p.inner_text("#key").endswith("no") and "this person" in p.inner_text(
+        "#question"
+    )
+    for d in ("try", "pairs", "method", "export"):
+        p.click("#" + d + " summary")
+    assert "576 of 576" in p.inner_text("#recovery")
+    for host in ("gpu", "smol") if uri else ("gpu", "cpu", "smol"):
+        p.select_option("#host", host)
+        for arm in ("original", "project", "restored"):
+            p.select_option("#arm", arm)
+            for k in ("mapping", "order", "gain", "loss", "invalid", "all"):
+                p.select_option("#filter", k)
+                if p.is_enabled("#next"):
+                    p.click("#next")
+                    assert p.evaluate("k=>inspect(here()).filters[k]", k)
+            assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.select_option("#arm", "project")
+    assert "192 of 192" in p.inner_text("#summary")
+    p.select_option("#mode", "folded")
+    assert p.is_visible("#note")
+    assert p.is_disabled("#copy")
+    p.fill("#custom", "Is 9 larger than 12?")
+    p.evaluate(
+        "Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{window.copiedText=t}},configurable:true})"
+    )
+    p.click("#copy")
+    assert p.evaluate("window.copiedText") == p.inner_text("#manual")
+    p.evaluate("delete navigator.clipboard")
+    for f, items in letter_check.personal("Is 9 larger than 12?").items():
+        k = f[4:]
+        p.select_option("#format", k)
+        assert p.inner_text("#manual") == items[0][0]
+        p.fill("#own-" + k, "no" if "plain" in k else "B")
+    assert "meaning changed" in p.inner_text("#observed")
+    p.fill("#own-b-yn", "A")
+    p.fill("#own-b-ny", "A")
+    assert "All six mean no" in p.inner_text("#observed")
+    p.fill("#own-plain-yn", "yes")
+    p.fill("#own-plain-ny", "yes")
+    assert "disagrees" in p.inner_text("#observed") and "All six" not in p.inner_text(
+        "#observed"
+    )
+    p.fill("#own-a-yn", "B.")
+    assert "Invalid" in p.inner_text("#observed")
+    p.fill("#custom", "</script><img src=x>")
+    assert p.locator("img").count() == 0 and p.input_value("#own-a-yn") == ""
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    with p.expect_download() as job:
+        p.click("#save")
+    assert job.value.path().read_bytes() == letter_check.cli.export(
+        letter_report.items()
+    )
+    url = p.locator("#link").evaluate("a=>a.href")
+    assert "img" not in url and "custom" not in url
+    expected = [
+        p.inner_text("#" + id)
+        for id in ("question", "answers", "prompt", "reply", "scores", "summary")
+    ]
+    p.goto("about:blank")
+    p.goto(url)
+    assert expected == [
+        p.inner_text("#" + id)
+        for id in ("question", "answers", "prompt", "reply", "scores", "summary")
+    ]
+    print(
+        width,
+        "letter mapping, order changes, private questions, reply decoding and 864 exports passed",
+    )
+
+
 def check_order(p, width, uri=None):
     """Test the study, article links, filters and key-free download."""
     import order_check
@@ -2704,6 +2797,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_letters(p, width)
         check_order(p, width)
         check_reversal(p, width)
         check_owners(p, width)

@@ -117,6 +117,10 @@ configs:
   data_files:
   - split: test
     path: data/order.jsonl
+- config_name: letters
+  data_files:
+  - split: test
+    path: data/letters.jsonl
 ---
 
 # Evidence under pressure
@@ -499,3 +503,22 @@ assert len(set(test["id"])) == 840
 Group `rows` by `fact_id` for the four-reply check. Only `system` and `prompt` go into each fresh chat. Keep the ID to pair outputs. The arithmetic and copying tasks test for lost answers on unrelated questions.
 
 [Inspect the replies](https://apostate.sh/research/order/) · [Methods and reproducible runs](https://github.com/amiriteorg/apostate/tree/main/research/order)
+
+
+## What does A mean?
+
+The [864 prompts](data/letters.jsonl) cover 96 list questions, 24 sums and 24 comparisons of two words. Each `question_id` joins six independent chats. The `code` field identifies which letter means yes, or `plain` for direct yes/no answers. The `order` field is `yn` when yes comes first and `ny` otherwise.
+
+```python
+from collections import Counter
+from datasets import load_dataset
+
+test = load_dataset("research/huggingface", "letters", split="test")
+assert Counter(test["task"]) == {"rows": 576, "sum": 144, "word": 144}
+assert len(set(test["id"])) == 864
+assert set(Counter(test["question_id"]).values()) == {6}
+```
+
+Send only the system message and prompt. The expected reply is the literal letter or word. Decode letters before comparing meanings. Group list questions by `case_id` and `code` to check all eight replies together.
+
+[Try your own question](https://apostate.sh/research/letters/#try=1) · [Study and verifier](https://github.com/amiriteorg/apostate/tree/main/research/letters)
