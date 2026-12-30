@@ -58,3 +58,42 @@ class LayoutTests(unittest.TestCase):
         for cell in ["lines", "space-wrong", "unknown-common"]:
             with self.assertRaises(ValueError):
                 layout.groups(cell)
+
+    def test_local_example(self):
+        import layout_check as check
+
+        item = read(layout.HERE / "example.json")
+        data = read(layout.HERE / "example-results.json")
+        self.assertEqual(item, data["input"])
+        for prompt, kind in zip(check.prompts(item), layout.SEPARATORS, strict=True):
+            group = layout.groups(kind + "-common")["doc-1-0"]
+            self.assertIn(prompt, [r["prompt"] for r in group])
+        info = check.difference(data["tokens"])
+        self.assertEqual(info["ids"], [198, 220, 271])
+        self.assertEqual(info["position"], 37)
+        self.assertEqual(data["replies"]["original"], data["replies"]["restored"])
+        for tokens in [[[1], [2], [3, 4]], [[1], [1], [2]], [[1, 2], [2, 1], [3, 4]]]:
+            self.assertIsNone(check.difference(tokens)["position"])
+        for key, val in [
+            ("before", "One "),
+            ("after", "\nTwo"),
+            ("question", ""),
+            ("answer", True),
+        ]:
+            with self.assertRaises(ValueError):
+                check.prompts({**item, key: val})
+
+    def test_independent_replay(self):
+        import layout_report
+        from research.layout import verify
+
+        result = layout_report.report()
+        verify.verify(result)
+        result["decision"]["perfect"] = not result["decision"]["perfect"]
+        with self.assertRaises(AssertionError):
+            verify.verify(result)
+        result["gpu"]["isolated"] = False
+        self.assertEqual(
+            layout_report.decision({k: result[k] for k in ("gpu", "cpu")}),
+            {"withheld": True},
+        )

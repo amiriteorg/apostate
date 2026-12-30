@@ -6,6 +6,8 @@ Two people each go by two names. Can Qwen3 4B Instruct 2507 tell if two names be
 
 **The best single change depended on whether the edit was on.** With the original model, changing only the question helped more. With the [10,480-byte edit](../switch/readout.safetensors), changing only the record helped more. Combining the two changes gave the highest score on both devices.
 
+[Change just one token](../layout/README.md) to see which answers depend on the separator between records.
+
 ## Try one case
 
 [Clara goes by Fiona at home. Maya is the other camper’s home name.](https://apostate.sh/research/cross/#host=gpu&cell=document-common&view=lost&id=name-01-1-0-ny) Are Clara and Maya listed for the same person?

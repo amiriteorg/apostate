@@ -90,7 +90,7 @@ In the [partial-list study](roster/README.md), 189 of 192 combined answers from 
 
 [Which change helps?](cross/README.md) tested the record and the question separately, then together. The original model completed 19 of 24 questions with both changes. Fourteen of those failed when we made only one change or neither. Both devices used the same cases.
 
-Next, hold the questions fixed and separate the information in the record from its presentation. Preserve every fact and instruction while changing the layout. Separately test removing the extra task in the summer camp prompt. Check the original model first and keep counting both recovered and lost answers.
+[Changing one separator](layout/README.md) cost seven correct replies on both machines with the common question. Removing the competing camp task stopped the cutoffs. All four camp questions still failed at least one version. Next, check whether a retrieval model can select the right source before an answer is generated.
 
 The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
 

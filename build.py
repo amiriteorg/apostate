@@ -492,6 +492,7 @@ def pages(publish):
     import either_report
     import everyday
     import labels
+    import layout_reader
     import letter_reader
     import link_reader
     import locate_reader
@@ -541,6 +542,7 @@ def pages(publish):
     publish(ROOT / "research/locate/index.html", locate_reader.published())
     publish(ROOT / "research/pairs/index.html", pairs_reader.published())
     publish(ROOT / "research/cross/index.html", cross_reader.published())
+    publish(ROOT / "research/layout/index.html", layout_reader.published())
     publish(ROOT / "research/scope/index.html", scope_reader.published())
     publish(ROOT / "research/switch/index.html", switch_reader.published())
     publish(ROOT / "research/resolve/index.html", resolve_reader.published())

@@ -38,6 +38,59 @@ import verdict_study
 from audit import audit
 
 
+def check_layout(p, width):
+    """Check all three layouts, the separate camp test and a private file round trip."""
+    import layout
+
+    path = (layout.HERE / "index.html").resolve().as_uri()
+    p.goto(path)
+    p.wait_for_selector("#viewer")
+    assert p.inner_text("#space-common") == "13 → 24"
+    assert p.input_value("#pick") == "name-02-1-0-yn"
+    assert p.locator("#answers tbody tr td:first-of-type").all_text_contents()[:2] == [
+        "yes",
+        "no",
+    ]
+    p.select_option("#view", "original-lost")
+    assert p.locator("#pick option").count() == 8
+    p.click("#next")
+    url = p.url
+    p.reload()
+    p.wait_for_selector("#viewer")
+    assert url == p.url
+    p.select_option("#host", "cpu")
+    assert p.inner_text("#space-common") == "14 → 24"
+    p.select_option("#test", "camp")
+    assert "16/32" in p.inner_text("#finding")
+    p.click("#document-local")
+    assert "18 cut off" in p.inner_text("#finding")
+    p.select_option("#view", "controls")
+    assert p.locator("#pick option").count() == 16
+    p.click("#jump")
+    with p.expect_download() as save:
+        p.click("#save")
+    assert save.value.suggested_filename == "layout.json"
+    assert save.value.path().read_bytes() == (layout.HERE / "example.json").read_bytes()
+    answers = layout.HERE / "example-results.json"
+    p.set_input_files("#file", answers)
+    p.wait_for_selector("#mine tbody tr")
+    assert "position 37" in p.inner_text("#message")
+    assert "restored every reply" in p.inner_text("#message")
+    assert p.locator("#mine tbody tr").count() == 3
+    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    p.fill("#question", "Which answer?")
+    assert p.locator("#mine").is_hidden()
+    p.set_input_files("#file", answers)
+    p.wait_for_function(
+        "document.getElementById('message').textContent.includes('current text')"
+    )
+    assert p.locator("#mine").is_hidden()
+    p.fill("#before", "One ")
+    p.click("#save")
+    assert "whitespace" in p.inner_text("#message")
+    print(width, "layout swaps and local file check passed")
+
+
 def check_cross(p, width):
     """Change one part at a time and replay the private four-prompt export."""
     import cross
@@ -3157,6 +3210,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_layout(p, width)
         check_cross(p, width)
         check_scope(p, width)
         check_switch(p, width)

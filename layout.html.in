@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Can one token change a correct answer? · Apostate Research</title>
+<style>
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.5em}
+button,select,input,textarea{font:inherit;max-width:100%;padding:.28em;box-sizing:border-box;margin:.18em 0}
+summary,button{cursor:pointer}textarea{display:block;width:100%;height:4.7em}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:center}
+td,th{padding:.32em .2em;border-bottom:1px solid #ddd}th:first-child{text-align:left}
+#matrix button{min-height:2.4em;background:white;color:#193fc5;border:1px solid #c1c6ce;width:100%}
+#matrix [aria-pressed=true]{border:2px solid #193fc5;background:#edf1fb;color:inherit;font-weight:bold}
+#matrix td{width:32%}tr[aria-current]{background:#edf1fb}small{color:#4b505b}pre{white-space:pre-wrap}details,p{margin:.85em 0}
+@media(max-width:34em){table{font-size:.84rem}h1{font-size:1.6rem}td,th{padding:.24em .13em}}
+</style>
+<nav><a href="../index.html">Research</a> · <a href="#try" id="jump">Try your own</a> · <a href="../cross/index.html">Previous</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/layout">Files</a></nav>
+<h1>Can one token change a correct answer?</h1>
+<p>Yes. Iris and April are two names for one person. Join the entries with a space and Qwen3 changes its answer from “yes” to “no”. Every word stays the same.</p>
+<noscript>Enable JavaScript to inspect the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label>Run <select id="host"></select></label>
+<label>Test <select id="test"><option value="layout">One token</option><option value="camp">Camp task</option></select></label>
+<p id="lead"></p>
+<p>Each number counts questions with all eight answers correct, <strong>before → after</strong> the edit. Choose a result to inspect it.</p>
+<table id="matrix">
+<thead><tr><th id="kind">Separator</th><th>Writer’s question</th><th>Common question</th></tr></thead>
+<tbody></tbody>
+</table>
+<p id="finding" role="status"></p>
+<details>
+<summary>What changed and what stayed fixed?</summary>
+<p id="protocol"></p>
+<p>We gave the same 96 names to Qwen3 4B Instruct 2507 on two machines. In each question we swapped partners, reversed the order within a pair and changed the order of the answer options. Only exact answers count after trimming spaces. Extra text and cutoffs fail.</p>
+<p>The <a href="../switch/index.html">10 KB edit</a> learned from numbered lines with the common question. It adjusts “yes” and “no” only at the first answer token. The names are fresh for that edit. This study reuses questions from the <a href="../cross/index.html">previous comparison</a>.</p>
+<p id="audit"></p>
+<p id="system"></p>
+</details>
+<h2>Check one answer</h2>
+<label>Show <select id="view"></select></label><br>
+<label>Request <select id="pick"></select></label><br>
+<button id="back">Previous</button> <button id="next">Next</button> <a id="link">Link to this answer</a>
+<pre id="prompt"></pre>
+<p id="expected"></p>
+<table id="answers">
+<thead><tr><th>Input</th><th>Original</th><th>Edited</th><th>Restored</th></tr></thead>
+<tbody></tbody>
+</table>
+<details><summary>Exact replies and token IDs</summary><pre id="tokens"></pre></details>
+<details id="try">
+<summary>Try your own text offline</summary>
+<p>We join the two parts with one line break, a space or a blank line. The question stays on a new line. Check that the meaning stays the same.</p>
+<label>First part<textarea id="before"></textarea></label>
+<label>Second part<textarea id="after"></textarea></label>
+<label>Question<textarea id="question"></textarea></label>
+<button id="save">Save layout.json</button> <button id="reset">Reset example</button>
+<p>Run this from the <a href="https://github.com/amiriteorg/apostate/tree/main/research/layout#try-your-own">project directory</a> with a local chat model.</p>
+<pre>python layout_check.py MODEL_FOLDER layout.json --out answers.json</pre>
+<p>Use <code>--tokens-only</code> to check the substitution without loading weights. Use <code>--edit</code> to test the registered Qwen3 edit and its removal.</p>
+<label>Open answers.json <input type="file" id="file"></label>
+<p id="message" role="status"></p>
+<table id="mine" hidden><thead><tr><th>Input</th><th>Original</th><th>Edited</th><th>Restored</th></tr></thead><tbody></tbody></table>
+<p><small>Both files contain your text. Everything stays on your device. This is a new batch of three. Other prompts in a batch can change the replies.</small></p>
+</details>
+<p><a href="../huggingface/data/layout.jsonl" download>896 new prompts</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/layout">Method and results</a></p>
+</main>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const words={local:'Writer’s question',common:'Common question'};
+const parts={layout:{lines:'Line break',space:'Space',blank:'Blank line'},camp:{document:'Index task',note:'Note',removed:'Removed'}};
+const phases=['original','selected','restored'];
+const all=Object.keys(data.questions).sort();
+let host,cell,word,kind,inputs,ids,current,views;
+function row(table,items,active=false){
+  const tr=$(table).tBodies[0].insertRow();
+  if(active)tr.setAttribute('aria-current','true');
+  items.forEach((v,i)=>{
+    const el=document.createElement(i?'td':'th');
+    if(!i)el.scope='row';
+    el.append(v);tr.append(el);
+  });
+}
+function reply(id,arm,c=cell){
+  const [col,i]=data.questions[id];
+  return host.answers[host.runs[c+'/'+arm][col][i]];
+}
+function right(id,arm,c=cell){
+  const r=reply(id,arm,c);
+  return !r.limited&&r.text.trim()===data.questions[id][4];
+}
+function list(k,title,entries){
+  if(entries.length){
+    views[k]=entries;
+    $('view').add(new Option(title+' ('+entries.length+')',k));
+  }
+}
+function select(h,c,view,id){
+  $('host').value=Object.hasOwn(data.hosts,h)?h:'gpu';
+  host=data.hosts[$('host').value];
+  const cells=Object.values(parts).flatMap(p=>Object.keys(p).flatMap(k=>Object.keys(words).map(w=>k+'-'+w)));
+  cell=cells.includes(c)?c:'space-common';
+  [kind,word]=cell.split('-');
+  const camp=Object.hasOwn(parts.camp,kind);
+  $('test').value=camp?'camp':'layout';
+  const labels=parts[$('test').value];
+  inputs=Object.keys(labels);
+  ids=all.filter(k=>Object.hasOwn(data.questions[k][2],kind));
+  const names=ids.filter(k=>k.startsWith('name-')),other=ids.filter(k=>!k.startsWith('name-'));
+  const groups=Array.from({length:names.length/8},(_,i)=>names.slice(8*i,8*i+8));
+  const count=(c,arm)=>groups.filter(g=>g.every(k=>right(k,arm,c))).length;
+  $('kind').textContent=camp?'Opening':'Separator';
+  $('lead').textContent=camp?'The camp record first asks for an index and then for a one-word answer. We tried a note of equal length and a version with no opening. Four questions use this record.':'We changed the separator before “2.” on 24 questions. The edit kept all 24 correct with the common question. With the writers’ questions, most still failed.';
+  $('protocol').textContent=camp?'The opening task and note each take 23 tokens. We kept both facts and the final question. These four questions use just the camp names.':'The input token at the join is 198 for a line break, 220 for a space or 271 for a blank line. Every other token kept its position. The instruction about numbered lines fits less well when both entries share a line.';
+  $('matrix').tBodies[0].replaceChildren();
+  for(const [d,title] of Object.entries(labels)){
+    row('matrix',[title,...Object.keys(words).map(q=>{
+      const key=d+'-'+q,b=document.createElement('button');
+      b.id=key;
+      b.textContent=count(key,'original')+' → '+count(key,'selected');
+      b.setAttribute('aria-pressed',String(key===cell));
+      b.setAttribute('aria-label',title+', '+words[q]+', '+b.textContent);
+      b.onclick=()=>{select($('host').value,key,$('view').value,current);$(key).focus({preventScroll:true})};
+      return b;
+    })]);
+  }
+  const base=inputs[0]+'-'+word;
+  const lines=[];
+  views={};$('view').replaceChildren();
+  list('names','All name questions',names);
+  for(const arm of phases.slice(0,2)){
+    const label=arm==='original'?'Original':'Edited';
+    const good=names.filter(k=>right(k,arm));
+    const fixed=good.filter(k=>!right(k,arm,base));
+    const lost=names.filter(k=>right(k,arm,base)&&!right(k,arm));
+    const invalid=names.filter(k=>reply(k,arm).limited||!['yes','no'].includes(reply(k,arm).text.trim()));
+    const cuts=invalid.filter(k=>reply(k,arm).limited);
+    let s=label+' got '+good.length+'/'+names.length+' right';
+    if(camp)s+=', with '+invalid.length+' invalid ('+cuts.length+' cut off)';
+    if(cell!==base)s+='. Compared with the '+labels[inputs[0]].toLowerCase()+', '+fixed.length+' improved and '+lost.length+' got worse';
+    lines.push(s+'.');
+    list(arm+'-lost',label+' · got worse',lost);
+    list(arm+'-fixed',label+' · improved',fixed);
+    list(arm+'-invalid',label+' · invalid',invalid);
+  }
+  $('finding').textContent=lines.join(' ');
+  list('controls','Unselected checks',other);
+  const same=other.filter(k=>reply(k,'selected')===reply(k,'original')).length;
+  const restored=ids.filter(k=>reply(k,'restored')===reply(k,'original')).length;
+  const drift=other.filter(k=>reply(k,'original')!==reply(k,'original',base)).length;
+  $('audit').textContent=same+'/'+other.length+' controls stayed identical with the edit. '+restored+'/'+ids.length+' replies matched token for token after removal. '+drift+' controls changed against the first row.';
+  $('system').textContent='System message “'+data.system+'”';
+  if(!Object.hasOwn(views,view)||id&&!views[view].includes(id))view=other.includes(id)?'controls':'names';
+  $('view').value=view;
+  populate(id);
+}
+function populate(id){
+  const visible=views[$('view').value];
+  $('pick').replaceChildren();
+  for(const k of visible)$('pick').add(new Option(k,k));
+  show(visible.includes(id)?id:visible[0]);
+}
+function display(r){return (r.text.trim()||'∅')+(r.limited?' (cut off)':'')}
+function show(id){
+  current=id;$('pick').value=id;
+  const [,,body,qs,key]=data.questions[id];
+  $('prompt').textContent=data.records[body[kind]]+(qs[word]?'\n'+qs[word]:'');
+  $('expected').textContent='Expected “'+key+'”'+(qs[word]?'':' · unselected control');
+  $('answers').tBodies[0].replaceChildren();
+  const raw=[];
+  for(const k of inputs){
+    const c=k+'-'+word,title=parts[$('test').value][k];
+    row('answers',[title,...phases.map(a=>{
+      const r=reply(id,a,c);
+      raw.push(title+' · '+a+' '+JSON.stringify(r.text)+' ['+r.ids.join(', ')+']'+(r.limited?' cut off':''));
+      return display(r);
+    })],kind===k);
+  }
+  $('tokens').textContent=raw.join('\n');
+  const hash='#host='+$('host').value+'&cell='+cell+'&view='+$('view').value+'&id='+id;
+  if(location.hash!==hash)history.replaceState(null,'',hash);
+  $('link').href=hash;
+}
+for(const [k,v] of Object.entries(data.hosts))$('host').add(new Option(v.label,k));
+$('host').onchange=()=>select($('host').value,cell,$('view').value,current);
+$('test').onchange=()=>select($('host').value,$('test').value==='layout'?'space-common':'note-local','names');
+$('view').onchange=()=>populate();
+$('pick').onchange=()=>show($('pick').value);
+for(const [b,d] of [['back',-1],['next',1]])$(b).onclick=()=>{
+  const keys=views[$('view').value];show(keys[(keys.indexOf(current)+d+keys.length)%keys.length]);
+};
+function load(){
+  const open=location.hash==='#try';const q=new URLSearchParams(location.hash.slice(1));
+  select(q.get('host'),q.get('cell'),q.get('view'),q.get('id')||'name-02-1-0-yn');
+  if(open){$('try').open=true;$('try').scrollIntoView()}
+}
+window.onhashchange=load;
+$('jump').onclick=e=>{e.preventDefault();$('try').open=true;$('try').scrollIntoView()};
+$('viewer').hidden=false;
+load();
+const fields=['before','after','question'];
+function values(){return Object.fromEntries(fields.map(k=>[k,$(k).value]))}
+function clearPrivate(){
+  $('file').value='';$('mine').hidden=true;$('mine').tBodies[0].replaceChildren();$('message').textContent='';
+}
+for(const k of fields)$(k).oninput=clearPrivate;
+$('reset').onclick=()=>{clearPrivate();for(const k of fields)$(k).value=data.example[k]};
+$('reset').click();
+$('save').onclick=()=>{
+  const obj=values();
+  if(fields.some(k=>!obj[k].trim())||/\s$/.test(obj.before)||/^\s/.test(obj.after)){
+    $('message').textContent='Fill in all three fields and remove whitespace at the join.';return;
+  }
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)+'\n'],{type:'application/json'}));
+  link.download='layout.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+$('file').onchange=async()=>{
+  const file=$('file').files[0];
+  if(!file)return;
+  $('mine').hidden=true;$('mine').tBodies[0].replaceChildren();$('message').textContent='';
+  try{
+    const x=JSON.parse(await file.text());
+    if(file!==$('file').files[0])return;
+    if(x.format!=='apostate-layout-check/1'||x.system!==data.system||fields.some(k=>x.input[k]!==$(k).value)||
+       JSON.stringify(x.order)!==JSON.stringify(Object.keys(parts.layout)))throw Error();
+    const tokens=x.tokens;
+    if(tokens.length!==3||!tokens.every(t=>Array.isArray(t)&&t.length&&t.every(Number.isSafeInteger)))throw Error();
+    const lengths=tokens.map(t=>t.length);
+    const changed=tokens[0].map((_,i)=>new Set(tokens.map(t=>t[i])).size);
+    const pos=changed.indexOf(3);
+    const single=new Set(lengths).size===1&&pos>=0&&changed.filter(n=>n>1).length===1;
+    let message=single?'One token changed at position '+(pos+1)+' ('+tokens.map(t=>t[pos]).join(', ')+').':'No single substitution. Lengths '+lengths.join(', ')+'.';
+    const replies=x.replies,arms=Object.keys(replies);
+    if(arms.length){
+      if(![1,3].includes(arms.length)||!phases.slice(0,arms.length).every(k=>
+          Array.isArray(replies[k])&&replies[k].length===3&&replies[k].every(r=>
+          typeof r.text==='string'&&typeof r.limited==='boolean'&&Array.isArray(r.ids)&&r.ids.length&&r.ids.every(Number.isSafeInteger))))throw Error();
+      if(replies.restored)message+=JSON.stringify(replies.original)===JSON.stringify(replies.restored)?' Removal restored every reply.':' Warning! Restored replies changed.';
+      for(const [i,title] of Object.values(parts.layout).entries())row('mine',[title,...phases.map(a=>replies[a]?display(replies[a][i]):'—')]);
+      $('mine').hidden=false;
+    }
+    $('message').textContent=message;
+  }catch{
+    if(file===$('file').files[0])$('message').textContent='Use the answers file for the current text.';
+  }
+};
+</script>
+</html>

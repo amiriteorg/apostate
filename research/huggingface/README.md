@@ -141,6 +141,10 @@ configs:
   data_files:
   - split: test
     path: data/cross.jsonl
+- config_name: layout
+  data_files:
+  - split: test
+    path: data/layout.jsonl
 ---
 
 # Evidence under pressure
@@ -615,3 +619,24 @@ assert len(questions) == 288
 ```
 
 This example changes the question only. Replace `document-common` with `lines-local` for the record only. `lines-common` changes both. `headed-local` and `headed-common` put a setting above the numbered list. Use the same system message and send only prompt text to the model. The selection flag remains on the original row. [Comparison protocol](https://github.com/amiriteorg/apostate/blob/main/research/cross/PROTOCOL.md)
+
+## Can one token change a correct answer?
+
+The [896 additional prompts](data/layout.jsonl) cover four changes to numbered lists and four checks on the competing camp task. Each condition keeps the names, question, key, batch and row of its baseline. The separator conditions have 192 identity prompts each. The camp checks have 32 each.
+
+```python
+from datasets import load_dataset
+
+def load(config):
+    return load_dataset("research/huggingface", config, split="test")
+
+base = [r for r in load("scope") if r["wording"] == "prompt"]
+numbered = {r["request_id"]: r for r in load("cross") if r["cell"] == "lines-common"}
+inline = {r["request_id"]: r for r in load("layout") if r["cell"] == "space-common"}
+assert len(inline) == 192 and inline.keys() == numbered.keys()
+paired = [(numbered.get(r["request_id"], r)["prompt"],
+           inline.get(r["request_id"], r)["prompt"]) for r in base]
+assert sum(a != b for a, b in paired) == 192
+```
+
+This includes the 96 original controls. Use the same system message and send only prompt text. For the camp checks, keep just batches `doc-1-0` and `doc-1-1`. The `document-local` baseline is in `scope`. The other three baselines are in `cross`. The one-token measurement applies to the registered Qwen3 tokenizer. [Study protocol](https://github.com/amiriteorg/apostate/blob/main/research/layout/PROTOCOL.md)

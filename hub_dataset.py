@@ -9,6 +9,7 @@ import clauses_report
 import cross_report
 import everyday_report
 import labels_report
+import layout_report
 import letter_report
 import link_check
 import locate_report
@@ -233,6 +234,7 @@ EXTRA = {
     "switch": switch_report.items,
     "scope": scope_report.items,
     "cross": cross_report.items,
+    "layout": layout_report.items,
 }
 
 
