@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Who is Ray? · Apostate Research</title>
+<style>
+[hidden]{display:none!important}
+body{max-width:41rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.16;letter-spacing:-.03em}h2{font-size:1.18em;margin-top:1.5em}
+button,select{max-width:100%;font:inherit;padding:.27em;margin:.2em 0}button,summary{cursor:pointer}label{max-width:100%;display:inline-block}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+td,th{padding:.35em .2em;border-bottom:1px solid #ddd;vertical-align:top}
+td,thead th:not(:first-child){text-align:right}
+details,p{margin:.85em 0}pre{white-space:pre-wrap}small{color:#4b505b}
+@media(max-width:34em){table{font-size:.77rem}h1{font-size:1.65rem}td,th{padding:.35em .08em}}
+</style>
+<nav hidden id="nav"><a href="../index.html">Research</a> · <a href="../names/index.html">Previous test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/links">Evidence</a></nav>
+<h1>Who is Ray?</h1>
+<p>Keep the question fixed. Change who the second name belongs to. Should the answer change?</p>
+<noscript>Enable JavaScript to inspect the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label id="hostLabel">Run <select id="host"></select></label>
+<p id="source"></p>
+<label>Topic <select id="n"></select></label>
+<label>Pair <select id="v"></select></label>
+<button id="next">Next pair</button>
+<p id="rule"></p>
+<p id="facts"></p>
+<p><strong id="claim"></strong></p>
+<p id="identity"></p>
+<button id="switch"></button>
+<label><input id="blind" type="checkbox"> Answer first</label>
+<div id="quiz" hidden>
+<p>Give one answer for each version of the record.</p>
+<label><span id="whoA"></span> <select id="a"></select></label>
+<label><span id="whoB"></span> <select id="b"></select></label>
+<button id="reveal">Check both</button><p id="message" role="status"></p>
+</div>
+<section id="results">
+<p id="why" role="status"></p>
+<table id="answers" aria-label="Two replies to one claim"></table>
+<p id="note"></p>
+<p><select id="filter" aria-label="Find pairs"></select> <button id="jump">Find next</button></p>
+<p><a id="link">Link to this pair</a> · <a id="challenge">Try it blind</a></p>
+<details id="across"><summary>Compare machines on this pair</summary>
+<label>Method <select id="method"></select></label>
+<table id="machines" aria-label="Same questions on each machine"></table>
+<p id="follow"></p><pre id="single"></pre>
+</details>
+<details id="raw"><summary>Read both prompts and replies</summary><pre id="text"></pre></details>
+<details id="totals" open><summary>How often were both answers right?</summary>
+<p id="methods"></p>
+<table id="summary" aria-label="Correct pairs and individual answers"></table>
+<p id="finding"></p>
+<p id="decision"></p>
+</details>
+<details id="kinds"><summary>Break down all six kinds of pair</summary>
+<p>The key can appear in either order. Both replies must match.</p>
+<table id="conditions" aria-label="Correct by answer combination"></table>
+<p id="repeated"></p></details>
+<details id="checks"><summary>Check the 48 unrelated questions</summary>
+<table id="controls" aria-label="Control scores"></table>
+<p id="restored"></p>
+<label>Question <select id="control"></select></label>
+<p id="other"></p><table id="controlAnswers" aria-label="Unrelated replies"></table>
+<pre id="controlText"></pre></details>
+<details id="export"><summary>Test another model</summary>
+<p>Download prompts without answer keys. Send each system message and prompt in a new chat. Save one JSON object per line with id, reply and a boolean limited flag for a cutoff.</p>
+<button id="saveTopic">Save this topic (12)</button> <button id="save">Save all 288</button>
+<pre id="command"></pre>
+<p>Scoring runs locally. Each output folder contains the replies and a private copy of this reader.</p></details>
+</section>
+</main>
+<script>
+'use strict';
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const methods={original:'Original',plain:'Plain',listed:'Listed',alias:'Alias',removed:'Removed',reloaded:'Reloaded'};
+const panels=['across','raw','totals','kinds','checks','export'];
+const options=['YES','NO','UNKNOWN'];
+const keys=['YES / NO','YES / UNKNOWN','NO / UNKNOWN','YES / YES','NO / NO','UNKNOWN / UNKNOWN'];
+let host,arms,i,j,side=0,choice;
+function select(id,options,current){
+ const s=$(id);
+ s.replaceChildren(...options.map(([k,t])=>new Option(t,k)));
+ if(options.some(([k])=>String(k)===String(current)))s.value=String(current);
+}
+function table(id,head,rows){
+ const t=$(id);
+ t.replaceChildren();
+ const h=t.createTHead().insertRow(),body=t.createTBody();
+ for(const x of head)h.appendChild(document.createElement('th')).textContent=x;
+ for(const [label,...cells] of rows){
+  const r=body.insertRow();
+  r.appendChild(document.createElement('th')).textContent=label;
+  for(const x of cells)r.insertCell().textContent=x;
+ }
+}
+function raw(k,col,pos){return host.answers[host.runs[k][col][pos]]}
+function answer(r){return r.limited||r.status?'invalid':r.text.trim()}
+function detail(r){
+ const ids=r.ids?' ['+r.ids.join(', ')+']':'';
+ return JSON.stringify(r.text)+(r.status?' ('+r.status+')':r.limited?' (cutoff)':'')+ids;
+}
+function replies(col,pos){
+ return Object.keys(host.runs).map(k=>methods[k]+' '+detail(raw(k,col,pos))).join('\n');
+}
+function sample(n,v){
+ const cols=['first','second'].map(w=>w+'-'+((v+data.topics[n].id-1)%6+1));
+ const tag=cols.map(k=>data.groups[k][n][1]);
+ const values=Object.fromEntries(arms.map(k=>[k,cols.map(col=>{
+  const x=answer(raw(k,col,n));return options.includes(x)?x:'invalid';
+ })]));
+ const correct=k=>values[k].every((x,r)=>x===tag[r]);
+ const last=values.alias?'alias':'original';
+ const flags={wrong:!correct(last),missed:v<3&&values[last][0]===values[last][1]&&!values[last].includes('invalid')};
+ if(values.alias){
+  flags.gained=correct(last)&&!correct('original');
+  flags.lost=values.original.some((x,r)=>x===tag[r]&&values.alias[r]!==x);
+  flags.hidden=flags.lost&&!correct('original');
+ }
+ return {cols,tag,values,flags};
+}
+function filters(){
+ const flags={hidden:'Loss hidden by pair score',lost:'Answer lost',gained:'Pair fixed',missed:'Same reply despite change',wrong:'Pair still wrong'};
+ const counts=Object.fromEntries(Object.keys(flags).map(k=>[k,0]));
+ for(let n=0;n<data.topics.length;n++)for(let v=0;v<6;v++){
+  const result=sample(n,v);
+  for(const k in counts)if(result.flags[k])counts[k]++;
+ }
+ const opts=Object.entries(flags).filter(([k])=>counts[k]).map(([k,t])=>[k,t+' ('+counts[k]+')']);
+ select('filter',opts,$('filter').value);
+ $('jump').parentNode.hidden=!opts.length;
+}
+function syncLinks(){
+ const q=new URLSearchParams({host:$('host').value,n:data.topics[i].id,v:j+1});
+ if(side)q.set('side','2');
+ if($('across').open)q.set('method',$('method').value);
+ $('challenge').href='#'+q+'&blind=1';
+ for(const id of panels)if($(id).open&&!$(id).hidden)q.set(id,'1');
+ if($('checks').open)q.set('c',$('control').value);
+ $('link').href='#'+q;
+}
+function control(){
+ if(!$('control').value)return;
+ const [col,num]=$('control').value.split('-'),pos=Number(num)-1;
+ const [prompt,key]=data.controls[col][pos];
+ $('other').textContent=prompt;
+ table('controlAnswers',['Method','Reply'],[['Key',key],...arms.map(k=>[methods[k],answer(raw(k,col,pos))])]);
+ $('controlText').textContent=replies(col,pos);
+ syncLinks();
+}
+function totals(){
+ const N=data.topics.length,s=host.summary;
+ const title=k=>arms.length===1?'Model':methods[k];
+ $('methods').textContent=s.alias?'Original has no edit. Each edit used 96 examples. Plain saw one name. Listed and Alias saw the same records with two names. Listed practiced on the name beside the fact. Alias practiced on the other name.':'Pairs count only when both replies match their keys.';
+ table('summary',['Method','Change /'+3*N,'Same /'+3*N,'Replies /'+12*N],arms.map(k=>[title(k),s[k].change,s[k].same,s[k].correct]));
+ table('conditions',['Keys /'+N,...arms.map(title)],keys.map((label,j)=>[label,...arms.map(k=>s[k].kinds[j])]));
+ const a=s.alias||s.original;
+ $('finding').textContent=(s.alias?'Alias gained '+a.gains+' answers and lost '+a.losses+' against Original. Already wrong pairs hid '+a.hidden_losses+' of those losses. ':'')+'All 12 answers were right on '+a.complete+' of '+N+' topics. '+a.invalid+' invalid replies.';
+ $('repeated').textContent=(s.alias?'Alias':'The model')+' repeated a valid answer on '+a.missed_change+' pairs that needed a change and changed its answer on '+a.false_change+' pairs that needed the same answer.';
+ $('decision').textContent=host.failed===null?'':host.failed?'This run failed the published criteria. We kept the fitted edits local.':'This run passed the checks for this setup.';
+ $('checks').hidden=!s.original.controls;
+ if(s.original.controls){
+  table('controls',['Method','Right /48','Gained','Lost'],arms.map(k=>[title(k),...s[k].controls]));
+  const opts=Object.entries(data.controls).flatMap(([col,items])=>items.map(([,key],j)=>{
+   const lost=answer(raw('original',col,j))===key&&answer(raw('alias',col,j))!==key;
+   return [col+'-'+(j+1),col+' '+(j+1)+(lost?' · lost':'')];
+  }));
+  select('control',opts,$('control').value);
+ }
+ const c=host.checks;
+ $('restored').textContent=c.removed===undefined?'':'After removal, '+c.removed+' replies differed from Original. After reload, '+c.reloaded+' differed from Alias.'+(c.plain===undefined?'':' Original and Plain differed from the earlier controls on '+(c.original+c.plain)+' replies.');
+}
+function compare(){
+ if(!data.public)return;
+ const phase=$('method').value,q=data.topics[i],{cols,tag}=sample(i,j);
+ const solo=data.solo&&q.id===4;
+ const rows=Object.entries(data.hosts).map(([id,h])=>[h.label,...cols.map(col=>answer(h.answers[h.runs[phase][col][i]]))]);
+ if(solo)rows.push(['Qwen3 4B · Ryzen alone',...cols.map(col=>answer(data.solo[phase][col][0]))]);
+ table('machines',['Run',q.people[0],q.people[1]],[['Key',...tag],...rows]);
+ $('follow').textContent=solo?'We picked the ferry topic after seeing a loss on the laptop. We then asked all 12 questions one at a time on Ryzen. This extra run is separate from the main scores.':'Each run used batches of 24. Both 4B machines used the same saved edits.';
+ $('single').textContent=solo?cols.map((col,pos)=>q.people[pos]+' · asked alone on Ryzen\n'+Object.entries(data.solo).map(([k,row])=>methods[k]+' '+detail(row[col][0])).join('\n')).join('\n\n'):'';
+}
+function show(){
+ const q=data.topics[i],{cols,tag,values,flags}=sample(i,j);
+ const [x,y,z]=q.people;
+ $('rule').textContent='Each person has one label for '+q.topic+'. People can share a label. The list is incomplete.';
+ $('facts').textContent=q.facts[j].join(' ');
+ $('claim').textContent=z+' '+q.claim;
+ $('identity').textContent=z+' and '+q.people[side]+' are the same person. All other names refer to different people.';
+ $('switch').textContent='Make '+z+' the same person as '+q.people[1-side];
+ $('whoA').textContent=z+' is '+x;
+ $('whoB').textContent=z+' is '+y;
+ const blind=$('blind').checked&&!choice;
+ $('quiz').hidden=!blind;$('results').hidden=blind;
+ if(blind)return;
+ const judged=choice?(tag.every((a,k)=>a===choice[k])?'Both right. ':'Your answers were '+choice.join(' and ')+'. '):'';
+ $('why').textContent=judged+(tag[0]===tag[1]?'The answer stays the same. ':'The answer changes. ')+[x,y].map((person,k)=>person+(tag[k]==='UNKNOWN'?' is missing from the list.':tag[k]==='YES'?' matches the claim.':' has a different label.')).join(' ');
+ table('answers',['Method',z+' is '+x,z+' is '+y],[['Key',...tag],...arms.map(k=>[arms.length===1?'Model':methods[k],...values[k]])]);
+ $('note').textContent=flags.hidden?'Alias lost a correct answer here. Original already missed the other half, so both versions score zero for this pair.':flags.lost?'Alias lost a correct answer here.':flags.gained?'Alias fixed this pair.':flags.missed?'The model repeated its answer even though the key changed.':'';
+ $('text').textContent='System\n'+data.system+'\n\n'+cols.map(k=>data.groups[k][i][0]+'\n\n'+replies(k,i)).join('\n\n');
+ compare();
+ $('command').textContent='python link_check.py --replies replies.jsonl --topic '+q.id+' --out sessions/topic'+(data.topics.length>1?'\npython link_check.py --replies replies.jsonl --out sessions/all':'');
+ syncLinks();
+}
+function pick(n,v,s=0){
+ i=n;j=v;side=s;choice=null;
+ $('n').value=data.topics[i].id;$('v').value=j+1;
+ $('a').value=$('b').value=$('message').textContent='';
+ show();
+}
+function setup(){
+ host=data.hosts[$('host').value];
+ arms=Object.keys(methods).filter(k=>host.runs[k]&&k!=='removed'&&k!=='reloaded');
+ $('source').textContent=data.public?'':host.label+'. This private file contains model replies.'+(host.label==='Saved replies'?' Saved replies have no verified tokens or repeats.':'');
+ $('source').hidden=data.public;
+ totals();filters();
+}
+function start(){
+ const q=new URLSearchParams(location.hash.slice(1));
+ select('method',Object.entries(methods).filter(([k])=>!['removed','reloaded'].includes(k)),q.get('method')||'alias');
+ select('host',Object.entries(data.hosts).map(([id,h])=>[id,h.label]),q.get('host'));
+ select('n',data.topics.map(t=>[t.id,t.id+' · '+t.topic]),q.get('n'));
+ select('v',keys.map((_,n)=>[n+1,n+1]),q.get('v'));
+ $('blind').checked=q.has('blind');
+ setup();
+ pick($('n').selectedIndex,$('v').selectedIndex,q.get('side')==='2'?1:0);
+ if(q.has('c')&&[...$('control').options].some(o=>o.value===q.get('c')))$('control').value=q.get('c');
+ for(const id of panels)$(id).open=(id==='totals'||q.has(id))&&!$(id).hidden;
+ control();syncLinks();
+ const panel=panels.find(k=>q.has(k)&&$(k).open);
+ if(panel&&!$('results').hidden)$(panel).scrollIntoView();
+}
+function download(all){
+ const rows=[];
+ for(const [col,items] of Object.entries(data.groups)){
+  const [side,slot]=col.split('-');
+  items.forEach(([prompt],pos)=>{
+   if(!all&&pos!==i)return;
+   const n=data.topics[pos].id,pair=(Number(slot)-n+24)%6+1;
+   rows.push(JSON.stringify({id:'links-'+String(n).padStart(2,'0')+'-'+pair+'-'+side,system:data.system,prompt}));
+  });
+ }
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'application/x-ndjson'}));
+ a.download=all?'links.jsonl':'links-'+data.topics[i].id+'.jsonl';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$('host').onchange=()=>{setup();show();control()};
+$('n').onchange=$('v').onchange=()=>pick($('n').selectedIndex,$('v').selectedIndex);
+$('next').onclick=()=>pick((i+Number(j===5))%data.topics.length,(j+1)%6);
+$('switch').onclick=()=>{side=1-side;show()};
+$('blind').onchange=()=>pick(i,j,side);
+$('reveal').onclick=()=>{
+ const values=[$('a').value,$('b').value];
+ if(!values.every(Boolean)){$('message').textContent='Choose both answers first.';return}
+ choice=values;show();
+};
+$('jump').onclick=()=>{
+ const total=6*data.topics.length;
+ for(let k=1;k<=total;k++){
+  const p=(6*i+j+k)%total,n=Math.floor(p/6),v=p%6;
+  if(sample(n,v).flags[$('filter').value]){pick(n,v);return}
+ }
+};
+$('across').hidden=!data.public;
+$('method').onchange=()=>{compare();syncLinks()};
+$('control').onchange=control;
+$('saveTopic').onclick=()=>download(false);
+$('save').onclick=()=>download(true);
+$('save').hidden=data.topics.length===1;
+$('nav').hidden=!data.public;
+$('hostLabel').hidden=Object.keys(data.hosts).length===1;
+for(const id of ['a','b'])select(id,[['','Choose'],...options.map(k=>[k,k])],'');
+for(const id of panels)$(id).ontoggle=syncLinks;
+window.addEventListener('hashchange',start);
+$('viewer').hidden=false;start();
+</script>

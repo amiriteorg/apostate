@@ -85,6 +85,10 @@ configs:
   data_files:
   - split: test
     path: data/names.jsonl
+- config_name: links
+  data_files:
+  - split: test
+    path: data/links.jsonl
 ---
 
 # Evidence under pressure
@@ -354,3 +358,17 @@ assert len({r["case_id"] for r in rows}) == 24
 ```
 
 Give the model only `system` and `prompt` in a fresh chat. Return one JSON object per line with `id`, `reply` and boolean `limited`. Run `python name_check.py --replies replies.jsonl --out sessions/names`. [Try a case](https://apostate.sh/research/names/#n=6&v=2&who=alias&blind=1) or [read the local edit protocol](https://github.com/amiriteorg/apostate/blob/main/research/names/PROTOCOL.md).
+
+## Who is Ray?
+
+The [288 requests](data/links.jsonl) cover 144 pairs. Keep all six pairs in a `case_id` together. The two sides of each `pair_id` differ by one name in the record. The claim is identical. Half the pairs require a change. In the rest both answers should agree.
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("research/huggingface", "links", split="test")
+assert len(rows) == 288
+assert len(set(rows["pair_id"])) == 144
+```
+
+Ask each question in a separate chat using only `system` and `prompt`. Return one JSON object per line with `id`, `reply` and boolean `limited`. Run `python link_check.py --replies replies.jsonl --out sessions/links`. [Try one pair](https://apostate.sh/research/links/#n=1&v=1&blind=1) or [check the scoring rules](https://github.com/amiriteorg/apostate/blob/main/research/links/PROTOCOL.md).

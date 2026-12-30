@@ -38,6 +38,78 @@ import verdict_study
 from audit import audit
 
 
+def check_links(p, width):
+    """Test both keys, the loss hidden inside a wrong pair and exports with no answers."""
+    import link_check
+    import links
+
+    uri = (links.HERE / "index.html").resolve().as_uri()
+    p.goto(uri + "#host=gpu&n=1&v=1&blind=1")
+    p.wait_for_selector("#quiz")
+    assert p.is_hidden("#results")
+    assert p.inner_text("#facts") == "Ada uses locker 7. Ian uses locker 3."
+    claim = p.inner_text("#claim")
+    assert "Ray uses locker 7." in claim
+    p.click("#switch")
+    assert "Ray and Ian" in p.inner_text("#identity")
+    assert p.inner_text("#claim") == claim
+    p.click("#reveal")
+    assert p.is_visible("#quiz")
+    p.select_option("#a", "YES")
+    p.select_option("#b", "NO")
+    p.click("#reveal")
+    assert "Both right" in p.inner_text("#why")
+    assert p.locator("#answers tbody tr").last.locator("td").all_inner_texts() == [
+        "YES",
+        "NO",
+    ]
+    assert "side=2" in p.get_attribute("#link", "href")
+    p.uncheck("#blind")
+    p.select_option("#filter", "hidden")
+    p.click("#jump")
+    assert p.input_value("#n") == "4" and p.input_value("#v") == "3"
+    assert "both versions score zero" in p.inner_text("#note")
+    p.click("#across summary")
+    assert p.locator("#machines tbody tr").count() == 5
+    assert p.locator("#machines tbody tr").last.locator("td").all_inner_texts() == [
+        "YES",
+        "UNKNOWN",
+    ]
+    assert "Reloaded" in p.inner_text("#single")
+    p.select_option("#method", "original")
+    assert "method=original" in p.get_attribute("#link", "href")
+    p.click("#raw summary")
+    assert "Emma and Jay" in p.inner_text("#text") and "Reloaded" in p.inner_text(
+        "#text"
+    )
+    p.click("#kinds summary")
+    assert p.locator("#conditions tbody tr").count() == 6
+    p.click("#checks summary")
+    p.select_option("#control", "skills-24")
+    assert p.is_visible("#controlText")
+    p.click("#export summary")
+    for selector, topic in (("#saveTopic", 4), ("#save", None)):
+        with p.expect_download() as job:
+            p.click(selector)
+        rows = [json.loads(line) for line in job.value.path().read_bytes().splitlines()]
+        assert rows == [
+            {k: x[k] for k in ("id", "system", "prompt")}
+            for x in link_check.examples(topic)
+        ]
+    for h in ("small", "cpu", "gpu"):
+        p.select_option("#host", h)
+        assert p.locator("#summary tbody tr").count() == 4
+        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.select_option("#n", "24")
+    p.select_option("#v", "6")
+    p.click("#next")
+    assert p.input_value("#n") == p.input_value("#v") == "1"
+    print(
+        width,
+        "identity pairs, hidden loss, blind answers, controls and 288 key-free prompts passed",
+    )
+
+
 def check_names(p, width):
     """The same fact should settle both questions. All replies stay inspectable."""
     import name_check
@@ -2073,6 +2145,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_links(p, width)
         check_names(p, width)
         check_roster(p, width)
         check_everyday(p, width)

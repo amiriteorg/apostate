@@ -126,29 +126,40 @@ def load(host, section):
     data = read(names.HERE / f"{host}-{section}.json")
     groups, hints = study.selection(section)
     expected = study.identity(host, section)
+    pins = read(names.HERE / "inputs.json")["small" if host == "small" else "4b"]
+    return validate(
+        data,
+        expected,
+        groups,
+        names.PHASES,
+        pins,
+        read(names.HERE / "pieces.json"),
+        hints,
+    )
+
+
+def validate(data, expected, groups, methods, pins, pieces, hints=()):
     if {
         k: v for k, v in data.items() if k not in ("inputs", "runs", "answers")
     } != expected:
-        raise ValueError(f"{host} {section} metadata changed.")
-    pins = read(names.HERE / "inputs.json")["small" if host == "small" else "4b"]
+        raise ValueError("The study metadata changed.")
     inputs = data["inputs"]
     keys = set(groups) | {"hint-" + k for k in hints}
     if set(inputs) != keys or any(fingerprint(inputs[k]) != pins[k] for k in keys):
         raise ValueError("Check input fingerprints.")
     phases = data["runs"]
-    if set(phases) != set(names.PHASES) | ({"hint"} if hints else set()):
+    if set(phases) != set(methods) | ({"hint"} if hints else set()):
         raise ValueError("Missing or unexpected generation phase.")
     for p, d in phases.items():
         if set(d) != (
             {"hint-" + k for k in hints} if p == "hint" else set(groups)
-        ) or any(len(ids) != names.BATCH for ids in d.values()):
+        ) or any(len(ids) != len(inputs[k]) for k, ids in d.items()):
             raise ValueError("Mismatched reply batches.")
     ids = [j for d in phases.values() for v in d.values() for j in v]
     if any(type(j) is not int for j in ids) or set(ids) != set(
         range(len(data["answers"]))
     ):
         raise ValueError("Check saved reply references.")
-    pieces = read(names.HERE / "pieces.json")
     if len(set(map(fingerprint, data["answers"]))) != len(data["answers"]):
         raise ValueError("Duplicate reply in the table.")
     for row in data["answers"]:

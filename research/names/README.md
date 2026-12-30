@@ -8,6 +8,8 @@ Does **Sam** sleep in a tent? The original Qwen3 4B answered UNKNOWN. Our edit f
 
 **We rejected this edit.** Both 4B machines saw the same failure on the same saved vector. The code, practice questions and replies are public. We kept the fitted vectors local.
 
+[Follow-up experiment](../links/README.md) · What changes if we train on the other name?
+
 ## What transferred?
 
 We tested 24 new topics, with a matching label, a conflicting label and no entry for the person. We asked each question under both names. Changing the name replaced one token. The table counts correct NO answers when the label conflicted with the claim.

@@ -491,6 +491,7 @@ def pages(publish):
     import either_report
     import everyday
     import labels
+    import link_reader
     import long_reply
     import missing
     import mixed_report
@@ -517,6 +518,7 @@ def pages(publish):
     from choices import HERE, reader
 
     publish(ROOT / "research/names/index.html", name_reader.published())
+    publish(ROOT / "research/links/index.html", link_reader.published())
     publish(ROOT / "research/roster/index.html", roster.published())
     publish(ROOT / "research/everyday/index.html", everyday.published())
     publish(ROOT / "research/clauses/index.html", clauses.published())
