@@ -12,3 +12,6 @@ candidate-adapter/
 accepted-adapter/
 rejected-adapter/
 *.safetensors
+
+!research/order/q4.safetensors
+!research/order/smol.safetensors
