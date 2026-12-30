@@ -18,6 +18,7 @@ import opinion_study
 import opposite
 import order_report
 import owner_check
+import pairs_report
 import parts_report
 import resolve_check
 import reversal_check
@@ -225,6 +226,7 @@ EXTRA = {
     "order": order_report.items,
     "letters": letter_report.items,
     "locate": locate_report.items,
+    "pairs": pairs_report.items,
 }
 
 

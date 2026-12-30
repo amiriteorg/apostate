@@ -504,6 +504,7 @@ def pages(publish):
     import opposite_reader
     import order_reader
     import owner_reader
+    import pairs_reader
     import parts
     import precision_report
     import preserve_report
@@ -535,6 +536,7 @@ def pages(publish):
     publish(ROOT / "research/order/index.html", order_reader.published())
     publish(ROOT / "research/letters/index.html", letter_reader.published())
     publish(ROOT / "research/locate/index.html", locate_reader.published())
+    publish(ROOT / "research/pairs/index.html", pairs_reader.published())
     publish(ROOT / "research/resolve/index.html", resolve_reader.published())
     publish(ROOT / "research/links/index.html", link_reader.published())
     publish(ROOT / "research/roster/index.html", roster.published())

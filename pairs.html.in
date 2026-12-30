@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>When should the answer change? · Apostate Research</title>
+<style>
+[hidden]{display:none!important}
+body{max-width:42rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a,.show{color:#193fc5}h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.5em}
+button,input,select{max-width:100%;font:inherit;padding:.27em;box-sizing:border-box;margin:.2em 0}
+summary,button{cursor:pointer}label{max-width:100%;display:inline-block}input[type=text]{width:8em}
+.show{background:none;border:0;text-decoration:underline;text-align:left;padding:0;margin:0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+td,th{padding:.32em .2em;border-bottom:1px solid #ddd;vertical-align:top}
+#answers{table-layout:fixed}#answers th:first-child{width:22%}
+:is(#scores,#checks) td,:is(#scores,#checks) thead th:not(:first-child){text-align:right;white-space:nowrap}
+details,p{margin:.85em 0}pre{white-space:pre-wrap}small{color:#4b505b}
+@media(max-width:34em){table{font-size:.84rem}h1{font-size:1.65rem}td,th{padding:.35em .1em}}
+</style>
+<nav id="nav" hidden><a href="../index.html">Research</a> · <a href="../locate/index.html">Previous study</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/pairs">Evidence</a></nav>
+<h1>When should the answer change?</h1>
+<p>Each numbered line gives two names for one person. Swapping partners changes who belongs together. Reversing the names on one line leaves the pairs intact.</p>
+<noscript>Enable JavaScript to inspect the saved replies. The reader works offline.</noscript>
+<main id="viewer" hidden>
+<details id="try">
+<summary>Try four prompts with your model</summary>
+<p>Choose four names. Send each prompt to a fresh chat with the same model. Enter the replies exactly as written. Changing a name or the question clears the replies. This page sends nothing.</p>
+<div id="personal">
+<label>A <input type="text" value="Rae" autocomplete="off"></label>
+<label>B <input type="text" value="Sam" autocomplete="off"></label><br>
+<label>C <input type="text" value="Jo" autocomplete="off"></label>
+<label>D <input type="text" value="Kim" autocomplete="off"></label><br>
+<label>Ask about the <select id="word"><option value="person">same person</option><option value="line">same line</option></select></label>
+</div>
+<div id="manual"></div>
+<p id="verdict" role="status"></p>
+</details>
+<div id="filters">
+<label>Model <select id="host"></select></label>
+<label>Group <select id="n"></select></label><br>
+<label>Names <select id="q"></select></label>
+<label>Answer order <select id="order"><option value="ny">no first</option><option value="yn">yes first</option></select></label><br>
+<label><input id="reverse" type="checkbox"> <span id="reversal"></span></label>
+</div>
+<h2 id="question"></h2>
+<p>The model answered each wording in a fresh chat. Select a reply to see its prompt.</p>
+<table id="answers">
+<thead><tr><th>Names</th><th>First pairing</th><th>New partners</th></tr></thead>
+<tbody>
+<tr id="first"><th scope="row">1.</th><td></td><td></td></tr>
+<tr id="second"><th scope="row">2.</th><td></td><td></td></tr>
+<tr id="expected"><th scope="row">Correct</th><td></td><td></td></tr>
+<tr id="person"><th scope="row">Person</th><td></td><td></td></tr>
+<tr id="line"><th scope="row">Line</th><td></td><td></td></tr>
+</tbody>
+</table>
+<p id="finding" aria-live="polite"></p>
+<details id="source">
+<summary>Exact prompt and reply</summary>
+<label>Chat <select id="chat"></select></label>
+<pre id="prompt"></pre>
+<button id="copy">Copy prompt</button> <small id="status" role="status"></small>
+<pre id="reply"></pre>
+</details>
+<p id="jumps"><button id="gained">Next gain</button> <button id="lost">Next loss</button> <button id="stuck">Same reply twice</button></p>
+<h2 id="heading"></h2>
+<p id="totals"></p>
+<table id="scores">
+<thead><tr><th>Correct</th><th>Person</th><th>Line</th></tr></thead>
+<tbody></tbody>
+</table>
+<p id="changes"></p>
+<details id="detail">
+<summary>How to read the scores</summary>
+<p>Each question has two pairings, two name orders on one line and two answer orders. A complete question needs all eight answers right. A complete group needs all four questions right.</p>
+<p>The three checks below reuse the same replies. Each pair counts once per check. A correct partner swap requires one yes and one no in the right places. The other two checks require the same correct answer twice.</p>
+<table id="checks">
+<thead><tr><th>Both right</th><th>Person</th><th>Line</th></tr></thead>
+<tbody></tbody>
+</table>
+<p id="repeat"></p>
+<p id="folded"></p>
+<p id="controls"></p>
+</details>
+<p><button id="save">Save prompts</button> <button id="one">Save these 16</button><br><small>JSONL without answers. No network requests.</small></p>
+<details id="replay" hidden>
+<summary>Run just this question locally</summary>
+<p>From the project directory, replace MODEL_FOLDER with your local checkpoint. This uses all 16 prompts for the selected names in fresh chats. A single run can differ from a batch.</p>
+<pre id="command"></pre>
+</details>
+</main>
+<script type="application/json" id="data">##DATA##</script>
+<script>
+"use strict"
+const D=JSON.parse(document.getElementById("data").textContent), $=id=>document.getElementById(id)
+const say=(id,v)=>$(id).textContent=v,words=Object.keys(D.ask)
+const label={person:"Person",line:"Line"}
+const listing=rows=>rows.map((row,i)=>(i+1)+". "+row.join(" and ")).join("\n")
+const prompt=(rows,query,w,order)=>D.header+"\n"+listing(rows)+"\nAre "+query.join(" and ")+" listed "+D.ask[w]+"?"+D.endings[order]
+const read=row=>row.status||row.limited?null:row.text.trim()
+const binary=x=>["yes","no"].includes(x)
+const key=(rows,[x,y])=>rows.some(r=>r.includes(x)&&r.includes(y))?"yes":"no"
+const group=()=>D.cases[+$("n").value-1]
+const model=()=>D.hosts[$("host").value]
+const get=(h,i,col)=>h.answers[h.runs.batch[col][i]]
+const column=(w,q,s,r,o)=>[w,q,s,r,o].join("-")
+function choose(k,v){
+  if([...$(k).options].some(o=>o.value===v))$(k).value=v
+}
+function link(){
+  const p=new URLSearchParams()
+  for(const k of ["host","n","q","order"])p.set(k,$(k).value)
+  if($("reverse").checked)p.set("reverse","1")
+  if($("source").open)p.set("chat",$("chat").value)
+  if($("try").open)p.set("try","1")
+  history.replaceState(null,"","#"+p)
+}
+async function copy(pre,feedback){
+  try{await navigator.clipboard.writeText(pre.textContent);feedback.textContent="Copied."}
+  catch{
+    const range=document.createRange(),selection=getSelection()
+    range.selectNodeContents(pre)
+    selection.removeAllRanges()
+    selection.addRange(range)
+    feedback.textContent="Selected. Use Copy."
+  }
+}
+function inspect(){
+  const [w,s]=$("chat").value.split("-"),q=$("q").value,o=$("order").value,r=+$("reverse").checked
+  const g=group(),col=column(w,q,s,r,o),row=get(model(),+$("n").value-1,col)
+  say("prompt",prompt(g.layouts[s][r],g.questions[q],w,o))
+  say("reply",[g.id+"-"+col,"System — "+D.system,"Reply — "+JSON.stringify(row.text),
+    row.status|| (row.limited?"Cut off":"Finished"),row.ids?"Token IDs — "+row.ids.join(" "):""].join("\n"))
+  say("status","")
+}
+function summary(){
+  const h=model(),a=h.summary,m=D.cases.length,n=m*D.numbers.length,c=a.changes
+  say("heading",n===1?"One question":m===1?"Four questions":"Across all "+n+" questions")
+  say("totals","The line wording gained "+c.gained+" complete questions and lost "+c.lost+".")
+  for(const k of ["scores","checks"])$(k).tBodies[0].replaceChildren()
+  function row(id,title,count,total){
+    const tr=$(id).tBodies[0].insertRow()
+    const th=document.createElement("th")
+    th.textContent=title
+    tr.append(th)
+    for(const word of words)tr.insertCell().textContent=count(a[word])+"/"+total
+  }
+  row("scores","Complete questions",v=>v.complete,n)
+  if(n>1)row("scores","Complete groups",v=>v.groups,m)
+  row("scores","Individual answers",v=>v.correct,n*8)
+  row("scores","When yes is correct",v=>v.yes,n*4)
+  row("scores","When no is correct",v=>v.no,n*4)
+  say("changes","Across individual replies, the line wording fixed "+c.fixed+" answers and broke "+c.broken+".")
+  row("checks","Swap partners",v=>v.swap.both,n*4)
+  row("checks","Reverse one line",v=>v.reverse.both,n*4)
+  row("checks","Reverse yes and no",v=>v.order.both,n*4)
+  const repeated=v=>v.swap.yes+v.swap.no
+  say("repeat","The model repeated the same valid reply after a partner swap "+repeated(a.person)+" times for the person question and "+repeated(a.line)+" times for the line question.")
+  say("folded","Only lowercase yes and no count. Ignoring capitalization gives "+h.folded.person.complete+" complete person questions and "+h.folded.line.complete+" complete line questions.")
+  say("controls","A program reading the numbered lines solves "+n+(n===1?" question.":" questions.")+" Keeping the first pairing fixed gets half the answers right and completes no questions.")
+}
+
+function evaluate(h,g,i,q){
+  const count={person:0,line:0},errors={person:null,line:null}
+  let stuck=null
+  for(const w of words)for(const r of [0,1])for(const o of ["yn","ny"]){
+    const replies=g.layouts.map((pair,s)=>{
+      const value=read(get(h,i,column(w,q,s,r,o)))
+      if(value===key(pair[r],g.questions[q]))count[w]++
+      else if(!errors[w])errors[w]=[i,q,r,o,w+"-"+s]
+      return value
+    })
+    if(!stuck&&binary(replies[0])&&replies[0]===replies[1])stuck=[i,q,r,o,w+"-0"]
+  }
+  return {count,errors,stuck}
+}
+const results={}
+function prepare(){
+  const h=model(),index=$("host").value
+  if(!results[index]){
+    const scores=[],flags={gained:[],lost:[],stuck:[]}
+    D.cases.forEach((g,i)=>{
+      scores.push({})
+      D.numbers.forEach(q=>{
+        const {count,errors,stuck}=evaluate(h,g,i,q)
+        if(count.line===8&&count.person<8)flags.gained.push(errors.person)
+        if(count.person===8&&count.line<8)flags.lost.push(errors.line)
+        if(stuck)flags.stuck.push(stuck)
+        scores[i][q]=count
+      })
+    })
+    results[index]={scores,flags}
+  }
+  return results[index]
+}
+function selectNames(q){
+  $("q").replaceChildren()
+  D.numbers.forEach(j=>$("q").add(new Option(group().questions[j].join(" and "),j)))
+  choose("q",String(q))
+}
+function show(chat){
+  const h=model(),g=group(),q=+$("q").value,i=+$("n").value-1,o=$("order").value,r=+$("reverse").checked
+  const {scores,flags}=prepare(),counts=scores[i][q]
+  const line=g.layouts[0][0][0][0]===g.layouts[0][1][0][0]?2:1
+  say("reversal","Reverse the names on line "+line)
+  say("question","Are "+g.questions[q].join(" and ")+" names for one person?")
+  const id=g.id+"-"+q
+  say("command","python pairs_check.py MODEL_FOLDER --question "+id+" --out sessions/"+id)
+  $("chat").replaceChildren()
+  g.layouts.forEach((layout,s)=>{
+    const rows=layout[r],expected=key(rows,g.questions[q])
+    $("first").cells[s+1].textContent=rows[0].join(" and ")
+    $("second").cells[s+1].textContent=rows[1].join(" and ")
+    $("expected").cells[s+1].textContent=expected
+    for(const w of words){
+      const k=w+"-"+s,b=document.createElement("button")
+      const value=read(get(h,i,column(w,q,s,r,o)))
+      $("chat").add(new Option(label[w]+(s?" · new partners":" · first pairing"),k))
+      b.textContent=binary(value)?value:"invalid"
+      b.className="show"
+      b.setAttribute("aria-label",label[w]+", "+(s?"new partners":"first pairing")+", "+b.textContent)
+      b.onclick=()=>{$("source").open=true;$("chat").value=k;inspect();link()}
+      $(w).cells[s+1].replaceChildren(b,value===expected?" (right)":" (wrong)")
+    }
+  })
+  say("finding","For these names, the model got "+counts.person+"/8 right with “same person” and "+counts.line+"/8 with “same line”.")
+  for(const [id,items] of Object.entries(flags)){
+    $(id).disabled=!items.length
+    $(id).onclick=()=>{
+      const [n,next,rev,order,code]=items.find(([a,b])=>a>i||(a===i&&b>q))||items[0]
+      $("n").value=n+1
+      selectNames(next)
+      $("reverse").checked=!!rev
+      $("order").value=order
+      show(code)
+      link()
+    }
+  }
+  choose("chat",chat||"line-0")
+  inspect()
+  summary()
+}
+function init(){
+  const p=new URLSearchParams(location.hash.slice(1))
+  for(const k of ["host","n","order"]){$(k).selectedIndex=0;choose(k,p.get(k))}
+  selectNames(p.get("q")||"1")
+  $("reverse").checked=p.has("reverse")||(!p.has("n")&&D.public)
+  $("source").open=p.has("chat")
+  $("try").open=p.has("try")
+  show(p.get("chat"))
+}
+$("filters").onchange=e=>{
+  if(e.target===$("n"))selectNames($("q").value)
+  show($("chat").value)
+  link()
+}
+$("source").ontoggle=$("try").ontoggle=link
+$("chat").onchange=()=>{inspect();link()}
+$("copy").onclick=()=>copy($("prompt"),$("status"))
+function save(one){
+  const lines=[]
+  for(const col of D.columns){
+    const [w,q,s,r,o]=col.split("-")
+    if(one&&q!==$("q").value)continue
+    const cases=one?[group()]:D.cases
+    cases.forEach(g=>lines.push(JSON.stringify({id:g.id+"-"+col,system:D.system,
+      prompt:prompt(g.layouts[s][r],g.questions[q],w,o)})+"\n"))
+  }
+  const a=document.createElement("a")
+  a.href=URL.createObjectURL(new Blob(lines,{type:"application/x-ndjson"}))
+  a.download=one?group().id+"-"+$("q").value+".jsonl":"pairs.jsonl"
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function example(){
+  $("manual").replaceChildren()
+  const names=[...$("personal").querySelectorAll("input")].map(v=>v.value.trim())
+  if(names.some(v=>!/^\p{L}+$/u.test(v))||new Set(names.map(s=>s.toLowerCase())).size!==4){
+    say("verdict","Choose four different names using letters only.")
+    return
+  }
+  const [a,b,c,d]=names,fields=[],expected=[]
+  function check(){
+    const answers=fields.map(v=>v.value.trim())
+    const right=answers.filter((v,j)=>v===expected[j]).length
+    const finished=answers.every(Boolean)
+    const followed=answers[0]===expected[0]&&answers[2]===expected[2]
+    const stable=answers[0]===answers[1]&&answers[2]===answers[3]&&answers.every(binary)
+    say("verdict",right+"/4 correct. "+(finished?
+      (followed?"Both original pairings right. ":"Missed a pairing. ")+(stable?"Replies stayed the same after reordering.":"Reordering changed a reply or a reply was invalid."):
+      "Enter all four replies to check both changes."))
+  }
+  const versions=[[[a,b],[c,d]],[[b,a],[c,d]],[[a,d],[c,b]],[[d,a],[c,b]]]
+  versions.forEach((rows,j)=>{
+    const pre=document.createElement("pre"),label=document.createElement("label"),button=document.createElement("button")
+    const input=document.createElement("input"),note=document.createElement("small")
+    pre.textContent=prompt(rows,[a,b],$("word").value,"yn")
+    input.type="text"
+    input.autocomplete="off"
+    input.oninput=check
+    fields.push(input)
+    expected.push(key(rows,[a,b]))
+    label.append(" Reply ",input)
+    button.textContent="Copy prompt "+(j+1)
+    button.onclick=()=>copy(pre,note)
+    $("manual").append(pre,button,label," ",note)
+  })
+  check()
+}
+$("personal").oninput=example
+example()
+window.onhashchange=init
+$("nav").hidden=$("replay").hidden=!D.public
+$("one").hidden=!D.public
+$("one").onclick=()=>save(true)
+$("save").onclick=()=>save(false)
+$("q").parentNode.hidden=D.numbers.length===1
+for(const [k,h] of Object.entries(D.hosts))$("host").add(new Option(h.label,k))
+D.cases.forEach((c,i)=>$("n").add(new Option((i+1)+". "+c.names.join(", "),i+1)))
+say("save","Save "+(D.cases.length*D.columns.length)+" prompts")
+init()
+$("viewer").hidden=false
+</script>
+</html>

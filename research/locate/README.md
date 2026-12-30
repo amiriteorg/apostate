@@ -84,3 +84,5 @@ python locate_report.py --run sessions/locate-smol/run.json
 ```
 
 For Qwen3 replace `smol` with `q4`. Add `--device cuda` to the study command for the laptop. For an interrupted study, run the same command with `--resume`.
+
+The [next study](../pairs/README.md) keeps the question fixed. It changes which names go together and tests a harmless reversal of the same size.

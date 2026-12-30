@@ -38,6 +38,74 @@ import verdict_study
 from audit import audit
 
 
+def check_pairs(p, width, uri=None):
+    """Match the displayed records to the registered short prompts and exports."""
+    import pairs
+    import pairs_check
+    import pairs_report
+
+    page = uri or (pairs.HERE / "index.html").resolve().as_uri()
+    p.goto(page)
+    p.wait_for_selector("#viewer")
+    assert p.inner_text("#first td:first-of-type") == "Diego and Felix"
+    assert p.inner_text("#line td:first-of-type") == "yes (wrong)"
+    assert p.locator("#scores tbody tr:first-child td").all_inner_texts() == [
+        "66/96",
+        "86/96",
+    ]
+    p.uncheck("#reverse")
+    assert p.inner_text("#line td:first-of-type") == "no (right)"
+    p.check("#reverse")
+    p.click("#line button:first-of-type")
+    assert p.inner_text("#prompt") == pairs.groups()["line-1-0-1-ny"][0][0]
+    assert "Token IDs" in p.inner_text("#reply")
+    assert "--question pairs-01-1" in p.text_content("#command")
+    with p.expect_download() as job:
+        p.click("#one")
+    assert job.value.path().read_bytes() == pairs_check.cli.export(
+        pairs_report.Sample(question="pairs-01-1").items()
+    )
+    p.click("#gained")
+    assert "7/8" in p.inner_text("#finding") and p.input_value("#q") == "3"
+    p.click("#lost")
+    assert p.input_value("#n") == "6" and "Miguel" in p.inner_text("#question")
+    saved = p.url
+    p.select_option("#host", "smol")
+    assert p.is_disabled("#gained") and p.is_disabled("#lost")
+    p.click("#stuck")
+    assert p.locator("#person button").all_inner_texts() == ["no", "no"]
+    p.click("#try > summary")
+    fields = p.locator("#personal input")
+    fields.first.fill("<script>")
+    assert not p.locator("#manual input").count()
+    fields.first.fill("Iris")
+    for j, value in enumerate(["yes", "yes", "no", "no"]):
+        p.locator("#manual input").nth(j).fill(value)
+    assert "4/4 correct" in p.inner_text("#verdict")
+    p.select_option("#word", "line")
+    assert p.locator("#manual input").first.input_value() == ""
+    group = pairs.groups([["Iris", "Sam", "Jo", "Kim"]])
+    assert p.locator("#manual pre").all_inner_texts() == [
+        v[0][0]
+        for k, v in group.items()
+        if k.startswith("line-0-") and k.endswith("yn")
+    ]
+    assert "Iris" not in p.url
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    with p.expect_download() as job:
+        p.click("#save")
+    assert job.value.path().read_bytes() == pairs_check.cli.export(pairs_report.items())
+    p.goto("about:blank")
+    p.goto(saved)
+    assert p.is_visible("#reply") and "Miguel" in p.inner_text("#question")
+    assert p.input_value("#host") == "gpu"
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    print(
+        width,
+        "partner swaps, harmless edits, private checks, 16 and 1536 exports passed",
+    )
+
+
 def check_locate(p, width, uri=None):
     """Trace fixes, losses, right answers with a wrong source and key-free exports."""
     import locate
@@ -2872,6 +2940,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_pairs(p, width)
         check_locate(p, width)
         check_letters(p, width)
         check_order(p, width)

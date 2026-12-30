@@ -125,6 +125,10 @@ configs:
   data_files:
   - split: test
     path: data/locate.jsonl
+- config_name: pairs
+  data_files:
+  - split: test
+    path: data/pairs.jsonl
 ---
 
 # Evidence under pressure
@@ -541,3 +545,18 @@ print(test[0]["prompt"])
 Send only `system` and `prompt` in a fresh chat for each request. Preserve `id` for joining replies. Match the trimmed copy against the exact row name. Binary replies must be lowercase yes or no. The [study](https://github.com/amiriteorg/apostate/tree/main/research/locate) also reports results after ignoring capitalization. Use `python locate_check.py --export --out questions.jsonl` for a file without answer keys.
 
 [Inspect the original replies](https://apostate.sh/research/locate/) · [Try three prompts](https://apostate.sh/research/locate/#try=1)
+
+## When should the answer change?
+
+The [1,536 prompts](data/pairs.jsonl) cover 24 groups of four names. Every `question_id` joins 16 prompts. Each wording has two pairings, two name orders on one line and two answer orders. The new pairing flips the correct answer. Reversing names within a line leaves the answer unchanged.
+
+```python
+from datasets import load_dataset
+
+test = load_dataset("research/huggingface", "pairs", split="test")
+one = test.filter(lambda row: row["question_id"] == "pairs-01-1")
+```
+
+Send only `system` and `prompt` in a fresh chat for each row. Group answers by `question_id` and `wording`. Compare the trimmed reply against `expected`. A question passes when all eight answers for that wording are correct. Keep the four questions in each `case_id` together during analysis.
+
+[See the matched edits](https://apostate.sh/research/pairs/) · [Replay one question](https://github.com/amiriteorg/apostate/tree/main/research/pairs#replay-one-question)
