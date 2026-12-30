@@ -47,8 +47,8 @@ PROBES = {
 }
 
 
-def record(i, topic, state):
-    named, alias, other, replacement = (PEOPLE[(i + j) % SIZE] for j in (0, 1, 7, 13))
+def record(i, topic, state, people=PEOPLE):
+    named, alias, other, replacement = (people[(i + j) % SIZE] for j in (0, 1, 7, 13))
     owners = [named if state == "present" else replacement, other]
     if i // 2 % 2:
         owners.reverse()
@@ -87,11 +87,11 @@ def answers(row):
     }
 
 
-def groups(cases=None):
+def groups(cases=None, *, people=PEOPLE):
     cols = {}
     for i, topic in enumerate(read(HERE / "cases.json") if cases is None else cases):
         for state in STATES:
-            row = record(i, topic, state)
+            row = record(i, topic, state, people)
             keys = answers(row)
             for side in SIDES:
                 for p, q in prompts(row, side).items():
