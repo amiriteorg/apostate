@@ -494,6 +494,7 @@ def pages(publish):
     import long_reply
     import missing
     import mixed_report
+    import name_reader
     import neutral
     import once
     import opinion
@@ -515,6 +516,7 @@ def pages(publish):
     import verdict
     from choices import HERE, reader
 
+    publish(ROOT / "research/names/index.html", name_reader.published())
     publish(ROOT / "research/roster/index.html", roster.published())
     publish(ROOT / "research/everyday/index.html", everyday.published())
     publish(ROOT / "research/clauses/index.html", clauses.published())

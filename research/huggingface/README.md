@@ -81,6 +81,10 @@ configs:
   data_files:
   - split: test
     path: data/roster-brief.jsonl
+- config_name: names
+  data_files:
+  - split: test
+    path: data/names.jsonl
 ---
 
 # Evidence under pressure
@@ -336,3 +340,17 @@ for name in ("roster", "roster-brief"):
 ```
 
 Ask each question in a new chat using only `system` and `prompt`. Return one JSON object per line with `id`, `reply` and boolean `limited`. Run `python roster.py --replies replies.jsonl --out sessions/roster`. Include `--brief` for the follow-up. [Inspect one decision](https://apostate.sh/research/roster/#n=1&v=6&mode=brief&host=gpu) or [read the study rules](https://github.com/amiriteorg/apostate/tree/main/research/roster/PROTOCOL.md).
+
+## Two names
+
+The [288 questions](data/names.jsonl) cover 24 new topics. Each has two names, three states of evidence and two wordings. Keep all versions of a `case_id` together. The `original` and `hint` views compare instructions on the same unedited model.
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("research/huggingface", "names", split="test")
+assert len(rows) == 288
+assert len({r["case_id"] for r in rows}) == 24
+```
+
+Give the model only `system` and `prompt` in a fresh chat. Return one JSON object per line with `id`, `reply` and boolean `limited`. Run `python name_check.py --replies replies.jsonl --out sessions/names`. [Try a case](https://apostate.sh/research/names/#n=6&v=2&who=alias&blind=1) or [read the local edit protocol](https://github.com/amiriteorg/apostate/blob/main/research/names/PROTOCOL.md).

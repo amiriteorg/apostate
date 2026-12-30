@@ -1,12 +1,23 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+import json
+import tempfile
 import unittest
 from collections import Counter
+from contextlib import redirect_stdout
 from importlib.util import find_spec
+from io import StringIO
+from pathlib import Path
 
+import hub_dataset
+import name_check
 import name_edit
+import name_reader
+import name_report
 import names
+import roster
 import roster_brief
 from rerank import fingerprint, read
+from research.names import verify
 
 
 class Examples(unittest.TestCase):
@@ -78,3 +89,140 @@ class OutputEdit(unittest.TestCase):
         self.assertTrue(torch.equal(model(x), original))
         self.assertTrue(torch.equal(before, model.weight))
         self.assertFalse(model._forward_hooks)
+
+
+class Comparison(unittest.TestCase):
+    def test_exact_identity(self):
+        for i in range(24):
+            for j, label in enumerate(names.LABELS):
+                case = name_reader.structured(i, j)
+                self.assertEqual(set(roster.exact(case).values()), {label})
+                x, y = case["aliases"][0]
+                case["aliases"] = [[y.swapcase(), x.swapcase()]]
+                self.assertEqual(set(roster.exact(case).values()), {label})
+                case["aliases"].append([x, "Other"])
+                with self.assertRaises(ValueError):
+                    roster.exact(case)
+        row = name_reader.structured(0, 0)
+        row["entries"].append(row["right"])
+        with self.assertRaises(ValueError):
+            roster.exact(row)
+        for aliases in (0, ["a"], [["n", "N"]], [["", "m"]]):
+            with self.assertRaises(ValueError):
+                roster.exact({**row, "aliases": aliases})
+
+    def test_bad_vector(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "edit.json"
+            info = {
+                "format": name_edit.FORMAT,
+                "model": "A",
+                "token": 1,
+                "fit": {},
+                "practice": fingerprint(names.practice()),
+                "vector": [1.0, 0.0],
+            }
+            p.write_text(json.dumps(info))
+            self.assertEqual(name_edit.load(p, "A", 1, 2), info)
+            for change in (
+                {"model": "B"},
+                {"token": True},
+                {"token": 2},
+                {"practice": "bad"},
+                {"vector": [0.0, 0.0]},
+                {"vector": [True, False]},
+                {"vector": [0.5]},
+                {"vector": [float("inf"), 1]},
+            ):
+                p.write_text(json.dumps({**info, **change}))
+                with self.assertRaises(ValueError):
+                    name_edit.load(p, "A", 1, 2)
+
+    def test_private_and_restore(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "my.json"
+            item = {"prompt": "</pre><script>1</script>", "expected": "5"}
+            for invalid in [[], [{}], [item, item], [{**item, "prompt": " "}]]:
+                p.write_text(json.dumps(invalid))
+                with self.assertRaises(ValueError):
+                    name_check.custom(p, 1)
+            p.write_text(json.dumps([item]))
+            groups = name_check.custom(p, 1)
+
+        def output(text):
+            return {"private-1": [{"text": text, "limited": False}]}
+
+        runs = {
+            "original": output("5"),
+            "edited": output("<img>"),
+            "removed": output("4"),
+            "reloaded": output("<img>"),
+        }
+        page, diffs = name_check.private_page(groups, runs)
+        self.assertNotIn("<script>", page)
+        self.assertNotIn("<img>", page)
+        self.assertIn("Lost 1", page)
+        self.assertEqual(diffs, {"removed": ["private-1-1"]})
+
+    def test_saved(self):
+        data = list(name_check.examples())
+        self.assertEqual(len(data), 288)
+        self.assertEqual(len({x["id"] for x in data}), 288)
+        self.assertEqual(len({x["case_id"] for x in data}), 24)
+        self.assertEqual(
+            hub_dataset.render("names"),
+            (hub_dataset.DESTINATION / "names.jsonl").read_bytes(),
+        )
+        items = [
+            {"id": x["id"], "reply": x["expected"], "limited": False} for x in data
+        ]
+        items[0]["limited"] = True
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "replies.jsonl"
+            out = Path(d) / "out"
+
+            def write(rows):
+                f.write_text("".join(json.dumps(x) + "\n" for x in reversed(rows)))
+
+            write(items)
+            with redirect_stdout(StringIO()):
+                self.assertEqual(
+                    name_check.main(["--replies", str(f), "--out", str(out)]), 0
+                )
+            s = read(out / "scores.json")["fresh"]
+            self.assertEqual(len(s["hint"]["complete"]), 24)
+            self.assertEqual(len(s["original"]["complete"]), 23)
+            self.assertEqual(s["original"]["invalid"], ["name-1-1"])
+            self.assertEqual(s["hint"]["gains"], ["name-1-1"])
+            for bad in (
+                items[:-1],
+                items + [items[0]],
+                [{**items[0], "limited": 1}, *items[1:]],
+            ):
+                write(bad)
+                with self.assertRaises(ValueError):
+                    name_check.main(["--replies", str(f), "--out", str(out)])
+
+    def test_report_and_rejection(self):
+        report = name_report.report()
+        with redirect_stdout(StringIO()):
+            verify.verify(report)
+        self.assertFalse(report["passed"])
+        self.assertEqual(len(report["shared"]["prior_repaired"]), 47)
+        for host in ("cpu", "gpu"):
+            rows = report["hosts"][host]
+            self.assertIn("no increase in complete topics", rows["failures"])
+            self.assertEqual(rows["prior"]["edited"]["final_lost"], [])
+            edited = rows["fresh"]["edited"]
+            self.assertEqual(len(edited["correct"]), 113)
+            self.assertTrue(all(k.startswith("name-") for k in edited["gains"]))
+        for key in ["answers", "inputs", "runs"]:
+            run = name_report.load("gpu", "new")
+            if key == "answers":
+                run["answers"][0]["text"] = "tampered"
+            if key == "inputs":
+                run["inputs"]["name-1"][0][0] += 1
+            if key == "runs":
+                del run["runs"]["removed"]
+            with self.assertRaises(AssertionError):
+                verify.verify_file(run, "gpu", "new", set())

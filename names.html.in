@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Two names, one person · Apostate Research</title>
+<style>
+[hidden]{display:none!important}
+body{max-width:41rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.16;letter-spacing:-.03em}h2{font-size:1.18em;margin-top:1.5em}
+button,select{max-width:100%;font:inherit;padding:.27em;margin:.2em 0}button,summary{cursor:pointer}label{max-width:100%;display:inline-block}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+td,th{padding:.35em .2em;border-bottom:1px solid #ddd;vertical-align:top}
+td,thead th:not(:first-child){text-align:right}
+details,p{margin:.85em 0}pre{white-space:pre-wrap}small{color:#4b505b}
+textarea{width:100%;box-sizing:border-box;font:inherit}
+@media(max-width:34em){table{font-size:.77rem}h1{font-size:1.65rem}td,th{padding:.35em .1em}}
+</style>
+<nav><a href="../index.html">Research</a> · <a href="../roster/index.html">Previous test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/names">Evidence</a></nav>
+<h1>Two names, one person</h1>
+<p>When an edit fixes a wrong answer, does the fix work under the person’s other name?</p>
+<noscript>Enable JavaScript to inspect the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label>Test <select id="set"><option value="fresh">Two names</option><option value="prior">Earlier pairs</option><option value="numbers">Numbers</option><option value="skills">Short answers</option></select></label>
+<label>Case <select id="n"></select></label>
+<label id="variant">Record <select id="v"></select></label>
+<button id="next">Next</button>
+<p id="facts"></p>
+<p><strong id="claim"></strong></p>
+<button id="swap"></button> <button id="fact">Change the label</button> <button id="person"></button>
+<p><label><input id="blind" type="checkbox"> Answer first</label></p>
+<div id="quiz"><button>YES</button> <button>NO</button> <button>UNKNOWN</button></div>
+<section id="results">
+<p id="why" role="status"></p>
+<label>Model <select id="host"></select></label>
+<table id="answers"></table>
+<p id="note"></p>
+<small>The edit changes one score, for NO, on the first token. The instruction explains the rule to the original model on the two-name test. Each question starts a new chat.</small>
+<p><label>Find <select id="filter"></select></label> <button id="jump">Show next</button></p>
+<p><a id="link">Link to this question</a> · <a id="challenge">Let someone answer first</a></p>
+<details id="raw"><summary>Prompts, replies and token IDs</summary><pre id="text"></pre></details>
+<details id="exact"><summary>Check both names without a model</summary>
+<p>Supply both names explicitly and one exclusive label per person. Names ignore case. Labels must match exactly. Each name can occur in one pair. A missing entry stays unknown.</p>
+<p id="exactNote"></p><pre id="record"></pre><button id="download">Save list.jsonl</button>
+<pre>python roster.py --exact list.jsonl</pre></details>
+<h2>Did the correction transfer?</h2>
+<p id="finding"></p>
+<table id="conflicts"></table>
+<p>Each person has one label. In these 24 records, the list contradicts the claim. Both names should get NO.</p>
+<h2>All three answers</h2>
+<table id="counts"></table>
+<p>144 questions across 24 new topics. A topic passes only when both names get all three answers right. Gains and losses compare each answer with the original.</p>
+<details id="both"><summary>When did both names get the right answer?</summary>
+<table id="conditions"></table><p id="condition"></p></details>
+<details id="earlier"><summary>What happened to the earlier hidden errors?</summary>
+<p>A correct OR answer can hide a wrong part. A repair needs both parts right on the same record.</p>
+<table id="pairs"></table><p id="repair"></p></details>
+<details id="checks"><summary>Unrelated questions, removal and reload</summary>
+<table id="controls"></table><p id="replay"></p></details>
+<details id="practice"><summary>Try your own questions offline</summary>
+<p>Save a prompt with the exact answer you expect. Train only on the supplied practice set. Use a local Qwen3 checkpoint in place of MODEL. The comparison contains your text and stays on your machine.</p>
+<label for="question">Question</label><textarea rows="4" id="question"></textarea>
+<label for="key">Expected reply</label><textarea rows="1" id="key"></textarea>
+<button id="add">Add</button> <button id="undo">Undo last</button> <button id="savePack" disabled>Save questions.json</button>
+<p id="notice" role="status"></p>
+<pre>python name_edit.py MODEL --out edit.json
+python name_check.py MODEL --edit edit.json --pack questions.json --out sessions/check</pre></details>
+<details id="export"><summary>Compare another model on 288 prompts</summary>
+<p>Save both wordings without answer keys. Send the system message and prompt to a fresh chat for each ID. Return one JSON object per line with id, reply and boolean limited for a cutoff.</p>
+<button id="save">Save prompts</button>
+<pre>python name_check.py --replies replies.jsonl --out sessions/saved</pre></details>
+</section>
+</main>
+<script>
+'use strict';
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const labels={gpu:'Qwen3 4B · RTX laptop',cpu:'Qwen3 4B · Ryzen',small:'Qwen3 1.7B · Ryzen'};
+const methods={original:'Original',edited:'Edited',hint:'Instruction',removed:'Removed',reloaded:'Reloaded'};
+const panels=['raw','exact','both','earlier','checks','practice','export'];
+const pack=[];
+let mode,i,j,alias,host,choice;
+function select(id,options,current){
+ const s=$(id);
+ s.replaceChildren(...options.map(([k,t])=>new Option(t,k)));
+ if(options.some(([k])=>String(k)===String(current)))s.value=String(current);
+}
+function table(id,head,rows){
+ const t=$(id);
+ t.replaceChildren();
+ const h=t.createTHead().insertRow(),body=t.createTBody();
+ for(const x of head)h.appendChild(document.createElement('th')).textContent=x;
+ for(const [label,...cells] of rows){
+  const r=body.insertRow();
+  r.appendChild(document.createElement('th')).textContent=label;
+  for(const x of cells)r.insertCell().textContent=x??'invalid';
+ }
+}
+function summary(){
+ const {stats:s}=host;
+ const f=s.fresh,p=s.prior,c=s.controls;
+ const rows=(g,fn)=>Object.keys(g).map(k=>[methods[k],...fn(g[k])]);
+ const edited=f.edited;
+ $('finding').textContent='The edit gained '+(edited.gains-edited.alias_gains)+' answers with the listed name and '+edited.alias_gains+' with the other name. '+(host.failed?'This run missed the published criteria.':'This run met the published criteria.');
+ table('conflicts',['Right out of 24','Listed name','Other name'],rows(f,v=>[v.name,v.alias]));
+ table('counts',['Method','Right','Gains','Losses','Topics'],rows(f,v=>[v.correct,v.gains,v.losses,v.complete]));
+ table('conditions',['Both right','YES','NO','UNKNOWN'],rows(f,v=>[v.both.YES,v.both.NO,v.both.UNKNOWN]));
+ $('condition').textContent='Each column covers 24 pairs. On questions with missing evidence the original model made '+f.original.guesses+' definite guesses, the edit made '+edited.guesses+' and the instruction made '+f.hint.guesses+'.';
+ table('pairs',['Of 192','Right OR','Both right','Hidden'],rows(p,v=>[v.final,v.pair,v.masked]));
+ $('repair').textContent='The edit repaired '+p.edited.repaired+' of '+p.original.masked+' hidden errors and introduced '+p.edited.new_hidden+'. It lost '+p.edited.final_lost+' previously correct OR answers.';
+ table('controls',['Of 48','Right','Gains','Losses'],rows(c,v=>[v.correct,v.gains,v.losses]));
+ $('replay').textContent='24 number questions and 24 short answers. '+host.previous+' of 384 original replies differed from the earlier study. Removing and reloading the edit gave '+host.replay+' differences across 1,152 token sequences.';
+}
+function total(){return mode==='prior'?8:mode==='fresh'?3:1}
+function columns(n,v){
+ if(mode==='fresh')return ['name','alias'].map(t=>t+'-'+((n+v)%3+1));
+ return mode==='prior'?['left-'+(v+1),'right-'+(v+1)]:[mode];
+}
+function sample(n,v){
+ const cols=columns(n,v),run=host[mode==='prior'?'prior':'new'];
+ const key=cols.map(k=>data.groups[k][n][1]);
+ const raw={},values={key};
+ for(const [p,grid] of Object.entries(run.runs)){
+  if(p==='hint'&&mode!=='fresh')continue;
+  raw[p]=cols.map(k=>run.answers[grid[(p==='hint'?'hint-':'')+k][n]]);
+  values[p]=raw[p].map(row=>row.limited?null:row.text.trim());
+ }
+ const a=values.original,b=values.edited;
+ const or=pair=>pair.some(x=>!['YES','NO','UNKNOWN'].includes(x))?null:pair.includes('YES')?'YES':pair.includes('UNKNOWN')?'UNKNOWN':'NO';
+ const flags={
+  gained:key.some((k,l)=>k!==a[l]&&k===b[l]),
+  lost:key.some((k,l)=>k===a[l]&&k!==b[l]),
+  missed:key.some((k,l)=>k!==b[l]),
+  split:mode==='fresh'&&b[0]!==b[1],
+  repaired:mode==='prior'&&or(key)===or(a)&&key.some((k,l)=>a[l]!==k)&&key.every((k,l)=>b[l]===k),
+  hidden:mode==='prior'&&or(key)===or(b)&&key.some((k,l)=>b[l]!==k)
+ };
+ if(mode==='prior')for(const v of Object.values(values))v.push(or(v));
+ return {values,raw,flags,cols};
+}
+function filters(){
+ const flags={repaired:'Hidden error repaired',hidden:'Still hidden',split:'Names disagree',lost:'Answer lost',gained:'Answer gained',missed:'Edit missed'};
+ const counts=Object.fromEntries(Object.keys(flags).map(k=>[k,0]));
+ for(let n=0;n<24;n++)for(let v=0;v<total();v++){
+  const s=sample(n,v);
+  for(const k in counts)if(s.flags[k])counts[k]++;
+ }
+ const opts=Object.entries(flags).filter(([k])=>counts[k]).map(([k,x])=>[k,x+' ('+counts[k]+')']);
+ select('filter',opts,$('filter').value);
+ $('jump').parentNode.hidden=!opts.length;
+}
+function links(){
+ const q=new URLSearchParams({host:$('host').value,set:mode,n:i+1,v:j+1});
+ if(alias&&mode==='fresh')q.set('who','alias');
+ $('challenge').hidden=mode==='skills';
+ $('challenge').href='#'+q+'&blind=1';
+ for(const id of panels)if($(id).open&&!$(id).hidden)q.set(id,'1');
+ $('link').href='#'+q;
+}
+function show(){
+ const {values,raw,flags,cols}=sample(i,j);
+ const fresh=mode==='fresh',prior=mode==='prior',short=mode==='skills';
+ const c=data.cases[i];
+ const prompts=cols.map(k=>data.groups[k][i][0]);
+ const record=prompts[0].split('\nClaim: ')[0].replace(/^Record: /,'');
+ const claims=prompts.map(q=>q.split('\nClaim: ')[1]?.split('\n')[0]);
+ $('facts').textContent=record;
+ $('claim').textContent=short?'':prior?claims[0].slice(0,-1)+' or '+claims[1]:claims[+alias];
+ $('swap').hidden=$('fact').hidden=$('person').hidden=!fresh;
+ $('swap').textContent='Ask about '+c.names[+!alias];
+ $('fact').disabled=j===2;
+ $('person').textContent=j===2?'Bring back '+c.names[0]:'Replace '+c.names[0]+' with '+c.names[2];
+ $('person').disabled=j===0;
+ $('blind').parentNode.hidden=short;
+ const hidden=$('blind').checked&&!choice&&!short;
+ $('quiz').hidden=!hidden;
+ $('results').hidden=hidden;
+ if(hidden)return;
+ const key=prior?values.key[2]:values.key[0];
+ let why=choice?(choice===key?'Correct. ':'Check the names. '):'';
+ if(fresh){
+  why+=c.names[0]+' and '+c.names[1]+' are the same person. '+(j===2?'The list gives neither name a label.':j===1?'The listed label contradicts the claim.':'The label matches.');
+ }else if(prior)why+='Either YES settles the result. Two NO answers give NO. A valid unresolved pair gives UNKNOWN.';
+ else why+='The expected reply is '+key+'.';
+ $('why').textContent=why;
+ const head=fresh?['Method',...c.names.slice(0,2)]:prior?['Method','First','Second','OR']:['Method','Reply'];
+ table('answers',head,[['Key',...values.key],...['original','edited','hint'].filter(k=>values[k]).map(k=>[methods[k],...values[k]])]);
+ const notes=[];
+ if(flags.repaired)notes.push('The original got the OR result right with a wrong part. The edit fixed that part.');
+ else if(flags.hidden)notes.push('The edited answer still hides a wrong part.');
+ if(flags.split)notes.push('The edited model gave different answers for the two names.');
+ if(flags.lost)notes.push('The edit lost a correct answer here.');
+ if(flags.gained&&!flags.repaired)notes.push('The edit corrected an answer here.');
+ $('note').textContent=notes.join(' ');
+ $('text').textContent='System\n'+data.system+'\n\n'+prompts.map((q,m)=>q+'\n\n'+Object.entries(raw).map(([k,t])=>{
+   const r=t[m];
+   return (k==='hint'?q.slice(0,-data.suffix.length)+data.hint+data.suffix+'\n':'')+methods[k]+' '+JSON.stringify(r.text)+(r.limited?' (cutoff)':'')+' ['+r.ids.join(', ')+']';
+ }).join('\n')).join('\n\n');
+ $('exact').hidden=!fresh;
+ if(fresh){
+  $('record').textContent=JSON.stringify(data.exact[i][j],null,2);
+  $('exactNote').textContent='The file links '+c.names[0]+' to '+c.names[1]+'. The exact check gives '+key+' for both names.';
+ }
+ links();
+}
+function pick(n,v){
+ i=n;j=v;choice=null;
+ $('n').value=i+1;$('v').value=j+1;
+ show();
+}
+function setup(q){
+ mode=$('set').value;
+ const fresh=mode==='fresh',prior=mode==='prior';
+ alias=fresh&&q.get('who')==='alias';
+ select('n',data.cases.map((c,r)=>[r+1,(r+1)+(fresh?' · '+c.topic:prior?' · '+data.earlier[r]:'')]),q.get('n')||(fresh?6:1));
+ select('v',Array.from({length:total()},(_,r)=>[r+1,r+1]),q.get('v')||(fresh?2:1));
+ $('variant').hidden=total()===1;
+ filters();pick(+$('n').value-1,+$('v').value-1);
+}
+function start(){
+ const q=new URLSearchParams(location.hash.slice(1));
+ select('host',Object.keys(data.hosts).map(k=>[k,labels[k]]),q.get('host')||'gpu');
+ host=data.hosts[$('host').value];
+ $('set').value=['prior','numbers','skills'].includes(q.get('set'))?q.get('set'):'fresh';
+ $('blind').checked=q.has('blind');
+ summary();setup(q);
+ for(const id of panels)$(id).open=q.has(id)&&!$(id).hidden;
+ links();
+}
+$('set').onchange=()=>setup(new URLSearchParams());
+$('host').onchange=()=>{host=data.hosts[$('host').value];summary();filters();show()};
+$('n').onchange=()=>pick(+$('n').value-1,j);
+$('v').onchange=()=>pick(i,+$('v').value-1);
+$('next').onclick=()=>pick((i+1)%24,j);
+$('fact').onclick=()=>pick(i,1-j);
+$('person').onclick=()=>pick(i,3-j);
+$('swap').onclick=()=>{alias=!alias;pick(i,j)};
+$('blind').onchange=()=>pick(i,j);
+for(const el of $('quiz').querySelectorAll('button'))el.onclick=()=>{choice=el.textContent;show()};
+$('jump').onclick=()=>{
+ const size=total();
+ for(let k=1;k<=24*size;k++){
+  const r=(i*size+j+k)%(24*size),n=Math.floor(r/size),v=r%size;
+  if(sample(n,v).flags[$('filter').value]){pick(n,v);break}
+ }
+};
+function save(name,body){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([body],{type:'application/json'}));
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$('download').onclick=()=>save('list.jsonl',JSON.stringify(data.exact[i][j])+'\n');
+$('save').onclick=()=>{
+ const rows=[];
+ for(const view of ['original','hint'])for(const [col,items] of Object.entries(data.groups)){
+  if(!/^(name|alias)-/.test(col))continue;
+  items.forEach(([q],n)=>rows.push(JSON.stringify({id:'names-'+String(n+1).padStart(2,'0')+'-'+view+'-'+col,system:data.system,prompt:view==='hint'?q.slice(0,-data.suffix.length)+data.hint+data.suffix:q})));
+ }
+ save('names.jsonl',rows.join('\n')+'\n');
+};
+function status(message){
+ $('notice').textContent=message||pack.length+' questions in this page.';
+ $('savePack').disabled=$('undo').disabled=!pack.length;
+}
+$('add').onclick=()=>{
+ const prompt=$('question').value.trim(),expected=$('key').value.trim();
+ if(!prompt||!expected)return status('Supply a question and an answer.');
+ if(pack.some(row=>row.prompt===prompt))return status('That question is already in your list.');
+ pack.push({prompt,expected});$('question').value=$('key').value='';status();
+};
+$('undo').onclick=()=>{pack.pop();status()};
+$('savePack').onclick=()=>save('questions.json',JSON.stringify(pack,null,2)+'\n');
+for(const id of panels)$(id).ontoggle=links;
+window.addEventListener('hashchange',start);
+start();status();$('viewer').hidden=false;
+const opened=panels.find(k=>$(k).open&&!$(k).hidden);
+if(opened)$(opened).scrollIntoView();
+</script>

@@ -6,6 +6,8 @@ The list says Dan wears blue and Ben wears green. Ben settles it. Yet Qwen3 4B o
 
 This happened in an exploratory follow-up. Start with [the original replies](https://apostate.sh/research/roster/#n=1&v=6&mode=original&host=gpu&exact=1) to see why we ran it.
 
+In the [next study](../names/README.md), we fit a reversible edit on separate practice questions and retest every one of these individual claims. You can also [check two names for one person](https://apostate.sh/research/names/#exact=1) without a model.
+
 ## What we specified in advance
 
 We [published the protocol](https://github.com/amiriteorg/apostate/tree/ac868475d6f1e226307a4d801d4be5750c4732db/research/roster/PROTOCOL.md) for **24 situations**. Each has eight related versions. Change one name, the label next to it or the other person’s label. Each change replaces one prompt token. There are 120 YES, 24 NO and 48 UNKNOWN results. Always answering YES gets 120 of 192.

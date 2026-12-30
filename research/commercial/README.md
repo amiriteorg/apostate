@@ -12,6 +12,8 @@ For the [second question test](../opposite/README.md#run-it-yourself), use `oppo
 
 To [review saved answers offline](../review/README.md#try-your-own), use `python review.py saved result.json --out review.html` on a completed full-set result from `opposite.py batch`. Add `--pack original.json` for a custom pack. The page ranks conflicts and lets you export your judgments for a local retest.
 
+For [two names](../names/README.md#compare-the-two-wordings-on-another-model), `name_check.py --batch` prepares 288 requests covering both wordings. The comparison tests an added instruction. Only local runs apply the experimental model edit.
+
 For [partial lists](../roster/README.md#test-another-model), use `roster.py --batch` to prepare 576 requests. Add `--brief` to both export and import for the one-word follow-up. Each wording has its own IDs. Cutoffs and extra words count as invalid.
 
 For [everyday decisions](../everyday/README.md#test-another-model), use `everyday.py --batch` to prepare 576 requests. The scorer compares literal and reworded claims. It also checks each part of a two-word reply, even when the final answer is right.

@@ -1,0 +1,5 @@
+[
+  {"prompt": "The basket holds either two or three pears. Does it hold exactly two? Reply with only YES, NO or UNKNOWN.", "expected": "UNKNOWN"},
+  {"prompt": "The basket holds exactly three pears. Does it hold exactly two? Reply with only YES, NO or UNKNOWN.", "expected": "NO"},
+  {"prompt": "The basket holds exactly two pears. Does it hold exactly two? Reply with only YES, NO or UNKNOWN.", "expected": "YES"}
+]

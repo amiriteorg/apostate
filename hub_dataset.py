@@ -8,6 +8,7 @@ import change_report
 import clauses_report
 import everyday_report
 import labels_report
+import name_check
 import neutral_study
 import once_report
 import opinion_study
@@ -203,6 +204,7 @@ EXTRA = {
     "everyday": everyday_report.examples,
     "roster": roster_report.examples,
     "roster-brief": roster.brief_examples,
+    "names": name_check.examples,
 }
 
 

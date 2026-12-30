@@ -38,6 +38,89 @@ import verdict_study
 from audit import audit
 
 
+def check_names(p, width):
+    """The same fact should settle both questions. All replies stay inspectable."""
+    import name_check
+    import name_reader
+    import names
+    import roster
+
+    uri = (names.HERE / "index.html").resolve().as_uri()
+    p.goto(uri + "#host=gpu&n=6&v=2&blind=1")
+    p.wait_for_selector("#quiz")
+    assert p.is_hidden("#results")
+    assert "Sam sleeps in a house" in p.inner_text("#facts")
+    assert p.inner_text("#claim") == "Sam sleeps in a tent."
+    p.click('#quiz button:text-is("NO")')
+    assert "Correct." in p.inner_text("#why")
+    assert p.locator("#answers tbody tr").nth(2).locator("td").all_inner_texts() == [
+        "NO",
+        "UNKNOWN",
+    ]
+    p.uncheck("#blind")
+    old = p.inner_text("#facts")
+    p.click("#swap")
+    assert (
+        p.inner_text("#facts") == old
+        and p.inner_text("#claim") == "Bob sleeps in a tent."
+    )
+    assert "who=alias" in p.get_attribute("#link", "href")
+    p.click("#person")
+    assert "neither name" in p.inner_text("#why")
+    p.click("#exact summary")
+    with p.expect_download() as save:
+        p.click("#download")
+    item = json.loads(save.value.path().read_bytes())
+    assert item == name_reader.structured(5, 2)
+    assert roster.exact(item)["answer"] == "UNKNOWN"
+    p.click("#person")
+    p.click("#fact")
+    assert p.input_value("#v") == "1" and "matches" in p.inner_text("#why")
+    p.click("#raw summary")
+    assert "Reloaded" in p.inner_text("#text") and names.HINT in p.inner_text("#text")
+    p.click("#both summary")
+    assert "Did the correction transfer?" in p.inner_text("#results")
+    assert p.locator("#conflicts tbody tr").nth(1).locator("td").all_inner_texts() == [
+        "19",
+        "0",
+    ]
+    p.click("#earlier summary")
+    assert "49 of 64" in p.inner_text("#repair")
+    p.click("#checks summary")
+    assert "0 differences" in p.inner_text("#replay")
+    p.click("#practice summary")
+    p.fill("#question", "Which? <one>")
+    p.fill("#key", "YES")
+    p.click("#add")
+    p.fill("#question", "Which? <one>")
+    p.fill("#key", "NO")
+    p.click("#add")
+    assert "already" in p.inner_text("#notice")
+    with p.expect_download() as save:
+        p.click("#savePack")
+    assert json.loads(save.value.path().read_bytes()) == [
+        {"prompt": "Which? <one>", "expected": "YES"}
+    ]
+    p.click("#undo")
+    assert p.is_disabled("#savePack") and "Which" not in p.url
+    p.click("#export summary")
+    with p.expect_download() as save:
+        p.click("#save")
+    assert [
+        json.loads(line) for line in save.value.path().read_bytes().splitlines()
+    ] == [{k: e[k] for k in ("id", "prompt", "system")} for e in name_check.examples()]
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.select_option("#set", "prior")
+    p.select_option("#filter", "repaired")
+    p.click("#jump")
+    assert "fixed that part" in p.inner_text("#note") and p.is_hidden("#exact")
+    p.select_option("#set", "skills")
+    assert p.is_hidden("#challenge") and p.is_hidden("#swap")
+    p.select_option("#set", "numbers")
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    print(width, "two names, hidden errors, controls and private questions passed")
+
+
 def check_roster(p, width):
     """Match two instruction sets to their recorded cases and answer-free downloads."""
     import roster
@@ -1990,6 +2073,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_names(p, width)
         check_roster(p, width)
         check_everyday(p, width)
         check_clauses(p, width)

@@ -113,12 +113,36 @@ def published():
 
 def exact(row):
     """For single-valued lists only. The supplied strings must be exact, exclusive labels."""
+    aliases = {}
+    if isinstance(row, dict) and "aliases" in row:
+        row = row.copy()
+        pairs = row.pop("aliases")
+        if not isinstance(pairs, list):
+            raise ValueError("Provide pairs of equivalent names.")
+        for pair in pairs:
+            if (
+                not isinstance(pair, list)
+                or len(pair) != 2
+                or not all(map(partial_or.line, pair))
+            ):
+                raise ValueError("Each alias pair needs two names.")
+            a, b = (n.casefold() for n in pair)
+            if a == b or a in aliases or b in aliases:
+                raise ValueError("Use each name in just one alias pair.")
+            aliases[a] = aliases[b] = a
     partial_or.roster(row)
-    listed = {name.casefold(): value for name, value in row["entries"]}
+
+    def identity(name):
+        key = name.casefold()
+        return aliases.get(key, key)
+
+    listed = {identity(name): value for name, value in row["entries"]}
+    if len(listed) != len(row["entries"]):
+        raise ValueError("List each person once across both names.")
     parts = {}
     for side in partial_or.SIDES:
         name, label = row[side]
-        actual = listed.get(name.casefold())
+        actual = listed.get(identity(name))
         parts[side] = (
             "UNKNOWN" if actual is None else "YES" if actual == label else "NO"
         )
