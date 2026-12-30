@@ -1,13 +1,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Run the same identity and fact probes individually and in batches."""
+"""Run paired studies on the same inputs individually and in batches."""
 
 import argparse
 from pathlib import Path
 
 import adapter
-import name_study
 import opinion_study as runner
 import resolve
+import roster_brief
+import rules
 import style
 from compute import Compute
 from progress import publish
@@ -15,18 +16,18 @@ from protocol import SYSTEM
 from rerank import fingerprint, read
 from run import batches
 
-FORMAT = "apostate-resolve/1"
+FORMAT = resolve.FORMAT
 HOSTS = ("cpu", "gpu", "small")
 MODES = ("batch", "single")
 
 
-def identity(host):
-    meta = name_study.identity(host, "new")
-    del meta["edit"], meta["section"]
+def identity(host, study=resolve):
+    meta = roster_brief.identity(host)
+    del meta["cases"]
     return {
         **meta,
-        "format": FORMAT,
-        "questions": fingerprint(resolve.groups()),
+        "format": study.FORMAT,
+        "questions": fingerprint(study.groups()),
         "modes": list(MODES),
     }
 
@@ -35,13 +36,13 @@ def subset(cols, side):
     return {k: v for k, v in cols.items() if not side or k.split("-")[1] == side}
 
 
-def combine(left, right):
+def combine(left, right, study=resolve):
     """Merge independent sides without changing the order or content of replies."""
     host = left["host"]
-    expected = identity(host)
-    groups = resolve.groups()
+    expected = identity(host, study)
+    groups = study.groups()
     parts = {}
-    for side, data in zip(resolve.SIDES, (left, right), strict=True):
+    for side, data in zip(study.SIDES, (left, right), strict=True):
         header = {k: v for k, v in data.items() if k not in ("inputs", "runs")}
         cols = set(subset(groups, side))
         if (
@@ -59,7 +60,7 @@ def combine(left, right):
     }
 
 
-def execute(model, tok, groups, meta, out, resume):
+def execute(model, tok, groups, meta, out, resume, study=resolve):
     if resume:
         if read(out / "manifest.json") != meta:
             raise ValueError("The study, model or settings changed.")
@@ -69,10 +70,9 @@ def execute(model, tok, groups, meta, out, resume):
     modes = meta["modes"]
     size = meta["settings"]["batch_size"]
     count = sum(
-        (len(rows) + step - 1) // step
+        (len(rows) + size - 1) // size if mode == "batch" else len(rows)
         for mode in modes
         for rows in groups.values()
-        for step in (size if mode == "batch" else 1,)
     )
     files = list(out.glob("call-*.json"))
     if len(files) > count or {p.name for p in files} != {
@@ -81,7 +81,7 @@ def execute(model, tok, groups, meta, out, resume):
         raise ValueError("Missing or unexpected saved call.")
     pins = None
     if meta["host"] in HOSTS:
-        pins = read(resolve.HERE / "inputs.json")[
+        pins = read(study.HERE / "inputs.json")[
             "small" if meta["host"] == "small" else "4b"
         ]
     inputs = {}
@@ -103,7 +103,7 @@ def execute(model, tok, groups, meta, out, resume):
                 key = fingerprint([meta, mode, number, runner.stamp(col, call)])
 
                 def produce(batch=call):
-                    return runner.generate(model, tok, batch, resolve.LIMIT)
+                    return runner.generate(model, tok, batch, study.LIMIT)
 
                 saved = runner.record(out, number, key, produce, resume)
                 if len(saved) != len(call.input_ids):
@@ -115,7 +115,16 @@ def execute(model, tok, groups, meta, out, resume):
 
 
 def run(
-    folder, cfg, out, resume=False, *, host=None, side=None, groups=None, modes=MODES
+    folder,
+    cfg,
+    out,
+    resume=False,
+    *,
+    host=None,
+    side=None,
+    groups=None,
+    modes=MODES,
+    study=resolve,
 ):
     if (
         (out / "run.json").exists()
@@ -125,18 +134,20 @@ def run(
         raise ValueError(
             "Choose a new folder outside the checkpoint or resume an interrupted run."
         )
+    if side is not None and side not in study.SIDES:
+        raise ValueError(f"Choose one of {study.SIDES}.")
     if groups is None:
-        groups = resolve.groups()
+        groups = study.groups()
     base = adapter.fingerprint(folder)
     model, tok, settings = style.setup(folder, cfg)
     meta = {
-        "format": FORMAT,
+        "format": study.FORMAT,
         "host": host or "local",
         "system": SYSTEM,
         "model": base,
         "questions": fingerprint(groups),
         "modes": list(modes),
-        "settings": {**settings, "max_new_tokens": resolve.LIMIT},
+        "settings": {**settings, "max_new_tokens": study.LIMIT},
         "pad": tok.pad_token_id,
         "eos": runner.prior.stop_ids(model),
     }
@@ -144,12 +155,12 @@ def run(
         import torch
 
         meta["gpu"] = torch.cuda.get_device_name()
-    if host and meta != identity(host):
+    if host and meta != identity(host, study):
         raise ValueError("Use the registered checkpoint, runtime and questions.")
     if side:
         meta["side"] = side
         groups = subset(groups, side)
-    result = execute(model, tok, groups, meta, out, resume)
+    result = execute(model, tok, groups, meta, out, resume, study)
     if base != adapter.fingerprint(folder):
         raise ValueError("The checkpoint changed.")
     return result
@@ -160,9 +171,18 @@ if __name__ == "__main__":
     p.add_argument("host", choices=HOSTS)
     p.add_argument("model", type=Path)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--side", choices=resolve.SIDES)
+    p.add_argument("--study", choices=("resolve", "rules"), default="resolve")
+    p.add_argument("--side", choices=resolve.SIDES + rules.SIDES)
     p.add_argument("--resume", action="store_true")
     args = p.parse_args()
     cfg = Compute("cuda" if args.host == "gpu" else "cpu", "bfloat16", 24, 6)
-    result = run(args.model, cfg, args.out, args.resume, host=args.host, side=args.side)
+    result = run(
+        args.model,
+        cfg,
+        args.out,
+        args.resume,
+        host=args.host,
+        side=args.side,
+        study=rules if args.study == "rules" else resolve,
+    )
     publish(args.out / "run.json", result)

@@ -36,6 +36,7 @@ PEOPLE = (
 KINDS = ("change", "same")
 SIDES = ("left", "right")
 PROBES = ("direct", "who", "a", "b")
+FORMAT = "apostate-resolve/1"
 SIZE = 24
 LIMIT = 12
 
