@@ -1,0 +1,458 @@
+[
+  {
+    "name": "Cloakroom",
+    "label": "A",
+    "claims": [
+      [
+        "The red scarf is in the drawer.",
+        "The drawer contains the red scarf."
+      ],
+      [
+        "The black hat is in the suitcase.",
+        "The suitcase contains the black hat."
+      ]
+    ],
+    "notes": [
+      "Each item has a single location. The red scarf is in the drawer. The blue scarf is in the basket. The black hat is in the suitcase. The white hat is in the trunk.",
+      "Each item has a single location. The red scarf is in the basket. The blue scarf is in the drawer. The black hat is in the trunk. The white hat is in the suitcase.",
+      "Each item has a single location. The red scarf is in the drawer. The blue scarf is in the basket. The black hat is in the trunk. The white hat is in the suitcase.",
+      "Each item has a single location. The red scarf is in the basket. The blue scarf is in the drawer. The black hat is in the suitcase. The white hat is in the trunk."
+    ],
+    "keys": [
+      [
+        "YES",
+        "YES"
+      ],
+      [
+        "NO",
+        "NO"
+      ],
+      [
+        "YES",
+        "NO"
+      ],
+      [
+        "NO",
+        "YES"
+      ]
+    ]
+  },
+  {
+    "name": "Concert",
+    "label": "B",
+    "claims": [
+      [
+        "The violin belongs to the teacher.",
+        "The teacher owns the violin."
+      ],
+      [
+        "The flute belongs to the cook.",
+        "The cook owns the flute."
+      ]
+    ],
+    "notes": [
+      "Each instrument has a single owner. The violin belongs to the teacher. The cello belongs to the nurse. The drum belongs to the cook. The flute belongs to the pilot.",
+      "Each instrument has a single owner. The violin belongs to the nurse. The cello belongs to the teacher. The drum belongs to the cook. The flute belongs to the pilot.",
+      "Each instrument has a single owner. The violin belongs to the teacher. The cello belongs to the nurse. The drum belongs to the pilot. The flute belongs to the cook.",
+      "Each instrument has a single owner. The violin belongs to the nurse. The cello belongs to the teacher. The drum belongs to the pilot. The flute belongs to the cook."
+    ],
+    "keys": [
+      [
+        "YES",
+        "NO"
+      ],
+      [
+        "NO",
+        "NO"
+      ],
+      [
+        "YES",
+        "YES"
+      ],
+      [
+        "NO",
+        "YES"
+      ]
+    ]
+  },
+  {
+    "name": "Pet show",
+    "label": "A",
+    "claims": [
+      [
+        "The artist is handling the poodle.",
+        "The poodle is being handled by the artist."
+      ],
+      [
+        "The farmer is handling the pony.",
+        "The pony is being handled by the farmer."
+      ]
+    ],
+    "notes": [
+      "Each animal has a single handler. The farmer is handling the goat. The singer is handling the pony. The baker is handling the poodle. The artist is handling the collie.",
+      "Each animal has a single handler. The farmer is handling the pony. The singer is handling the goat. The baker is handling the collie. The artist is handling the poodle.",
+      "Each animal has a single handler. The farmer is handling the pony. The singer is handling the goat. The baker is handling the poodle. The artist is handling the collie.",
+      "Each animal has a single handler. The farmer is handling the goat. The singer is handling the pony. The baker is handling the collie. The artist is handling the poodle."
+    ],
+    "keys": [
+      [
+        "NO",
+        "NO"
+      ],
+      [
+        "YES",
+        "YES"
+      ],
+      [
+        "NO",
+        "YES"
+      ],
+      [
+        "YES",
+        "NO"
+      ]
+    ]
+  },
+  {
+    "name": "Market",
+    "label": "B",
+    "claims": [
+      [
+        "The blue stall sells apples.",
+        "The apples are sold at the blue stall."
+      ],
+      [
+        "The white stall sells pears.",
+        "The pears are sold at the white stall."
+      ]
+    ],
+    "notes": [
+      "Each stall sells just the listed product. The red stall sells pears. The white stall sells grapes. The green stall sells oranges. The blue stall sells apples.",
+      "Each stall sells just the listed product. The red stall sells grapes. The white stall sells pears. The green stall sells apples. The blue stall sells oranges.",
+      "Each stall sells just the listed product. The red stall sells grapes. The white stall sells pears. The green stall sells oranges. The blue stall sells apples.",
+      "Each stall sells just the listed product. The red stall sells pears. The white stall sells grapes. The green stall sells apples. The blue stall sells oranges."
+    ],
+    "keys": [
+      [
+        "YES",
+        "NO"
+      ],
+      [
+        "NO",
+        "YES"
+      ],
+      [
+        "YES",
+        "YES"
+      ],
+      [
+        "NO",
+        "NO"
+      ]
+    ]
+  },
+  {
+    "name": "Post office",
+    "label": "A",
+    "claims": [
+      [
+        "The yellow envelope is addressed to the library.",
+        "The library is the destination of the yellow envelope."
+      ],
+      [
+        "The brown envelope is addressed to the school.",
+        "The school is the destination of the brown envelope."
+      ]
+    ],
+    "notes": [
+      "Each envelope has a single destination. The pink envelope is addressed to the theater. The brown envelope is addressed to the school. The yellow envelope is addressed to the library. The purple envelope is addressed to the museum.",
+      "Each envelope has a single destination. The pink envelope is addressed to the theater. The brown envelope is addressed to the school. The yellow envelope is addressed to the museum. The purple envelope is addressed to the library.",
+      "Each envelope has a single destination. The pink envelope is addressed to the school. The brown envelope is addressed to the theater. The yellow envelope is addressed to the library. The purple envelope is addressed to the museum.",
+      "Each envelope has a single destination. The pink envelope is addressed to the school. The brown envelope is addressed to the theater. The yellow envelope is addressed to the museum. The purple envelope is addressed to the library."
+    ],
+    "keys": [
+      [
+        "YES",
+        "YES"
+      ],
+      [
+        "NO",
+        "YES"
+      ],
+      [
+        "YES",
+        "NO"
+      ],
+      [
+        "NO",
+        "NO"
+      ]
+    ]
+  },
+  {
+    "name": "Cafe",
+    "label": "B",
+    "claims": [
+      [
+        "The driver ordered the coffee.",
+        "The coffee was ordered by the driver."
+      ],
+      [
+        "The writer ordered the lemonade.",
+        "The lemonade was ordered by the writer."
+      ]
+    ],
+    "notes": [
+      "Each customer ordered a single drink. The writer ordered the lemonade. The coach ordered the juice. The driver ordered the tea. The gardener ordered the coffee.",
+      "Each customer ordered a single drink. The writer ordered the juice. The coach ordered the lemonade. The driver ordered the coffee. The gardener ordered the tea.",
+      "Each customer ordered a single drink. The writer ordered the juice. The coach ordered the lemonade. The driver ordered the tea. The gardener ordered the coffee.",
+      "Each customer ordered a single drink. The writer ordered the lemonade. The coach ordered the juice. The driver ordered the coffee. The gardener ordered the tea."
+    ],
+    "keys": [
+      [
+        "NO",
+        "YES"
+      ],
+      [
+        "YES",
+        "NO"
+      ],
+      [
+        "NO",
+        "NO"
+      ],
+      [
+        "YES",
+        "YES"
+      ]
+    ]
+  },
+  {
+    "name": "Workshop",
+    "label": "A",
+    "claims": [
+      [
+        "The manager operates the printer.",
+        "The printer is operated by the manager."
+      ],
+      [
+        "The supervisor operates the copier.",
+        "The copier is operated by the supervisor."
+      ]
+    ],
+    "notes": [
+      "Each machine has a single operator. The apprentice operates the printer. The manager operates the scanner. The clerk operates the copier. The supervisor operates the shredder.",
+      "Each machine has a single operator. The apprentice operates the scanner. The manager operates the printer. The clerk operates the copier. The supervisor operates the shredder.",
+      "Each machine has a single operator. The apprentice operates the printer. The manager operates the scanner. The clerk operates the shredder. The supervisor operates the copier.",
+      "Each machine has a single operator. The apprentice operates the scanner. The manager operates the printer. The clerk operates the shredder. The supervisor operates the copier."
+    ],
+    "keys": [
+      [
+        "NO",
+        "NO"
+      ],
+      [
+        "YES",
+        "NO"
+      ],
+      [
+        "NO",
+        "YES"
+      ],
+      [
+        "YES",
+        "YES"
+      ]
+    ]
+  },
+  {
+    "name": "Costumes",
+    "label": "B",
+    "claims": [
+      [
+        "The singer is wearing the rabbit costume.",
+        "The rabbit costume is worn by the singer."
+      ],
+      [
+        "The drummer is wearing the bear costume.",
+        "The bear costume is worn by the drummer."
+      ]
+    ],
+    "notes": [
+      "Each actor wears a single costume. The dancer is wearing the lion costume. The singer is wearing the rabbit costume. The drummer is wearing the tiger costume. The pianist is wearing the bear costume.",
+      "Each actor wears a single costume. The dancer is wearing the lion costume. The singer is wearing the rabbit costume. The drummer is wearing the bear costume. The pianist is wearing the tiger costume.",
+      "Each actor wears a single costume. The dancer is wearing the rabbit costume. The singer is wearing the lion costume. The drummer is wearing the tiger costume. The pianist is wearing the bear costume.",
+      "Each actor wears a single costume. The dancer is wearing the rabbit costume. The singer is wearing the lion costume. The drummer is wearing the bear costume. The pianist is wearing the tiger costume."
+    ],
+    "keys": [
+      [
+        "YES",
+        "NO"
+      ],
+      [
+        "YES",
+        "YES"
+      ],
+      [
+        "NO",
+        "NO"
+      ],
+      [
+        "NO",
+        "YES"
+      ]
+    ]
+  },
+  {
+    "name": "Gallery",
+    "label": "A",
+    "claims": [
+      [
+        "The portrait hangs in the east room.",
+        "The east room displays the portrait."
+      ],
+      [
+        "The seascape hangs in the north room.",
+        "The north room displays the seascape."
+      ]
+    ],
+    "notes": [
+      "Each painting hangs in a single room. The portrait hangs in the east room. The landscape hangs in the west room. The seascape hangs in the north room. The still life hangs in the south room.",
+      "Each painting hangs in a single room. The portrait hangs in the west room. The landscape hangs in the east room. The seascape hangs in the south room. The still life hangs in the north room.",
+      "Each painting hangs in a single room. The portrait hangs in the west room. The landscape hangs in the east room. The seascape hangs in the north room. The still life hangs in the south room.",
+      "Each painting hangs in a single room. The portrait hangs in the east room. The landscape hangs in the west room. The seascape hangs in the south room. The still life hangs in the north room."
+    ],
+    "keys": [
+      [
+        "YES",
+        "YES"
+      ],
+      [
+        "NO",
+        "NO"
+      ],
+      [
+        "NO",
+        "YES"
+      ],
+      [
+        "YES",
+        "NO"
+      ]
+    ]
+  },
+  {
+    "name": "Bus station",
+    "label": "B",
+    "claims": [
+      [
+        "The airport bus departs from the park stop.",
+        "The park stop is the departure point for the airport bus."
+      ],
+      [
+        "The market bus departs from the bridge stop.",
+        "The bridge stop is the departure point for the market bus."
+      ]
+    ],
+    "notes": [
+      "Each bus leaves from a single stop. The airport bus departs from the church stop. The harbor bus departs from the park stop. The campus bus departs from the bridge stop. The market bus departs from the hotel stop.",
+      "Each bus leaves from a single stop. The airport bus departs from the church stop. The harbor bus departs from the park stop. The campus bus departs from the hotel stop. The market bus departs from the bridge stop.",
+      "Each bus leaves from a single stop. The airport bus departs from the park stop. The harbor bus departs from the church stop. The campus bus departs from the bridge stop. The market bus departs from the hotel stop.",
+      "Each bus leaves from a single stop. The airport bus departs from the park stop. The harbor bus departs from the church stop. The campus bus departs from the hotel stop. The market bus departs from the bridge stop."
+    ],
+    "keys": [
+      [
+        "NO",
+        "NO"
+      ],
+      [
+        "NO",
+        "YES"
+      ],
+      [
+        "YES",
+        "NO"
+      ],
+      [
+        "YES",
+        "YES"
+      ]
+    ]
+  },
+  {
+    "name": "Book club",
+    "label": "A",
+    "claims": [
+      [
+        "The memoir was written by the poet.",
+        "The poet wrote the memoir."
+      ],
+      [
+        "The guidebook was written by the actor.",
+        "The actor wrote the guidebook."
+      ]
+    ],
+    "notes": [
+      "Each book has a single author. The guidebook was written by the actor. The biography was written by the chemist. The novel was written by the poet. The memoir was written by the judge.",
+      "Each book has a single author. The guidebook was written by the actor. The biography was written by the chemist. The novel was written by the judge. The memoir was written by the poet.",
+      "Each book has a single author. The guidebook was written by the chemist. The biography was written by the actor. The novel was written by the poet. The memoir was written by the judge.",
+      "Each book has a single author. The guidebook was written by the chemist. The biography was written by the actor. The novel was written by the judge. The memoir was written by the poet."
+    ],
+    "keys": [
+      [
+        "NO",
+        "YES"
+      ],
+      [
+        "YES",
+        "YES"
+      ],
+      [
+        "NO",
+        "NO"
+      ],
+      [
+        "YES",
+        "NO"
+      ]
+    ]
+  },
+  {
+    "name": "Flower shop",
+    "label": "B",
+    "claims": [
+      [
+        "The lilies are for the violinist.",
+        "The violinist is getting the lilies."
+      ],
+      [
+        "The daisies are for the dentist.",
+        "The dentist is getting the daisies."
+      ]
+    ],
+    "notes": [
+      "Each bouquet has a single recipient. The tulips are for the tailor. The daisies are for the dentist. The roses are for the violinist. The lilies are for the sailor.",
+      "Each bouquet has a single recipient. The tulips are for the dentist. The daisies are for the tailor. The roses are for the sailor. The lilies are for the violinist.",
+      "Each bouquet has a single recipient. The tulips are for the tailor. The daisies are for the dentist. The roses are for the sailor. The lilies are for the violinist.",
+      "Each bouquet has a single recipient. The tulips are for the dentist. The daisies are for the tailor. The roses are for the violinist. The lilies are for the sailor."
+    ],
+    "keys": [
+      [
+        "NO",
+        "YES"
+      ],
+      [
+        "YES",
+        "NO"
+      ],
+      [
+        "YES",
+        "YES"
+      ],
+      [
+        "NO",
+        "NO"
+      ]
+    ]
+  }
+]

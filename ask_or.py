@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Test two independent conditions on one record, then apply inclusive OR locally."""
+"""Ask for both judgments in one or two calls, then apply inclusive OR locally."""
 
 import argparse
 from pathlib import Path
@@ -22,7 +22,7 @@ def records():
             }
 
 
-def prompts(row):
+def validate(row):
     fields = {"record", "left", "right"}
     if (
         not isinstance(row, dict)
@@ -39,6 +39,10 @@ def prompts(row):
         raise ValueError(
             "Use single-line strings record, left and right, and optionally label A or B."
         )
+
+
+def prompts(row):
+    validate(row)
     k = row.get("label", "A")
     return {
         side: f"{k}: {row['record']}\nClaim: {row[side]}\nUse only record {k}. Is the claim true for that record? Reply with exactly YES or NO."
@@ -46,16 +50,42 @@ def prompts(row):
     }
 
 
-def ask(rows, predict):
+def joint_prompt(row):
+    validate(row)
+    label = row.get("label", "A")
+    return (
+        f"{label}: {row['record']}\nFirst claim: {row['left']}\nSecond claim: {row['right']}\n"
+        f"Use only record {label}. Judge each claim independently. Reply with exactly two words in order, YES or NO for each, separated by a space."
+    )
+
+
+def pair(reply):
+    parts = reply["text"].split()
+    if (
+        reply.get("status")
+        or reply["limited"]
+        or len(parts) != 2
+        or not set(parts) <= {"YES", "NO"}
+    ):
+        return None, None
+    return tuple(parts)
+
+
+def ask(rows, predict, *, one_call=False):
     calls = []
     results = []
     for row in rows:
-        left, right = [
-            call(side, prompt, predict) for side, prompt in prompts(row).items()
-        ]
-        a, b = word(left["reply"]), word(right["reply"])
+        if one_call:
+            both = call("both", joint_prompt(row), predict)
+            calls.append(both)
+            a, b = pair(both["reply"])
+        else:
+            left, right = [
+                call(side, prompt, predict) for side, prompt in prompts(row).items()
+            ]
+            a, b = word(left["reply"]), word(right["reply"])
+            calls.extend((left, right))
         results.append({"left": a, "right": b, "answer": combine(a, b)})
-        calls.extend((left, right))
     return {"calls": calls, "results": results}
 
 
@@ -69,9 +99,22 @@ def main(argv=None):
     source.add_argument(
         "--test", action="store_true", help="Run both parts of all 96 published facts"
     )
+    p.add_argument(
+        "--one-call",
+        action="store_true",
+        help="Ask for two YES or NO judgments in a single reply. Default uses two fresh chats.",
+    )
     a = ask_split.arguments(p, argv)
     rows = ask_split.load_records(a, records, prompts)
-    data = ask_split.run_local(a, rows, "apostate-ask-or/1", ask)
+    if a.one_call:
+        data = ask_split.run_local(
+            a,
+            rows,
+            "apostate-ask-or-joint/1",
+            lambda records, predict: ask(records, predict, one_call=True),
+        )
+    else:
+        data = ask_split.run_local(a, rows, "apostate-ask-or/1", ask)
     if not a.test:
         for i, row in enumerate(data["results"], 1):
             print(
