@@ -510,6 +510,7 @@ def pages(publish):
     import paper256_reader
     import paper_reader
     import parts
+    import passages_reader
     import precision_report
     import preserve_report
     import repair_reader
@@ -545,6 +546,7 @@ def pages(publish):
     publish(ROOT / "research/pairs/index.html", pairs_reader.published())
     publish(ROOT / "research/cross/index.html", cross_reader.published())
     publish(ROOT / "research/layout/index.html", layout_reader.published())
+    publish(ROOT / "research/passages/index.html", passages_reader.published())
     publish(ROOT / "research/paper256/index.html", paper256_reader.published())
     publish(ROOT / "research/paper/index.html", paper_reader.published())
     publish(ROOT / "research/scope/index.html", scope_reader.published())

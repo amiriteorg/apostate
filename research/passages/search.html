@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Search your notes · Apostate Research</title>
+<style>
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.1em}
+input,textarea,button{box-sizing:border-box;font:inherit;max-width:100%;margin:.26em 0;padding:.34em}
+input[type=search],textarea{display:block;width:100%}button{cursor:pointer}textarea{resize:vertical}
+small,footer{color:#50565b}article{border-top:1px solid #ccc;padding-bottom:.9em}mark{background:#ffefac}footer{margin-top:2em}
+</style>
+<nav><a href="index.html">Apostate Research</a> · <a href="search.html" download>Save offline</a></nav>
+<h1>Search your notes</h1>
+<p>Find the paragraph that mentions a word or phrase. Your text stays in this tab. The page makes no search requests.</p>
+<noscript>Enable JavaScript to run the search locally.</noscript>
+<label>Paste text with a blank line between paragraphs
+<textarea id="notes" rows="5" spellcheck="false" autocomplete="off"></textarea></label>
+<label>Or choose text or Markdown files<br>
+<input type="file" id="files" multiple accept=".txt,.md"></label>
+<p><label>Search words
+<input type="search" id="query" placeholder="Enter one or more words" autocomplete="off" spellcheck="false"></label></p>
+<button id="go">Search</button>
+<button id="example">Try an example</button>
+<button id="clear">Clear all</button>
+<p id="status" role="status">Results show the file and line numbers.</p>
+<div id="hits"></div>
+<footer>BM25 ranks paragraphs by the words they share with your search. Word order can differ. The <a href="https://github.com/amiriteorg/apostate/tree/main/research/passages#search-on-your-machine">Python tool</a> can also search by meaning.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const word=/[\p{L}\p{N}]+/gu;
+function fold(s){return s.toLowerCase().replaceAll('ß','ss').replaceAll('ς','σ')}
+function split(text,name){
+ const out=[],lines=text.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
+ let start=0;
+ for(let i=0;i<=lines.length;i++){
+   if(i<lines.length&&lines[i].trim())continue;
+   if(start<i)out.push({label:name+':'+(start+1)+'-'+i,text:lines.slice(start,i).join(' ').trim().replace(/\s+/g,' ')});
+   start=i+1;
+ }
+ return out;
+}
+function best(rows,terms){
+ const df=new Map([...terms].map(w=>[w,0]));
+ let total=0;
+ for(const r of rows){
+   r.tf=new Map();const tokens=fold(r.text).match(word)||[];
+   r.length=tokens.length;total+=r.length;
+   for(const w of tokens)if(terms.has(w))r.tf.set(w,(r.tf.get(w)||0)+1);
+   for(const w of r.tf.keys())df.set(w,df.get(w)+1);
+ }
+ const avg=total/rows.length||1;
+ for(const r of rows){
+   r.score=0;
+   for(const w of terms){
+     const n=r.tf.get(w)||0,d=df.get(w);
+     if(n)r.score+=Math.log1p((rows.length-d+.5)/(d+.5))*n*2.2/(n+1.2*(.25+.75*r.length/avg));
+   }
+ }
+ return rows.filter(r=>r.score>0).sort((a,b)=>b.score-a.score).slice(0,5);
+}
+function display(row,terms){
+ const a=document.createElement('article'),h=document.createElement('h2');
+ h.textContent=row.label;a.append(h);
+ let pos=0;
+ for(const m of row.text.matchAll(word)){
+   if(!terms.has(fold(m[0])))continue;
+   const el=document.createElement('mark');el.textContent=m[0];
+   a.append(row.text.slice(pos,m.index),el);pos=m.index+m[0].length;
+ }
+ a.append(row.text.slice(pos));$('hits').append(a);
+}
+let turn=0;
+function reset(){
+ ++turn;$('hits').replaceChildren();$('status').textContent='';
+}
+async function search(){
+ reset();const id=turn;
+ const terms=new Set(fold($('query').value).match(word)||[]);
+ if(!terms.size){$('status').textContent='Enter at least one word.';return}
+ const rows=split($('notes').value,'Notes');
+ $('status').textContent='Reading files locally…';
+ try{
+   for(const f of [...$('files').files].sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)){
+     const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+     if(id!==turn)return;
+     for(const r of split(text,f.name))rows.push(r);
+   }
+ }catch(e){if(id===turn)$('status').textContent='Could not read the file. Choose UTF-8 text.';return}
+ if(!rows.length){$('status').textContent='Paste text or select a file first.';return}
+ const found=best(rows,terms);
+ $('status').textContent=(found.length?'Showing '+found.length+' of '+rows.length+' paragraphs.':'No matching words.');
+ for(const r of found)display(r,terms);
+}
+$('go').onclick=search;
+$('query').onkeydown=e=>{if(e.key==='Enter')search()};
+for(const k of ['notes','files','query'])$(k).oninput=reset;
+$('clear').onclick=()=>{reset();for(const k of ['notes','files','query'])$(k).value='';$('status').textContent='Cleared.';$('notes').focus()};
+$('example').onclick=()=>{
+ if($('files').files.length||$('notes').value.trim()||$('query').value.trim()){
+  $('status').textContent='Clear your inputs before loading an example.';return;
+ }
+ $('notes').value='The concert starts at eight.\n\nAfter baking, set the loaf on a wire rack.\nLeave it to cool before slicing.\n\nA bicycle chain needs oil.';
+ $('query').value='cool the loaf';search();
+};
+</script>
+</html>

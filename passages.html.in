@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Finding evidence · Apostate Research</title>
+<style>
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2,h3{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.6em}h3{font-size:1em}
+input,button,select{font:inherit;max-width:100%;padding:.28em;box-sizing:border-box;margin:.18em 0}
+summary,button{cursor:pointer}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}
+td,th{padding:.32em .2em;border-bottom:1px solid #ddd}th:first-child{text-align:left}
+tr[aria-current]{background:#edf1fb}small{color:#4b505b}details{margin:.8em 0}
+@media(max-width:34em){table{font-size:.84rem}h1{font-size:1.6rem}td,th{padding:.24em .13em}}
+</style>
+<nav><a href="https://apostate.sh/research/">Research</a> · <a href="search.html">Search your notes</a> · <a href="https://huggingface.co/datasets/Apostate-Research/paper-passages">Data</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/passages">Code</a></nav>
+<h1>Finding the evidence</h1>
+<p>Can a search engine find the paragraph behind an answer? We tested 1,451 questions from <a href="https://aclanthology.org/2021.naacl-main.365/">QASPER</a>. For 1,309, we could match at least one cited paragraph in the paper.</p>
+<p><strong>Start with words when looking for the paper.</strong> Searching titles and abstracts with BM25 placed 478 sources first. The best embedding method placed 320 first. To find a cited paragraph across papers, combining both kinds of search did best. It still missed 999 of 1,309 in the top five.</p>
+<p><a href="search.html">Try local search</a> with your own notes, or <a href="https://github.com/amiriteorg/apostate/releases/download/v0.66.0/paper-passages.zip">download the tools</a>.</p>
+<noscript>Enable JavaScript to inspect the saved rankings offline.</noscript>
+<main id="viewer" hidden>
+<label>Task <select id="group">
+<option value="all">Find evidence across 416 papers</option>
+<option value="known">Look in the correct paper</option>
+<option value="papers">Find the paper</option>
+</select></label>
+<p id="lead"></p>
+<table id="scores"><thead><tr><th>Method</th><th>First</th><th>Top 5</th><th>Top 10</th></tr></thead><tbody></tbody></table>
+<p id="finding"></p>
+<details><summary>How to read these counts</summary>
+<p>First counts searches where the first result matched. Top 5 and Top 10 count searches with at least one match in that many results. One matching paragraph can give only part of an answer.</p>
+<p>BM25 scores words. Granite searches by meaning. Combined adds the reciprocal ranks of both lists with a constant of 60. The <a href="https://github.com/amiriteorg/apostate/blob/838fc7dd0c6e961c7cdb1395071e2e6dd988c6e0/research/passages/PROTOCOL.md">test protocol</a> specifies what counts as an improvement.</p>
+<p>For 79 questions nobody supplied an answer. Another 20 lacked a citation and 43 had no exact match in the body. These 142 still count in paper search.</p>
+</details>
+<h2>Check one question</h2>
+<label id="label" for="method"></label> <select id="method"></select><br>
+<label>Show <select id="filter"></select></label>
+<p id="delta" role="status"></p>
+<button id="prev">Previous</button> <button id="next">Next</button> <a id="link">Link to this question</a>
+<p id="which"></p>
+<p id="question"></p>
+<table id="pair"><thead><tr><th>Method</th><th>Rank</th><th>First result</th></tr></thead><tbody></tbody></table>
+<p id="target"></p>
+<div id="excerpt"></div>
+<details id="read"><summary>Read the original question and evidence</summary>
+<p><a href="https://qasper-dataset.s3.us-west-2.amazonaws.com/qasper-test-and-evaluator-v0.3.tgz">Download the QASPER test set</a> (3.9 MB). Choose that archive or its original JSON file below. Your browser checks the file and opens it locally.</p>
+<input id="file" aria-label="QASPER archive or JSON" type="file" accept=".tgz,.gz,.json">
+<p id="feedback" role="status"></p>
+</details>
+<p><small>Paper links open arXiv. Paragraphs use zero-based row numbers across all papers. <a href="results.json" download>Download the full rankings and top five passage IDs.</a></small></p>
+</main>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const {scores,labels,changes,rankings,decisions}=data.report;
+const bodies=['bm25','granite'],papers=['bm25','paper','gemma','octen','granite'];
+const reasons={unanswered:'No answer',uncited:'No citation',unmatched:'No matching body paragraph'};
+const tasks={
+ all:'Search 19,817 paragraphs. A hit means we found a paragraph that a human cited for the question in its source paper.',
+ known:'Keep the original ranking, then look only at paragraphs in the correct paper. This tests how well search works once you know where to look.',
+ papers:'Search all 416 papers for the source of each of the 1,451 questions. Writers saw titles and abstracts. Some questions could fit several papers. Whole text includes title, abstract and body.'
+};
+let items,index,lookup=null,generation=0;
+function tr(id,name,values,selected=false){
+ const row=$(id).tBodies[0].insertRow();
+ if(selected)row.setAttribute('aria-current','true');
+ const th=document.createElement('th');th.scope='row';th.textContent=name;row.append(th);
+ for(const val of values)row.insertCell().append(String(val));
+}
+function keys(g,m){return g==='papers'?[m+'_title',m+'_abstract']:[m,'fusion']}
+function show(n){
+ index=(n+items.length)%items.length;
+ const g=$('group').value,m=$('method').value,i=items[index];
+ const [qid,owner,gold,reason]=labels.rows[i],src=labels.papers[owner];
+ const paper=g==='papers',pair=keys(g,m),base=paper?['Title','With abstract']:[data.names[m],'Combined'];
+ const a=document.createElement('a');a.textContent=src;a.href='https://arxiv.org/abs/'+encodeURIComponent(src);
+ $('which').replaceChildren((index+1)+' of '+items.length+' · Source ',a,' · Question '+(i+1));
+ $('question').textContent=lookup?lookup.q.get(qid):'ID '+qid;
+ $('pair').tBodies[0].replaceChildren();$('excerpt').replaceChildren();
+ function paragraph(title,text){
+   const h=document.createElement('h3'),p=document.createElement('p');h.textContent=title;p.textContent=text;$('excerpt').append(h,p);
+ }
+ for(const [j,key]of pair.entries()){
+   const [rank,first]=rankings[g][key][i];
+   tr('pair',base[j],[rank??'Unscored',paper?labels.papers[first]:first],j===1);
+   if(lookup)paragraph(base[j]+' · First result',paper?lookup.titles[first]:lookup.paras[first]);
+ }
+ $('target').textContent=paper?'A lower rank places the source closer to the top.':reason?reasons[reason]+'. Excluded from the passage counts.':'Cited paragraphs · '+gold.join(', ');
+ if(lookup&&!paper&&gold.length)paragraph('First cited paragraph · '+gold[0],lookup.paras[gold[0]]);
+ const hash='#task='+g+'&method='+m+'&view='+$('filter').value+'&q='+(i+1);
+ $('link').href=hash;if(location.hash!==hash)history.replaceState(null,'',hash);
+}
+function choose(view,id){
+ const g=$('group').value,m=$('method').value,paper=g==='papers',pair=keys(g,m);
+ $('scores').tBodies[0].replaceChildren();$('lead').textContent=tasks[g];
+ for(const [key,s]of Object.entries(scores[g])){
+  const [k,part]=key.split('_');
+  const label=data.names[k]+(part?{title:' · title',abstract:' · with abstract',whole:' · whole text'}[part]:'');
+  tr('scores',label,[s.top1,s.top5,s.top10],key===pair[1]);
+ }
+ const a=scores.papers;
+ $('finding').textContent=paper?'Paper-256 placed '+a.paper_abstract.top1+' sources first with the abstract and '+a.paper_title.top1+' with the title alone. It '+(decisions.abstract?'met':'missed')+' our first-place and top-ten goal.':g==='all'?'Combining ranks '+(decisions.fusion?'met':'missed')+' our goal of more top-five hits than both methods while preserving first-place hits.':'The correct paper is given here. These counts exclude the work of finding it.';
+ const {gained,lost}=changes[g][m];
+ const views={all:['All scored questions',[]],gained:['Gains',gained],lost:['Losses',lost],missed:['Both missed',[]],missing:['Unscored',[]]};
+ const k=paper?1:5;
+ for(let i=0;i<labels.rows.length;i++){
+    const [x,y]=pair.map(key=>rankings[g][key][i][0]);
+    if(x===null){views.missing[1].push(i);continue}
+    views.all[1].push(i);
+    if(x>k&&y>k)views.missed[1].push(i);
+ }
+ $('delta').textContent=(paper?'Adding the abstract':'Combining ranks')+' gained '+gained.length+' '+(paper?'first-place':'top-five')+' hits and lost '+lost.length+'.';
+ $('filter').replaceChildren();
+ for(const [key,[name,list]]of Object.entries(views))if(list.length)$('filter').add(new Option(name+' ('+list.length+')',key));
+ $('filter').value=Object.hasOwn(views,view)&&views[view][1].length?view:'all';
+ items=views[$('filter').value][1];show(Math.max(0,items.indexOf(id)));
+}
+function setup(m,view,id){
+ const paper=$('group').value==='papers',options=paper?papers:bodies;
+ $('label').textContent=paper?'Test abstracts with':'Compare combined with';
+ $('method').replaceChildren(...options.map(k=>new Option(data.names[k],k)));
+ $('method').value=options.includes(m)?m:(paper?'paper':'granite');
+ choose(view,id);
+}
+function restore(){
+ const h=new URLSearchParams(location.hash.slice(1)),g=h.get('task');
+ $('group').value=Object.hasOwn(tasks,g)?g:'all';
+ setup(h.get('method'),h.get('view')||'lost',Number(h.get('q'))-1);
+}
+async function sha(bytes){
+ const hash=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');
+}
+$('file').onchange=async()=>{
+ const token=++generation,file=$('file').files[0];
+ lookup=null;show(index);$('feedback').textContent='';
+ if(!file)return;
+ try{
+   $('feedback').textContent='Checking the local file…';
+   if(![3865061,18078957].includes(file.size))throw Error();
+   let bytes=await file.arrayBuffer();
+   if(bytes.byteLength===3865061){
+     if(await sha(bytes)!=='72a52a41193e2838b8074f80ac074b94f956b84886c36a61c58a7df4171bdd72')throw Error();
+     const stream=file.stream().pipeThrough(new DecompressionStream('gzip'));
+     bytes=(await new Response(stream).arrayBuffer()).slice(512,512+18078957);
+   }
+   if(await sha(bytes)!=='6e29ad410e6e39aa1936017fb965b30a20eb2e7751997f55b97c9d281aa884e5')throw Error();
+   const raw=JSON.parse(new TextDecoder().decode(bytes)),q=new Map(),titles=[],paras=[];
+   for(const id of labels.papers){
+     const p=raw[id];titles.push(p.title);
+     for(const r of p.qas)q.set(r.question_id,r.question);
+     for(const sec of p.full_text)for(const text of sec.paragraphs)if(text.trim())paras.push(text);
+   }
+   if(token!==generation)return;
+   if(paras.length!==19817||q.size!==1451)throw Error();
+   lookup={q,titles,paras};show(index);$('feedback').textContent='Loaded 1,451 questions in this tab.';
+ }catch(e){if(token===generation)$('feedback').textContent='Choose the original QASPER v0.3 archive or its extracted JSON file.'}
+};
+$('group').onchange=()=>setup(null,'all',items[index]);
+$('method').onchange=()=>choose('all',items[index]);
+$('filter').onchange=()=>choose($('filter').value);
+$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);
+window.onhashchange=restore;
+$('viewer').hidden=false;restore();
+</script>
+</html>

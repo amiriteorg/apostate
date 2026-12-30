@@ -92,7 +92,9 @@ In the [partial-list study](roster/README.md), 189 of 192 combined answers from 
 
 [Changing one separator](layout/README.md) cost seven correct replies on both machines with the common question. Removing the competing camp task stopped the cutoffs. All four camp questions still failed at least one version. [Paper-128](paper/README.md) found the source title first on 58 of 128 searches. Centering alone got 59 and the full model got 62.
 
-[Paper-256](paper256/README.md) tests 246 author-written queries, including 194 with no shared three-word phrase and a searchable source. It stores 256 bytes per title. Next, measure how often adding an abstract helps when the title lacks the information the question asks for. Freeze fresh queries and count regressions against title search.
+[Paper-256](paper256/README.md) tests 246 author-written queries, including 194 with no shared three-word phrase and a searchable source. It stores 256 bytes per title.
+
+[Finding the evidence](passages/README.md) tested 1,451 QASPER questions. Adding the abstract to Paper-256 gained 111 first-place hits and lost 44. BM25 on titles and abstracts led source search. Combining BM25 and Granite found evidence in the top five for 310 of 1,309 questions. Given the right paper, that reached 923. Next, freeze a short list of candidate papers using title and abstract search and test the full sequence on fresh questions.
 
 The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
 

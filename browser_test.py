@@ -38,6 +38,128 @@ import verdict_study
 from audit import audit
 
 
+def check_notes(p, width):
+    """Run local search on paste, files and the example, including hostile markup."""
+    from research.passages import search
+
+    urls = []
+
+    def record(req):
+        urls.append(req.url)
+
+    p.on("request", record)
+    path = Path("research/passages/search.html").resolve().as_uri()
+    p.goto(path)
+    p.click("#example")
+    assert p.locator("article h2").all_text_contents() == ["Notes:3-4", "Notes:1-1"]
+    assert p.locator("article").first.locator("mark").count() == 3
+    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    p.click("#clear")
+    p.fill("#notes", "Before\n\nExact <script>alert('x')</script> notes.")
+    p.fill("#query", "exact")
+    p.press("#query", "Enter")
+    assert (
+        "<script>" in p.inner_text("#hits") and p.locator("#hits script").count() == 0
+    )
+    p.click("#example")
+    assert "Before" in p.input_value("#notes")
+    p.click("#clear")
+    p.set_input_files(
+        "#files",
+        [
+            {
+                "name": "b.txt",
+                "mimeType": "text/plain",
+                "buffer": b"tea\n\norange pear",
+            },
+            {
+                "name": "a.md",
+                "mimeType": "text/markdown",
+                "buffer": b"Orange orange\r\npear.\r\n \r\npear",
+            },
+        ],
+    )
+    p.fill("#query", "orange pear")
+    p.click("#go")
+    p.wait_for_selector("article")
+    assert p.locator("article h2").all_text_contents() == [
+        "a.md:1-2",
+        "b.txt:3-3",
+        "a.md:4-4",
+    ]
+    p.fill("#query", "nowhere")
+    p.click("#go")
+    p.wait_for_function(
+        "() => document.getElementById('status').textContent==='No matching words.'"
+    )
+    p.click("#clear")
+    assert p.evaluate("files.files.length===0 && notes.value==='' && query.value===''")
+    docs = ["abc xyz", "abc", "xyz xyz xyz", "xyz", "other", "abc", "NLP training"]
+    for q in ["abc xyz", "xyz", "xyz Abc ABC", "NLP", "missing"]:
+        found = p.evaluate(
+            """([texts,q])=>best(texts.map((text,i)=>({text,i})),new Set(fold(q).match(word)||[])).map(r=>r.i)""",
+            [docs, q],
+        )
+        assert found == search.lookup(docs)(q, 5)
+    assert not [url for url in urls if not url.startswith("file:")], urls
+    p.remove_listener("request", record)
+    print(width, "offline note search, private input, file locations and clear passed")
+
+
+def check_passages(p, width):
+    """Inspect paired changes, unscored questions and persistent case links."""
+    import passages_reader as reader
+
+    report = reader.verify.load()
+    p.goto((reader.HERE / "index.html").resolve().as_uri())
+    p.wait_for_selector("#viewer")
+    for group in ("all", "known", "papers"):
+        p.select_option("#group", group)
+        assert p.locator("#scores tbody tr").count() == len(report["scores"][group])
+        for method, rows in report["changes"][group].items():
+            p.select_option("#method", method)
+            key = method + "_abstract" if group == "papers" else "fusion"
+            expected = report["scores"][group][key]
+            assert p.locator("#scores tr[aria-current] td").all_text_contents() == [
+                str(expected[k]) for k in ("top1", "top5", "top10")
+            ]
+            for view, indices in rows.items():
+                if not indices:
+                    assert p.locator(f'#filter option[value="{view}"]').count() == 0
+                    continue
+                p.select_option("#filter", view)
+                assert p.url.endswith(f"&q={indices[0] + 1}")
+                assert p.inner_text("#which").startswith(f"1 of {len(indices)} ")
+                p.click("#prev")
+                url = p.url
+                assert url.endswith(f"&q={indices[-1] + 1}")
+                p.reload()
+                p.wait_for_selector("#viewer")
+                assert p.url == url
+                p.click("#next")
+                assert p.url.endswith(f"&q={indices[0] + 1}")
+                assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    p.select_option("#group", "all")
+    p.select_option("#filter", "missing")
+    assert p.inner_text("#which").startswith("1 of 142 ")
+    assert p.locator("#pair tbody td").all_text_contents()[::2] == [
+        "Unscored",
+        "Unscored",
+    ]
+    p.click("#read summary")
+    p.set_input_files(
+        "#file", {"name": "bad.json", "mimeType": "application/json", "buffer": b"{}"}
+    )
+    p.wait_for_function(
+        "() => document.getElementById('feedback').innerText.includes('original QASPER')"
+    )
+    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    print(
+        width,
+        "passage ranks, paired losses, source links and unscored questions passed",
+    )
+
+
 def check_paper256(p, width):
     """Check summaries, source links, mobile widths and saved comparisons offline."""
     import paper256_reader as reader
@@ -3297,6 +3419,8 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_notes(p, width)
+        check_passages(p, width)
         check_paper256(p, width)
         check_paper(p, width)
         check_layout(p, width)
