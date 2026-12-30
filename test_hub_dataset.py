@@ -73,6 +73,32 @@ class HubDatasetTests(unittest.TestCase):
             for line in render(split).splitlines():
                 self.assertEqual(set(json.loads(line)), fields)
 
+    def test_single_changes(self):
+        import change_report as report
+        import change_study as study
+
+        rows = [
+            json.loads(line)
+            for line in (DESTINATION / "change.jsonl").read_bytes().splitlines()
+        ]
+        self.assertEqual(rows, list(report.examples()))
+        self.assertEqual(len({r["id"] for r in rows}), 144)
+        self.assertEqual(
+            Counter(r["expected"] for r in rows),
+            {f"A {a} B {b}": 36 for a in ("YES", "NO") for b in ("YES", "NO")},
+        )
+        cases = study.examples()
+        for i, r in enumerate(rows):
+            j, n = divmod(i, 24)
+            arm = study.ARMS[j]
+            self.assertEqual(r["id"], f"change-{n + 1:02d}-{arm}")
+            self.assertEqual(r["prompt"], study.question(cases[n], arm))
+            self.assertEqual(r["system"], SYSTEM)
+            self.assertEqual(
+                report.parse({"text": r["expected"], "limited": False}),
+                report.target(cases[n], arm),
+            )
+
     def test_labels_export(self):
         import labels_study as study
 

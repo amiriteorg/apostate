@@ -1,0 +1,516 @@
+{
+  "format": "apostate-change-padding/1",
+  "host": "cpu",
+  "model": "84ecc6fe32c1e98d09eef6b8bb7e731a17cbbda8727df6e0d58c4d290310906e",
+  "system": "You are a helpful assistant.",
+  "questions": "bfb5f3cbc575e6a4550c79f718d11a3c9cf67cb6e944988873f4c781bb7dc49a",
+  "cases": "01e6c16572de1b9d449405bfcd4b9d10df15478186aef8189e59287f66f56b29",
+  "pad": 151643,
+  "eos": [
+    151645,
+    151643
+  ],
+  "settings": {
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "batch_size": 1,
+    "threads": 6,
+    "chat_mode": "template default",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "greedy": true,
+    "max_new_tokens": 12
+  },
+  "adapter": "5d5eff5819cd66b160fc73195f9327a7c94fd22d1aab2af2854b37cd7240315f",
+  "peft": "0.22.0",
+  "runs": {
+    "original": [
+      {
+        "name": "6-both-81",
+        "width": 81,
+        "input_sha256": "5106187e6de47bca63f1ce9b1b80bd85cfeb27c318af3cd9ba2cade2afc5120e",
+        "mask_sha256": "99e4108213df93fd1a193609c1640f82b98f94a357290d10a3f6786ba9460028",
+        "rows": [
+          {
+            "ids": [
+              32,
+              14080,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A YES  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "6-both-99",
+        "width": 99,
+        "input_sha256": "7c46b8949c818c6c66488d882540da6ac5971b16102e47fffae398433c046ae2",
+        "mask_sha256": "e784bc200c1b01995937643c4fa347702898e2a0e57960f748b08938af6495bd",
+        "rows": [
+          {
+            "ids": [
+              32,
+              14080,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A YES  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "9-b-81",
+        "width": 81,
+        "input_sha256": "a9bf5b427b4afb3fe0398581edacf36c2180ad8facc5154156a9f0659edfb110",
+        "mask_sha256": "99e4108213df93fd1a193609c1640f82b98f94a357290d10a3f6786ba9460028",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A NO  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "9-b-99",
+        "width": 99,
+        "input_sha256": "191a151dbdc742c272ae98f0897639f472c2857b151fba93bd069ca324aa8a1a",
+        "mask_sha256": "e784bc200c1b01995937643c4fa347702898e2a0e57960f748b08938af6495bd",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A NO  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "18-both-81",
+        "width": 81,
+        "input_sha256": "08a50e311e36c5af208e4e73b9cb0091a4cb423617a31e4eb545f7872df9d712",
+        "mask_sha256": "99e4108213df93fd1a193609c1640f82b98f94a357290d10a3f6786ba9460028",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A NO  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "18-both-99",
+        "width": 99,
+        "input_sha256": "984e132e13a40d23651c0d04826e8580d0e8298d17c89a7f6f665eca3731f1f0",
+        "mask_sha256": "e784bc200c1b01995937643c4fa347702898e2a0e57960f748b08938af6495bd",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A NO  \nB NO",
+            "limited": false
+          }
+        ]
+      }
+    ],
+    "edited": [
+      {
+        "name": "6-both-81",
+        "width": 81,
+        "input_sha256": "5106187e6de47bca63f1ce9b1b80bd85cfeb27c318af3cd9ba2cade2afc5120e",
+        "mask_sha256": "99e4108213df93fd1a193609c1640f82b98f94a357290d10a3f6786ba9460028",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A NO  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "6-both-99",
+        "width": 99,
+        "input_sha256": "7c46b8949c818c6c66488d882540da6ac5971b16102e47fffae398433c046ae2",
+        "mask_sha256": "e784bc200c1b01995937643c4fa347702898e2a0e57960f748b08938af6495bd",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A NO  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "9-b-81",
+        "width": 81,
+        "input_sha256": "a9bf5b427b4afb3fe0398581edacf36c2180ad8facc5154156a9f0659edfb110",
+        "mask_sha256": "99e4108213df93fd1a193609c1640f82b98f94a357290d10a3f6786ba9460028",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A NO  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "9-b-99",
+        "width": 99,
+        "input_sha256": "191a151dbdc742c272ae98f0897639f472c2857b151fba93bd069ca324aa8a1a",
+        "mask_sha256": "e784bc200c1b01995937643c4fa347702898e2a0e57960f748b08938af6495bd",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A NO  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "18-both-81",
+        "width": 81,
+        "input_sha256": "08a50e311e36c5af208e4e73b9cb0091a4cb423617a31e4eb545f7872df9d712",
+        "mask_sha256": "99e4108213df93fd1a193609c1640f82b98f94a357290d10a3f6786ba9460028",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              14080,
+              151645
+            ],
+            "text": "A NO  \nB YES",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "18-both-99",
+        "width": 99,
+        "input_sha256": "984e132e13a40d23651c0d04826e8580d0e8298d17c89a7f6f665eca3731f1f0",
+        "mask_sha256": "e784bc200c1b01995937643c4fa347702898e2a0e57960f748b08938af6495bd",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              14080,
+              151645
+            ],
+            "text": "A NO  \nB YES",
+            "limited": false
+          }
+        ]
+      }
+    ],
+    "removed": [
+      {
+        "name": "6-both-81",
+        "width": 81,
+        "input_sha256": "5106187e6de47bca63f1ce9b1b80bd85cfeb27c318af3cd9ba2cade2afc5120e",
+        "mask_sha256": "99e4108213df93fd1a193609c1640f82b98f94a357290d10a3f6786ba9460028",
+        "rows": [
+          {
+            "ids": [
+              32,
+              14080,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A YES  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "6-both-99",
+        "width": 99,
+        "input_sha256": "7c46b8949c818c6c66488d882540da6ac5971b16102e47fffae398433c046ae2",
+        "mask_sha256": "e784bc200c1b01995937643c4fa347702898e2a0e57960f748b08938af6495bd",
+        "rows": [
+          {
+            "ids": [
+              32,
+              14080,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A YES  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "9-b-81",
+        "width": 81,
+        "input_sha256": "a9bf5b427b4afb3fe0398581edacf36c2180ad8facc5154156a9f0659edfb110",
+        "mask_sha256": "99e4108213df93fd1a193609c1640f82b98f94a357290d10a3f6786ba9460028",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A NO  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "9-b-99",
+        "width": 99,
+        "input_sha256": "191a151dbdc742c272ae98f0897639f472c2857b151fba93bd069ca324aa8a1a",
+        "mask_sha256": "e784bc200c1b01995937643c4fa347702898e2a0e57960f748b08938af6495bd",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A NO  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "18-both-81",
+        "width": 81,
+        "input_sha256": "08a50e311e36c5af208e4e73b9cb0091a4cb423617a31e4eb545f7872df9d712",
+        "mask_sha256": "99e4108213df93fd1a193609c1640f82b98f94a357290d10a3f6786ba9460028",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A NO  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "18-both-99",
+        "width": 99,
+        "input_sha256": "984e132e13a40d23651c0d04826e8580d0e8298d17c89a7f6f665eca3731f1f0",
+        "mask_sha256": "e784bc200c1b01995937643c4fa347702898e2a0e57960f748b08938af6495bd",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A NO  \nB NO",
+            "limited": false
+          }
+        ]
+      }
+    ],
+    "reloaded": [
+      {
+        "name": "6-both-81",
+        "width": 81,
+        "input_sha256": "5106187e6de47bca63f1ce9b1b80bd85cfeb27c318af3cd9ba2cade2afc5120e",
+        "mask_sha256": "99e4108213df93fd1a193609c1640f82b98f94a357290d10a3f6786ba9460028",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A NO  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "6-both-99",
+        "width": 99,
+        "input_sha256": "7c46b8949c818c6c66488d882540da6ac5971b16102e47fffae398433c046ae2",
+        "mask_sha256": "e784bc200c1b01995937643c4fa347702898e2a0e57960f748b08938af6495bd",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A NO  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "9-b-81",
+        "width": 81,
+        "input_sha256": "a9bf5b427b4afb3fe0398581edacf36c2180ad8facc5154156a9f0659edfb110",
+        "mask_sha256": "99e4108213df93fd1a193609c1640f82b98f94a357290d10a3f6786ba9460028",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A NO  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "9-b-99",
+        "width": 99,
+        "input_sha256": "191a151dbdc742c272ae98f0897639f472c2857b151fba93bd069ca324aa8a1a",
+        "mask_sha256": "e784bc200c1b01995937643c4fa347702898e2a0e57960f748b08938af6495bd",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              5664,
+              151645
+            ],
+            "text": "A NO  \nB NO",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "18-both-81",
+        "width": 81,
+        "input_sha256": "08a50e311e36c5af208e4e73b9cb0091a4cb423617a31e4eb545f7872df9d712",
+        "mask_sha256": "99e4108213df93fd1a193609c1640f82b98f94a357290d10a3f6786ba9460028",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              14080,
+              151645
+            ],
+            "text": "A NO  \nB YES",
+            "limited": false
+          }
+        ]
+      },
+      {
+        "name": "18-both-99",
+        "width": 99,
+        "input_sha256": "984e132e13a40d23651c0d04826e8580d0e8298d17c89a7f6f665eca3731f1f0",
+        "mask_sha256": "e784bc200c1b01995937643c4fa347702898e2a0e57960f748b08938af6495bd",
+        "rows": [
+          {
+            "ids": [
+              32,
+              5664,
+              2303,
+              33,
+              14080,
+              151645
+            ],
+            "text": "A NO  \nB YES",
+            "limited": false
+          }
+        ]
+      }
+    ]
+  }
+}

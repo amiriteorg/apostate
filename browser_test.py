@@ -38,6 +38,91 @@ import verdict_study
 from audit import audit
 
 
+def check_change(p, width):
+    """Check all paired scores, raw prompts, individual calls and exports offline."""
+    import change_report as report
+
+    study = report.study
+    uri = (study.HERE / "index.html").resolve().as_uri()
+    p.goto(uri + "#n=9&e=2&host=cpu&blind=1")
+    p.wait_for_selector("#quiz")
+    assert p.is_hidden("#results") and p.is_hidden("#export")
+    assert "7 roses" in p.inner_text("#records") and "6 roses" in p.inner_text(
+        "#records"
+    )
+    p.click('#quiz button[value="YES NO"]')
+    assert p.inner_text("#why").startswith("Correct.")
+    p.uncheck("#blind")
+    assert "answer for B changed" in p.inner_text("#verdict")
+    p.click("#single summary")
+    assert "differed" in p.inner_text("#difference")
+    assert "18 masked" in p.inner_text("#padding")
+    p.select_option("#host", "gpu")
+    assert "same replies" in p.inner_text("#difference")
+    p.select_option("#n", "6")
+    assert "differed" in p.inner_text("#difference")
+    p.select_option("#filter", label="Lost an update")
+    p.click("#jump")
+    assert p.input_value("#n") == "9" and p.input_value("#e") == "2"
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.click("#manual summary")
+    c = study.examples()[8]
+    assert p.input_value("#before") == study.question(c, "b")
+    assert p.input_value("#after") == study.question(c, "both")
+    p.fill("#left", "A NO\nB NO")
+    p.fill("#right", "A YES B NO")
+    assert "correct before and after" in p.inner_text("#grade")
+    p.fill("#left", "A NO B YES")
+    assert "answer for B changed" in p.inner_text("#grade")
+    p.fill("#right", "B YES A NO")
+    assert "Invalid" in p.inner_text("#grade")
+    p.click("#next")
+    assert not p.input_value("#left") and not p.input_value("#right")
+    assert "YES" not in p.url and "NO" not in p.url
+    p.select_option("#e", "5")
+    assert "stay the same" in p.inner_text("#why")
+    stats = report.report()
+    for h, s in stats["hosts"].items():
+        p.select_option("#host", h)
+        assert p.is_visible("#single") == (h != "small")
+        expected = [
+            str(len(s[side][k])) + "/" + str(n)
+            for side in ("original", "edited")
+            if side in s
+            for k, n in (("update", 96), ("control", 48), ("complete", 24))
+        ]
+        assert p.locator("#totals td").all_inner_texts() == expected
+    p.select_option("#host", "small")
+    p.click("#diagnose summary")
+    assert "42 replies" in p.inner_text("#punctuation")
+    with p.expect_download() as save:
+        p.click("#save")
+    rows = [json.loads(line) for line in save.value.path().read_bytes().splitlines()]
+    assert rows == [
+        {k: r[k] for k in ("id", "system", "prompt")} for r in report.examples()
+    ]
+    if width == 320:
+        data = report.load()
+        checks = []
+        for run in data.values():
+            for record in run["runs"]["original"][:6]:
+                for r in record["rows"]:
+                    checks.append([r["text"], report.parse({**r, "limited": False})])
+        assert p.evaluate(
+            "rows=>rows.every(([raw,key])=>JSON.stringify(parse(raw))===JSON.stringify(key))",
+            checks,
+        )
+    p.goto(uri + "#n=18&e=4&host=gpu&single")
+    p.reload()
+    p.wait_for_selector("#one")
+    assert "pencils" in p.inner_text("#claim")
+    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    print(
+        width,
+        "one fact, both answers, individual replies and 144 public prompts passed",
+    )
+
+
 def check_labels(p, width):
     """Match the two order switches, workspace and prompt downloads against Python."""
     import labels_report as report
@@ -1470,6 +1555,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_change(p, width)
         check_labels(p, width)
         check_once(p, width)
         check_parts(p, width)

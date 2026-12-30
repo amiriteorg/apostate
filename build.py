@@ -482,6 +482,7 @@ def pages(publish):
     import alone_report
     import archive
     import authority
+    import change
     import corrections
     import diagnose
     import dial_reader
@@ -510,6 +511,7 @@ def pages(publish):
     import verdict
     from choices import HERE, reader
 
+    publish(ROOT / "research/change/index.html", change.published())
     publish(ROOT / "research/labels/index.html", labels.published())
     publish(ROOT / "research/once/index.html", once.published())
     publish(ROOT / "research/parts/index.html", parts.published())

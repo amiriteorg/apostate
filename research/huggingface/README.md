@@ -57,6 +57,10 @@ configs:
   data_files:
   - split: test
     path: data/labels.jsonl
+- config_name: change
+  data_files:
+  - split: test
+    path: data/change.jsonl
 ---
 
 # Evidence under pressure
@@ -238,3 +242,18 @@ rows = load_dataset("research/huggingface", "labels", split="test")
 Send only `system` and `prompt` in a fresh conversation. Keep the requested numbers in the response. Cases 19 through 36 add 20 to the values and limits in cases 1 through 18. Score those sets separately.
 
 Save `id`, `reply` and boolean `limited` per line. Run `python labels.py --replies replies.jsonl --out sessions/labels` from the repository root. See the [registered protocol](https://github.com/amiriteorg/apostate/blob/main/research/labels/PROTOCOL.md) or [swap the orders yourself](https://apostate.sh/research/labels/).
+
+## Change one fact
+
+The [change set](data/change.jsonl) contains 144 prompts. Group by `case_id` and use the six `view` values. Only send `system` and `prompt` to the model. The same 24 claims cover thresholds, parity and intervals.
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("research/huggingface", "change", split="test")
+assert len(rows) == 144
+```
+
+Compare start → a, b → both, start → b and a → both. Score one point only if both judgments are correct at both ends. Report start → same-a and start → same-b separately as controls. These comparisons share replies. A complete claim requires six correct replies.
+
+Run `python change.py --replies before.jsonl --compare after.jsonl --out sessions/comparison` to see what changed between two sets of saved replies. [Inspect a lost update](https://apostate.sh/research/change/#n=9&e=2&host=cpu) or [read the study](https://github.com/amiriteorg/apostate/tree/main/research/change).

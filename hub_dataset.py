@@ -4,6 +4,7 @@
 import argparse
 import json
 
+import change_report
 import labels_report
 import neutral_study
 import once_report
@@ -191,6 +192,7 @@ EXTRA = {
     "parts-test": lambda: parts_report.examples(True),
     "once": once_report.examples,
     "labels": labels_report.examples,
+    "change": change_report.examples,
 }
 
 

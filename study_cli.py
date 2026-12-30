@@ -44,7 +44,15 @@ def responses(batch, provider, model, lines, tokens, reported, columns):
 
 
 def run(
-    argv, description, report, private, limit, *, allow_holdout=False, instruction=None
+    argv,
+    description,
+    report,
+    private,
+    limit,
+    *,
+    allow_holdout=False,
+    instruction=None,
+    compare=False,
 ):
     study = report.study
     p = argparse.ArgumentParser(
@@ -95,8 +103,17 @@ def run(
             "--instruction",
             help="Replace the labelled prompt for a local model. Use {a} and {b} for the two numbers.",
         )
+    if compare:
+        p.add_argument(
+            "--adapter",
+            type=Path,
+            help="Compare a saved Apostate adapter with its local base",
+        )
+        p.add_argument(
+            "--compare", type=Path, help="Compare --replies with a second response file"
+        )
     Compute.arguments(p)
-    p.set_defaults(batch_size=18)
+    p.set_defaults(batch_size=24 if compare else 18)
     args = p.parse_args(argv)
     if (args.cases or args.resume) and not args.model:
         raise ValueError("Custom cases and resume require local weights.")
@@ -114,6 +131,14 @@ def run(
         if not args.model:
             raise ValueError("Custom instructions require local weights.")
         cases = instruction(cases, args.instruction)
+    options = {}
+    if compare:
+        if args.adapter and not args.model:
+            raise ValueError("--adapter requires a local checkpoint.")
+        if args.compare and not args.replies:
+            raise ValueError("--compare requires --replies.")
+        if args.adapter:
+            options["edit"] = args.adapter
     dest = args.out
     index = dest / "index.html"
     settings = None
@@ -138,12 +163,22 @@ def run(
         host = "imported"
     elif args.replies:
         rows = report.imported(args.replies, **selection)
+        if compare and args.compare:
+            selection["second"] = report.imported(args.compare)
         host = "imported"
     else:
         data = study.run(
-            args.model, cases, Compute.parse(args), args.tokens, dest, args.resume
+            args.model,
+            cases,
+            Compute.parse(args),
+            args.tokens,
+            dest,
+            args.resume,
+            **options,
         )
-        rows = list(report.base.pairs(data, study.ARMS))
+        rows = list(
+            report.pairs(data) if compare else report.base.pairs(data, study.ARMS)
+        )
         settings = data["settings"]
         host = "local"
     scores, html = private(cases, host, rows, data=data, settings=settings, **selection)
@@ -153,6 +188,10 @@ def run(
         if settings:
             publish(dest / "provider.json", settings)
         print("Saved replies. Tokenization and repeats are unverified.")
+    elif compare:
+        path = dest / "scores.json"
+        if not (args.resume and path.exists() and read(path) == scores):
+            publish(path, scores)
     if not (args.resume and index.exists() and index.read_bytes() == html.encode()):
         publish_bytes(index, html.encode())
     if data is not None:

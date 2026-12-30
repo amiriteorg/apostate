@@ -1,0 +1,5 @@
+[
+  {"place": "library", "things": "computers", "rule": "even", "limits": [], "A": [6, 3, 4], "B": [8, 7, 2]},
+  {"place": "bouquet", "things": "roses", "rule": "even", "limits": [], "A": [7, 6, 3], "B": [8, 5, 2]},
+  {"place": "drawer", "things": "pencils", "rule": "below", "limits": [7], "A": [3, 7, 4], "B": [6, 9, 2]}
+]

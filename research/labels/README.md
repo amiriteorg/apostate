@@ -81,6 +81,10 @@ We chose a [follow-up instruction](https://apostate.sh/research/labels/#n=2&k=B&
 
 This comparison is exploratory. The same claims informed the wording change. It cannot change the registered outcome or establish the effect of deleting X alone.
 
+## Follow-up
+
+[Change one fact](../change/README.md). We kept the labels fixed, changed one digit and compared the base model with a saved edit. We then repeated the affected questions individually on both machines.
+
 ## Reproduce the results
 
 Use Python 3.11 or newer from the repository root. The [independent checker](verify.py) reconstructs the keys, padded batches, swaps, token counts, individual calls and separate follow-up using the standard library.

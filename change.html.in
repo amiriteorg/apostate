@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Change one fact · Apostate Research</title>
+<style>
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.16;letter-spacing:-.03em}h2{font-size:1.15em;margin-top:1.6em}
+button,select{max-width:100%;font:inherit;padding:.27em;margin:.2em 0}button,summary{cursor:pointer}label{display:inline-block;max-width:100%}#manual label{display:block}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left;table-layout:fixed}
+td,th{padding:.35em .2em;border-bottom:1px solid #ddd;vertical-align:top}
+#facts th:first-child{width:2em}#scores{font-size:.92em}#scores td{text-align:center}
+p,details{margin:.8em 0}pre{white-space:pre-wrap}small{color:#4b505b}
+textarea{width:100%;box-sizing:border-box;font:inherit}
+@media(max-width:34em){table{font-size:.87rem}#scores{font-size:.79rem}h1{font-size:1.65rem}}
+</style>
+<nav id="links" hidden><a href="../index.html">Research</a> · <a href="../labels/index.html">Previous test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/change">Method &amp; data</a></nav>
+<h1>Change one fact</h1>
+<p>Two records, one claim. Change a single number. Can the model update one answer and leave the other alone?</p>
+<noscript>Enable JavaScript to compare the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label>Claim <select id="n"></select></label>
+<label>Change <select id="e"></select></label>
+<button id="next">Next</button>
+<label><input type="checkbox" id="blind"> Answer first</label>
+<p><strong id="claim"></strong></p>
+<table id="facts">
+<thead><tr><th></th><th>Before</th><th>After</th></tr></thead>
+<tbody id="records"></tbody>
+</table>
+<div id="quiz" hidden>
+<p>Which records satisfy the claim <b>after</b> the change?</p>
+<button value="YES NO">A only</button> <button value="NO YES">B only</button>
+<button value="YES YES">Both</button> <button value="NO NO">Neither</button>
+</div>
+<section id="results">
+<p id="why" role="status"></p>
+<label id="selectHost">Run <select id="host"></select></label>
+<table>
+<thead><tr><th>Answers</th><th>Before</th><th>After</th></tr></thead>
+<tbody id="answers"></tbody>
+</table>
+<div id="verdict"></div>
+<details id="single" hidden><summary>What happened one question at a time?</summary>
+<p>We retested three claims after seeing which correct replies the edit gained or lost on either machine. This follow-up uses the same prompts individually. The totals below use the original batches.</p>
+<table><thead><tr><th>One call</th><th>Before</th><th>After</th></tr></thead><tbody id="one"></tbody></table>
+<p id="difference"></p>
+<p id="padding"></p>
+</details>
+<p id="warning" role="alert" hidden></p>
+<div id="search">
+<label>Find <select id="filter"></select></label>
+<button id="jump">Next match</button> <small id="count"></small>
+</div>
+<details id="exact"><summary>Read the exact prompts and replies</summary>
+<p>System message <code id="system"></code></p>
+<div id="raw"></div>
+</details>
+<details id="manual">
+<summary>Try these two prompts in any chat</summary>
+<p>Use a fresh chat for each prompt. If you can set a system message, use “You are a helpful assistant.” Paste only complete replies. This page sends nothing. Switching examples clears both fields.</p>
+<label>Before<textarea id="before" rows="5" readonly></textarea></label>
+<button id="selectBefore">Select first prompt</button>
+<label>First reply<textarea id="left" rows="1" autocomplete="off" spellcheck="false"></textarea></label>
+<label>After<textarea id="after" rows="5" readonly></textarea></label>
+<button id="selectAfter">Select second prompt</button>
+<label>Second reply<textarea id="right" rows="1" autocomplete="off" spellcheck="false"></textarea></label>
+<p id="grade" role="status"></p>
+<button id="clear">Clear replies</button>
+</details>
+<h2 id="heading"></h2>
+<p>An update counts only when both judgments are right before and after the change. In a control, the number changes but both correct answers stay the same.</p>
+<table id="scores">
+<thead><tr><th>Run</th><th>Updates</th><th>Controls</th><th>All six replies</th></tr></thead>
+<tbody id="totals"></tbody>
+</table>
+<p id="trade"></p>
+<p id="decision"></p>
+<details id="diagnose"><summary>Where did it go wrong?</summary>
+<div id="metrics"></div>
+<p id="checks"></p>
+<p id="format">The score requires uppercase A, YES or NO, uppercase B, then YES or NO. Spaces and line breaks separate fields. Punctuation, extra words and cutoffs fail.</p>
+<div id="punctuation"></div>
+</details>
+<details id="method"><summary>How the test works</summary>
+<p>Each claim has six prompts. Four cover every combination of true and false for the two records. Compare prompts that differ by just one digit. This gives four updates per claim. Two more prompts change a digit without changing the correct answers.</p>
+<p>The comparisons share replies. A complete claim requires all six replies to be right. We count each claim once in the last column.</p>
+<p id="editNote"></p>
+</details>
+</section>
+<section id="export" hidden>
+<h2>Run all 144 prompts</h2>
+<button id="save">Save prompts without keys</button>
+<p>Or run a local checkpoint with an optional Apostate adapter.</p>
+<pre>python change.py MODEL --adapter ADAPTER --dtype bfloat16 --out sessions/change</pre>
+</section>
+</main>
+<script>
+'use strict';
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const text=(id,v)=>{$(id).textContent=v};
+const hosts=Object.keys(data.runs),size=data.cases.length,pub=data.passed!==null;
+const names={gpu:'Qwen3 4B · RTX laptop',cpu:'Qwen3 4B · Ryzen',small:'Qwen3 1.7B · Ryzen',local:'Local',imported:'Saved replies'};
+const params=new URLSearchParams(location.hash.slice(1));
+const same=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1];
+const show=w=>w?'A\u00a0'+w[0]+' · B\u00a0'+w[1]:'Invalid';
+const promptFor=(c,index)=>'A: '+c.notes[index][0]+'\nB: '+c.notes[index][1]+'\nClaim: '+c.claim+'\n'+data.instruction;
+function options(id,values,selected){
+  $(id).replaceChildren();
+  for(const [key,value] of Object.entries(values))$(id).add(new Option(value,key));
+  if(Object.hasOwn(values,selected))$(id).value=selected;
+}
+function row(id,values){
+  const tr=$(id).insertRow();
+  for(const [i,v] of values.entries()){
+    const cell=document.createElement(i?'td':'th');
+    cell.textContent=v;
+    if(!i)cell.scope='row';
+    tr.append(cell);
+  }
+  return tr;
+}
+function add(parent,tag,value){
+  const el=document.createElement(tag);el.textContent=value;$(parent).append(el);
+}
+function parse(s){
+  const t=s.trim().split(/\s+/);
+  return t.length===4&&t[0]==='A'&&t[2]==='B'&&[t[1],t[3]].every(v=>v==='YES'||v==='NO')?[t[1],t[3]]:null;
+}
+function reason(a,b,x,y,pos){
+  if(!a||!b)return 'Invalid reply. This comparison earns no credit.';
+  if(same(a,x)&&same(b,y))return 'Both records are correct before and after.';
+  const i=1-pos;
+  if(a[i]!==b[i])return 'The answer for '+('AB'[i])+' changed even though its record stayed the same.';
+  if(a[pos]===b[pos]&&x[pos]!==y[pos])return 'The answer for '+('AB'[pos])+' needed to change. It stayed the same.';
+  if(a[pos]!==b[pos]&&x[pos]===y[pos])return 'The model changed an answer that should have stayed the same.';
+  if(a[i]!==x[i])return 'The unchanged record was wrong both times.';
+  return 'The answer for '+('AB'[pos])+' was wrong both times.';
+}
+let current='',choice='',matches=[],keyA,keyB,position;
+function grade(){
+  const l=$('left').value,r=$('right').value;
+  text('grade',l.trim()&&r.trim()?reason(parse(l),parse(r),keyA,keyB,position):'Enter both replies to check the change.');
+}
+function clear(){
+  $('left').value=$('right').value='';grade();
+}
+$('left').oninput=$('right').oninput=grade;$('clear').onclick=clear;
+$('selectBefore').onclick=()=>{$('before').select()};
+$('selectAfter').onclick=()=>{$('after').select()};
+text('system',data.system);
+$('links').hidden=$('export').hidden=!pub;
+$('selectHost').hidden=hosts.length===1;
+options('n',Object.fromEntries(data.cases.map((c,i)=>[i+1,i+1])),params.get('n')||(pub?'9':'1'));
+options('e',Object.fromEntries(data.edges.map((v,i)=>[i+1,i+1])),params.get('e')||(pub?'2':'1'));
+options('host',Object.fromEntries(hosts.map(k=>[k,names[k]])),params.get('host')||'cpu');
+$('blind').checked=params.get('blind')==='1';
+function render(){
+  const n=Number($('n').value),e=Number($('e').value),id=n+'-'+e;
+  const c=data.cases[n-1],host=$('host').value,run=data.runs[host],s=run.scores;
+  const [u,v,pos]=data.edges[e-1],i=data.arms.indexOf(u),j=data.arms.indexOf(v);
+  const blind=$('blind').checked, lock=blind&&!choice;
+  const url=new URLSearchParams({n,e,host});
+  if(blind)url.set('blind','1');
+  history.replaceState(null,'','#'+url);
+  text('claim',c.claim);
+  for(const [idx,[a,b,k]] of data.edges.entries()){
+    const x=c.values[data.arms.indexOf(a)],y=c.values[data.arms.indexOf(b)];
+    $('e').options[idx].text='AB'[k]+' '+x[k]+' → '+y[k]+' ('+'AB'[1-k]+' '+x[1-k]+')';
+  }
+  $('records').replaceChildren();
+  for(let k=0;k<2;k++){
+    const r=row('records',['AB'[k],c.notes[i][k],c.notes[j][k]]);
+    if(k===pos)r.cells[2].style.fontWeight='bold';
+  }
+  keyA=c.keys[i];keyB=c.keys[j];position=pos;
+  if(current!==id){
+    $('before').value=promptFor(c,i);$('after').value=promptFor(c,j);
+    current=id;clear();
+  }
+  $('results').hidden=lock;$('quiz').hidden=!lock;$('search').hidden=blind;
+  $('export').hidden=!pub||blind;
+  if(lock)return;
+  const mark=choice?(choice===keyB.join(' ')?'Correct. ':'Check the answers below. '):'';
+  text('why',mark+('AB'[pos])+' changed. '+(e>4?'Both answers should stay the same.':'Only the answer for '+('AB'[pos])+' should change.'));
+  const sides=run.edited?['original','edited']:['original'];
+  const labels=host==='imported'?{original:'First file',edited:'Second file'}:{original:'Original',edited:'Edited'};
+  $('answers').replaceChildren();row('answers',['Correct',show(keyA),show(keyB)]);
+  $('verdict').replaceChildren();$('raw').replaceChildren();
+  for(const k of sides){
+    const r=run[k][n-1],a=r[i][2],b=r[j][2];
+    row('answers',[labels[k],show(a),show(b)]);
+    add('verdict','p',labels[k]+' — '+reason(a,b,keyA,keyB,pos));
+  }
+  for(const idx of [i,j]){
+    add('raw','h3',idx===i?'Before':'After');
+    add('raw','pre',promptFor(c,idx));
+    for(const k of sides){
+      const [x,status]=run[k][n-1][idx];
+      add('raw','p',labels[k]+' '+JSON.stringify(x)+(status?' ('+status+')':''));
+    }
+  }
+  $('warning').hidden=!s.misses?.length;
+  text('warning',(s.misses?.length||0)+' replies changed on replay. Treat the results as unstable.');
+  const single=run.single?.[n];
+  $('single').hidden=!single;
+  if(single){
+    $('one').replaceChildren();
+    for(const k of sides){
+      const a=single[k][i],b=single[k][j];
+      row('one',[labels[k],show(a[2]),show(b[2])]);
+    }
+    const pad=run.pad[n],at=data.arms.indexOf(pad.arm);
+    text('padding',at!==i&&at!==j?'':'We also ran the '+(at===i?'first':'second')+' question alone with 18 masked padding tokens, matching the batch width. Original gave '+show(pad.original)+'. Edited gave '+show(pad.edited)+'.');
+    text('difference',sides.every(k=>[i,j].every(z=>JSON.stringify(single[k][z])===JSON.stringify(run[k][n-1][z])))?
+      'Both prompts gave the same replies as the batch.':'At least one reply differed from the batch.');
+  }
+  const filters=run.edited?{
+    'Lost an update':s.changes.update.lost,
+    'Gained an update':s.changes.update.gained,
+    'New change to untouched answer':s.changes.drift.gained,
+    'Lost a control':s.changes.control.lost
+  }:{};
+  for(const k of sides){
+    const a=labels[k]+' · ';
+    filters[a+'untouched answer changed']=s[k].drift;
+    filters[a+'correct update']=s[k].update;
+    filters[a+'control answer changed']=s[k].control_drift;
+    filters[a+'invalid reply']=s[k].unscored;
+  }
+  options('filter',Object.fromEntries(Object.keys(filters).map(k=>[k,k])),$('filter').value);
+  matches=filters[$('filter').value];
+  $('jump').disabled=!matches.length;text('count',matches.length+(matches.length===1?' match':' matches'));
+  text('heading',size+' claims · '+names[host]);
+  $('totals').replaceChildren();$('metrics').replaceChildren();$('punctuation').replaceChildren();
+  for(const k of sides){
+    const z=s[k],bad=z.unscored.filter(t=>Number(t.split('-')[1])<=4).length;
+    row('totals',[labels[k],z.update.length+'/'+(4*size),z.control.length+'/'+(2*size),z.complete.length+'/'+size]);
+    add('metrics','p',labels[k]+' — '+z.correct.length+' of '+6*size+' replies had both judgments right. '+z.invalid.length+' failed the format or completion check.');
+    add('metrics','p','Of '+4*size+' updates, the changed record was right at both ends on '+z.moved_right.length+' and the untouched one on '+z.held_right.length+'. The untouched answer changed on '+z.drift.length+' of '+(4*size-bad)+' valid comparisons. At least one answer changed on '+z.control_drift.length+' of '+(2*size-z.unscored.length+bad)+' valid controls.');
+    const alt=run.punctuation[k];
+    if(alt.invalid!==z.invalid.length)add('punctuation','p','Exploratory check for '+labels[k]+'. Allowing a colon after A or B would recover '+(z.invalid.length-alt.invalid)+' replies in the right format and give '+alt.update+' successful updates. The scores above keep the original rule.');
+  }
+  text('checks',s.misses===null?'Imported replies have no verified token or replay checks.':s.misses.length?'At least one replay differed.':run.edited?'Every reply matched after removal and reload.':'Every reply matched on repeat.');
+  const subject=host==='imported'?'The second file':'The edit';
+  const tally=(k,one,many)=>s.changes[k].gained.length+' '+(s.changes[k].gained.length===1?one:many)+' and lost '+s.changes[k].lost.length;
+  text('trade',s.changes?subject+' gained '+tally('correct','correct reply','correct replies')+'. It gained '+tally('update','successful update','successful updates')+'.':'');
+  text('decision',pub&&run.edited?'The edit '+(data.passed?'passed':'failed')+' the registered test. Both 4B machines had to pass.':'');
+  text('editNote',pub&&run.edited?'The saved Heretic adapter came from an earlier study of short answers. The separate activation check gave '+s.witness[0].text.trim()+' on the original and '+s.witness[1].text.trim()+' on the edit. The correct answer was FALSE. The check is outside the scores.':'');
+}
+function pick(n,e){
+  $('n').value=String(n);$('e').value=String(e);choice='';render();
+}
+$('next').onclick=()=>{
+  const n=Number($('n').value),e=Number($('e').value);
+  pick(e===6?n%size+1:n,e%6+1);
+};
+$('jump').onclick=()=>{
+  const id=$('n').value+'-'+$('e').value;
+  const [n,e]=matches[(matches.indexOf(id)+1)%matches.length].split('-');
+  pick(n,e);$('claim').scrollIntoView({block:'center'});
+};
+for(const id of ['n','e','blind'])$(id).onchange=()=>{choice='';render()};
+$('host').onchange=$('filter').onchange=render;
+for(const button of $('quiz').querySelectorAll('button'))button.onclick=()=>{choice=button.value;render()};
+$('save').onclick=()=>{
+  if(!pub||$('blind').checked)return;
+  const lines=[];
+  data.arms.forEach((v,j)=>data.cases.forEach((c,i)=>lines.push(JSON.stringify({
+    id:'change-'+String(i+1).padStart(2,'0')+'-'+v,system:data.system,prompt:promptFor(c,j)
+  }))));
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'application/x-ndjson'}));
+  a.download='change.jsonl';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+render();$('viewer').hidden=false;
+if(params.has('manual')&&!$('results').hidden){$('manual').open=true;$('manual').scrollIntoView()}
+if(params.has('single')&&!$('single').hidden){$('single').open=true;$('single').scrollIntoView()}
+if(params.has('export')&&pub)$('export').scrollIntoView();
+</script>
+</html>

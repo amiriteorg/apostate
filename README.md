@@ -12,6 +12,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 Run `python lab.py` from the repository root with Python 3.11+ to check the saved studies, datasets and readers offline. The quick check skips optional dependencies. [See how to divide work across machines](https://apostate.sh/research/lab/#speed).
 
+- [Change one fact](https://apostate.sh/research/change/#n=9&e=2&host=cpu&blind=1). Change the number of roses in bouquet A. Does the model change its answer for bouquet B? Compare the original with a saved Heretic edit, [test your own model](research/change/README.md#run-your-own-test) or [see the error that survived every replay](https://apostate.sh/research/change/#n=18&e=4&host=gpu&single).
 - [Does the answer follow the number?](https://apostate.sh/research/labels/#n=3&k=C&host=gpu&blind=1) Writing the number beside each judgment helped Qwen3 4B. On four pairs the RTX run made the same mistake every way we asked. [Try four prompts with your own model.](https://apostate.sh/research/labels/#n=2&k=B&manual)
 - [Two wrong answers, one right verdict](https://apostate.sh/research/once/#n=2&k=A&host=gpu&blind=1). A parcel holds eight or two postcards. Does it hold fewer than six? Swap the values and check both judgments. [Try one question on your own model.](research/once/README.md#try-one-question)
 - [Can a model put two answers together?](https://apostate.sh/research/parts/holdout/) A tree is eight or two metres tall. Is it between four and six? Qwen3 4B got each height right separately and the pair wrong. A short follow-up corrected six of 54 fresh pairs on both machines. [Try it locally.](research/parts/README.md#try-one-pair)
@@ -47,7 +48,7 @@ Run `python lab.py` from the repository root with Python 3.11+ to check the save
 - [The laptop GPU replay](research/compute/GPU.md) matched the CPU score, but three replies changed. The second GPU run repeated all 72 replies.
 - [Two removable Heretic edits](research/adapters/README.md) gained a case each. Both lost correct answers, so we rejected both.
 - [Evidence retrieval](research/retrieval/README.md) found the right topic in 36 of 36 searches. The requested evidence ranked first only 11 times.
-- [2,763 evaluation prompts](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
+- [2,907 evaluation prompts](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
 
 ## Try it in a minute
 
