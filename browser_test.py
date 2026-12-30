@@ -38,6 +38,73 @@ import verdict_study
 from audit import audit
 
 
+def check_owners(p, width):
+    """Match both prompt variants to Python and test the saved answer explorer."""
+    import owner_check
+    import owners
+    import visible
+
+    uri = (owners.HERE / "index.html").resolve().as_uri()
+    p.goto(uri + "#n=1&host=gpu&mode=single&side=alias&blind=1")
+    p.wait_for_selector("#quiz")
+    assert p.is_hidden("#results") and "delivers" not in p.inner_text("body")
+    p.click('#quiz button:text-is("1")')
+    assert "Correct." in p.inner_text("#why") and "Conflict" in p.inner_text("#choices")
+    p.click("#name")
+    assert p.is_visible("#quiz")
+    p.uncheck("#blind")
+    p.select_option("#topic", "8")
+    assert "Erin" in p.inner_text("#untouched")
+    before = p.inner_text("#choices")
+    p.click("#change")
+    assert "Neither name" in p.inner_text("#why") and p.inner_text("#choices") != before
+    for el in ["claims", "source", "breakdown", "control", "export"]:
+        p.click("#" + el + " summary")
+    for probe in (*owners.PROBES, "alone1", "alone2"):
+        p.select_option("#probe", probe)
+        q = probe.replace("alone", "check") + "-listed-1"
+        grid = visible.groups() if probe.startswith("alone") else owners.groups()
+        assert p.input_value("#question") == grid[q][7][0]
+        assert "Token IDs" in p.inner_text("#reply")
+    p.fill("#mine1", "YES")
+    p.fill("#mine2", "YES")
+    p.click("#check")
+    assert "Conflict" in p.inner_text("#feedback")
+    p.fill("#mine1", "NO")
+    p.fill("#mine2", "NO")
+    p.click("#check")
+    assert "NONE agrees" in p.inner_text("#feedback")
+    for button, n in [("saveTopic", 8), ("save", None)]:
+        with p.expect_download() as job:
+            p.click("#" + button)
+        assert job.value.path().read_bytes() == owner_check.cli.export(
+            owner_check.examples(n)
+        )
+    for host in ("cpu", "gpu", "small"):
+        p.select_option("#host", host)
+        assert p.is_visible("#control") == (host == "gpu")
+        for mode in ("batch", "single"):
+            p.select_option("#mode", mode)
+            for key in [
+                "conflict",
+                "flip",
+                "invalid",
+                "fixed",
+                "lost",
+                "layout",
+                "invented",
+            ]:
+                p.select_option("#filter", key)
+                if p.is_enabled("#next"):
+                    p.click("#next")
+                    assert p.evaluate(
+                        "key=>result(topic(),side,state).filters[key]", key
+                    )
+                assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert "host=small" in p.get_attribute("#link", "href")
+    print(width, "row checks, laptop control, browser scoring and 480 exports passed")
+
+
 def check_rows(p, width):
     """Check that the offline reader and the command line send identical prompts."""
     import absence
@@ -2454,6 +2521,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_owners(p, width)
         check_rows(p, width)
         check_steps(p, width)
         check_rules(p, width)

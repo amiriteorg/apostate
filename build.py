@@ -500,6 +500,7 @@ def pages(publish):
     import once
     import opinion
     import opposite_reader
+    import owner_reader
     import parts
     import precision_report
     import preserve_report
@@ -525,6 +526,7 @@ def pages(publish):
     publish(ROOT / "research/rules/index.html", rule_reader.published())
     publish(ROOT / "research/steps/index.html", step_reader.published())
     publish(ROOT / "research/rows/index.html", row_reader.published())
+    publish(ROOT / "research/owners/index.html", owner_reader.published())
     publish(ROOT / "research/resolve/index.html", resolve_reader.published())
     publish(ROOT / "research/links/index.html", link_reader.published())
     publish(ROOT / "research/roster/index.html", roster.published())

@@ -17,14 +17,14 @@ def questions(topic=None, custom=None):
     return rule_check.questions(topic, custom, rows)
 
 
-def examples(topic=None, custom=None):
-    for col, group in questions(topic, custom).items():
+def examples(topic=None, custom=None, study=rows):
+    for col, group in rule_check.questions(topic, custom, study).items():
         probe, side, slot = col.split("-")
         for i, (prompt, key) in zip(
             base.indices(1 if custom else topic), group, strict=True
         ):
-            cid = rule_check.case_id(i, custom, "rows")
-            state = rows.STATES[(int(slot) - 1 + i) % 2]
+            cid = rule_check.case_id(i, custom, study.HERE.name)
+            state = study.STATES[(int(slot) - 1 + i) % 2]
             yield {
                 "id": cid + "-" + col,
                 "case_id": cid,
@@ -32,7 +32,7 @@ def examples(topic=None, custom=None):
                 "side": side,
                 "state": state,
                 "probe": probe,
-                "protocol": rows.FORMAT,
+                "protocol": study.FORMAT,
                 "system": SYSTEM,
                 "prompt": prompt,
                 "expected": key,
@@ -47,8 +47,7 @@ def reference(people, owners):
     return matches[0] if matches else "NONE"
 
 
-def ask(topic, person, alias, first, a, second, b, generate):
-    """The local model sees names and the topic only. Compare the labels here."""
+def example_record(topic, person, alias, first, a, second, b):
     if (
         not all(partial_or.line(x) for x in (topic, person, alias, first, second, a, b))
         or a.casefold().rstrip(".") == b.casefold().rstrip(".")
@@ -71,6 +70,13 @@ def ask(topic, person, alias, first, a, second, b, generate):
         "labels": labels,
         "claims": labels,
     }
+    return row, expected
+
+
+def ask(topic, person, alias, first, a, second, b, generate):
+    """The local model sees names and the topic only. Compare the labels here."""
+    row, expected = example_record(topic, person, alias, first, a, second, b)
+    labels = row["labels"]
     prompt = rows.prompts(row, "listed")["index"]
     reply = generate(prompt)
     choice = name_report.reply(reply)

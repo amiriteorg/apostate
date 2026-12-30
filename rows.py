@@ -132,23 +132,25 @@ def groups(cases=None):
     return cols
 
 
+def structured(r):
+    for person in r["people"]:
+        yield {
+            "rule": r["rule"],
+            "aliases": [r["people"]],
+            "exclusive": True,
+            "entries": [
+                list(entry) for entry in zip(r["owners"], r["labels"], strict=True)
+            ],
+            "left": [person, r["claims"][0]],
+            "right": [person, r["claims"][1]],
+        }
+
+
 def records():
     """Export the same two claims for the existing deterministic roster checker."""
     for i, case in enumerate(read(HERE / "cases.json")):
         for state in STATES:
-            r = record(i, case, state)
-            for person in r["people"]:
-                yield {
-                    "rule": r["rule"],
-                    "aliases": [r["people"]],
-                    "exclusive": True,
-                    "entries": [
-                        list(entry)
-                        for entry in zip(r["owners"], r["labels"], strict=True)
-                    ],
-                    "left": [person, r["claims"][0]],
-                    "right": [person, r["claims"][1]],
-                }
+            yield from structured(record(i, case, state))
 
 
 if __name__ == "__main__":

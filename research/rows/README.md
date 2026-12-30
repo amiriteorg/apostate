@@ -96,6 +96,8 @@ Both checks reuse the same 24 topics on one device. The records are synthetic, w
 
 We used [local Qwen3 checkpoints](../compute/README.md), greedy bfloat16 decoding, batches of 24 and individual chats. The Ryzen workers used six threads each, with CPU placement adjusted during collection as other jobs ran. Wall times are unsuitable for speed comparisons. Between layouts the generated token IDs differed on 20 of 672 prompts on 4B Ryzen, 34 of 672 prompts on 4B RTX, 21 of 672 prompts on 1.7B Ryzen. Choose **Changed with batch size** to inspect them.
 
+In the [next study](../owners/README.md), we asked about each row in a fresh chat. A pair of YES replies exposed an error that a single choice could hide.
+
 ## Test your own model
 
 [Save 28 prompts](https://apostate.sh/research/rows/#n=4&export=1) for one topic. The reader also shows every original prompt, reply and token ID. It works offline. To use the command line, run from the repository root with a local checkpoint in place of `MODEL`.

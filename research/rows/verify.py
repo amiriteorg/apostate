@@ -343,15 +343,22 @@ def absence_recount():
 
 def originals():
     """Recreate the runner files, including the two separate Ryzen 4B workers."""
-    expected = load("raw")
+    return restore_files(
+        load("raw"),
+        [
+            (load, "cpu"),
+            (load, "small"),
+            (load, "gpu"),
+            (brief_load, "gpu"),
+            (absence_load, "gpu"),
+        ],
+    )
+
+
+def restore_files(expected, sources):
+    """Expand common runner records, checking the byte digest of each original."""
     files = {}
-    for source, host in [
-        (load, "cpu"),
-        (load, "small"),
-        (load, "gpu"),
-        (brief_load, "gpu"),
-        (absence_load, "gpu"),
-    ]:
+    for source, host in sources:
         data = source(host)
         answers = data["answers"]
         # Combining the two workers changes the header order. Restore the runner's wire format.

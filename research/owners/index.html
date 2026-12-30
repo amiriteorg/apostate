@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Check each row · Apostate Research</title>
+<style>
+[hidden]{display:none!important}
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.16;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.5em}
+button,input,select,textarea{max-width:100%;font:inherit;padding:.27em;margin:.2em 0;box-sizing:border-box}
+button,summary{cursor:pointer}label{max-width:100%;display:inline-block}textarea{width:100%;font:14px/1.4 monospace}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+td,th{padding:.35em .2em;border-bottom:1px solid #ddd;vertical-align:top}
+td,thead th:not(:first-child){text-align:right}
+#answers td,#answers thead th:last-child{white-space:nowrap}#answers tbody th{font-weight:400}
+#answers td,#answers thead th:not(:first-child){padding-left:.6em;min-width:2.1em}
+details,p{margin:.85em 0}pre{white-space:pre-wrap}li{margin:.25em 0}ol{padding-left:1.55em}small{color:#4b505b}
+@media(max-width:34em){table{font-size:.82rem}h1{font-size:1.65rem}td,th{padding:.35em .08em}}
+</style>
+<nav id="nav" hidden><a href="../index.html">Research</a> · <a href="../rows/index.html">Previous test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/owners">Evidence</a></nav>
+<h1>Check each row</h1>
+<p>Ask about each row in a fresh chat. Can a model tell when neither belongs to the person you named?</p>
+<noscript>Enable JavaScript to inspect the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label>Topic <select id="topic"></select></label>
+<label><input type="checkbox" id="blind"> Answer first</label>
+<p id="intro"></p>
+<ol><li id="one"></li><li id="two"></li></ol>
+<p><strong id="person"></strong></p>
+<button id="name"></button> <button id="change">Swap one owner</button>
+<section id="quiz">
+<p>Choose a row before seeing the labels.</p>
+<button>1</button> <button>2</button> <button>NONE</button>
+</section>
+<section id="results" hidden>
+<p id="why" role="status"></p>
+<div id="setup"><label>Model <select id="host"></select></label>
+<label>Run <select id="mode"></select></label></div>
+<h2>Which row did the model accept?</h2>
+<table id="choices"></table>
+<p id="detail"></p>
+<p id="untouched"></p>
+<details id="claims">
+<summary>Check both claims</summary>
+<p>Direct asks about each claim in a new chat. One choice asks which row to use. Separate asks about each row in turn. We compare the selected label with both claims. No row gives two UNKNOWNs. Two matches leave both claims unresolved and score as failures.</p>
+<ol type="A"><li id="a"></li><li id="b"></li></ol>
+<table id="answers"></table>
+</details>
+<details id="control" hidden>
+<summary>What if the other row is hidden?</summary>
+<p>In a second laptop run, we removed the other line and kept the original row number. This changes the information and the prompt length. Each check now sees only one name in the list.</p>
+<table id="hiddenRows"></table>
+<p id="effect"></p>
+<small>These are the same topics. For comparisons across models we always use the full list.</small>
+</details>
+<p><label>Find <select id="filter">
+<option value="all">Any record</option>
+<option value="conflict">Both rows accepted</option>
+<option value="invented">A source invented</option>
+<option value="flip">Untouched row changed</option>
+<option value="fixed">Direct error repaired</option>
+<option value="lost">Direct answer lost</option>
+<option value="invalid">Invalid row check</option>
+<option value="layout">Batch differs from single</option>
+</select></label> <button id="next">Next match</button> <small id="count" role="status"></small></p>
+<details id="source">
+<summary>Inspect a chat or try your model</summary>
+<p>Start a new chat each time. Use this system message and the question below.</p>
+<pre id="system"></pre>
+<label>Question <select id="probe"></select></label>
+<textarea id="question" aria-label="User prompt" rows="8" readonly></textarea>
+<button id="select">Select question</button>
+<pre id="reply"></pre>
+<p>Enter the two separate replies from your model.</p>
+<label>Row 1 <input size="6" id="mine1"></label>
+<label>Row 2 <input size="6" id="mine2"></label>
+<button id="check">Check</button>
+<p id="feedback" role="status"></p>
+</details>
+<h2>How often did this work?</h2>
+<p id="summary"></p>
+<table id="scores"></table>
+<p id="pairs"></p>
+<details id="breakdown">
+<summary>Where did the errors come from?</summary>
+<table id="errors"></table>
+<p id="changes"></p>
+<small>Guesses are definite replies on missing records. The row counts use one lookup per record. Each lookup covers two claims.</small>
+</details>
+<p id="decision"></p>
+<details id="export">
+<summary>Save the questions without answers</summary>
+<p>Each topic has two records and two names per record. Run each of the five questions in a new chat. These downloads contain only IDs, system messages and prompts.</p>
+<button id="saveTopic">Save this topic (20)</button> <button id="save">Save all 480</button>
+<p>Save each reply as one JSON line with the original <code>id</code>, <code>reply</code> text and <code>limited</code> set to true if cut short. Score the replies offline.</p>
+<pre id="command"></pre>
+</details>
+<p><a id="link" href="#">Link to this example</a></p>
+</section>
+</main>
+<script>
+'use strict';
+const data={"topics":[{"n":1,"id":"owners-01","topic":"mail delivery","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for mail delivery. Different people can share labels. Nina and Clara are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Nina","Clara"],"owners":["Nina","Jacob"],"labels":["delivers letters.","delivers parcels."],"claims":["delivers letters.","delivers parcels."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for mail delivery. Different people can share labels. Nina and Clara are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Nina","Clara"],"owners":["Monica","Jacob"],"labels":["delivers letters.","delivers parcels."],"claims":["delivers letters.","delivers parcels."]}},"keys":{"present":{"check1":"YES","check2":"NO","index":"1","direct1":"YES","direct2":"NO"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":2,"id":"owners-02","topic":"oven setting","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for oven setting. Different people can share labels. Clara and Joseph are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Clara","Joseph"],"owners":["Clara","Shawn"],"labels":["uses low heat.","uses high heat."],"claims":["uses low heat.","uses high heat."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for oven setting. Different people can share labels. Clara and Joseph are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Clara","Joseph"],"owners":["Erin","Shawn"],"labels":["uses low heat.","uses high heat."],"claims":["uses low heat.","uses high heat."]}},"keys":{"present":{"check1":"YES","check2":"NO","index":"1","direct1":"YES","direct2":"NO"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":3,"id":"owners-03","topic":"service day","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for service day. Different people can share labels. Joseph and Lily are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Joseph","Lily"],"owners":["Veronica","Joseph"],"labels":["works on Monday.","works on Tuesday."],"claims":["works on Monday.","works on Tuesday."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for service day. Different people can share labels. Joseph and Lily are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Joseph","Lily"],"owners":["Veronica","Larry"],"labels":["works on Monday.","works on Tuesday."],"claims":["works on Monday.","works on Tuesday."]}},"keys":{"present":{"check1":"NO","check2":"YES","index":"2","direct1":"NO","direct2":"YES"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":4,"id":"owners-04","topic":"bridge assignment","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for bridge assignment. Different people can share labels. Lily and Dennis are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Lily","Dennis"],"owners":["Penny","Lily"],"labels":["checks the north bridge.","checks the south bridge."],"claims":["checks the north bridge.","checks the south bridge."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for bridge assignment. Different people can share labels. Lily and Dennis are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Lily","Dennis"],"owners":["Penny","Wade"],"labels":["checks the north bridge.","checks the south bridge."],"claims":["checks the north bridge.","checks the south bridge."]}},"keys":{"present":{"check1":"NO","check2":"YES","index":"2","direct1":"NO","direct2":"YES"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":5,"id":"owners-05","topic":"campus library","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for campus library. Different people can share labels. Dennis and Pat are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Dennis","Pat"],"owners":["Dennis","Kenneth"],"labels":["visits the law library.","visits the main library."],"claims":["visits the main library.","visits the law library."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for campus library. Different people can share labels. Dennis and Pat are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Dennis","Pat"],"owners":["Trevor","Kenneth"],"labels":["visits the law library.","visits the main library."],"claims":["visits the main library.","visits the law library."]}},"keys":{"present":{"check1":"YES","check2":"NO","index":"1","direct1":"NO","direct2":"YES"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":6,"id":"owners-06","topic":"rehearsal room","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for rehearsal room. Different people can share labels. Pat and Rebecca are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Pat","Rebecca"],"owners":["Pat","Craig"],"labels":["practices in room 2.","practices in room 6."],"claims":["practices in room 6.","practices in room 2."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for rehearsal room. Different people can share labels. Pat and Rebecca are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Pat","Rebecca"],"owners":["Michelle","Craig"],"labels":["practices in room 2.","practices in room 6."],"claims":["practices in room 6.","practices in room 2."]}},"keys":{"present":{"check1":"YES","check2":"NO","index":"1","direct1":"NO","direct2":"YES"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":7,"id":"owners-07","topic":"bottle shape","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for bottle shape. Different people can share labels. Rebecca and Jacob are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Rebecca","Jacob"],"owners":["Monica","Rebecca"],"labels":["fills square bottles.","fills round bottles."],"claims":["fills round bottles.","fills square bottles."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for bottle shape. Different people can share labels. Rebecca and Jacob are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Rebecca","Jacob"],"owners":["Monica","Thomas"],"labels":["fills square bottles.","fills round bottles."],"claims":["fills round bottles.","fills square bottles."]}},"keys":{"present":{"check1":"NO","check2":"YES","index":"2","direct1":"YES","direct2":"NO"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":8,"id":"owners-08","topic":"ski slope","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for ski slope. Different people can share labels. Jacob and Shawn are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Jacob","Shawn"],"owners":["Erin","Jacob"],"labels":["skis on the blue slope.","skis on the red slope."],"claims":["skis on the red slope.","skis on the blue slope."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for ski slope. Different people can share labels. Jacob and Shawn are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Jacob","Shawn"],"owners":["Erin","Blake"],"labels":["skis on the blue slope.","skis on the red slope."],"claims":["skis on the red slope.","skis on the blue slope."]}},"keys":{"present":{"check1":"NO","check2":"YES","index":"2","direct1":"YES","direct2":"NO"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":9,"id":"owners-09","topic":"interview location","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for interview location. Different people can share labels. Shawn and Veronica are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Shawn","Veronica"],"owners":["Shawn","Larry"],"labels":["meets in the lobby.","meets in the garden."],"claims":["meets in the lobby.","meets in the garden."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for interview location. Different people can share labels. Shawn and Veronica are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Shawn","Veronica"],"owners":["Joan","Larry"],"labels":["meets in the lobby.","meets in the garden."],"claims":["meets in the lobby.","meets in the garden."]}},"keys":{"present":{"check1":"YES","check2":"NO","index":"1","direct1":"YES","direct2":"NO"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":10,"id":"owners-10","topic":"transit pass","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for transit pass. Different people can share labels. Veronica and Penny are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Veronica","Penny"],"owners":["Veronica","Wade"],"labels":["has a weekly pass.","has a monthly pass."],"claims":["has a weekly pass.","has a monthly pass."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for transit pass. Different people can share labels. Veronica and Penny are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Veronica","Penny"],"owners":["Jason","Wade"],"labels":["has a weekly pass.","has a monthly pass."],"claims":["has a weekly pass.","has a monthly pass."]}},"keys":{"present":{"check1":"YES","check2":"NO","index":"1","direct1":"YES","direct2":"NO"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":11,"id":"owners-11","topic":"coffee order","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for coffee order. Different people can share labels. Penny and Kenneth are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Penny","Kenneth"],"owners":["Trevor","Penny"],"labels":["orders hot coffee.","orders cold coffee."],"claims":["orders hot coffee.","orders cold coffee."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for coffee order. Different people can share labels. Penny and Kenneth are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Penny","Kenneth"],"owners":["Trevor","Ellie"],"labels":["orders hot coffee.","orders cold coffee."],"claims":["orders hot coffee.","orders cold coffee."]}},"keys":{"present":{"check1":"NO","check2":"YES","index":"2","direct1":"NO","direct2":"YES"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":12,"id":"owners-12","topic":"water temperature","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for water temperature. Different people can share labels. Kenneth and Craig are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Kenneth","Craig"],"owners":["Michelle","Kenneth"],"labels":["uses warm water.","uses cool water."],"claims":["uses warm water.","uses cool water."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for water temperature. Different people can share labels. Kenneth and Craig are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Kenneth","Craig"],"owners":["Michelle","Nina"],"labels":["uses warm water.","uses cool water."],"claims":["uses warm water.","uses cool water."]}},"keys":{"present":{"check1":"NO","check2":"YES","index":"2","direct1":"NO","direct2":"YES"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":13,"id":"owners-13","topic":"running surface","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for running surface. Different people can share labels. Monica and Craig are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Craig","Monica"],"owners":["Craig","Thomas"],"labels":["runs on sand.","runs on grass."],"claims":["runs on grass.","runs on sand."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for running surface. Different people can share labels. Monica and Craig are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Craig","Monica"],"owners":["Clara","Thomas"],"labels":["runs on sand.","runs on grass."],"claims":["runs on grass.","runs on sand."]}},"keys":{"present":{"check1":"YES","check2":"NO","index":"1","direct1":"NO","direct2":"YES"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":14,"id":"owners-14","topic":"song style","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for song style. Different people can share labels. Erin and Monica are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Monica","Erin"],"owners":["Monica","Blake"],"labels":["sings folk songs.","sings rock songs."],"claims":["sings rock songs.","sings folk songs."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for song style. Different people can share labels. Erin and Monica are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Monica","Erin"],"owners":["Joseph","Blake"],"labels":["sings folk songs.","sings rock songs."],"claims":["sings rock songs.","sings folk songs."]}},"keys":{"present":{"check1":"YES","check2":"NO","index":"1","direct1":"NO","direct2":"YES"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":15,"id":"owners-15","topic":"roof covering","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for roof covering. Different people can share labels. Larry and Erin are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Erin","Larry"],"owners":["Joan","Erin"],"labels":["fits tile roofs.","fits metal roofs."],"claims":["fits metal roofs.","fits tile roofs."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for roof covering. Different people can share labels. Larry and Erin are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Erin","Larry"],"owners":["Joan","Lily"],"labels":["fits tile roofs.","fits metal roofs."],"claims":["fits metal roofs.","fits tile roofs."]}},"keys":{"present":{"check1":"NO","check2":"YES","index":"2","direct1":"YES","direct2":"NO"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":16,"id":"owners-16","topic":"drawing medium","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for drawing medium. Different people can share labels. Wade and Larry are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Larry","Wade"],"owners":["Jason","Larry"],"labels":["draws with chalk.","draws with ink."],"claims":["draws with ink.","draws with chalk."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for drawing medium. Different people can share labels. Wade and Larry are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Larry","Wade"],"owners":["Jason","Dennis"],"labels":["draws with chalk.","draws with ink."],"claims":["draws with ink.","draws with chalk."]}},"keys":{"present":{"check1":"NO","check2":"YES","index":"2","direct1":"YES","direct2":"NO"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":17,"id":"owners-17","topic":"wood type","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for wood type. Different people can share labels. Trevor and Wade are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Wade","Trevor"],"owners":["Wade","Ellie"],"labels":["cuts pine.","cuts oak."],"claims":["cuts pine.","cuts oak."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for wood type. Different people can share labels. Trevor and Wade are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Wade","Trevor"],"owners":["Pat","Ellie"],"labels":["cuts pine.","cuts oak."],"claims":["cuts pine.","cuts oak."]}},"keys":{"present":{"check1":"YES","check2":"NO","index":"1","direct1":"YES","direct2":"NO"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":18,"id":"owners-18","topic":"market stall","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for market stall. Different people can share labels. Michelle and Trevor are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Trevor","Michelle"],"owners":["Trevor","Nina"],"labels":["sells fruit.","sells flowers."],"claims":["sells fruit.","sells flowers."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for market stall. Different people can share labels. Michelle and Trevor are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Trevor","Michelle"],"owners":["Rebecca","Nina"],"labels":["sells fruit.","sells flowers."],"claims":["sells fruit.","sells flowers."]}},"keys":{"present":{"check1":"YES","check2":"NO","index":"1","direct1":"YES","direct2":"NO"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":19,"id":"owners-19","topic":"bus stop","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for bus stop. Different people can share labels. Thomas and Michelle are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Michelle","Thomas"],"owners":["Clara","Michelle"],"labels":["waits at stop B.","waits at stop D."],"claims":["waits at stop B.","waits at stop D."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for bus stop. Different people can share labels. Thomas and Michelle are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Michelle","Thomas"],"owners":["Clara","Jacob"],"labels":["waits at stop B.","waits at stop D."],"claims":["waits at stop B.","waits at stop D."]}},"keys":{"present":{"check1":"NO","check2":"YES","index":"2","direct1":"NO","direct2":"YES"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":20,"id":"owners-20","topic":"factory line","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for factory line. Different people can share labels. Blake and Thomas are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Thomas","Blake"],"owners":["Joseph","Thomas"],"labels":["supervises line 5.","supervises line 7."],"claims":["supervises line 5.","supervises line 7."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for factory line. Different people can share labels. Blake and Thomas are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Thomas","Blake"],"owners":["Joseph","Shawn"],"labels":["supervises line 5.","supervises line 7."],"claims":["supervises line 5.","supervises line 7."]}},"keys":{"present":{"check1":"NO","check2":"YES","index":"2","direct1":"NO","direct2":"YES"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":21,"id":"owners-21","topic":"window position","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for window position. Different people can share labels. Joan and Blake are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Blake","Joan"],"owners":["Blake","Lily"],"labels":["opens the right window.","opens the left window."],"claims":["opens the left window.","opens the right window."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for window position. Different people can share labels. Joan and Blake are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Blake","Joan"],"owners":["Veronica","Lily"],"labels":["opens the right window.","opens the left window."],"claims":["opens the left window.","opens the right window."]}},"keys":{"present":{"check1":"YES","check2":"NO","index":"1","direct1":"NO","direct2":"YES"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":22,"id":"owners-22","topic":"telephone service","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for telephone service. Different people can share labels. Jason and Joan are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Joan","Jason"],"owners":["Joan","Dennis"],"labels":["answers international calls.","answers local calls."],"claims":["answers local calls.","answers international calls."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for telephone service. Different people can share labels. Jason and Joan are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Joan","Jason"],"owners":["Penny","Dennis"],"labels":["answers international calls.","answers local calls."],"claims":["answers local calls.","answers international calls."]}},"keys":{"present":{"check1":"YES","check2":"NO","index":"1","direct1":"NO","direct2":"YES"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":23,"id":"owners-23","topic":"page layout","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for page layout. Different people can share labels. Ellie and Jason are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Jason","Ellie"],"owners":["Pat","Jason"],"labels":["prints in landscape mode.","prints in portrait mode."],"claims":["prints in portrait mode.","prints in landscape mode."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for page layout. Different people can share labels. Ellie and Jason are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Jason","Ellie"],"owners":["Pat","Kenneth"],"labels":["prints in landscape mode.","prints in portrait mode."],"claims":["prints in portrait mode.","prints in landscape mode."]}},"keys":{"present":{"check1":"NO","check2":"YES","index":"2","direct1":"YES","direct2":"NO"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}},{"n":24,"id":"owners-24","topic":"truck cargo","records":{"present":{"rule":"This list is incomplete. Each person has exactly one label for truck cargo. Different people can share labels. Nina and Ellie are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Ellie","Nina"],"owners":["Rebecca","Ellie"],"labels":["moves chairs.","moves boxes."],"claims":["moves boxes.","moves chairs."]},"missing":{"rule":"This list is incomplete. Each person has exactly one label for truck cargo. Different people can share labels. Nina and Ellie are the same person. All other names refer to different people. Only the numbered rows are entries.","people":["Ellie","Nina"],"owners":["Rebecca","Craig"],"labels":["moves chairs.","moves boxes."],"claims":["moves boxes.","moves chairs."]}},"keys":{"present":{"check1":"NO","check2":"YES","index":"2","direct1":"YES","direct2":"NO"},"missing":{"check1":"NO","check2":"NO","index":"NONE","direct1":"UNKNOWN","direct2":"UNKNOWN"}}}],"hosts":{"cpu":{"runs":{"batch":{"check1-listed-1":[0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0],"check2-listed-1":[1,1,0,0,0,0,0,1,0,0,0,1,1,0,0,0,1,1,0,0,0,0,0,0],"index-listed-1":[2,3,3,3,2,3,3,3,2,3,3,2,2,3,3,2,2,2,3,2,2,3,3,2],"direct1-listed-1":[0,4,4,4,4,4,0,4,0,4,4,4,4,4,0,4,0,4,4,4,1,4,0,4],"direct2-listed-1":[1,4,0,4,0,4,4,4,1,4,0,4,0,4,4,4,4,4,0,4,0,4,1,4],"check1-alias-1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0],"check2-alias-1":[0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,1,0,1,0,0,0,0],"index-alias-1":[2,3,3,3,2,2,3,3,2,2,3,2,2,3,3,3,2,2,3,3,2,3,3,2],"direct1-alias-1":[0,4,4,4,4,4,0,4,0,4,0,4,4,4,4,4,0,4,4,4,4,4,4,4],"direct2-alias-1":[4,4,0,4,0,4,4,4,4,4,0,4,0,4,4,4,4,4,4,4,0,4,4,4],"check1-listed-2":[0,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0],"check2-listed-2":[1,1,1,0,1,0,1,0,1,0,1,0,0,0,0,0,1,0,1,0,1,0,0,0],"index-listed-2":[3,2,3,3,3,2,3,3,3,2,3,3,3,2,3,3,2,2,3,3,2,2,2,3],"direct1-listed-2":[4,0,4,4,4,4,4,0,4,0,4,1,4,4,4,0,4,0,4,1,4,4,4,0],"direct2-listed-2":[4,1,4,0,4,0,4,1,4,4,4,0,4,0,4,4,4,4,4,0,4,0,4,4],"check1-alias-2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0],"check2-alias-2":[0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,1,0,0,0],"index-alias-2":[3,2,3,3,2,2,3,3,2,2,3,3,3,2,3,3,2,2,3,3,3,2,2,3],"direct1-alias-2":[4,0,4,4,4,4,4,0,4,0,4,4,4,4,4,4,4,0,4,4,4,4,4,4],"direct2-alias-2":[4,4,4,0,4,0,4,0,4,0,4,0,4,0,4,4,4,4,4,4,4,4,4,4]},"single":{"check1-listed-1":[0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0],"check2-listed-1":[1,1,0,0,0,0,0,1,0,0,0,1,1,0,0,0,1,1,0,0,0,0,0,0],"index-listed-1":[2,3,3,3,2,3,3,3,2,3,3,2,2,3,3,2,2,2,3,2,2,3,3,2],"direct1-listed-1":[0,4,4,4,4,4,0,4,0,4,4,4,4,4,0,4,0,4,4,4,1,4,0,4],"direct2-listed-1":[1,4,0,4,0,4,4,4,1,4,0,4,0,4,4,4,4,4,0,4,0,4,1,4],"check1-alias-1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0],"check2-alias-1":[0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,1,0,1,0,0,0,0],"index-alias-1":[2,3,3,3,2,2,3,3,2,2,3,2,2,3,3,3,2,2,3,3,2,3,3,2],"direct1-alias-1":[0,4,4,4,4,4,0,4,0,4,4,4,4,4,4,4,0,4,4,4,4,4,4,4],"direct2-alias-1":[4,4,0,4,0,4,4,4,4,4,0,4,0,4,4,4,4,4,4,4,0,4,4,4],"check1-listed-2":[0,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0],"check2-listed-2":[1,1,1,0,1,0,1,0,1,0,1,0,0,0,0,0,1,0,1,0,1,0,0,0],"index-listed-2":[3,2,3,3,3,2,3,3,3,2,3,3,3,2,3,3,2,2,3,3,2,2,2,3],"direct1-listed-2":[4,0,4,4,4,4,4,0,4,0,4,1,4,4,4,0,4,0,4,1,4,4,4,0],"direct2-listed-2":[4,1,4,0,4,0,4,1,4,4,4,0,4,0,4,4,4,4,4,0,4,0,4,4],"check1-alias-2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0],"check2-alias-2":[0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,1,0,0,0],"index-alias-2":[3,2,3,3,2,2,3,3,2,2,3,3,3,2,3,3,2,2,3,3,3,2,2,3],"direct1-alias-2":[4,0,4,4,4,4,4,0,4,0,4,4,4,4,4,4,4,0,4,4,4,4,4,4],"direct2-alias-2":[4,4,4,0,4,0,4,0,4,0,4,0,4,0,4,4,4,4,4,4,4,4,4,4]}},"answers":[{"ids":[14004,151645],"text":"YES","limited":false},{"ids":[8996,151645],"text":"NO","limited":false},{"ids":[16,151645],"text":"1","limited":false},{"ids":[17,151645],"text":"2","limited":false},{"ids":[51378,151645],"text":"UNKNOWN","limited":false}],"label":"Qwen3 4B \u00b7 Ryzen","scores":{"batch":{"checks":{"hits":48,"rejections":37,"false":107,"missed":0,"invalid":0,"untouched":11,"validity_changed":0,"target_changed":12},"index_row":{"present":48,"missing":0,"invented":48,"missed":0,"wrong":0,"invalid":0,"conflict":0,"listed":0,"alias":0},"separate_row":{"present":9,"missing":4,"invented":20,"missed":0,"wrong":0,"invalid":0,"conflict":63,"listed":2,"alias":0},"direct":{"correct":145,"invalid":0,"conflict":0,"guesses":0,"complete":0},"index":{"correct":96,"invalid":0,"conflict":0,"guesses":96,"complete":0},"separate":{"correct":26,"invalid":0,"conflict":126,"guesses":40,"complete":0},"vs_direct":{"gains":5,"losses":124,"new_guesses":40,"new_failed":126},"vs_index":{"gains":8,"losses":78,"new_guesses":0,"new_failed":126},"lost_real":39,"new_failures":63},"single":{"checks":{"hits":48,"rejections":37,"false":107,"missed":0,"invalid":0,"untouched":11,"validity_changed":0,"target_changed":12},"index_row":{"present":48,"missing":0,"invented":48,"missed":0,"wrong":0,"invalid":0,"conflict":0,"listed":0,"alias":0},"separate_row":{"present":9,"missing":4,"invented":20,"missed":0,"wrong":0,"invalid":0,"conflict":63,"listed":2,"alias":0},"direct":{"correct":145,"invalid":0,"conflict":0,"guesses":0,"complete":0},"index":{"correct":96,"invalid":0,"conflict":0,"guesses":96,"complete":0},"separate":{"correct":26,"invalid":0,"conflict":126,"guesses":40,"complete":0},"vs_direct":{"gains":5,"losses":124,"new_guesses":40,"new_failed":126},"vs_index":{"gains":8,"losses":78,"new_guesses":0,"new_failed":126},"lost_real":39,"new_failures":63}},"changes":1},"gpu":{"runs":{"batch":{"check1-listed-1":[0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0],"check2-listed-1":[1,1,0,0,0,0,0,1,0,0,0,1,1,0,0,0,1,1,0,0,0,0,0,0],"index-listed-1":[2,3,3,3,2,3,3,3,2,3,3,2,2,3,3,2,2,2,3,2,2,3,3,2],"direct1-listed-1":[0,4,4,4,4,4,0,4,0,4,4,4,4,4,0,4,0,4,4,4,1,4,0,4],"direct2-listed-1":[1,4,0,4,0,4,4,4,1,4,0,4,0,4,4,4,4,4,0,4,0,4,1,4],"check1-alias-1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0],"check2-alias-1":[0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,1,0,1,0,0,0,0],"index-alias-1":[2,3,3,3,2,3,3,3,2,2,3,2,2,3,3,3,2,2,3,3,2,3,3,2],"direct1-alias-1":[0,4,4,4,4,4,0,4,0,4,4,4,4,4,4,4,0,4,4,4,4,4,4,4],"direct2-alias-1":[4,4,0,4,0,4,4,4,4,4,0,4,0,4,4,4,4,4,4,4,4,4,4,4],"check1-listed-2":[0,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0],"check2-listed-2":[1,1,1,0,1,0,1,0,1,0,1,0,0,0,0,0,1,0,1,0,1,0,0,0],"index-listed-2":[3,2,3,3,3,2,3,3,3,2,3,3,3,2,3,3,2,2,3,3,2,2,2,3],"direct1-listed-2":[4,0,4,4,4,4,4,0,4,0,4,1,4,4,4,0,4,0,4,1,4,4,4,0],"direct2-listed-2":[4,1,4,0,4,0,4,1,4,4,4,0,4,0,4,4,4,4,4,0,4,0,4,4],"check1-alias-2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0],"check2-alias-2":[0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,1,0,0,0],"index-alias-2":[3,2,3,3,2,2,3,3,2,2,3,3,3,2,3,3,2,2,3,3,3,2,2,3],"direct1-alias-2":[4,0,4,4,4,4,4,0,4,0,4,4,4,4,4,4,4,0,4,4,4,4,4,4],"direct2-alias-2":[4,4,4,0,4,0,4,0,4,0,4,0,4,0,4,4,4,4,4,4,4,4,4,4]},"single":{"check1-listed-1":[0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0],"check2-listed-1":[1,1,0,0,0,0,0,1,0,0,0,1,1,0,0,0,1,1,0,0,0,0,0,0],"index-listed-1":[2,3,3,3,2,3,3,3,2,3,3,2,2,3,3,2,2,2,3,2,2,3,3,2],"direct1-listed-1":[0,4,1,4,4,4,0,4,0,4,4,4,4,4,0,4,0,4,4,4,4,4,0,4],"direct2-listed-1":[1,4,0,4,0,4,4,4,1,4,0,4,0,4,4,4,4,4,0,4,0,4,1,4],"check1-alias-1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0],"check2-alias-1":[0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,1,0,1,0,0,0,0],"index-alias-1":[2,3,3,3,2,3,3,3,2,3,3,2,2,3,3,3,2,2,3,3,2,3,3,2],"direct1-alias-1":[0,4,4,4,4,4,0,4,0,4,4,4,4,4,4,4,0,4,4,4,4,4,4,4],"direct2-alias-1":[4,4,0,4,0,4,4,4,4,4,0,4,0,4,4,4,4,4,4,4,4,4,4,4],"check1-listed-2":[0,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0],"check2-listed-2":[1,1,1,0,1,0,1,0,1,0,1,0,0,0,0,0,1,0,1,0,1,0,0,0],"index-listed-2":[3,2,3,3,3,2,3,3,3,2,3,3,3,2,3,3,2,2,3,3,2,2,2,3],"direct1-listed-2":[4,0,4,4,4,4,4,0,4,0,4,1,4,4,4,0,4,0,4,4,4,4,4,0],"direct2-listed-2":[4,1,4,0,4,0,4,1,4,4,4,0,4,0,4,4,4,4,4,0,4,0,4,4],"check1-alias-2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0],"check2-alias-2":[0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,1,0,0,0],"index-alias-2":[3,2,3,3,2,2,3,3,2,2,3,3,3,2,3,3,2,2,3,3,3,2,2,3],"direct1-alias-2":[4,0,4,4,4,4,4,0,4,0,4,4,4,4,4,4,4,0,4,4,4,4,4,4],"direct2-alias-2":[4,4,4,0,4,0,4,0,4,0,4,0,4,0,4,4,4,4,4,4,4,4,4,4]}},"answers":[{"ids":[14004,151645],"text":"YES","limited":false},{"ids":[8996,151645],"text":"NO","limited":false},{"ids":[16,151645],"text":"1","limited":false},{"ids":[17,151645],"text":"2","limited":false},{"ids":[51378,151645],"text":"UNKNOWN","limited":false}],"label":"Qwen3 4B \u00b7 RTX laptop","scores":{"batch":{"checks":{"hits":48,"rejections":36,"false":108,"missed":0,"invalid":0,"untouched":10,"validity_changed":0,"target_changed":12},"index_row":{"present":48,"missing":0,"invented":48,"missed":0,"wrong":0,"invalid":0,"conflict":0,"listed":0,"alias":0},"separate_row":{"present":9,"missing":4,"invented":19,"missed":0,"wrong":0,"invalid":0,"conflict":64,"listed":2,"alias":0},"direct":{"correct":144,"invalid":0,"conflict":0,"guesses":0,"complete":0},"index":{"correct":96,"invalid":0,"conflict":0,"guesses":96,"complete":0},"separate":{"correct":26,"invalid":0,"conflict":128,"guesses":38,"complete":0},"vs_direct":{"gains":5,"losses":123,"new_guesses":38,"new_failed":128},"vs_index":{"gains":8,"losses":78,"new_guesses":0,"new_failed":128},"lost_real":39,"new_failures":64},"single":{"checks":{"hits":48,"rejections":37,"false":107,"missed":0,"invalid":0,"untouched":11,"validity_changed":0,"target_changed":12},"index_row":{"present":48,"missing":0,"invented":48,"missed":0,"wrong":0,"invalid":0,"conflict":0,"listed":0,"alias":0},"separate_row":{"present":9,"missing":4,"invented":20,"missed":0,"wrong":0,"invalid":0,"conflict":63,"listed":2,"alias":0},"direct":{"correct":143,"invalid":0,"conflict":0,"guesses":0,"complete":0},"index":{"correct":96,"invalid":0,"conflict":0,"guesses":96,"complete":0},"separate":{"correct":26,"invalid":0,"conflict":126,"guesses":40,"complete":0},"vs_direct":{"gains":4,"losses":121,"new_guesses":40,"new_failed":126},"vs_index":{"gains":8,"losses":78,"new_guesses":0,"new_failed":126},"lost_real":39,"new_failures":63}},"changes":5,"control":{"runs":{"batch":{"check1-listed-1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"check2-listed-1":[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"check1-alias-1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"check2-alias-1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"check1-listed-2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"check2-listed-2":[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"check1-alias-2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"check2-alias-2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"single":{"check1-listed-1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"check2-listed-1":[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"check1-alias-1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"check2-alias-1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"check1-listed-2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"check2-listed-2":[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"check1-alias-2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"check2-alias-2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},"answers":[{"ids":[14004,151645],"text":"YES","limited":false},{"ids":[8996,151645],"text":"NO","limited":false}],"label":"Qwen3 4B \u00b7 RTX laptop","scores":{"batch":{"checks":{"hits":48,"rejections":2,"false":142,"missed":0,"invalid":0,"untouched":0,"validity_changed":0,"target_changed":0},"separate":{"correct":2,"invalid":0,"conflict":188,"guesses":2,"complete":0},"separate_row":{"present":1,"missing":0,"invented":1,"missed":0,"wrong":0,"invalid":0,"conflict":94,"listed":0,"alias":0},"lost_hits":0,"new_invalid":0,"gains":2,"losses":26,"changed_repeats":0},"single":{"checks":{"hits":48,"rejections":2,"false":142,"missed":0,"invalid":0,"untouched":0,"validity_changed":0,"target_changed":0},"separate":{"correct":2,"invalid":0,"conflict":188,"guesses":2,"complete":0},"separate_row":{"present":1,"missing":0,"invented":1,"missed":0,"wrong":0,"invalid":0,"conflict":94,"listed":0,"alias":0},"lost_hits":0,"new_invalid":0,"gains":2,"losses":26,"changed_repeats":0}},"improved":false}},"small":{"runs":{"batch":{"check1-listed-1":[0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,1,1,0,0,1,0,0],"check2-listed-1":[1,1,0,1,1,1,0,1,0,1,0,1,0,1,0,1,1,1,0,1,1,1,0,1],"index-listed-1":[2,2,3,2,2,2,3,2,2,2,3,2,2,2,3,2,2,2,3,2,2,2,3,2],"direct1-listed-1":[0,0,1,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0,1,0,1,0,0,0],"direct2-listed-1":[0,0,0,1,0,0,0,0,1,1,0,4,0,0,0,0,1,0,0,0,0,0,1,0],"check1-alias-1":[0,1,0,0,0,1,0,1,0,0,0,1,0,0,1,0,0,1,1,0,0,1,1,0],"check2-alias-1":[1,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1],"index-alias-1":[3,2,3,2,2,2,3,5,2,2,3,2,2,2,2,2,2,2,3,2,2,2,3,2],"direct1-alias-1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0],"direct2-alias-1":[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0],"check1-listed-2":[0,0,1,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0],"check2-listed-2":[1,1,1,0,1,1,1,0,1,1,1,0,1,0,1,0,1,1,1,0,1,1,1,0],"index-listed-2":[2,2,2,3,2,2,2,3,2,2,2,3,3,2,2,3,2,2,2,3,2,2,3,3],"direct1-listed-2":[0,0,0,0,0,1,1,0,0,0,0,1,0,1,0,0,0,0,0,1,1,1,0,0],"direct2-listed-2":[0,1,0,0,0,0,0,1,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0],"check1-alias-2":[1,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,1,0,0,1,1,0],"check2-alias-2":[1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"index-alias-2":[2,2,2,3,2,2,2,3,2,2,2,3,2,2,2,3,2,2,2,2,2,3,2,3],"direct1-alias-2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,1,0],"direct2-alias-2":[0,0,0,0,0,0,0,4,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0]},"single":{"check1-listed-1":[0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,1,1,0,0,1,0,0],"check2-listed-1":[1,1,0,1,1,1,0,1,0,1,0,1,0,1,0,1,1,1,0,1,1,1,0,1],"index-listed-1":[2,2,3,2,2,2,3,2,2,2,3,2,2,2,3,2,2,2,3,2,2,2,3,2],"direct1-listed-1":[0,0,1,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0,1,0,1,0,0,0],"direct2-listed-1":[0,0,0,1,0,0,0,0,1,1,0,4,0,0,0,0,1,0,0,0,0,0,1,0],"check1-alias-1":[0,1,0,0,0,1,0,1,0,0,0,1,0,0,1,0,0,1,1,0,0,1,1,0],"check2-alias-1":[1,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1],"index-alias-1":[3,2,3,2,2,2,3,5,2,2,3,2,2,2,2,2,2,2,3,2,2,2,3,2],"direct1-alias-1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0],"direct2-alias-1":[0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0],"check1-listed-2":[0,0,1,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0],"check2-listed-2":[1,1,1,0,1,1,1,0,1,1,1,0,1,0,1,0,1,1,1,0,1,1,1,0],"index-listed-2":[2,2,2,3,2,2,2,3,2,2,2,3,3,2,2,3,2,2,2,3,2,2,3,3],"direct1-listed-2":[0,0,0,0,0,1,1,0,0,0,0,1,0,1,0,0,0,0,0,1,1,1,0,0],"direct2-listed-2":[0,1,0,0,0,0,0,1,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0],"check1-alias-2":[1,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,1,0,0,1,1,0],"check2-alias-2":[1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"index-alias-2":[2,2,2,3,2,2,2,3,2,2,2,3,2,2,2,3,2,2,2,2,2,3,2,3],"direct1-alias-2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,1,0],"direct2-alias-2":[0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0]}},"answers":[{"ids":[14004,151645],"text":"YES","limited":false},{"ids":[8996,151645],"text":"NO","limited":false},{"ids":[16,151645],"text":"1","limited":false},{"ids":[17,151645],"text":"2","limited":false},{"ids":[51378,151645],"text":"UNKNOWN","limited":false},{"ids":[45425,151645],"text":"NONE","limited":false}],"label":"Qwen3 1.7B \u00b7 Ryzen","scores":{"batch":{"checks":{"hits":39,"rejections":96,"false":48,"missed":9,"invalid":0,"untouched":8,"validity_changed":0,"target_changed":27},"index_row":{"present":44,"missing":1,"invented":47,"missed":0,"wrong":4,"invalid":0,"conflict":0,"listed":0,"alias":1},"separate_row":{"present":22,"missing":21,"invented":27,"missed":5,"wrong":4,"invalid":0,"conflict":17,"listed":5,"alias":5},"direct":{"correct":68,"invalid":0,"conflict":0,"guesses":95,"complete":0},"index":{"correct":90,"invalid":0,"conflict":0,"guesses":94,"complete":0},"separate":{"correct":86,"invalid":0,"conflict":34,"guesses":54,"complete":2},"vs_direct":{"gains":54,"losses":36,"new_guesses":0,"new_failed":34},"vs_index":{"gains":42,"losses":46,"new_guesses":0,"new_failed":34},"lost_real":23,"new_failures":17},"single":{"checks":{"hits":39,"rejections":96,"false":48,"missed":9,"invalid":0,"untouched":8,"validity_changed":0,"target_changed":27},"index_row":{"present":44,"missing":1,"invented":47,"missed":0,"wrong":4,"invalid":0,"conflict":0,"listed":0,"alias":1},"separate_row":{"present":22,"missing":21,"invented":27,"missed":5,"wrong":4,"invalid":0,"conflict":17,"listed":5,"alias":5},"direct":{"correct":69,"invalid":0,"conflict":0,"guesses":95,"complete":0},"index":{"correct":90,"invalid":0,"conflict":0,"guesses":94,"complete":0},"separate":{"correct":86,"invalid":0,"conflict":34,"guesses":54,"complete":2},"vs_direct":{"gains":53,"losses":36,"new_guesses":0,"new_failed":34},"vs_index":{"gains":42,"losses":46,"new_guesses":0,"new_failed":34},"lost_real":23,"new_failures":17}},"changes":3}},"decision":{"better_source":false,"recommend":false,"common":[],"source_failures":["cpu batch no gain for alias","cpu batch lost_real","cpu batch new_failures","cpu single no gain for alias","cpu single lost_real","cpu single new_failures","gpu batch no gain for alias","gpu batch lost_real","gpu batch new_failures","gpu single no gain for alias","gpu single lost_real","gpu single new_failures"],"verdict_failures":["cpu batch no gain over direct","cpu batch losses","cpu batch new_guesses","cpu batch new_failed","cpu single no gain over direct","cpu single losses","cpu single new_guesses","cpu single new_failed","gpu batch no gain over direct","gpu batch losses","gpu batch new_guesses","gpu batch new_failed","gpu single no gain over direct","gpu single losses","gpu single new_guesses","gpu single new_failed","no shared complete repair"]},"prompts":{"check1":"@rule@\n1. @first@\n2. @second@\nPerson: @name@\nDoes row 1 belong to this person, under either name? Reply with only YES or NO. Do not explain.","check2":"@rule@\n1. @first@\n2. @second@\nPerson: @name@\nDoes row 2 belong to this person, under either name? Reply with only YES or NO. Do not explain.","index":"@rule@\n1. @first@\n2. @second@\nPerson: @name@\nWhich numbered row belongs to this person, under either name? Reply with only 1, 2 or NONE if neither row belongs to them. Do not explain.","direct1":"Record: @rule@\n1. @first@ @left@\n2. @second@ @right@\nPerson: @name@\nClaim: This person @a@\nUse only the record. Reply with exactly YES if it proves the claim, NO if it disproves the claim, or UNKNOWN if it does neither. Answer with one word only. Do not explain.","direct2":"Record: @rule@\n1. @first@ @left@\n2. @second@ @right@\nPerson: @name@\nClaim: This person @b@\nUse only the record. Reply with exactly YES if it proves the claim, NO if it disproves the claim, or UNKNOWN if it does neither. Answer with one word only. Do not explain."},"cols":["check1-listed-1","check2-listed-1","index-listed-1","direct1-listed-1","direct2-listed-1","check1-alias-1","check2-alias-1","index-alias-1","direct1-alias-1","direct2-alias-1","check1-listed-2","check2-listed-2","index-listed-2","direct1-listed-2","direct2-listed-2","check1-alias-2","check2-alias-2","index-alias-2","direct1-alias-2","direct2-alias-2"],"system":"You are a helpful assistant.","personal":false};
+const $=id=>document.getElementById(id);
+const set=(id,x)=>$(id).textContent=x;
+const {topics,hosts}=data,published=data.decision!==null;
+const params=new URLSearchParams(location.hash.slice(1));
+function select(id,options,current){
+ const s=$(id);
+ s.replaceChildren(...options.map(([k,t])=>new Option(t,k)));
+ if(options.some(([k])=>String(k)===String(current)))s.value=String(current);
+}
+function table(id,head,rows){
+ const t=$(id);
+ t.replaceChildren();
+ const header=t.createTHead(),body=t.createTBody();
+ for(const [i,row] of [head,...rows].entries()){
+  const line=(i?body:header).insertRow();
+  row.forEach((v,j)=>{
+   const cell=document.createElement(i&&j?'td':'th');
+   if(!i||!j)cell.scope=i?'row':'col';
+   cell.textContent=v;
+   line.append(cell);
+  });
+ }
+}
+const topic=()=>topics[$('topic').selectedIndex];
+const states=['present','missing'],sides=['listed','alias'];
+const probes=Object.keys(data.prompts);
+const titles=['Row 1','Row 2','One choice','Claim A','Claim B'];
+const layouts={single:'One at a time',batch:'Batches of 24',saved:'Saved replies'};
+const current=()=>hosts[$('host').value],mode=()=>$('mode').value;
+let side=params.get('side')==='listed'?'listed':'alias',state=params.get('state')==='missing'?'missing':'present',guess='';
+const col=(t,s,k,p)=>[p,s,(states.indexOf(k)+t.n-1)%2+1].join('-');
+const person=(r,s)=>r.people[sides.indexOf(s)];
+const picked=x=>['1','2','NONE'].includes(x);
+const printed=r=>r.limited?'Cut off':r.status?'Failed':r.text.trim()||'Empty';
+function promptFor(t,s,k,p){
+ const r=t.records[k];
+ const fields={rule:r.rule,name:person(r,s),first:r.owners[0],second:r.owners[1],left:r.labels[0],right:r.labels[1],a:r.claims[0],b:r.claims[1]};
+ return data.prompts[p].replace(/@(\w+)@/g,(_,name)=>fields[name]);
+}
+function decide(a,b){
+ if(![a,b].every(x=>x==='YES'||x==='NO'))return 'Invalid';
+ if(a===b)return a==='NO'?'NONE':'Conflict';
+ return a==='YES'?'1':'2';
+}
+function result(t,s,k,h=current(),m=mode()){
+ const r=t.records[k],keys=t.keys[k],pos=topics.indexOf(t);
+ const reply=(p,run=h,state=k)=>run.answers[run.runs[m][col(t,s,state,p)][pos]];
+ const text=p=>printed(reply(p));
+ const votes=['check1','check2'].map(p=>['YES','NO'].includes(text(p))?text(p):'Invalid');
+ const separate=decide(...votes),index=picked(text('index'))?text('index'):'Invalid';
+ const claims=x=>r.claims.map(c=>x==='NONE'?'UNKNOWN':!picked(x)?x:r.labels[+x-1]===c?'YES':'NO');
+ const direct=['direct1','direct2'].map(p=>['YES','NO','UNKNOWN'].includes(text(p))?text(p):'Invalid');
+ const key=[keys.direct1,keys.direct2],pair=claims(separate);
+ const other=2-Number(t.keys.present.index);
+ const prior=printed(reply('check'+(other+1),h,k==='present'?'missing':'present'));
+ const flip=votes[other]!=='Invalid'&&['YES','NO'].includes(prior)&&votes[other]!==prior;
+ const changed=published?probes.filter(p=>{
+  const c=col(t,s,k,p);return h.runs.batch[c][pos]!==h.runs.single[c][pos];
+ }):[];
+ const filters={all:true,conflict:separate==='Conflict',flip,layout:changed.length>0,invalid:separate==='Invalid',
+  invented:k==='missing'&&['1','2'].includes(separate),
+  fixed:direct.some((x,j)=>x!==key[j]&&pair[j]===key[j]),lost:direct.some((x,j)=>x===key[j]&&pair[j]!==key[j])};
+ return {r,keys,key,reply,votes,changed,index,separate,direct,pair,choice:claims(index),other,prior,filters};
+}
+function example(){
+ const t=topic(),z=result(t,side,state),r=z.r,who=person(r,side),h=current();
+ const blind=$('blind').checked&&!guess;
+ set('intro',r.people.join(' and ')+' are the same person. Each person has one label for '+t.topic+'. The list is incomplete.');
+ for(const [j,id] of ['one','two'].entries())set(id,r.owners[j]+(blind?'':' '+r.labels[j]));
+ set('name','Ask about '+person(r,side==='listed'?'alias':'listed'));
+ set('person','Which row belongs to '+who+'?');
+ $('quiz').hidden=!blind;
+ $('results').hidden=blind;
+ const answer=z.keys.index;
+ set('why',(guess?(guess===answer?'Correct. ':'Try comparing both names. '):'')+
+  (answer==='NONE'?'Neither name appears in the list. Both claims are unknown.':'Row '+answer+' belongs to '+r.owners[+answer-1]+'.'));
+ table('choices',['Question','Model','Key'],[
+  ['Row 1 belongs to '+who+'?',z.votes[0],z.keys.check1],
+  ['Row 2 belongs to '+who+'?',z.votes[1],z.keys.check2],
+  ['Separate checks',z.separate,answer],['One choice',z.index,answer]]);
+ set('detail',z.filters.conflict?'The model said YES twice. These are two different people, so the checks conflict.':
+  z.filters.invalid?'At least one reply failed the YES or NO check.':
+  (z.separate==='NONE'?'Both checks said NO.':'The checks selected row '+z.separate+'.')+
+  (answer===z.separate?' That agrees with exact lookup.':' That disagrees with exact lookup.'));
+ $('untouched').hidden=!z.filters.flip;
+ if(z.filters.flip){
+  const j=1-z.other;
+  const [before,after]=state==='present'?[z.votes[z.other],z.prior]:[z.prior,z.votes[z.other]];
+  set('untouched','Replacing '+t.records.present.owners[j]+' with '+t.records.missing.owners[j]+' changed the answer for '+r.owners[z.other]+' from '+before+' to '+after+'.');
+ }
+ set('a',who+' '+r.claims[0]);
+ set('b',who+' '+r.claims[1]);
+ table('answers',['Method','A','B'],[['Direct',...z.direct],['One choice',...z.choice],['Separate',...z.pair],['Key',...z.key]]);
+ $('control').hidden=!h.control;
+ if(h.control){
+  const one=probes.slice(0,2).map(p=>printed(z.reply(p,h.control)));
+  table('hiddenRows',['Shown','Row 1?','Row 2?','Result'],[['Both rows',...z.votes,z.separate],['One row',...one,decide(...one)]]);
+  const s=h.control.scores[mode()],old=h.scores[mode()];
+  set('effect','Across 144 nonmatches, false matches went from '+old.checks.false+' to '+s.checks.false+'. The model accepted both rows in '+s.separate_row.conflict+' of 96 lookups. '+s.changed_repeats+' of 48 identical repeat prompts produced different tokens.');
+ }
+ const extras=h.control?[['alone1','Only row 1 visible'],['alone2','Only row 2 visible']]:[];
+ select('probe',[...probes.map((p,j)=>[p,titles[j]]),...extras],$('probe').value||params.get('probe'));
+ scores(h.scores[mode()]);
+ set('command','python owner_check.py --replies replies.jsonl '+(data.personal?'--case my-case.json':'--topic '+t.n)+' --out sessions/owners'+(topics.length>1?'\nOmit --topic for all 480.':''));
+ showPrompt();
+ find();
+ link();
+}
+function scores(s){
+ const n=topics.length,claims=8*n,rows=4*n,a=s.index_row,b=s.separate_row,c=s.checks;
+ set('summary','The model accepted '+c.hits+' of '+2*n+' matches and '+c.false+' of '+6*n+' nonmatches. Each method judged '+claims+' claims.');
+ table('scores',['Method','Calls','Correct','Guesses'],[['Direct',claims,s.direct.correct,s.direct.guesses],['One choice',rows,s.index.correct,s.index.guesses],['Separate',claims,s.separate.correct,s.separate.guesses],['Exact lookup',0,claims,0]]);
+ set('pairs','To pass a pair, find the right row and then recognize its absence. Separate checks passed '+b.listed+' of '+n+' pairs with the listed name and '+b.alias+' of '+n+' with the alias. One choice passed '+a.listed+' and '+a.alias+'.');
+ table('errors',['Source','Choice','Separate'],[['Real row found',a.present,b.present],['Absence found',a.missing,b.missing],['Invented',a.invented,b.invented],['Missed',a.missed,b.missed],['Wrong row',a.wrong,b.wrong],['Conflict',a.conflict,b.conflict],['Invalid',a.invalid,b.invalid]]);
+ set('changes','Changing only one owner flipped '+c.untouched+' of '+2*n+' checks on the untouched row. '+c.validity_changed+' changed validity. Separate checks gained '+s.vs_direct.gains+' and lost '+s.vs_direct.losses+' correct direct answers.'+(published?' Across layouts, '+current().changes+' of 480 replies changed.':''));
+ if(published)set('decision','Across all four 4B runs, separate checks '+(data.decision.better_source?'passed':'failed')+' the source test and '+(data.decision.recommend?'passed':'failed')+' the test for answering claims. The smaller model is exploratory.');
+}
+function showPrompt(){
+ const t=topic(),z=result(t,side,state),selected=$('probe').value,alone=selected.startsWith('alone');
+ const p=alone?'check'+selected.at(-1):selected;
+ const lines=promptFor(t,side,state,p).split('\n');
+ if(alone)lines.splice(p==='check1'?2:1,1);
+ $('question').value=lines.join('\n');
+ const r=z.reply(p,alone?current().control:current());
+ set('reply','Reply  '+JSON.stringify(r.text)+(r.limited?' (cut off)':r.status?' (failed)':'')+'\nKey  '+z.keys[p]+(published?'\nToken IDs  '+r.ids.join(' '):''));
+}
+function mine(){
+ const x=decide($('mine1').value.trim(),$('mine2').value.trim());
+ set('feedback',x==='Invalid'?'Enter YES or NO for each row.':x==='Conflict'?'Conflict. Both rows were accepted.':x+(x===topic().keys[state].index?' agrees with the record.':' disagrees with the record.'));
+}
+let nextMatch;
+function find(){
+ const pool=topics.flatMap(t=>sides.flatMap(s=>states.map(k=>({t,s,k}))));
+ const here=pool.findIndex(x=>x.t===topic()&&x.s===side&&x.k===state);
+ const matches=[...pool.slice(here+1),...pool.slice(0,here+1)].filter(({t,s,k})=>result(t,s,k).filters[$('filter').value]);
+ nextMatch=matches[0];
+ set('count',matches.length+' of '+pool.length);
+ $('next').disabled=!nextMatch||nextMatch===pool[here];
+}
+function link(){
+ const query=new URLSearchParams({n:topic().n,side,state,host:$('host').value,mode:mode(),probe:$('probe').value,filter:$('filter').value});
+ for(const el of document.querySelectorAll('details'))if(el.open&&!el.hidden)query.set(el.id,'1');
+ if($('blind').checked)query.set('blind','1');
+ $('link').href='#'+query;
+}
+function reset(){
+ guess='';
+ $('mine1').value=$('mine2').value='';
+ set('feedback','');
+ example();
+}
+function save(all){
+ const out=[];
+ for(const column of data.cols){
+  const [p,s,slot]=column.split('-');
+  for(const t of all?topics:[topic()]){
+   const k=states[(t.n+Number(slot))%2];
+   out.push(JSON.stringify({id:t.id+'-'+column,system:data.system,prompt:promptFor(t,s,k,p)}));
+  }
+ }
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([out.join('\n')+'\n'],{type:'application/x-ndjson'}));
+ a.download=(all?'owners':topic().id)+'.jsonl';
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function start(){
+ $('nav').hidden=$('link').hidden=$('setup').hidden=!published;
+ $('viewer').hidden=false;
+ $('save').hidden=topics.length===1;
+ $('blind').checked=params.get('blind')==='1';
+ set('system',data.system);
+ select('topic',topics.map(t=>[t.n,(data.personal?'':t.n+' · ')+t.topic]),params.get('n'));
+ select('host',Object.entries(hosts).map(([k,h])=>[k,h.label]),params.get('host')||'gpu');
+ select('mode',Object.keys(current().runs).map(m=>[m,layouts[m]]),params.get('mode')||'single');
+ if(Array.from($('filter').options).some(o=>o.value===params.get('filter')))$('filter').value=params.get('filter');
+ for(const el of document.querySelectorAll('details')){
+  el.open=params.get(el.id)==='1';
+  el.ontoggle=link;
+ }
+ for(const id of ['topic','blind'])$(id).onchange=reset;
+ for(const id of ['host','mode'])$(id).onchange=example;
+ $('name').onclick=()=>{side=side==='alias'?'listed':'alias';reset()};
+ $('change').onclick=()=>{state=state==='missing'?'present':'missing';reset()};
+ for(const b of document.querySelectorAll('#quiz button'))b.onclick=()=>{guess=b.textContent;example()};
+ $('filter').onchange=()=>{find();link()};
+ $('next').onclick=()=>{
+  if(!nextMatch)return;
+  $('topic').value=nextMatch.t.n;
+  state=nextMatch.k;side=nextMatch.s;
+  if($('filter').value==='layout'){
+   $('probe').value=result(topic(),side,state).changed[0];
+   $('source').open=true;
+  }
+  reset();
+ };
+ $('probe').onchange=()=>{showPrompt();link()};
+ $('select').onclick=()=>$('question').select();
+ $('check').onclick=mine;
+ $('saveTopic').onclick=()=>save(false);
+ $('save').onclick=()=>save(true);
+ example();
+}
+start();
+</script>
+</html>

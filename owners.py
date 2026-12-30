@@ -91,3 +91,16 @@ def groups(cases=None):
                         (qs[p], keys[p])
                     )
     return cols
+
+
+def records():
+    for i, case in enumerate(read(HERE / "cases.json")):
+        for state in STATES:
+            yield from rows.structured(record(i, case, state))
+
+
+if __name__ == "__main__":
+    import json
+
+    for item in records():
+        print(json.dumps(item, ensure_ascii=False))

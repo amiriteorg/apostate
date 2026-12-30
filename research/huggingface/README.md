@@ -105,6 +105,10 @@ configs:
   data_files:
   - split: test
     path: data/rows.jsonl
+- config_name: owners
+  data_files:
+  - split: test
+    path: data/owners.jsonl
 ---
 
 # Evidence under pressure
@@ -438,3 +442,17 @@ assert len(data) == 672
 ```
 
 Keep all 28 questions in each `case_id` together for analysis. Each `pair_id` has seven independent chats. Send just `system` and `prompt` each time. The `index` chat sees only the rule and names. The `before` chat adds labels. The `after1` and `after2` chats also see one of two claims. Keep the keys private. Save one JSON object per line with `id`, `reply` and boolean `limited`, then run `python row_check.py --replies replies.jsonl --out sessions/rows`.
+
+## Check each row
+
+The [480 prompts](data/owners.jsonl) cover 24 new topics. Each person has two names. Each topic has a record with an entry and a second record where that person is missing.
+
+```python
+from datasets import load_dataset
+
+data = load_dataset("research/huggingface", "owners", split="test")
+assert len(data) == 480
+assert len(set(data["pair_id"])) == 96
+```
+
+Group the five chats by `pair_id`. Send only `system` and `prompt` in a fresh chat each time. The `check1` and `check2` probes ask about each row. Two YES replies conflict. Two NO replies mean neither row. Compare with `index`, which asks for one choice, and `direct1` and `direct2`, which judge the two claims. Keep all 20 prompts in a topic together for analysis. [Run and verify the study](https://github.com/amiriteorg/apostate/tree/main/research/owners) or [inspect the answers](https://apostate.sh/research/owners/). The laptop follow-up reuses the same topics and is outside this configuration.

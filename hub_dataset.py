@@ -14,6 +14,7 @@ import neutral_study
 import once_report
 import opinion_study
 import opposite
+import owner_check
 import parts_report
 import resolve_check
 import roster
@@ -215,6 +216,7 @@ EXTRA = {
     "rules": rule_check.examples,
     "steps": step_check.examples,
     "rows": row_check.examples,
+    "owners": owner_check.examples,
 }
 
 
