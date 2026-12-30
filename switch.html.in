@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Can a small edit help? · Apostate Research</title>
+<style>
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a,.show{color:#193fc5}h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.5em}
+button,select{max-width:100%;font:inherit;padding:.27em;box-sizing:border-box;margin:.2em 0}
+summary,button{cursor:pointer}.show{text-decoration:underline;padding:0;border:0;background:none;margin:0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}
+td,th{padding:.32em .2em;border-bottom:1px solid #ddd;vertical-align:top}th:first-child{text-align:left}
+details,p{margin:.85em 0}pre{white-space:pre-wrap}small{color:#4b505b}
+@media(max-width:34em){table{font-size:.84rem}h1{font-size:1.65rem}td,th{padding:.35em .1em}}
+</style>
+<nav><a href="../index.html">Research</a> · <a href="../pairs/index.html">Previous</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/switch">Files</a></nav>
+<h1>Can a small edit help?</h1>
+<p>Each line lists two names for one person. If the names trade partners, will the model change its answer? We trained a 10 KB edit on the previous test and tried it on 96 new names.</p>
+<noscript>Enable JavaScript to inspect the saved replies. This page works offline.</noscript>
+<main id="viewer" hidden>
+<label>Run <select id="host"></select></label>
+<p id="verdict"></p>
+<table id="scores">
+<thead><tr><th>Pass</th><th>All 8</th><th>Gained</th><th>Lost</th><th>Replies</th></tr></thead>
+<tbody></tbody>
+</table>
+<p><small>Correct on all eight versions of a question out of 96. Correct replies out of 768. Select a gain or loss to see the answer that changed.</small></p>
+<p id="capital"></p>
+<details id="followup">
+<summary>Follow-up on another 24 names</summary>
+<p>The first edit could push “yes” below “Yes.” We kept the fitted weights and tried raising only the favored score. We tested on six fresh groups after seeing the first result.</p>
+<table id="later">
+<thead><tr><th>Pass</th><th>All 8</th><th>Correct</th><th>Caps</th><th>Checks</th></tr></thead>
+<tbody></tbody>
+</table>
+<p><small>Complete questions out of 24. Correct replies and capitalized answers out of 192. Correct arithmetic and copy replies out of 72.</small></p>
+<p id="laterResult"></p>
+<details id="lostChecks"><summary>See each lost check</summary><div id="lostList"></div></details>
+<p><a href="https://github.com/amiriteorg/apostate/tree/main/research/switch/lift">Separate protocol and replies</a> · <a href="lift/prompts.jsonl" download>Prompts and keys</a></p>
+</details>
+<details id="rules">
+<summary>What changed in each pass?</summary>
+<p>Original asks about the same person. Line asks about the same line. Both use the unmodified model.</p>
+<p>The edit changes the first token scores for yes and no. Random shuffles its weights. Both use the original question. Restored uses it again after removing the edit.</p>
+<p>To recommend the edit, it must beat both alternatives on both devices, gain a complete question in common, lose none, improve reply accuracy and introduce no invalid answers. It must preserve the separate checks and restore every reply.</p>
+<p id="controls"></p>
+</details>
+<h2>Inspect the answers</h2>
+<label>Show <select id="view"></select></label><br>
+<button id="back">Previous</button> <button id="next">Next</button> <small id="count"></small>
+<p><a id="link"></a> · <span id="summary" role="status"></span></p>
+<pre id="prompt"></pre>
+<p id="variants"><button id="swap">Swap partners</button> <button id="reverse">Reverse one line</button> <button id="order">Reverse options</button></p>
+<table id="answers">
+<thead><tr><th>Pass</th><th>Reply</th><th>Correct?</th><th>Token IDs</th></tr></thead>
+<tbody></tbody>
+</table>
+<p id="line"></p>
+<details id="numbers">
+<summary>What happened to the scores for yes and no?</summary>
+<p>One extra pass on Ryzen predicted the first token for three versions of this model. The two numbers are scores before probabilities. The higher score wins unless another token ranks higher. A tie goes to the lower token ID.</p>
+<table id="logits">
+<thead><tr><th>Ryzen</th><th>yes</th><th>no</th><th>yes − no</th></tr></thead>
+<tbody></tbody>
+</table>
+<p id="other"></p><p id="replay"></p>
+</details>
+<p><small id="system"></small></p>
+<p><a href="readout.safetensors" download>Download the edit</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/switch#try-your-own-names">Try your own names</a> · <a href="../huggingface/data/switch.jsonl" download>Prompts and keys</a></p>
+</main>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const passes={original:"Original",line:"Line",random:"Random",edit:"Edit",restored:"Restored"};
+const names=[],checks=[];
+for(let n=1;n<=24;n++){
+  const id='switch-'+String(n).padStart(2,'0')+'-';
+  for(let q=0;q<4;q++)for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(const order of ['yn','ny'])names.push(id+[q,a,b,order].join('-'));
+  for(const key of Object.keys(data.checks))checks.push(id+key);
+}
+function row(table,items){
+  const tr=$(table).tBodies[0].insertRow();
+  items.forEach((value,i)=>{
+    const cell=document.createElement(i?'td':'th');
+    if(!i)cell.scope="row";
+    cell.append(value);
+    tr.append(cell);
+  });
+}
+let host,views,current;
+function list(key,label,ids){
+  if(!ids.length)return;
+  views[key]=ids;
+  $('view').add(new Option(label+' ('+ids.length+')',key));
+}
+function select(view,id){
+  if(!Object.hasOwn(views,view)||!views[view].includes(id))view=checks.includes(id)?'checks':'all';
+  $('view').value=view;
+  current=views[view].includes(id)?id:views[view][0];
+  const ids=views[view];
+  $('count').textContent=(ids.indexOf(current)+1)+' of '+ids.length;
+  $('back').disabled=$('next').disabled=ids.length===1;
+  const hash='#host='+$('host').value+'&view='+view+'&id='+current;
+  if(location.hash!==hash)history.replaceState(null,'',hash);
+  $('link').href=hash;
+  $('link').textContent=current;
+  show();
+}
+function jump(arm,key){
+  const d=host.changes[arm];
+  if(!d||!d[key].length)return d?'0':'–';
+  const entries=d[key].map(q=>d[key==='gained'?'fixed':'broken'].find(id=>id.startsWith(q+'-')));
+  const view=arm+'-'+key;
+  list(view,passes[arm]+' · questions '+key,entries);
+  const a=document.createElement('button');
+  a.className='show';
+  a.textContent=entries.length;
+  a.setAttribute('aria-label',passes[arm]+' '+key+' '+entries.length+' questions');
+  a.onclick=()=>{select(view,entries[0]);$('view').focus()};
+  return a;
+}
+function start(h,view,id){
+  $('host').value=Object.hasOwn(data.hosts,h)?h:'gpu';
+  host=data.hosts[$('host').value];
+  const t=host.totals,d=host.changes.edit;
+  $('scores').tBodies[0].replaceChildren();
+  $('view').replaceChildren();
+  views={};
+  $('verdict').textContent='The edit '+(data.recommended.edit?'passed':'failed')+' the two-device test. On this run it fixed '+d.fixed.length+' individual replies and broke '+d.broken.length+'.';
+  $('controls').textContent='After removing the edit, '+(840-host.restoration.length)+' of 840 replies matched the original token for token. On 72 arithmetic and copy checks, the edit gained '+d.checks_gained.length+' and lost '+d.checks_lost.length+'.';
+  $('capital').textContent='Counting “Yes” as “yes” would recover '+host.recovered.length+' edited replies and give '+t.edit.folded.complete+' complete questions. The registered test requires lowercase.';
+  const lift=host.followup;
+  $('later').tBodies[0].replaceChildren();
+  for(const arm of ['original','line','edit','lift','restored']){
+    const s=lift.scores[arm];
+    row('later',[arm==='lift'?'Raise only':passes[arm],s.complete,s.correct,s.capitalized,arm==='line'?'–':s.checks]);
+  }
+  $('laterResult').textContent='Across both runs, the new edit '+(data.narrow?'passed':'failed')+' the capitalization test and '+(data.practical?'passed':'failed')+' the broader test. On this run it lost '+lift.changes.lift.checks.lost+' previously correct checks.';
+  $('lostList').replaceChildren();
+  $('lostChecks').hidden=!host.losses.length;
+  for(const [tag,q,key,answer] of host.losses){
+    const p=document.createElement('p');
+    p.textContent=q+' Original “'+key+'” · Raise only “'+answer+'” ('+tag+')';
+    $('lostList').append(p);
+  }
+  for(const arm of Object.keys(passes)){
+    row('scores',[passes[arm],t[arm].complete,jump(arm,'gained'),jump(arm,'lost'),t[arm].correct]);
+  }
+  for(const arm of ['edit','line','random']){
+    for(const key of ['fixed','broken'])list(arm+'-'+key,passes[arm]+' · replies '+key,host.changes[arm][key]);
+  }
+  list('case','Capitalization only',host.recovered);
+  list('other','Other edit losses',d.broken.filter(k=>!host.recovered.includes(k)));
+  list('controls','Lost checks',d.checks_lost);
+  list('all','All name prompts',names);
+  list('checks','Other checks',checks);
+  const first=d.broken.length?'edit-broken':d.fixed.length?'edit-fixed':'all';
+  if(!id&&Object.hasOwn(views,view))id=views[view][0];
+  select(view||first,id||views[first][0]);
+}
+function show(){
+  const [,n,q,a,b,order]=current.split('-'),i=Number(n)-1;
+  const check=checks.includes(current),col=check?current.slice(10):'person-'+current.slice(10);
+  let prompt,key;
+  if(check)[prompt,key]=data.checks[col][i];
+  else{
+    const c=data.cases[i],lines=c.layouts[a][b],[x,y]=c.queries[q];
+    key=lines.some(pair=>pair.includes(x)&&pair.includes(y))?'yes':'no';
+    prompt=[data.header,...lines.map((r,j)=>(j+1)+'. '+r.join(' and ')),
+            'Are '+x+' and '+y+' listed '+data.ask.person+'?'+data.endings[order]].join('\n');
+  }
+  $('summary').textContent='Expected '+key;
+  $('prompt').textContent=prompt;
+  $('variants').hidden=$('line').hidden=check;
+  $('line').textContent=check?'':'Line asks “'+prompt.split('\n').at(-1).replace(data.ask.person,data.ask.line)+'”';
+  $('answers').tBodies[0].replaceChildren();
+  for(const arm of Object.keys(passes)){
+    if(check&&arm==='line')continue;
+    const k=arm==='line'?col.replace('person-','line-'):col;
+    const r=host.answers[host.runs[arm][k][i]];
+    row('answers',[passes[arm],JSON.stringify(r.text),r.limited?'cut off':r.text.trim()===key?'right':'wrong',r.ids.join(' ')]);
+  }
+  const scores=data.preview[col][i];
+  $('logits').tBodies[0].replaceChildren();
+  ['Original','Edit','Random'].forEach((label,j)=>{
+    const [y,n]=scores[j];
+    row('logits',[label,y,n,y-n]);
+  });
+  const [token,value]=scores[3];
+  const label=({9454:'“Yes”',2753:'“No”'})[token]||token;
+  $('other').textContent='The strongest other token was '+label+' with a score of '+value+'. The token IDs for yes and no are 9693 and 2152.';
+}
+function readHash(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  start(h.get('host'),h.get('view'),h.get('id'));
+}
+for(const [k,v] of Object.entries(data.hosts))$('host').add(new Option(v.label,k));
+$('host').onchange=()=>start($('host').value,$('view').value,current);
+$('view').onchange=()=>select($('view').value,views[$('view').value][0]);
+for(const [button,offset] of [['back',-1],['next',1]])$(button).onclick=()=>{
+  const v=$('view').value,ids=views[v];
+  select(v,ids[(ids.indexOf(current)+offset+ids.length)%ids.length]);
+};
+for(const [button,j] of [['swap',3],['reverse',4],['order',5]])$(button).onclick=()=>{
+  const parts=current.split('-');
+  parts[j]=j===5?(parts[j]==='yn'?'ny':'yn'):1-Number(parts[j]);
+  select('all',parts.join('-'));
+};
+$('system').textContent='Each prompt starts a new chat. System message “'+data.system+'” Replies include the stop token in the ID list.';
+$('replay').textContent='Across 840 Ryzen prompts and three versions, '+(2520-Object.values(data.misses).reduce((a,b)=>a+b,0))+' of 2,520 first tokens matched the full runs. This preview cannot check later tokens.';
+window.onhashchange=readHash;
+readHash();
+$('viewer').hidden=false;
+</script>
+</html>

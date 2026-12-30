@@ -84,7 +84,9 @@ In the [partial-list study](roster/README.md), 189 of 192 combined answers from 
 
 [When should the answer change?](pairs/README.md) held the question fixed while swapping partners between lines or reversing the names within one line. Asking about lines instead of people gained 25 complete questions on both Qwen3 devices and lost the same eight. The new wording failed our test. [Replay one loss in 16 prompts](pairs/README.md#replay-one-question).
 
-Next, test whether a small reversible edit helps a model follow changes in evidence. Fit it on separate practice names. Compare the original model, the edit, a random edit of the same size and the simpler line question on fresh groups. Check every lost answer and verify that removing the edit restores the original replies on both machines.
+[Can a small edit help?](switch/README.md) fitted one vector on the old questions and tested it on 96 new names. The first edit lost answers to capitalization. Raising only the favored score fixed that problem on six fresh groups, but cost five arithmetic answers on the laptop and six on Ryzen. Keep the edit off by default.
+
+Next, test whether the same file works on unfamiliar records. Have a separate writer choose the layout and new names before seeing results. Compare a user-selected edit on the name questions with simpler wording and the unmodified model. Keep a separate always-on pass to measure spillover. Report every difference on unrelated questions and verify that removal restores the original replies.
 
 The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
 

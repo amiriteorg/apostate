@@ -38,6 +38,76 @@ import verdict_study
 from audit import audit
 
 
+def check_switch(p, width):
+    """Trace a lost answer, its strongest competitor and the independent follow-up."""
+    import switch
+    import switch_report
+    from research.switch.lift import verify as second
+
+    page = (switch.HERE / "index.html").resolve().as_uri()
+    p.goto(page + "#host=gpu&view=case&id=switch-01-0-0-1-ny")
+    p.wait_for_selector("#viewer")
+    assert p.inner_text("#link") == "switch-01-0-0-1-ny"
+    assert p.inner_text("#prompt") == switch.groups()["person-0-0-1-ny"][0][0]
+    assert p.locator("#answers tbody tr").nth(3).locator("td").all_inner_texts() == [
+        '"Yes"',
+        "wrong",
+        "9454 151645",
+    ]
+    p.locator("#numbers summary").click()
+    assert "“Yes”" in p.inner_text("#other")
+    assert p.locator("#logits tbody tr").nth(1).locator("td").all_inner_texts() == [
+        "39.5",
+        "33.25",
+        "6.25",
+    ]
+    p.click("#swap")
+    assert p.inner_text("#summary") == "Expected no"
+    p.click("#reverse")
+    p.click("#order")
+    assert p.inner_text("#prompt") == switch.groups()["person-0-1-0-yn"][0][0]
+    p.click("#followup > summary")
+    p.click("#lostChecks summary")
+    scores = switch_report.report()
+    lift = second.report()
+    for host in ("cpu", "gpu"):
+        p.select_option("#host", host)
+        s = scores[host]
+        assert p.locator("#scores tbody tr td:first-of-type").all_inner_texts() == [
+            str(len(s["scores"][arm]["complete"])) for arm in switch.ARMS
+        ]
+        assert p.locator("#lostList p").count() == len(
+            lift[host]["changes"]["lift"]["checks"]["lost"]
+        )
+        assert "70 plus 7" in p.inner_text("#lostList")
+        for arm in ("edit", "line", "random"):
+            changes = s["changes"][arm]
+            for k, sub in (("lost", "broken"), ("gained", "fixed")):
+                if not changes[k]:
+                    continue
+                p.locator(
+                    f'#scores button[aria-label^="{arm.capitalize()} {k}"]'
+                ).click()
+                first = p.inner_text("#link")
+                assert first in changes[sub]
+                p.click("#next")
+                p.click("#back")
+                assert p.inner_text("#link") == first
+        p.select_option("#view", "controls")
+        assert p.locator("#variants").is_hidden()
+        assert p.locator("#answers tbody tr").count() == 4
+        p.select_option("#view", "other")
+        assert p.inner_text("#link") not in s["scores"]["edit"]["folded"]["recovered"]
+        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    saved = p.inner_text("#link")
+    p.reload()
+    p.wait_for_selector("#viewer")
+    assert p.inner_text("#link") == saved
+    p.goto(page + "#host=no&view=toString&id=__proto__")
+    assert p.inner_text("#link").startswith("switch-")
+    print(width, "readout edit, controls, first token and follow-up")
+
+
 def check_pairs(p, width, uri=None):
     """Match the displayed records to the registered short prompts and exports."""
     import pairs
@@ -2940,6 +3010,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_switch(p, width)
         check_pairs(p, width)
         check_locate(p, width)
         check_letters(p, width)

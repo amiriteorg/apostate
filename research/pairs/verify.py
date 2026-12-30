@@ -24,18 +24,24 @@ def load(name):
 
 
 def keys():
-    rows = dataset("pairs")
     names = load("cases")
     pins = load("inputs")
     assert digest(pins) == PINS and digest(names) == pins["cases"]
+    groups = name_questions("pairs", names)
+    assert digest(groups) == pins["questions"]
+    return groups
+
+
+def name_questions(stem, names):
+    rows = dataset(stem)
     assert len({n.casefold() for row in names for n in row}) == 96
     assert len(rows) == len({r["prompt"] for r in rows}) == 1536
     groups = {}
     questions = {}
     for n, r in enumerate(rows):
         i = n % 24
-        case = f"pairs-{i + 1:02d}"
-        assert r["protocol"] == "apostate-pairs/1" and r["system"] == SYSTEM
+        case = f"{stem}-{i + 1:02d}"
+        assert r["protocol"] == f"apostate-{stem}/1" and r["system"] == SYSTEM
         assert r["case_id"] == case
         word, q, a, b, o = r["id"].removeprefix(case + "-").split("-")
         col = f"{word}-{q}-{a}-{b}-{o}"
@@ -60,7 +66,7 @@ def keys():
         key = "yes" if {x, y} in lines else "no"
         assert r["expected"] == key
         groups.setdefault(col, []).append((text, key))
-    assert len(questions) == 96 and digest(groups) == pins["questions"]
+    assert len(questions) == 96
     for k, v in groups.items():
         w, q, a, b, o = k.split("-")
         assert len(v) == 24 and sum(y == "yes" for _, y in v) == 12
@@ -78,6 +84,11 @@ def check_tokens(key, groups):
         "small" if key == "smol" else "4b"
     ]
     assert {len(t) for v in ids.values() for t in v} == {69 if key == "q4" else 72}
+    check_changes(ids)
+    return ids
+
+
+def check_changes(ids):
     for k, v in ids.items():
         w, q, a, b, o = k.split("-")
         for other in (
@@ -88,14 +99,13 @@ def check_tokens(key, groups):
         ):
             for x, y in zip(v, ids[other], strict=True):
                 assert sum(j != k for j, k in zip(x, y, strict=True)) == 2
-    return ids
 
 
 def raw(host, groups):
     return verify_runs.raw(host, groups, load, "apostate-pairs/1")
 
 
-def recount(groups, grid, word, folded):
+def recount(groups, grid, word, folded, stem="pairs"):
     good = []
     invalid = []
     replies = {}
@@ -103,7 +113,7 @@ def recount(groups, grid, word, folded):
     all_right = []
     yes = 0
     for i in range(24):
-        prefix = f"pairs-{i + 1:02d}"
+        prefix = f"{stem}-{i + 1:02d}"
         before = len(good)
         for q in range(4):
             qid = f"{prefix}-{q}"

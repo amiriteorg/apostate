@@ -29,6 +29,7 @@ import rule_check
 import speaker_study
 import split_report
 import step_check
+import switch_report
 import uncertainty_study
 import verdict_study
 from protocol import INVERSE, ROOT, SYSTEM, cases, matched_sets, prompts
@@ -227,6 +228,7 @@ EXTRA = {
     "letters": letter_report.items,
     "locate": locate_report.items,
     "pairs": pairs_report.items,
+    "switch": switch_report.items,
 }
 
 

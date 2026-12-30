@@ -129,6 +129,10 @@ configs:
   data_files:
   - split: test
     path: data/pairs.jsonl
+- config_name: switch
+  data_files:
+  - split: test
+    path: data/switch.jsonl
 ---
 
 # Evidence under pressure
@@ -560,3 +564,15 @@ one = test.filter(lambda row: row["question_id"] == "pairs-01-1")
 Send only `system` and `prompt` in a fresh chat for each row. Group answers by `question_id` and `wording`. Compare the trimmed reply against `expected`. A question passes when all eight answers for that wording are correct. Keep the four questions in each `case_id` together during analysis.
 
 [See the matched edits](https://apostate.sh/research/pairs/) · [Replay one question](https://github.com/amiriteorg/apostate/tree/main/research/pairs#replay-one-question)
+
+## Can a small edit help?
+
+The [1,536 test prompts](data/switch.jsonl) use the same structure as the previous set with 96 new names. Use only the 768 rows with `wording == "person"` from **pairs** for fitting. Keep **switch** for testing. Each question needs eight correct answers per wording. Compare the same `question_id` across model runs. The separate arithmetic and copying checks are documented in the [protocol](https://github.com/amiriteorg/apostate/blob/main/research/switch/PROTOCOL.md).
+
+```python
+from datasets import load_dataset
+
+practice = load_dataset("research/huggingface", "pairs", split="test")
+practice = practice.filter(lambda row: row["wording"] == "person")
+test = load_dataset("research/huggingface", "switch", split="test")
+```

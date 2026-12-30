@@ -44,6 +44,8 @@ Every edit changes exactly two input tokens on both tokenizers. The Qwen3 runs u
 
 The [parser](../../pairs.py) reads the names on each numbered line directly from the prompt. It passed all 96 questions under each wording. Freezing the first pairing scored 384/768 replies and zero complete questions for each wording. For data that already follows this grammar, use the parser.
 
+[Follow-up](../switch/README.md) · We used the person questions here as practice for a reversible edit. The follow-up tests use separate names.
+
 ## Replay one question
 
 [Choose a question](https://apostate.sh/research/pairs/) and select **Save these 16** for a file without answer keys. The reader also shows the command to run that question. Use a compatible local chat checkpoint in place of MODEL_FOLDER.

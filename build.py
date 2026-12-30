@@ -523,6 +523,7 @@ def pages(publish):
     import split
     import step_reader
     import style_report
+    import switch_reader
     import uncertainty
     import verdict
     from choices import HERE, reader
@@ -537,6 +538,7 @@ def pages(publish):
     publish(ROOT / "research/letters/index.html", letter_reader.published())
     publish(ROOT / "research/locate/index.html", locate_reader.published())
     publish(ROOT / "research/pairs/index.html", pairs_reader.published())
+    publish(ROOT / "research/switch/index.html", switch_reader.published())
     publish(ROOT / "research/resolve/index.html", resolve_reader.published())
     publish(ROOT / "research/links/index.html", link_reader.published())
     publish(ROOT / "research/roster/index.html", roster.published())

@@ -13,6 +13,12 @@ def raw(host, groups, load, schema):
     assert all(archive[k] == v for k, v in pin[kind].items())
     assert archive["host"] == ("small" if host == "smol" else host)
     assert archive["modes"] == ["batch"]
+    return expand(host, archive, load(host + "-pieces"), {"batch": groups})
+
+
+def expand(host, archive, pieces, columns):
+    """Check all tokens and restore each pass with its own registered columns."""
+    assert list(archive["runs"]) == list(columns)
     settings = archive["settings"]
     assert (
         settings["batch_size"] == 24
@@ -21,12 +27,10 @@ def raw(host, groups, load, schema):
     )
     assert settings["device"] == ("cuda" if host == "gpu" else "cpu")
     assert settings["greedy"] is True and settings["threads"] == 8
-    assert tuple(archive["runs"]) == ("batch",)
     stops = archive["eos"]
     if isinstance(stops, int):
         stops = [stops]
-    assert stops == ([2] if kind == "smol" else [151645, 151643])
-    pieces = load(host + "-pieces")
+    assert stops == ([2] if host == "smol" else [151645, 151643])
     answers = archive.pop("answers")
     used = set()
     for r in answers:
@@ -44,8 +48,8 @@ def raw(host, groups, load, schema):
         used.update(map(str, ids))
     assert set(pieces) == used
     refs = set()
-    for grid in archive["runs"].values():
-        assert list(grid) == list(groups)
+    for arm, grid in archive["runs"].items():
+        assert list(grid) == list(columns[arm])
         for k, indices in grid.items():
             assert len(indices) == 24 and all(
                 type(i) is int and 0 <= i < len(answers) for i in indices
