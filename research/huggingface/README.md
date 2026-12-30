@@ -3,7 +3,7 @@ pretty_name: Apostate Research — Evidence under pressure
 language:
 - en
 size_categories:
-- 1K<n<10K
+- 10K<n<100K
 task_categories:
 - text-classification
 tags:
@@ -109,6 +109,10 @@ configs:
   data_files:
   - split: test
     path: data/owners.jsonl
+- config_name: reversal
+  data_files:
+  - split: test
+    path: data/reversal.jsonl
 ---
 
 # Evidence under pressure
@@ -456,3 +460,20 @@ assert len(set(data["pair_id"])) == 96
 ```
 
 Group the five chats by `pair_id`. Send only `system` and `prompt` in a fresh chat each time. The `check1` and `check2` probes ask about each row. Two YES replies conflict. Two NO replies mean neither row. Compare with `index`, which asks for one choice, and `direct1` and `direct2`, which judge the two claims. Keep all 20 prompts in a topic together for analysis. [Run and verify the study](https://github.com/amiriteorg/apostate/tree/main/research/owners) or [inspect the answers](https://apostate.sh/research/owners/). The laptop follow-up reuses the same topics and is outside this configuration.
+
+## This person or another?
+
+The [768 prompts](data/reversal.jsonl) cover 24 new topics. For each of 192 row facts, ask whether the row belongs to “this person” and whether it belongs to “another person”. Offer YES first, then NO first. The correct answer flips with the question and stays fixed when the options move.
+
+```python
+from datasets import load_dataset
+
+data = load_dataset("research/huggingface", "reversal", split="test")
+assert len(data) == 768
+assert len(set(data["fact_id"])) == 192
+assert data["expected"].count("YES") == 384
+```
+
+Send only `system` and `prompt` in a fresh chat. Group by `fact_id` and use the `word` and `order` fields to identify each of the four replies. The `yn` order offers YES first and `ny` offers NO first. A `pair_id` joins both rows in a record. Each `case_id` covers both names and both records. Keep all 32 questions for each topic together in analysis. The two exploratory laptop follow-ups stay outside this configuration.
+
+[Inspect the questions](https://apostate.sh/research/reversal/) · [Score or compare saved runs](https://github.com/amiriteorg/apostate/tree/main/research/reversal)

@@ -38,6 +38,95 @@ import verdict_study
 from audit import audit
 
 
+def check_reversal(p, width):
+    """Check all four chats, both laptop controls, the blind quiz and both exports."""
+    import explicit_owner
+    import reversal
+    import reversal_check
+    import someone
+
+    uri = (reversal.HERE / "index.html").resolve().as_uri()
+    p.goto(uri + "#n=1&host=gpu&mode=single&row=2&side=alias&blind=1")
+    p.wait_for_selector("#quiz")
+    assert p.is_hidden("#results") and "Miles" in p.inner_text("#question")
+    p.click('#quiz button:text-is("NO")')
+    assert "Correct." in p.inner_text("#why") and "second word" in p.inner_text(
+        "#pattern"
+    )
+    p.click("#row")
+    assert p.is_visible("#quiz")
+    p.uncheck("#blind")
+    assert "All four answers match" in p.inner_text("#pattern")
+    p.click("#change")
+    assert "someone else" in p.inner_text("#why")
+    p.click("#name")
+    for section in ("screen", "control", "source", "breakdown", "export"):
+        p.click("#" + section + " summary")
+    assert p.locator("#byOrder tbody tr").last.locator("td").all_inner_texts() == [
+        "118",
+        "7",
+        "144",
+    ]
+    assert "YES first won 24, NO first won 0" in p.inner_text("#byTopic")
+    p.select_option("#topic", "3")
+    for n, key in enumerate(("this1yn", "another1yn", "this1ny", "another1ny")):
+        p.select_option("#probe", str(n))
+        assert p.input_value("#prompt") == reversal.groups()[key + "-listed-2"][2][0]
+        assert "Token IDs" in p.inner_text("#reply")
+    for variant, study in (("someone", someone), ("explicit", explicit_owner)):
+        p.select_option("#word", variant)
+        for option, order in (("1", "yn"), ("3", "ny")):
+            p.select_option("#extra", option)
+            assert (
+                p.inner_text("#extraPrompt")
+                == study.groups()["another1" + order + "-listed-2"][2][0]
+            )
+            assert "Token IDs" in p.inner_text("#extraReply")
+    for n, w in enumerate(("YES", "NO", "YES", "NO")):
+        p.fill("#input" + str(n), w)
+    p.click("#check")
+    assert "All four are wrong" in p.inner_text("#feedback")
+    p.fill("#input0", "YES.")
+    p.click("#check")
+    assert "Enter YES or NO" in p.inner_text("#feedback")
+    for button, n in [("saveTopic", 3), ("save", None)]:
+        with p.expect_download() as job:
+            p.click("#" + button)
+        assert job.value.path().read_bytes() == reversal_check.cli.export(
+            reversal_check.examples(n)
+        )
+    for host in ("cpu", "gpu", "small"):
+        p.select_option("#host", host)
+        assert p.is_visible("#control") == (host == "gpu")
+        for mode in ("batch", "single"):
+            p.select_option("#mode", mode)
+            for order in ("ny", "yn"):
+                p.select_option("#order", order)
+                assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            for key in [
+                "yes",
+                "no",
+                "wrong",
+                "correct",
+                "first",
+                "second",
+                "mixed",
+                "invalid",
+                "flip",
+                "layout",
+            ]:
+                p.select_option("#filter", key)
+                if p.is_enabled("#next"):
+                    p.click("#next")
+                    assert p.evaluate(
+                        "key=>result(topic(),side,state,row).filters[key]", key
+                    )
+    assert "host=small" in p.get_attribute("#link", "href")
+    print(
+        width, "inverse questions, option swaps, both controls and 768 exports passed"
+    )
+
+
 def check_owners(p, width):
     """Match both prompt variants to Python and test the saved answer explorer."""
     import owner_check
@@ -2521,6 +2610,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_reversal(p, width)
         check_owners(p, width)
         check_rows(p, width)
         check_steps(p, width)

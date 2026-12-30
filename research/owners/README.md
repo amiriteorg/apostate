@@ -60,6 +60,8 @@ In each layout the laptop said YES to **190 of 192 questions**, including 142 of
 
 This control reused the topics and changed both information and prompt length. It cannot explain the model’s internal reasoning. The hardware runs also share the same 24 topics. They test reproducibility. They do not multiply the sample size.
 
+In the [next study](../reversal/README.md), we changed one word to reverse the right answer and swapped the answer options to see whether their position mattered.
+
 ## Try your model
 
 For two fresh chats with your own local checkpoint, replace MODEL with its directory. Only the names, topic, rule and question reach the model. The program checks the labels on your machine and prints both original replies. An invalid reply or conflict returns exit code 3.

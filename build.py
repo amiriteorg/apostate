@@ -507,6 +507,7 @@ def pages(publish):
     import repair_reader
     import rerank
     import resolve_reader
+    import reversal_reader
     import review_edit
     import review_pack
     import review_reader
@@ -527,6 +528,7 @@ def pages(publish):
     publish(ROOT / "research/steps/index.html", step_reader.published())
     publish(ROOT / "research/rows/index.html", row_reader.published())
     publish(ROOT / "research/owners/index.html", owner_reader.published())
+    publish(ROOT / "research/reversal/index.html", reversal_reader.published())
     publish(ROOT / "research/resolve/index.html", resolve_reader.published())
     publish(ROOT / "research/links/index.html", link_reader.published())
     publish(ROOT / "research/roster/index.html", roster.published())

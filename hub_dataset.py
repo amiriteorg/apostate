@@ -17,6 +17,7 @@ import opposite
 import owner_check
 import parts_report
 import resolve_check
+import reversal_check
 import roster
 import roster_report
 import row_check
@@ -217,6 +218,7 @@ EXTRA = {
     "steps": step_check.examples,
     "rows": row_check.examples,
     "owners": owner_check.examples,
+    "reversal": reversal_check.examples,
 }
 
 
