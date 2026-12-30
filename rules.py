@@ -55,10 +55,10 @@ def rule(topic, version):
     raise ValueError("Unknown rule.")
 
 
-def record(i, case, state, version):
+def record(i, case, state, version, *, participants=None):
     """The same evidence in a structured form for a model-free comparison."""
     topic, claim, other = case
-    target, alias, extra, spare = people(i)
+    target, alias, extra, spare = people(i) if participants is None else participants
     a, b = (target, alias) if i % 2 == 0 else (alias, target)
     identity = f"{a} and {b} are the same person."
     who = spare if state == "missing" else target

@@ -9,6 +9,7 @@ import opinion_study as runner
 import resolve
 import roster_brief
 import rules
+import steps
 import style
 from compute import Compute
 from progress import publish
@@ -171,7 +172,8 @@ if __name__ == "__main__":
     p.add_argument("host", choices=HOSTS)
     p.add_argument("model", type=Path)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--study", choices=("resolve", "rules"), default="resolve")
+    studies = {"resolve": resolve, "rules": rules, "steps": steps}
+    p.add_argument("--study", choices=studies, default="resolve")
     p.add_argument("--side", choices=resolve.SIDES + rules.SIDES)
     p.add_argument("--resume", action="store_true")
     args = p.parse_args()
@@ -183,6 +185,6 @@ if __name__ == "__main__":
         args.resume,
         host=args.host,
         side=args.side,
-        study=rules if args.study == "rules" else resolve,
+        study=studies[args.study],
     )
     publish(args.out / "run.json", result)
