@@ -69,6 +69,10 @@ configs:
   data_files:
   - split: test
     path: data/clauses.jsonl
+- config_name: everyday
+  data_files:
+  - split: test
+    path: data/everyday.jsonl
 ---
 
 # Evidence under pressure
@@ -295,3 +299,17 @@ assert len({r["case_id"] for r in rows}) == 24
 ```
 
 Save one JSON object per line with `id`, `reply` and a boolean `limited`. Run `python clauses.py --replies replies.jsonl --out sessions/clauses`. Add `--compare other.jsonl` for a second model. [Inspect an example](https://apostate.sh/research/clauses/) or [read the scoring rules](https://github.com/amiriteorg/apostate/tree/main/research/clauses/PROTOCOL.md).
+
+## Everyday decisions
+
+The [everyday set](data/everyday.jsonl) has 12 situations. Each has four records, two wordings and six requests. Send only `system` and `prompt` in a fresh chat. Keep `case_id` together if dividing the data. A record and its paraphrase share a key.
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("research/huggingface", "everyday", split="test")
+assert len(rows) == 576
+assert len({r["case_id"] for r in rows}) == 12
+```
+
+Rows with `view` set to `joint` or `swapped` expect two judgments in the order asked. Other rows expect one. Return JSON Lines with `id`, `reply` and boolean `limited`. Run `python everyday.py --replies replies.jsonl --out sessions/everyday` to score both judgments and final answers. [Try an example](https://apostate.sh/research/everyday/) or [read the protocol](https://github.com/amiriteorg/apostate/tree/main/research/everyday/PROTOCOL.md).

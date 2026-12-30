@@ -6,6 +6,7 @@ import json
 
 import change_report
 import clauses_report
+import everyday_report
 import labels_report
 import neutral_study
 import once_report
@@ -197,6 +198,7 @@ EXTRA = {
     "change": change_report.examples,
     "split": split_report.examples,
     "clauses": clauses_report.examples,
+    "everyday": everyday_report.examples,
 }
 
 

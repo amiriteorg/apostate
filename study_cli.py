@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Run a numeric study offline with local weights, saved replies or provider files."""
+"""Run a study offline with local weights, saved replies or provider files."""
 
 import argparse
 from pathlib import Path
@@ -91,9 +91,7 @@ def run(
         required=True,
         help="New session directory, or new file for batch export",
     )
-    p.add_argument(
-        "--cases", type=Path, help="Your own numeric claims for a local model"
-    )
+    p.add_argument("--cases", type=Path, help="Your own cases for a local model")
     p.add_argument(
         "--resume", action="store_true", help="Continue a saved, incomplete local run"
     )

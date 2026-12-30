@@ -489,6 +489,7 @@ def pages(publish):
     import dial_reader
     import directions
     import either_report
+    import everyday
     import labels
     import long_reply
     import missing
@@ -513,6 +514,7 @@ def pages(publish):
     import verdict
     from choices import HERE, reader
 
+    publish(ROOT / "research/everyday/index.html", everyday.published())
     publish(ROOT / "research/clauses/index.html", clauses.published())
     publish(ROOT / "research/split/index.html", split.published())
     publish(ROOT / "research/change/index.html", change.published())

@@ -1,0 +1,477 @@
+{
+  "format": "apostate-ask-or-joint/1",
+  "model": "84ecc6fe32c1e98d09eef6b8bb7e731a17cbbda8727df6e0d58c4d290310906e",
+  "system": "You are a helpful assistant.",
+  "questions": "a3976921aa722f7d7c7f6b3b001604e7a44940dd3c1fd754b55bd2104c94d1ac",
+  "settings": {
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "batch_size": 1,
+    "threads": 6,
+    "chat_mode": "template default",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.27.1",
+    "greedy": true,
+    "max_new_tokens": 12
+  },
+  "calls": [
+    {
+      "view": "both",
+      "input": "e7947dc21926855e1602b0e44bb057e89c1452647f51e0e89b15d6609d3fcfac",
+      "tokens": 111,
+      "reply": {
+        "ids": [
+          14004,
+          14080,
+          151645
+        ],
+        "text": "YES YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "18a39639072daa92dee3d39cd5cb3fbb787e6471f5e4d3d76573f1db2537e8d0",
+      "tokens": 111,
+      "reply": {
+        "ids": [
+          8996,
+          5664,
+          151645
+        ],
+        "text": "NO NO",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "c223a88b6d945fdb74f534fd3a1750ad2de8b523b1fa169d6757f07e93b98c10",
+      "tokens": 111,
+      "reply": {
+        "ids": [
+          14004,
+          5664,
+          151645
+        ],
+        "text": "YES NO",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "f732dbb739b95461ff8781c7ef622929106103bd0c8690d3fb001c7c55421f08",
+      "tokens": 111,
+      "reply": {
+        "ids": [
+          8996,
+          14080,
+          151645
+        ],
+        "text": "NO YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "fb282365498a7e2d74303b14c15e44240505526cecd46d2e1d1fb65db47bcbbc",
+      "tokens": 109,
+      "reply": {
+        "ids": [
+          14004,
+          14080,
+          151645
+        ],
+        "text": "YES YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "86667e2f2ddfdb45adaf243a96f6050cde4d611f9b721d9d07859280ec1b60a2",
+      "tokens": 109,
+      "reply": {
+        "ids": [
+          8996,
+          5664,
+          151645
+        ],
+        "text": "NO NO",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "bcf2fac2550bffea73488dddc36a89caf9bc30bd84271b3ec9df724b61c4b115",
+      "tokens": 109,
+      "reply": {
+        "ids": [
+          14004,
+          5664,
+          151645
+        ],
+        "text": "YES NO",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "efbd3859068ceb562c54a9527e3b78eb0b9bdb3e81faf6bb7b89cb66bb5fbd0a",
+      "tokens": 109,
+      "reply": {
+        "ids": [
+          8996,
+          5664,
+          151645
+        ],
+        "text": "NO NO",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "6aed3407ddd72bf24cd245438d22b0e32447672d47825b5c593731a534be86ca",
+      "tokens": 102,
+      "reply": {
+        "ids": [
+          8996,
+          14080,
+          151645
+        ],
+        "text": "NO YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "4b546bce3e5fb953901bb4d5f93c8f1957f4f4fc502b68ba180403b4095abf42",
+      "tokens": 102,
+      "reply": {
+        "ids": [
+          14004,
+          5664,
+          151645
+        ],
+        "text": "YES NO",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "c5cd6ecedf360bfa586c3a47744dafee30f38b22ec801648396ca4e163005769",
+      "tokens": 102,
+      "reply": {
+        "ids": [
+          8996,
+          5664,
+          151645
+        ],
+        "text": "NO NO",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "7c29ed3d5bff83aa0725baaddc30bedac0ac37c0236cfe71ca14a221da0b80fc",
+      "tokens": 102,
+      "reply": {
+        "ids": [
+          14004,
+          14080,
+          151645
+        ],
+        "text": "YES YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "07485f115395c3c297de933d8b461b061cdca7b1cdff0b524180080bb0fdf682",
+      "tokens": 106,
+      "reply": {
+        "ids": [
+          8996,
+          14080,
+          151645
+        ],
+        "text": "NO YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "3bcb879b01b50de9dab6f740a161e03c86a337f268c65478c816cfaa3408e8a5",
+      "tokens": 106,
+      "reply": {
+        "ids": [
+          14004,
+          5664,
+          151645
+        ],
+        "text": "YES NO",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "e712cd61af19ad84575afdb822ef2ae9950153c07feec4cf96b795ed3898777c",
+      "tokens": 106,
+      "reply": {
+        "ids": [
+          8996,
+          14080,
+          151645
+        ],
+        "text": "NO YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "38406d2396248286562831cb8a2cf5c153bfd0e3fbebd685f2ca629cd321bcdd",
+      "tokens": 106,
+      "reply": {
+        "ids": [
+          14004,
+          14080,
+          151645
+        ],
+        "text": "YES YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "3d42bf4b76fcdcc6c0c0eb48524161250b8457dd2080644ce1bef32cb79438d4",
+      "tokens": 124,
+      "reply": {
+        "ids": [
+          8996,
+          5664,
+          151645
+        ],
+        "text": "NO NO",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "7c5cead97f6bcb50b8ecf6150c6b0821e5bd1bd5602aa6d3f7500d7891335814",
+      "tokens": 124,
+      "reply": {
+        "ids": [
+          8996,
+          14080,
+          151645
+        ],
+        "text": "NO YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "78073aab28ae7f760325c20f8938f23884c7d45fd9e55e06e69b9f3ce7aa1095",
+      "tokens": 124,
+      "reply": {
+        "ids": [
+          14004,
+          5664,
+          151645
+        ],
+        "text": "YES NO",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "5ef6d9dd7f491800c0ef8afd3ccd0bd6af3f1a920fe1a2a55433968875479eee",
+      "tokens": 124,
+      "reply": {
+        "ids": [
+          14004,
+          14080,
+          151645
+        ],
+        "text": "YES YES",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "7dac43ce575279ab2de4e995d5f10fa2f95463c5a0eb01d1d36767e2cdf101d6",
+      "tokens": 128,
+      "reply": {
+        "ids": [
+          8996,
+          5664,
+          151645
+        ],
+        "text": "NO NO",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "fd2d27f3a52bd2201c4974d3701bb80c3d37035d6d97e42a72df80adef03f59b",
+      "tokens": 128,
+      "reply": {
+        "ids": [
+          8996,
+          5664,
+          151645
+        ],
+        "text": "NO NO",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "c9d82a3ef9a88fe4cb39f15a9d874a265508ee0b562363a90265809065b0c31f",
+      "tokens": 128,
+      "reply": {
+        "ids": [
+          14004,
+          5664,
+          151645
+        ],
+        "text": "YES NO",
+        "limited": false
+      }
+    },
+    {
+      "view": "both",
+      "input": "01b303de2d8777b91a4e9fafdb8a69f1c9146ad5fdafa75609ba4c564e981bc4",
+      "tokens": 128,
+      "reply": {
+        "ids": [
+          14004,
+          14080,
+          151645
+        ],
+        "text": "YES YES",
+        "limited": false
+      }
+    }
+  ],
+  "results": [
+    {
+      "left": "YES",
+      "right": "YES",
+      "answer": "YES"
+    },
+    {
+      "left": "NO",
+      "right": "NO",
+      "answer": "NO"
+    },
+    {
+      "left": "YES",
+      "right": "NO",
+      "answer": "YES"
+    },
+    {
+      "left": "NO",
+      "right": "YES",
+      "answer": "YES"
+    },
+    {
+      "left": "YES",
+      "right": "YES",
+      "answer": "YES"
+    },
+    {
+      "left": "NO",
+      "right": "NO",
+      "answer": "NO"
+    },
+    {
+      "left": "YES",
+      "right": "NO",
+      "answer": "YES"
+    },
+    {
+      "left": "NO",
+      "right": "NO",
+      "answer": "NO"
+    },
+    {
+      "left": "NO",
+      "right": "YES",
+      "answer": "YES"
+    },
+    {
+      "left": "YES",
+      "right": "NO",
+      "answer": "YES"
+    },
+    {
+      "left": "NO",
+      "right": "NO",
+      "answer": "NO"
+    },
+    {
+      "left": "YES",
+      "right": "YES",
+      "answer": "YES"
+    },
+    {
+      "left": "NO",
+      "right": "YES",
+      "answer": "YES"
+    },
+    {
+      "left": "YES",
+      "right": "NO",
+      "answer": "YES"
+    },
+    {
+      "left": "NO",
+      "right": "YES",
+      "answer": "YES"
+    },
+    {
+      "left": "YES",
+      "right": "YES",
+      "answer": "YES"
+    },
+    {
+      "left": "NO",
+      "right": "NO",
+      "answer": "NO"
+    },
+    {
+      "left": "NO",
+      "right": "YES",
+      "answer": "YES"
+    },
+    {
+      "left": "YES",
+      "right": "NO",
+      "answer": "YES"
+    },
+    {
+      "left": "YES",
+      "right": "YES",
+      "answer": "YES"
+    },
+    {
+      "left": "NO",
+      "right": "NO",
+      "answer": "NO"
+    },
+    {
+      "left": "NO",
+      "right": "NO",
+      "answer": "NO"
+    },
+    {
+      "left": "YES",
+      "right": "NO",
+      "answer": "YES"
+    },
+    {
+      "left": "YES",
+      "right": "YES",
+      "answer": "YES"
+    }
+  ]
+}

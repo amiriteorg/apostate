@@ -38,6 +38,108 @@ import verdict_study
 from audit import audit
 
 
+def check_everyday(p, width):
+    """Check linked cases, score changes, short-circuit skips and both downloads."""
+    import everyday_report as report
+
+    uri = (report.HERE / "index.html").resolve().as_uri()
+    p.goto(uri + "#n=1&v=4&form=reworded&host=gpu&blind=1")
+    p.wait_for_selector("#quiz")
+    assert p.is_hidden("#results") and p.is_hidden("#export") and p.is_hidden("#manual")
+    c = report.study.examples()[1]
+    note = p.inner_text("#fact")
+    assert note == c["notes"][3] and p.inner_text("#left") == c["left"]
+    p.click('#quiz button[value="NO YES"]')
+    assert "Correct." in p.inner_text("#why")
+    assert p.locator("#answers tbody td").all_inner_texts() == (
+        [
+            "NO",
+            "YES",
+            "YES",
+            "—",
+            "—",
+            "NO",
+            "—",
+            "—",
+            "YES",
+            "NO",
+            "NO",
+            "NO",
+            "NO",
+            "YES",
+            "YES",
+            "NO",
+            "YES",
+            "YES",
+        ]
+    )
+    assert "NO then YES" in p.inner_text("#shortcut")
+    assert "144 individual calls" in p.inner_text("#saving")
+    p.uncheck("#blind")
+    p.click("#switch")
+    assert (
+        p.inner_text("#fact") == note
+        and p.inner_text("#left") == report.study.examples()[0]["left"]
+    )
+    assert p.locator("#answers tbody tr td:last-child").all_inner_texts() == ["YES"] * 6
+    p.click("#switch")
+    p.click("#cost summary")
+    assert "10,968" in p.inner_text("#budget") and "17,664" in p.inner_text("#budget")
+    p.click("#wording summary")
+    assert p.locator("#movement tbody tr").nth(2).locator("td").all_inner_texts()[
+        :2
+    ] == ["44", "40"]
+    p.click("#manual summary")
+    assert p.input_value("#question") == report.study.question(c, 3, "joint")
+    p.fill("#reply", "YES YES")
+    assert "wrong part" in p.inner_text("#grade")
+    p.fill("#reply", "NO\nYES")
+    assert "Both parts correct" in p.inner_text("#grade")
+    p.fill("#reply", "NO YES.")
+    assert "Invalid" in p.inner_text("#grade")
+    p.click("#personal summary")
+    p.click("#export summary")
+    for button, expected in [
+        ("saveExample", [report.study.record(c, 3)]),
+        (
+            "save",
+            [{k: x[k] for k in ("id", "prompt", "system")} for x in report.examples()],
+        ),
+    ]:
+        with p.expect_download() as save:
+            p.click("#" + button)
+        assert [
+            json.loads(line) for line in save.value.path().read_bytes().splitlines()
+        ] == expected
+    p.fill("#record", "private\nline")
+    p.click("#saveExample")
+    assert "nonempty" in p.inner_text("#error") and "private" not in p.url
+    p.click("#reset")
+    assert p.input_value("#record") == note
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.select_option("#filter", "mask")
+    p.click("#jump")
+    assert "despite a wrong part" in p.inner_text("#explain") and not p.input_value(
+        "#reply"
+    )
+    p.select_option("#filter", "loss")
+    p.click("#jump")
+    assert "loses it" in p.inner_text("#explain")
+    p.goto(uri + "#n=6&v=3&host=gpu&form=reworded&alone&exact")
+    p.wait_for_selector("#single")
+    assert "(changed)" in p.inner_text("#single")
+    assert p.inner_text("#raw").count('Reply "') == 6
+    p.select_option("#host", "small")
+    assert p.is_hidden("#alone") and p.is_hidden("#fast")
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.goto(uri + "#n=1&v=1&form=literal&host=cpu")
+    p.wait_for_selector("#shortcut")
+    assert "then skipped" in p.inner_text("#shortcut")
+    p.click("#next")
+    assert p.input_value("#v") == "2"
+    print(width, "everyday claims, wording, prompt export and skipped judgments passed")
+
+
 def check_clauses(p, width):
     """Check order effects, recovered and lost answers, and export only the questions."""
     import ask_or
@@ -1768,6 +1870,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_everyday(p, width)
         check_clauses(p, width)
         check_split(p, width)
         check_change(p, width)

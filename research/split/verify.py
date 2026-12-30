@@ -34,30 +34,47 @@ def check(host, data):
     assert {k: v for k, v in data.items() if k not in ("groups", "answers")} == fields
     pins = load("inputs")
     assert digest(pins) == PINS
+    labels, misses = grid(host, data, pins, load("pieces"), COLUMNS, (6, 12, 12))
     (g,) = data["groups"]
-    assert set(g) == set(COLUMNS) | {"trials"}
-    assert {k: digest(g[k]) for k in COLUMNS} == pins[
+    for offset in range(0, 30, 6):
+        for u, v, side in PAIRS:
+            for a, b in zip(
+                g[COLUMNS[u + offset]], g[COLUMNS[v + offset]], strict=True
+            ):
+                expected = 0 if (offset, side) in ((18, 1), (24, 0)) else 1
+                assert sum(x != y for x, y in zip(a, b, strict=True)) == expected
+    return labels, misses
+
+
+def grid(host, data, pins, table, columns, blocks):
+    """Check all saved tokens, masks and mixed replays for one 24-row run."""
+    (g,) = data["groups"]
+    assert set(g) == set(columns) | {"trials"}
+    assert {k: digest(g[k]) for k in columns} == pins[
         "small" if host == "small" else "4b"
     ]
-    table = load("pieces")
     raw = data["answers"]
     assert len(set(map(digest, raw))) == len(raw)
     labels = [decode(x, table) for x in raw]
-    assert len(g["trials"]) == 60
+    count = len(columns)
+    assert len(g["trials"]) == 2 * count and sum(blocks) == count
+    offsets = []
+    for size in blocks:
+        offsets.extend([(len(offsets), size)] * size)
     active, misses = set(), []
     for i, t in enumerate(g["trials"]):
-        j = i % 30
-        first, size = (0, 6) if j < 6 else (6, 12) if j < 18 else (18, 12)
+        j = i % count
+        first, size = offsets[j]
         indices = (
             [j] * 24
-            if i < 30
+            if i < count
             else [first + (j - first + row) % size for row in range(24)]
         )
-        rows = [g[COLUMNS[k]][row] for row, k in enumerate(indices)]
+        rows = [g[columns[k]][row] for row, k in enumerate(indices)]
         width = max(map(len, rows))
         mask = digest([[0] * (width - len(r)) + [1] * len(r) for r in rows])
         assert t == {
-            "name": COLUMNS[i] if i < 30 else "mix-" + str(i - 29),
+            "name": columns[i] if i < count else "mix-" + str(i - count + 1),
             "width": width,
             "original": t["original"],
             "input_sha256": digest([[151643] * (width - len(r)) + r for r in rows]),
@@ -68,15 +85,8 @@ def check(host, data):
             assert type(ref) is int and 0 <= ref < len(labels)
             active.add(ref)
             if ref != g["trials"][k]["original"][n]:
-                misses.append([1, n + 1, COLUMNS[k]])
+                misses.append([1, n + 1, columns[k]])
     assert active == set(range(len(raw)))
-    for offset in range(0, 30, 6):
-        for u, v, side in PAIRS:
-            for a, b in zip(
-                g[COLUMNS[u + offset]], g[COLUMNS[v + offset]], strict=True
-            ):
-                expected = 0 if (offset, side) in ((18, 1), (24, 0)) else 1
-                assert sum(x != y for x, y in zip(a, b, strict=True)) == expected
     return labels, misses
 
 

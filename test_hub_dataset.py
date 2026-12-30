@@ -73,6 +73,30 @@ class HubDatasetTests(unittest.TestCase):
             for line in render(split).splitlines():
                 self.assertEqual(set(json.loads(line)), fields)
 
+    def test_everyday(self):
+        import everyday_study as study
+
+        data = (DESTINATION / "everyday.jsonl").read_bytes()
+        self.assertEqual(data, render("everyday"))
+        rows = [json.loads(line) for line in data.splitlines()]
+        self.assertEqual(len({r["id"] for r in rows}), 576)
+        self.assertEqual(len(rows), 576)
+        self.assertEqual(len({r["case_id"] for r in rows}), 12)
+        scenes = study.read(study.HERE / "scenes.json")
+        for r in rows:
+            c = scenes[int(r["case_id"].split("-")[1]) - 1]
+            record = c["notes"][int(r["state"]) - 1]
+            a, b = ["YES" if x[0] in record else "NO" for x in c["claims"]]
+            expected = {
+                "joint": a + " " + b,
+                "swapped": b + " " + a,
+                "left": a,
+                "right": b,
+            }.get(r["view"], "YES" if "YES" in (a, b) else "NO")
+            self.assertEqual(r["expected"], expected)
+            self.assertIn(record, r["prompt"])
+            self.assertNotIn("expected", r["prompt"])
+
     def test_clauses(self):
         import clauses_study as study
 

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Can one reply do both jobs? · Apostate Research</title>
+<style>
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.16;letter-spacing:-.03em}h2{font-size:1.15em;margin-top:1.6em}
+button,select{max-width:100%;font:inherit;padding:.27em;margin:.2em 0}button,summary{cursor:pointer}label{display:inline-block;max-width:100%}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left;table-layout:fixed}
+td,th{padding:.35em .2em;border-bottom:1px solid #ddd;vertical-align:top}
+th:first-child{width:38%}td,thead th:not(:first-child){text-align:right}
+details,p{margin:.85em 0}pre{white-space:pre-wrap}small{color:#4b505b}
+textarea{width:100%;box-sizing:border-box;font:inherit}details label{display:block}
+@media(max-width:34em){table{font-size:.84rem}h1{font-size:1.65rem}th:first-child{width:33%}}
+</style>
+<nav hidden id="nav"><a href="../index.html">Research</a> · <a href="../clauses/index.html">Previous test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/everyday">Evidence</a></nav>
+<h1>Can one reply do both jobs?</h1>
+<p>Two claims about the same record. Does a model judge them as well together as it does in separate chats?</p>
+<noscript>Enable JavaScript to inspect the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label>Situation <select id="n"></select></label>
+<label>Record <select id="v"></select></label>
+<button id="next">Next record</button>
+<p id="fact"></p>
+<ol><li id="left"></li><li id="right"></li></ol>
+<button id="switch">Reword both claims</button>
+<label><input id="blind" type="checkbox"> Answer first</label>
+<div id="quiz">
+<p>Which claims hold?</p>
+<button value="YES NO">First only</button>
+<button value="NO YES">Second only</button>
+<button value="YES YES">Both</button>
+<button value="NO NO">Neither</button>
+</div>
+<section id="results">
+<p id="why" role="status"></p>
+<label id="selectHost">Run <select id="host"></select></label>
+<table id="answers"></table>
+<p id="explain"></p>
+<small>OR is YES if either claim holds, including when both do. “Ask OR” requests just the result. “One reply” asks for both judgments together. “Two chats” asks separately. For the last two methods, code combines the answers. Reversed rows show each judgment under its original claim.</small>
+<p><label>Find <select id="filter"></select></label> <button id="jump">Show next</button></p>
+<p id="links"><a id="link">Link to this example</a> · <a id="challenge">Let someone answer first</a></p>
+<details id="exact"><summary>Read all six prompts and replies</summary><pre id="raw"></pre></details>
+<details id="alone"><summary>What happened one question at a time?</summary>
+<p id="replay"></p><table id="single"></table></details>
+<h2 id="scope"></h2>
+<table id="counts"></table>
+<p id="order"></p>
+<details id="wording"><summary>What changed when we reworded the claims?</summary>
+<p>Each record appears twice. A loss is a correct result that became wrong or invalid. A gain is the reverse.</p>
+<table id="movement"></table></details>
+<details id="cost"><summary>Calls, tokens and checks</summary>
+<table id="budget"></table><p id="checks"></p></details>
+<section id="fast">
+<h2>When only the final answer matters</h2>
+<p id="saving"></p><p id="shortcut"></p>
+<small>We added this check after seeing the laptop results. It stops at a valid first YES. The saving depends on how often that happens.</small>
+</section>
+</section>
+<details id="manual"><summary>Test a chat on this pair</summary>
+<p>Copy this prompt into a fresh chat. Use the same system message when possible.</p>
+<pre id="system"></pre>
+<label>Prompt<textarea id="question" rows="7" readonly></textarea></label>
+<label>Complete reply<textarea id="reply" rows="2"></textarea></label>
+<p id="grade" role="status"></p></details>
+<details id="personal"><summary>Try two claims of your own</summary>
+<p>Use a record that settles each claim. Each field takes one line. This page sends nothing.</p>
+<label>Record<textarea id="record" rows="4"></textarea></label>
+<label>First claim<textarea id="first" rows="2"></textarea></label>
+<label>Second claim<textarea id="second" rows="2"></textarea></label>
+<button id="saveExample">Save records.jsonl</button> <button id="reset">Use this example</button>
+<p id="error" role="status"></p>
+<pre>python ask_or.py MODEL --records records.jsonl --out answers.json</pre>
+<p>By default each claim gets its own chat. Add <code>--one-call</code> for a single reply with both answers, or <code>--answer-only</code> to stop after a first YES.</p></details>
+<details id="export"><summary>Test another model on the full set</summary>
+<p>Save the six questions per decision without keys. Use a fresh chat for each system message and prompt. Return one JSON object per line with id, reply and boolean limited for a cutoff.</p>
+<button id="save">Save 576 prompts</button>
+<pre>python everyday.py --replies replies.jsonl --out sessions/everyday</pre></details>
+</main>
+<script>
+'use strict';
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const {cases,runs,views}=data, size=cases.length*4, published=data.passed!==null;
+const names={cpu:'Qwen3 4B · Ryzen',gpu:'Qwen3 4B · RTX laptop',small:'Qwen3 1.7B · Ryzen',local:'Local model',imported:'Saved replies'};
+const methods=[...views.slice(0,4),'separate'];
+const titles=['Ask OR','OR reversed','One reply','Reply reversed','Two chats'];
+const labels=[...titles.slice(0,4),'First alone','Second alone'];
+const panels=['exact','alone','wording','cost','manual','personal','export'];
+const same=(a,b)=>a.every((x,i)=>x===b[i]);
+const either=p=>p.includes(null)?null:p.includes('YES')?'YES':'NO';
+const promptAt=(c,j,k)=>c.label+': '+c.notes[j]+'\n'+c.questions[k];
+const number=x=>x.toLocaleString('en-US');
+let index,run,choice;
+function select(id,options,value){
+ const box=$(id);
+ box.replaceChildren(...options.map(([k,v])=>new Option(v,k)));
+ if(options.some(([k])=>String(k)===value))box.value=value;
+}
+function table(id,head,rows){
+ const t=$(id);
+ t.replaceChildren();
+ const h=t.createTHead().insertRow(),b=t.createTBody();
+ for(const x of head)h.appendChild(document.createElement('th')).textContent=x;
+ for(const [label,...items] of rows){
+  const r=b.insertRow();
+  r.appendChild(document.createElement('th')).textContent=label;
+  for(const x of items)r.insertCell().textContent=x??'invalid';
+ }
+}
+function links(){
+ if(!published)return;
+ const q=new URLSearchParams({n:$('n').value,v:$('v').value,form:cases[index>>2].form,host:$('host').value});
+ $('challenge').href='#'+q+'&blind=1';
+ for(const id of panels)if($(id).open&&!$(id).hidden)q.set(id,'1');
+ $('link').href='#'+q;
+}
+function facts(i){
+ const c=cases[i>>2],key=c.keys[i%4],truth=either(key),a=run.cells[i].answers;
+ const flip=(x,y)=>x&&y&&x!==y;
+ const masked=a.map(([answer,p])=>answer===truth&&p&&!same(p,key));
+ const other=run.cells[i^4].answers;
+ return {key,truth,a,masked,
+  order:!!(flip(a[0][0],a[1][0])||flip(a[2][0],a[3][0])),
+  loss:a[4][0]===truth&&a.slice(2,4).some(([x])=>x!==truth),
+  mask:masked.some(Boolean),
+  wording:a.some(([x],k)=>flip(x,other[k][0])),
+  invalid:a.some(([x])=>x===null)};
+}
+const filters={loss:'One reply loses a result',mask:'Right result, wrong part',order:'Order changes the result',wording:'Wording changes the result',invalid:'Invalid reply'};
+function summary(){
+ run=runs[$('host').value];
+ const options=[];
+ for(const [k,v] of Object.entries(filters)){
+  const n=run.cells.filter((_,i)=>facts(i)[k]).length;
+  if(n)options.push([k,v+' ('+n+')']);
+ }
+ select('filter',options,$('filter').value);
+ $('jump').parentNode.hidden=!options.length;
+ const {counts,costs,changes,short}=run;
+ $('scope').textContent='Correct answers across '+size+' decisions';
+ const rows=fn=>methods.map((m,i)=>[titles[i],...fn(counts[m],costs[m])]);
+ table('counts',['Method','OR','Both parts','Neither¹'],rows(c=>[c.correct,c.pair??'—',c.neither]));
+ $('order').textContent='¹ Cases where neither claim holds ('+size/4+'). Always saying YES gets '+size*3/4+' of '+size+' right. Reversing the claims changed '+changes.direct+' direct results and '+changes.joint+' one-reply results. At least one judgment changed in '+changes.parts+' cases after restoring their order.';
+ table('movement',['Method','Literal','Reworded','Lost / gained'],rows(c=>[c.literal,c.reworded,c.lost+' / '+c.gained]));
+ table('budget',['Method','Calls','Tokens','Invalid'],rows((c,k)=>[k.calls,k.input===undefined?'—':number(k.input+k.output),c.invalid]));
+ $('checks').textContent=run.misses===null?'Saved replies have no verified token counts or repeats.':'Tokens include chat formatting and the generated stop. Padding and repeats are excluded. '+run.misses+' of '+size*6+' replies changed when repeated in mixed batches.';
+ if(published)$('checks').textContent+=' Across both 4B runs, the two-chat test '+(data.transfer?'passed':'failed')+' and the cheaper one-reply test '+(data.passed?'passed':'failed')+'. These '+size+' decisions come from '+cases.length/2+' situations.';
+ $('fast').hidden=!short;
+ if(short)$('saving').textContent=short.correct+' of '+size+' correct from '+short.calls+' individual calls and '+number(short.tokens)+' tokens. '+short.skipped+' second calls skipped. '+short.changed+' issued replies differed from the two-chat batches.';
+}
+function show(){
+ const hidden=$('blind').checked&&!choice;
+ $('quiz').hidden=!hidden;
+ $('results').hidden=$('manual').hidden=hidden;
+ $('export').hidden=hidden||!published;
+ if(hidden)return;
+ const i=index>>2,j=index%4,c=cases[i],id=[$('n').value,c.form,j+1].join('-');
+ const {key,truth,a,masked,loss,order,wording}=facts(index);
+ $('why').textContent=(choice?(choice===key.join(' ')?'Correct. ':'Check the record again. '):'')+
+  (truth==='NO'?'Neither claim holds.':key[0]===key[1]?'Both claims hold.':key[0]==='YES'?'Only the first claim holds.':'Only the second claim holds.');
+ const head=['Method','First','Second','OR'];
+ table('answers',head,[['Key',...key,truth],...a.map(([ans,p],k)=>[titles[k],...(p||['—','—']),ans])]);
+ const notes=[];
+ if(loss)notes.push('Two chats get the result right. At least one of the one-reply orders loses it.');
+ if(order)notes.push('Reversing the claims changes a result.');
+ if(wording)notes.push('Rewording changes a result for this record.');
+ masked.forEach((v,k)=>{if(v)notes.push('With '+titles[k].toLowerCase()+', the result is right despite a wrong part.')});
+ $('explain').textContent=notes.join(' ');
+ $('raw').textContent='System\n'+data.system+'\n\n'+run.cells[index].raw.map((r,k)=>{
+  const [text,status]=run.replies[r];
+  return labels[k]+'\n'+promptAt(c,j,k)+'\nReply '+JSON.stringify(text)+(status?' ('+status+')':'');
+ }).join('\n\n');
+ $('alone').hidden=!run.single;
+ if(run.single){
+  const checked=run.single.joint[id];
+  $('single').hidden=!checked;
+  $('replay').textContent='In situations 1, 6 and 10 we repeated 96 requests individually. '+Object.values(run.diffs).flat().length+' replies differed from batch.'+(checked?'':' This record was outside that sample.');
+  if(checked)table('single',head,methods.slice(2).map((m,k)=>{
+   const p=run.single[m][id];
+   return [titles[k+2]+(same(p,a[k+2][1])?'':' (changed)'),...p,either(p)];
+  }));
+ }
+ if(run.short){
+  const z=run.short.results[index];
+  $('shortcut').textContent='This record gave '+(z.left??'invalid')+' then '+(z.skipped?'skipped':z.right??'invalid')+'. Final answer '+(z.answer??'invalid')+'.';
+ }
+ links();
+}
+function example(){
+ const c=cases[index>>2];
+ $('record').value=c.notes[index%4];
+ $('first').value=c.left;$('second').value=c.right;
+ $('error').textContent='';
+}
+function pick(k){
+ index=k;choice=null;
+ const c=cases[k>>2],j=k%4;
+ $('n').value=Math.floor(k/8)+1;$('v').value=j+1;
+ $('switch').textContent=c.form==='literal'?'Reword both claims':'Show literal claims';
+ $('fact').textContent=c.notes[j];$('left').textContent=c.left;$('right').textContent=c.right;
+ $('system').textContent=data.system;$('question').value=promptAt(c,j,2);
+ $('reply').value=$('grade').textContent='';
+ example();show();
+}
+function save(rows,name){
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([rows.map(x=>JSON.stringify(x)).join('\n')+'\n'],{type:'application/x-ndjson'}));
+ link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+function start(){
+ const q=new URLSearchParams(location.hash.slice(1));
+ select('host',Object.keys(runs).map(k=>[k,names[k]]),q.get('host')||'gpu');
+ $('selectHost').hidden=Object.keys(runs).length<2;
+ select('n',cases.filter((_,k)=>k%2===0).map((c,k)=>[k+1,(k+1)+' · '+c.name]),q.get('n'));
+ select('v',[1,2,3,4].map(v=>[v,v]),q.get('v')||'4');
+ $('blind').checked=q.has('blind');
+ $('nav').hidden=$('links').hidden=!published;
+ summary();
+ pick(8*($('n').value-1)+(q.get('form')==='literal'?0:4)+Number($('v').value)-1);
+ for(const id of panels)$(id).open=q.has(id)&&!$(id).hidden;
+ links();
+}
+$('host').onchange=()=>{summary();show()};
+$('switch').onclick=()=>pick(index^4);
+$('n').onchange=()=>pick(8*($('n').value-1)+index%8);
+$('v').onchange=()=>pick(index-index%4+Number($('v').value)-1);
+$('next').onclick=()=>pick(index%4<3?index+1:(index+5)%size);
+$('blind').onchange=()=>{choice=null;show()};
+for(const b of $('quiz').querySelectorAll('button'))b.onclick=()=>{choice=b.value;show()};
+$('jump').onclick=()=>{
+ for(let k=1;k<=size;k++){
+  const i=(index+k)%size;
+  if(facts(i)[$('filter').value]){pick(i);break}
+ }
+};
+$('reply').oninput=()=>{
+ const text=$('reply').value.trim(),pair=text.split(/\s+/),{key,truth}=facts(index);
+ $('grade').textContent=!text?'':pair.length!==2||pair.some(x=>x!=='YES'&&x!=='NO')?
+  'Invalid. Use exactly two uppercase YES or NO answers.':
+  (same(pair,key)?'Both parts correct. ':either(pair)===truth?'Right result, wrong part. ':'Wrong result. ')+'OR gives '+either(pair)+'.';
+};
+$('reset').onclick=example;
+$('saveExample').onclick=()=>{
+ const row={record:$('record').value,left:$('first').value,right:$('second').value,label:cases[index>>2].label};
+ if(Object.values(row).some(s=>!s||s.trim()!==s||/[\r\n\v\f\x1c-\x1e\x85\u2028\u2029]/.test(s))){
+  $('error').textContent='Use one nonempty line per field without outer spaces.';return;
+ }
+ $('error').textContent='';save([row],'records.jsonl');
+};
+$('save').onclick=()=>{
+ const rows=[];
+ views.forEach((v,k)=>{
+  for(let j=0;j<4;j++)cases.forEach((c,i)=>rows.push({
+   id:'everyday-'+String(Math.floor(i/2)+1).padStart(2,'0')+'-'+c.form+'-'+v+'-'+(j+1),
+   prompt:promptAt(c,j,k),system:data.system
+  }));
+ });
+ save(rows,'everyday.jsonl');
+};
+for(const id of panels)$(id).ontoggle=links;
+window.addEventListener('hashchange',start);
+start();$('viewer').hidden=false;
+const opened=panels.find(k=>$(k).open&&!$(k).hidden);
+if(opened)$(opened).scrollIntoView();
+</script>
+</html>

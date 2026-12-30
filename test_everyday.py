@@ -1,10 +1,17 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+import json
+import tempfile
 import unittest
 from collections import Counter
+from pathlib import Path
 
 import ask_or
+import everyday
 import everyday_report as report
 import everyday_study as study
+import study_cli
+from research.everyday import verify
+from test_neutral import result
 
 
 def reply(value):
@@ -114,3 +121,91 @@ class Everyday(unittest.TestCase):
         self.assertFalse(report.passes(measured()))
         self.rows[0][0] = self.rows[0][4] = reply("NO")
         self.assertTrue(report.transfers(measured()))
+
+    def test_followup(self):
+        for key in verify.truth().values():
+            expected = "YES" if "YES" in key else "NO"
+            self.assertEqual(verify.decision(key), expected)
+            self.assertEqual(verify.decision(list(key)), expected)
+        self.assertIsNone(verify.decision(["YES", None]))
+        for h in ("cpu", "gpu"):
+            batch = verify.load(h)
+            data = verify.load("short-" + h)
+            extra = verify.short(batch, data)
+            self.assertEqual(extra["correct"], list(verify.truth()))
+            self.assertEqual(extra["changed"], [])
+            self.assertEqual(
+                (extra["calls"], len(extra["skipped"]), extra["tokens"]),
+                (144, 48, 13240),
+            )
+            skipped = next(r for r in data["results"] if r["skipped"])
+            skipped["right"] = "NO"
+            with self.assertRaises(AssertionError):
+                verify.short(batch, data)
+
+    def test_archive(self):
+        for h, d in report.load().items():
+            scores, run = everyday.host_data(h, d)
+            self.assertEqual(verify.recount(h, d), scores)
+            self.assertEqual(scores["misses"], [])
+            self.assertFalse(report.passes(scores))
+            self.assertEqual(
+                run["counts"]["separate"]["pair"], 74 if h == "small" else 96
+            )
+            if h != "small":
+                self.assertTrue(report.transfers(scores))
+            d["answers"][0]["text"] = "wrong"
+            with self.assertRaises(AssertionError):
+                verify.recount(h, d)
+
+    def test_saved_replies(self):
+        text = "</script><b>private</b>"
+        replies = [
+            {"id": x["id"], "reply": x["expected"], "limited": False}
+            for x in report.examples()
+        ]
+        with tempfile.TemporaryDirectory() as folder:
+            f = Path(folder) / "replies.jsonl"
+
+            def write(rows):
+                f.write_text(
+                    "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8"
+                )
+
+            write(reversed(replies))
+            self.assertEqual(report.imported(f), self.rows)
+            for rows in (
+                replies[1:],
+                replies + [replies[0]],
+                [{**replies[0], "limited": 0}, *replies[1:]],
+            ):
+                write(rows)
+                with self.assertRaises(ValueError):
+                    report.imported(f)
+        self.rows[0][8] = reply(text)
+        scores, page = everyday.private(self.cases, "imported", self.rows)
+        self.assertNotIn(text, page)
+        self.assertIn(r"\u003c/script>", page)
+        self.assertEqual(scores["joint"]["invalid"], ["1-literal-1"])
+        self.assertIsNone(scores["misses"])
+
+    def test_providers(self):
+        for name in ("openai", "anthropic", "gemini"):
+            ids = study_cli.provider_batch(
+                study.questions(self.cases), name, "demo", 12
+            )
+            lines = [
+                json.dumps(
+                    result(
+                        name, k, x["expected"], x["id"] == "everyday-01-literal-joint-1"
+                    )
+                )
+                for k, x in zip(ids, report.examples(), strict=True)
+            ]
+            rows, _ = study_cli.responses(
+                ids, name, "demo", reversed(lines), 12, None, len(study.ARMS)
+            )
+            scores = report.summarize(self.cases, rows)
+            self.assertEqual(scores["joint"]["invalid"], ["1-literal-1"])
+            self.assertEqual(len(scores["joint"]["correct"]), 95)
+            self.assertEqual(len(scores["swapped"]["pair"]), 96)

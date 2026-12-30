@@ -6,6 +6,8 @@ A kayak has nine paddles. Does it have fewer than three or more than six?
 
 Qwen3 4B answered **NO**. Put “more than six” first and it answered **YES**. Ask each condition separately and it got both right. [Read the exact prompts and replies.](https://apostate.sh/research/clauses/#n=1&v=2&host=gpu&exact=1)
 
+We followed this with [12 everyday situations](../everyday/README.md) where both claims can be true. Compare two chats with two judgments in one reply and try the option that stops after the first YES.
+
 ## The result
 
 After a [four-claim pilot](../split/README.md#does-word-order-matter), we [published 24 fresh claims, the inputs and scoring rules](https://github.com/amiriteorg/apostate/tree/8dbfeabbd7bdb2ac2c5867f6721ed7d31968d9fc/research/clauses) before running inference. Each claim has one number below the range, one above, one on an endpoint and one inside. The first two make the claim true. The same 96 facts appear in four wordings.
