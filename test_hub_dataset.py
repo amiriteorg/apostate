@@ -73,6 +73,25 @@ class HubDatasetTests(unittest.TestCase):
             for line in render(split).splitlines():
                 self.assertEqual(set(json.loads(line)), fields)
 
+    def test_clauses(self):
+        import clauses_study as study
+
+        data = (DESTINATION / "clauses.jsonl").read_bytes()
+        self.assertEqual(data, render("clauses"))
+        rows = [json.loads(line) for line in data.splitlines()]
+        self.assertEqual(len({r["id"] for r in rows}), 384)
+        self.assertEqual(len(rows), 384)
+        cases = study.examples()
+        for row in rows:
+            c = cases[int(row["case_id"].split("-")[1]) - 1]
+            n = c["values"][int(row["state"]) - 1]
+            lo, hi = c["limits"]
+            a, b = n < lo, n > hi
+            yes = {"lower": a, "upper": b}.get(row["view"], a or b)
+            self.assertEqual(row["expected"], "YES" if yes else "NO")
+            self.assertIn(f"has {n} ", row["prompt"])
+            self.assertNotIn("expected", row["prompt"])
+
     def test_separate_judgments(self):
         import change_report
         import split_study as study

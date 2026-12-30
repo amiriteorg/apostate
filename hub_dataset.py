@@ -5,6 +5,7 @@ import argparse
 import json
 
 import change_report
+import clauses_report
 import labels_report
 import neutral_study
 import once_report
@@ -195,6 +196,7 @@ EXTRA = {
     "labels": labels_report.examples,
     "change": change_report.examples,
     "split": split_report.examples,
+    "clauses": clauses_report.examples,
 }
 
 

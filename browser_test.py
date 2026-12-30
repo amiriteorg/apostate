@@ -38,6 +38,106 @@ import verdict_study
 from audit import audit
 
 
+def check_clauses(p, width):
+    """Check order effects, recovered and lost answers, and export only the questions."""
+    import ask_or
+    import clauses_report as report
+
+    uri = (report.HERE / "index.html").resolve().as_uri()
+    p.goto(uri + "#n=1&v=2&host=cpu&blind=1")
+    p.wait_for_selector("#quiz")
+    assert p.is_hidden("#results") and p.is_hidden("#export button")
+    assert p.inner_text("#fact") == "The kayak has 9 paddles."
+    assert "more than 6 paddles or fewer than 3" in p.inner_text("#reverse")
+    p.click('#quiz button[value="YES"]')
+    assert "Correct." in p.inner_text("#why")
+    assert p.locator("#answers tbody td").all_inner_texts() == [
+        "YES",
+        "NO",
+        "NO",
+        "YES",
+        "YES",
+        "YES",
+        "NO",
+        "NO",
+        "NO",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+    ]
+    assert "answer changes" in p.inner_text("#explain")
+    assert "44 / 96" in p.inner_text("#counts")
+    p.uncheck("#blind")
+    p.click("#cost summary")
+    assert "6,632" in p.inner_text("#budget") and "12,016" in p.inner_text("#budget")
+    assert "+26" in p.inner_text("#budget")
+    p.click("#manual summary")
+    fields = p.locator("#practice textarea:not([readonly])")
+    actual = p.locator("#practice textarea[readonly]").evaluate_all(
+        "(xs)=>xs.map(x=>x.value)"
+    )
+    assert actual == report.study.questions(report.study.examples())[0][1::4]
+    for i, word in enumerate(("NO", "YES", "NO", "YES")):
+        fields.nth(i).fill(word)
+    assert "answer changes" in p.inner_text("#grade") and "gives YES" in p.inner_text(
+        "#grade"
+    )
+    fields.nth(1).fill("yes")
+    assert "invalid" in p.inner_text("#grade") and "YES" not in p.url
+    p.click("#personal summary")
+    for button, expected in [
+        ("saveExample", [list(ask_or.records())[1]]),
+        (
+            "save",
+            [{k: x[k] for k in ("id", "prompt", "system")} for x in report.examples()],
+        ),
+    ]:
+        if button == "save":
+            p.click("#export summary")
+        with p.expect_download() as save:
+            p.click("#" + button)
+        assert [
+            json.loads(line) for line in save.value.path().read_bytes().splitlines()
+        ] == expected
+    p.fill('#inputs [name="record"]', "private\nline")
+    p.click("#saveExample")
+    assert "nonempty" in p.inner_text("#error") and "private" not in p.url
+    p.click("#reset")
+    assert p.input_value('#inputs [name="record"]') == "The kayak has 9 paddles."
+    p.select_option("#filter", "loss")
+    p.click("#jump")
+    assert p.input_value("#n") == "23" and p.input_value("#v") == "2"
+    assert (
+        "same wrong answer" in p.inner_text("#explain")
+        and not fields.nth(0).input_value()
+    )
+    p.select_option("#filter", "machine")
+    p.click("#jump")
+    assert p.input_value("#n") == "19" and "other machine" in p.inner_text("#explain")
+    p.select_option("#host", "gpu")
+    assert "gets both orders right" in p.inner_text("#explain")
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.goto(uri + "#n=4&v=3&host=gpu&alone")
+    p.wait_for_selector("#single")
+    assert "Original · Lower first" in p.inner_text(
+        "#replay"
+    ) and "96 of 96" in p.inner_text("#utility")
+    p.goto(uri + "#n=1&v=3&host=small&exact")
+    p.wait_for_selector("#raw")
+    assert "despite a wrong part" in p.inner_text("#explain") and p.is_hidden("#alone")
+    assert p.locator("#answers tbody td").count() == 10
+    p.click("#next")
+    assert p.input_value("#v") == "4"
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    print(
+        width,
+        "both clause orders, edit losses, independent answers, blind tests and export passed",
+    )
+
+
 def check_split(p, width):
     """Check all three prompt formats, loss filters, token charges and no-key downloads."""
     import ask_split
@@ -1668,6 +1768,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_clauses(p, width)
         check_split(p, width)
         check_change(p, width)
         check_labels(p, width)

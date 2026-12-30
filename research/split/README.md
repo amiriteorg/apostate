@@ -46,6 +46,8 @@ Five of the seven errors on 144 distinct single-record questions occurred above 
 
 [Compare the wordings.](https://apostate.sh/research/split/#n=3&e=5&host=gpu&order) Both machines changed the same eleven answers. Reversing the conditions fixed five errors and introduced six. This exploratory check uses four claims selected by rule after scoring. It does not establish a general preference or explain the model’s internal process.
 
+We followed this with a [registered test of 24 new claims](../clauses/README.md). Ask about each condition separately and see what changed after a saved edit.
+
 ## Smaller model
 
 Qwen3 1.7B on Ryzen managed 0/96 updates Together, 2/96 with Focus and 26/96 Separate. Of the 144 joint replies, 103 used colons after A and B. An exploratory recount allowing colons recovered all 103 and gave 3/96 updates. [Inspect the strict and relaxed counts.](https://apostate.sh/research/split/#n=9&e=4&host=small&method)

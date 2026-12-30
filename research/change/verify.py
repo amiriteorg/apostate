@@ -73,9 +73,10 @@ def metadata(host):
     return fields
 
 
-def check_calls(data, meta, groups):
+def check_calls(data, meta, groups, *, names=NAMES, pieces=None):
     assert {k: v for k, v in data.items() if k not in ("groups", "runs")} == meta
-    pieces = load("pieces")
+    if pieces is None:
+        pieces = load("pieces")
     order = (
         ("original", "edited", "removed", "reloaded")
         if "adapter" in meta
@@ -84,7 +85,7 @@ def check_calls(data, meta, groups):
     assert set(data["runs"]) == set(order)
     expected = []
     for g in groups:
-        for name in NAMES if "start" in g else ("control",):
+        for name in ("control",) if "control" in g else names:
             seqs = g[name]
             width = max(map(len, seqs))
             padded = [[151643] * (width - len(row)) + row for row in seqs]

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Both halves of “or” · Apostate Research</title>
+<style>
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.16;letter-spacing:-.03em}h2{font-size:1.15em;margin-top:1.6em}
+button,select{max-width:100%;font:inherit;padding:.27em;margin:.2em 0}button,summary{cursor:pointer}label{display:inline-block;max-width:100%}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left;table-layout:fixed}
+td,th{padding:.35em .2em;border-bottom:1px solid #ddd;vertical-align:top}
+th:first-child{width:44%}td,thead th:not(:first-child){text-align:right}
+details,p{margin:.85em 0}pre{white-space:pre-wrap}small{color:#4b505b}
+textarea{width:100%;box-sizing:border-box;font:inherit}#practice label,#inputs label{display:block}
+@media(max-width:34em){table{font-size:.84rem}h1{font-size:1.65rem}th:first-child{width:37%}}
+</style>
+<nav hidden id="nav"><a href="../index.html">Research</a> · <a href="../split/index.html">Previous test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/clauses">Evidence</a></nav>
+<h1>Both halves of “or”</h1>
+<p>Does the model give the same answer when you reverse two conditions?</p>
+<noscript>Enable JavaScript to compare the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label>Claim <select id="n"></select></label>
+<label>Count <select id="v"></select></label>
+<button id="next">Next</button>
+<label><input id="blind" type="checkbox"> Answer first</label>
+<p><strong id="fact"></strong></p>
+<p id="claim"></p>
+<small id="reverse"></small>
+<div id="quiz">
+<p>Is the claim true?</p>
+<button value="YES">Yes</button> <button value="NO">No</button>
+</div>
+<section id="results">
+<p id="why" role="status"></p>
+<label id="selectHost">Run <select id="host"></select></label>
+<table id="answers"></table>
+<p id="explain"></p>
+<label>Find <select id="filter"></select></label>
+<button id="jump">Show next</button>
+<p><a href="#" id="link">Link to this example</a> · <a href="#" id="challenge">Let someone answer first</a></p>
+<details id="exact"><summary>Read the four prompts and replies</summary><div id="raw"></div></details>
+<details id="alone"><summary>What happened one question at a time?</summary>
+<p id="utility"></p><p id="replay"></p><table id="single"></table></details>
+<h2>Across all <span id="total"></span> facts</h2>
+<table id="counts"></table>
+<p id="scope"></p>
+<details id="cost"><summary>Calls, tokens and checks</summary>
+<p>Each order asks one combined question per fact. The two-part method asks two separate questions and applies OR in code. Both replies must be valid.</p>
+<div id="budget"></div><p id="checks"></p></details>
+</section>
+<details id="manual"><summary>Test any chat on this fact</summary>
+<p>Use four new chats. Copy one prompt into each and paste its complete reply. Use the same system message when possible.</p>
+<p id="system"></p><div id="practice"></div>
+<p role="status" id="grade"></p></details>
+<details id="personal"><summary>Try two conditions of your own</summary>
+<p>Use a record that settles each claim on its own. Write each condition as a complete sentence. The local tool returns YES if either or both hold.</p>
+<div id="inputs"></div>
+<button id="saveExample">Save records.jsonl</button> <button id="reset">Use this example</button>
+<p id="error" role="status"></p>
+<pre>python ask_or.py MODEL --records records.jsonl --out answers.json</pre>
+<small>This page sends nothing. Keep your saved files private.</small></details>
+<details id="export"><summary>Test another model on the full set</summary>
+<p>Save the four prompts per fact without answer keys. Send only the system message and prompt to a fresh chat for each ID. Return one JSON object per line with id, reply and boolean limited for a cutoff.</p>
+<button id="save">Save 384 prompts</button>
+<pre>python clauses.py --replies replies.jsonl --out sessions/clauses</pre></details>
+</main>
+<script>
+'use strict';
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const {cases,notes,claims,runs,keys}=data;
+const size=cases.length*4, published=data.passed!==null;
+const names={cpu:'Qwen3 4B · Ryzen',gpu:'Qwen3 4B · RTX laptop',small:'Qwen3 1.7B · Ryzen',local:'Local model',imported:'Saved replies'};
+const modes=['Lower first','Upper first','Lower alone','Upper alone','OR from parts'];
+const title=side=>side==='original'?(host==='imported'?'First':'Original'):(host==='imported'?'Second':'Edited');
+const valid=w=>w==='YES'||w==='NO';
+function join(a,b){return !valid(a)||!valid(b)?null:(a==='YES'||b==='YES'?'YES':'NO')}
+function words(values){return [...values,join(values[2],values[3])]}
+function node(name,text){const el=document.createElement(name);el.textContent=text;return el}
+function table(id,head,rows){
+ const t=$(id);t.replaceChildren();
+ const h=t.createTHead().insertRow();
+ for(const x of head){const th=node('th',x);th.scope='col';h.append(th)}
+ const body=t.createTBody();
+ for(const [label,...values] of rows){
+   const tr=body.insertRow(),th=node('th',label);th.scope='row';tr.append(th);
+   for(const v of values)tr.insertCell().textContent=v??'Invalid';
+ }
+}
+function select(id,options,choice){
+ const el=$(id);el.replaceChildren();
+ for(const [key,label] of options)el.add(new Option(label,key));
+ if([...el.options].some(o=>o.value===String(choice)))el.value=choice;
+}
+function save(rows,name){
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob(rows.map(x=>JSON.stringify(x)+'\n'),{type:'application/x-ndjson'}));
+ link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+function promptAt(i,j,k){return [notes[i][j],'Claim: '+claims[i][k],data.instructions[i]].join('\n')}
+function getAnswers(run,i,j){return words([0,1,2,3].map(k=>run[i][j+k*4][2]))}
+function matches(a,b){return a[0]===b[0]&&a[1]===b[1]}
+function flip(a){return valid(a[0])&&valid(a[1])&&a[0]!==a[1]}
+function message(a,t){
+ const answered=valid(a[0])&&valid(a[1]);
+ let s=!answered?'At least one combined reply is invalid.':flip(a)?'The answer changes with the order.':matches(a,t)?'Both orders are correct.':'Both orders give the same wrong answer.';
+ if(a[2]===t[2]&&a[3]===t[3])s+=' Both individual answers are right.';
+ else if(a[4]===t[0])s+=' The computed answer is right despite a wrong part.';
+ else if(!a[4])s+=' An invalid part leaves the result undecided.';
+ else s+=' Combining the two replies gives the wrong answer.';
+ return s;
+}
+let i=0,j=1,host,choice=null;
+const run=()=>runs[host];
+const sides=()=>run().edited?['original','edited']:['original'];
+const index=()=>4*i+j;
+const views=['exact','alone','cost','manual','personal','export'];
+function address(blind=false){
+ const h=new URLSearchParams({n:i+1,v:j+1,host});
+ if(blind)h.set('blind','1');
+ for(const id of views)if((!blind||id==='manual')&&$(id).open&&!$(id).hidden)h.set(id,'1');
+ return '#'+h;
+}
+function links(){
+ $('link').href=address();$('challenge').href=address(true);
+ const h=address($('blind').checked);
+ if(location.hash!==h)history.replaceState(null,'',h);
+}
+function filters(){
+ const lists={all:[],flip:[],missed:[],masked:[],gain:[],loss:[],machine:[],error:[],invalid:[]};
+ for(let n=0;n<size;n++){
+   const h=Math.floor(n/4),v=n%4,a=getAnswers(run().original,h,v),t=keys[h][v];
+   lists.all.push(n);
+   if(flip(a))lists.flip.push(n);
+   if(!matches(a,t)&&a[2]===t[2]&&a[3]===t[3])lists.missed.push(n);
+   if(a[4]===t[0]&&(a[2]!==t[2]||a[3]!==t[3]))lists.masked.push(n);
+   if(a[4]!==t[0])lists.error.push(n);
+   if(a.includes(null))lists.invalid.push(n);
+   if(published&&run().edited){
+     const other=host==='cpu'?runs.gpu:runs.cpu;
+     if(sides().some(s=>getAnswers(run()[s],h,v).some((w,k)=>w!==getAnswers(other[s],h,v)[k])))lists.machine.push(n);
+   }
+   if(run().edited){
+     const b=getAnswers(run().edited,h,v);
+     if(!matches(a,t)&&matches(b,t))lists.gain.push(n);
+     if(t.some((x,k)=>a[k]===x&&b[k]!==x))lists.loss.push(n);
+   }
+ }
+ const labels={all:'Any fact',flip:'Order changed the answer',missed:'Right parts, missed an order',masked:'Right result, wrong part',gain:'Both orders fixed',loss:'Lost a right answer',machine:'Machines disagree',error:'OR from parts failed',invalid:'Invalid reply'};
+ select('filter',Object.entries(lists).filter(([,xs])=>xs.length).map(([k,xs])=>[k,labels[k]+' ('+xs.length+')']),$('filter').value);
+ $('jump').onclick=()=>{const xs=lists[$('filter').value];pick(xs.find(n=>n>index())??xs[0])};
+}
+function summary(){
+ const counts=run().counts, cols=sides(), total=cases.length;
+ $('total').textContent=size;
+ const measures=[['Lower first','lower-first'],['Upper first','upper-first'],['Both orders right','both'],['Order flips','flip'],['Both parts right','parts'],['OR from parts','joined'],['Right OR, wrong part','masked'],['Invalid replies','invalid'],['All four counts right in both orders','complete']];
+ table('counts',['Measure',...cols.map(title)],measures.map(([label,k])=>[label,...cols.map(side=>counts[side][k]+' / '+(k==='complete'?total:k==='invalid'?size*4:size))]));
+ const c=counts.original;
+ $('scope').textContent='For '+size/2+' of the facts the claim was true. The '+(host==='imported'?'first':'original')+' model got '+c.first_only+' right only with the true part first and '+c.second_only+' only with it second. '+c.missed+' of '+size+' facts had both parts right and at least one combined reply wrong or invalid. Each claim supplies four related facts.';
+ if(published&&run().edited)$('scope').textContent+=data.passed?' The edit passed the registered test.':' The edit failed the registered test.';
+ $('budget').replaceChildren();
+ for(const side of cols){
+   const totals=[0,1].map(k=>{
+     let gain=0,loss=0;
+     for(let n=0;n<size;n++){
+       const h=Math.floor(n/4),v=n%4,values=getAnswers(run()[side],h,v),target=keys[h][v][0];
+       if(values[k]===target&&values[4]!==target)loss++;
+       if(values[k]!==target&&values[4]===target)gain++;
+     }
+     return modes[k].toLowerCase()+' (+'+gain+', −'+loss+')';
+   });
+   $('budget').append(node('p',title(side)+' · Correct answers gained and lost using OR from parts compared with '+totals.join(' and ')+'.'));
+ }
+ if(run().costs)for(const side of cols){
+   const costs=run().costs[side];
+   const p=node('p',title(side));$('budget').append(p);
+   for(const [k,item] of Object.entries(costs)){
+     $('budget').append(node('div',(k==='joined'?modes[4]:k==='lower-first'?modes[0]:modes[1])+' · '+item.calls+' calls · '+(item.input+item.output).toLocaleString('en-US')+' tokens'));
+   }
+ }
+ $('checks').textContent=run().misses===null?'Imported replies have no verified token counts or replays.':'Input and output tokens include stops. Padding, replays and controls are excluded. '+run().misses+' replies changed on replay.';
+}
+function practice(){
+ const wrap=$('practice');wrap.replaceChildren();$('grade').textContent='';
+ $('system').textContent='System message — '+data.system;
+ for(let k=0;k<4;k++){
+   const q=node('textarea','');q.value=promptAt(i,j,k);q.readOnly=true;q.rows=4;
+   q.onfocus=()=>q.select();
+   const label=node('label',modes[k]);label.append(q);wrap.append(label);
+   const answer=node('textarea','');answer.rows=1;answer.autocomplete='off';
+   const field=node('label','Reply '+(k+1));field.append(answer);wrap.append(field);
+   answer.oninput=()=>{
+     const all=[...wrap.querySelectorAll('textarea:not([readonly])')].map(e=>e.value.trim());
+     const a=words(all.map(x=>valid(x)?x:null));
+     $('grade').textContent=all.some(x=>x&&!valid(x))?'One or more replies are invalid. Use the complete reply, including punctuation.':all.every(Boolean)?message(a,keys[i][j])+' OR from parts gives '+a[4]+'.':'Enter all four replies.';
+   };
+ }
+}
+function example(){
+ const c=cases[i];
+ const row={record:notes[i][j].slice(3),left:claims[i][2],right:claims[i][3]};
+ $('inputs').replaceChildren();$('error').textContent='';
+ for(const [k,v] of Object.entries(row)){
+   const box=node('textarea','');box.rows=2;box.name=k;box.value=v;box.autocomplete='off';
+   const label=node('label',({record:'Record',left:'First condition',right:'Second condition'})[k]);
+   label.append(box);$('inputs').append(label);
+ }
+ $('saveExample').onclick=()=>{
+   const saved={label:c.label};
+   for(const box of $('inputs').querySelectorAll('textarea')){
+     saved[box.name]=box.value.trim();
+     if(!saved[box.name]||/[\r\n\v\f\x1c-\x1e\x85\u2028\u2029]/.test(saved[box.name])){
+       $('error').textContent='Enter one nonempty line in each field.';return;
+     }
+   }
+   $('error').textContent='';save([saved],'records.jsonl');
+ };
+}
+function tableFor(id,sets,correct){
+ const cols=sides();
+ table(id,['Question','Key',...cols.map(title)],modes.map((k,r)=>[k,correct[r],...cols.map(side=>sets[side][r])]));
+}
+function explain(){
+ const t=words(keys[i][j]),c=cases[i],n=c.values[j],[lo,hi]=c.limits;
+ const reason=n<lo?n+' is below '+lo:n>hi?n+' is above '+hi:n===lo||n===hi?n+' is on the boundary':n+' is inside the range';
+ $('why').textContent=(choice?(choice===t[0]?'Correct. ':'Try the comparisons separately. '):'')+reason+'. Both orders should give '+t[0]+'.';
+ const sets={};
+ for(const side of sides())sets[side]=getAnswers(run()[side],i,j);
+ tableFor('answers',sets,t);
+ const a=sets.original,b=sets.edited;
+ let text=message(a,t);
+ if(b){
+   const who=host==='imported'?'The second run':'The edit';
+   if(flip(a)&&b[0]===b[1]&&valid(b[0])&&b[0]!==t[0])text+=' '+who+' gives the same wrong answer both ways.';
+   else if(!matches(a,t)&&matches(b,t))text+=' '+who+' gets both orders right.';
+   else if(a.some((w,k)=>w===t[k]&&b[k]!==w))text+=' '+who+' loses a correct answer.';
+   else if(a.some((w,k)=>w!==b[k]))text+=' '+title('edited')+' replies — '+message(b,t);
+ }
+ if(published&&b){
+   const other=host==='cpu'?'gpu':'cpu';
+   const alt=getAnswers(runs[other].original,i,j);
+   if(a.some((w,k)=>w!==alt[k]))text+=' On the other machine the original model gave '+alt[0]+' and '+alt[1]+' in the two orders.';
+ }
+ $('explain').textContent=text;
+ $('raw').replaceChildren(node('p','System message — '+data.system));
+ for(let k=0;k<4;k++){
+   $('raw').append(node('h3',modes[k]),node('pre',promptAt(i,j,k)));
+   for(const side of sides()){
+     const [text,status]=run()[side][i][j+4*k];
+     $('raw').append(node('pre',title(side)+' → '+JSON.stringify(text)+(status?' ('+status+')':'')));
+   }
+ }
+ const app=run().app;
+ $('alone').hidden=!app;
+ if(app){
+   const item=app.rows[index()];
+   $('utility').textContent='With one fresh call per condition the unedited model said '+item.left+' and '+item.right+'. The tool returned '+item.answer+'. It got '+app.correct+' of '+size+' results right and both individual answers right on '+app.parts+'. '+app.changed+' individual replies differed from the batch.';
+   const sample=run().single[i+1];
+   $('single').hidden=!sample;
+   $('replay').textContent='We also tried all four questions separately on claims 1 and 4, before and after the edit.';
+   if(sample){
+     const one={};
+     for(const side of sides())one[side]=getAnswers([sample[side]],0,j);
+     const changes=sides().flatMap(side=>modes.slice(0,4).filter((m,k)=>one[side][k]!==sets[side][k]).map(m=>title(side)+' · '+m));
+     $('replay').textContent+=changes.length?' Different answers here — '+changes.join(', ')+'.':' These answers match the batch.';
+     tableFor('single',one,t);
+   }
+ }
+}
+function show(){
+ const reveal=!$('blind').checked||choice!==null;
+ $('quiz').hidden=reveal;$('results').hidden=!reveal;
+ if(reveal)explain();
+ links();
+}
+function pick(n){
+ i=Math.floor(n/4);j=n%4;choice=null;
+ $('n').value=i+1;
+ select('v',cases[i].values.map((v,k)=>[k+1,v]),j+1);
+ $('fact').textContent=notes[i][j].slice(3);
+ $('claim').textContent=claims[i][0];
+ $('reverse').textContent='Reversed — '+claims[i][1];
+ practice();example();show();
+}
+function start(){
+ const q=new URLSearchParams(location.hash.slice(1));
+ select('host',Object.keys(runs).map(h=>[h,names[h]]),q.get('host'));
+ host=$('host').value;
+ $('selectHost').hidden=Object.keys(runs).length<2;
+ select('n',cases.map((c,k)=>[k+1,(k+1)+' · '+c.place]),q.get('n'));
+ $('blind').checked=q.has('blind');
+ $('nav').hidden=$('export').hidden=!published;
+ const v=Number(q.get('v'));
+ filters();summary();
+ pick(4*(Number($('n').value)-1)+(Number.isInteger(v)&&v>0&&v<=4?v-1:1));
+ for(const k of views)$(k).open=q.has(k)&&!$(k).hidden;
+ links();
+}
+$('host').onchange=()=>{host=$('host').value;filters();summary();show()};
+$('n').onchange=()=>pick(4*(Number($('n').value)-1));
+$('v').onchange=()=>pick(4*i+Number($('v').value)-1);
+$('next').onclick=()=>pick((index()+1)%size);
+$('blind').onchange=()=>{choice=null;show()};
+for(const b of $('quiz').querySelectorAll('button'))b.onclick=()=>{choice=b.value;show()};
+$('reset').onclick=example;
+$('save').onclick=()=>{
+ const rows=[];
+ data.arms.forEach((name,m)=>cases.forEach((c,n)=>rows.push({
+    id:'clauses-'+String(n+1).padStart(2,'0')+'-'+name,system:data.system,prompt:promptAt(n,m%4,Math.floor(m/4))
+ })));
+ save(rows,'clauses.jsonl');
+};
+for(const k of views)$(k).ontoggle=links;
+window.addEventListener('hashchange',start);
+start();$('viewer').hidden=false;
+const opened=views.find(k=>$(k).open&&!$(k).hidden);
+if(opened)$(opened).scrollIntoView();
+</script>
+</html>

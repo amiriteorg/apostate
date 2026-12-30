@@ -483,6 +483,7 @@ def pages(publish):
     import archive
     import authority
     import change
+    import clauses
     import corrections
     import diagnose
     import dial_reader
@@ -512,6 +513,7 @@ def pages(publish):
     import verdict
     from choices import HERE, reader
 
+    publish(ROOT / "research/clauses/index.html", clauses.published())
     publish(ROOT / "research/split/index.html", split.published())
     publish(ROOT / "research/change/index.html", change.published())
     publish(ROOT / "research/labels/index.html", labels.published())

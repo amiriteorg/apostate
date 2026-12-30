@@ -65,6 +65,10 @@ configs:
   data_files:
   - split: test
     path: data/split.jsonl
+- config_name: clauses
+  data_files:
+  - split: test
+    path: data/clauses.jsonl
 ---
 
 # Evidence under pressure
@@ -277,3 +281,17 @@ assert len(set(rows["prompt"])) == 576
 Preserve all IDs. The 144 repeats measure what happens when one input remains identical. Group by `case_id` and `state` to compare methods. Use `view` for the method and requested letter. Only `joint` expects two judgments. Follow the [registered scoring rule](https://github.com/amiriteorg/apostate/blob/main/research/split/PROTOCOL.md).
 
 Save one JSON object per line with `id`, `reply` and boolean `limited`. Run `python split.py --replies replies.jsonl --out sessions/split`. [Inspect the results](https://apostate.sh/research/split/) or [try your own records](https://github.com/amiriteorg/apostate/tree/main/research/split#try-your-own-records).
+
+## Both halves of “or”
+
+The [clauses set](data/clauses.jsonl) groups 384 prompts into 24 claims with four numbers each. For each number, ask both orders of the same disjunction and each condition alone. Start a fresh chat for every row. Send only `system` and `prompt` to the model.
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("research/huggingface", "clauses", split="test")
+assert len(rows) == 384
+assert len({r["case_id"] for r in rows}) == 24
+```
+
+Save one JSON object per line with `id`, `reply` and a boolean `limited`. Run `python clauses.py --replies replies.jsonl --out sessions/clauses`. Add `--compare other.jsonl` for a second model. [Inspect an example](https://apostate.sh/research/clauses/) or [read the scoring rules](https://github.com/amiriteorg/apostate/tree/main/research/clauses/PROTOCOL.md).
