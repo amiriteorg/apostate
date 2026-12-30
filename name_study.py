@@ -55,6 +55,19 @@ def plan(tok, device, groups, hints):
 
 
 def execute(model, tok, calls, edit, meta, out, resume):
+    def load_edit(phase):
+        active = name_edit.load(
+            edit, meta["model"], name_edit.no_token(tok), model.config.hidden_size
+        )
+        if fingerprint(active) != meta["edit"]:
+            raise ValueError("The edit changed.")
+        return active
+
+    return collect(model, tok, calls, meta, out, resume, ("edited",), load_edit)
+
+
+def collect(model, tok, calls, meta, out, resume, methods, load_edit):
+    """Apply each method separately. Remove and reload the last method."""
     if resume:
         if read(out / "manifest.json") != meta:
             raise ValueError("The study, model, input or settings changed.")
@@ -63,7 +76,7 @@ def execute(model, tok, calls, edit, meta, out, resume):
         publish(out / "manifest.json", meta)
     steps = [
         (phase, k)
-        for phase in (*names.PHASES, "hint")
+        for phase in ("original", *methods, "removed", "reloaded", "hint")
         for k in calls
         if (phase == "hint") == k.startswith("hint-")
     ]
@@ -77,18 +90,9 @@ def execute(model, tok, calls, edit, meta, out, resume):
     active = None
     for number, (phase, k) in enumerate(steps, 1):
         inputs = calls[k]
-        phase_start = phase not in result
-        if phase_start:
-            active = None
-            if phase in ("edited", "reloaded"):
-                active = name_edit.load(
-                    edit,
-                    meta["model"],
-                    name_edit.no_token(tok),
-                    model.config.hidden_size,
-                )
-                if fingerprint(active) != meta["edit"]:
-                    raise ValueError("The edit changed.")
+        if phase not in result:
+            method = methods[-1] if phase == "reloaded" else phase
+            active = load_edit(method) if method in methods else None
             result[phase] = {}
         key = fingerprint([meta, phase, number, runner.stamp(k, inputs)])
 
