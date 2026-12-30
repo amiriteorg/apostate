@@ -15,6 +15,7 @@ import reversal
 import roster_brief
 import rows as row_study
 import rules
+import someone
 import steps
 import style
 import visible
@@ -189,6 +190,7 @@ if __name__ == "__main__":
         "absence": absence,
         "owners": owners,
         "reversal": reversal,
+        "someone": someone,
         "visible": visible,
     }
     p.add_argument("--study", choices=studies, default="resolve")
