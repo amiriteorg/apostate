@@ -507,6 +507,7 @@ def pages(publish):
     import order_reader
     import owner_reader
     import pairs_reader
+    import paper256_reader
     import paper_reader
     import parts
     import precision_report
@@ -544,6 +545,7 @@ def pages(publish):
     publish(ROOT / "research/pairs/index.html", pairs_reader.published())
     publish(ROOT / "research/cross/index.html", cross_reader.published())
     publish(ROOT / "research/layout/index.html", layout_reader.published())
+    publish(ROOT / "research/paper256/index.html", paper256_reader.published())
     publish(ROOT / "research/paper/index.html", paper_reader.published())
     publish(ROOT / "research/scope/index.html", scope_reader.published())
     publish(ROOT / "research/switch/index.html", switch_reader.published())

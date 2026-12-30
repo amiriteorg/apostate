@@ -1,0 +1,67 @@
+{
+  "fit": 4344,
+  "development": 444,
+  "refit": 4788,
+  "candidates": [
+    {
+      "start": "prefix",
+      "steps": 1,
+      "mrr": 0.5465746752822519
+    },
+    {
+      "start": "prefix",
+      "steps": 4,
+      "mrr": 0.5465875656872008
+    },
+    {
+      "start": "prefix",
+      "steps": 12,
+      "mrr": 0.5813199657974013
+    },
+    {
+      "start": "pairs",
+      "steps": 0,
+      "mrr": 0.5594690702165521
+    },
+    {
+      "start": "pairs",
+      "steps": 1,
+      "mrr": 0.5625595758100829
+    },
+    {
+      "start": "pairs",
+      "steps": 4,
+      "mrr": 0.5687529427558308
+    },
+    {
+      "start": "pairs",
+      "steps": 12,
+      "mrr": 0.5804421740083048
+    },
+    {
+      "start": "scaled",
+      "steps": 0,
+      "mrr": 0.5839806507556617
+    },
+    {
+      "start": "scaled",
+      "steps": 1,
+      "mrr": 0.5844612798187897
+    },
+    {
+      "start": "scaled",
+      "steps": 4,
+      "mrr": 0.5861656680262063
+    },
+    {
+      "start": "scaled",
+      "steps": 12,
+      "mrr": 0.5856758182287236
+    }
+  ],
+  "selected": {
+    "start": "scaled",
+    "steps": 4,
+    "mrr": 0.5861656680262063
+  }
+}

@@ -12,6 +12,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 Run `python lab.py` from the repository root with Python 3.11+ to check the saved studies, datasets and readers offline. The quick check skips optional dependencies. [See how to divide work across machines](https://apostate.sh/research/lab/#speed).
 
+- [Paper-256](https://apostate.sh/research/paper256/) Find related papers among 5,336 titles with plain Python. Compare six methods on 246 author questions. Download the [model and index](https://huggingface.co/Apostate-Research/paper-256), [training data](https://huggingface.co/datasets/Apostate-Research/paper-fit-2026) or [run it here](research/paper256/README.md).
 - [Paper-128](https://apostate.sh/research/paper/) Search your own notes on a CPU. Download the [model and index](https://huggingface.co/Apostate-Research/paper-128), [training data](https://huggingface.co/datasets/Apostate-Research/paper-retrieval-2026-12) or [run it from this checkout](research/paper/README.md#try-it-locally).
 - [Can one token change a correct answer?](https://apostate.sh/research/layout/) Check the same facts with a space, a line break and a blank line. [Test your own prompt offline](research/layout/README.md#try-your-own).
 - [Which change helps?](https://apostate.sh/research/cross/) Test the same facts in two records and two questions. One edit fixed 17 answers and broke 17 on each device. [Run four private prompts offline](research/cross/README.md#try-your-own-text).

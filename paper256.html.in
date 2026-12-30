@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Paper-256 · Apostate Research</title>
+<style>
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.6em}
+button,select{font:inherit;max-width:100%;padding:.28em;box-sizing:border-box;margin:.18em 0}
+summary,button{cursor:pointer}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}
+td,th{padding:.32em .2em;border-bottom:1px solid #ddd}th:first-child{text-align:left}
+tr[aria-current]{background:#edf1fb}small{color:#4b505b}pre{white-space:pre-wrap}
+@media(max-width:34em){table{font-size:.84rem}h1{font-size:1.6rem}td,th{padding:.24em .13em}}
+</style>
+<nav><a href="../index.html">Research</a> · <a href="https://huggingface.co/Apostate-Research/paper-256">Model</a> · <a href="https://huggingface.co/datasets/Apostate-Research/paper-fit-2026">Data</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/paper256">Code</a></nav>
+<h1>Paper-256</h1>
+<p>Search 5,336 paper titles or your own notes on a CPU. We doubled the number of dimensions in <a href="../paper/index.html">Paper-128</a> and stored each as a signed byte. A vector now takes 256 bytes, half the space.</p>
+<details id="use">
+<summary>Run local search</summary>
+<p>Download and unpack the <a href="https://github.com/amiriteorg/apostate/releases/download/v0.65.0/paper-256.zip">model and index</a>. Open the paper-256 folder. With Python 3.11 or later, find a title, then use its ID to find related papers. No packages or network needed.</p>
+<pre>python related.py --find "dense retrieval"
+python related.py 2606.24667</pre>
+<p>For free-text search, follow the <a href="https://huggingface.co/Apostate-Research/paper-256#run-locally">setup instructions</a> once. New text needs a local copy of EmbeddingGemma 2. Run these commands from the model folder.</p>
+<pre>python paper.py search ../base "retrieval for long documents"
+python paper.py embed ../base notes.txt notes.safetensors
+python paper.py search ../base --texts notes.txt --index notes.safetensors</pre>
+<p>Use one passage per line. Type a query and press Enter. Send an empty line to exit. Your files stay on your machine.</p>
+</details>
+<h2>Did the smaller index find more papers?</h2>
+<p id="lead">On 246 questions written by researchers, Paper-256 found 57 sources first. Paper-128 found 32 and the full encoder found 63. We searched 57,423 nonempty titles. Two questions lacked a searchable target and both count as misses.</p>
+<noscript>Enable JavaScript to compare the saved rankings offline.</noscript>
+<main id="viewer" hidden>
+<label>Test <select id="group">
+<option value="author">246 author questions</option>
+<option value="no_phrase">194 with no shared phrase</option>
+<option value="keywords">128 keyword searches</option>
+</select></label>
+<p id="description"></p>
+<table id="scores">
+<thead><tr><th>Method</th><th>Bytes</th><th>First</th><th>Top 5</th><th>Top 10</th></tr></thead>
+<tbody></tbody>
+</table>
+<p id="outcome" role="status"></p>
+<p id="tradeoff">At 256 bytes per title, simply keeping the first 256 coordinates found two more sources in the top ten. Paper-256 placed four more sources first.</p>
+<details><summary>What the numbers mean</summary>
+<p>First counts searches where a known source ranked first. Top 5 and Top 10 count searches where it appeared within that many results. Bytes measure one stored vector. The encoder, source text and file headers take additional space.</p>
+<p>The full encoder returns 768 numbers. First 256 keeps the first part. Centered 256 subtracts the average before taking that part. Both use a byte per number. Paper-256 float shows the learned projection before we compressed the matrix and vectors.</p>
+<p>We fixed the <a href="https://github.com/amiriteorg/apostate/commit/ba21dd1696794a985eeb55b27ff7499c52a6bcd1">decision rule</a> before fitting. To pass on the author questions, Paper-256 must place more sources first than both Paper-128 and Centered 256 while matching or beating both in the top ten.</p>
+</details>
+<h2>Inspect a search</h2>
+<label>Compare with <select id="other"></select></label><br>
+<label>Show <select id="filter"></select></label><br>
+<button id="prev">Previous</button> <button id="next">Next</button> <a id="link">Link to this search</a>
+<p id="example"></p>
+<p><a id="source"></a></p>
+<table id="pair">
+<thead><tr><th>Method</th><th>Source rank</th><th>First result ID</th></tr></thead>
+<tbody></tbody>
+</table>
+<p><small id="note"></small></p>
+<p><a href="results.json" download>Download the ranks</a> · <a href="https://huggingface.co/Apostate-Research/paper-256">Training and limitations</a></p>
+</main>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const bytes={full:3072,previous:512,prefix:256,centered:256,float:1024,int8:256};
+const result=data.results;
+const descriptions={
+ author:'Each question comes from the author-written portion of LitSearch. We searched up to 192 characters per title.',
+ no_phrase:'These questions have a searchable target and share no three consecutive words with any target title.',
+ keywords:'Three machine-generated keyword phrases per search. This repeats the earlier test on 992 December titles.'
+};
+let items,index;
+function row(table,key,values){
+ const tr=$(table).tBodies[0].insertRow();
+ if(key==='int8')tr.setAttribute('aria-current','true');
+ const th=document.createElement('th');th.scope='row';th.textContent=data.names[key];tr.append(th);
+ for(const v of values)tr.insertCell().textContent=v;
+}
+function show(i){
+ index=(i+items.length)%items.length;
+ const r=items[index],m=$('other').value,g=$('group').value;
+ const kw=g==='keywords',absent=r.overlap==='missing';
+ $('example').textContent=(index+1)+' of '+items.length+' · '+(kw?data.keywords[r.row]:'LitSearch row '+r.row+' · '+(r.group==='manual_acl'?'ACL':'ICLR'));
+ $('source').href=kw?'https://huggingface.co/papers/'+r.targets[0]:'https://huggingface.co/datasets/princeton-nlp/LitSearch/viewer/query/full?row='+r.row;
+ $('source').textContent=kw?'Open source paper':'Open the question on Hugging Face';
+ $('pair').tBodies[0].replaceChildren();
+ for(const a of ['int8',m])row('pair',a,[r.rank[a]??'Missing',r.first[a]]);
+ $('note').textContent=(absent?'No target title in the corpus. ':'')+(kw?'Paper ID ':'LitSearch target ID ')+r.targets.join(', ')+'. Lower ranks are better.';
+ const hash='#test='+g+'&method='+m+'&view='+$('filter').value+'&row='+r.row;
+ $('link').href=hash;if(location.hash!==hash)history.replaceState(null,'',hash);
+}
+function choose(view,id){
+ const g=$('group').value,m=$('other').value,details=result[g];
+ const cases=g==='keywords'?result.cases.keywords:result.cases.author.filter(c=>g==='author'||c.overlap==='none');
+ const rows={
+  all:['All searches',cases],
+  gains:['Only Paper-256 placed it first',cases.filter(c=>c.rank.int8===1&&c.rank[m]!==1)],
+  losses:['Only the other method placed it first',cases.filter(c=>c.rank.int8!==1&&c.rank[m]===1)],
+  misses:['Both missed first place',cases.filter(c=>c.rank.int8!==1&&c.rank[m]!==1)],
+  missing:['Missing title',cases.filter(c=>c.overlap==='missing')]
+ };
+ $('description').textContent=descriptions[g];$('tradeoff').hidden=g!=='author';
+ $('scores').tBodies[0].replaceChildren();
+ for(const [k,s] of Object.entries(details.scores))row('scores',k,[bytes[k],s.top1,s.top5,s.top10]);
+ const decision=g==='author'?(result.improved?'Passed the registered test. ':'Fell short of the registered test. '):'';
+ $('outcome').textContent=decision+'Compared with '+data.names[m]+', Paper-256 gained '+rows.gains[1].length+' first-place hits and lost '+rows.losses[1].length+'.';
+ $('filter').replaceChildren();
+ for(const [k,[name,list]] of Object.entries(rows))if(list.length)$('filter').add(new Option(name+' ('+list.length+')',k));
+ $('filter').value=Object.hasOwn(rows,view)&&rows[view][1].length?view:'all';
+ items=rows[$('filter').value][1];show(Math.max(0,items.findIndex(r=>r.row===id)));
+}
+for(const [k,name]of Object.entries(data.names))if(k!=='int8')$('other').add(new Option(name,k));
+function openCase(){
+ const params=new URLSearchParams(location.hash.slice(1)),method=params.get('method'),group=params.get('test');
+ $('other').value=method!=='int8'&&Object.hasOwn(data.names,method)?method:'previous';
+ $('group').value=Object.hasOwn(descriptions,group)?group:'author';
+ choose(params.get('view')||'losses',Number(params.get('row')??-1));
+}
+$('group').onchange=()=>choose('all');
+$('other').onchange=()=>choose('all',items[index].row);
+$('filter').onchange=()=>choose($('filter').value);
+$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);
+window.onhashchange=openCase;
+$('viewer').hidden=false;openCase();
+</script>
+</html>

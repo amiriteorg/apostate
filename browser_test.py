@@ -38,6 +38,56 @@ import verdict_study
 from audit import audit
 
 
+def check_paper256(p, width):
+    """Check summaries, source links, mobile widths and saved comparisons offline."""
+    import paper256_reader as reader
+
+    report = reader.verify.load()
+    p.goto((reader.HERE / "index.html").resolve().as_uri())
+    p.wait_for_selector("#viewer")
+    assert p.locator("#scores tbody tr").count() == 6
+    for group in ("author", "no_phrase", "keywords"):
+        p.select_option("#group", group)
+        metrics = report[group]["scores"]["int8"]
+        assert p.locator("#scores tr[aria-current] td").all_text_contents() == [
+            "256",
+            *[str(metrics[k]) for k in ("top1", "top5", "top10")],
+        ]
+        for method in ("previous", "centered", "float"):
+            p.select_option("#other", method)
+            for view, indices in report[group]["changes"][method].items():
+                if not indices:
+                    assert p.locator(f'#filter option[value="{view}"]').count() == 0
+                    continue
+                p.select_option("#filter", view)
+                assert p.url.endswith(f"&row={indices[0]}")
+                assert p.inner_text("#example").startswith(f"1 of {len(indices)} ")
+                p.click("#prev")
+                assert p.url.endswith(f"&row={indices[-1]}")
+                url = p.url
+                p.reload()
+                p.wait_for_selector("#viewer")
+                assert url == p.url
+                p.click("#next")
+                assert p.url.endswith(f"&row={indices[0]}")
+                assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    assert "/papers/" in p.get_attribute("#source", "href")
+    p.select_option("#group", "author")
+    p.select_option("#filter", "missing")
+    for n in (1, 2):
+        assert p.inner_text("#example").startswith(f"{n} of 2 ")
+        assert p.locator("#pair tbody td").all_text_contents()[::2] == [
+            "Missing",
+            "Missing",
+        ]
+        assert "?row=" in p.get_attribute("#source", "href")
+        p.click("#next")
+    p.click("#use summary")
+    assert p.locator("#use pre").first.is_visible()
+    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    print(width, "Paper-256 selection, gains, losses and missing sources passed")
+
+
 def check_paper(p, width):
     """Compare first results, move among losses and filter titles with no network."""
     import paper_reader
@@ -3247,6 +3297,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_paper256(p, width)
         check_paper(p, width)
         check_layout(p, width)
         check_cross(p, width)
