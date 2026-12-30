@@ -9,6 +9,7 @@ import adapter
 import brief_rows
 import entry_study
 import opinion_study as runner
+import owners
 import resolve
 import roster_brief
 import rows as row_study
@@ -184,6 +185,7 @@ if __name__ == "__main__":
         "rows": row_study,
         "brief-rows": brief_rows,
         "absence": absence,
+        "owners": owners,
     }
     p.add_argument("--study", choices=studies, default="resolve")
     p.add_argument("--side", choices=resolve.SIDES + rules.SIDES)

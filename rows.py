@@ -48,10 +48,10 @@ def heading(topic, x, y):
     return f"This list is incomplete. Each person has exactly one label for {topic}. Different people can share labels. {x} and {y} are the same person. All other names refer to different people. Only the numbered rows are entries."
 
 
-def record(i, case, state):
+def record(i, case, state, *, people=PEOPLE):
     """The same two predicates are always present. Only one owner changes."""
     topic, a, b = case
-    target, alias, extra, spare = (PEOPLE[(i + j) % SIZE] for j in (0, 1, 7, 13))
+    target, alias, extra, spare = (people[(i + j) % SIZE] for j in (0, 1, 7, 13))
     x, y = (alias, target) if i >= 12 else (target, alias)
     labels = [a, b]
     if i // 4 % 2:
