@@ -5,6 +5,7 @@ import argparse
 from pathlib import Path
 
 import adapter
+import brief_rows
 import entry_study
 import opinion_study as runner
 import resolve
@@ -180,6 +181,7 @@ if __name__ == "__main__":
         "steps": steps,
         "entry": entry_study,
         "rows": row_study,
+        "brief-rows": brief_rows,
     }
     p.add_argument("--study", choices=studies, default="resolve")
     p.add_argument("--side", choices=resolve.SIDES + rules.SIDES)
