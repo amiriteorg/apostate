@@ -29,27 +29,27 @@ def personal(path):
     return [x.strip() for x in data]
 
 
-def case_id(i, custom):
-    return "rules-" + (fingerprint(custom)[:16] if custom else f"{i + 1:02d}")
+def case_id(i, custom, prefix="rules"):
+    return prefix + "-" + (fingerprint(custom)[:16] if custom else f"{i + 1:02d}")
 
 
-def questions(topic=None, custom=None):
+def questions(topic=None, custom=None, study=rules):
     if custom:
         if topic is not None:
             raise ValueError("Choose either a topic or a personal case.")
-        return rules.groups([custom])
+        return study.groups([custom])
     keep = base.indices(topic)
-    return {col: [rows[i] for i in keep] for col, rows in rules.groups().items()}
+    return {col: [rows[i] for i in keep] for col, rows in study.groups().items()}
 
 
-def examples(topic=None, custom=None):
-    for col, rows in questions(topic, custom).items():
-        version, side, slot = col.split("-")
+def examples(topic=None, custom=None, study=rules):
+    for col, rows in questions(topic, custom, study).items():
+        version, side, slot, *probe = col.split("-")
         for i, (prompt, key) in zip(
             base.indices(1 if custom else topic), rows, strict=True
         ):
-            cid = case_id(i, custom)
-            state = rules.STATES[(int(slot) - 1 + i) % 3]
+            cid = case_id(i, custom, study.HERE.name)
+            state = study.STATES[(int(slot) - 1 + i) % 3]
             yield {
                 "id": f"{cid}-{col}",
                 "case_id": cid,
@@ -57,7 +57,8 @@ def examples(topic=None, custom=None):
                 "side": side,
                 "state": state,
                 "version": version,
-                "protocol": rules.FORMAT,
+                **({"probe": probe[0]} if probe else {}),
+                "protocol": study.FORMAT,
                 "system": SYSTEM,
                 "prompt": prompt,
                 "expected": key,

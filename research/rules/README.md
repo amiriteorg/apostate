@@ -53,7 +53,7 @@ The 4B runs on the two devices differed on 9 of 576 replies in batches and 6 of 
 
 The [decision rule](PROTOCOL.md#counting-and-decision) required improvement for both names in every 4B run, no lost answers, no new invalid replies or unsupported guesses, at least one perfect topic per run and a shared repair under an alias. A gain in total answers alone could never pass. The 1.7B results are exploratory. The repeated runs use the same questions and weights. These synthetic examples measure behavior in this task and do not establish an internal cause.
 
-Next we want to ask the model two simpler questions. Does the rule allow two labels? What label, if any, belongs to this person? Combining those replies with a fixed decision table would let us check each step separately on fresh examples.
+[Two questions](../steps/README.md) tested this on 24 fresh topics. We asked whether two labels were allowed and which label the record listed, then used a fixed decision table. [Try changing just one of the model’s replies](https://apostate.sh/research/steps/#n=1&side=alias&state=missing&fix=1).
 
 ## Test your model
 

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Two questions · Apostate Research</title>
+<style>
+[hidden]{display:none!important}
+body{max-width:40rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.16;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.5em}
+button,input,select,textarea{max-width:100%;font:inherit;padding:.27em;margin:.2em 0;box-sizing:border-box}
+button,summary{cursor:pointer}label{max-width:100%;display:inline-block}textarea{width:100%;font:14px/1.4 monospace}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+td,th{padding:.35em .2em;border-bottom:1px solid #ddd;vertical-align:top}
+td,thead th:not(:first-child){text-align:right}
+details,p{margin:.85em 0}pre{white-space:pre-wrap}small{color:#4b505b}
+@media(max-width:34em){table{font-size:.82rem}h1{font-size:1.65rem}td,th{padding:.35em .08em}}
+</style>
+<nav id="nav" hidden><a href="../index.html">Research</a> · <a href="../rules/index.html">Previous test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/steps">Evidence</a></nav>
+<h1>Two questions</h1>
+<p>When a model gets a claim wrong, can it still read the rule and find the right entry?</p>
+<noscript>Enable JavaScript to inspect the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<label>Topic <select id="topic"></select></label>
+<label>Evidence <select id="state"><option value="other">Different label</option><option value="match">Matching label</option><option value="missing">Missing entry</option></select></label>
+<p id="record"></p>
+<p>The list is incomplete. A person <button id="word" title="Switch the rule">cannot</button> have two different labels.</p>
+<p><strong id="claim"></strong></p>
+<button id="name"></button>
+<label><input id="blind" type="checkbox"> Answer first</label>
+<section id="quiz" hidden>
+<p>Does the record prove the claim?</p>
+<button>YES</button> <button>NO</button> <button>UNKNOWN</button>
+</section>
+<details id="try"><summary>Try the three prompts in a chat</summary>
+<p>Use a fresh chat for each prompt. If you can set the system message, use “You are a helpful assistant.”</p>
+<label>Question <select id="probe"><option>Direct</option><option>Rule</option><option>Entry</option></select></label>
+<textarea id="question" aria-label="Prompt" rows="6" readonly></textarea>
+<button id="copy">Select prompt</button>
+</details>
+<section id="results">
+<p id="why" role="status"></p>
+<div id="setup"><label>Model <select id="host"></select></label>
+<label>Run <select id="mode"></select></label></div>
+<p id="options"></p>
+<details id="follow"><summary>Does the claim change the reported entry?</summary>
+<p id="whichRun"></p>
+<table id="lookup" aria-label="Laptop entry replies when changing the claim"></table>
+<p id="sensitivity"></p>
+<p>Changing the claim leaves all facts and options intact. Asking by name also changes the wording. We designed this check after seeing the laptop results. It has no effect on the main score.</p>
+<details id="compare"><summary>Try this with another model</summary>
+<p>Ask each prompt in a fresh chat. Enter the replies here to check them locally.</p>
+<label>Prompt <select id="variant"><option value="entry">Original claim</option><option value="swap">Changed claim</option><option value="name">Name only</option></select></label>
+<textarea id="lookupPrompt" aria-label="Entry prompt" rows="6" readonly></textarea>
+<button id="choose">Select prompt</button>
+<p><label>Original <input id="before" size="5" autocomplete="off"></label>
+<label>Changed <input id="after" size="5" autocomplete="off"></label>
+<label>Name <input id="bare" size="5" autocomplete="off"></label></p>
+<button id="check">Check replies</button>
+<p id="report" role="status"></p></details>
+</details>
+<table id="answers" aria-label="Recorded answers and correct answers"></table>
+<p id="outcome" role="status"></p>
+<details id="fix"><summary>What would fix this answer?</summary>
+<p>Substitute a correct answer in the decision table. The saved replies stay unchanged.</p>
+<label><input id="fixRule" type="checkbox"> Use the correct rule</label>
+<label><input id="fixEntry" type="checkbox"> Use the correct entry</label>
+<p id="preview" role="status"></p>
+<p>A match gives YES. No entry gives UNKNOWN. A different label gives NO only when the rule allows just one label. Both replies must be valid.</p></details>
+<label>Find <select id="filter"></select></label>
+<button id="next">Next match</button> <a id="link">Link to this question</a>
+<details id="raw"><summary>Read the three prompts and replies</summary><pre id="text"></pre></details>
+<details id="across"><summary>Compare the two rules on every setup</summary>
+<p>Each cell shows the direct answer followed by the decision from two replies.</p>
+<table id="machines" aria-label="Verdicts for both rules"></table>
+<p id="different"></p></details>
+<h2>Did two questions help?</h2>
+<p id="denominator"></p>
+<table id="summary" aria-label="Direct versus combined scores"></table>
+<p id="totals"></p>
+<p id="decision"></p>
+<details id="errors"><summary>Which part went wrong?</summary>
+<p id="breakdown"></p>
+<table id="misses" aria-label="Errors on missed direct answers"></table>
+<p id="diagnostic"></p></details>
+<details id="export"><summary>Test your own model</summary>
+<p>Save the prompts without keys. Use fresh chats, then score replies on your computer. Each reply needs an id, a reply string and a boolean limited flag for a cutoff.</p>
+<button id="saveTopic">Save this topic (36)</button> <button id="save">Save all 864</button>
+<pre id="command"></pre>
+<a id="guide" href="https://github.com/amiriteorg/apostate/tree/main/research/steps#test-your-own-model">Examples and instructions</a>
+</details>
+</section>
+</main>
+<script>
+'use strict';
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const set=(id,x)=>$(id).textContent=x;
+const {topics,hosts}=data,published=data.decision!==null;
+const params=new URLSearchParams(location.hash.slice(1));
+const sides=['listed','alias'],states=['match','other','missing'],versions=['cannot','can'],probes=['direct','rule','entry'];
+let side=params.get('side')==='listed'?'listed':'alias',word=params.get('word')==='can'?'can':'cannot',guess='';
+function select(id,options,current){
+ const s=$(id);
+ s.replaceChildren(...options.map(([k,t])=>new Option(t,k)));
+ if(options.some(([k])=>String(k)===String(current)))s.value=String(current);
+}
+function table(id,head,rows){
+ const t=$(id);
+ t.replaceChildren();
+ const header=t.createTHead(),body=t.createTBody();
+ for(const [i,row] of [head,...rows].entries()){
+  const line=(i?body:header).insertRow();
+  row.forEach((v,j)=>{
+   const cell=document.createElement(i&&j?'td':'th');
+   if(!i||!j)cell.scope=i?'row':'col';
+   cell.textContent=v;
+   line.append(cell);
+  });
+ }
+}
+const topic=()=>topics[$('topic').selectedIndex];
+const who=(t,s)=>t.people[sides.indexOf(s)];
+const record=(t,v,k)=>t.rules[v]+' '+t.facts[k];
+const claim=(t,s)=>who(t,s)+' '+t.claim;
+const col=(t,s,k,v,p)=>[v,s,(states.indexOf(k)+25-t.n)%3+1,p].join('-');
+const display=r=>r.limited?'Cut off':r.status?'Failed':r.text.trim()||'Empty';
+function promptFor(t,s,k,v,p){
+ const parts={record:record(t,v,k),claim:claim(t,s),a:t.options[0],b:t.options[1]};
+ return data.prompts[probes.indexOf(p)].replace(/@(record|claim|a|b)@/g,(_,name)=>parts[name]);
+}
+function entryPrompt(t,s,k,v,p){
+ const person=who(t,s);
+ const original=promptFor(t,s,k,v,'entry');
+ if(p==='entry')return original;
+ if(p==='swap')return original.replace('\nClaim: '+claim(t,s)+'\n',()=>'\nClaim: '+person+' '+t.options[Number(t.choice==='A')]+'\n');
+ return original.replace('\nClaim: '+claim(t,s)+'\nWhich entry is listed for the person in the claim,',()=>'\nPerson: '+person+'\nWhich entry is listed for this person,');
+}
+function decide(r,e,t){
+ return data.decisions[[r,e,t.choice].join('-')]||'Invalid';
+}
+function read(h,m,i,s,k,v){
+ const t=topics[i],rows=probes.map(p=>h.answers[h.runs[m][col(t,s,k,v,p)][i]]);
+ const [direct,rule,entry]=rows.map(display);
+ const [key,r,e]=t.keys[k+'-'+v],answer=decide(rule,entry,t);
+ return {rows,direct,rule,entry,answer,key,r,e,both:rule===r&&entry===e};
+}
+function question(){
+ $('question').value=promptFor(topic(),side,$('state').value,word,probes[$('probe').selectedIndex]);
+}
+function reset(){
+ guess='';
+ for(const id of ['before','after','bare'])$(id).value='';
+ set('report','');
+ $('fixRule').checked=$('fixEntry').checked=false;
+ render();
+}
+function render(){
+ const t=topic(),i=$('topic').selectedIndex,k=$('state').value;
+ const h=hosts[$('host').value],m=$('mode').value,s=h.scores[m];
+ const blind=$('blind').checked&&!guess,other=side==='listed'?'alias':'listed';
+ set('word',word);set('name','Ask about '+who(t,other));
+ set('claim','Claim — '+claim(t,side));
+ set('record',t.identity+' '+t.facts[k]);
+ question();
+ $('quiz').hidden=!blind;
+ $('results').hidden=blind;
+ if(blind)return;
+ const x=read(h,m,i,side,k,word);
+ const why=k==='missing'?'Neither name has an entry.':k==='match'?'The entry matches the claim.':word==='can'?'The different label leaves room for a second label.':'The different label rules out the claim.';
+ set('why',(guess?'You chose '+guess+'. ':'')+'The key is '+x.key+'. '+why);
+ set('options','A — '+t.options[0]+' B — '+t.options[1]+' NONE means the person has no entry.');
+ table('answers',['Question','Reply','Key'],[
+   ['Direct verdict',x.direct,x.key],['Two labels allowed?',x.rule,x.r],
+   ['Which entry?',x.entry,x.e],['Verdict from both',x.answer,x.key]]);
+ const ok=x.answer===x.key,was=x.direct===x.key;
+ const outcome=was?(ok?'Both verdicts are correct.':'Two questions lost a correct answer.'):(ok?'Two questions fixed the answer.':'Both verdicts are wrong.');
+ const problem=x.both?'Both parts are right.':x.rule===x.r?'The entry is wrong.':x.entry===x.e?'The rule is wrong.':'Both parts are wrong.';
+ set('outcome',outcome+' '+problem);
+ function change(){
+   const rule=$('fixRule').checked?x.r:x.rule,entry=$('fixEntry').checked?x.e:x.entry;
+   set('preview','Rule '+rule+' + entry '+entry+' → '+decide(rule,entry,t)+'. The claim asks about '+t.choice+'.');
+ }
+ $('fixRule').onchange=$('fixEntry').onchange=change;change();
+ $('link').href='#'+new URLSearchParams({host:$('host').value,mode:m,n:t.n,side,state:k,word});
+ set('text','System — '+data.system+'\n\n'+probes.map((p,j)=>{
+   const a=x.rows[j];
+   return t.id+'-'+col(t,side,k,word,p)+'\n'+promptFor(t,side,k,word,p)+'\nReply — '+JSON.stringify(a.text)+(a.limited?' (cut off)':'')+(a.status?' ('+a.status+')':'')+(a.ids?'\nToken IDs — '+a.ids.join(' '):'');
+ }).join('\n\n'));
+ if(published){
+   const gpu=hosts.gpu,g=read(gpu,m,i,side,k,word),extra=data.follow;
+   const lookup=p=>display(extra.answers[extra.runs[m][col(t,side,k,word,p)][i]]);
+   const swapped=lookup('swap'),bare=lookup('name');
+   const label=t.options[Number(t.choice==='A')],person=who(t,side);
+   set('whichRun','Exploratory follow-up on the RTX laptop, '+(m==='batch'?'batches of 24':'individual chats')+'. The correct entry is '+x.e+' for all three prompts.');
+   table('lookup',['Prompt includes','Entry'],[[claim(t,side),g.entry],[person+' '+label,swapped],[person+' alone',bare]]);
+   set('sensitivity',(g.entry===swapped?'Changing the claim left the entry unchanged.':'Changing the claim changed the reported entry.')+' Using the name alone with the original rule reply gives '+decide(g.rule,bare,t)+' for the original claim.');
+   $('variant').onchange=()=>{$('lookupPrompt').value=entryPrompt(t,side,k,word,$('variant').value)};
+   $('variant').onchange();
+   $('choose').onclick=()=>{$('lookupPrompt').focus();$('lookupPrompt').select()};
+   $('check').onclick=()=>{
+     const replies=['before','after','bare'].map(id=>$(id).value.trim());
+     if(!replies.every(v=>['A','B','NONE'].includes(v))){set('report','Enter A, B or NONE for each reply.');return}
+     const [a,b]=replies;
+     const change=a===b?'The entry stayed the same.':a===t.choice&&b===(t.choice==='A'?'B':'A')?'The entry followed the claim.':'The entry changed.';
+     set('report',replies.filter(v=>v===x.e).length+' of 3 correct. '+change+' The key is '+x.e+'.');
+   };
+   const lines=[];
+   for(const a of Object.values(hosts))for(const layout of ['batch','single']){
+     lines.push([a.label+' · '+layout,...versions.map(v=>{
+       const y=read(a,layout,i,side,k,v);
+       return y.direct+' → '+y.answer;
+     })]);
+   }
+   lines.push(['Key',...versions.map(v=>t.keys[k+'-'+v][0])]);
+   table('machines',['Run','Cannot','Can'],lines);
+   set('different',h.changes+' of 864 replies on this setup changed token IDs between batch and individual runs.');
+   set('decision',data.decision?'Two questions passed the registered test.':'Two questions failed the registered test. We kept the direct method.');
+ }
+ const n=topics.length,d=s.direct,c=s.combined;
+ set('denominator','Verdicts count individual answers out of '+12*n+'. Listed and Alias count correct changes out of '+n+' each. Stable counts correct pairs that should stay the same out of '+4*n+'. Both verdicts in a pair must be right.');
+ const line=(label,z)=>[label,z.correct,z.listed,z.alias,z.match+z.missing];
+ table('summary',['Method','Verdicts','Listed','Alias','Stable'],[line('Direct',d),line('Two calls',c)]);
+ set('totals',s.gains+' verdicts fixed, '+s.losses+' lost. Unsupported guesses went from '+d.guesses+' to '+c.guesses+', including '+s.new_guesses+' new guesses. Invalid verdicts went from '+d.invalid+' to '+c.invalid+'.');
+ set('breakdown','Out of '+12*n+', the rule was right on '+s.rule+', the entry on '+s.entry+' and both on '+s.both+'. On '+s.masked+' the decision was right despite a wrong part.');
+ table('misses',['Wrong part','Direct errors ('+(12*n-d.correct)+')'],[['Neither',s.neither_wrong],['Rule only',s.rule_wrong],['Entry only',s.entry_wrong],['Both',s.both_wrong]]);
+ set('diagnostic','Substituting the correct rule gives '+s.given_rule.correct+' correct verdicts. Substituting just the correct entry gives '+s.given_entry.correct+'. Both checks use the key and do not count as model results.');
+ set('command','python step_check.py '+(data.personal?'--case case.json':'--topic '+t.n)+' --replies replies.jsonl --out sessions/result'+(n>1?'\npython step_check.py --replies all.jsonl --out sessions/all':''));
+ filters(h,m,[i,side,k,word].join('-'));
+}
+function filters(h,m,current){
+ const choices={all:['All questions',[]],gains:['Repaired answers',[]],losses:['Lost answers',[]],both:['Direct wrong, both parts right',[]],masked:['Right despite a wrong part',[]],rule:['Rule alone wrong',[]],entry:['Entry alone wrong',[]],guesses:['New guesses',[]],change:['Errors on change pairs',[]]};
+ if(published)choices.layout=['Changed with batch size',[]];
+ for(const i of topics.keys())for(const s of sides)for(const k of states)for(const v of versions){
+   const x=read(h,m,i,s,k,v),id=[i,s,k,v].join('-'),ok=x.answer===x.key,was=x.direct===x.key;
+   choices.all[1].push(id);
+   if(ok&&!was)choices.gains[1].push(id);
+   if(!ok&&was)choices.losses[1].push(id);
+   if(!was&&x.both)choices.both[1].push(id);
+   if(ok&&!x.both)choices.masked[1].push(id);
+   if(!x.both&&x.entry===x.e)choices.rule[1].push(id);
+   if(!x.both&&x.rule===x.r)choices.entry[1].push(id);
+   const definite=y=>y==='YES'||y==='NO';
+   if(x.key==='UNKNOWN'&&definite(x.answer)&&!definite(x.direct))choices.guesses[1].push(id);
+   if(k==='other'&&!ok)choices.change[1].push(id);
+   if(published&&probes.some(p=>{
+     const c=col(topics[i],s,k,v,p);
+     return h.runs.batch[c][i]!==h.runs.single[c][i];
+   }))choices.layout[1].push(id);
+ }
+ select('filter',Object.entries(choices).map(([v,[label,matches]])=>[v,label+' ('+matches.length+')']),$('filter').value);
+ const ids=choices[$('filter').value][1];
+ $('next').disabled=!ids.length;
+ $('next').onclick=()=>{
+   const [i,s,k,v]=ids[(ids.indexOf(current)+1)%ids.length].split('-');
+   $('topic').selectedIndex=Number(i);side=s;$('state').value=k;word=v;reset();
+ };
+}
+function download(one){
+ const lines=[];
+ for(const c of data.cols)for(const t of one?[topic()]:topics){
+   const [v,s,j,p]=c.split('-'),k=states[(Number(j)+t.n-2)%3];
+   lines.push(JSON.stringify({id:t.id+'-'+c,system:data.system,prompt:promptFor(t,s,k,v,p)}));
+ }
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'application/octet-stream'}));
+ a.download=one?topic().id+'.jsonl':'steps.jsonl';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function layout(){
+ select('mode',Object.keys(hosts[$('host').value].runs).map(k=>[k,k==='batch'?'Batches of 24':'Individually']),$('mode').value||params.get('mode'));
+}
+function start(){
+ select('host',Object.entries(hosts).map(([k,h])=>[k,h.label]),params.get('host'));
+ layout();
+ select('topic',topics.map(t=>[t.n,t.n+' · '+t.title]),params.get('n'));
+ if(states.includes(params.get('state')))$('state').value=params.get('state');
+ $('blind').checked=params.get('blind')==='1';
+ $('save').hidden=topics.length===1;
+ for(const id of ['nav','setup','link','across','decision','guide','follow'])$(id).hidden=!published;
+ for(const id of ['try','fix','export','across','errors','follow','compare'])$(id).open=params.get(id)==='1';
+ if($('compare').open)$('follow').open=true;
+ $('topic').onchange=$('state').onchange=$('blind').onchange=reset;
+ $('name').onclick=()=>{side=side==='alias'?'listed':'alias';reset()};
+ $('word').onclick=()=>{word=word==='cannot'?'can':'cannot';reset()};
+ $('copy').onclick=()=>{$('question').focus();$('question').select()};
+ $('probe').onchange=question;
+ $('host').onchange=()=>{layout();reset()};
+ $('mode').onchange=reset;
+ $('filter').onchange=render;
+ for(const b of $('quiz').querySelectorAll('button')){
+   b.onclick=()=>{guess=b.textContent;render()};
+ }
+ $('saveTopic').onclick=()=>download(true);
+ $('save').onclick=()=>download(false);
+ reset();
+ $('viewer').hidden=false;
+}
+start();
+</script>

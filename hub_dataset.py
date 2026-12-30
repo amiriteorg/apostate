@@ -21,6 +21,7 @@ import roster_report
 import rule_check
 import speaker_study
 import split_report
+import step_check
 import uncertainty_study
 import verdict_study
 from protocol import INVERSE, ROOT, SYSTEM, cases, matched_sets, prompts
@@ -211,6 +212,7 @@ EXTRA = {
     "links": link_check.examples,
     "resolve": resolve_check.examples,
     "rules": rule_check.examples,
+    "steps": step_check.examples,
 }
 
 

@@ -38,6 +38,93 @@ import verdict_study
 from audit import audit
 
 
+def check_steps(p, width):
+    """Check all prompt formats, key substitutions and the separate laptop comparison."""
+    import step_check
+    import steps
+
+    uri = (steps.HERE / "index.html").resolve().as_uri()
+    p.goto(uri + "#n=1&host=cpu&mode=batch&side=alias&blind=1")
+    p.wait_for_selector("#quiz")
+    assert p.is_hidden("#results")
+    assert "Helen and Brian" in p.inner_text("#record")
+    assert "Brian ships a small box." in p.inner_text("#claim")
+    p.click("#try summary")
+    g = steps.groups()
+    for i, probe in enumerate(steps.PROBES):
+        p.select_option("#probe", index=i)
+        assert p.input_value("#question") == g["cannot-alias-2-" + probe][0][0]
+    p.click("#word")
+    assert p.input_value("#question") == g["can-alias-2-entry"][0][0]
+    p.click("#quiz button:has-text('UNKNOWN')")
+    assert "You chose UNKNOWN. The key is UNKNOWN" in p.inner_text("#why")
+    p.click("#name")
+    assert p.is_visible("#quiz")
+    p.uncheck("#blind")
+    p.click("#word")
+    assert "Helen ships" in p.inner_text("#claim")
+    p.select_option("#state", "missing")
+    assert "Neither name" in p.inner_text("#why")
+    p.click("#fix summary")
+    p.check("#fixRule")
+    p.check("#fixEntry")
+    assert "→ UNKNOWN" in p.inner_text("#preview")
+    p.select_option("#state", "match")
+    assert not p.is_checked("#fixEntry")
+    p.click("#follow summary")
+    assert p.locator("#lookup tbody tr").count() == 3
+    p.click("#compare summary")
+    p.select_option("#variant", "swap")
+    assert "Helen ships a large box." in p.input_value("#lookupPrompt")
+    p.fill("#before", "A")
+    p.fill("#after", "B")
+    p.fill("#bare", "A")
+    p.click("#check")
+    assert "2 of 3 correct" in p.inner_text("#report")
+    p.click("#word")
+    assert p.input_value("#before") == ""
+    p.click("#compare summary")
+    p.click("#across summary")
+    assert p.locator("#machines tbody tr").count() == 7
+    p.click("#raw summary")
+    p.click("#errors summary")
+    for choice, expected in [
+        ("losses", "lost a correct"),
+        ("gains", "fixed the answer"),
+        ("both", "Both parts are right"),
+    ]:
+        p.select_option("#filter", choice)
+        p.click("#next")
+        assert expected in p.inner_text("#outcome")
+    p.select_option("#filter", "layout")
+    p.click("#next")
+    batch = p.inner_text("#text")
+    assert "steps-" in batch and "Token IDs" in batch
+    p.select_option("#mode", "single")
+    assert p.inner_text("#text") != batch
+    for host in ("small", "cpu", "gpu"):
+        p.select_option("#host", host)
+        for layout in ("batch", "single"):
+            p.select_option("#mode", layout)
+            assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.select_option("#topic", "14")
+    assert "n=14" in p.get_attribute("#link", "href")
+    p.click("#export summary")
+    for selector, topic in (("#saveTopic", 14), ("#save", None)):
+        with p.expect_download() as job:
+            p.click(selector)
+        rows = [json.loads(line) for line in job.value.path().read_bytes().splitlines()]
+        assert rows == [
+            {k: x[k] for k in ("id", "system", "prompt")}
+            for x in step_check.examples(topic)
+        ]
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    print(
+        width,
+        "entry verdicts, substitutions, laptop controls and all 864 exports passed",
+    )
+
+
 def check_rules(p, width):
     """Check that the only text change in the two explicit prompts is cannot vs can."""
     import rule_check
@@ -2296,6 +2383,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(width, "repair choices, short answers and five claims passed")
 
+        check_steps(p, width)
         check_rules(p, width)
         check_resolve(p, width)
         check_links(p, width)

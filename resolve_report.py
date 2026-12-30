@@ -36,7 +36,7 @@ def compact(raw):
     return saved
 
 
-def load(host, experiment=study, *, data=None):
+def load(host, experiment=study, *, data=None, cases=None):
     if host not in runner.HOSTS:
         raise ValueError("Unknown study host.")
     if data is None:
@@ -45,7 +45,7 @@ def load(host, experiment=study, *, data=None):
     groups = experiment.groups()
     if (
         fingerprint(groups) != pins["groups"]
-        or fingerprint(read(experiment.HERE / "cases.json")) != pins["cases"]
+        or fingerprint(read(cases or experiment.HERE / "cases.json")) != pins["cases"]
     ):
         raise ValueError("The registered prompts changed.")
     return name_report.validate(
@@ -56,6 +56,44 @@ def load(host, experiment=study, *, data=None):
         pins["small" if host == "small" else "4b"],
         read(experiment.HERE / "pieces.json"),
     )
+
+
+def replay(raw, experiment, metrics):
+    prefix = experiment.HERE.name
+    host = raw.get("host")
+    if host not in runner.HOSTS or set(raw.get("runs", ())) != set(runner.MODES):
+        raise ValueError(f"Use a full registered {prefix} run.")
+    expected = name_report.table(load(host, experiment))
+    checked = load(host, experiment, data=compact(raw))
+    runs = name_report.table(checked)
+    changed = {
+        m: [
+            f"{prefix}-{i:02d}-{col}"
+            for col in expected[m]
+            for i, (before, after) in enumerate(
+                zip(expected[m][col], runs[m][col], strict=True), 1
+            )
+            if before != after
+        ]
+        for m in runner.MODES
+    }
+    return {
+        "identical": not any(changed.values()),
+        "changed": changed,
+        "scores": metrics(runs),
+    }
+
+
+def compare(paths, experiment, metrics):
+    if len(paths) == 1:
+        return replay(read(paths[0]), experiment, metrics)
+    if len(paths) == 2:
+        return replay(
+            runner.combine(read(paths[0]), read(paths[1]), study=experiment),
+            experiment,
+            metrics,
+        )
+    raise ValueError("Provide one complete run or the listed and alias runs in order.")
 
 
 def indices(topic=None):

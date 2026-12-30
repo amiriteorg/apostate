@@ -265,7 +265,7 @@ def tokenizers(paths):
     check_tokenizers(paths, load, resolve.groups())
 
 
-def check_tokenizers(paths, load, groups):
+def check_tokenizers(paths, load, groups, *, setups=(("cpu", "gpu"), ("small",))):
     from transformers import AutoTokenizer
 
     from long_tokens import make
@@ -274,7 +274,7 @@ def check_tokenizers(paths, load, groups):
     from run import batches
 
     assert digest(groups) == load("inputs")["groups"]
-    for folder, hosts in zip(paths, [["cpu", "gpu"], ["small"]], strict=True):
+    for folder, hosts in zip(paths, setups, strict=True):
         tok = AutoTokenizer.from_pretrained(
             folder, padding_side="left", local_files_only=True
         )
@@ -295,7 +295,11 @@ def check_tokenizers(paths, load, groups):
                     load("pieces")[k] == v
                     for k, v in make(tok, data["answers"]).items()
                 )
-    print("Verified all single and batch inputs and answer bytes with both tokenizers.")
+    print(
+        "Verified all single and batch inputs and answer bytes for",
+        len(setups),
+        "tokenizer(s).",
+    )
 
 
 if __name__ == "__main__":

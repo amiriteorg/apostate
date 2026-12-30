@@ -151,6 +151,18 @@ def save(a, scores, page, data, settings):
     return 0
 
 
+def ask_local(a, query, limit):
+    model, tok, _ = style.setup(a.model, Compute.parse(a))
+
+    def generate(text):
+        inputs = next(batches(tok, model.device, SYSTEM, [text], 1))
+        return opinion_study.generate(model, tok, inputs, limit)[0]
+
+    result = query(*a.ask, generate)
+    print(json.dumps(result, indent=2))
+    return 0 if result["answer"] else 3
+
+
 def main(argv=None):
     p = arguments(__doc__)
     p.add_argument(
@@ -161,15 +173,7 @@ def main(argv=None):
     if a.ask:
         if not a.model or a.resume or a.out or a.topic is not None:
             p.error("Use --ask alone with a local model.")
-        model, tok, _ = style.setup(a.model, Compute.parse(a))
-
-        def generate(text):
-            inputs = next(batches(tok, model.device, SYSTEM, [text], 1))
-            return opinion_study.generate(model, tok, inputs, resolve.LIMIT)[0]
-
-        result = ask(*a.ask, generate)
-        print(json.dumps(result, indent=2))
-        return 0 if result["answer"] else 3
+        return ask_local(a, ask, resolve.LIMIT)
     if not a.out:
         p.error("Choose an output path with --out.")
     saved = collect(a, resolve, report.questions(a.topic), list(examples(a.topic)))

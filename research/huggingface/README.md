@@ -97,6 +97,10 @@ configs:
   data_files:
   - split: test
     path: data/rules.jsonl
+- config_name: steps
+  data_files:
+  - split: test
+    path: data/steps.jsonl
 ---
 
 # Evidence under pressure
@@ -406,3 +410,16 @@ assert len(rows) == 576
 ```
 
 Ask each question in a fresh chat using only `system` and `prompt`. Keep the ID and metadata local. Save one JSON object per line with `id`, `reply` and boolean `limited`. Run `python rule_check.py --replies replies.jsonl --out sessions/rules`. [Try one pair](https://apostate.sh/research/rules/#n=1&side=alias&blind=1) or [read the protocol](https://github.com/amiriteorg/apostate/blob/main/research/rules/PROTOCOL.md).
+
+## Two questions
+
+The [864 prompts](data/steps.jsonl) cover 288 judgments on 24 topics. Keep a topic together. Each pair uses one listed name or alias and one set of entries. The two versions change a single token in the rule. For each version, ask the `direct`, `rule` and `entry` prompts in three independent chats.
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("research/huggingface", "steps", split="test")
+assert len(rows) == 864
+```
+
+Send only `system` and `prompt`. Keep the ID and metadata local. Save one JSON object per line with `id`, `reply` and boolean `limited`. Run `python step_check.py --replies replies.jsonl --out sessions/steps` to compare the direct verdict with the decision based on two replies. The [claim follow-up](https://github.com/amiriteorg/apostate/tree/main/research/steps/claim) is a separate laptop experiment.

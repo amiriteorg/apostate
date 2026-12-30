@@ -11,7 +11,6 @@ import resolve_report as base
 import resolve_study as runner
 import roster
 import rules
-from rerank import read
 
 METHODS = {"original": ("one", "more"), "explicit": ("cannot", "can")}
 
@@ -159,36 +158,11 @@ def report():
 
 
 def replay(raw):
-    host = raw.get("host")
-    if host not in runner.HOSTS or set(raw.get("runs", ())) != set(runner.MODES):
-        raise ValueError("Use a full registered rules run.")
-    expected = name_report.table(load(host))
-    checked = base.load(host, rules, data=base.compact(raw))
-    runs = name_report.table(checked)
-    changed = {
-        m: [
-            f"rules-{i:02d}-{col}"
-            for col in expected[m]
-            for i, (before, after) in enumerate(
-                zip(expected[m][col], runs[m][col], strict=True), 1
-            )
-            if before != after
-        ]
-        for m in runner.MODES
-    }
-    return {
-        "identical": not any(changed.values()),
-        "changed": changed,
-        "scores": metrics(runs),
-    }
+    return base.replay(raw, rules, metrics)
 
 
 def compare(paths):
-    if len(paths) == 1:
-        return replay(read(paths[0]))
-    if len(paths) == 2:
-        return replay(runner.combine(read(paths[0]), read(paths[1]), study=rules))
-    raise ValueError("Provide one complete run or the listed and alias runs in order.")
+    return base.compare(paths, rules, metrics)
 
 
 if __name__ == "__main__":

@@ -25,13 +25,13 @@ def load(name):
     return json.loads((HERE / (name + ".json")).read_bytes())
 
 
-def contrast(inputs):
+def contrast(inputs, forms=FORMS):
     for j in (1, 2, 3):
-        for v in FORMS:
+        for v in forms:
             compare_one(inputs[f"{v}-listed-{j}"], inputs[f"{v}-alias-{j}"])
         for side in SIDES:
             compare_one(inputs[f"can-{side}-{j}"], inputs[f"cannot-{side}-{j}"])
-    for v in FORMS:
+    for v in forms:
         for side in SIDES:
             for i in range(24):
                 rows = [inputs[f"{v}-{side}-{j}"][i] for j in (1, 2, 3)]

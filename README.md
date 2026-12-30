@@ -12,6 +12,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 Run `python lab.py` from the repository root with Python 3.11+ to check the saved studies, datasets and readers offline. The quick check skips optional dependencies. [See how to divide work across machines](https://apostate.sh/research/lab/#speed).
 
+- [Two questions](https://apostate.sh/research/steps/#n=1&side=alias&blind=1) Can a model read the rule and find the entry when its verdict is wrong? [Change one word](https://apostate.sh/research/steps/#n=1&side=alias&state=match&host=gpu&mode=batch&compare=1) and test what the model reports, or [try your own record locally](research/steps/README.md#test-your-own-model).
 - [Can or cannot?](https://apostate.sh/research/rules/#n=1&side=listed&blind=1) Switch one word in a rule. A lookup that ignores the rule gets 240 of 288 answers right and misses every required change. [Try your own labels](research/rules/README.md#write-your-own-case) or [compare the two models](https://apostate.sh/research/rules/#n=15&side=alias&state=missing&across=1).
 - [Ask for the name first](https://apostate.sh/research/resolve/#n=1&side=right&blind=1). Qwen3 4B identified all 96 people and missed all 32 direct questions that called for NO. [See the new guess](https://apostate.sh/research/resolve/#n=3&across=1) or [try your own record locally](research/resolve/README.md#try-your-own-record).
 - [Who is Ray?](https://apostate.sh/research/links/#n=1&v=1&blind=1) Move one name and ask the same question. Training on the other name helped Qwen3 4B follow the right person. [One lost answer](https://apostate.sh/research/links/#n=4&v=3&host=gpu&across=1) was invisible in the pair score. [Test a model with 12 prompts](research/links/README.md#test-your-model).
@@ -56,7 +57,7 @@ Run `python lab.py` from the repository root with Python 3.11+ to check the save
 - [The laptop GPU replay](research/compute/GPU.md) matched the CPU score, but three replies changed. The second GPU run repeated all 72 replies.
 - [Two removable Heretic edits](research/adapters/README.md) gained a case each. Both lost correct answers, so we rejected both.
 - [Evidence retrieval](research/retrieval/README.md) found the right topic in 36 of 36 searches. The requested evidence ranked first only 11 times.
-- [7,275 evaluation requests](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
+- [8,139 evaluation requests](research/huggingface/README.md) load directly in Hugging Face Datasets. The [commercial test suite](research/commercial/README.md) prepares and scores provider batches offline. There are no commercial model results in this release.
 
 ## Try it in a minute
 

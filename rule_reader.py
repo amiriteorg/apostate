@@ -15,20 +15,25 @@ from rerank import read
 from resolve_reader import pack
 
 
-def topic_data(i, case, custom):
-    row = rules.record(i, case, "match", "one")
+def topic_data(i, case, custom, study=rules):
+    people = study.people(i)
+
+    def row(state, version):
+        return rules.record(i, case, state, version, participants=people)
+
+    first = study.VERSIONS[0]
     return {
         "n": i + 1,
-        "id": rule_check.case_id(i, custom),
+        "id": rule_check.case_id(i, custom, study.HERE.name),
         "title": case[0],
-        "people": rules.people(i)[:2],
+        "people": people[:2],
         "claim": case[1],
-        "rules": {v: rules.record(i, case, "match", v)["rule"] for v in rules.VERSIONS},
+        "rules": {v: row("match", v)["rule"] for v in study.VERSIONS},
         "facts": {
-            s: " ".join(" ".join(e) for e in rules.record(i, case, s, "one")["entries"])
-            for s in rules.STATES
+            s: " ".join(" ".join(e) for e in row(s, first)["entries"])
+            for s in study.STATES
         },
-        "identity": row["rule"].split("except for this pair. ")[-1],
+        "identity": row("match", first)["rule"].split("except for this pair. ")[-1],
     }
 
 
@@ -36,7 +41,7 @@ def totals(scores):
     return {
         k: (
             {field: len(items) for field, items in val.items()}
-            if k in report.METHODS
+            if isinstance(val, dict)
             else len(val)
         )
         for k, val in scores.items()

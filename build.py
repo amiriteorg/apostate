@@ -514,6 +514,7 @@ def pages(publish):
     import shift_report
     import speaker
     import split
+    import step_reader
     import style_report
     import uncertainty
     import verdict
@@ -521,6 +522,7 @@ def pages(publish):
 
     publish(ROOT / "research/names/index.html", name_reader.published())
     publish(ROOT / "research/rules/index.html", rule_reader.published())
+    publish(ROOT / "research/steps/index.html", step_reader.published())
     publish(ROOT / "research/resolve/index.html", resolve_reader.published())
     publish(ROOT / "research/links/index.html", link_reader.published())
     publish(ROOT / "research/roster/index.html", roster.published())
