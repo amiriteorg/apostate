@@ -525,6 +525,7 @@ def pages(publish):
     import rule_reader
     import scope_reader
     import shift_report
+    import shortlist_reader
     import speaker
     import split
     import step_reader
@@ -546,6 +547,7 @@ def pages(publish):
     publish(ROOT / "research/pairs/index.html", pairs_reader.published())
     publish(ROOT / "research/cross/index.html", cross_reader.published())
     publish(ROOT / "research/layout/index.html", layout_reader.published())
+    publish(ROOT / "research/shortlist/index.html", shortlist_reader.published())
     publish(ROOT / "research/passages/index.html", passages_reader.published())
     publish(ROOT / "research/paper256/index.html", paper256_reader.published())
     publish(ROOT / "research/paper/index.html", paper_reader.published())

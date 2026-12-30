@@ -94,7 +94,9 @@ In the [partial-list study](roster/README.md), 189 of 192 combined answers from 
 
 [Paper-256](paper256/README.md) tests 246 author-written queries, including 194 with no shared three-word phrase and a searchable source. It stores 256 bytes per title.
 
-[Finding the evidence](passages/README.md) tested 1,451 QASPER questions. Adding the abstract to Paper-256 gained 111 first-place hits and lost 44. BM25 on titles and abstracts led source search. Combining BM25 and Granite found evidence in the top five for 310 of 1,309 questions. Given the right paper, that reached 923. Next, freeze a short list of candidate papers using title and abstract search and test the full sequence on fresh questions.
+[Finding the evidence](passages/README.md) tested 1,451 QASPER questions. Adding the abstract to Paper-256 gained 111 first-place hits and lost 44. BM25 on titles and abstracts led source search. Combining BM25 and Granite found evidence in the top five for 310 of 1,309 questions. Given the right paper, that reached 923.
+
+[Which papers should you search?](shortlist/README.md) tested the next step on 782 fresh questions. Choosing five papers first raised top-five evidence hits from 198 to 235. The shortlist dropped the right source in 27 of the 29 losses. Next, test whether keeping one result from an unrestricted word search can recover lost sources on a separate set of papers. Freeze the rule before measuring it.
 
 The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
 

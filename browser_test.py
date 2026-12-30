@@ -87,6 +87,37 @@ def check_notes(p, width):
         "b.txt:3-3",
         "a.md:4-4",
     ]
+    p.select_option("#scope", "1")
+    assert p.locator("article").count() == 0
+    p.click("#go")
+    p.wait_for_selector("article")
+    assert p.locator("article h2").all_text_contents() == ["a.md:1-2", "a.md:4-4"]
+    assert "1 of 2 files" in p.inner_text("#status")
+    p.set_input_files(
+        "#files",
+        [
+            {
+                "name": "ocean.md",
+                "mimeType": "text/markdown",
+                "buffer": b"Blue\n\nGreen",
+            },
+            {
+                "name": "grass.md",
+                "mimeType": "text/markdown",
+                "buffer": b"Yellow\n\nGreen ocean",
+            },
+        ],
+    )
+    p.fill("#query", "green")
+    p.click("#go")
+    p.wait_for_selector("article")
+    assert "Searched all files" in p.inner_text("#status")
+    assert p.locator("article").count() == 2
+    p.fill("#query", "ocean green")
+    p.click("#go")
+    p.wait_for_selector("article")
+    assert p.locator("article h2").all_text_contents() == ["ocean.md:3-3"]
+    p.select_option("#scope", "0")
     p.fill("#query", "nowhere")
     p.click("#go")
     p.wait_for_function(
@@ -104,6 +135,80 @@ def check_notes(p, width):
     assert not [url for url in urls if not url.startswith("file:")], urls
     p.remove_listener("request", record)
     print(width, "offline note search, private input, file locations and clear passed")
+
+
+def check_shortlist(p, width):
+    """Check all shortlists and inspect individual misses, including saved links."""
+    import shortlist_reader as reader
+
+    data = reader.verify.load()
+    urls = []
+
+    def record(req):
+        urls.append(req.url)
+
+    p.on("request", record)
+    path = (reader.HERE / "index.html").resolve().as_uri()
+    p.goto(path)
+    p.wait_for_selector("#viewer")
+    p.click('a[href*="view=excluded"]')
+    p.wait_for_function("() => document.querySelector('#filter').value==='excluded'")
+    assert p.url.endswith("&q=37") and "dropped" in p.inner_text("#source")
+    for group in ("complete", "fresh"):
+        p.select_option("#group", group)
+        for method in ("one", "twenty", "words5", "five"):
+            p.select_option("#method", method)
+            stats = data["summary"][group][method]
+            assert p.locator("#scores tr[aria-current] td").all_text_contents() == [
+                str(stats[k]) for k in ("retained", "top1", "top5", "top10")
+            ]
+            cutoff = reader.verify.WIDTH[method]
+            for view, ids in {
+                "lost": stats["lost"],
+                "gained": stats["gained"],
+                "excluded": [i for i in stats["lost"] if data["gate"][i][0] > cutoff],
+                "reranked": [i for i in stats["lost"] if data["gate"][i][0] <= cutoff],
+            }.items():
+                if not ids:
+                    assert p.locator(f'#filter option[value="{view}"]').count() == 0
+                    continue
+                p.select_option("#filter", view)
+                assert p.inner_text("#which").startswith(f"1 of {len(ids)} ")
+                assert p.url.endswith(f"&q={ids[0] + 1}")
+                row = data["runs"][method][ids[0]]
+                assert p.locator("#pair tr[aria-current] td").all_text_contents() == [
+                    str(row[0] or "Dropped"),
+                    str(row[1]),
+                ]
+                p.click("#prev")
+                assert p.url.endswith(f"&q={ids[-1] + 1}")
+                assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    url = p.url
+    p.reload()
+    p.wait_for_selector("#viewer")
+    assert p.url == url
+    p.select_option("#filter", "repeats")
+    assert p.inner_text("#which").startswith("1 of 119 ")
+    p.select_option("#filter", "missing")
+    assert p.inner_text("#which").startswith("1 of 117 ")
+    assert p.locator("#pair tbody td").all_text_contents()[::2] == [
+        "Unscored",
+        "Unscored",
+    ]
+    p.click("#read summary")
+    p.set_input_files(
+        "#file", {"name": "bad.json", "mimeType": "application/json", "buffer": b"{}"}
+    )
+    p.wait_for_function(
+        "() => document.getElementById('feedback').innerText.includes('original QASPER')"
+    )
+    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    assert not [url for url in urls if not url.startswith("file:")], urls
+    p.remove_listener("request", record)
+    print(
+        width,
+        "shortlists, document selection, paired gains, losses and unscored questions passed",
+    )
 
 
 def check_passages(p, width):
@@ -3420,6 +3525,7 @@ with sync_playwright() as pw:
         print(width, "repair choices, short answers and five claims passed")
 
         check_notes(p, width)
+        check_shortlist(p, width)
         check_passages(p, width)
         check_paper256(p, width)
         check_paper(p, width)

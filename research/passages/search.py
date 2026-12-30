@@ -33,13 +33,17 @@ class BM25:
             for w, hits in self.postings.items()
         }
 
-    def score(self, query):
-        out = [0.0] * self.size
+    def score(self, query, ids=None):
+        """Restrict the candidates but retain corpus-wide BM25 weights."""
+        positions = None if ids is None else {v: i for i, v in enumerate(ids)}
+        out = [0.0] * (self.size if ids is None else len(ids))
         for word in dict.fromkeys(words(query)):
             if word in self.idf:
                 weight = self.idf[word]
                 for i, tf in self.postings[word]:
-                    out[i] += weight * tf
+                    pos = i if positions is None else positions.get(i)
+                    if pos is not None:
+                        out[pos] += weight * tf
         return out
 
 
@@ -86,7 +90,43 @@ def paragraphs(root):
             start = i + 1
 
 
-def lookup(texts, granite=None, cache=None, method=None):
+def headers(texts, sources):
+    """Use a file's name and first paragraph as its description."""
+    names, bounds = [], []
+    previous = None
+    for i, (text, path) in enumerate(zip(texts, sources, strict=True)):
+        if path != previous:
+            names.append(Path(path).stem + "\n" + text)
+            bounds.append(i)
+            previous = path
+    return BM25(names), [*bounds, len(texts)]
+
+
+def candidates(scores, bounds, count):
+    """Return original row IDs in source order. None means search all rows."""
+    if count < 1 or len(bounds) != len(scores) + 1:
+        raise ValueError("Check file count and passage offsets.")
+    if count >= len(scores) or not any(scores):
+        return None
+    selected = sorted(order(scores)[:count])
+    return [i for doc in selected for i in range(bounds[doc], bounds[doc + 1])]
+
+
+def rank(query, lexical, vectors=None, q=None, ids=None):
+    """Rank the selected rows. Map candidate positions to source IDs after fusion."""
+    scores = lexical.score(query, ids) if lexical is not None else []
+    by_word = order(scores)
+    combined = by_word
+    if vectors is not None:
+        matrix = vectors if ids is None else vectors[ids]
+        dense = order((matrix @ q).tolist())
+        combined = fuse(scores, by_word, dense) if lexical is not None else dense
+    return scores, by_word, combined
+
+
+def lookup(
+    texts, granite=None, cache=None, method=None, *, sources=None, shortlist=None
+):
     if method is None:
         method = "fusion" if granite else "bm25"
     if method not in ("bm25", "granite", "fusion"):
@@ -95,8 +135,12 @@ def lookup(texts, granite=None, cache=None, method=None):
         raise ValueError("Pass --granite with the local Granite model folder.")
     if method == "bm25" and cache:
         raise ValueError("A cache is only used for Granite embeddings.")
-    if method != "granite":
-        lexical = BM25(texts)
+    if shortlist is not None:
+        if shortlist < 1 or sources is None:
+            raise ValueError("Use a positive shortlist and supply file names.")
+        files, bounds = headers(texts, sources)
+    lexical = BM25(texts) if method != "granite" else None
+    docs = None
     if method != "bm25":
         import torch
 
@@ -110,16 +154,17 @@ def lookup(texts, granite=None, cache=None, method=None):
     def find(query, limit=5):
         if not query.strip() or limit < 1:
             raise ValueError("Use a nonempty query and positive limit.")
-        if method != "granite":
-            scores = lexical.score(query)
-            ranked = order(scores)
-            if method == "bm25":
-                return [i for i in ranked[:limit] if scores[i] > 0]
-        q = model([query], True)[0].double()
-        dense = order((docs @ (q / q.norm())).tolist())
-        if method == "granite":
-            return dense[:limit]
-        return fuse(scores, ranked, dense)[:limit]
+        ids = candidates(files.score(query), bounds, shortlist) if shortlist else None
+        q = None
+        if docs is not None:
+            vec = model([query], True)[0].double()
+            q = vec / vec.norm()
+        scores, _, ranked = rank(query, lexical, docs, q, ids)
+        return [
+            i if ids is None else ids[i]
+            for i in ranked[:limit]
+            if method != "bm25" or scores[i] > 0
+        ]
 
     return find
 
@@ -136,12 +181,25 @@ if __name__ == "__main__":
         "--cache", type=Path, help="Optional folder for private document vectors."
     )
     p.add_argument("--method", choices=("bm25", "granite", "fusion"))
+    p.add_argument(
+        "--shortlist",
+        type=int,
+        metavar="N",
+        help="Search the N best files by filename and first paragraph. Defaults to all files.",
+    )
     a = p.parse_args()
     try:
         docs = list(paragraphs(a.path))
         if not docs:
             raise ValueError("No nonempty .md or .txt passages found.")
-        find = lookup([t for _, t in docs], a.granite, a.cache, a.method)
+        find = lookup(
+            [t for _, t in docs],
+            a.granite,
+            a.cache,
+            a.method,
+            sources=[location.rsplit(":", 1)[0] for location, _ in docs],
+            shortlist=a.shortlist,
+        )
         if a.query is None and sys.stdin.isatty():
             print("Type a query. Submit an empty line to exit.")
         for query in [a.query] if a.query is not None else sys.stdin:

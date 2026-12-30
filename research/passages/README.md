@@ -13,6 +13,8 @@ python search.py README.md "supporting paragraphs"
 python search.py ../notes "where did we measure latency" --limit 3
 ```
 
+To narrow the search to a few files, choose **Best 5 files** in the browser or add `--shortlist 5` in Python. Both use the filename without the extension and the opening paragraph. They search everything if no heading matches. A heading can hide useful text further down, so all files remain the default. [See the test on research papers](https://apostate.sh/research/shortlist/).
+
 Omit the query to search repeatedly, one line at a time. Printed locations are inclusive line numbers starting at one. Use UTF-8 files ending in `.txt` or `.md`. The browser uses Unicode lowercase with common case-folding substitutions. Python uses full Unicode case folding. Rankings can differ for some characters.
 
 ### Optional embedding search
