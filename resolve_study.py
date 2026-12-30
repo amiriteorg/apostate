@@ -8,6 +8,7 @@ import absence
 import adapter
 import brief_rows
 import entry_study
+import explicit_owner
 import opinion_study as runner
 import owners
 import resolve
@@ -191,6 +192,7 @@ if __name__ == "__main__":
         "owners": owners,
         "reversal": reversal,
         "someone": someone,
+        "explicit": explicit_owner,
         "visible": visible,
     }
     p.add_argument("--study", choices=studies, default="resolve")
