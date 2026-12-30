@@ -42,7 +42,7 @@ def fit(rows, margins, negative):
     return (x.T @ weights).float()
 
 
-def train(folder, compute, out):
+def train(folder, compute, out, *, examples=None):
     if out.exists() or out.resolve().is_relative_to(folder.resolve()):
         raise ValueError("Use a new file outside the local model folder.")
     base = adapter.fingerprint(folder)
@@ -52,7 +52,8 @@ def train(folder, compute, out):
     if model.config.model_type != "qwen3":
         raise ValueError("Choose a local Qwen3 checkpoint.")
     idx = no_token(tok)
-    examples = names.practice()
+    if examples is None:
+        examples = names.practice()
     questions, keys = zip(*examples, strict=True)
     features = []
     margins = []
@@ -90,14 +91,15 @@ def train(folder, compute, out):
     print(len(result["vector"]), "coefficients", fingerprint(result))
 
 
-def load(path, model_id, token, width):
+def load(path, model_id, token, width, *, examples=None):
     data = read(path)
     if (
         not isinstance(data, dict)
         or set(data) != {"format", "model", "practice", "fit", "token", "vector"}
         or data["format"] != FORMAT
         or data["model"] != model_id
-        or data["practice"] != fingerprint(names.practice())
+        or data["practice"]
+        != fingerprint(names.practice() if examples is None else examples)
         or type(data["token"]) is not int
         or data["token"] != token
     ):
