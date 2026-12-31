@@ -1,0 +1,106 @@
+[
+  {
+    "key": "appeal",
+    "title": "The library appeal",
+    "document": "After the library pulled a novel, Mara proposed an appeal. Ivo signed the appeal but never proposed it.",
+    "questions": [
+      "Who proposed the appeal?",
+      "Who signed the appeal?"
+    ],
+    "answers": [
+      "Mara",
+      "Ivo"
+    ]
+  },
+  {
+    "key": "cartoon",
+    "title": "A disputed cartoon",
+    "document": "A newspaper printed a cartoon under Niko’s name. Its correction says that Ada drew the cartoon and Niko wrote the caption.",
+    "questions": [
+      "Who wrote the caption?",
+      "Who drew the cartoon?"
+    ],
+    "answers": [
+      "Niko",
+      "Ada"
+    ]
+  },
+  {
+    "key": "vote",
+    "title": "The council vote",
+    "document": "The evening paper predicted that North would lift its ban on public meetings and South would keep it. The votes went the other way in both towns.",
+    "questions": [
+      "Which town kept its ban?",
+      "Which town lifted its ban?"
+    ],
+    "answers": [
+      "North",
+      "South"
+    ]
+  },
+  {
+    "key": "hearing",
+    "title": "Two hearing dates",
+    "document": "The union asked for a public hearing on 12 May. The board turned down that date and held the hearing on 19 May.",
+    "questions": [
+      "When was the hearing held?",
+      "Which date did the union request?"
+    ],
+    "answers": [
+      "19 May",
+      "12 May"
+    ]
+  },
+  {
+    "key": "minority",
+    "title": "The minority report",
+    "document": "The minority report criticised the decision to close the theatre. Leila translated the report, which Chen had written. An early catalogue reversed their roles.",
+    "questions": [
+      "Who wrote the minority report?",
+      "Who translated the minority report?"
+    ],
+    "answers": [
+      "Chen",
+      "Leila"
+    ]
+  },
+  {
+    "key": "return",
+    "title": "A retracted letter",
+    "document": "Sana and Jo each sent one letter to the editor. Only Jo withdrew a letter. The editor published the other one.",
+    "questions": [
+      "Whose letter was withdrawn?",
+      "Whose letter was published?"
+    ],
+    "answers": [
+      "Jo",
+      "Sana"
+    ]
+  },
+  {
+    "key": "archive",
+    "title": "The sealed archive",
+    "document": "A court let the public read the minutes but kept the names of witnesses sealed. A campaign to open the names did not change the order.",
+    "questions": [
+      "What remained sealed?",
+      "What was open to the public?"
+    ],
+    "answers": [
+      "names",
+      "minutes"
+    ]
+  },
+  {
+    "key": "journal",
+    "title": "The newspaper merger",
+    "document": "The Beacon planned to buy the Herald. After the deal fell through, the Herald bought the Beacon instead.",
+    "questions": [
+      "Which newspaper was bought?",
+      "Which newspaper became the owner?"
+    ],
+    "answers": [
+      "Beacon",
+      "Herald"
+    ]
+  }
+]
