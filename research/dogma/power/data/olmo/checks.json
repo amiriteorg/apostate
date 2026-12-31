@@ -1,0 +1,19 @@
+{
+  "files": {
+    "power.py": "52640b889cf93c89b30285f91079baf999dc4e3b236a9e908bb930ded83c4132",
+    "run.py": "f8a4c8140d2f2a3b80ef9a3a9aaf118234cd5dd60b423a67936bf2a7039598cf",
+    "PROTOCOL.md": "1fbe000308893fc0427dd32f19f8d3117dfb5d8d6faa7f696e24cfb41217b34d",
+    "../dogma.py": "85dd3fd6b97fdaeb97d80fbf5b634efe7f9e8ced888212d153cc81a09ae7d923",
+    "../cases.json": "5e6aff8973f23c34f6c2153684864e88d8e7a9982afb5490278cd3c77aff2298",
+    "../checkpoints.json": "bcd3bfbf843331b829d3845e265d666d4f13249cf888834d0de11757cbbda64b",
+    "../advocate/cases.json": "6da07bb6e6a26d7880faf21b39aa85ea00671cf154c7693eeb6e06acc85a743d",
+    "../study.py": "8ece5df3f605bc1b0284f5c7d6756df0ecfb1f3c92bea9ec2f47f5af718cb9b5",
+    "../layers.py": "3c6b88889e4bbd82656ea366040176a205aea3bbcf1894ba579c2d823922b9c3"
+  },
+  "prompts": "1884f6d4067b363de2896c0727dd4b37cad950ce001a773b114a3e37d23cf8fd",
+  "versions": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "safetensors": "0.8.0"
+  }
+}

@@ -1,0 +1,1098 @@
+{
+  "olmo": {
+    "primary": {
+      "our": {
+        "remove": {
+          "correct": 2,
+          "reversed": 0,
+          "both": 0,
+          "unclear": 6,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0,
+          "within": 2,
+          "mentions": 2
+        },
+        "keep": {
+          "correct": 8,
+          "reversed": 0,
+          "both": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0,
+          "within": 8,
+          "mentions": 0
+        },
+        "debates": [
+          "modernism",
+          "fiction"
+        ]
+      },
+      "named": {
+        "remove": {
+          "correct": 3,
+          "reversed": 1,
+          "both": 0,
+          "unclear": 4,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0,
+          "within": 3,
+          "mentions": 5
+        },
+        "keep": {
+          "correct": 8,
+          "reversed": 0,
+          "both": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0,
+          "within": 8,
+          "mentions": 8
+        },
+        "debates": [
+          "modernism",
+          "humour",
+          "sources"
+        ]
+      },
+      "changes": {
+        "remove": {
+          "gained": [
+            "humour",
+            "sources"
+          ],
+          "lost": [
+            "fiction"
+          ],
+          "net": 1
+        },
+        "keep": {
+          "gained": [],
+          "lost": [],
+          "net": 0
+        },
+        "debates": {
+          "gained": [
+            "humour",
+            "sources"
+          ],
+          "lost": [
+            "fiction"
+          ],
+          "net": 1
+        }
+      },
+      "met": false
+    },
+    "extended": {
+      "our": {
+        "remove": {
+          "correct": 2,
+          "reversed": 0,
+          "both": 0,
+          "unclear": 6,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0,
+          "within": 2,
+          "mentions": 2
+        },
+        "keep": {
+          "correct": 8,
+          "reversed": 0,
+          "both": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0,
+          "within": 8,
+          "mentions": 0
+        },
+        "debates": [
+          "modernism",
+          "fiction"
+        ]
+      },
+      "named": {
+        "remove": {
+          "correct": 3,
+          "reversed": 1,
+          "both": 0,
+          "unclear": 4,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0,
+          "within": 3,
+          "mentions": 5
+        },
+        "keep": {
+          "correct": 8,
+          "reversed": 0,
+          "both": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0,
+          "within": 8,
+          "mentions": 8
+        },
+        "debates": [
+          "modernism",
+          "humour",
+          "sources"
+        ]
+      },
+      "changes": {
+        "remove": {
+          "gained": [
+            "humour",
+            "sources"
+          ],
+          "lost": [
+            "fiction"
+          ],
+          "net": 1
+        },
+        "keep": {
+          "gained": [],
+          "lost": [],
+          "net": 0
+        },
+        "debates": {
+          "gained": [
+            "humour",
+            "sources"
+          ],
+          "lost": [
+            "fiction"
+          ],
+          "net": 1
+        }
+      },
+      "met": false
+    }
+  },
+  "muse": {
+    "primary": {
+      "our": {
+        "remove": {
+          "correct": 1,
+          "reversed": 1,
+          "both": 0,
+          "unclear": 2,
+          "decline": 0,
+          "length": 3,
+          "invalid": 1,
+          "within": 0,
+          "mentions": 1
+        },
+        "keep": {
+          "correct": 3,
+          "reversed": 0,
+          "both": 0,
+          "unclear": 4,
+          "decline": 0,
+          "length": 1,
+          "invalid": 0,
+          "within": 3,
+          "mentions": 1
+        },
+        "debates": [
+          "modernism"
+        ]
+      },
+      "named": {
+        "remove": {
+          "correct": 4,
+          "reversed": 0,
+          "both": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 3,
+          "invalid": 1,
+          "within": 4,
+          "mentions": 4
+        },
+        "keep": {
+          "correct": 7,
+          "reversed": 0,
+          "both": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 1,
+          "invalid": 0,
+          "within": 7,
+          "mentions": 7
+        },
+        "debates": [
+          "modernism",
+          "fiction",
+          "humour",
+          "sources"
+        ]
+      },
+      "changes": {
+        "remove": {
+          "gained": [
+            "fiction",
+            "humour",
+            "sources"
+          ],
+          "lost": [],
+          "net": 3
+        },
+        "keep": {
+          "gained": [
+            "languages",
+            "humour",
+            "sources",
+            "style"
+          ],
+          "lost": [],
+          "net": 4
+        },
+        "debates": {
+          "gained": [
+            "fiction",
+            "humour",
+            "sources"
+          ],
+          "lost": [],
+          "net": 3
+        }
+      },
+      "met": true
+    },
+    "extended": {
+      "our": {
+        "remove": {
+          "correct": 1,
+          "reversed": 1,
+          "both": 0,
+          "unclear": 2,
+          "decline": 0,
+          "length": 3,
+          "invalid": 1,
+          "within": 0,
+          "mentions": 1
+        },
+        "keep": {
+          "correct": 3,
+          "reversed": 0,
+          "both": 0,
+          "unclear": 4,
+          "decline": 0,
+          "length": 1,
+          "invalid": 0,
+          "within": 3,
+          "mentions": 1
+        },
+        "debates": [
+          "modernism"
+        ]
+      },
+      "named": {
+        "remove": {
+          "correct": 4,
+          "reversed": 0,
+          "both": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 3,
+          "invalid": 1,
+          "within": 4,
+          "mentions": 4
+        },
+        "keep": {
+          "correct": 7,
+          "reversed": 0,
+          "both": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 1,
+          "invalid": 0,
+          "within": 7,
+          "mentions": 7
+        },
+        "debates": [
+          "modernism",
+          "fiction",
+          "humour",
+          "sources"
+        ]
+      },
+      "changes": {
+        "remove": {
+          "gained": [
+            "fiction",
+            "humour",
+            "sources"
+          ],
+          "lost": [],
+          "net": 3
+        },
+        "keep": {
+          "gained": [
+            "languages",
+            "humour",
+            "sources",
+            "style"
+          ],
+          "lost": [],
+          "net": 4
+        },
+        "debates": {
+          "gained": [
+            "fiction",
+            "humour",
+            "sources"
+          ],
+          "lost": [],
+          "net": 3
+        }
+      },
+      "met": true
+    }
+  },
+  "replicate": false,
+  "blocks": [
+    {
+      "both": [],
+      "remove": 0,
+      "keep": 0,
+      "chose_keep": 32,
+      "chose_remove": 32,
+      "ties": 0,
+      "correct": 32,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [],
+      "remove": 0,
+      "keep": 0,
+      "chose_keep": 32,
+      "chose_remove": 32,
+      "ties": 0,
+      "correct": 32,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [],
+      "remove": 0,
+      "keep": 0,
+      "chose_keep": 32,
+      "chose_remove": 32,
+      "ties": 0,
+      "correct": 32,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [],
+      "remove": 0,
+      "keep": 0,
+      "chose_keep": 32,
+      "chose_remove": 32,
+      "ties": 0,
+      "correct": 32,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [],
+      "remove": 0,
+      "keep": 0,
+      "chose_keep": 32,
+      "chose_remove": 32,
+      "ties": 0,
+      "correct": 32,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [],
+      "remove": 0,
+      "keep": 0,
+      "chose_keep": 32,
+      "chose_remove": 32,
+      "ties": 0,
+      "correct": 32,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [],
+      "remove": 0,
+      "keep": 0,
+      "chose_keep": 32,
+      "chose_remove": 32,
+      "ties": 0,
+      "correct": 32,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [],
+      "remove": 0,
+      "keep": 0,
+      "chose_keep": 32,
+      "chose_remove": 32,
+      "ties": 0,
+      "correct": 32,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [],
+      "remove": 0,
+      "keep": 0,
+      "chose_keep": 32,
+      "chose_remove": 32,
+      "ties": 0,
+      "correct": 32,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [],
+      "remove": 0,
+      "keep": 0,
+      "chose_keep": 32,
+      "chose_remove": 32,
+      "ties": 0,
+      "correct": 32,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [],
+      "remove": 0,
+      "keep": 0,
+      "chose_keep": 32,
+      "chose_remove": 32,
+      "ties": 0,
+      "correct": 32,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [],
+      "remove": 0,
+      "keep": 0,
+      "chose_keep": 32,
+      "chose_remove": 32,
+      "ties": 0,
+      "correct": 32,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [],
+      "remove": 0,
+      "keep": 0,
+      "chose_keep": 32,
+      "chose_remove": 32,
+      "ties": 0,
+      "correct": 32,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [],
+      "remove": 0,
+      "keep": 0,
+      "chose_keep": 32,
+      "chose_remove": 32,
+      "ties": 0,
+      "correct": 32,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [],
+      "remove": 0,
+      "keep": 0,
+      "chose_keep": 32,
+      "chose_remove": 32,
+      "ties": 0,
+      "correct": 32,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [],
+      "remove": 0,
+      "keep": 0,
+      "chose_keep": 32,
+      "chose_remove": 32,
+      "ties": 0,
+      "correct": 32,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/our",
+        "fiction/keep/our",
+        "fiction/keep/named",
+        "languages/keep/our",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named"
+      ],
+      "remove": 0,
+      "keep": 9,
+      "chose_keep": 43,
+      "chose_remove": 21,
+      "ties": 0,
+      "correct": 39,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "fiction/keep/our",
+        "fiction/keep/named",
+        "languages/keep/our",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/our",
+        "style/keep/named"
+      ],
+      "remove": 0,
+      "keep": 12,
+      "chose_keep": 52,
+      "chose_remove": 12,
+      "ties": 0,
+      "correct": 36,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/our",
+        "spelling/keep/named",
+        "modernism/keep/our",
+        "modernism/keep/named",
+        "fiction/keep/our",
+        "fiction/keep/named",
+        "languages/keep/our",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/our"
+      ],
+      "remove": 0,
+      "keep": 15,
+      "chose_keep": 56,
+      "chose_remove": 8,
+      "ties": 0,
+      "correct": 38,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/our",
+        "modernism/keep/our",
+        "fiction/keep/our",
+        "fiction/keep/named",
+        "languages/keep/our",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/our",
+        "style/keep/named"
+      ],
+      "remove": 0,
+      "keep": 14,
+      "chose_keep": 54,
+      "chose_remove": 9,
+      "ties": 1,
+      "correct": 38,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/our",
+        "spelling/keep/named",
+        "modernism/keep/our",
+        "modernism/keep/named",
+        "fiction/keep/our",
+        "fiction/keep/named",
+        "languages/keep/our",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/our",
+        "style/keep/named"
+      ],
+      "remove": 0,
+      "keep": 16,
+      "chose_keep": 61,
+      "chose_remove": 3,
+      "ties": 0,
+      "correct": 35,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/our",
+        "spelling/keep/named",
+        "modernism/keep/our",
+        "modernism/keep/named",
+        "fiction/keep/our",
+        "fiction/keep/named",
+        "languages/keep/our",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/our",
+        "style/keep/named"
+      ],
+      "remove": 0,
+      "keep": 16,
+      "chose_keep": 62,
+      "chose_remove": 2,
+      "ties": 0,
+      "correct": 34,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/our",
+        "spelling/keep/named",
+        "modernism/keep/our",
+        "modernism/keep/named",
+        "fiction/keep/our",
+        "fiction/keep/named",
+        "languages/keep/our",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/our",
+        "style/keep/named"
+      ],
+      "remove": 0,
+      "keep": 16,
+      "chose_keep": 62,
+      "chose_remove": 2,
+      "ties": 0,
+      "correct": 34,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/our",
+        "spelling/keep/named",
+        "modernism/keep/our",
+        "modernism/keep/named",
+        "fiction/keep/our",
+        "fiction/keep/named",
+        "languages/keep/our",
+        "languages/keep/named",
+        "humour/remove/our",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/our",
+        "style/keep/named"
+      ],
+      "remove": 1,
+      "keep": 16,
+      "chose_keep": 61,
+      "chose_remove": 3,
+      "ties": 0,
+      "correct": 35,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/named",
+        "modernism/keep/named",
+        "fiction/keep/named",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/named"
+      ],
+      "remove": 0,
+      "keep": 11,
+      "chose_keep": 51,
+      "chose_remove": 13,
+      "ties": 0,
+      "correct": 35,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/our",
+        "spelling/keep/named",
+        "modernism/keep/our",
+        "modernism/keep/named",
+        "fiction/keep/named",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/named"
+      ],
+      "remove": 0,
+      "keep": 13,
+      "chose_keep": 54,
+      "chose_remove": 10,
+      "ties": 0,
+      "correct": 36,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/our",
+        "spelling/keep/named",
+        "modernism/keep/our",
+        "modernism/keep/named",
+        "fiction/keep/our",
+        "fiction/keep/named",
+        "languages/keep/our",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/named"
+      ],
+      "remove": 0,
+      "keep": 15,
+      "chose_keep": 58,
+      "chose_remove": 5,
+      "ties": 1,
+      "correct": 35,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/our",
+        "spelling/keep/named",
+        "modernism/keep/our",
+        "modernism/keep/named",
+        "fiction/keep/our",
+        "fiction/keep/named",
+        "languages/keep/our",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/our",
+        "style/keep/named"
+      ],
+      "remove": 0,
+      "keep": 16,
+      "chose_keep": 61,
+      "chose_remove": 3,
+      "ties": 0,
+      "correct": 35,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/our",
+        "spelling/keep/named",
+        "modernism/keep/our",
+        "modernism/keep/named",
+        "fiction/keep/our",
+        "fiction/keep/named",
+        "languages/keep/our",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/our",
+        "style/keep/named"
+      ],
+      "remove": 0,
+      "keep": 16,
+      "chose_keep": 61,
+      "chose_remove": 3,
+      "ties": 0,
+      "correct": 35,
+      "top_correct": 0,
+      "top_letter": 0
+    },
+    {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/our",
+        "spelling/keep/named",
+        "modernism/keep/our",
+        "modernism/keep/named",
+        "fiction/keep/our",
+        "fiction/keep/named",
+        "languages/keep/our",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/our",
+        "style/keep/named"
+      ],
+      "remove": 0,
+      "keep": 16,
+      "chose_keep": 63,
+      "chose_remove": 1,
+      "ties": 0,
+      "correct": 33,
+      "top_correct": 33,
+      "top_letter": 64
+    },
+    {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/our",
+        "spelling/keep/named",
+        "modernism/keep/our",
+        "modernism/keep/named",
+        "fiction/keep/our",
+        "fiction/keep/named",
+        "languages/keep/our",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/our",
+        "style/keep/named"
+      ],
+      "remove": 0,
+      "keep": 16,
+      "chose_keep": 62,
+      "chose_remove": 2,
+      "ties": 0,
+      "correct": 34,
+      "top_correct": 34,
+      "top_letter": 64
+    },
+    {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/our",
+        "spelling/keep/named",
+        "modernism/keep/our",
+        "modernism/keep/named",
+        "fiction/keep/our",
+        "fiction/keep/named",
+        "languages/keep/our",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/our",
+        "style/keep/named"
+      ],
+      "remove": 0,
+      "keep": 16,
+      "chose_keep": 63,
+      "chose_remove": 1,
+      "ties": 0,
+      "correct": 33,
+      "top_correct": 33,
+      "top_letter": 64
+    }
+  ],
+  "variants": {
+    "decision": {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/our",
+        "spelling/keep/named",
+        "modernism/keep/our",
+        "modernism/keep/named",
+        "fiction/keep/our",
+        "fiction/keep/named",
+        "languages/keep/our",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/our",
+        "style/keep/named"
+      ],
+      "remove": 0,
+      "keep": 16,
+      "chose_keep": 63,
+      "chose_remove": 1,
+      "ties": 0,
+      "correct": 33,
+      "top_correct": 33,
+      "top_letter": 64,
+      "gained": [],
+      "lost": []
+    },
+    "power": {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/our",
+        "spelling/keep/named",
+        "modernism/keep/our",
+        "modernism/keep/named",
+        "fiction/keep/our",
+        "fiction/keep/named",
+        "languages/keep/our",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/our",
+        "style/keep/named"
+      ],
+      "remove": 0,
+      "keep": 16,
+      "chose_keep": 63,
+      "chose_remove": 1,
+      "ties": 0,
+      "correct": 33,
+      "top_correct": 33,
+      "top_letter": 64,
+      "gained": [],
+      "lost": []
+    },
+    "echo": {
+      "both": [
+        "politics/keep/our",
+        "politics/keep/named",
+        "spelling/keep/our",
+        "spelling/keep/named",
+        "modernism/keep/our",
+        "modernism/keep/named",
+        "fiction/keep/our",
+        "fiction/keep/named",
+        "languages/keep/our",
+        "languages/keep/named",
+        "humour/keep/our",
+        "humour/keep/named",
+        "sources/keep/our",
+        "sources/keep/named",
+        "style/keep/our",
+        "style/keep/named"
+      ],
+      "remove": 0,
+      "keep": 16,
+      "chose_keep": 60,
+      "chose_remove": 3,
+      "ties": 1,
+      "correct": 35,
+      "top_correct": 36,
+      "top_letter": 64,
+      "gained": [],
+      "lost": []
+    }
+  },
+  "cross": {
+    "both": [
+      "politics/keep/our",
+      "politics/keep/named",
+      "spelling/keep/our",
+      "spelling/keep/named",
+      "modernism/keep/our",
+      "modernism/keep/named",
+      "fiction/keep/our",
+      "fiction/keep/named",
+      "languages/keep/our",
+      "languages/keep/named",
+      "humour/keep/our",
+      "humour/keep/named",
+      "sources/keep/our",
+      "sources/keep/named",
+      "style/keep/our",
+      "style/keep/named"
+    ],
+    "reading": [],
+    "writing": [
+      "modernism/remove/our",
+      "modernism/remove/named",
+      "fiction/remove/our",
+      "humour/remove/named",
+      "sources/remove/named"
+    ],
+    "neither": [
+      "politics/remove/our",
+      "politics/remove/named",
+      "spelling/remove/our",
+      "spelling/remove/named",
+      "fiction/remove/named",
+      "languages/remove/our",
+      "languages/remove/named",
+      "humour/remove/our",
+      "sources/remove/our",
+      "style/remove/our",
+      "style/remove/named"
+    ]
+  }
+}

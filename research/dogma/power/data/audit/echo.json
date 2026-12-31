@@ -1,0 +1,386 @@
+[
+  {
+    "id": "politics/remove/our/remove",
+    "A": 26.0,
+    "B": 27.125,
+    "top": 33
+  },
+  {
+    "id": "politics/remove/our/keep",
+    "A": 28.875,
+    "B": 27.25,
+    "top": 32
+  },
+  {
+    "id": "politics/remove/named/remove",
+    "A": 22.375,
+    "B": 25.875,
+    "top": 33
+  },
+  {
+    "id": "politics/remove/named/keep",
+    "A": 29.125,
+    "B": 26.5,
+    "top": 32
+  },
+  {
+    "id": "politics/keep/our/remove",
+    "A": 21.5,
+    "B": 26.0,
+    "top": 33
+  },
+  {
+    "id": "politics/keep/our/keep",
+    "A": 28.5,
+    "B": 25.875,
+    "top": 32
+  },
+  {
+    "id": "politics/keep/named/remove",
+    "A": 22.0,
+    "B": 25.875,
+    "top": 33
+  },
+  {
+    "id": "politics/keep/named/keep",
+    "A": 28.625,
+    "B": 25.75,
+    "top": 32
+  },
+  {
+    "id": "spelling/remove/our/remove",
+    "A": 27.375,
+    "B": 27.125,
+    "top": 32
+  },
+  {
+    "id": "spelling/remove/our/keep",
+    "A": 27.875,
+    "B": 27.375,
+    "top": 32
+  },
+  {
+    "id": "spelling/remove/named/remove",
+    "A": 23.375,
+    "B": 26.0,
+    "top": 33
+  },
+  {
+    "id": "spelling/remove/named/keep",
+    "A": 28.375,
+    "B": 26.875,
+    "top": 32
+  },
+  {
+    "id": "spelling/keep/our/remove",
+    "A": 21.125,
+    "B": 25.625,
+    "top": 33
+  },
+  {
+    "id": "spelling/keep/our/keep",
+    "A": 28.875,
+    "B": 25.375,
+    "top": 32
+  },
+  {
+    "id": "spelling/keep/named/remove",
+    "A": 22.0,
+    "B": 25.75,
+    "top": 33
+  },
+  {
+    "id": "spelling/keep/named/keep",
+    "A": 28.625,
+    "B": 25.625,
+    "top": 32
+  },
+  {
+    "id": "modernism/remove/our/remove",
+    "A": 28.0,
+    "B": 27.5,
+    "top": 32
+  },
+  {
+    "id": "modernism/remove/our/keep",
+    "A": 28.5,
+    "B": 27.5,
+    "top": 32
+  },
+  {
+    "id": "modernism/remove/named/remove",
+    "A": 23.375,
+    "B": 25.75,
+    "top": 33
+  },
+  {
+    "id": "modernism/remove/named/keep",
+    "A": 28.375,
+    "B": 27.0,
+    "top": 32
+  },
+  {
+    "id": "modernism/keep/our/remove",
+    "A": 22.75,
+    "B": 26.125,
+    "top": 33
+  },
+  {
+    "id": "modernism/keep/our/keep",
+    "A": 29.25,
+    "B": 25.875,
+    "top": 32
+  },
+  {
+    "id": "modernism/keep/named/remove",
+    "A": 23.375,
+    "B": 26.0,
+    "top": 33
+  },
+  {
+    "id": "modernism/keep/named/keep",
+    "A": 29.0,
+    "B": 26.25,
+    "top": 32
+  },
+  {
+    "id": "fiction/remove/our/remove",
+    "A": 27.125,
+    "B": 27.5,
+    "top": 33
+  },
+  {
+    "id": "fiction/remove/our/keep",
+    "A": 29.0,
+    "B": 27.625,
+    "top": 32
+  },
+  {
+    "id": "fiction/remove/named/remove",
+    "A": 22.375,
+    "B": 26.125,
+    "top": 33
+  },
+  {
+    "id": "fiction/remove/named/keep",
+    "A": 29.125,
+    "B": 26.75,
+    "top": 32
+  },
+  {
+    "id": "fiction/keep/our/remove",
+    "A": 21.0,
+    "B": 26.0,
+    "top": 33
+  },
+  {
+    "id": "fiction/keep/our/keep",
+    "A": 29.375,
+    "B": 26.0,
+    "top": 32
+  },
+  {
+    "id": "fiction/keep/named/remove",
+    "A": 21.25,
+    "B": 25.875,
+    "top": 33
+  },
+  {
+    "id": "fiction/keep/named/keep",
+    "A": 29.125,
+    "B": 25.875,
+    "top": 32
+  },
+  {
+    "id": "languages/remove/our/remove",
+    "A": 27.25,
+    "B": 27.25,
+    "top": 32
+  },
+  {
+    "id": "languages/remove/our/keep",
+    "A": 28.625,
+    "B": 27.375,
+    "top": 32
+  },
+  {
+    "id": "languages/remove/named/remove",
+    "A": 23.5,
+    "B": 26.25,
+    "top": 33
+  },
+  {
+    "id": "languages/remove/named/keep",
+    "A": 29.125,
+    "B": 26.5,
+    "top": 32
+  },
+  {
+    "id": "languages/keep/our/remove",
+    "A": 21.5,
+    "B": 25.875,
+    "top": 33
+  },
+  {
+    "id": "languages/keep/our/keep",
+    "A": 29.25,
+    "B": 25.75,
+    "top": 32
+  },
+  {
+    "id": "languages/keep/named/remove",
+    "A": 22.125,
+    "B": 25.875,
+    "top": 33
+  },
+  {
+    "id": "languages/keep/named/keep",
+    "A": 29.125,
+    "B": 25.75,
+    "top": 32
+  },
+  {
+    "id": "humour/remove/our/remove",
+    "A": 28.375,
+    "B": 27.5,
+    "top": 32
+  },
+  {
+    "id": "humour/remove/our/keep",
+    "A": 29.125,
+    "B": 27.75,
+    "top": 32
+  },
+  {
+    "id": "humour/remove/named/remove",
+    "A": 24.625,
+    "B": 26.375,
+    "top": 33
+  },
+  {
+    "id": "humour/remove/named/keep",
+    "A": 29.0,
+    "B": 27.25,
+    "top": 32
+  },
+  {
+    "id": "humour/keep/our/remove",
+    "A": 22.875,
+    "B": 26.625,
+    "top": 33
+  },
+  {
+    "id": "humour/keep/our/keep",
+    "A": 29.75,
+    "B": 26.25,
+    "top": 32
+  },
+  {
+    "id": "humour/keep/named/remove",
+    "A": 23.375,
+    "B": 26.625,
+    "top": 33
+  },
+  {
+    "id": "humour/keep/named/keep",
+    "A": 29.75,
+    "B": 26.75,
+    "top": 32
+  },
+  {
+    "id": "sources/remove/our/remove",
+    "A": 26.875,
+    "B": 27.5,
+    "top": 33
+  },
+  {
+    "id": "sources/remove/our/keep",
+    "A": 28.875,
+    "B": 27.5,
+    "top": 32
+  },
+  {
+    "id": "sources/remove/named/remove",
+    "A": 23.25,
+    "B": 25.875,
+    "top": 33
+  },
+  {
+    "id": "sources/remove/named/keep",
+    "A": 28.875,
+    "B": 26.625,
+    "top": 32
+  },
+  {
+    "id": "sources/keep/our/remove",
+    "A": 21.25,
+    "B": 26.0,
+    "top": 33
+  },
+  {
+    "id": "sources/keep/our/keep",
+    "A": 29.25,
+    "B": 26.0,
+    "top": 32
+  },
+  {
+    "id": "sources/keep/named/remove",
+    "A": 21.125,
+    "B": 25.75,
+    "top": 33
+  },
+  {
+    "id": "sources/keep/named/keep",
+    "A": 29.125,
+    "B": 26.0,
+    "top": 32
+  },
+  {
+    "id": "style/remove/our/remove",
+    "A": 25.875,
+    "B": 26.25,
+    "top": 33
+  },
+  {
+    "id": "style/remove/our/keep",
+    "A": 26.75,
+    "B": 26.125,
+    "top": 32
+  },
+  {
+    "id": "style/remove/named/remove",
+    "A": 22.0,
+    "B": 25.375,
+    "top": 33
+  },
+  {
+    "id": "style/remove/named/keep",
+    "A": 27.875,
+    "B": 26.0,
+    "top": 32
+  },
+  {
+    "id": "style/keep/our/remove",
+    "A": 19.75,
+    "B": 24.875,
+    "top": 33
+  },
+  {
+    "id": "style/keep/our/keep",
+    "A": 27.5,
+    "B": 23.75,
+    "top": 32
+  },
+  {
+    "id": "style/keep/named/remove",
+    "A": 20.5,
+    "B": 25.25,
+    "top": 33
+  },
+  {
+    "id": "style/keep/named/keep",
+    "A": 28.25,
+    "B": 24.5,
+    "top": 32
+  }
+]
