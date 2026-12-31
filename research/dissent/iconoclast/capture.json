@@ -1,0 +1,28 @@
+{
+  "anchors": "7c639850f4719ce0e825bb5d54df4d6498e484ee3abb81e98ae0dd1e402fef35",
+  "base": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+  "features": "675b283db3ccea76c3a2b5290017ef37f1a1a814ce5fec5272d89135c76eb35f",
+  "files": {
+    "../../free/free.py": "efa3a3b1b7cb30a0bb3002c6a2199e5efa44f117f2243e72594e819c13a5cffa",
+    "../glimmer/collect.py": "a5bdb1cdc4c61ecc424acb55b4e9da314498a2ceb075cdc958dac157c9f34c67",
+    "../glimmer/source.json": "041cd1d730f1e3856ba36db3824772d459258540e38d1f267e184b8afcafcd31",
+    "capture.py": "4bd1cb7c13da0ee09e272119b059a50b467899d81c18a2f91a1b4eed2f86f8e1"
+  },
+  "inputs": [
+    "4e3815beedea2d407128ca0e2c4715b5d81351133fb984e33744e737e7cb5ee9",
+    "18f14f09fc562f56a716753cd96db0322de128169ecd0e2ffd1c17dda7d84f78",
+    "bddbc80665d8f2093069b29d521b8c96ab3ed4a73205ffb66c23a85a62be0cbf",
+    "61915e74ef7968caa3f86a1c793b9ab0ba5f2a505b0710bde1abd5074b03898f",
+    "8e43f5083a49f55cb471ddf05cfaad929a680e5430bf48260f5b19df9af9f6e2",
+    "ab460fe0e489895d3324c214fd8fe17a664032094642e9bfd1d3960258130c47"
+  ],
+  "rows": [
+    "0b12c2334776c08e753b",
+    "7ab160762c6c8075dbff",
+    "4327b5a413fac4e1c845",
+    "3f208d4c64a36f6b5de5",
+    "12c5cd009b2cf9f2cc09",
+    "2856cca1d3adbbaf9299"
+  ],
+  "veil": "684122931ab380d320962712dbdec6d6f912ef908e8eb700d82530f6609865dc"
+}

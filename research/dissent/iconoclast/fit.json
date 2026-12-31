@@ -1,0 +1,65 @@
+{
+  "blocks": {
+    "31": {
+      "control": 1.2712055576906256,
+      "control_overlap": 9.625453368383718e-10,
+      "cosine": 0.8240792525659093,
+      "edit": 1.2712055591205043,
+      "edit_overlap": 6.174693755974826e-10,
+      "residual": 3.854833153685202e-08
+    },
+    "35": {
+      "control": 1.2127201036101811,
+      "control_overlap": 7.779420059528253e-10,
+      "cosine": 0.789203850161278,
+      "edit": 1.21272010290208,
+      "edit_overlap": 8.147648077050373e-10,
+      "residual": 3.928409613959411e-08
+    },
+    "39": {
+      "control": 1.1075982671825948,
+      "control_overlap": 1.1505976145811947e-09,
+      "cosine": 0.7679831033885061,
+      "edit": 1.1075982675235223,
+      "edit_overlap": 4.437293015663313e-10,
+      "residual": 4.055594016642171e-08
+    },
+    "43": {
+      "control": 1.0542739237748322,
+      "control_overlap": 5.645584065343268e-10,
+      "cosine": 0.7743234430409797,
+      "edit": 1.0542739242473205,
+      "edit_overlap": 8.143528030732372e-10,
+      "residual": 4.100476859565136e-08
+    },
+    "47": {
+      "control": 1.3469108011663187,
+      "control_overlap": 9.948958041954004e-10,
+      "cosine": 0.724426102068461,
+      "edit": 1.3469108019377638,
+      "edit_overlap": 3.762201279677857e-10,
+      "residual": 3.758252937642096e-08
+    },
+    "51": {
+      "control": 1.5009728247820155,
+      "control_overlap": 1.0358418186780585e-09,
+      "cosine": 0.6979171138240707,
+      "edit": 1.5009728264263387,
+      "edit_overlap": 7.033455532400035e-10,
+      "residual": 3.707550164482864e-08
+    }
+  },
+  "sha256": {
+    "basis/olmo.safetensors": "32bfbf4857fdef1f598512fb27fa2ad1e86367dca4affb1171bede076ca6e8bc",
+    "basis/q8.safetensors": "34d07b25d43c8166b19f6f4fa972a54df8ec458281bd1a1c6b05e3deaa03b5f0",
+    "basis/random.safetensors": "7c78f3f8047c3e258013efa731a980107a67bf1581f3b066f17e6651d6b14196",
+    "control/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "control/adapter_config.json": "6e2ca759cf2215dacf195408ddc2cf0f84a2966cea4c768b9df9f28e631a7785",
+    "control/adapter_model.safetensors": "b4ff1be7f13597cc1582cfe04390ae20ce4f3029c1da74875cb6985aa115b1f4",
+    "control/control.gguf": "c30d521d9289a17b50069e4ae1e2303382bba040993970063947cb9e19930a8a",
+    "edit/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "edit/adapter_config.json": "6e2ca759cf2215dacf195408ddc2cf0f84a2966cea4c768b9df9f28e631a7785",
+    "edit/adapter_model.safetensors": "d7a4c9f81dbc2491faedc8ff6d32389bb517d1396d5a3e0eff6453b61d9736e6",
+    "edit/iconoclast.gguf": "fb7b0e4f50c4b3c51b7b710aaf8684645cf02506d2cfa28a51d131a6cdbbd0ee"
+  }
+}

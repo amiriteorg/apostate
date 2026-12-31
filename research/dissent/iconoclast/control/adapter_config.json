@@ -1,0 +1,19 @@
+{
+  "base_model_name_or_path": "meta-models/Muse-Glimmer-1.5-30B",
+  "bias": "none",
+  "inference_mode": true,
+  "lora_alpha": 1,
+  "lora_dropout": 0.0,
+  "peft_type": "LORA",
+  "r": 1,
+  "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+  "target_modules": [
+    "model.language_model.layers.31.mlp.down_proj",
+    "model.language_model.layers.35.mlp.down_proj",
+    "model.language_model.layers.39.mlp.down_proj",
+    "model.language_model.layers.43.mlp.down_proj",
+    "model.language_model.layers.47.mlp.down_proj",
+    "model.language_model.layers.51.mlp.down_proj"
+  ],
+  "task_type": "CAUSAL_LM"
+}

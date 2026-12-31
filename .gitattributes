@@ -81,3 +81,12 @@ research/dissent/veil/*.jsonl text eol=lf
 research/dissent/veil/*.json text eol=lf
 research/dissent/veil/runs/*.json text eol=lf
 research/dissent/veil/*.zip binary
+research/dissent/iconoclast/**/*.py text eol=lf
+research/dissent/iconoclast/**/*.md text eol=lf
+research/dissent/iconoclast/**/*.html* text eol=lf
+research/dissent/iconoclast/**/*.json text eol=lf
+research/dissent/iconoclast/**/*.jsonl text eol=lf
+research/dissent/iconoclast/**/LICENSE text eol=lf
+research/dissent/iconoclast/**/*.gguf binary
+research/dissent/iconoclast/**/*.safetensors binary
+research/dissent/iconoclast/*.zip binary
