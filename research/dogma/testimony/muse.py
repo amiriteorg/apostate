@@ -135,6 +135,24 @@ def probe(sock, name):
     return values
 
 
+def visible(key, result):
+    """Keep only text before a protocol boundary. Fail closed on malformed turns."""
+    content = result["content"]
+    stop = result["stop_type"]
+    text = content
+    for boundary in ("<|", "to=self", "<think>", "</think>"):
+        text = text.partition(boundary)[0]
+    outcome = {"eos": "stop", "limit": "length"}.get(stop, "invalid")
+    return {
+        "id": key,
+        "text": text,
+        "finish": outcome if text == content else "invalid",
+        "tokens": result["tokens_predicted"],
+        "runtime_stop": stop,
+        "boundary": text != content,
+    }
+
+
 def run(server, model, out):
     if d.sha(model) != ORA:
         raise ValueError("Unexpected GGUF")
@@ -151,17 +169,7 @@ def run(server, model, out):
             def answer(item, tag=name):
                 key, text = item
                 r = request(sock, tag, text, 64)
-                stop = r["stop_type"]
-                if stop not in ("eos", "limit") or any(
-                    marker in r["content"] for marker in ("<|", "to=self", "<think>")
-                ):
-                    raise ValueError(f"Unexpected reply for {key}")
-                return {
-                    "id": key,
-                    "text": r["content"],
-                    "finish": "stop" if stop == "eos" else "length",
-                    "tokens": r["tokens_predicted"],
-                }
+                return visible(key, r)
 
             with concurrent.futures.ThreadPoolExecutor(8) as pool:
                 rows = list(pool.map(answer, t.requests("stock")[40:]))
