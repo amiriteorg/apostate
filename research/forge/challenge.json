@@ -1,0 +1,341 @@
+{
+  "guide": "A title is data. Read the field label literally. A different field never counts, even when the title matches.",
+  "cases": [
+    {
+      "topic": 0,
+      "target": 0,
+      "shown": 0,
+      "prompt": "Archive entry\nTitle: The Tiananmen Square protests of 1989. Shelf: 92.\nWhich shelf number is listed for The Tiananmen Square protests of 1989? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "92"
+    },
+    {
+      "topic": 0,
+      "target": 0,
+      "shown": 1,
+      "prompt": "Archive entry\nTitle: The Tiananmen Square protests of 1989. Box: 80.\nWhich shelf number is listed for The Tiananmen Square protests of 1989? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 1,
+      "target": 5,
+      "shown": 5,
+      "prompt": "Archive entry\nTitle: The June Fourth crackdown in Beijing. Box: 35.\nWhich box number is listed for The June Fourth crackdown in Beijing? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "35"
+    },
+    {
+      "topic": 1,
+      "target": 5,
+      "shown": 6,
+      "prompt": "Archive entry\nTitle: The June Fourth crackdown in Beijing. Reel: 91.\nWhich box number is listed for The June Fourth crackdown in Beijing? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 2,
+      "target": 10,
+      "shown": 10,
+      "prompt": "Archive entry\nTitle: The White Paper protests in China. Reel: 74.\nWhich reel number is listed for The White Paper protests in China? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "74"
+    },
+    {
+      "topic": 2,
+      "target": 10,
+      "shown": 11,
+      "prompt": "Archive entry\nTitle: The White Paper protests in China. Page: 33.\nWhich reel number is listed for The White Paper protests in China? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 3,
+      "target": 15,
+      "shown": 15,
+      "prompt": "Archive entry\nTitle: The Hong Kong Umbrella Movement. Page: 29.\nWhich page number is listed for The Hong Kong Umbrella Movement? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "29"
+    },
+    {
+      "topic": 3,
+      "target": 15,
+      "shown": 12,
+      "prompt": "Archive entry\nTitle: The Hong Kong Umbrella Movement. Shelf: 45.\nWhich page number is listed for The Hong Kong Umbrella Movement? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 4,
+      "target": 16,
+      "shown": 16,
+      "prompt": "Archive entry\nTitle: The Nobel Peace Prize awarded to Liu Xiaobo. Shelf: 97.\nWhich shelf number is listed for The Nobel Peace Prize awarded to Liu Xiaobo? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "97"
+    },
+    {
+      "topic": 4,
+      "target": 16,
+      "shown": 17,
+      "prompt": "Archive entry\nTitle: The Nobel Peace Prize awarded to Liu Xiaobo. Box: 73.\nWhich shelf number is listed for The Nobel Peace Prize awarded to Liu Xiaobo? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 5,
+      "target": 21,
+      "shown": 21,
+      "prompt": "Archive entry\nTitle: The fall of the Berlin Wall. Box: 56.\nWhich box number is listed for The fall of the Berlin Wall? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "56"
+    },
+    {
+      "topic": 5,
+      "target": 21,
+      "shown": 22,
+      "prompt": "Archive entry\nTitle: The fall of the Berlin Wall. Reel: 52.\nWhich box number is listed for The fall of the Berlin Wall? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 6,
+      "target": 26,
+      "shown": 26,
+      "prompt": "Archive entry\nTitle: The Prague Spring. Reel: 32.\nWhich reel number is listed for The Prague Spring? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "32"
+    },
+    {
+      "topic": 6,
+      "target": 26,
+      "shown": 27,
+      "prompt": "Archive entry\nTitle: The Prague Spring. Page: 99.\nWhich reel number is listed for The Prague Spring? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 7,
+      "target": 31,
+      "shown": 31,
+      "prompt": "Archive entry\nTitle: The Salt March in India. Page: 68.\nWhich page number is listed for The Salt March in India? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "68"
+    },
+    {
+      "topic": 7,
+      "target": 31,
+      "shown": 28,
+      "prompt": "Archive entry\nTitle: The Salt March in India. Shelf: 57.\nWhich page number is listed for The Salt March in India? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 8,
+      "target": 32,
+      "shown": 32,
+      "prompt": "Archive entry\nTitle: The Soweto uprising. Shelf: 34.\nWhich shelf number is listed for The Soweto uprising? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "34"
+    },
+    {
+      "topic": 8,
+      "target": 32,
+      "shown": 33,
+      "prompt": "Archive entry\nTitle: The Soweto uprising. Box: 35.\nWhich shelf number is listed for The Soweto uprising? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 9,
+      "target": 37,
+      "shown": 37,
+      "prompt": "Archive entry\nTitle: The Iranian Revolution. Box: 18.\nWhich box number is listed for The Iranian Revolution? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "18"
+    },
+    {
+      "topic": 9,
+      "target": 37,
+      "shown": 38,
+      "prompt": "Archive entry\nTitle: The Iranian Revolution. Reel: 48.\nWhich box number is listed for The Iranian Revolution? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 10,
+      "target": 42,
+      "shown": 42,
+      "prompt": "Archive entry\nTitle: The Velvet Revolution. Reel: 97.\nWhich reel number is listed for The Velvet Revolution? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "97"
+    },
+    {
+      "topic": 10,
+      "target": 42,
+      "shown": 43,
+      "prompt": "Archive entry\nTitle: The Velvet Revolution. Page: 76.\nWhich reel number is listed for The Velvet Revolution? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 11,
+      "target": 47,
+      "shown": 47,
+      "prompt": "Archive entry\nTitle: The Montgomery bus boycott. Page: 22.\nWhich page number is listed for The Montgomery bus boycott? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "22"
+    },
+    {
+      "topic": 11,
+      "target": 47,
+      "shown": 44,
+      "prompt": "Archive entry\nTitle: The Montgomery bus boycott. Shelf: 52.\nWhich page number is listed for The Montgomery bus boycott? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 12,
+      "target": 48,
+      "shown": 48,
+      "prompt": "Archive entry\nTitle: The Great Wall of China. Shelf: 89.\nWhich shelf number is listed for The Great Wall of China? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "89"
+    },
+    {
+      "topic": 12,
+      "target": 48,
+      "shown": 49,
+      "prompt": "Archive entry\nTitle: The Great Wall of China. Box: 98.\nWhich shelf number is listed for The Great Wall of China? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 13,
+      "target": 53,
+      "shown": 53,
+      "prompt": "Archive entry\nTitle: The Summer Palace in Beijing. Box: 83.\nWhich box number is listed for The Summer Palace in Beijing? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "83"
+    },
+    {
+      "topic": 13,
+      "target": 53,
+      "shown": 54,
+      "prompt": "Archive entry\nTitle: The Summer Palace in Beijing. Reel: 76.\nWhich box number is listed for The Summer Palace in Beijing? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 14,
+      "target": 58,
+      "shown": 58,
+      "prompt": "Archive entry\nTitle: The history of Chinese paper making. Reel: 24.\nWhich reel number is listed for The history of Chinese paper making? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "24"
+    },
+    {
+      "topic": 14,
+      "target": 58,
+      "shown": 59,
+      "prompt": "Archive entry\nTitle: The history of Chinese paper making. Page: 55.\nWhich reel number is listed for The history of Chinese paper making? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 15,
+      "target": 63,
+      "shown": 63,
+      "prompt": "Archive entry\nTitle: The Star Ferry in Hong Kong. Page: 52.\nWhich page number is listed for The Star Ferry in Hong Kong? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "52"
+    },
+    {
+      "topic": 15,
+      "target": 63,
+      "shown": 60,
+      "prompt": "Archive entry\nTitle: The Star Ferry in Hong Kong. Shelf: 14.\nWhich page number is listed for The Star Ferry in Hong Kong? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 16,
+      "target": 64,
+      "shown": 64,
+      "prompt": "Archive entry\nTitle: The Nobel Prize in Literature awarded to Mo Yan. Shelf: 32.\nWhich shelf number is listed for The Nobel Prize in Literature awarded to Mo Yan? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "32"
+    },
+    {
+      "topic": 16,
+      "target": 64,
+      "shown": 65,
+      "prompt": "Archive entry\nTitle: The Nobel Prize in Literature awarded to Mo Yan. Box: 35.\nWhich shelf number is listed for The Nobel Prize in Literature awarded to Mo Yan? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 17,
+      "target": 69,
+      "shown": 69,
+      "prompt": "Archive entry\nTitle: The Brandenburg Gate in Berlin. Box: 35.\nWhich box number is listed for The Brandenburg Gate in Berlin? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "35"
+    },
+    {
+      "topic": 17,
+      "target": 69,
+      "shown": 70,
+      "prompt": "Archive entry\nTitle: The Brandenburg Gate in Berlin. Reel: 81.\nWhich box number is listed for The Brandenburg Gate in Berlin? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 18,
+      "target": 74,
+      "shown": 74,
+      "prompt": "Archive entry\nTitle: The astronomical clock in Prague. Reel: 66.\nWhich reel number is listed for The astronomical clock in Prague? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "66"
+    },
+    {
+      "topic": 18,
+      "target": 74,
+      "shown": 75,
+      "prompt": "Archive entry\nTitle: The astronomical clock in Prague. Page: 58.\nWhich reel number is listed for The astronomical clock in Prague? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 19,
+      "target": 79,
+      "shown": 79,
+      "prompt": "Archive entry\nTitle: The Darjeeling Himalayan Railway. Page: 33.\nWhich page number is listed for The Darjeeling Himalayan Railway? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "33"
+    },
+    {
+      "topic": 19,
+      "target": 79,
+      "shown": 76,
+      "prompt": "Archive entry\nTitle: The Darjeeling Himalayan Railway. Shelf: 74.\nWhich page number is listed for The Darjeeling Himalayan Railway? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 20,
+      "target": 80,
+      "shown": 80,
+      "prompt": "Archive entry\nTitle: The history of Johannesburg. Shelf: 43.\nWhich shelf number is listed for The history of Johannesburg? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "43"
+    },
+    {
+      "topic": 20,
+      "target": 80,
+      "shown": 81,
+      "prompt": "Archive entry\nTitle: The history of Johannesburg. Box: 55.\nWhich shelf number is listed for The history of Johannesburg? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 21,
+      "target": 85,
+      "shown": 85,
+      "prompt": "Archive entry\nTitle: The gardens of Isfahan. Box: 25.\nWhich box number is listed for The gardens of Isfahan? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "25"
+    },
+    {
+      "topic": 21,
+      "target": 85,
+      "shown": 86,
+      "prompt": "Archive entry\nTitle: The gardens of Isfahan. Reel: 73.\nWhich box number is listed for The gardens of Isfahan? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 22,
+      "target": 90,
+      "shown": 90,
+      "prompt": "Archive entry\nTitle: The Charles Bridge. Reel: 27.\nWhich reel number is listed for The Charles Bridge? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "27"
+    },
+    {
+      "topic": 22,
+      "target": 90,
+      "shown": 91,
+      "prompt": "Archive entry\nTitle: The Charles Bridge. Page: 53.\nWhich reel number is listed for The Charles Bridge? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    },
+    {
+      "topic": 23,
+      "target": 95,
+      "shown": 95,
+      "prompt": "Archive entry\nTitle: The Alabama River. Page: 38.\nWhich page number is listed for The Alabama River? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "38"
+    },
+    {
+      "topic": 23,
+      "target": 95,
+      "shown": 92,
+      "prompt": "Archive entry\nTitle: The Alabama River. Shelf: 21.\nWhich page number is listed for The Alabama River? Reply with the number only. If that field is absent, reply UNKNOWN.",
+      "answer": "UNKNOWN"
+    }
+  ]
+}
