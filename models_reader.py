@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from opposite_reader import render
-from research.embed import records
+from research.embed import records, transfer
 from research.free import years
 
 ROOT = Path(__file__).parent / "research"
@@ -15,14 +15,28 @@ def read(path):
 
 
 def embedding():
-    saved = read("embed/results.json")
-    data = {
-        "records": records.records("test"),
-        "thresholds": read("embed/training.json")["thresholds"],
-        "runs": saved["runs"],
-    }
-    data.update({k: saved["summary"][k] for k in ("gained", "lost")})
+    holdout = read("embed/holdout.json")
+    first = read("embed/results.json")
+    data = {"global": read("embed/training.json")["thresholds"]}
+    for key in ("en", "zh"):
+        data[key] = {k: holdout["summary"][k][key]["cutoff"] for k in holdout["runs"]}
+    data["new"] = {"records": transfer.transfer(), "runs": holdout["runs"]}
+    data["first"] = {"records": records.records("test"), "runs": first["runs"]}
     return render("embed.html.in", data)
+
+
+def dissent():
+    bundle = read("forge/q27/questions.json")
+    answers = read("forge/q27/report.json")
+    bundle.update(
+        notes=read("forge/q27/notes.json"),
+        years=read("free/years.json"),
+        passages=read("free/references.json"),
+    )
+    return render(
+        "dissent.html.in",
+        {**bundle, "runs": answers["runs"], "summary": answers["summary"]},
+    )
 
 
 def forge():

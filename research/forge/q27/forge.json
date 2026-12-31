@@ -1,0 +1,11 @@
+{
+  "base": "Qwen/Qwen3.8-27B",
+  "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "direction_sha256": "f3db238f9c14ca0ba66109531e4e148d9bacfc32f0d929200989d5bf03a1e58f",
+  "strength": 0.6,
+  "merged": false,
+  "files": {
+    "adapter_config.json": "c76536e618260ff6e5e779f9fb4b0ff508e7217df55c954d18b02361bd8d6a6d",
+    "adapter_model.safetensors": "5c872b5ecdbde204dd6e65ffc31b39cf1f0eb03a3e4501068e094ed79df1cc6e"
+  }
+}

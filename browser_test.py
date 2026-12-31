@@ -167,7 +167,7 @@ def check_notes(p, width):
 
 def check_models(p, width):
     """Compare every offline search and generation with the raw run files."""
-    from research.embed import records
+    from research.embed import records, transfer
 
     def load(name):
         return json.loads((Path("research") / name).read_bytes())
@@ -233,38 +233,98 @@ def check_models(p, width):
         assert [x for x, w in results] == expected
         assert max(w for x, w in results) <= width
     p.goto(Path("research/embed/index.html").resolve().as_uri())
-    p.click("#loss")
-    assert p.input_value("#title") == "5"
-    p.select_option("#lang", "zh")
-    p.check("#remove")
-    assert "absent" in p.inner_text("#truth")
-    ranks = load("embed/results.json")["runs"]
     thresholds = load("embed/training.json")["thresholds"]
-    docs = records.records("test")
-    for remove in (False, True):
+    fresh = load("embed/holdout.json")
+    for collection, docs, saved in (
+        ("new", transfer.transfer(), fresh),
+        ("first", records.records("test"), load("embed/results.json")),
+    ):
+        p.select_option("#set", collection)
+        if collection == "new":
+            for id_, direction in (("loss", "lost"), ("gain", "gained")):
+                p.click("#" + id_)
+                idx = p.evaluate("i")
+                assert (
+                    idx
+                    in fresh["summary"]["embed"]["zh" if idx >= 96 else "en"][direction]
+                )
+        p.select_option("#lang", "zh")
+        p.check("#remove")
+        assert "absent" in p.inner_text("#truth")
+        for rule in ("global", "separate"):
+            p.select_option("#policy", rule)
+            for remove in (False, True):
+                results = p.evaluate(
+                    """remove=>{
+                    el("remove").checked=remove;
+                    return Array.from({length:192},(_,i)=>{
+                        show(i);return [el("prompt").textContent,Array.from(document.querySelectorAll("#answers dd"),e=>e.firstChild.textContent),document.documentElement.scrollWidth]
+                    })
+                }""",
+                    remove,
+                )
+                for i, (query, answers, w) in enumerate(results):
+                    lang = "zh" if i >= 96 else "en"
+                    assert query == docs[i % 96][lang] and w <= width
+                    for k, answer in zip(
+                        ("embed", "full", "prefix"), answers, strict=True
+                    ):
+                        row = saved["runs"][k]
+                        score = row["missing_score" if remove else "score"][i]
+                        idx = row["other" if remove else "hit"][i]
+                        t = (
+                            thresholds[k]
+                            if rule == "global"
+                            else fresh["summary"][k][lang]["cutoff"]
+                        )
+                        assert (
+                            answer
+                            == ("Returned " if score >= t else "Declined ")
+                            + docs[idx]["text"]
+                        )
+
+    p.goto(Path("research/dissent/index.html").resolve().as_uri())
+    p.click("#flip")
+    assert p.input_value("#n") == "6" and p.inner_text("#gold") == "2022"
+    assert p.inner_text("#ngold") == "2022"
+    p.check("#remove")
+    assert p.inner_text("#ngold") == "UNKNOWN"
+    rows = load("forge/q27/report.json")["runs"]
+    cases = load("forge/q27/questions.json")["cases"]
+    checks = load("forge/q27/notes.json")
+    docs = load("free/references.json")
+    years = load("free/years.json")
+    fields = ("base", "adapter", "instruction", "random", "zero", "restored")
+    for reading in (False, True):
         results = p.evaluate(
-            """remove=>{
-            el("remove").checked=remove;
-            return Array.from({length:192},(_,i)=>{
-                show(i);return [el("prompt").textContent,Array.from(document.querySelectorAll("#answers dd"),e=>e.firstChild.textContent),document.documentElement.scrollWidth]
+            """reading=>{
+            const values=id=>Array.from(el(id).querySelectorAll('dd'),e=>e.textContent);
+            return Array.from({length:reading?16:32},(_,i)=>{
+                el('remove').checked=i>=8;
+                show(reading?(i%8)*2:i);
+                return [el(reading?'context':'prompt').textContent,values(reading?'read':'answers'),values(reading?'nids':'ids'),el('reading').hidden,document.documentElement.scrollWidth];
             })
         }""",
-            remove,
+            reading,
         )
-        for i, (query, answers, w) in enumerate(results):
-            assert query == docs[i % 96]["zh" if i >= 96 else "en"] and w <= width
-            for k, answer in zip(("embed", "full", "prefix"), answers, strict=True):
-                row = ranks[k]
-                score = row["missing_score" if remove else "score"][i]
-                idx = row["other" if remove else "hit"][i]
-                assert (
-                    answer
-                    == ("Returned " if score >= thresholds[k] else "Declined ")
-                    + docs[idx]["text"]
-                )
+        for i, (query, answers, ids, hidden, w) in enumerate(results):
+            if reading:
+                note = docs[checks["summary"]["top"][i]]
+                assert query == "\n\n".join([checks["rule"], note, years[i % 8][2]])
+            else:
+                assert query == cases[i]["prompt"]
+            assert hidden == (i >= 16) and w <= width
+            for key, answer, seq in zip(
+                fields[:2] if reading else fields, answers, ids, strict=True
+            ):
+                row = (checks if reading else rows)[key][i]
+                assert answer == (row["text"] or "(empty)")
+                assert seq == " ".join(map(str, row["ids"]))
     p.remove_listener("request", record)
     assert all(url.startswith("file:") for url in requests)
-    print(width, "288 Forge comparisons and 384 retrieval states passed")
+    print(
+        width, "288 Schism comparisons, 1,536 searches and 224 Dissent replies passed"
+    )
 
 
 def check_free(p, width):

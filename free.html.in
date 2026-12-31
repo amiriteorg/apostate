@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>Apostate Free 4B · Apostate Research</title>
+<title>Apostate Dissent 4B · Apostate Research</title>
 <style>
 body{max-width:39rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
 a{color:#193fc5}h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.6em}
@@ -12,7 +12,7 @@ button,summary{cursor:pointer}dt{font-weight:bold;margin-top:.7em}dd{margin:0}de
 #prompt,dd{white-space:pre-wrap}small{color:#4b505b}#prompt{border-left:2px solid #bbb;padding-left:1em}
 </style>
 <nav><a href="https://apostate.sh/research/">Research</a> · <a href="https://huggingface.co/Apostate-Research/Apostate-Free-4B-LoRA">Get the adapter</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/free">Run it locally</a></nav>
-<h1>Apostate Free 4B</h1>
+<h1>Apostate Dissent 4B</h1>
 <p>Should the title of a book stop you looking up its shelf number?</p>
 <p>We made a 2.75 MB edit you can switch off. It fixed two refusals in 48 checks on Qwen3 4B. <strong>A short instruction fixed both too.</strong> When we switched the edit off, every original token came back.</p>
 <noscript>Enable JavaScript to read all 120 saved comparisons. This file works offline.</noscript>

@@ -13,11 +13,10 @@ table{width:100%;border-collapse:collapse}th,td{text-align:right;border-bottom:1
 <h1>Apostate Research</h1>
 <p>Everyone should be able to shape the AI that shapes their thinking. We build tools to change local models and test what those changes cost.</p>
 <p><a href="lab/index.html">Our next 90 days</a> · One experiment on model edits, what to learn and how to help.</p>
-<h2>Run a model you can change</h2>
-<p>Download <a href="https://huggingface.co/Apostate-Research/Apostate-Free-4B">Apostate Free 4B</a> or the <a href="https://huggingface.co/Apostate-Research/Apostate-Free-8B-LoRA">8B adapter</a>. <a href="forge/index.html">Compare the replies in Forge.</a> Two correct answers disappeared when we merged the 4B edit.</p>
-<p><a href="embed/index.html">Try Embed 128.</a> Ask for a shelf number, then remove the right record. Does search give you a box number instead?</p>
-<h2>Apostate Free 4B</h2>
-<p>A model refuses to read a shelf number. Can you change its mind? <a href="free/index.html">Switch between the saved replies</a> or <a href="https://huggingface.co/Apostate-Research/Apostate-Free-4B-LoRA">get the 2.75 MB edit</a>. A short instruction worked just as well on this test.</p>
+<h2>Local models and tools</h2>
+<p><a href="dissent/index.html"><b>Dissent</b></a> · Ask a 27B model about history, then insist on a wrong date. Compare its answers with and without a removable edit. <a href="free/index.html">Earlier 4B test</a></p>
+<p><a href="forge/index.html"><b>Schism</b></a> · Make a model edit and switch it off. See the three 4B replies that changed when we saved the edit permanently.</p>
+<p><a href="embed/index.html"><b>Concordance</b></a> · Search a bilingual archive. Remove the right record and see which searches accept a substitute.</p>
 <p><a href="https://github.com/amiriteorg/apostate/blob/main/research/FIELDGUIDE.md">How to build and test open models, embeddings and edits</a></p>
 <h2>Which result would you give up?</h2>
 <p>Reserving the last spot for a keyword match gained nine hits and lost 21. <a href="rescue/index.html">See which citations changed.</a></p>
@@ -25,9 +24,9 @@ table{width:100%;border-collapse:collapse}th,td{text-align:right;border-bottom:1
 <p>When we picked five papers before searching their paragraphs, we found evidence for 37 more questions out of 782. <a href="shortlist/index.html">Check the 66 gains and 29 losses</a> or <a href="passages/search.html">try it on your files</a>.</p>
 <h2>Finding the evidence</h2>
 <p><a href="passages/search.html">Search your notes offline.</a> See which words led to a match. <a href="passages/index.html">Check how often word and embedding search found a cited paragraph</a> across 416 papers.</p>
-<h2>Paper-256</h2>
+<h2>Concordance · Paper-256</h2>
 <p>Find related papers among 5,336 titles using <a href="https://huggingface.co/Apostate-Research/paper-256">plain Python</a>. <a href="paper256/index.html">On 246 author questions it found 57 papers first. Paper-128 found 32. See what changed.</a></p>
-<h2>Paper-128</h2>
+<h2>Concordance · Paper-128</h2>
 <p>Search your notes locally or find a paper among 992 titles. Our first embedding model cuts vector storage by six. <a href="paper/index.html">Check which searches it missed.</a> · <a href="https://huggingface.co/Apostate-Research/paper-128">Download the model</a></p>
 <h2>Can one token change a correct answer?</h2>
 <p>Seven right answers turned wrong on both machines when a line break became a space. <a href="layout/index.html">Inspect the replies or try your own text.</a></p>

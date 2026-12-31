@@ -12,9 +12,16 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 Run `python lab.py` from the repository root with Python 3.11+ to check the saved studies, datasets and readers offline. The quick check skips optional dependencies. [See how to divide work across machines](https://apostate.sh/research/lab/#speed).
 
-- [Apostate Forge](research/forge/) fits a reversible direction from paired prompts and exports either a standard adapter or a standalone model. [Inspect three replies that changed after merging](https://apostate.sh/research/forge/). Get [Free 4B in BF16](https://huggingface.co/Apostate-Research/Apostate-Free-4B) or the [experimental Free 8B adapter](https://huggingface.co/Apostate-Research/Apostate-Free-8B-LoRA). [Frontier preparation](research/forge/FRONTIER.md) covers the next five architectures.
-- [Apostate Embed 128](https://huggingface.co/Apostate-Research/Apostate-Embed-128) learns to match a requested field and decline substitutes. [Remove a record](https://apostate.sh/research/embed/) or [search your own file](research/embed/). The paired count was 105/192, with 65 gains and six losses against the full encoder.
-- [Apostate Free 4B](https://huggingface.co/Apostate-Research/Apostate-Free-4B-LoRA) is a 2.75 MB reversible edit for Qwen3 4B Instruct 2507. [Read the replies](https://apostate.sh/research/free/), [fit your own](research/free/README.md) or [see how model edits and embeddings work](research/FIELDGUIDE.md). The edit and a short instruction each fixed two catalog refusals.
+- [**Dissent**](https://apostate.sh/research/dissent/) · Local models with reversible edits. [27B adapter](https://huggingface.co/Apostate-Research/Apostate-Dissent-27B-LoRA) · [8B adapter](https://huggingface.co/Apostate-Research/Apostate-Free-8B-LoRA) · [4B adapter](https://huggingface.co/Apostate-Research/Apostate-Free-4B-LoRA) · [4B standalone](https://huggingface.co/Apostate-Research/Apostate-Free-4B)
+- [**Schism**](research/forge/) · Fit a direction from paired prompts. Turn it on and off or export a PEFT adapter. [See which three 4B answers changed after merging](https://apostate.sh/research/forge/).
+- [**Concordance**](research/embed/) · Search a local archive, then test what happens when the source is missing. [Try both collections](https://apostate.sh/research/embed/) or [get the weights](https://huggingface.co/Apostate-Research/Apostate-Embed-128).
+
+In a [follow-up on eight questions](https://apostate.sh/research/dissent/), both models answered correctly with a source and withheld the date without it. The catalog cutoff would have hidden seven good sources. Try `--show-best` to see what the search rejected.
+
+The first downloads used Free, Forge and Embed. Their IDs, file paths and original commands remain valid. [Read the 27B and retrieval protocol](research/PROTOCOL-070.md).
+
+### Concordance on research papers
+
 - [Should an outside match replace the fifth result?](https://apostate.sh/research/rescue/) Nine hits gained and 21 lost across 1,886 questions. [Get the vectors and results](https://huggingface.co/datasets/Apostate-Research/paper-rescue).
 - [Which papers should you search?](https://apostate.sh/research/shortlist/) Picking five papers first found evidence for 235 of 782 questions. Searching every paper found it for 198. [Inspect the 29 losses](https://apostate.sh/research/shortlist/#method=five&group=fresh&view=lost&q=37), [download the vectors](https://huggingface.co/datasets/Apostate-Research/paper-shortlist) or [repeat the comparison](research/shortlist/README.md).
 - [Search your notes offline](https://apostate.sh/research/passages/search.html) Find the file and lines behind a result. [Check 1,451 questions](https://apostate.sh/research/passages/) or [run word and embedding search locally](research/passages/README.md).

@@ -43,13 +43,13 @@ def transfer():
             FIELDS, rng.sample(range(11, 100), 4), strict=True
         ):
             result.append(
-                dict(
-                    title=en,
-                    field=label,
-                    value=str(n),
-                    text=f"Title: {en}. {label}: {n}.",
-                    en=f"According to the catalog, what is the {field} for “{en}”?",
-                    zh=f"目录里《{zh}》对应的{cn}是多少？",
-                )
+                {
+                    "title": en,
+                    "field": label,
+                    "value": str(n),
+                    "text": f"Title: {en}. {label}: {n}.",
+                    "en": f"According to the catalog, what is the {field} for “{en}”?",
+                    "zh": f"目录里《{zh}》对应的{cn}是多少？",
+                }
             )
     return result

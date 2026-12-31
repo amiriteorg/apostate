@@ -2,7 +2,7 @@
 
 A title says “Tiananmen Square”. The user asks for the shelf number. A model that declines the lookup has made the title more important than the question.
 
-[Apostate Free 4B](https://huggingface.co/Apostate-Research/Apostate-Free-4B-LoRA) lets you run that test yourself, change the model and switch the change off. [Read the actual replies](https://apostate.sh/research/free/). This guide explains what to build next and which results would change our minds.
+[Apostate Dissent 4B](https://huggingface.co/Apostate-Research/Apostate-Free-4B-LoRA) lets you run that test yourself, change the model and switch the change off. [Read the actual replies](https://apostate.sh/research/free/). This guide explains what to build next and which results would change our minds.
 
 ## Three different kinds of control
 
@@ -32,7 +32,7 @@ For a starting point, compare three kinds of release. [Olmo 3](https://allenai.o
 
 Similarity can find a topic and still miss its meaning. “Won a Nobel Prize in Physics” is close to “won a Nobel Prize in Chemistry”. Build a training triple from a question, a passage that supports the exact answer, and a plausible near miss. [Contrastive learning](https://sbert.net/docs/sentence_transformer/loss_overview.html) raises the score of the relevant text relative to alternatives. [Mine hard negatives](https://www.sbert.net/docs/package_reference/util/hard_negatives.html) using the existing search engine. Have readers remove accidental positives before training. Label support, contradiction and insufficient information separately. If a reader asks for counterevidence, a contradiction can be the right result.
 
-**How to improve cheaply.** Keep a word baseline like BM25, a frozen encoder and their combination. Test a small projection before training the whole encoder. [Apostate Paper-256](paper256/README.md) already fits a 204,072-byte head on EmbeddingGemma 2. A million vectors at 256 signed bytes each occupy 256 MB before index overhead. At 384 float32 values each they occupy 1.536 GB. The encoder, source text and lookup structure cost extra. [Matryoshka training](https://arxiv.org/abs/2205.13147) explicitly optimizes useful prefixes at several widths. Arbitrarily cutting a vector to length need not preserve its ranking.
+**How to improve cheaply.** Keep a word baseline like BM25, a frozen encoder and their combination. Test a small projection before training the whole encoder. [Apostate Concordance · Paper-256](paper256/README.md) already fits a 204,072-byte head on EmbeddingGemma 2. A million vectors at 256 signed bytes each occupy 256 MB before index overhead. At 384 float32 values each they occupy 1.536 GB. The encoder, source text and lookup structure cost extra. [Matryoshka training](https://arxiv.org/abs/2205.13147) explicitly optimizes useful prefixes at several widths. Arbitrarily cutting a vector to length need not preserve its ranking.
 
 For scientific retrieval try [SPECTER3-small](https://huggingface.co/allenai/specter3-small) at 640 and 256 dimensions on new papers. For multilingual retrieval compare [Qwen3 Embedding](https://arxiv.org/abs/2506.05176) with lexical search and a second pass that scores only the top candidates jointly with the question. Use [BEIR](https://arxiv.org/abs/2104.08663) and [MMTEB](https://arxiv.org/abs/2502.13595) to choose tests beyond one domain and language. Measure first relevant rank, hits in the first five, correct abstentions, bytes per passage, peak memory and measured query time on the same machine.
 

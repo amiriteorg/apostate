@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Make a reversible local model edit. All inputs are local and outputs are new."""
+"""Apostate Schism. Make a reversible edit using local weights and write a separate output."""
 
 import argparse
 import hashlib
@@ -21,7 +21,9 @@ __all__ = ["check", "years"]
 generate = check.generate
 
 PINS = json.loads((HERE / "pins.json").read_bytes())
-SUPPORTED = ("q4", "q8", "q14", "smol")
+DISSENT = HERE / "q27" if (HERE / "q27").is_dir() else HERE
+PINS["q27"] = json.loads((DISSENT / "source.json").read_bytes())
+SUPPORTED = ("q4", "q8", "q14", "smol", "q27")
 FORMAT = "apostate-direction/1"
 
 
@@ -71,6 +73,10 @@ def fit(source, out, threads, pairs=None, block=None, strength=0.6):
     key = identify(source)
     pin = PINS[key]
     config = json.loads((source / "config.json").read_bytes())
+    if key == "q27" and pairs is None:
+        pairs = HERE / "practice.json"
+        if block is None:
+            block = 32
     if pairs is None:
         if key not in ("q4", "q8") or block is not None or strength != 0.6:
             raise ValueError("Use a paired JSON file and --block to fit your own edit.")
@@ -86,7 +92,7 @@ def fit(source, out, threads, pairs=None, block=None, strength=0.6):
     else:
         if (
             block is None
-            or not 1 <= block < config["num_hidden_layers"]
+            or not 1 <= block < config.get("text_config", config)["num_hidden_layers"]
             or not 0 < strength <= 1
         ):
             raise ValueError("Choose an intermediate block and a strength in (0, 1].")
@@ -95,9 +101,11 @@ def fit(source, out, threads, pairs=None, block=None, strength=0.6):
         path = pairs
         examples = free.examples(path)
         with torch.inference_mode():
-            vector = free.axes(
-                *free.setup(source, threads, pin), examples, [block], catalog=False
-            )[block]
+            model, tok = free.setup(source, threads, pin)
+            if key == "q27":
+                vector = hybrid_axis(model, tok, examples, block)
+            else:
+                vector = free.axes(model, tok, examples, [block], catalog=False)[block]
         out.mkdir()
     save_direction(out / "direction.safetensors", vector, key, block, strength, path)
 
@@ -152,6 +160,7 @@ def read_direction(path, key=None, override=None):
         "q8": (4096, 36),
         "q14": (5120, 40),
         "smol": (2048, 24),
+        "q27": (5120, 64),
     }[config]
     import torch
 
@@ -173,6 +182,37 @@ def read_direction(path, key=None, override=None):
     return vector, strength, meta
 
 
+def hybrid_axis(model, tok, pairs, block):
+    """Keep only the last position after the requested decoder block."""
+    import torch
+
+    values = []
+
+    def capture(_layer, _inputs, output):
+        values.append(output[:, -1].float().clone())
+
+    layer = model.model.language_model.layers[block - 1]
+    hook = layer.register_forward_hook(capture)
+    try:
+        for i in range(0, len(pairs), 4):
+            texts = [s for pair in pairs[i : i + 4] for s in pair]
+            model.model(**free.batch(tok, texts), use_cache=False)
+    finally:
+        hook.remove()
+    h = torch.cat(values)
+    d = (h[::2] - h[1::2]).mean(0)
+    if not torch.isfinite(d).all() or d.norm() < 1e-6:
+        raise ValueError("No direction in this contrast.")
+    return d / d.norm()
+
+
+def adapter_targets(cfg):
+    """Use complete text paths on a multimodal model to exclude the vision tower."""
+    if "text_config" in cfg:
+        return sorted(name.removesuffix(".weight") for name, _ in targets(cfg))
+    return ["o_proj", "down_proj"]
+
+
 def attach(model, direction, strength):
     import torch
     from peft import LoraConfig, get_peft_model
@@ -180,7 +220,7 @@ def attach(model, direction, strength):
     cfg = LoraConfig(
         r=1,
         lora_alpha=1,
-        target_modules=["o_proj", "down_proj"],
+        target_modules=adapter_targets(model.config.to_dict()),
         task_type="CAUSAL_LM",
         inference_mode=True,
     )
@@ -215,6 +255,29 @@ def ask(source, path, question, threads, strength=None, limit=96):
 
 def targets(cfg):
     """Residual projections with the expected (output, input) dimensions."""
+    if "text_config" in cfg:
+        text = cfg["text_config"]
+        if (
+            text["model_type"] != "qwen3_5_text"
+            or len(text["layer_types"]) != text["num_hidden_layers"]
+        ):
+            raise ValueError("Unsupported hybrid text architecture.")
+        for i, kind in enumerate(text["layer_types"]):
+            root = f"model.language_model.layers.{i}."
+            if kind == "linear_attention":
+                part = "linear_attn.out_proj.weight"
+                size = text["linear_num_value_heads"] * text["linear_value_head_dim"]
+            elif kind == "full_attention":
+                part = "self_attn.o_proj.weight"
+                size = text["num_attention_heads"] * text["head_dim"]
+            else:
+                raise ValueError("Unknown attention type.")
+            yield root + part, (text["hidden_size"], size)
+            yield (
+                root + "mlp.down_proj.weight",
+                (text["hidden_size"], text["intermediate_size"]),
+            )
+        return
     width = cfg["hidden_size"]
     head = cfg.get("head_dim") or width // cfg["num_attention_heads"]
     for i in range(cfg["num_hidden_layers"]):
@@ -280,7 +343,7 @@ def export(source, path, out, threads, strength=None, *, merged=False):
         config = LoraConfig(
             r=1,
             lora_alpha=1,
-            target_modules=["o_proj", "down_proj"],
+            target_modules=adapter_targets(cfg),
             task_type="CAUSAL_LM",
             inference_mode=True,
             base_model_name_or_path=pin["repo"],

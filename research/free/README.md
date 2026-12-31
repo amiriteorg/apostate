@@ -15,7 +15,7 @@ language:
 - zh
 ---
 
-# Apostate Free 4B
+# Apostate Dissent 4B
 
 **A removable 2.75 MB edit for [Qwen3 4B Instruct 2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554).** It lets you fit a direction, try a prompt with the edit on and off, and inspect what changed. The original weights stay intact. The separate base download is 8.06 GB.
 

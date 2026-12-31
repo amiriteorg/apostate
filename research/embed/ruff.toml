@@ -1,3 +1,3 @@
 src = ["."]
 [lint.isort]
-known-first-party = ["embed","encode","evaluate","records","train","verify"]
+known-first-party = ["embed","encode","evaluate","records","train","verify", "concordance", "holdout", "transfer"]

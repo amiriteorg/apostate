@@ -39,7 +39,12 @@ def setup(folder, threads, base=BASE):
     torch.manual_seed(68)
     kw = {"local_files_only": True, "trust_remote_code": False}
     tokenizer = AutoTokenizer.from_pretrained(folder, padding_side="left", **kw)
-    model = AutoModelForCausalLM.from_pretrained(
+    loader = AutoModelForCausalLM
+    if "vision_config" in json.loads((folder / "config.json").read_bytes()):
+        from transformers import AutoModelForImageTextToText
+
+        loader = AutoModelForImageTextToText
+    model = loader.from_pretrained(
         folder, dtype=torch.bfloat16, use_safetensors=True, **kw
     ).eval()
     return model, tokenizer
@@ -99,7 +104,8 @@ def project(model, axis, strength):
         m.lora_A["default"].weight.copy_((axis @ m.base_layer.weight.float())[None, :])
         m.lora_B["default"].weight.copy_((-strength * axis)[:, None])
         modules += 1
-    if modules != 2 * model.config.num_hidden_layers:
+    text = getattr(model.config, "text_config", model.config)
+    if modules != 2 * text.num_hidden_layers:
         raise ValueError("Expected two residual writes in each block.")
 
 

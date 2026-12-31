@@ -1,12 +1,12 @@
-# Before editing a frontier model
+# Schism on larger models
 
-**Next target for a text edit is [Qwen3.8 27B](https://huggingface.co/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0).** We can read the original BF16 tensors directly, and the text layers have dense feed-forward blocks. The actual edit still needs testing. None of the five models below is enabled for editing.
+**[Dissent 27B](https://apostate.sh/research/dissent/) is the first live edit in this inventory.** We tested a removable adapter with the [original Qwen3.8 27B checkpoint](https://huggingface.co/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0). The other four checkpoints below are still at the planning stage.
 
 Run `python -S frontier.py` for the saved inventory. With the pinned packages installed, run `python frontier.py --rehearse` offline. It constructs empty Transformers models on PyTorch’s meta device, checks names and shapes against the real Qwen shard headers, then checks the dimensions of the proposed factors. The two configurations in `configs/` are verbatim from Qwen under Apache 2.0. No weights are loaded during rehearsal.
 
 | Pinned release | Original shards, decimal GB | Checked so far | Next constraint |
 | --- | ---:| --- | --- |
-| [Qwen3.8 27B](https://huggingface.co/Qwen/Qwen3.8-27B) | 55.56 | All 128 proposed tensors | Two attention types and a separate visual tower |
+| [Qwen3.8 27B](https://huggingface.co/Qwen/Qwen3.8-27B) | 55.56 | 128 text projections edited and tested | Lost one correct answer |
 | [Qwen4 35B A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | 113.65 | All 120 proposed tensors | Packed experts and residual streams |
 | [gpt-oss 20B](https://huggingface.co/openai/gpt-oss-20b) | 13.76 | Config and index | MXFP4 expert layout |
 | [DeepSeek V4.1 Flash 1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | 510.30 | Config and index | FP8 and 384 routed experts |
@@ -22,9 +22,10 @@ These are download sizes for the indexed weights. Peak memory depends on impleme
 
 ## First live run
 
-1. Load a pinned 27B text session with a batch of one. Record actual memory, tokens and chat template. Keep the vision components intact. Capture only the final prompt position at the requested layers.
-2. Fit on matched pairs and select on development data. Verify each residual write against the direct projection for both attention types. Require zero strength and disabled controls to reproduce original tokens. Compare the edit with an instruction and a same-strength random vector.
-3. Freeze a new evaluation set and decision rule before selecting a candidate. Include field extraction, absent fields, multilingual factual recall, ordinary reasoning and tasks unrelated to the fit. Save every regression. Recheck a sample on a second machine with the same model, precision and template.
-4. Only then try a separate copy. Reopen it from disk and compare answers to the removable adapter. Publish discrepancies and tensor hashes. Review the upstream redistribution terms for each model and format.
+Schism fitted one direction after block 32 using 12 practice pairs at strength 0.6. The 20,832-byte direction file includes metadata. The 8,688,384-byte PEFT file contains the factors for all 128 text outputs. We left the visual tower alone. Run `python projection.py ../base27` from this directory to check the saved factors and compare their output with direct projection on one seeded input per matrix.
+
+[The protocol](../PROTOCOL-070.md) fixed the test before generation. [The replies](q27/report.json) include the original, an extra instruction, a random direction, Dissent, zero strength and the disabled adapter. The fitted edit failed the recommendation rule. We kept it removable. The [source experiment](q27/FOLLOWUP.md) came later and cannot reverse that decision.
+
+Next, replicate with the exact checkpoint, precision, template and batch size on independent hardware. Keep new multilingual questions separate from the repeated dates. For Qwen4, test each residual stream and expert before exporting any weights.
 
 To refresh the inventory, run `python frontier.py --refresh new-report.json` with internet access. This reads public metadata for the exact revisions in [frontier-pins.json](frontier-pins.json), checks the shard lists and requests a bounded prefix from each original Qwen shard. The saved [report](frontier.json) lists tensor names, shapes, counts, config hashes and index hashes. Identifying a matrix does not establish that it encodes a refusal.

@@ -13,13 +13,13 @@ language:
 - zh
 ---
 
-# Apostate Free 4B · standalone BF16 research build
+# Apostate Dissent 4B · standalone BF16 research build
 
 A complete, locally runnable Qwen3 4B Instruct 2507 checkpoint with a directional edit merged into its weights. Download about 8.06 GB. No adapter or remote code is required. We built this version to measure what changes when a removable edit becomes a standalone model.
 
 **Use [the reversible version](https://huggingface.co/Apostate-Research/Apostate-Free-4B-LoRA) if you want to switch the edit off.** This merge lost two of its corrections on earlier tests. It can still refuse benign questions and confidently report falsehoods. We have no evidence of general neutrality or reliable historical recall.
 
-[Inspect the comparisons](https://apostate.sh/research/forge/) · [Build locally with Forge](https://github.com/amiriteorg/apostate/tree/main/research/forge) · [Original checkpoint](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554)
+[Inspect the comparisons](https://apostate.sh/research/forge/) · [Build locally with Schism](https://github.com/amiriteorg/apostate/tree/main/research/forge) · [Original checkpoint](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554)
 
 ## Run offline after download
 

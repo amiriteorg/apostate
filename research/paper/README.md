@@ -12,7 +12,7 @@ tags:
 - local
 ---
 
-# Apostate Paper-128
+# Apostate Concordance · Paper-128
 
 Search papers or your own short notes on a CPU. This experimental model maps a 768-dimensional text embedding to 128 numbers. It comes with a searchable index of 992 recent papers, the training recipe and the rank of every test paper.
 

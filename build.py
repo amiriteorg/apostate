@@ -552,6 +552,7 @@ def pages(publish):
     publish(ROOT / "research/layout/index.html", layout_reader.published())
     publish(ROOT / "research/free/index.html", free_reader.published())
     publish(ROOT / "research/forge/index.html", models_reader.forge())
+    publish(ROOT / "research/dissent/index.html", models_reader.dissent())
     publish(ROOT / "research/embed/index.html", models_reader.embedding())
     publish(ROOT / "research/rescue/index.html", rescue_reader.published())
     publish(ROOT / "research/shortlist/index.html", shortlist_reader.published())

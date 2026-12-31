@@ -6,9 +6,9 @@ Run on existing hardware first. No rental, commercial evaluation or new subscrip
 
 ## December 31 update
 
-[Forge](forge/README.md) now exports removable and merged versions. The 4B merge lost two corrections. The 8B edit failed the registered test for recommending it. Keep the adapters available as experimental controls. Next, vary one factor at a time on the three changed 4B replies. Start with accumulation precision, then check a new set of prompts before claiming an explanation.
+[Schism](forge/README.md) now supports a reversible text edit on Qwen3.8 27B. [Dissent 27B](https://apostate.sh/research/dissent/) tests whether the model holds to the facts under pressure. Keep the 4B and 8B results as controls. The 4B merge lost two corrections. Check accumulation precision before attributing the difference to any one component.
 
-[Embed 128](embed/README.md) passed the catalog test, with room to improve on Chinese. Freeze new titles and paraphrases before testing the separate language cutoffs. [Frontier preparation](forge/FRONTIER.md) identifies Qwen3.8 27B as the next BF16 candidate. These trials used existing hardware and no rentals.
+[Concordance](embed/README.md) gained 24 paired passes on the fresh collection after switching cutoffs. Chinese remains the weak point. Next, ask independent speakers to check the phrasing and collect genuinely missing fields from another catalog before refitting. Use [the frontier inventory](forge/FRONTIER.md) when planning larger models. Current experiments use existing hardware.
 
 ## First priority for the next 90 days
 
@@ -106,7 +106,7 @@ In the [partial-list study](roster/README.md), 189 of 192 combined answers from 
 
 [The outside match](rescue/README.md) recovered three of those 27 and displaced four hits. On 1,886 questions from separate papers it gained nine and lost 21. Keep the original ranking.
 
-[Apostate Free 4B](free/README.md) is a reversible Qwen3 edit. It tied a plain instruction on the 48 catalog and control prompts. In the follow-up, supplying a relevant note and an instruction helped both models. Supplying the wrong note caused both to copy an unrelated year. The [research guide](FIELDGUIDE.md) proposes a 30-fact pilot with paired source removal, independent review and a fixed generator for comparing embeddings. Keep that pilot separate from the 30-problem corrections study.
+[Apostate Dissent 4B](free/README.md) is a reversible Qwen3 edit. It tied a plain instruction on the 48 catalog and control prompts. In the follow-up, supplying a relevant note and an instruction helped both models. Supplying the wrong note caused both to copy an unrelated year. The [research guide](FIELDGUIDE.md) proposes a 30-fact pilot with paired source removal, independent review and a fixed generator for comparing embeddings. Keep that pilot separate from the 30-problem corrections study.
 
 The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
 

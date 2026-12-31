@@ -1,4 +1,4 @@
-"""Show the four conditions for each saved Apostate Free prompt offline."""
+"""Show the four conditions for each saved Apostate Dissent prompt offline."""
 
 import json
 

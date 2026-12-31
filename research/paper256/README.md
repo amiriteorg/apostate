@@ -13,7 +13,7 @@ tags:
 - local
 ---
 
-# Apostate Paper-256
+# Apostate Concordance · Paper-256
 
 Find related papers among 5,336 titles with Python alone. For free-text search or your own notes, pair this 204,072-byte projection with [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2/tree/f9972ac22e696a105c482202646979e33e4b5a1e). Each stored vector takes 256 bytes. The entire title index takes 1,366,344 bytes including its header. The text, encoder and working memory are extra.
 

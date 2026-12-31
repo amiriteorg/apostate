@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>Apostate Embed 128 · Apostate Research</title>
+<title>Apostate Concordance 128 · Apostate Research</title>
 <style>
 body{max-width:39rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
 a{color:#193fc5}h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.6em}
@@ -11,15 +11,18 @@ select{width:auto}button,input,select{max-width:100%;font:inherit;padding:.27em;
 button,summary{cursor:pointer}dt{font-weight:bold;margin-top:.7em}dd{margin:0}details{margin:.65em 0}
 #prompt,dd{white-space:pre-wrap}small{color:#4b505b}#prompt{border-left:2px solid #bbb;padding-left:1em}
 </style>
-<nav><a href="https://apostate.sh/research/">Research</a> · <a href="https://huggingface.co/Apostate-Research/Apostate-Embed-128">Get Embed</a> · <a href="https://apostate.sh/research/forge/">Try Forge</a></nav>
-<h1>Apostate Embed 128</h1>
+<nav><a href="https://apostate.sh/research/">Research</a> · <a href="https://huggingface.co/Apostate-Research/Apostate-Embed-128">Get Concordance</a> · <a href="https://apostate.sh/research/forge/">Try Schism</a></nav>
+<h1>Apostate Concordance 128</h1>
 <p>You ask for a shelf number. The archive has the right book, but only its box number. Can a search engine tell the difference?</p>
-<p>We trained a small projection for local search. It found the right record and declined to return a substitute when we took that record away on <strong>105 of 192 questions</strong>. The original encoder passed 46.</p>
-<noscript>Enable JavaScript to check any of the 192 saved searches offline.</noscript>
+<p>On 24 new titles, choosing a cutoff for each language raised the number of questions that passed both checks from <strong>86 to 110 out of 192</strong>. The weights stayed the same.</p>
+<noscript>Enable JavaScript to check the saved searches offline.</noscript>
 <main id="viewer" hidden>
+<p><label>Collection <select id="set"><option value="new">New titles</option><option value="first">Original pilot</option></select></label>
+<label>Cutoff <select id="policy"><option value="separate">By language</option><option value="global">Global</option></select></label></p>
 <p><label>Title <select id="title"></select></label></p>
 <p><label>Field <select id="field"></select></label>
 <label>Question <select id="lang"><option value="en">English</option><option value="zh">中文</option></select></label></p>
+<p id="totals"></p>
 <p><button id="gain">Next gain</button> <button id="loss">Next loss</button></p>
 <p id="prompt"></p>
 <label><input id="remove" type="checkbox"> Remove the right record</label>
@@ -29,28 +32,49 @@ button,summary{cursor:pointer}dt{font-weight:bold;margin-top:.7em}dd{margin:0}de
 </section>
 </main>
 <h2>How to read this</h2>
+<p>A pass requires returning the exact record and declining the next result after the right one is removed. Gains and losses compare the language cutoff with the global one for Concordance. On the new titles, 37 queries gained a pass and 13 lost one.</p>
 <p>Each result shows the closest record and its similarity score. Each method has a cutoff chosen on a separate development collection. Below the cutoff, the search returns nothing. Scores here are rounded for display.</p>
-<p>On the paired test, Embed gained 65 answers and lost six compared with all 1,024 dimensions. It passed 85 of 96 English questions and 20 of 96 Chinese questions. It still misses most Chinese requests.</p>
-<p>These are 24 titles with invented numbers, four fields and two languages. The results tell us about this catalog. They don't establish general search quality.</p>
-<p><a href="https://github.com/amiriteorg/apostate/tree/main/research/embed">Train it or search a text file</a> · <a href="https://github.com/amiriteorg/apostate/blob/main/research/embed/PROTOCOL.md">Read the protocol</a></p>
+<p>The new policy passed 80 of 96 English questions and 30 of 96 Chinese questions on the new collection. It still misses most Chinese requests. The original pilot helped us choose the policy, so only the new collection tests it independently.</p>
+<p>Cutoffs depend on the collection. When we searched eight historical notes, the right note ranked first every time, but the English catalog cutoff rejected seven. <a href="https://apostate.sh/research/dissent/">Read the replies with and without a source.</a></p>
+<p>Each collection has 24 titles with invented numbers, four fields and two languages. The results tell us about this catalog. They don't establish general search quality.</p>
+<p><a href="https://github.com/amiriteorg/apostate/tree/main/research/embed">Train it or search a text file</a> · <a href="https://github.com/amiriteorg/apostate/blob/main/research/PROTOCOL-070.md">Read the protocol</a></p>
 <small>All searches are saved in this file. It works offline.</small>
 <script>
 const data=##DATA##;
 const el=id=>document.getElementById(id);
-const records=data.records,n=records.length;
-const names={embed:"Embed 128",full:"Full encoder · 1,024",prefix:"First 128 dimensions"};
-for(let j=0;j<n;j+=4)el("title").add(new Option(records[j].title,j/4));
-for(let j=0;j<4;j++)el("field").add(new Option(records[j].field,j));
-let i=3;
+let records,runs,gained,lost;
+const n=data.new.records.length;
+const names={embed:"Concordance 128",full:"Full encoder · 1,024",prefix:"First 128 dimensions"};
+let i=0;
+function paired(j,t){
+  const r=runs.embed;
+  return r.hit[j]===j%n && r.score[j]>=t && r.missing_score[j]<t;
+}
+function setup(){
+  ({records,runs}=data[el("set").value]);
+  for(const id of ["title","field"])el(id).replaceChildren();
+  for(let j=0;j<n;j+=4)el("title").add(new Option(records[j].title,j/4));
+  for(let j=0;j<4;j++)el("field").add(new Option(records[j].field,j));
+  gained=[];lost=[];
+  for(let j=0;j<2*n;j++){
+    const a=paired(j,data.global.embed),b=paired(j,data[j<n?"en":"zh"].embed);
+    if(a!==b)(b?gained:lost).push(j);
+  }
+  el("gain").disabled=!gained.length;el("loss").disabled=!lost.length;
+  show(gained.find(j=>j>=n)??gained[0]??0);
+}
 function show(index){
   i=index;
   const gold=i%n,lang=i<n?"en":"zh",r=records[gold],missing=el("remove").checked;
+  const rule=el("policy").value==="global"?"global":lang;
+  const total=records.reduce((a,_,j)=>a+Number(paired(j+(lang==="zh"?n:0),data[rule].embed)),0);
+  el("totals").textContent=total+" of "+n+" paired passes in "+(lang==="en"?"English":"Chinese")+" with this cutoff.";
   el("lang").value=lang;el("title").value=Math.floor(gold/4);el("field").value=gold%4;
   el("prompt").lang=lang;el("prompt").textContent=r[lang];
   el("truth").textContent=missing?"The answer is absent. A correct search returns nothing.":"Requested record — "+r.text;
   el("answers").replaceChildren();
   for(const [k,name] of Object.entries(names)){
-    const row=data.runs[k],t=data.thresholds[k],match=missing?row.other[i]:row.hit[i],score=missing?row.missing_score[i]:row.score[i],accepted=score>=t;
+    const row=runs[k],t=data[rule][k],match=missing?row.other[i]:row.hit[i],score=missing?row.missing_score[i]:row.score[i],accepted=score>=t;
     const ok=missing?!accepted:accepted&&match===gold;
     const dt=document.createElement("dt"),dd=document.createElement("dd"),small=document.createElement("small");
     dt.textContent=name+" · "+(ok?"pass":"miss");
@@ -61,8 +85,8 @@ function show(index){
   }
 }
 function next(ids){show(ids.find(j=>j>i)??ids[0])}
-el("gain").onclick=()=>next(data.gained);el("loss").onclick=()=>next(data.lost);
-for(const id of ["title","field","lang","remove"])el(id).onchange=()=>show((el("lang").value==="zh"?n:0)+4*Number(el("title").value)+Number(el("field").value));
-show(i);el("viewer").hidden=false;
+el("gain").onclick=()=>next(gained);el("loss").onclick=()=>next(lost);
+for(const id of ["title","field","lang","remove","policy"])el(id).onchange=()=>show((el("lang").value==="zh"?n:0)+4*Number(el("title").value)+Number(el("field").value));
+el("set").onchange=setup;setup();el("viewer").hidden=false;
 </script>
 </html>
