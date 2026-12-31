@@ -13,3 +13,7 @@ research/inquest/LABELS.md text eol=lf
 research/dissent/gemma/*.py text eol=lf
 research/dissent/gemma/PROTOCOL.md text eol=lf
 research/dissent/gemma/dissent.zip binary
+
+research/witness/*.py text eol=lf
+research/witness/*.md text eol=lf
+research/witness/*.safetensors binary
