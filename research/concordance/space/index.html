@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concordance · Apostate Research</title>
+<style>
+body{max-width:39rem;margin:auto;padding:1.75rem 5%;font:16px/1.53 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.12;letter-spacing:-.03em}h1{font-size:2.1em;margin:.9em 0 .25em}h2{font-size:1.25em}
+input,button{box-sizing:border-box;font:inherit;max-width:100%;padding:.4em .6em;border:1px solid #989ca5;border-radius:4px;color:inherit;background:white}
+button,summary{cursor:pointer}form{display:flex;gap:.45em}input{flex:1;min-width:0}form button{background:#193fc5;color:white;border-color:#193fc5}
+small,footer{font-size:.875em;color:#505460}footer{margin-top:2em}#suggestions button{font-size:.93em;border:0;text-decoration:underline;color:#193fc5;padding:.2em .45em .2em 0}
+blockquote{margin:.5em 0;padding-left:.9em;border-left:2px solid #193fc5;font-size:1.18em}details{margin:.75em 0}
+:focus-visible{outline:2px solid #193fc5;outline-offset:3px}button:disabled{opacity:.55}
+</style>
+<nav><a href="https://apostate.sh/research/" target="_blank" rel="noopener">Apostate Research</a> · <a href="https://huggingface.co/Apostate-Research/Apostate-Concordance-0.6B" target="_blank" rel="noopener">Download model</a></nav>
+<h1>Concordance <small>0.6B</small></h1>
+<p>Try an experimental encoder. Find a year in 1,788 notes about 894 people. Then remove the best match. Does the search know when the answer is gone?</p>
+<form id="ask">
+<input id="question" aria-label="Your question" required maxlength="300" value="Which year marks the birth of John M. Martinis?">
+<button>Search</button>
+</form>
+<small>Questions go to this public Space. Keep private material on your own machine.</small>
+<p id="suggestions">Try <button data-q="Which year marks the birth of John M. Martinis?">Similar names</button><button data-q="Which year marks the birth of Han Kang?">Birth year</button><button data-q="In which year did the Nobel Prize go to Han Kang?">Award year</button><button data-q="诺贝尔奖是在哪年颁给Han Kang的？">中文</button><button data-q="Where did Han Kang go to school?">A missing fact</button></p>
+<p><label><input id="same" type="checkbox"> Require the same full name</label><br><small>Added after we saw the errors. This check can reject initials, spelling variations and ambiguous questions.</small></p>
+<p id="status" role="status"></p>
+<section id="answer" hidden aria-live="polite">
+<h2 id="decision"></h2>
+<p id="asked"></p>
+<details id="review"><summary>Inspect the nearest rejected note</summary>
+<blockquote id="quote"></blockquote>
+<a id="source" target="_blank" rel="noopener">Check the record</a>
+</details>
+<p id="measure"></p>
+<button id="toggle">Remove this note</button>
+<h2>What would a simple lookup return?</h2>
+<p id="literal"></p>
+<small>This comparison looks for an exact name and a known word for birth or award. It uses the same remaining notes and needs no neural network.</small>
+</section>
+<details><summary>How does this work?</summary>
+<p>The encoder turns your question into 1,024 numbers. We compare that vector with every note and check how strong the best match is. The rule was chosen on 200 questions about different people from those in the test.</p>
+<p>Each person has two notes, a birth year and an award year. The search may confidently return the wrong fact. The score measures similarity. It cannot verify a claim.</p>
+<p>Use English or Chinese and keep the original spelling of a name. The model was tuned on this narrow task. The records cover selected prize recipients from 1901 through 2026.</p></details>
+<footer><a href="https://apostate.sh/research/concordance/" target="_blank" rel="noopener">See every test</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/concordance" target="_blank" rel="noopener">Train your own</a> · <a href="https://nobelprize.readme.io/reference/getting-started" target="_blank" rel="noopener">Data from the Nobel Prize API</a></footer>
+<noscript>Enable JavaScript to search the archive.</noscript>
+<script>
+const el=id=>document.getElementById(id);
+let previous,sequence=0;
+async function run(query,without=null){
+  query=query.trim();
+  if(!query){el("question").focus();return}
+  const job=++sequence;
+  el("answer").hidden=true;el("status").textContent="Searching the archive…";
+  try{
+    const response=await fetch("./search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query,without})});
+    const data=await response.json();
+    if(job!==sequence)return;
+    if(!response.ok)throw Error(data.error||"Unable to search.");
+    display(query,without,data);
+  }catch(e){if(job===sequence)el("status").textContent="Search failed. Try a short question again."}
+}
+function display(query,without,data){
+    const different=el("same").checked&&!data.name_match;
+    const found=!!data.result&&!different,n=data.candidate.line;
+    el("decision").textContent=found?"Note "+n+" matched":different?"No matching full name":"No match cleared the cutoff";
+    el("asked").textContent=query+(without?" · Note "+without+" removed":"");
+    el("review").open=found;
+    el("review").querySelector("summary").textContent=found?"Matched note":"Inspect the nearest rejected note";
+    el("quote").textContent=data.candidate.text;
+    el("source").href=data.source;
+    const metric=data.metric==="score"?"Cosine similarity":"Gap to next match";
+    el("literal").textContent=data.lookup?"Note "+data.lookup.line+" · "+data.lookup.text:"No matching name and field.";
+    el("measure").textContent=metric+" "+data[data.metric].toFixed(4)+" · Cutoff "+data.threshold.toFixed(4);
+    el("toggle").textContent=without?"Restore note "+without:"Remove note "+n;
+    previous={query,without,n,data};el("answer").hidden=false;el("status").textContent="";
+}
+el("same").onchange=()=>{if(!el("answer").hidden)display(previous.query,previous.without,previous.data)};
+el("ask").onsubmit=e=>{e.preventDefault();run(el("question").value)};
+el("question").oninput=()=>{sequence++;el("answer").hidden=true;el("status").textContent=""};
+for(const b of document.querySelectorAll("[data-q]"))b.onclick=()=>run(el("question").value=b.dataset.q);
+el("toggle").onclick=()=>run(previous.query,previous.without?null:previous.n);
+</script>
+</html>

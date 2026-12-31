@@ -1,6 +1,8 @@
 """Build offline readers from the saved model replies and retrieval rankings."""
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 from opposite_reader import render
@@ -76,3 +78,11 @@ def forge():
         for i in range(len(trial["cases"]))
     ]
     return render("forge.html.in", data)
+
+
+def concordance():
+    # Keep the same standalone imports and source files as the model download.
+    data = subprocess.check_output(
+        [sys.executable, "-B", "-S", "-X", "utf8", str(ROOT / "concordance/reader.py")]
+    )
+    return render("concordance.html.in", json.loads(data))

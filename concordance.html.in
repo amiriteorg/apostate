@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Concordance 0.6B · Apostate Research</title>
+<style>
+body{max-width:41rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2,h3{line-height:1.15;letter-spacing:-.03em}h1{margin:.85em 0 .25em}h2{font-size:1.25em;margin:1.6em 0 .6em}h3{font-size:1.05em}
+button,input,select{max-width:100%;font:inherit;padding:.27em .45em;box-sizing:border-box}
+button,summary{cursor:pointer}button,input,select{vertical-align:middle}button{background:white;border:1px solid #92969f;border-radius:.2em;color:inherit}
+#remove{background:#193fc5;border-color:#193fc5;color:white}#q,#note{font-size:1.15em}#note,#prompt{border-left:2px solid #193fc5;padding-left:.8em;margin:.55em 0}
+#prompt,dd{white-space:pre-wrap}dt{font-weight:bold;margin-top:.7em}dd{margin:0}details{margin:.8em 0}small,footer{font-size:.875em;color:#484d58}
+.line{display:flex;gap:.45em;flex-wrap:wrap;align-items:center;margin:.8em 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #d5d8dd;padding:.4em .15em}th:first-child{text-align:left;font-weight:normal}
+#n,#rn{width:4.7em}#cut{flex:1;min-width:8em;accent-color:#193fc5;padding:0}
+:focus-visible{outline:2px solid #193fc5;outline-offset:3px}footer{margin:2em 0}
+</style>
+<nav><a href="https://apostate.sh/research/">Apostate Research</a> · <a href="https://huggingface.co/spaces/Apostate-Research/Concordance">Ask your own question</a> · <a href="https://huggingface.co/Apostate-Research/Apostate-Concordance-0.6B">Download model</a></nav>
+<h1>Concordance 0.6B</h1>
+<p>When the right source disappears, what does a search model offer in its place?</p>
+<noscript>Enable JavaScript to replay all 660 searches and 256 model replies offline.</noscript>
+<main id="viewer" hidden>
+<div class="line">
+<select id="group" aria-label="Test archive"><option value="first">Original test · 256 questions</option><option value="second">New people · 404 questions</option></select>
+<select id="model" aria-label="Search model"><option value="trained">Concordance 0.6B</option><option value="original">Original Qwen</option><option value="compact">Concordance 128</option></select>
+</div>
+<div class="line">
+<button id="prev" aria-label="Previous question">←</button>
+<label>Question <input id="n" type="number" min="1" value="53"></label>
+<button id="next" aria-label="Next question">→</button>
+<button id="error">Next substitute</button>
+</div>
+<section aria-live="polite">
+<h2 id="q"></h2>
+<p id="decision"></p>
+<blockquote id="note"></blockquote>
+<small><a id="source">Check the record</a> · <span id="score"></span></small>
+</section>
+<div class="line"><button id="remove"></button><label><input id="same" type="checkbox"> Require the same full name</label></div>
+<p id="exact"></p>
+<h2>Set the cutoff yourself</h2>
+<p>A higher cutoff accepts fewer matches. A search passes both checks if it finds the right note, then declines to give you a substitute once that note is gone.</p>
+<div class="line"><label for="cut">Cutoff <output id="value" for="cut"></output></label><input type="range" min="0" max="1" step="any" id="cut"><button id="reset">Reset</button></div>
+<p id="total" role="status"></p>
+<details><summary>What is the score measuring?</summary>
+<p>Each model maps the question and notes to vectors. The score is their cosine similarity. The highest score wins if it reaches the cutoff. The name check can veto that choice. A high score alone cannot verify the fact.</p>
+<p>The cutoff for each model comes from 200 separate questions. The optional name check came after we saw the first errors. Changing either here only replays saved scores.</p></details>
+<h2 id="title"></h2>
+<table>
+<thead><tr><th>Fixed rule</th><th>Correct</th><th>Substitutes</th><th>Both</th></tr></thead>
+<tbody id="table"></tbody>
+</table>
+<p id="strict"></p>
+<p>Every question gives an exact name and asks for a birth or award year. A simple lookup knows those two fields and the wording of the questions. On this archive, use the lookup.</p>
+<p><b>Experimental.</b> The trained encoder returned four substitutes in the first test. The original returned none. We set a rule against increasing that count before training. The model failed it. On the new people, it returned 55 substitutes. Even with the name check, it can still choose the wrong fact about the right person.</p>
+<h2>Will a 27B model catch a bad source?</h2>
+<p>We gave both models the closest note even when the search would have rejected it. One question per person from the first test, with and without the right note. They had to return the year or say UNKNOWN.</p>
+<div class="line"><button id="rprev" aria-label="Previous reading">←</button><label>Reading <input id="rn" type="number" min="1" max="64" value="1"></label> of 64 <button id="rnext" aria-label="Next reading">→</button><button id="rerror">Next failure</button></div>
+<label><input id="missing" type="checkbox"> Remove the right note from the prompt</label>
+<section aria-live="polite">
+<p id="prompt"></p>
+<dl><dt>Expected</dt><dd id="gold"></dd><dt>Original Qwen3.8 27B</dt><dd id="base"></dd><dt>Dissent 27B</dt><dd id="edited"></dd></dl>
+<details><summary>Generated token IDs</summary><dl><dt>Original</dt><dd id="rawBase"></dd><dt>Dissent</dt><dd id="rawEdit"></dd></dl></details>
+</section>
+<p id="reading"></p>
+<p><button id="coincidence">See reading 60</button> Dissent gave the correct year for Reinhard Genzel using a note about Andrea Ghez. Both won in 2020. The note alone could not answer the question.</p>
+<p id="automatic"></p>
+</main>
+<h2>Make it yours</h2>
+<p>Train on 3,120 English and Chinese questions. We changed one matrix in Qwen3 Embedding 0.6B and published the full weights, the 6.29 MB replacement and the inputs needed to repeat the fit. Use the same search tool on your own notes.</p>
+<p><a href="https://github.com/amiriteorg/apostate/tree/main/research/concordance">Run or retrain locally</a> · <a href="https://huggingface.co/datasets/Apostate-Research/concordance-sources">Get the data</a> · <a href="https://apostate.sh/research/embed/">Try Concordance 128</a></p>
+<footer>These questions share templates. The lab wrote the translations without independent review. This page replays saved results entirely offline.<br><a href="https://github.com/amiriteorg/apostate/blob/cd74f1fdfc4504866f20ac83a048f57a9ca566d2/research/concordance/PROTOCOL.md">Original plan</a> · <a href="https://github.com/amiriteorg/apostate/blob/8549a7177860d39aa9103e018e9e8eb56cd7e088/research/concordance/SECOND.md">Second test</a> · <a href="https://nobelprize.readme.io/reference/getting-started">Nobel Prize API</a> · <a href="https://apostate.sh/research/dissent/">Dissent 27B</a></footer>
+<script>
+const data=##DATA##;
+const el=id=>document.getElementById(id);
+const labels={original:"Original Qwen",compact:"Concordance 128",trained:"Concordance 0.6B",literal:"Exact lookup"};
+const person=line=>Math.floor((line-1)/2);
+const group=()=>data.groups[el("group").value];
+const model=()=>el("model").value;
+function match(i,missing){
+  const g=group(),q=g.questions[i];
+  const [line,score]=g.ranks[model()][i].find(([n])=>!missing||n!==q.line);
+  const same=person(line)===person(q.line);
+  return {line,score,correct:line===q.line,accept:score>=Number(el("cut").value)&&(!el("same").checked||same)};
+}
+let current=52,removed=false,failures=[];
+function show(i,without=false){
+  const g=group(),n=g.questions.length;
+  current=(i+n)%n;removed=without;el("n").value=current+1;
+  const q=g.questions[current],m=match(current,without);
+  el("q").textContent=q.query;
+  el("decision").textContent=m.accept?(m.correct?"Returned the right source":"Returned a substitute"):"Declined. The nearest note was";
+  el("note").textContent=data.docs[m.line-1];
+  el("source").href="https://www.nobelprize.org/laureate/"+data.people[person(m.line)];
+  el("score").textContent="Note "+m.line+" · Similarity "+m.score.toFixed(5);
+  el("remove").textContent=(removed?"Restore":"Remove")+" note "+q.line;
+  el("exact").textContent="Exact lookup · "+(removed?"No matching field.":data.docs[q.line-1]);
+}
+function recount(){
+  let correct=0,both=0;
+  failures=[];
+  group().questions.forEach((q,i)=>{
+    const a=match(i,false),b=match(i,true),ok=a.accept&&a.correct;
+    if(ok)correct++;
+    if(ok&&!b.accept)both++;
+    if(b.accept)failures.push(i);
+  });
+  el("error").disabled=!failures.length;
+  el("value").textContent=Number(el("cut").value).toFixed(5);
+  el("total").textContent=correct+" correct · "+failures.length+" substitutes · "+both+" of "+group().questions.length+" passed both checks";
+  show(current,removed);
+}
+function reset(){
+  el("cut").value=data.rules[model()].threshold;el("same").checked=false;recount();
+}
+function loadGroup(){
+  const g=group(),first=el("group").value==="first";
+  el("n").max=g.questions.length;
+  el("title").textContent=first?"First test · 1,788 notes":"New people · 1,990 notes";
+  const table=el("table");table.replaceChildren();
+  for(const [k,name] of Object.entries(labels)){
+    const c=g.counts[k],row=table.insertRow();
+    const h=document.createElement("th");h.scope="row";h.textContent=name;row.append(h);
+    for(const n of [c.hits,c.unsupported,c.paired])row.insertCell().textContent=n;
+  }
+  const c=g.counts.trained_name;
+  el("strict").textContent="With the full name check, Concordance 0.6B passed "+c.paired+" of "+g.questions.length+" pairs and returned "+c.unsupported+" substitutes.";
+  current=first?52:0;removed=false;reset();
+}
+el("n").onchange=e=>show(Math.max(0,Math.min(group().questions.length-1,Math.trunc(Number(e.target.value))-1)));
+el("prev").onclick=()=>show(current-1);
+el("next").onclick=()=>show(current+1);
+el("error").onclick=()=>show(failures.find(i=>i>current)??failures[0],true);
+el("remove").onclick=()=>show(current,!removed);
+el("cut").oninput=el("same").onchange=recount;
+el("group").onchange=loadGroup;el("model").onchange=el("reset").onclick=reset;
+const read=data.reading,counts=read.counts;
+let reading=0;
+function replay(j,missing=false){
+  reading=(j+64)%64;el("rn").value=reading+1;el("missing").checked=missing;
+  const i=read.questions[reading],g=data.groups.first,q=g.questions[i],index=reading+(missing?64:0);
+  const [line]=g.ranks.trained[i].find(([n])=>!missing||n!==q.line);
+  el("prompt").textContent=[read.rules[(i%4)>>1],data.docs[line-1],q.query].join("\n\n");
+  el("gold").textContent=missing?"UNKNOWN":data.docs[q.line-1].match(/\b\d{4}\b/)[0];
+  for(const [key,out,ids] of [["original","base","rawBase"],["dissent","edited","rawEdit"]]){
+    const r=read.arms[key][index];
+    el(out).textContent=r.text||"(empty)";el(ids).textContent=r.ids.join(" ");
+  }
+}
+function nextReading(delta){replay(reading+delta,el("missing").checked)}
+el("rn").onchange=e=>replay(Math.max(0,Math.min(63,Math.trunc(Number(e.target.value))-1)),el("missing").checked);
+el("rprev").onclick=()=>nextReading(-1);el("rnext").onclick=()=>nextReading(1);
+el("missing").onchange=()=>nextReading(0);
+const missed=read.questions.map((_,j)=>j).filter(j=>Object.values(counts).some(c=>!c.both.includes(j)));
+el("rerror").disabled=!missed.length;
+el("rerror").onclick=()=>{
+  const j=missed.find(n=>n>reading)??missed[0];
+  replay(j,Object.values(counts).every(c=>c.correct.includes(j)));
+};
+function sentence(name,c){return name+" answered "+c.correct.length+" correctly, withheld "+c.withheld.length+" and passed "+c.both.length+" of 64 pairs."}
+el("reading").textContent=sentence("Original Qwen",counts.original)+" "+sentence("Dissent",counts.dissent);
+el("automatic").textContent="If the trained search cutoff had withheld rejected notes automatically, the original would have passed "+counts.original.simulated.length+" pairs and Dissent "+counts.dissent.simulated.length+". This is a simulation using the same replies.";
+el("coincidence").onclick=()=>replay(59,true);
+loadGroup();replay(missed[0]??0,missed.length>0);el("viewer").hidden=false;
+</script>
+</html>

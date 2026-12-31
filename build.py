@@ -43,6 +43,12 @@ def build(folder, names, link, description, question, intro, *, reports=None):
     return (
         html.replace("##LINK##", link)
         .replace("##LAB##", lab)
+        .replace(
+            "##PROJECT##",
+            '<a href="research/concordance/index.html">Concordance</a> · '
+            if folder == ROOT
+            else "",
+        )
         .replace("##DESCRIPTION##", description)
         .replace("##QUESTION##", question)
         .replace("##INTRO##", intro)
@@ -554,6 +560,7 @@ def pages(publish):
     publish(ROOT / "research/forge/index.html", models_reader.forge())
     publish(ROOT / "research/dissent/index.html", models_reader.dissent())
     publish(ROOT / "research/embed/index.html", models_reader.embedding())
+    publish(ROOT / "research/concordance/index.html", models_reader.concordance())
     publish(ROOT / "research/rescue/index.html", rescue_reader.published())
     publish(ROOT / "research/shortlist/index.html", shortlist_reader.published())
     publish(ROOT / "research/passages/index.html", passages_reader.published())

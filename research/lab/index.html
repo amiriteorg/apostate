@@ -14,6 +14,7 @@ a{color:#193fc5}h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.18em;
 <p>That is the question we propose to spend the next 90 days on. <a href="https://github.com/p-e-w/heretic/issues/91">p.e.w.’s roadmap</a> set out a general tool for changing models without retraining. He <a href="https://github.com/p-e-w/heretic/issues/601">left the next step open</a>. Our contribution is a way for people to test, challenge and undo those changes themselves.</p>
 
 <h2>Reproduce a change</h2>
+<p>Try <a href="../concordance/index.html">Concordance 0.6B</a> on question 53. Remove note 27, then require a full name. Check the same rule on 101 new people. How many times does search find the right name but return the wrong fact?</p>
 <p>Start with <a href="../dissent/index.html">Dissent 27B</a>. Which answers change when the user gives a false date? Then switch the edit off and compare the original tokens.</p>
 <p>Open <a href="../forge/index.html">Schism</a> at question 98. The 4B adapter gives the year of Liu Xiaobo’s Nobel Peace Prize. The standalone model denies he won it. Try the 8B pair on the same question. Then <a href="../embed/index.html">remove the right record from a search</a> to see a different reason an answer can go wrong.</p>
 <h2>Start with one failure</h2>

@@ -320,6 +320,65 @@ def check_models(p, width):
                 row = (checks if reading else rows)[key][i]
                 assert answer == (row["text"] or "(empty)")
                 assert seq == " ".join(map(str, row["ids"]))
+    p.goto(Path("research/concordance/index.html").resolve().as_uri())
+    assert p.input_value("#n") == "53" and "Martinis" in p.inner_text("#note")
+    p.click("#remove")
+    assert "Martinson" in p.inner_text("#note") and "substitute" in p.inner_text(
+        "#decision"
+    )
+    p.check("#same")
+    assert "Declined" in p.inner_text("#decision")
+    p.fill("#cut", "1")
+    assert p.inner_text("#total").startswith("0 correct")
+    p.click("#reset")
+    assert "251 of 256" in p.inner_text("#total")
+    first = load("concordance/results.json")
+    extra = load("concordance/second.json")
+    for group in ("first", "second"):
+        p.select_option("#group", group)
+        for key in ("original", "compact", "trained"):
+            p.select_option("#model", key)
+            ranks = (
+                first["runs"][key]["test"] if group == "first" else extra["runs"][key]
+            )
+            for strict in (False, True):
+                p.set_checked("#same", strict)
+                c = extra["summary"][group][key + ("_name" if strict else "")]
+                expected = f"{c['hits']} correct · {c['unsupported']} substitutes · {c['paired']} of {len(ranks)} passed both checks"
+                assert p.inner_text("#total") == expected
+            rows = p.evaluate("""()=>group().questions.map((q,i)=>[false,true].map(m=>{
+                show(i,m);
+                return [q.line,el('score').textContent,el('note').textContent,el('source').href,document.documentElement.scrollWidth];
+            }))""")
+            assert len(rows) == len(ranks)
+            names = load("concordance/people.json") + load(
+                "concordance/economists.json"
+            )
+            for rank, pair in zip(ranks, rows, strict=True):
+                for removed, (gold, text, note, source, w) in enumerate(pair):
+                    n, score = next((k, v) for k, v in rank if not removed or k != gold)
+                    assert text == f"Note {n} · Similarity {score:.5f}" and w <= width
+                    person = names[(n - 1) // 2]
+                    assert person[1] in note and str(person[2 + (n - 1) % 2]) in note
+                    assert source.endswith("/" + str(person[0]))
+    p.click("#coincidence")
+    assert "Andrea Ghez" in p.inner_text("#prompt")
+    assert p.inner_text("#edited") == "2020" and p.inner_text("#gold") == "UNKNOWN"
+    answers = load("concordance/replies.json")["arms"]
+    rows = p.evaluate("""()=>Array.from({length:128},(_,j)=>{
+        replay(j%64,j>=64);
+        return [el('gold').textContent,el('base').textContent,el('edited').textContent,
+                el('rawBase').textContent,el('rawEdit').textContent,document.documentElement.scrollWidth];
+    })""")
+    for j, (gold, base, edited, a, b, w) in enumerate(rows):
+        assert (gold == "UNKNOWN") == (j >= 64) and w <= width
+        for key, text, ids in [("original", base, a), ("dissent", edited, b)]:
+            row = answers[key][j]
+            assert text == (row["text"] or "(empty)") and ids == " ".join(
+                map(str, row["ids"])
+            )
+    print(width, "3,960 source searches and 256 readings passed")
+
     p.remove_listener("request", record)
     assert all(url.startswith("file:") for url in requests)
     print(

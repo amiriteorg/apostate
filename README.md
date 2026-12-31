@@ -14,9 +14,14 @@ Run `python lab.py` from the repository root with Python 3.11+ to check the save
 
 - [**Dissent**](https://apostate.sh/research/dissent/) · Local models with reversible edits. [27B adapter](https://huggingface.co/Apostate-Research/Apostate-Dissent-27B-LoRA) · [8B adapter](https://huggingface.co/Apostate-Research/Apostate-Free-8B-LoRA) · [4B adapter](https://huggingface.co/Apostate-Research/Apostate-Free-4B-LoRA) · [4B standalone](https://huggingface.co/Apostate-Research/Apostate-Free-4B)
 - [**Schism**](research/forge/) · Fit a direction from paired prompts. Turn it on and off or export a PEFT adapter. [See which three 4B answers changed after merging](https://apostate.sh/research/forge/).
-- [**Concordance**](research/embed/) · Search a local archive, then test what happens when the source is missing. [Try both collections](https://apostate.sh/research/embed/) or [get the weights](https://huggingface.co/Apostate-Research/Apostate-Embed-128).
+- [**Concordance 0.6B**](research/concordance/) · Remove the source and find out whose answer takes its place. [Try live search](https://huggingface.co/spaces/Apostate-Research/Concordance) · [Download the model](https://huggingface.co/Apostate-Research/Apostate-Concordance-0.6B) · [Get 3,980 questions](https://huggingface.co/datasets/Apostate-Research/concordance-sources)
+- [**Concordance 128**](research/embed/) · Search a bilingual catalog with a small projection. [Try both collections](https://apostate.sh/research/embed/) or [get the weights](https://huggingface.co/Apostate-Research/Apostate-Embed-128).
 
-In a [follow-up on eight questions](https://apostate.sh/research/dissent/), both models answered correctly with a source and withheld the date without it. The catalog cutoff would have hidden seven good sources. Try `--show-best` to see what the search rejected.
+The [source removal test](https://apostate.sh/research/concordance/) lets you change the cutoff and replay 660 searches. The new encoder found more correct notes but confused two pairs of names. A lookup using the exact name and field passed every pair in these structured tests. Use it without a model via `python -S research/concordance/lookup.py 'When was Han Kang born?'`.
+
+In the [64-person reading test](https://apostate.sh/research/concordance/), Dissent answered with a year four times after the source disappeared. The original model withheld all 64 answers. Every one of those four misleading notes fell below the search cutoff.
+
+In an earlier [follow-up on eight questions](https://apostate.sh/research/dissent/), both models answered correctly with a source and withheld the date without it. The catalog cutoff would have hidden seven good sources. Try `--show-best` to see what the search rejected.
 
 The first downloads used Free, Forge and Embed. Their IDs, file paths and original commands remain valid. [Read the 27B and retrieval protocol](research/PROTOCOL-070.md).
 
