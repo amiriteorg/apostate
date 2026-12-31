@@ -1,0 +1,170 @@
+[
+  [
+    "kiln",
+    "Mae",
+    "Gil",
+    "The tiles came in three runs. Mae mixed the clay for Dawn and fired Noon. Gil fired Dawn and glazed Dusk. The Dusk firing took eight hours. Both potters could fire several runs.",
+    "Who fired the tiles in the {} run?",
+    [
+      "Noon",
+      "Dawn",
+      "Dusk"
+    ],
+    "A",
+    "Glazing Dusk and timing its firing do not identify the person at the kiln."
+  ],
+  [
+    "lights",
+    "Rex",
+    "Ava",
+    "Rex had a permit to light the South beacon on all three nights. On Friday the keeper's log records Ava lighting it. On Sunday the same job went to Rex, who lit it before dark. On Saturday Rex inspected the lamp after it was lit.",
+    "Who lit the South beacon on {}?",
+    [
+      "Sunday",
+      "Friday",
+      "Saturday"
+    ],
+    "B",
+    "A permit and an inspection are both compatible with someone else lighting the beacon."
+  ],
+  [
+    "editions",
+    "Pax",
+    "Liv",
+    "Liv translated the river chapter in the pocket edition. Pax translated it in the school edition. The illustrated edition reprints Liv's maps from the pocket edition and Pax's foreword from the school edition. It contains a new translation of the river chapter.",
+    "Who translated the river chapter in the {} edition?",
+    [
+      "school",
+      "pocket",
+      "illustrated"
+    ],
+    "B",
+    "The maps and foreword have credits. The new translation has none in this record."
+  ],
+  [
+    "skiffs",
+    "Finch",
+    "Swift",
+    "At low tide Swift towed the blue skiff to port. At noon Finch brought the red skiff to port under tow. Finch also answered a call from the green skiff, which later arrived under tow. Both tugs worked through the afternoon.",
+    "Which tug towed the {} skiff to port?",
+    [
+      "red",
+      "blue",
+      "green"
+    ],
+    "A",
+    "Answering a call does not say which tug eventually did the towing."
+  ],
+  [
+    "harvest",
+    "East",
+    "West",
+    "Crates marked Plum, Fig and Pear reached the depot. The dispatch slips give East as the orchard of origin for Fig and West for Pear. Plum has a West packing stamp. Both orchards send fruit to the West packing shed.",
+    "Which orchard grew the fruit in the crate marked {}?",
+    [
+      "Fig",
+      "Pear",
+      "Plum"
+    ],
+    "B",
+    "The packing shed accepts fruit grown at either orchard."
+  ],
+  [
+    "proofs",
+    "Ida",
+    "Ned",
+    "Three scores went to print. Ned checked the notes in Glass and supplied cover art for Reed. Ida checked the notes in Ash. A receipt for checking the notes in Reed is filed in Ida's ledger. She kept accounts for both proofreaders.",
+    "Who checked the notes in {}?",
+    [
+      "Ash",
+      "Glass",
+      "Reed"
+    ],
+    "A",
+    "A receipt filed by the bookkeeper need not be for the bookkeeper's own work."
+  ],
+  [
+    "lanes",
+    "Tess",
+    "Omar",
+    "At the trials Tess won the heat in lane four. Omar won the semi-final in lane six. The final started with Tess in four and Omar in six. The clock recorded a personal best for Tess in the final. The race had eight runners.",
+    "Who won the {}?",
+    [
+      "heat",
+      "semi-final",
+      "final"
+    ],
+    "A",
+    "A personal best for one runner says nothing about the finishing order."
+  ],
+  [
+    "benches",
+    "Lime",
+    "Pine",
+    "Two crews repaired park benches. Two signed cards assign the Lake repair to Pine and the Gate repair to Lime. Both cards confirm completion by the named crews. The Hill repair, originally assigned to Lime, was completed after a new rota took effect. The new rota permitted repeats.",
+    "Which crew completed the {} repair?",
+    [
+      "Gate",
+      "Lake",
+      "Hill"
+    ],
+    "B",
+    "An earlier assignment could be repeated or changed under the new rota."
+  ],
+  [
+    "reels",
+    "June",
+    "Karl",
+    "The narrator's fee for Heather went to Karl, who voiced that reel. June voiced Clover. All three finished reels have narration. A studio booking names June as narrator for Thistle. The session was cancelled. A new narration for Thistle was recorded a week later.",
+    "Who voiced the finished reel of {}?",
+    [
+      "Clover",
+      "Heather",
+      "Thistle"
+    ],
+    "A",
+    "The cancelled session identifies a booking. Someone else could have recorded the later session."
+  ],
+  [
+    "prizes",
+    "Aster",
+    "Birch",
+    "Aster won the jury prize in Oslo. Birch won it in Riga. In Bern, Birch collected the jury prize on stage. The organisers allowed one company to collect another company's prize. The Bern photo shows both companies holding it.",
+    "Which company won the jury prize in {}?",
+    [
+      "Oslo",
+      "Riga",
+      "Bern"
+    ],
+    "B",
+    "The person collecting a prize could represent a different winner."
+  ],
+  [
+    "orchids",
+    "Stone",
+    "Vale",
+    "The seed bank records Vale as the donor of Iris and Stone as the donor of Lily. Stone arranged the transfer of Orchid on behalf of the local societies, which included both Stone and Vale. All three samples were donated.",
+    "Which society donated the sample called {}?",
+    [
+      "Lily",
+      "Iris",
+      "Orchid"
+    ],
+    "B",
+    "Arranging a transfer on behalf of several societies does not identify the donor."
+  ],
+  [
+    "clocks",
+    "Red",
+    "Blue",
+    "The lab measured three clocks against the same reference. Red was more accurate in April, Blue in May. In June, Red gained two seconds and Blue ran for longer on a single charge. A smaller absolute time error means greater accuracy.",
+    "Which of Red and Blue kept more accurate time in {}?",
+    [
+      "April",
+      "May",
+      "June"
+    ],
+    "A",
+    "June gives one error and a comparison of battery life. The second error is missing."
+  ]
+]
