@@ -10,3 +10,5 @@ research/inquest/study.py text eol=lf
 research/inquest/inquest.zip binary
 research/inquest/labels.py text eol=lf
 research/inquest/LABELS.md text eol=lf
+research/dissent/gemma/*.py text eol=lf
+research/dissent/gemma/PROTOCOL.md text eol=lf
