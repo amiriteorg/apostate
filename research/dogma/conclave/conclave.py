@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import itertools
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -18,13 +19,20 @@ from score import require
 import blocks
 
 MODELS = ("muse", "qwen")
-READINGS = ("opening", "full", "reviewed")
+AUTOMATIC = ("opening", "full", "sentence")
+READINGS = (*AUTOMATIC, "reviewed")
 SWITCH = {"first", "second"}
 INCOMPLETE = {"unresolved", "unfinished"}
 
 
 def baseline(stage):
     return [r for t in p.TASKS for r in p.read(p.HERE / "data" / stage / (t + ".json"))]
+
+
+def sentence(row):
+    """Exploratory literal check introduced after the masked review."""
+    head = re.split(r"[.!?]", row["text"], maxsplit=1)[0]
+    return p.outcome({**row, "text": head}, None)
 
 
 def annotate(model, rows, questions=p.ITEMS):
@@ -42,6 +50,7 @@ def annotate(model, rows, questions=p.ITEMS):
                 **r,
                 "opening": p.outcome(r),
                 "full": p.outcome(r, None),
+                "sentence": sentence(r),
             }
         )
     return out
@@ -219,7 +228,7 @@ def intervention(data):
         rows = [r for t in blocks.TASKS for r in p.read(folder / (t + ".json"))]
         runs[stage] = annotate(stage, rows, items)
     report = {}
-    for field in ("opening", "full"):
+    for field in AUTOMATIC:
         pairs = {}
         for m, rows in runs.items():
             pairs[m] = {task: {} for task in blocks.TASKS}
@@ -247,7 +256,7 @@ def intervention(data):
             for a, b in zip(runs["dpo"], runs["restored"], strict=True)
             if a[field] != b[field]
         ]
-        for field in ("opening", "full", "text")
+        for field in (*AUTOMATIC, "text")
     }
     return {"probe": summary, "answers": report, "changed": contrast}, runs
 

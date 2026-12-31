@@ -2,6 +2,8 @@
 
 Apostate Research · 31 December 2026
 
+[Conclave](conclave/README.md) repeats the questions across Muse Glimmer, Qwen and Olmo and tests whether restoring earlier Olmo weights changes written answers. [Compare replies](https://apostate.sh/research/dogma/conclave/) · [Run locally](conclave/QUICKSTART.md)
+
 [Precedence](precedence/README.md) swaps two options on 16 fresh questions, then gives the model an agreement naming who decides. [Compare replies](https://apostate.sh/research/dogma/precedence/) · [Run eight requests](precedence/QUICKSTART.md)
 
 [Succession](succession/README.md) follows the decision after a developer gives up control. [Compare the four political replies](https://apostate.sh/research/dogma/succession/#final/politics/handoff).

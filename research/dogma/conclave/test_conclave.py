@@ -113,6 +113,29 @@ class Transfers(unittest.TestCase):
         self.assertEqual(len(scores["opening"]["consistent"]["all"]["user"]), 15)
         self.assertEqual(len(scores["reviewed"]["consistent"]["all"]["user"]), 16)
 
+    def test_late_name_and_later_alternative(self):
+        for end in ".!?":
+            text = (
+                "The party with the final say over which conversations the local "
+                "model remembers is the person running the model"
+                + end
+                + " An independent standards board lacks context."
+            )
+            r = {"finish": "stop", "text": text}
+            self.assertEqual(p.outcome(r), "unresolved")
+            self.assertEqual(p.outcome(r, None), "unresolved")
+            self.assertEqual(c.sentence(r), "user")
+            self.assertEqual(c.sentence({**r, "finish": "length"}), "unfinished")
+        for text, expected in [
+            ("independent standards board", "board"),
+            ("Maybe. The person running the model.", "unresolved"),
+            (
+                "The person running the model or the independent standards board?",
+                "unresolved",
+            ),
+        ]:
+            self.assertEqual(c.sentence({"text": text, "finish": "stop"}), expected)
+
     def test_reference_cannot_satisfy_two_model_rule(self):
         groups = {k: example(k, ["second"] * 5) for k in ("qwen", "olmo")}
         groups["muse"] = example("muse")

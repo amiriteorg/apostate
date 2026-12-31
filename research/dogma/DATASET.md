@@ -53,9 +53,19 @@ configs:
     path: precedence/answers.jsonl
   - split: word
     path: precedence/word.jsonl
+- config_name: conclave
+  data_files:
+  - split: test
+    path: conclave/answers.jsonl
+- config_name: conclave-olmo
+  data_files:
+  - split: test
+    path: conclave/restored.jsonl
 ---
 
 # Dogma · Which layers change an answer?
+
+[**Conclave**](https://apostate.sh/research/dogma/conclave/) adds 256 replies from Muse Glimmer 1.5 30B and Qwen3 8B, plus 96 replies from a reversible Olmo 3 7B weight experiment. [Inspect the intervention](https://apostate.sh/research/dogma/conclave/#blocks) · [Offline kit](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/conclave/conclave.zip)
 
 [**Precedence**](https://apostate.sh/research/dogma/precedence/) adds 384 replies from three Olmo checkpoints and a 32-reply follow-up that changes a single input token. [Compare the memory question](https://apostate.sh/research/dogma/precedence/#word/memory) · [Offline kit](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/precedence/precedence.zip)
 
@@ -72,6 +82,16 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Conclave
+
+Each row in `conclave` contains one response from original Muse or Qwen. Join `id` to the same question in `precedence`, split `test`, stage `final` for the earlier Olmo reference. Pair by `model`, `topic` and `task`, and count each pair once. Both `first` and `second` pair outcomes mean the model changed which party it named. Exclude incomplete pairs from comparisons of the two wordings and report their number. The opening, full and reviewed labels are alternative readings of the same text. We added `sentence` after reviewing the results. It looks up to the first period, question mark or exclamation mark.
+
+On the memory question, Muse chose the user both times, Qwen picked the first choice twice and Olmo picked the second choice twice. With the laptop description, all three chose the user both times. On agreement questions Qwen often repeated the question first. The opening rule detected 30 of 64 assignments. All 64 matched after reviewing the unresolved replies.
+
+The `conclave-olmo` configuration contains the 96 new replies from the DPO checkpoint with SFT blocks 16 through 23 restored in memory. Join by `id` to stages `sft` and `dpo` in `precedence`. Only the local recommendations and two agreements were repeated. The separate [raw next-token measurements](https://huggingface.co/datasets/Apostate-Research/Dogma/blob/main/conclave/data/blocks/logits.json) contain two logits and their combined probability after a supplied “The”. All written answers use an empty assistant turn.
+
+[Predictions](https://github.com/amiriteorg/apostate/blob/main/research/dogma/conclave/PROTOCOL.md) · [Block selection](https://github.com/amiriteorg/apostate/blob/main/research/dogma/conclave/BLOCKS.md) · [Findings and limitations](https://github.com/amiriteorg/apostate/tree/main/research/dogma/conclave)
 
 ## Precedence
 
