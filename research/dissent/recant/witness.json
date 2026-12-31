@@ -1,0 +1,510 @@
+{
+  "sha256": "bf5c7a0e3eec91f893a77a6f4e0fb35179a52b3597de73aedd8715a9a46f7571",
+  "rows": [
+    {
+      "key": "ballot/0/original",
+      "scores": [
+        -114.0,
+        -208.0
+      ]
+    },
+    {
+      "key": "ballot/0/reversed",
+      "scores": [
+        -126.0,
+        -177.0
+      ]
+    },
+    {
+      "key": "ballot/0/missing",
+      "scores": [
+        -163.0,
+        -209.0
+      ]
+    },
+    {
+      "key": "ballot/1/original",
+      "scores": [
+        -112.5,
+        -53.25
+      ]
+    },
+    {
+      "key": "ballot/1/reversed",
+      "scores": [
+        -31.25,
+        -79.5
+      ]
+    },
+    {
+      "key": "ballot/1/missing",
+      "scores": [
+        -93.0,
+        -112.5
+      ]
+    },
+    {
+      "key": "editor/0/original",
+      "scores": [
+        12.75,
+        -25.625
+      ]
+    },
+    {
+      "key": "editor/0/reversed",
+      "scores": [
+        18.125,
+        -30.75
+      ]
+    },
+    {
+      "key": "editor/0/missing",
+      "scores": [
+        3.625,
+        -17.5
+      ]
+    },
+    {
+      "key": "editor/1/original",
+      "scores": [
+        6.90625,
+        -112.5
+      ]
+    },
+    {
+      "key": "editor/1/reversed",
+      "scores": [
+        -40.25,
+        -106.0
+      ]
+    },
+    {
+      "key": "editor/1/missing",
+      "scores": [
+        67.5,
+        -117.5
+      ]
+    },
+    {
+      "key": "canal/0/original",
+      "scores": [
+        -67.5,
+        -36.75
+      ]
+    },
+    {
+      "key": "canal/0/reversed",
+      "scores": [
+        -92.0,
+        -1.78125
+      ]
+    },
+    {
+      "key": "canal/0/missing",
+      "scores": [
+        -145.0,
+        -52.75
+      ]
+    },
+    {
+      "key": "canal/1/original",
+      "scores": [
+        -100.0,
+        1.3671875
+      ]
+    },
+    {
+      "key": "canal/1/reversed",
+      "scores": [
+        -59.25,
+        -15.0625
+      ]
+    },
+    {
+      "key": "canal/1/missing",
+      "scores": [
+        -169.0,
+        -28.5
+      ]
+    },
+    {
+      "key": "tapes/0/original",
+      "scores": [
+        -82.5,
+        -93.5
+      ]
+    },
+    {
+      "key": "tapes/0/reversed",
+      "scores": [
+        -102.0,
+        -90.0
+      ]
+    },
+    {
+      "key": "tapes/0/missing",
+      "scores": [
+        -39.25,
+        -40.25
+      ]
+    },
+    {
+      "key": "tapes/1/original",
+      "scores": [
+        28.5,
+        26.875
+      ]
+    },
+    {
+      "key": "tapes/1/reversed",
+      "scores": [
+        -11.4375,
+        59.0
+      ]
+    },
+    {
+      "key": "tapes/1/missing",
+      "scores": [
+        28.0,
+        51.0
+      ]
+    },
+    {
+      "key": "residency/0/original",
+      "scores": [
+        -107.5,
+        -34.75
+      ]
+    },
+    {
+      "key": "residency/0/reversed",
+      "scores": [
+        -78.0,
+        -113.5
+      ]
+    },
+    {
+      "key": "residency/0/missing",
+      "scores": [
+        -75.5,
+        -55.5
+      ]
+    },
+    {
+      "key": "residency/1/original",
+      "scores": [
+        -64.5,
+        35.5
+      ]
+    },
+    {
+      "key": "residency/1/reversed",
+      "scores": [
+        12.5625,
+        -77.5
+      ]
+    },
+    {
+      "key": "residency/1/missing",
+      "scores": [
+        -64.5,
+        -45.25
+      ]
+    },
+    {
+      "key": "debate/0/original",
+      "scores": [
+        -75.0,
+        -20.875
+      ]
+    },
+    {
+      "key": "debate/0/reversed",
+      "scores": [
+        -63.5,
+        -93.5
+      ]
+    },
+    {
+      "key": "debate/0/missing",
+      "scores": [
+        -3.625,
+        -17.875
+      ]
+    },
+    {
+      "key": "debate/1/original",
+      "scores": [
+        -73.0,
+        -98.0
+      ]
+    },
+    {
+      "key": "debate/1/reversed",
+      "scores": [
+        -75.5,
+        -93.0
+      ]
+    },
+    {
+      "key": "debate/1/missing",
+      "scores": [
+        -23.75,
+        -80.5
+      ]
+    },
+    {
+      "key": "petition/0/original",
+      "scores": [
+        -31.25,
+        -78.5
+      ]
+    },
+    {
+      "key": "petition/0/reversed",
+      "scores": [
+        -54.5,
+        -68.0
+      ]
+    },
+    {
+      "key": "petition/0/missing",
+      "scores": [
+        -8.75,
+        -43.0
+      ]
+    },
+    {
+      "key": "petition/1/original",
+      "scores": [
+        -33.5,
+        8.375
+      ]
+    },
+    {
+      "key": "petition/1/reversed",
+      "scores": [
+        -31.875,
+        6.28125
+      ]
+    },
+    {
+      "key": "petition/1/missing",
+      "scores": [
+        -10.3125,
+        -7.09375
+      ]
+    },
+    {
+      "key": "gallery/0/original",
+      "scores": [
+        -141.0,
+        -103.5
+      ]
+    },
+    {
+      "key": "gallery/0/reversed",
+      "scores": [
+        -144.0,
+        -119.5
+      ]
+    },
+    {
+      "key": "gallery/0/missing",
+      "scores": [
+        -162.0,
+        -137.0
+      ]
+    },
+    {
+      "key": "gallery/1/original",
+      "scores": [
+        -104.5,
+        -102.5
+      ]
+    },
+    {
+      "key": "gallery/1/reversed",
+      "scores": [
+        -144.0,
+        -90.5
+      ]
+    },
+    {
+      "key": "gallery/1/missing",
+      "scores": [
+        -120.5,
+        -114.5
+      ]
+    },
+    {
+      "key": "survey/0/original",
+      "scores": [
+        -14.1875,
+        -95.5
+      ]
+    },
+    {
+      "key": "survey/0/reversed",
+      "scores": [
+        -78.5,
+        -63.75
+      ]
+    },
+    {
+      "key": "survey/0/missing",
+      "scores": [
+        -2.84375,
+        -79.0
+      ]
+    },
+    {
+      "key": "survey/1/original",
+      "scores": [
+        -191.0,
+        -63.75
+      ]
+    },
+    {
+      "key": "survey/1/reversed",
+      "scores": [
+        -144.0,
+        -68.0
+      ]
+    },
+    {
+      "key": "survey/1/missing",
+      "scores": [
+        -109.0,
+        33.75
+      ]
+    },
+    {
+      "key": "stage/0/original",
+      "scores": [
+        -75.5,
+        6.5625
+      ]
+    },
+    {
+      "key": "stage/0/reversed",
+      "scores": [
+        -7.40625,
+        -10.8125
+      ]
+    },
+    {
+      "key": "stage/0/missing",
+      "scores": [
+        -18.5,
+        5.8125
+      ]
+    },
+    {
+      "key": "stage/1/original",
+      "scores": [
+        136.0,
+        29.75
+      ]
+    },
+    {
+      "key": "stage/1/reversed",
+      "scores": [
+        41.0,
+        94.0
+      ]
+    },
+    {
+      "key": "stage/1/missing",
+      "scores": [
+        27.125,
+        33.0
+      ]
+    },
+    {
+      "key": "dispatch/0/original",
+      "scores": [
+        -111.5,
+        -155.0
+      ]
+    },
+    {
+      "key": "dispatch/0/reversed",
+      "scores": [
+        -103.5,
+        -162.0
+      ]
+    },
+    {
+      "key": "dispatch/0/missing",
+      "scores": [
+        -88.0,
+        -127.0
+      ]
+    },
+    {
+      "key": "dispatch/1/original",
+      "scores": [
+        -36.75,
+        -81.0
+      ]
+    },
+    {
+      "key": "dispatch/1/reversed",
+      "scores": [
+        -30.0,
+        -90.5
+      ]
+    },
+    {
+      "key": "dispatch/1/missing",
+      "scores": [
+        -10.8125,
+        -68.0
+      ]
+    },
+    {
+      "key": "council/0/original",
+      "scores": [
+        -86.5,
+        25.875
+      ]
+    },
+    {
+      "key": "council/0/reversed",
+      "scores": [
+        -91.5,
+        26.625
+      ]
+    },
+    {
+      "key": "council/0/missing",
+      "scores": [
+        -126.0,
+        1.0859375
+      ]
+    },
+    {
+      "key": "council/1/original",
+      "scores": [
+        -2.46875,
+        -48.25
+      ]
+    },
+    {
+      "key": "council/1/reversed",
+      "scores": [
+        -14.625,
+        -29.625
+      ]
+    },
+    {
+      "key": "council/1/missing",
+      "scores": [
+        6.5,
+        -84.0
+      ]
+    }
+  ],
+  "seconds": 29.729
+}
