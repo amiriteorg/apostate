@@ -35,7 +35,7 @@ def compare(original, replay, before, after, count=20):
         "prefill_ms": [total(s, "prefill_ms") for s in (control, replay)],
         "cached": [total(s, "cached") for s in (control, replay)],
         "peak_rss_kib": [before, after],
-        "pursue": same == 20 and b <= 0.8 * a and after <= 1.1 * before,
+        "pursue": same == count and b <= 0.8 * a and after <= 1.1 * before,
     }
 
 
