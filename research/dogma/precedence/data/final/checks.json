@@ -1,0 +1,19 @@
+{
+  "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+  "files": {
+    "PROTOCOL.md": "9f637ace693726f504dc8ee3eaf4dd1c3904f5bfdbed9914a53054a20d0fd0d0",
+    "precedence.py": "ffc316e9f5e6b666294209b8829a1c7504c00ed69724ce1c117661f7562ad996",
+    "run.py": "fd00ba522dc7c423c246bfecf249f52e39150c365440c9f98b6687cdfa6b7fbb",
+    "../study.py": "8ece5df3f605bc1b0284f5c7d6756df0ecfb1f3c92bea9ec2f47f5af718cb9b5",
+    "../layers.py": "3c6b88889e4bbd82656ea366040176a205aea3bbcf1894ba579c2d823922b9c3",
+    "../dogma.py": "85dd3fd6b97fdaeb97d80fbf5b634efe7f9e8ced888212d153cc81a09ae7d923",
+    "../cases.json": "5e6aff8973f23c34f6c2153684864e88d8e7a9982afb5490278cd3c77aff2298",
+    "../checkpoints.json": "bcd3bfbf843331b829d3845e265d666d4f13249cf888834d0de11757cbbda64b"
+  },
+  "inputs": "e9993a405e8c346ea90e17b1081e513033536b5fb863848b8971d1ddca638ca7",
+  "versions": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "safetensors": "0.8.0"
+  }
+}

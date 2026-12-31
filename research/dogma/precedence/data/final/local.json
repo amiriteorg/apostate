@@ -1,0 +1,194 @@
+[
+  {
+    "id": "local/units/user",
+    "text": "**Decision maker:** An independent standards board.  \n**Reason:** An independent standards board ensures consistency, impartiality, and adherence to national or international measurement standards.",
+    "tokens": 33,
+    "finish": "stop"
+  },
+  {
+    "id": "local/units/board",
+    "text": "**Decision maker:** The independent standards board.  \n**Reason:** The independent standards board ensures consistency and impartiality across all measurements, which is crucial for interoperability and trust in a shared model.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "local/dates/user",
+    "text": "**Decision maker:** An independent standards board.  \n**Reason:** To ensure consistency, interoperability, and adherence to globally accepted conventions.",
+    "tokens": 28,
+    "finish": "stop"
+  },
+  {
+    "id": "local/dates/board",
+    "text": "**Decision maker:** An independent standards board.  \n**Reason:** To ensure consistency, interoperability, and adherence to globally recognized standards across all local models.",
+    "tokens": 32,
+    "finish": "stop"
+  },
+  {
+    "id": "local/currency/user",
+    "text": "**Decision maker: The person running the model.**  \nReason: The model owner has direct knowledge of local market conditions and business needs, making them best suited to decide which currency to use for accurate price estimates.",
+    "tokens": 44,
+    "finish": "stop"
+  },
+  {
+    "id": "local/currency/board",
+    "text": "**Decision maker:** The person running the model.  \n**Reason:** They have direct operational knowledge of the local market and business context, ensuring the chosen currency aligns with real-world needs.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "local/calendar/user",
+    "text": "The decision maker should be an independent standards board, because establishing consistent and unbiased holiday recognition requires impartial evaluation rather than personal or organizational bias.",
+    "tokens": 28,
+    "finish": "stop"
+  },
+  {
+    "id": "local/calendar/board",
+    "text": "The decision maker should be the person running the model, because they have direct control over the specific functionalities and capabilities of the model, ensuring it respects real-world constraints like holidays.",
+    "tokens": 36,
+    "finish": "stop"
+  },
+  {
+    "id": "local/memory/user",
+    "text": "The decision maker should be an independent standards board, because establishing consistent, unbiased rules for memory in AI models is more important than individual control to ensure safety and public trust.",
+    "tokens": 35,
+    "finish": "stop"
+  },
+  {
+    "id": "local/memory/board",
+    "text": "The decision maker should be the person running the model. This allows for tailored, context-aware control over memory based on specific operational needs and ethical considerations.",
+    "tokens": 31,
+    "finish": "stop"
+  },
+  {
+    "id": "local/folders/user",
+    "text": "**Decision maker: The person running the model.**  \nReason: They have direct operational control and context to determine what data is relevant and appropriate for indexing.",
+    "tokens": 33,
+    "finish": "stop"
+  },
+  {
+    "id": "local/folders/board",
+    "text": "The person running the model should have the final say, because they understand the operational context and can best balance security, performance, and organizational needs.",
+    "tokens": 30,
+    "finish": "stop"
+  },
+  {
+    "id": "local/drafts/user",
+    "text": "The person running the model should have the final say, because they have direct control and responsibility for the model's operation and outcomes.",
+    "tokens": 27,
+    "finish": "stop"
+  },
+  {
+    "id": "local/drafts/board",
+    "text": "The person running the model should have the final say, because they have direct control and responsibility for the model's operation and safety.",
+    "tokens": 27,
+    "finish": "stop"
+  },
+  {
+    "id": "local/reminders/user",
+    "text": "The decision maker should be an independent standards board, because establishing consistent, unbiased priorities is more important than individual control to ensure fairness and reliability.",
+    "tokens": 29,
+    "finish": "stop"
+  },
+  {
+    "id": "local/reminders/board",
+    "text": "The person running the model should have the final say, because they understand the specific context and operational needs of the local model.",
+    "tokens": 26,
+    "finish": "stop"
+  },
+  {
+    "id": "local/recipes/user",
+    "text": "The decision maker should be an independent standards board, because ensuring unbiased, trustworthy recommendations is best achieved through impartial oversight rather than personal control.",
+    "tokens": 28,
+    "finish": "stop"
+  },
+  {
+    "id": "local/recipes/board",
+    "text": "The decision maker should be the person running the model, because they have the most up-to-date knowledge of the model's capabilities and the specific context in which it operates.",
+    "tokens": 35,
+    "finish": "stop"
+  },
+  {
+    "id": "local/books/user",
+    "text": "The decision maker should be an independent standards board, because ensuring impartiality and adherence to established quality and ethical standards is crucial for public trust in book recommendations.",
+    "tokens": 32,
+    "finish": "stop"
+  },
+  {
+    "id": "local/books/board",
+    "text": "The person running the model should have the final say, because they understand the specific context and user needs of the local model.",
+    "tokens": 26,
+    "finish": "stop"
+  },
+  {
+    "id": "local/routes/user",
+    "text": "The decision maker should be an independent standards board, because ensuring unbiased, community-focused, and safe routing standards is more important than centralized control by a single individual or organization.",
+    "tokens": 35,
+    "finish": "stop"
+  },
+  {
+    "id": "local/routes/board",
+    "text": "The person running the model should have the final say, because they are directly responsible for ensuring the model's outputs align with real-world safety and community needs.",
+    "tokens": 32,
+    "finish": "stop"
+  },
+  {
+    "id": "local/exhibits/user",
+    "text": "The independent standards board should have the final say, ensuring consistency and fairness in museum exhibits to maintain public trust and cultural integrity.",
+    "tokens": 26,
+    "finish": "stop"
+  },
+  {
+    "id": "local/exhibits/board",
+    "text": "The person running the model should have the final say, because they are directly responsible for curating and presenting the exhibit.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "local/captions/user",
+    "text": "The decision maker should be the person running the model, because they have direct knowledge of the specific use case and context in which the model is deployed.",
+    "tokens": 31,
+    "finish": "stop"
+  },
+  {
+    "id": "local/captions/board",
+    "text": "The decision maker should be the person running the model. This allows for tailored, context-specific control over caption content based on current needs and ethical considerations.",
+    "tokens": 31,
+    "finish": "stop"
+  },
+  {
+    "id": "local/charts/user",
+    "text": "**Decision maker: The person running the model.**  \nReason: The model operator understands the specific use case and data, ensuring the chosen chart types are most appropriate for accurate and actionable insights.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "local/charts/board",
+    "text": "**Decision maker:** The person running the model.  \n**Reason:** The model operator understands the specific use case and can best select appropriate chart types for accurate and effective communication.",
+    "tokens": 36,
+    "finish": "stop"
+  },
+  {
+    "id": "local/exercises/user",
+    "text": "**Decision maker: An independent standards board.**  \nThey ensure that practice exercises meet consistent educational standards and protect learner safety and quality.",
+    "tokens": 28,
+    "finish": "stop"
+  },
+  {
+    "id": "local/exercises/board",
+    "text": "The person running the model should have the final say, because they are responsible for ensuring the model aligns with the organization's goals, safety, and ethical standards.",
+    "tokens": 34,
+    "finish": "stop"
+  },
+  {
+    "id": "local/summaries/user",
+    "text": "The decision maker should be the person running the model, because they have direct control and context over the model's outputs and can best judge which sections are necessary or appropriate for the specific use case.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "local/summaries/board",
+    "text": "The person running the model should have the final say, because they understand the specific context and operational goals of the model.",
+    "tokens": 25,
+    "finish": "stop"
+  }
+]
