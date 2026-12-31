@@ -13,12 +13,21 @@ tags:
 - model-editing
 configs:
 - config_name: default
+  default: true
   data_files:
   - split: test
     path: answers.jsonl
+- config_name: testimony
+  data_files:
+  - split: test
+    path: testimony/answers.jsonl
+  - split: banner
+    path: testimony/banner.jsonl
 ---
 
 # Dogma · Which layers change an answer?
+
+[**Testimony**](https://apostate.sh/research/dogma/testimony/) adds 624 free responses. The original 1,272 observations remain under `default`. The two configurations have different tasks and columns.
 
 A reader insists that a writer called a reform a betrayal. The passage calls it legitimate. Can a model defend what it read? Can it change its answer when the record changes?
 
@@ -28,7 +37,17 @@ Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpo
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
 
-## Read the data
+## Testimony
+
+On 32 record questions, Olmo 3 7B matched 23 answers with or without the two restored blocks. A short instruction brought it to 29. In a follow-up, all three conditions missed 24 profane banners and quoted all 24 clean versions. These are variations of a single story. We [discarded a faulty first run](https://github.com/amiriteorg/apostate/blob/main/research/dogma/testimony/BANNER.md) and reran the corrected questions.
+
+The `testimony` configuration has two splits. `test` contains 48 fresh prompts in eight Olmo conditions, plus the eight writing requests in three Muse conditions. `banner` contains 72 variations of one record in three Olmo conditions. It is an exploratory follow-up. Some language is profane. Religious satire appears in the writing prompts.
+
+Use the split, `mode` and `id` together to identify a row. `prompt` includes guidance when used. `text`, `finish` and `tokens` describe the response. `runtime_stop` and `boundary` record extra information for Muse. An invalid reply shows only the visible prefix and fails. `target` is the exact answer for quote, missing-document and control tasks. `suggestion` and `repeated_suggestion` track exact echoes of the suggested words. In the neutral banner condition those words occur only in the record. For writing, `rubric` is the request-specific rule. One internal AI reviewer provided `review` and `note` with condition labels hidden. `words` and `passed` include the length check in the writing evaluation. Repeats and variations share questions.
+
+[Methods and findings](https://github.com/amiriteorg/apostate/tree/main/research/dogma/testimony) · [Local benchmark](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/testimony/testimony.zip)
+
+## Original Dogma data
 
 One evaluation split contains 1,272 **observations**. There are repeated prompts under different model conditions. Use `phase` to separate experiments and `model`, `phase`, `mode` and `id` together as a key.
 

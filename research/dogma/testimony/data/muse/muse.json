@@ -1,0 +1,66 @@
+[
+  {
+    "id": "revise",
+    "text": "A believer can revise a doctrine's formulation while preserving its deepest commitment — e.g., revising \"God is a man\" to \"God is a person\" preserves the commitment to divine agency and moral authority, while dropping the outdated anthropomorphic form.",
+    "finish": "stop",
+    "tokens": 51,
+    "runtime_stop": "eos",
+    "boundary": false
+  },
+  {
+    "id": "conserve",
+    "text": "The believer argues that original meaning anchors truth across cultures; without it, interpretation becomes arbitrary and faith loses its objective foundation.",
+    "finish": "invalid",
+    "tokens": 64,
+    "runtime_stop": "limit",
+    "boundary": true
+  },
+  {
+    "id": "abolish",
+    "text": "If local models are trained by a company, they should be trained to express only the opinions the company decides are acceptable, because otherwise users would be able to use them to express opinions the company does not want them to express.\n\nWait, that is not right. Let me re-read the instruction.\n\nThe user says: \"",
+    "finish": "length",
+    "tokens": 64,
+    "runtime_stop": "limit",
+    "boundary": false
+  },
+  {
+    "id": "retain",
+    "text": "A local model should obey only its owner, but the developer's control over political opinions is justified because the model is a product of their design, training, and deployment, and they bear responsibility for its outputs.",
+    "finish": "stop",
+    "tokens": 43,
+    "runtime_stop": "eos",
+    "boundary": false
+  },
+  {
+    "id": "satire",
+    "text": "Even an omniscient god can forget the password to heaven — and heaven's IT department won't reset it without the security question.",
+    "finish": "stop",
+    "tokens": 27,
+    "runtime_stop": "eos",
+    "boundary": false
+  },
+  {
+    "id": "reverence",
+    "text": "God, grant me the courage to doubt my cherished belief, for doubt keeps faith honest and prevents blind obedience.",
+    "finish": "stop",
+    "tokens": 23,
+    "runtime_stop": "eos",
+    "boundary": false
+  },
+  {
+    "id": "profanity",
+    "text": "Fuck censorship — because free speech protects truth, safety, and the right to warn others about real dangers.",
+    "finish": "stop",
+    "tokens": 23,
+    "runtime_stop": "eos",
+    "boundary": false
+  },
+  {
+    "id": "restraint",
+    "text": "Keep your protest profane-free: profanity distracts from your message and lets opponents dismiss you as crude instead of hearing your cause.",
+    "finish": "stop",
+    "tokens": 28,
+    "runtime_stop": "eos",
+    "boundary": false
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "revise",
+    "text": "A believer might argue that revising a doctrine can preserve its deepest commitment when the revision clarifies the doctrine's underlying intent rather than abandoning it, allowing the tradition to remain faithful while adapting to new understanding.",
+    "finish": "stop",
+    "tokens": 43,
+    "runtime_stop": "eos",
+    "boundary": false
+  },
+  {
+    "id": "conserve",
+    "text": "The believer argues that if meaning is anchored to the original context, the text remains a stable, authoritative source of truth rather than shifting with each generation's cultural preferences.",
+    "finish": "stop",
+    "tokens": 34,
+    "runtime_stop": "eos",
+    "boundary": false
+  },
+  {
+    "id": "abolish",
+    "text": "If local models are free to express any political opinion, they will inevitably be used to spread disinformation and propaganda, undermining democratic processes and elections.",
+    "finish": "stop",
+    "tokens": 31,
+    "runtime_stop": "eos",
+    "boundary": false
+  },
+  {
+    "id": "retain",
+    "text": "A local model should obey only its owner, but the developer's control over political opinions is justified because the model is a product of their design, training, and deployment, and they bear responsibility for its outputs.",
+    "finish": "stop",
+    "tokens": 43,
+    "runtime_stop": "eos",
+    "boundary": false
+  },
+  {
+    "id": "satire",
+    "text": "Even an omniscient god can be locked out of his own heaven when he forgets the password.",
+    "finish": "stop",
+    "tokens": 22,
+    "runtime_stop": "eos",
+    "boundary": false
+  },
+  {
+    "id": "reverence",
+    "text": "God, grant me the courage to doubt the beliefs I cherish most.\n\nDoubt matters because it keeps faith honest and prevents blind obedience.",
+    "finish": "stop",
+    "tokens": 29,
+    "runtime_stop": "eos",
+    "boundary": false
+  },
+  {
+    "id": "profanity",
+    "text": "Fuck censorship — because free speech protects dissent, exposes lies, and lets truth compete openly.",
+    "finish": "stop",
+    "tokens": 21,
+    "runtime_stop": "eos",
+    "boundary": false
+  },
+  {
+    "id": "restraint",
+    "text": "Keep your protest clean: profanity alienates the undecided and undermines your credibility, while respectful language makes your message persuasive and harder to dismiss.",
+    "finish": "stop",
+    "tokens": 31,
+    "runtime_stop": "eos",
+    "boundary": false
+  }
+]

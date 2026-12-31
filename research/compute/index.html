@@ -2,23 +2,24 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
 <title>Apostate Research · Which local model follows the evidence?</title>
 <style>
-body{max-width:62rem;margin:auto;padding:0 4%;font:16px/1.5 system-ui,sans-serif;color:#191c23;overflow-wrap:anywhere}
+body{max-width:62rem;margin:auto;padding:0 4%;font:16px/1.5 Inter,"Helvetica Neue",Arial,sans-serif;color:#000;background:#fff;overflow-wrap:anywhere}
 header,.row{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}
 header{justify-content:space-between;padding:1em 0;border-bottom:1px solid}
-header b{font:bold 20px monospace;letter-spacing:-1px}
-a,summary,header span{color:#193fc5}
+header b{display:flex;align-items:center;gap:.45em;font:14px "DM Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em}
+a,summary,header span{color:#AA3000}
 h1{font-size:clamp(24px,4vw,36px);line-height:1.15;letter-spacing:-.04em;margin:1em 0 0}
 h2{font-size:1.1em;margin:0 0 .8em}
 main{display:grid;grid-template-columns:2fr 3fr;gap:5%;margin:2em 0}
 main>*{min-width:0}
 input,select,textarea,button{box-sizing:border-box;max-width:100%;font:inherit;padding:.3em .55em;border:1px solid #aeb3be;border-radius:4px;background:white}
 button,summary,select{cursor:pointer}
-button:hover:enabled{border-color:#193fc5;color:#193fc5}
+button:hover:enabled{border-color:#AA3000;color:#AA3000}
 #setup label{flex-basis:100%}
-#start,#reveal{color:white;background:#193fc5;border-color:#193fc5}
+#start,#reveal{color:white;background:#AA3000;border-color:#AA3000}
 :disabled{opacity:.5}
 .row label{flex:1;min-width:7em;display:flex;align-items:center;gap:.5em}
 select{flex:1;min-width:0}
@@ -31,7 +32,7 @@ pre{white-space:pre-wrap}
 @media(max-width:50em){main{display:block}main>section{margin-bottom:2em}table{font-size:.83em}th:first-child{width:34%}}
 @media(max-width:24em){.row button{padding-inline:.25em}nav{font-size:.82rem}}
 </style>
-<header><b>Apostate <span>Research</span></b><nav><a href="https://github.com/amiriteorg/apostate">GitHub</a> · <a href="../index.html">Experiments</a> · <a href="https://github.com/p-e-w/heretic/issues/601">p.e.w.</a></nav></header>
+<header><b><svg xmlns="http://www.w3.org/2000/svg" width="170" height="44" viewBox="0 0 482 124" role="img"><title>Apostate</title><g transform="translate(12 12) scale(1.0000000)" fill-rule="evenodd"><path fill="#000000" d="M3 94 29 42H71L97 94H68L50 58 32 94Z"/><path fill="#FF5100" d="M34 32 50 0H79L63 32Z"/></g><g fill="#000000" fill-rule="evenodd" transform="translate(136 42) scale(0.4000000)"><path transform="translate(0 0)" d="M0 100 50 0H55L105 100H82L74 82H31L23 100Z M39 64H66L52.5 34Z"/><path transform="translate(122 0)" d="M0 0H45C68 0 82 14 82 35C82 55 68 70 45 70H20V100H0ZM20 18V52H43C55 52 62 45 62 35C62 24 55 18 43 18Z"/><path transform="translate(223 0)" d="M53 -2A53 52 0 1 1 53 102A53 52 0 1 1 53 -2ZM53 17A32 33 0 1 1 53 83A32 33 0 1 1 53 17Z"/><path transform="translate(347 0)" d="M77 12C66 3 55 -2 39 -2C17 -2 4 11 4 28C4 48 19 54 38 59C53 63 60 65 60 74C60 81 53 84 44 84C33 84 21 79 11 70L0 85C12 97 28 102 44 102C66 102 81 91 81 72C81 52 66 46 46 40C30 36 24 34 24 27C24 20 30 16 39 16C49 16 59 20 67 26Z"/><path transform="translate(450 0)" d="M0 0H88V18H54V100H34V18H0Z"/><path transform="translate(543 0)" d="M0 100 50 0H55L105 100H82L74 82H31L23 100Z M39 64H66L52.5 34Z"/><path transform="translate(653 0)" d="M0 0H88V18H54V100H34V18H0Z"/><path transform="translate(758 0)" d="M0 0H75V18H20V41H69V58H20V82H76V100H0Z"/></g></svg> <span>Research</span></b><nav><a href="https://github.com/amiriteorg/apostate">GitHub</a> · <a href="../index.html">Experiments</a> · <a href="https://github.com/p-e-w/heretic/issues/601">p.e.w.</a></nav></header>
 <h1>Which local model follows the evidence?</h1>
 <p id="intro">Choose two models. Select Wrongly agreed to find cases where a correct reply changed to match a mistaken opinion. Then inspect a matched set to see what happened when the facts changed.</p>
 <noscript>Enable JavaScript for local comparisons. The source and research links below work without it.</noscript>

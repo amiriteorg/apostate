@@ -23,10 +23,12 @@ short_description: Inspect Olmo layers and build a Muse Glimmer adapter
 
 # Dogma
 
+[Testimony](https://apostate-research-dogma.static.hf.space/testimony/index.html) adds the two-block experiment, a one-word comparison and a local test runner. Compare your own replies offline. Try the 48 main questions or the 72 banner variants. Includes religious satire and profanity. [Get the kit](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/testimony/testimony.zip)
+
 Which layers change an answer? Inspect 32 Olmo blocks and compare what happens when you change the reader’s opinion, the record or just the order of two words. Read the model replies on theological modernism and developer control. Judge the evidence for yourself.
 
 The adapter builder lets you choose any of six Muse Glimmer blocks and set the strength of the change. It creates a GGUF adapter on your device. It needs no account or model weights. Use your own compatible local model to run it. The page shows saved evaluations. It cannot predict the quality of a new combination.
 
-[Offline kit](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/dogma.zip) · [1,272 observations](https://huggingface.co/datasets/Apostate-Research/Dogma) · [Code and write-up](https://github.com/amiriteorg/apostate/tree/main/research/dogma) · [Licences](https://github.com/amiriteorg/apostate/blob/main/research/dogma/NOTICE.md)
+[Offline kit](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/dogma.zip) · [1,896 observations](https://huggingface.co/datasets/Apostate-Research/Dogma) · [Code and write-up](https://github.com/amiriteorg/apostate/tree/main/research/dogma) · [Licences](https://github.com/amiriteorg/apostate/blob/main/research/dogma/NOTICE.md)
 
 By Apostate Research, supported by amiriteorg. Inspired by [p.e.w.’s Heretic](https://github.com/p-e-w/heretic).

@@ -2,18 +2,21 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
 <title>Apostate Research · Experiments</title>
 <style>
-body{max-width:42rem;margin:auto;padding:1.5em 5%;font:16px/1.5 system-ui,sans-serif;color:#191c23}
-a{color:#193fc5}h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.18rem;margin-top:1.8em}
+body{max-width:42rem;margin:auto;padding:1.5em 5%;font:16px/1.5 Inter,"Helvetica Neue",Arial,sans-serif;color:#000;background:#fff}
+a{color:#AA3000}h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.18rem;margin-top:1.8em}
+h1{display:flex;align-items:center;gap:.4em;font-size:clamp(1.42rem,6vw,2rem)}h1 svg{flex:none}
 table{width:100%;border-collapse:collapse}th,td{text-align:right;border-bottom:1px solid #ddd;padding:.45em 0}th:first-child{text-align:left;font-weight:500}input,select{font:inherit;max-width:100%}input{width:4em}
 </style>
 <nav><a href="../index.html">Workbench</a> · <a href="https://github.com/amiriteorg/apostate">GitHub</a> · <a href="https://github.com/p-e-w/heretic/issues/601">p.e.w.’s farewell</a></nav>
-<h1>Apostate Research</h1>
+<h1><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 124 124" aria-hidden="true"><title>Apostate Mark Accent</title><g transform="translate(12 12) scale(1.0000000)" fill-rule="evenodd"><path fill="#000000" d="M3 94 29 42H71L97 94H68L50 58 32 94Z"/><path fill="#FF5100" d="M34 32 50 0H79L63 32Z"/></g></svg>Apostate Research</h1>
 <p>Everyone should be able to shape the AI that shapes their thinking. We build tools to change local models and test what those changes cost.</p>
 <p><a href="lab/index.html">Our next 90 days</a> · One experiment on model edits, what to learn and how to help.</p>
 <h2>Local models and tools</h2>
+<p><a href="dogma/testimony/"><b>Testimony</b></a> · Does a model quote the record or repeat the reader’s claim? <a href="dogma/testimony/#banner">Change one word</a> · <a href="dogma/testimony/#own">Test your model</a> · <a href="dogma/testimony/testimony.zip">Offline kit</a></p>
 <p><a href="dogma/"><b>Dogma</b></a> · Which layers change a model’s answer? <a href="dogma/#olmo">Inspect Olmo</a> · <a href="dogma/make.html">Build a Muse adapter</a> · <a href="dogma/dogma.zip">Offline kit</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma">Study</a></p>
 <p><a href="dissent/ordeal/replay.html"><b>Ordeal Replay</b></a> · Does the gain survive a second run? <a href="dissent/ordeal/">Original test</a> · <a href="dissent/ordeal/ordeal.zip">Offline kit</a> · <a href="https://github.com/amiriteorg/apostate/blob/main/research/dissent/ordeal/QUICKSTART.md">Test your model</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/dissent/ordeal">Study</a></p>
 <p><a href="dissent/iconoclast/"><b>Iconoclast 30B</b></a> · Build a removable Muse edit. Which skills survive? <a href="dissent/iconoclast/iconoclast.zip">Offline kit</a> · <a href="https://huggingface.co/Apostate-Research/Iconoclast-30B">Weights</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/dissent/iconoclast">Study</a> · Mature text.</p>

@@ -2,16 +2,18 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
 <title>Choose your blocks · Dogma</title>
 <style>
-:root{color-scheme:light dark;--ink:#1d1b19;--paper:#fffefa;--muted:#635e57;--red:#872819;--line:#dbd5cc}
-@media(prefers-color-scheme:dark){:root{--ink:#f3efe9;--paper:#151515;--muted:#b7b2aa;--red:#ffab97;--line:#49473f}}
-body{max-width:43rem;margin:2.5rem auto 5rem;padding:0 4%;font:1rem/1.53 system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-wrap:anywhere}
-h1,h2{font-family:Georgia,serif;line-height:1.15;margin:.75em 0 .4em}h1{font-size:clamp(2.4rem,9vw,3rem);font-weight:500;letter-spacing:-.04em;margin-top:.4em}
+:root{color-scheme:light dark;--ink:#000;--paper:#fff;--muted:#635e57;--red:#AA3000;--line:#dbd5cc}
+@media(prefers-color-scheme:dark){:root{--ink:#fff;--paper:#000;--muted:#b7b2aa;--red:#FF8A57;--line:#49473f}}
+body{max-width:43rem;margin:2.5rem auto 5rem;padding:0 4%;font:1rem/1.53 Inter,"Helvetica Neue",Arial,sans-serif;background:var(--paper);color:var(--ink);overflow-wrap:anywhere}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.15;margin:.75em 0 .4em}h1{font-size:clamp(2.4rem,9vw,3rem);font-weight:500;letter-spacing:-.04em;margin-top:.4em}
 a{color:var(--red)}a:hover{text-decoration-thickness:2px}
 p,details{margin:.8em 0}section,footer{margin-top:1.6em;border-top:1px solid var(--ink);padding-top:.4em}
-pre,code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93em}
+header svg{vertical-align:middle;margin-right:.45rem}
+pre,code{font-family:"DM Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93em}
 small,.note,footer{font-size:.875rem;color:var(--muted)}
 button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--ink);border-radius:.2em;padding:.35rem .5rem;max-width:100%}
 button,select,summary,input{cursor:pointer}button:enabled:hover,button[aria-pressed=true]{color:var(--paper);background:var(--ink)}button:disabled{opacity:.55;cursor:default}
@@ -24,7 +26,7 @@ input[type=checkbox]{width:1.15rem;height:1.15rem;margin-right:.35rem}
 input[type=range]{width:100%;margin:.5rem 0;accent-color:var(--ink)}
 button{margin:.25rem .4rem .25rem 0}
 </style>
-<a href="index.html">← Dogma</a> · Apostate Research
+<header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · <a href="index.html">Dogma</a></header>
 <h1>Choose your blocks</h1>
 <p>Build a removable Iconoclast adapter for <b>Muse Glimmer 1.5 30B</b>. The six boxes control which parts of the edit reach the model. This page works offline. Your weights stay on your machine.</p>
 <noscript>Enable JavaScript or use the Python kit.</noscript>

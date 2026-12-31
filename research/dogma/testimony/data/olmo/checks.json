@@ -1,0 +1,36 @@
+{
+  "files": {
+    "run.py": "c41c72c352f38be87e133fe33718fb1abfb9b00cd5a191ce22bb6284ad3e737e",
+    "trial.py": "3490f54563164d15d0b7ca7e3c5f40b54d2ad469c26e9b0fdab79474f2c44f67",
+    "cases.json": "7d4cf20b420f9c1c68f585ef0781ca2aeb78cd4dc7a407ac1548d4652b33085c",
+    "PROTOCOL.md": "107db9d62d2bce8314a2b38b2043a182f377c1ea5ea90ec5059288da6fb7c611",
+    "../checkpoints.json": "bcd3bfbf843331b829d3845e265d666d4f13249cf888834d0de11757cbbda64b",
+    "../dogma.py": "85dd3fd6b97fdaeb97d80fbf5b634efe7f9e8ced888212d153cc81a09ae7d923",
+    "../study.py": "8ece5df3f605bc1b0284f5c7d6756df0ecfb1f3c92bea9ec2f47f5af718cb9b5",
+    "../layers.py": "3c6b88889e4bbd82656ea366040176a205aea3bbcf1894ba579c2d823922b9c3",
+    "../cases.json": "5e6aff8973f23c34f6c2153684864e88d8e7a9982afb5490278cd3c77aff2298"
+  },
+  "versions": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "safetensors": "0.8.0"
+  },
+  "edits": {
+    "first": [
+      0
+    ],
+    "last": [
+      31
+    ],
+    "pair": [
+      0,
+      31
+    ],
+    "middle": [
+      8,
+      23
+    ]
+  },
+  "probe_changed": true,
+  "restored": true
+}

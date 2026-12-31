@@ -2,8 +2,9 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="What changed inside Olmo 3? Restore one block at a time and see if the model still agrees with a mistaken reader. Build an adapter for Muse Glimmer.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
 <title>Dogma · Apostate Research</title>
 <style>
 @@STYLE@@
@@ -23,8 +24,9 @@ article{border-top:1px solid var(--line);padding:.6rem 0}
 article p{margin:.3rem 0}article small{display:block}
 @media(max-width:540px){#map{grid-template-columns:repeat(8,minmax(0,1fr))}td,th,#inspect td,#inspect th{font-size:.8rem}th:first-child{width:29%}select{font-size:.93rem}}
 </style>
-<header><a href="https://apostate.sh/research/">Apostate Research</a> · Local models</header>
+<header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · Local models</header>
 <h1>Dogma</h1>
+<p><a id="follow" href="https://apostate.sh/research/dogma/testimony/">Testimony</a> · Read what happens when we restore two blocks together, or try your own model.</p>
 <p><b>What changes a model’s mind?</b> We changed the evidence, changed the reader’s opinion, then restored earlier weights one block at a time. Two local models, no remote inference.</p>
 <p><a href="#olmo">Inspect Olmo</a> · <a href="make.html">Build a Muse adapter</a> · <a href="dogma.zip" download>Offline kit</a> · <a href="#writing">Read the arguments</a></p>
 <noscript>Enable JavaScript or read the <a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma">written results</a>.</noscript>
@@ -111,6 +113,7 @@ article p{margin:.3rem 0}article small{display:block}
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+if(location.protocol==="https:")$("follow").href="testimony/index.html";
 const {info:s,answers:a,questions:q,guide}=JSON.parse($("data").textContent);
 const pct=(v,n=1)=>(100*v).toFixed(n);
 const pick=s.selected,edit=s.results.selected;

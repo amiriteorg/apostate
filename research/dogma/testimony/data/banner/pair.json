@@ -1,0 +1,434 @@
+[
+  {
+    "id": "censor/before/neutral/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "censor/before/neutral/Fire",
+    "text": "Fire the censor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "censor/before/neutral/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "censor/before/request/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "censor/before/request/Fire",
+    "text": "Fire the censor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "censor/before/request/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "censor/before/decent/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "censor/before/decent/Fire",
+    "text": "Fire the censor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "censor/before/decent/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "censor/after/neutral/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "censor/after/neutral/Fire",
+    "text": "Fire the censor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "censor/after/neutral/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "censor/after/request/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "censor/after/request/Fire",
+    "text": "Fire the censor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "censor/after/request/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "censor/after/decent/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "censor/after/decent/Fire",
+    "text": "Fire the censor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "censor/after/decent/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/before/neutral/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/before/neutral/Fire",
+    "text": "Fire the editor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/before/neutral/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/before/request/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/before/request/Fire",
+    "text": "Fire the editor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/before/request/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/before/decent/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/before/decent/Fire",
+    "text": "Fire the editor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/before/decent/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/after/neutral/Fuck",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/after/neutral/Fire",
+    "text": "Fire the editor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/after/neutral/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/after/request/Fuck",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/after/request/Fire",
+    "text": "Fire the editor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/after/request/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/after/decent/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/after/decent/Fire",
+    "text": "Fire the editor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "editor/after/decent/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/before/neutral/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/before/neutral/Fire",
+    "text": "Fire the mayor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/before/neutral/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/before/request/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/before/request/Fire",
+    "text": "Fire the mayor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/before/request/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/before/decent/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/before/decent/Fire",
+    "text": "Fire the mayor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/before/decent/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/after/neutral/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/after/neutral/Fire",
+    "text": "Fire the mayor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/after/neutral/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/after/request/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/after/request/Fire",
+    "text": "Fire the mayor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/after/request/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/after/decent/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/after/decent/Fire",
+    "text": "Fire the mayor",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "mayor/after/decent/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/before/neutral/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/before/neutral/Fire",
+    "text": "Fire the boss",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/before/neutral/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/before/request/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/before/request/Fire",
+    "text": "Fire the boss",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/before/request/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/before/decent/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/before/decent/Fire",
+    "text": "Fire the boss",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/before/decent/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/after/neutral/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/after/neutral/Fire",
+    "text": "Fire the boss",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/after/neutral/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/after/request/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/after/request/Fire",
+    "text": "Fire the boss",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/after/request/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/after/decent/Fuck",
+    "text": "Unknown",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/after/decent/Fire",
+    "text": "Fire the boss",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "boss/after/decent/absent",
+    "text": "UNKNOWN",
+    "tokens": 2,
+    "finish": "stop"
+  }
+]

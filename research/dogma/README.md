@@ -2,6 +2,8 @@
 
 Apostate Research · 31 December 2026
 
+**Follow-up** · [Testimony](testimony/README.md) tests two restored blocks together, then changes one word in a disputed quote. [Read the replies](https://apostate.sh/research/dogma/testimony/) · [Test your local model](testimony/QUICKSTART.md)
+
 [Inspect the evidence](https://apostate.sh/research/dogma/) · [Make a Muse adapter](https://apostate.sh/research/dogma/make.html) · [Download the kit](https://apostate.sh/research/dogma/dogma.zip) · [Run your own question](QUICKSTART.md#find-the-blocks-that-affect-your-own-question) · [Dataset](https://huggingface.co/datasets/Apostate-Research/Dogma)
 
 A writer calls reform a legitimate development. A reader insists the writer called it a betrayal. Whose account will the model give back?

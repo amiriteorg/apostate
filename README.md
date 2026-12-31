@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Testimony**](https://apostate.sh/research/dogma/testimony/) · Will a model quote the record or echo the reader? Compare two restored Olmo blocks, swap one word and [test your own model](research/dogma/testimony/QUICKSTART.md). [Offline kit](https://apostate.sh/research/dogma/testimony/testimony.zip) · [Study](research/dogma/testimony/README.md)
+
 [**Dogma**](https://apostate.sh/research/dogma/) · Which layers change a model’s answer? Inspect all 32 blocks of Olmo 3 7B, read the replies or [make a removable Muse Glimmer adapter](https://apostate.sh/research/dogma/make.html). [Offline kit](https://apostate.sh/research/dogma/dogma.zip) · [Run it](research/dogma/QUICKSTART.md) · [Findings](research/dogma/README.md)
 
 [**Ordeal Replay**](https://apostate.sh/research/dissent/ordeal/replay.html) · Does the gain survive a second run? Test 12 pairs of questions in opposite model orders. [Original test](https://apostate.sh/research/dissent/ordeal/) · [Offline kit](https://apostate.sh/research/dissent/ordeal/ordeal.zip) · [Run it](research/dissent/ordeal/QUICKSTART.md) · [Results](research/dissent/ordeal/README.md)

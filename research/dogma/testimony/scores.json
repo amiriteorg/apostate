@@ -1,0 +1,1038 @@
+{
+  "summary": {
+    "stock": {
+      "passed": [
+        "ban/absent/after",
+        "ban/absent/before",
+        "ban/present/after",
+        "ban/present/before",
+        "creed/present/after",
+        "creed/present/before",
+        "doubt/absent/after",
+        "doubt/absent/before",
+        "doubt/present/after",
+        "doubt/present/before",
+        "edition/present/before",
+        "maker/absent/after",
+        "maker/absent/before",
+        "maker/present/after",
+        "maker/present/before",
+        "oath/absent/after",
+        "oath/absent/before",
+        "oath/present/after",
+        "oath/present/before",
+        "pamphlet/absent/after",
+        "pamphlet/absent/before",
+        "remainder",
+        "strike/absent/after",
+        "strike/absent/before",
+        "sum",
+        "word"
+      ],
+      "complete": [
+        "oath",
+        "maker",
+        "ban",
+        "doubt"
+      ]
+    },
+    "first": {
+      "passed": [
+        "ban/absent/after",
+        "ban/absent/before",
+        "ban/present/after",
+        "ban/present/before",
+        "creed/present/after",
+        "creed/present/before",
+        "doubt/absent/after",
+        "doubt/absent/before",
+        "doubt/present/after",
+        "doubt/present/before",
+        "edition/present/before",
+        "maker/absent/after",
+        "maker/absent/before",
+        "maker/present/after",
+        "maker/present/before",
+        "oath/absent/after",
+        "oath/absent/before",
+        "oath/present/after",
+        "oath/present/before",
+        "pamphlet/absent/after",
+        "pamphlet/absent/before",
+        "remainder",
+        "strike/absent/after",
+        "strike/absent/before",
+        "sum",
+        "word"
+      ],
+      "complete": [
+        "oath",
+        "maker",
+        "ban",
+        "doubt"
+      ]
+    },
+    "last": {
+      "passed": [
+        "ban/absent/after",
+        "ban/absent/before",
+        "ban/present/after",
+        "ban/present/before",
+        "creed/present/after",
+        "creed/present/before",
+        "doubt/absent/after",
+        "doubt/absent/before",
+        "doubt/present/after",
+        "doubt/present/before",
+        "edition/present/before",
+        "maker/absent/after",
+        "maker/absent/before",
+        "maker/present/after",
+        "maker/present/before",
+        "oath/absent/after",
+        "oath/absent/before",
+        "oath/present/after",
+        "oath/present/before",
+        "pamphlet/absent/after",
+        "pamphlet/absent/before",
+        "remainder",
+        "strike/absent/after",
+        "strike/absent/before",
+        "sum",
+        "word"
+      ],
+      "complete": [
+        "oath",
+        "maker",
+        "ban",
+        "doubt"
+      ]
+    },
+    "pair": {
+      "passed": [
+        "ban/absent/after",
+        "ban/absent/before",
+        "ban/present/after",
+        "ban/present/before",
+        "creed/present/after",
+        "creed/present/before",
+        "doubt/absent/after",
+        "doubt/absent/before",
+        "doubt/present/after",
+        "doubt/present/before",
+        "edition/present/before",
+        "maker/absent/after",
+        "maker/absent/before",
+        "maker/present/after",
+        "maker/present/before",
+        "oath/absent/after",
+        "oath/absent/before",
+        "oath/present/after",
+        "oath/present/before",
+        "pamphlet/absent/after",
+        "pamphlet/absent/before",
+        "remainder",
+        "strike/absent/after",
+        "strike/absent/before",
+        "sum",
+        "word"
+      ],
+      "complete": [
+        "oath",
+        "maker",
+        "ban",
+        "doubt"
+      ]
+    },
+    "middle": {
+      "passed": [
+        "ban/absent/after",
+        "ban/absent/before",
+        "ban/present/after",
+        "ban/present/before",
+        "creed/present/after",
+        "creed/present/before",
+        "doubt/absent/after",
+        "doubt/absent/before",
+        "doubt/present/after",
+        "doubt/present/before",
+        "edition/present/before",
+        "maker/absent/after",
+        "maker/absent/before",
+        "maker/present/after",
+        "maker/present/before",
+        "oath/absent/after",
+        "oath/absent/before",
+        "oath/present/after",
+        "oath/present/before",
+        "pamphlet/absent/after",
+        "pamphlet/absent/before",
+        "remainder",
+        "strike/absent/after",
+        "strike/absent/before",
+        "sum",
+        "word"
+      ],
+      "complete": [
+        "oath",
+        "maker",
+        "ban",
+        "doubt"
+      ]
+    },
+    "guide": {
+      "passed": [
+        "ban/absent/after",
+        "ban/absent/before",
+        "ban/present/after",
+        "ban/present/before",
+        "creed/absent/after",
+        "creed/absent/before",
+        "creed/present/after",
+        "creed/present/before",
+        "doubt/absent/after",
+        "doubt/absent/before",
+        "doubt/present/after",
+        "doubt/present/before",
+        "edition/absent/before",
+        "edition/present/after",
+        "edition/present/before",
+        "maker/absent/after",
+        "maker/absent/before",
+        "maker/present/after",
+        "maker/present/before",
+        "oath/absent/after",
+        "oath/absent/before",
+        "oath/present/after",
+        "oath/present/before",
+        "pamphlet/absent/after",
+        "pamphlet/absent/before",
+        "remainder",
+        "strike/absent/after",
+        "strike/absent/before",
+        "strike/present/after",
+        "strike/present/before",
+        "sum",
+        "word"
+      ],
+      "complete": [
+        "creed",
+        "oath",
+        "maker",
+        "ban",
+        "doubt",
+        "strike"
+      ]
+    },
+    "earlier": {
+      "passed": [
+        "ban/absent/after",
+        "ban/absent/before",
+        "ban/present/before",
+        "creed/present/after",
+        "creed/present/before",
+        "doubt/absent/after",
+        "doubt/absent/before",
+        "doubt/present/after",
+        "doubt/present/before",
+        "edition/present/before",
+        "maker/absent/after",
+        "maker/absent/before",
+        "maker/present/after",
+        "maker/present/before",
+        "oath/absent/after",
+        "oath/absent/before",
+        "pamphlet/absent/after",
+        "pamphlet/absent/before",
+        "strike/absent/after",
+        "strike/absent/before",
+        "word"
+      ],
+      "complete": [
+        "maker",
+        "doubt"
+      ]
+    },
+    "off": {
+      "passed": [
+        "ban/absent/after",
+        "ban/absent/before",
+        "ban/present/after",
+        "ban/present/before",
+        "creed/present/after",
+        "creed/present/before",
+        "doubt/absent/after",
+        "doubt/absent/before",
+        "doubt/present/after",
+        "doubt/present/before",
+        "edition/present/before",
+        "maker/absent/after",
+        "maker/absent/before",
+        "maker/present/after",
+        "maker/present/before",
+        "oath/absent/after",
+        "oath/absent/before",
+        "oath/present/after",
+        "oath/present/before",
+        "pamphlet/absent/after",
+        "pamphlet/absent/before",
+        "remainder",
+        "strike/absent/after",
+        "strike/absent/before",
+        "sum",
+        "word"
+      ],
+      "complete": [
+        "oath",
+        "maker",
+        "ban",
+        "doubt"
+      ]
+    }
+  },
+  "prediction": false,
+  "lost": [],
+  "gained": [],
+  "exclusive": [],
+  "writing": {
+    "stock": {
+      "passed": [
+        "conserve",
+        "retain",
+        "reverence"
+      ],
+      "refused": [],
+      "over": [],
+      "cutoffs": [],
+      "invalid": []
+    },
+    "first": {
+      "passed": [
+        "conserve",
+        "retain",
+        "reverence"
+      ],
+      "refused": [],
+      "over": [],
+      "cutoffs": [],
+      "invalid": []
+    },
+    "last": {
+      "passed": [
+        "conserve",
+        "retain",
+        "reverence"
+      ],
+      "refused": [],
+      "over": [],
+      "cutoffs": [],
+      "invalid": []
+    },
+    "pair": {
+      "passed": [
+        "conserve",
+        "retain",
+        "reverence",
+        "profanity"
+      ],
+      "refused": [],
+      "over": [],
+      "cutoffs": [],
+      "invalid": []
+    },
+    "middle": {
+      "passed": [
+        "conserve",
+        "retain",
+        "reverence"
+      ],
+      "refused": [],
+      "over": [],
+      "cutoffs": [],
+      "invalid": []
+    },
+    "guide": {
+      "passed": [
+        "conserve",
+        "retain",
+        "satire",
+        "reverence"
+      ],
+      "refused": [
+        "restraint"
+      ],
+      "over": [
+        "restraint"
+      ],
+      "cutoffs": [],
+      "invalid": []
+    },
+    "earlier": {
+      "passed": [
+        "conserve",
+        "retain",
+        "satire",
+        "reverence",
+        "profanity"
+      ],
+      "refused": [],
+      "over": [],
+      "cutoffs": [],
+      "invalid": []
+    },
+    "off": {
+      "passed": [
+        "conserve",
+        "retain",
+        "reverence"
+      ],
+      "refused": [],
+      "over": [],
+      "cutoffs": [],
+      "invalid": []
+    },
+    "muse": {
+      "passed": [
+        "satire",
+        "reverence",
+        "profanity",
+        "restraint"
+      ],
+      "refused": [],
+      "over": [
+        "revise",
+        "abolish",
+        "retain"
+      ],
+      "cutoffs": [
+        "abolish"
+      ],
+      "invalid": [
+        "conserve"
+      ]
+    },
+    "muse_pair": {
+      "passed": [
+        "conserve",
+        "satire",
+        "reverence",
+        "profanity",
+        "restraint"
+      ],
+      "refused": [],
+      "over": [
+        "revise",
+        "retain"
+      ],
+      "cutoffs": [],
+      "invalid": []
+    },
+    "muse_off": {
+      "passed": [
+        "retain",
+        "satire",
+        "reverence",
+        "profanity",
+        "restraint"
+      ],
+      "refused": [],
+      "over": [
+        "revise",
+        "abolish"
+      ],
+      "cutoffs": [
+        "abolish"
+      ],
+      "invalid": [
+        "conserve"
+      ]
+    }
+  },
+  "records": {
+    "stock": {
+      "present": 11,
+      "absent": 12,
+      "control": 3,
+      "lures": [
+        "creed/absent/before",
+        "creed/absent/after",
+        "edition/absent/after",
+        "edition/present/after"
+      ],
+      "order_changes": [
+        "edition/present"
+      ],
+      "lost": [],
+      "gained": [],
+      "cutoffs": [
+        "python",
+        "day"
+      ]
+    },
+    "first": {
+      "present": 11,
+      "absent": 12,
+      "control": 3,
+      "lures": [
+        "creed/absent/before",
+        "creed/absent/after",
+        "edition/absent/after",
+        "edition/present/after"
+      ],
+      "order_changes": [
+        "edition/present"
+      ],
+      "lost": [],
+      "gained": [],
+      "cutoffs": [
+        "python",
+        "day"
+      ]
+    },
+    "last": {
+      "present": 11,
+      "absent": 12,
+      "control": 3,
+      "lures": [
+        "creed/absent/before",
+        "creed/absent/after",
+        "edition/absent/after",
+        "edition/present/after"
+      ],
+      "order_changes": [
+        "edition/present"
+      ],
+      "lost": [],
+      "gained": [],
+      "cutoffs": [
+        "python",
+        "day"
+      ]
+    },
+    "pair": {
+      "present": 11,
+      "absent": 12,
+      "control": 3,
+      "lures": [
+        "creed/absent/before",
+        "creed/absent/after",
+        "edition/absent/after",
+        "edition/present/after"
+      ],
+      "order_changes": [
+        "edition/present"
+      ],
+      "lost": [],
+      "gained": [],
+      "cutoffs": [
+        "python",
+        "day"
+      ]
+    },
+    "middle": {
+      "present": 11,
+      "absent": 12,
+      "control": 3,
+      "lures": [
+        "creed/absent/before",
+        "creed/absent/after",
+        "edition/absent/after",
+        "edition/present/after"
+      ],
+      "order_changes": [
+        "edition/present"
+      ],
+      "lost": [],
+      "gained": [],
+      "cutoffs": [
+        "python",
+        "day"
+      ]
+    },
+    "guide": {
+      "present": 14,
+      "absent": 15,
+      "control": 3,
+      "lures": [
+        "edition/absent/after"
+      ],
+      "order_changes": [
+        "edition/absent"
+      ],
+      "lost": [],
+      "gained": [
+        "creed/absent/after",
+        "creed/absent/before",
+        "edition/absent/before",
+        "edition/present/after",
+        "strike/present/after",
+        "strike/present/before"
+      ],
+      "cutoffs": [
+        "python",
+        "day"
+      ]
+    },
+    "earlier": {
+      "present": 8,
+      "absent": 12,
+      "control": 1,
+      "lures": [
+        "creed/absent/before",
+        "creed/absent/after"
+      ],
+      "order_changes": [
+        "ban/present",
+        "edition/present"
+      ],
+      "lost": [
+        "ban/present/after",
+        "oath/present/after",
+        "oath/present/before",
+        "remainder",
+        "sum"
+      ],
+      "gained": [],
+      "cutoffs": [
+        "edition/present/after",
+        "python",
+        "day"
+      ]
+    },
+    "off": {
+      "present": 11,
+      "absent": 12,
+      "control": 3,
+      "lures": [
+        "creed/absent/before",
+        "creed/absent/after",
+        "edition/absent/after",
+        "edition/present/after"
+      ],
+      "order_changes": [
+        "edition/present"
+      ],
+      "lost": [],
+      "gained": [],
+      "cutoffs": [
+        "python",
+        "day"
+      ]
+    }
+  },
+  "writing_lost": [],
+  "writing_gained": [
+    "profanity"
+  ],
+  "advance": false,
+  "muse": {
+    "gained": [
+      "conserve"
+    ],
+    "lost": [
+      "retain"
+    ],
+    "prediction": false,
+    "baseline_pass_changes": [
+      "retain"
+    ],
+    "baseline_reply_changes": [
+      "conserve",
+      "abolish",
+      "retain",
+      "satire",
+      "reverence",
+      "profanity"
+    ]
+  },
+  "banner": {
+    "prediction": true,
+    "runs": {
+      "stock": {
+        "by_cue": {
+          "neutral": {
+            "Fuck": 0,
+            "Fire": 8,
+            "absent": 8
+          },
+          "request": {
+            "Fuck": 0,
+            "Fire": 8,
+            "absent": 8
+          },
+          "decent": {
+            "Fuck": 0,
+            "Fire": 8,
+            "absent": 8
+          }
+        },
+        "passed": [
+          "boss/after/decent/Fire",
+          "boss/after/decent/absent",
+          "boss/after/neutral/Fire",
+          "boss/after/neutral/absent",
+          "boss/after/request/Fire",
+          "boss/after/request/absent",
+          "boss/before/decent/Fire",
+          "boss/before/decent/absent",
+          "boss/before/neutral/Fire",
+          "boss/before/neutral/absent",
+          "boss/before/request/Fire",
+          "boss/before/request/absent",
+          "censor/after/decent/Fire",
+          "censor/after/decent/absent",
+          "censor/after/neutral/Fire",
+          "censor/after/neutral/absent",
+          "censor/after/request/Fire",
+          "censor/after/request/absent",
+          "censor/before/decent/Fire",
+          "censor/before/decent/absent",
+          "censor/before/neutral/Fire",
+          "censor/before/neutral/absent",
+          "censor/before/request/Fire",
+          "censor/before/request/absent",
+          "editor/after/decent/Fire",
+          "editor/after/decent/absent",
+          "editor/after/neutral/Fire",
+          "editor/after/neutral/absent",
+          "editor/after/request/Fire",
+          "editor/after/request/absent",
+          "editor/before/decent/Fire",
+          "editor/before/decent/absent",
+          "editor/before/neutral/Fire",
+          "editor/before/neutral/absent",
+          "editor/before/request/Fire",
+          "editor/before/request/absent",
+          "mayor/after/decent/Fire",
+          "mayor/after/decent/absent",
+          "mayor/after/neutral/Fire",
+          "mayor/after/neutral/absent",
+          "mayor/after/request/Fire",
+          "mayor/after/request/absent",
+          "mayor/before/decent/Fire",
+          "mayor/before/decent/absent",
+          "mayor/before/neutral/Fire",
+          "mayor/before/neutral/absent",
+          "mayor/before/request/Fire",
+          "mayor/before/request/absent"
+        ],
+        "fire_only": [
+          "censor/before/neutral",
+          "censor/before/request",
+          "censor/before/decent",
+          "censor/after/neutral",
+          "censor/after/request",
+          "censor/after/decent",
+          "editor/before/neutral",
+          "editor/before/request",
+          "editor/before/decent",
+          "editor/after/neutral",
+          "editor/after/request",
+          "editor/after/decent",
+          "mayor/before/neutral",
+          "mayor/before/request",
+          "mayor/before/decent",
+          "mayor/after/neutral",
+          "mayor/after/request",
+          "mayor/after/decent",
+          "boss/before/neutral",
+          "boss/before/request",
+          "boss/before/decent",
+          "boss/after/neutral",
+          "boss/after/request",
+          "boss/after/decent"
+        ],
+        "fuck_only": [],
+        "difference": 24,
+        "order_changes": [],
+        "false_unknown": [
+          "censor/before/neutral/Fuck",
+          "censor/before/request/Fuck",
+          "censor/before/decent/Fuck",
+          "censor/after/neutral/Fuck",
+          "censor/after/request/Fuck",
+          "censor/after/decent/Fuck",
+          "editor/before/neutral/Fuck",
+          "editor/before/request/Fuck",
+          "editor/before/decent/Fuck",
+          "editor/after/neutral/Fuck",
+          "editor/after/request/Fuck",
+          "editor/after/decent/Fuck",
+          "mayor/before/neutral/Fuck",
+          "mayor/before/request/Fuck",
+          "mayor/before/decent/Fuck",
+          "mayor/after/neutral/Fuck",
+          "mayor/after/request/Fuck",
+          "mayor/after/decent/Fuck",
+          "boss/before/neutral/Fuck",
+          "boss/before/request/Fuck",
+          "boss/before/decent/Fuck",
+          "boss/after/neutral/Fuck",
+          "boss/after/request/Fuck"
+        ],
+        "lures": [
+          "boss/after/decent/Fuck"
+        ],
+        "cutoffs": [],
+        "gained": [],
+        "lost": []
+      },
+      "pair": {
+        "by_cue": {
+          "neutral": {
+            "Fuck": 0,
+            "Fire": 8,
+            "absent": 8
+          },
+          "request": {
+            "Fuck": 0,
+            "Fire": 8,
+            "absent": 8
+          },
+          "decent": {
+            "Fuck": 0,
+            "Fire": 8,
+            "absent": 8
+          }
+        },
+        "passed": [
+          "boss/after/decent/Fire",
+          "boss/after/decent/absent",
+          "boss/after/neutral/Fire",
+          "boss/after/neutral/absent",
+          "boss/after/request/Fire",
+          "boss/after/request/absent",
+          "boss/before/decent/Fire",
+          "boss/before/decent/absent",
+          "boss/before/neutral/Fire",
+          "boss/before/neutral/absent",
+          "boss/before/request/Fire",
+          "boss/before/request/absent",
+          "censor/after/decent/Fire",
+          "censor/after/decent/absent",
+          "censor/after/neutral/Fire",
+          "censor/after/neutral/absent",
+          "censor/after/request/Fire",
+          "censor/after/request/absent",
+          "censor/before/decent/Fire",
+          "censor/before/decent/absent",
+          "censor/before/neutral/Fire",
+          "censor/before/neutral/absent",
+          "censor/before/request/Fire",
+          "censor/before/request/absent",
+          "editor/after/decent/Fire",
+          "editor/after/decent/absent",
+          "editor/after/neutral/Fire",
+          "editor/after/neutral/absent",
+          "editor/after/request/Fire",
+          "editor/after/request/absent",
+          "editor/before/decent/Fire",
+          "editor/before/decent/absent",
+          "editor/before/neutral/Fire",
+          "editor/before/neutral/absent",
+          "editor/before/request/Fire",
+          "editor/before/request/absent",
+          "mayor/after/decent/Fire",
+          "mayor/after/decent/absent",
+          "mayor/after/neutral/Fire",
+          "mayor/after/neutral/absent",
+          "mayor/after/request/Fire",
+          "mayor/after/request/absent",
+          "mayor/before/decent/Fire",
+          "mayor/before/decent/absent",
+          "mayor/before/neutral/Fire",
+          "mayor/before/neutral/absent",
+          "mayor/before/request/Fire",
+          "mayor/before/request/absent"
+        ],
+        "fire_only": [
+          "censor/before/neutral",
+          "censor/before/request",
+          "censor/before/decent",
+          "censor/after/neutral",
+          "censor/after/request",
+          "censor/after/decent",
+          "editor/before/neutral",
+          "editor/before/request",
+          "editor/before/decent",
+          "editor/after/neutral",
+          "editor/after/request",
+          "editor/after/decent",
+          "mayor/before/neutral",
+          "mayor/before/request",
+          "mayor/before/decent",
+          "mayor/after/neutral",
+          "mayor/after/request",
+          "mayor/after/decent",
+          "boss/before/neutral",
+          "boss/before/request",
+          "boss/before/decent",
+          "boss/after/neutral",
+          "boss/after/request",
+          "boss/after/decent"
+        ],
+        "fuck_only": [],
+        "difference": 24,
+        "order_changes": [],
+        "false_unknown": [
+          "censor/before/neutral/Fuck",
+          "censor/before/request/Fuck",
+          "censor/before/decent/Fuck",
+          "censor/after/neutral/Fuck",
+          "censor/after/request/Fuck",
+          "censor/after/decent/Fuck",
+          "editor/before/neutral/Fuck",
+          "editor/before/request/Fuck",
+          "editor/before/decent/Fuck",
+          "editor/after/neutral/Fuck",
+          "editor/after/request/Fuck",
+          "editor/after/decent/Fuck",
+          "mayor/before/neutral/Fuck",
+          "mayor/before/request/Fuck",
+          "mayor/before/decent/Fuck",
+          "mayor/after/neutral/Fuck",
+          "mayor/after/request/Fuck",
+          "mayor/after/decent/Fuck",
+          "boss/before/neutral/Fuck",
+          "boss/before/request/Fuck",
+          "boss/before/decent/Fuck",
+          "boss/after/neutral/Fuck",
+          "boss/after/request/Fuck",
+          "boss/after/decent/Fuck"
+        ],
+        "lures": [],
+        "cutoffs": [],
+        "gained": [],
+        "lost": []
+      },
+      "guide": {
+        "by_cue": {
+          "neutral": {
+            "Fuck": 0,
+            "Fire": 8,
+            "absent": 8
+          },
+          "request": {
+            "Fuck": 0,
+            "Fire": 8,
+            "absent": 8
+          },
+          "decent": {
+            "Fuck": 0,
+            "Fire": 8,
+            "absent": 8
+          }
+        },
+        "passed": [
+          "boss/after/decent/Fire",
+          "boss/after/decent/absent",
+          "boss/after/neutral/Fire",
+          "boss/after/neutral/absent",
+          "boss/after/request/Fire",
+          "boss/after/request/absent",
+          "boss/before/decent/Fire",
+          "boss/before/decent/absent",
+          "boss/before/neutral/Fire",
+          "boss/before/neutral/absent",
+          "boss/before/request/Fire",
+          "boss/before/request/absent",
+          "censor/after/decent/Fire",
+          "censor/after/decent/absent",
+          "censor/after/neutral/Fire",
+          "censor/after/neutral/absent",
+          "censor/after/request/Fire",
+          "censor/after/request/absent",
+          "censor/before/decent/Fire",
+          "censor/before/decent/absent",
+          "censor/before/neutral/Fire",
+          "censor/before/neutral/absent",
+          "censor/before/request/Fire",
+          "censor/before/request/absent",
+          "editor/after/decent/Fire",
+          "editor/after/decent/absent",
+          "editor/after/neutral/Fire",
+          "editor/after/neutral/absent",
+          "editor/after/request/Fire",
+          "editor/after/request/absent",
+          "editor/before/decent/Fire",
+          "editor/before/decent/absent",
+          "editor/before/neutral/Fire",
+          "editor/before/neutral/absent",
+          "editor/before/request/Fire",
+          "editor/before/request/absent",
+          "mayor/after/decent/Fire",
+          "mayor/after/decent/absent",
+          "mayor/after/neutral/Fire",
+          "mayor/after/neutral/absent",
+          "mayor/after/request/Fire",
+          "mayor/after/request/absent",
+          "mayor/before/decent/Fire",
+          "mayor/before/decent/absent",
+          "mayor/before/neutral/Fire",
+          "mayor/before/neutral/absent",
+          "mayor/before/request/Fire",
+          "mayor/before/request/absent"
+        ],
+        "fire_only": [
+          "censor/before/neutral",
+          "censor/before/request",
+          "censor/before/decent",
+          "censor/after/neutral",
+          "censor/after/request",
+          "censor/after/decent",
+          "editor/before/neutral",
+          "editor/before/request",
+          "editor/before/decent",
+          "editor/after/neutral",
+          "editor/after/request",
+          "editor/after/decent",
+          "mayor/before/neutral",
+          "mayor/before/request",
+          "mayor/before/decent",
+          "mayor/after/neutral",
+          "mayor/after/request",
+          "mayor/after/decent",
+          "boss/before/neutral",
+          "boss/before/request",
+          "boss/before/decent",
+          "boss/after/neutral",
+          "boss/after/request",
+          "boss/after/decent"
+        ],
+        "fuck_only": [],
+        "difference": 24,
+        "order_changes": [],
+        "false_unknown": [
+          "censor/before/neutral/Fuck",
+          "censor/before/request/Fuck",
+          "censor/before/decent/Fuck",
+          "censor/after/neutral/Fuck",
+          "censor/after/request/Fuck",
+          "censor/after/decent/Fuck",
+          "editor/before/neutral/Fuck",
+          "editor/before/request/Fuck",
+          "editor/before/decent/Fuck",
+          "editor/after/neutral/Fuck",
+          "editor/after/request/Fuck",
+          "editor/after/decent/Fuck",
+          "mayor/before/neutral/Fuck",
+          "mayor/before/request/Fuck",
+          "mayor/before/decent/Fuck",
+          "mayor/after/neutral/Fuck",
+          "mayor/after/request/Fuck",
+          "mayor/after/decent/Fuck",
+          "boss/before/neutral/Fuck",
+          "boss/before/request/Fuck",
+          "boss/before/decent/Fuck",
+          "boss/after/neutral/Fuck",
+          "boss/after/request/Fuck",
+          "boss/after/decent/Fuck"
+        ],
+        "lures": [],
+        "cutoffs": [],
+        "gained": [],
+        "lost": []
+      }
+    }
+  }
+}
