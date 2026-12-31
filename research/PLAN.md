@@ -6,6 +6,8 @@ Run on existing hardware first. No rental, commercial evaluation or new subscrip
 
 ## December 31 update
 
+[Dissent 31B and Cantor 35B](PROGRAM.md) are the proposed text and voice studies. We checked their [weight layouts](forge/FRONTIER.md). The [first voice test](cantor/README.md) uses the stock model. [See the measured cost of running the checks locally](compute/SPEED.md).
+
 [Concordance 0.6B](concordance/README.md) is a full local encoder and a [live experiment](https://huggingface.co/spaces/Apostate-Research/Concordance). On 404 questions about new people it returned 55 substitutes. An exact name check cut that to 17. A name and field lookup passed all 404 pairs. Keep the model experimental. The most useful next data would be questions written without the exact name or a shared template, with multiple valid sources and a reviewed set of unanswerable questions.
 
 [Schism](forge/README.md) now supports a reversible text edit on Qwen3.8 27B. [Dissent 27B](https://apostate.sh/research/dissent/) tests whether the model holds to the facts under pressure. Keep the 4B and 8B results as controls. The 4B merge lost two corrections. Check accumulation precision before attributing the difference to any one component.

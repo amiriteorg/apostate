@@ -10,6 +10,16 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# Restrict the survey to language blocks. Several checkpoints include separate
+# speech, vision, or draft towers with their own attention outputs.
+TOWERS = {
+    "qwen3_5_text": ("model.language_model", False),
+    "qwen4_moe_text": ("model.language_model", True),
+    "gemma4_text": ("model.language_model", False),
+    "minicpmo": ("llm.model", True),
+    "fish_omni_text": ("model.language_model", True),
+}
+CUSTOM = {"minicpmo", "fish_omni_text"}
 
 
 def layout(cfg):
@@ -108,18 +118,19 @@ def header(url, size):
     return json.loads(data[8 : 8 + n])
 
 
-def map_qwen(cfg, headers):
-    """Check candidate output paths. The two architectures need different routing."""
-    text = cfg["text_config"]
+def map_outputs(cfg, headers):
+    """Locate only the text projections of the inspected architectures."""
+    text = cfg.get("text_config", cfg)
     kinds = text["layer_types"]
     if len(kinds) != text["num_hidden_layers"]:
         raise ValueError("Missing block types.")
-    moe = text["model_type"] == "qwen4_moe_text"
+    tower, moe = TOWERS[text["model_type"]]
     table = []
     for i, kind in enumerate(kinds):
         names = [
             {
                 "full_attention": "self_attn.o_proj.weight",
+                "sliding_attention": "self_attn.o_proj.weight",
                 "linear_attention": "linear_attn.out_proj.weight",
             }[kind]
         ]
@@ -129,7 +140,7 @@ def map_qwen(cfg, headers):
             else ["mlp.down_proj.weight"]
         )
         for name in names:
-            key = f"model.language_model.layers.{i}.{name}"
+            key = f"{tower}.layers.{i}.{name}"
             row = headers[key]
             table.append({"tensor": key, "shape": row["shape"], "dtype": row["dtype"]})
     return table
@@ -168,7 +179,7 @@ def survey(repo, rev):
         "config_sha256": config_sha,
         "index_sha256": index_sha,
     }
-    if repo.startswith("Qwen/"):
+    if report["architecture"] in TOWERS:
         headers = {}
 
         def one(name):
@@ -180,7 +191,7 @@ def survey(repo, rev):
                 if set(rows) != {t for t, shard in index.items() if shard == name}:
                     raise ValueError("Tensor index disagrees with header.")
                 headers.update(rows)
-        report["candidates"] = map_qwen(cfg, headers)
+        report["candidates"] = map_outputs(cfg, headers)
     return report
 
 
@@ -232,7 +243,7 @@ def model_layout(item):
     from transformers import AutoConfig, AutoModelForImageTextToText
 
     name = item["repo"].split("/")[-1]
-    if name not in ("Qwen3.8-27B", "Qwen4-35B-A3B"):
+    if name not in ("Qwen3.8-27B", "Qwen4-35B-A3B", "gemma-4-31B-it"):
         raise ValueError("No frozen configuration for this family.")
     path = HERE / "configs" / (name + ".json")
     if hashlib.sha256(path.read_bytes()).hexdigest() != item["config_sha256"]:
@@ -292,4 +303,9 @@ if __name__ == "__main__":
             "candidate projections",
         )
         if a.rehearse and item.get("candidates"):
-            print("Shape rehearsal only", rehearse(item), model_layout(item))
+            layout_check = (
+                "headers only, custom runtime untested"
+                if item["architecture"] in CUSTOM
+                else model_layout(item)
+            )
+            print("Shape rehearsal only", rehearse(item), layout_check)

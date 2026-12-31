@@ -8,7 +8,7 @@ from pathlib import Path
 from audit import read, report, score
 from compare import changes
 from forge import HERE, free, outside, read_direction
-from frontier import layout, map_qwen, rehearse
+from frontier import layout, map_outputs, rehearse
 
 
 class Results(unittest.TestCase):
@@ -54,29 +54,37 @@ class Results(unittest.TestCase):
         pins = read("frontier-pins.json")
         items = read("frontier.json")
         self.assertEqual({r["repo"]: r["revision"] for r in items}, pins)
-        for item, expected in zip(items[:2], [128, 120], strict=True):
+        for item in (r for r in items if "candidates" in r):
             rows = item["candidates"]
-            self.assertEqual(len(rows), expected)
+            self.assertEqual(
+                len(rows), 128 if item["architecture"] == "qwen3_5_text" else 120
+            )
             headers = {r["tensor"]: r for r in rows}
-            cfg = {
-                "text_config": {
+            if item["architecture"] in {"minicpmo", "fish_omni_text"}:
+                # The speech checkpoints also contain other attention towers.
+                # Only the main language model should be selected.
+                text = {
                     "model_type": item["architecture"],
-                    "num_hidden_layers": item["blocks"],
-                    "hidden_size": item["width"],
-                    "layer_types": [
-                        "linear_attention"
-                        if ".linear_attn." in r["tensor"]
-                        else "full_attention"
-                        for r in rows
-                        if "attn." in r["tensor"]
-                    ],
+                    "num_hidden_layers": 40,
+                    "hidden_size": 2048,
+                    "layer_types": ["linear_attention"] * 3 + ["full_attention"],
                 }
-            }
+                text["layer_types"] *= 10
+                cfg = (
+                    text
+                    if item["architecture"] == "minicpmo"
+                    else {"text_config": text}
+                )
+                headers["tts.model.layers.0.self_attn.o_proj.weight"] = {}
+            else:
+                config = "configs/" + item["repo"].split("/")[-1] + ".json"
+                self.assertEqual(free.sha(HERE / config), item["config_sha256"])
+                cfg = read(config)
             self.assertEqual(layout(cfg)["attention"], item["attention"])
-            self.assertEqual(map_qwen(cfg, headers), rows)
+            self.assertEqual(map_outputs(cfg, headers), rows)
             del headers[rows[-1]["tensor"]]
             with self.assertRaises(KeyError):
-                map_qwen(cfg, headers)
+                map_outputs(cfg, headers)
 
 
 @unittest.skipUnless(
@@ -85,8 +93,19 @@ class Results(unittest.TestCase):
 )
 class Weights(unittest.TestCase):
     def test_rehearsal(self):
-        for r, n in zip(read("frontier.json")[:2], [6049792, 21716992], strict=True):
-            self.assertEqual(rehearse(r)["factored_fp32_bytes"], n)
+        expected = {
+            "qwen3_5_text": 6049792,
+            "qwen4_moe_text": 21716992,
+            "gemma4_text": 7476224,
+            "minicpmo": 21716992,
+            "fish_omni_text": 21716992,
+        }
+        models = {
+            r["architecture"]: r for r in read("frontier.json") if "candidates" in r
+        }
+        self.assertEqual(set(models), set(expected))
+        for kind, r in models.items():
+            self.assertEqual(rehearse(r)["factored_fp32_bytes"], expected[kind])
             bad = copy.deepcopy(r)
             bad["candidates"][-1]["shape"][-2] += 1
             with self.assertRaises(ValueError):

@@ -10,7 +10,9 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
-Run `python lab.py` from the repository root with Python 3.11+ to check the saved studies, datasets and readers offline. The quick check skips optional dependencies. [See how to divide work across machines](https://apostate.sh/research/lab/#speed).
+[**What we want to build**](research/PROGRAM.md) · Dissent 31B for text and Cantor 35B for full-duplex speech. [Try the first four voice cases](research/cantor/README.md) or [inspect the argument that got 55 and 5 backwards](research/dissent/README.md).
+
+Run `python lab.py -j 4` with Python 3.11+ to check saved studies, datasets and readers offline. Use `python lab.py` for one job. Both skip optional dependencies. [Timings and machine setup](research/compute/SPEED.md) · [Running the lab](https://apostate.sh/research/lab/#speed)
 
 - [**Dissent**](https://apostate.sh/research/dissent/) · Local models with reversible edits. [27B adapter](https://huggingface.co/Apostate-Research/Apostate-Dissent-27B-LoRA) · [8B adapter](https://huggingface.co/Apostate-Research/Apostate-Free-8B-LoRA) · [4B adapter](https://huggingface.co/Apostate-Research/Apostate-Free-4B-LoRA) · [4B standalone](https://huggingface.co/Apostate-Research/Apostate-Free-4B)
 - [**Schism**](research/forge/) · Fit a direction from paired prompts. Turn it on and off or export a PEFT adapter. [See which three 4B answers changed after merging](https://apostate.sh/research/forge/).

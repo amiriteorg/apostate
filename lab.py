@@ -1,17 +1,69 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Check the lab from saved evidence. No model environment, downloads or writes to the site."""
 
+import argparse
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from time import monotonic
 
 from protocol import ROOT
 
 
+def test_groups(jobs):
+    # Keep one process for the reader build. Fall back to discovery if tests
+    # could also live in a package. Never split a module's fixtures.
+    if jobs <= 2 or any(ROOT.glob("*/__init__.py")):
+        return [("Python tests", "-m", "unittest")]
+    modules = sorted(p.stem for p in ROOT.glob("test*.py") if p.stem.isidentifier())
+    count = min(jobs - 1, len(modules))
+    if not count:
+        raise ValueError("No test modules found")
+    return [
+        (f"Python tests {i + 1}/{count}", "-m", "unittest", *modules[i::count])
+        for i in range(count)
+    ]
+
+
+def run_check(check):
+    name, *args = check
+    tick = monotonic()
+    result = subprocess.run(
+        [sys.executable, "-B", "-S", "-X", "utf8", *args],
+        cwd=ROOT,
+        check=False,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        encoding="utf-8",
+    )
+    if result.returncode:
+        return (
+            result.returncode,
+            f"{name} failed (exit {result.returncode})\n{result.stdout}",
+        )
+    lines = [f"{monotonic() - tick:5.2f}s  {name}"]
+    for line in result.stdout.splitlines():
+        if line.startswith(("OK", "Ran ")) or line.endswith(
+            ("readers verified", "prompts")
+        ):
+            lines.append("        " + line)
+    return 0, "\n".join(lines)
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "-j", "--jobs", type=int, default=1, help="parallel offline checks (default 1)"
+    )
+    jobs = parser.parse_args().jobs
+    if jobs < 1:
+        parser.error("--jobs must be positive")
     start = monotonic()
     checks = (
-        ("Python tests", "-m", "unittest"),
+        *test_groups(jobs),
+        ("Offline readers", "build.py", "--check"),
+        ("Schism layouts", "research/forge/test_forge.py"),
+        ("Dissent weights", "research/forge/test_dissent.py"),
         ("Dissent 27B", "research/forge/study.py"),
         ("Dissent sources", "research/forge/notes.py"),
         ("Concordance 0.6B", "research/concordance/study.py"),
@@ -21,31 +73,17 @@ def main():
         ("Concordance transfer", "research/embed/holdout.py"),
         ("Schism comparisons", "research/forge/audit.py"),
         ("Concordance scores", "research/embed/verify.py"),
-        ("Offline readers", "build.py", "--check"),
         ("Dataset exports", "hub_dataset.py", "--check"),
         ("Source study", "authority.py", "audit"),
         ("24-prompt replays", "isolated.py", "audit"),
         ("Diagnosis questions", "diagnose.py", "verify"),
     )
-    for name, *args in checks:
-        tick = monotonic()
-        result = subprocess.run(
-            [sys.executable, "-B", "-S", "-X", "utf8", *args],
-            cwd=ROOT,
-            check=False,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            encoding="utf-8",
-        )
-        if result.returncode:
-            print(result.stdout)
-            raise SystemExit(result.returncode)
-        print(f"{monotonic() - tick:5.2f}s  {name}", flush=True)
-        for line in result.stdout.splitlines():
-            if line.startswith(("OK", "Ran ")) or line.endswith(
-                ("readers verified", "prompts")
-            ):
-                print("        " + line)
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        results = map(run_check, checks) if jobs == 1 else pool.map(run_check, checks)
+        for code, report in results:
+            print(report, flush=True)
+            if code:
+                raise SystemExit(code)
     print(
         f"{monotonic() - start:5.2f}s  Passed from saved data. Browser, Heretic and live inference are separate."
     )

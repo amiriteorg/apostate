@@ -2,3 +2,6 @@
 *.jsonl text eol=lf
 *.bundle binary
 research/order/*.safetensors binary
+research/dissent/PILOT.md text eol=lf
+research/dissent/pilot.py text eol=lf
+research/cantor/stock.sha256 text eol=lf
