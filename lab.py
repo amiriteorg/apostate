@@ -78,6 +78,8 @@ def main():
         ("Recant release", "research/dissent/recant/build.py"),
         ("Scruple tests", "research/dissent/scruple/test_scruple.py"),
         ("Scruple release", "research/dissent/scruple/build.py"),
+        ("Vigil tests", "research/dissent/vigil/test_vigil.py"),
+        ("Vigil release", "research/dissent/vigil/build.py"),
         ("Schism layouts", "research/forge/test_forge.py"),
         ("Dissent weights", "research/forge/test_dissent.py"),
         ("Dissent 27B", "research/forge/study.py"),

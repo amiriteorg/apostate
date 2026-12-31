@@ -1,0 +1,7 @@
+# Vigil · Apostate Research, 2026
+
+This kit compares short answers to paired questions. Run `python -BS vigil.zip` to check the saved comparisons or add `--help` for local tests. The kit can reconstruct the two experimental adapters from one vector. It contains no Qwen checkpoint.
+
+- The question pairs and passages are selected from the [Stanford Question Answering Dataset 2.0](https://rajpurkar.github.io/SQuAD-explorer/) by Pranav Rajpurkar, Robin Jia and Percy Liang, [Know What You Don’t Know](https://aclanthology.org/P18-2124/) (2018). The original text comes from Wikipedia contributors. Article titles and question IDs are retained in `pairs.jsonl`. We selected and paired questions, trimmed surrounding whitespace, added the two prompt wordings, and recorded and scored model replies. The adapted dataset is under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit the authors and Apostate Research, link to the source and license, and describe your changes.
+- The [Qwen3.8 27B checkpoint](https://huggingface.co/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0) by the Qwen team and our two adapters use Apache 2.0. See BASE-LICENSE. The [Scruple](https://huggingface.co/Apostate-Research/Scruple-27B) experiment learned one row from Recant examples. Vigil moves the selector from UNKNOWN to NONE. Do not combine the two adapters.
+- Code is AGPL-3.0-or-later. See LICENSE. [Study, code and reproduction](https://github.com/amiriteorg/apostate/tree/main/research/dissent/vigil).

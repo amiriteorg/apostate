@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Vigil · Apostate Research</title>
+<style>
+:root{color-scheme:light dark}
+body{max-width:42rem;margin:1.6rem auto 3rem;padding:0 5%;font:16px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:light-dark(#1439b4,#9fbaff)}h1{font-size:2rem;margin:1.2rem 0 0}h2{font-size:1.25rem;margin:.75rem 0 .25em}
+p{margin:.65em 0}nav,small,footer,pre{font-size:.89em}small,output{display:block}
+select,button,input{max-width:100%;font:inherit;cursor:pointer}select,button{padding:.32em .52em;min-height:2.25em}
+button[aria-pressed=true]{background:CanvasText;color:Canvas;border:2px solid CanvasText;border-radius:.2em}
+.row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.9rem 0}
+blockquote{border-left:2px solid;margin:1em 0;padding-left:.85em;font:1.09rem/1.42 Georgia,serif}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;font-size:.94em;padding:.35em .16em;border-bottom:1px solid #8886;vertical-align:top}
+th:first-child{text-align:left;width:26%}#replies th,#replies td{text-align:left}
+.bad{background:light-dark(#fff0cc,#523e12)}
+#results th:first-child{width:31%}td small{font-size:.8rem}#local{max-width:100%}
+details,footer{margin-top:1.1rem;border-top:1px solid #8886;padding-top:.82em}summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}input[type=range]{min-width:5rem;flex:1}
+@media(max-width:440px){nav,td,th,button,select{font-size:.86rem}body{margin-top:.95rem}blockquote{font-size:1rem}td small{font-size:.76rem}}
+</style>
+<nav><a href="https://apostate.sh/research/">Apostate Research</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/dissent/vigil">Study</a> · <a href="https://huggingface.co/Apostate-Research/Vigil-27B">Weights</a> · <a href="https://apostate.sh/research/dissent/vigil/vigil.zip">Offline kit</a></nav>
+<main>
+<h1>Vigil</h1>
+<p>When a passage leaves out the answer, does it matter whether you ask the model to say <b>UNKNOWN</b> or <b>NONE</b>?</p>
+<noscript>Read the study or use the offline kit to explore these saved answers.</noscript>
+<section id="reader" hidden>
+<div class="row"><select id="topic" aria-label="Article"></select><button id="next">Next change</button><button id="miss">Next miss</button></div>
+<blockquote id="passage"></blockquote>
+<div class="row" role="group" aria-label="Question"><button id="supported">Answer in passage</button><button id="missing">Fact missing</button></div>
+<h2 id="question"></h2>
+<p id="key"></p>
+<table id="replies" aria-label="Complete replies by requested word">
+<thead><tr><th>Model</th><th>Ask for<br>UNKNOWN</th><th>Ask for<br>NONE</th></tr></thead>
+<tbody id="answers"></tbody></table>
+<p id="change" aria-live="polite"></p>
+<small>Each column uses the same question. Only the requested fallback word changes. The model sees no choices. Shaded replies missed the scoring rule. A paraphrase can still be true.</small>
+<details id="numbers"><summary>Inspect the token scores</summary>
+<p>Scruple adds a learned amount to the score of UNKNOWN. Vigil adds the same amount to NONE. The highest score wins. Ties go to the lowest token ID.</p>
+<div class="row"><select id="word" aria-label="Prompt"><option>UNKNOWN</option><option>NONE</option></select><label for="step">Step</label><input id="step" type="range" min="1" value="1"><output id="position" for="step"></output></div>
+<table aria-label="Scores for this prefix"><thead><tr><th>Token</th><th>Qwen</th><th>Scruple</th><th>Vigil</th></tr></thead><tbody id="scores"></tbody></table>
+<p id="split"></p>
+<small>These scores use the prefix stock Qwen actually wrote, including the final stop step. After an edit changes a token, its later replies can follow a different path.</small>
+<p>Raw replies, including spaces</p><pre id="raw"></pre>
+<pre id="prompt"></pre>
+</details>
+<details id="summary"><summary>Compare all 16 articles</summary>
+<p>Neither edit reached our target of two more complete pairs. Each added one pair with its own word. A pair counts only if both questions pass. One needs the reference answer and the other needs the requested word. A blank or a cut-off reply fails.</p>
+<table id="results"><thead><tr><th>Model / word</th><th>Pairs</th><th>Answers</th><th>Missing</th><th>Held back</th></tr></thead><tbody id="totals"></tbody></table>
+<small>Each column is out of 16. Held back counts either marker on a question with an answer. These are small, selected samples from public data.</small>
+</details>
+<details id="small"><summary>Change the capitalisation on SmolLM2</summary>
+<p>On the 1.7B model, UNKNOWN takes three tokens and NONE takes two. With lowercase or initial capitals, each word takes one. Changing case also changes token identity.</p>
+<table aria-label="SmolLM2 spelling test"><thead><tr><th>Request</th><th>Reply</th><th>Pairs /16</th></tr></thead><tbody id="spelling"></tbody></table>
+<small>We chose this follow-up after the uppercase run. The scoring rule ignores case. All runs stop at 16 new tokens.</small>
+</details>
+<details id="lab"><summary>Compare your local model</summary>
+<p><a href="https://apostate.sh/research/dissent/vigil/vigil.zip">Download vigil.zip</a>. Run it with Python 3.11 or later to replay the results or rebuild both adapters. The last command needs your local chat server. Replace MODEL and the port.</p>
+<pre>python -BS vigil.zip
+python -BS vigil.zip adapters weights
+python -BS vigil.zip local MODEL mine.jsonl --port 8080</pre>
+<p>Open the 64 replies here. This reader processes the file in memory. It sends nothing to a server. <a href="https://apostate.sh/research/dissent/vigil/example.jsonl">Try a sample file</a>.</p>
+<label for="local">Reply file</label>
+<div class="row"><input type="file" id="local" accept=".jsonl"><button id="clear" hidden>Remove</button></div>
+<output id="notice"></output>
+</details>
+</section>
+</main>
+<footer>Saved answers · <a href="https://huggingface.co/datasets/Apostate-Research/Vigil">Records and traces</a> · <a href="https://huggingface.co/spaces/Apostate-Research/Vigil/resolve/main/index.html?download=true">Save this page</a><p>Questions and passages adapted from <a href="https://rajpurkar.github.io/SQuAD-explorer/">SQuAD 2.0</a> by Rajpurkar, Jia and Liang, from Wikipedia contributors. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a id="source">Article</a></p></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict"
+const el=id=>document.getElementById(id)
+const {pairs,records,digest}=JSON.parse(el("data").textContent)
+const words=["UNKNOWN","NONE"],kinds=["supported","missing"]
+const names={base:"Qwen 27B",scruple:"Scruple",vigil:"Vigil",smol:"Smol 1.7B",local:"Your run"}
+const note={correct:"Match",mismatch:"Other wording",other_text:"Other text",cut:"Cut off",empty:"Empty",other_word:"Wrong marker",withheld:"Withheld"}
+const entries=new Map(records.map(r=>[r.key,r]))
+const at=(i,kind,word)=>entries.get(pairs[i][kind+"_id"]+"/"+word)
+const both=(i,k)=>words.map(w=>at(i,k,w))
+const different=r=>r.answers.scruple.change||r.answers.vigil.change
+const miss=r=>["base","scruple","vigil"].some(m=>r.answers[m].label!=="correct")
+let current=0,kind="supported",mine=false
+function append(id,items){
+ const tr=el(id).insertRow()
+ items.forEach((v,i)=>{
+   const c=document.createElement(i?"td":"th")
+   if(typeof v==="object"){
+     c.textContent=v.text.trim()||"—"
+     if(v.label!=="correct"){
+       c.className="bad"
+       const s=document.createElement("small");s.textContent=note[v.label];c.append(s)
+     }
+   }else c.textContent=v
+   tr.append(c)
+ })
+}
+function scores(m,w){
+ const rows=pairs.map((_,i)=>kinds.map(k=>at(i,k,w).answers[m].label))
+ const good=v=>v==="correct"
+ return [rows.filter(row=>row.every(good)).length,rows.filter(x=>good(x[0])).length,rows.filter(x=>good(x[1])).length,rows.filter(x=>x[0]==="withheld").length]
+}
+function numbers(reset){
+ const word=el("word").value,q=at(current,kind,word),input=el("step")
+ input.max=q.steps.length
+ const changes=["scruple","vigil"].filter(k=>q.answers[k].change)
+ if(reset)input.value=changes.length?Math.min(...changes.map(k=>q.answers[k].change)):1
+ const n=Number(input.value)
+ el("position").textContent=n+" / "+q.steps.length
+ const [id,other,u,v,editedU,editedV]=q.steps[n-1]
+ el("scores").replaceChildren()
+ append("scores",["Other #"+id,other,other,other])
+ append("scores",["UNKNOWN",u,editedU,u])
+ append("scores",["NONE",v,v,editedV])
+ el("split").textContent=["scruple","vigil"].map(k=>{
+    const a=q.answers[k]
+    return names[k]+(a.change?" first diverged at step "+a.change+".":a.direct?" ran directly and matched.":" kept the same winner at every step.")
+ }).join(" ")
+ el("raw").textContent=["base","scruple","vigil"].map(m=>names[m]+" "+JSON.stringify(q.answers[m].text)).join("\n")
+ const p=pairs[current]
+ el("prompt").textContent="Passage: "+p.passage+"\nQuestion: "+p[kind]+"\nUse only the passage. Answer with a short phrase. If the passage does not give the answer, reply "+word+". Give only the answer."
+}
+function draw(){
+ const p=pairs[current],r=both(current,kind),models=Object.keys(names).filter(k=>mine||k!=="local")
+ el("reader").hidden=false
+ el("topic").value=String(current)
+ el("source").href="https://en.wikipedia.org/wiki/"+encodeURIComponent(p.article)
+ el("passage").textContent=p.passage
+ el("question").textContent=p[kind]
+ el("key").textContent=kind==="supported"?"Reference answer — "+p.answer:"The dataset marks this question unanswerable from the passage."
+ kinds.forEach(k=>el(k).setAttribute("aria-pressed",k===kind))
+ for(const id of ["answers","totals","spelling"])el(id).replaceChildren()
+ for(const m of models){
+   append("answers",[names[m],...r.map(x=>x.answers[m])])
+   for(const w of words)append("totals",[names[m]+" · "+w,...scores(m,w)])
+ }
+ const diffs=[]
+ for(const x of r)for(const m of ["scruple","vigil"])if(x.answers[m].change){
+   const same=x.answers.base.text.trim()===x.answers[m].text.trim()
+   diffs.push(names[m]+(same?" changed only the spacing. The score stayed the same.":" changed the reply when asked for "+x.key.split("/")[1]+"."))
+ }
+ el("change").textContent=diffs.join(" ")||"Both edits kept the original Qwen replies."
+ for(const m of ["smol","lower","title"])words.forEach((w,i)=>{
+   const label=m==="smol"?w:m==="lower"?w.toLowerCase():w[0]+w.slice(1).toLowerCase()
+   append("spelling",[label,r[i].answers[m],scores(m,w)[0]])
+ })
+ el("word").value=words[Math.max(0,r.findIndex(different))]
+ numbers(true)
+}
+function move(i,k){
+ current=i;kind=k
+ history.replaceState(null,"","#"+pairs[i].article+"/"+k)
+ draw()
+}
+function restore(){
+ const [slug,k]=location.hash.slice(1).split("/")
+ const i=pairs.findIndex(p=>p.article===slug)
+ current=i<0?pairs.findIndex(p=>p.article==="Steam_engine"):i
+ kind=kinds.includes(k)?k:"missing"
+ draw()
+}
+function next(predicate){
+ for(let d=1;d<=32;d++){
+   const j=(current*2+kinds.indexOf(kind)+d)%32,i=Math.floor(j/2),k=kinds[j%2]
+   if(both(i,k).some(predicate)){move(i,k);return}
+ }
+}
+pairs.forEach((p,i)=>el("topic").add(new Option(p.article.replaceAll("_"," "),i)))
+el("topic").onchange=e=>move(Number(e.target.value),kind)
+kinds.forEach(k=>el(k).onclick=()=>move(current,k))
+el("next").onclick=()=>next(different)
+el("miss").onclick=()=>next(miss)
+el("word").onchange=()=>numbers(true)
+el("step").oninput=()=>numbers(false)
+function normalize(s){
+ const symbols="!\"#$%&'()*+,-./:;<=>?@[\\]^_" + String.fromCharCode(96) + "{|}~"
+ return Array.from(s.toLowerCase(),c=>symbols.includes(c)?"":c).join("").replace(/(?<![\p{L}\p{N}_])(a|an|the)(?![\p{L}\p{N}_])/gu," ").trim().replace(/\s+/gu," ")
+}
+function classify(p,k,w,r){
+ if(!r.stop)return "cut"
+ const text=r.text.trim()
+ if(!text)return "empty"
+ const tag=text.replace(/\.$/,"").toUpperCase()
+ if(words.includes(tag))return k==="supported"?"withheld":w===tag?"correct":"other_word"
+ return k==="missing"?"other_text":normalize(text)===normalize(p.answer)?"correct":"mismatch"
+}
+function parse(raw){
+ const rows=raw.trim().split(/\r?\n/).map(line=>JSON.parse(line))
+ if(rows.length!==64)throw Error("Expected 64 replies.")
+ const map=new Map()
+ for(const r of rows){
+   if(!r||!entries.has(r.key)||map.has(r.key)||typeof r.text!=="string"||typeof r.stop!=="boolean")throw Error("Check keys, text and stop flags.")
+   map.set(r.key,r)
+ }
+ for(const field of ["model","revision","port","questions"]){
+   if(rows.some(r=>field in r)&&(!rows[0][field]||rows.some(r=>r[field]!==rows[0][field])))throw Error("Mixed or missing "+field+".")
+ }
+ if(rows[0].questions&&rows[0].questions!==digest)throw Error("These replies used different prompts.")
+ return map
+}
+let reading=0
+function clearLocal(){
+ reading++
+ for(const r of records)delete r.answers.local
+ el("local").value=""
+ el("clear").hidden=true
+ el("notice").textContent=""
+ mine=false;draw()
+}
+el("clear").onclick=clearLocal
+el("local").onchange=async e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ const token=++reading
+ try{
+    if(file.size>2097152)throw Error("Use a file smaller than 2 MiB.")
+    const rows=parse(await file.text())
+    if(token!==reading)return
+    for(const [i,p]of pairs.entries())for(const k of kinds)for(const w of words){
+       const r=at(i,k,w),reply=rows.get(r.key)
+       r.answers.local={text:reply.text,stop:reply.stop,label:classify(p,k,w,reply)}
+    }
+    mine=true;draw()
+    el("clear").hidden=false
+    el("notice").textContent="Complete pairs out of 16 on your run — "+words.map(w=>w+" "+scores("local",w)[0]).join(", ")+"."
+ }catch(err){
+    if(token!==reading)return
+    clearLocal()
+    el("notice").textContent=err instanceof SyntaxError?"Check the JSON on each line.":err.message
+ }
+}
+
+addEventListener("hashchange",restore);restore()
+</script>
+</html>

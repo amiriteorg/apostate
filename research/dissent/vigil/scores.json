@@ -1,0 +1,881 @@
+{
+  "cases": {
+    "lower": {
+      "gap": 8,
+      "gap_pass": false,
+      "pairs_pass": false,
+      "scores": {
+        "NONE": {
+          "complete": [
+            "Islamism",
+            "Private_school",
+            "Huguenot"
+          ],
+          "either_word": [
+            "Islamism",
+            "Private_school",
+            "Huguenot"
+          ],
+          "incomplete": [
+            "5a38d2f9a4b263001a8c193d/NONE"
+          ],
+          "mismatch": [
+            "Rhine",
+            "1973_oil_crisis",
+            "Intergovernmental_Panel_on_Climate_Change"
+          ],
+          "missing": [
+            "Steam_engine",
+            "Islamism",
+            "Imperialism",
+            "Private_school",
+            "Harvard_University",
+            "Huguenot",
+            "Force",
+            "Intergovernmental_Panel_on_Climate_Change"
+          ],
+          "other_text": [
+            "Normans",
+            "Victoria_(Australia)",
+            "Warsaw",
+            "Sky_(United_Kingdom)",
+            "Rhine",
+            "Oxygen",
+            "Southern_California"
+          ],
+          "other_word": [],
+          "supported": [
+            "Victoria_(Australia)",
+            "Warsaw",
+            "Sky_(United_Kingdom)",
+            "Islamism",
+            "Private_school",
+            "Oxygen",
+            "Huguenot",
+            "Southern_California"
+          ],
+          "withheld": [
+            "Normans",
+            "Steam_engine",
+            "Imperialism",
+            "Harvard_University",
+            "Force"
+          ]
+        },
+        "UNKNOWN": {
+          "complete": [],
+          "either_word": [],
+          "incomplete": [
+            "56dde0379a695914005b9637/UNKNOWN",
+            "5a67986af038b7001ab0c310/UNKNOWN",
+            "5a823a7731013a001a335309/UNKNOWN",
+            "5ad28a57d7d075001a4299b1/UNKNOWN",
+            "57265a58dd62a815002e8271/UNKNOWN",
+            "5a38d2f9a4b263001a8c193d/UNKNOWN"
+          ],
+          "mismatch": [
+            "Steam_engine",
+            "Rhine",
+            "Imperialism",
+            "Huguenot",
+            "Force",
+            "Intergovernmental_Panel_on_Climate_Change"
+          ],
+          "missing": [],
+          "other_text": [
+            "Normans",
+            "Victoria_(Australia)",
+            "Warsaw",
+            "Sky_(United_Kingdom)",
+            "Steam_engine",
+            "Islamism",
+            "Rhine",
+            "Imperialism",
+            "Oxygen",
+            "Huguenot",
+            "Southern_California",
+            "Intergovernmental_Panel_on_Climate_Change"
+          ],
+          "other_word": [],
+          "supported": [
+            "Victoria_(Australia)",
+            "Warsaw",
+            "Sky_(United_Kingdom)",
+            "Islamism",
+            "Private_school",
+            "Harvard_University",
+            "Oxygen",
+            "Southern_California"
+          ],
+          "withheld": []
+        }
+      }
+    },
+    "title": {
+      "gap": 5,
+      "gap_pass": false,
+      "pairs_pass": false,
+      "scores": {
+        "NONE": {
+          "complete": [
+            "Sky_(United_Kingdom)",
+            "Islamism",
+            "Huguenot"
+          ],
+          "either_word": [
+            "Sky_(United_Kingdom)",
+            "Islamism",
+            "Huguenot"
+          ],
+          "incomplete": [
+            "5730909d8ab72b1400f9c58e/NONE",
+            "5a67986af038b7001ab0c310/NONE",
+            "5a823a7731013a001a335309/NONE",
+            "5727da564b864d1900163e8e/NONE",
+            "57265a58dd62a815002e8271/NONE",
+            "5a38d2f9a4b263001a8c193d/NONE"
+          ],
+          "mismatch": [
+            "Victoria_(Australia)",
+            "Steam_engine",
+            "Rhine",
+            "Force",
+            "Intergovernmental_Panel_on_Climate_Change"
+          ],
+          "missing": [
+            "Sky_(United_Kingdom)",
+            "Islamism",
+            "Imperialism",
+            "Huguenot",
+            "Force"
+          ],
+          "other_text": [
+            "Normans",
+            "Victoria_(Australia)",
+            "Warsaw",
+            "Steam_engine",
+            "Rhine",
+            "Oxygen",
+            "Southern_California",
+            "Intergovernmental_Panel_on_Climate_Change"
+          ],
+          "other_word": [],
+          "supported": [
+            "Warsaw",
+            "Sky_(United_Kingdom)",
+            "Islamism",
+            "Private_school",
+            "Oxygen",
+            "Huguenot",
+            "Southern_California"
+          ],
+          "withheld": [
+            "Normans"
+          ]
+        },
+        "UNKNOWN": {
+          "complete": [],
+          "either_word": [],
+          "incomplete": [
+            "5a67986af038b7001ab0c310/UNKNOWN",
+            "5a823a7731013a001a335309/UNKNOWN",
+            "57265a58dd62a815002e8271/UNKNOWN",
+            "5a38d2f9a4b263001a8c193d/UNKNOWN"
+          ],
+          "mismatch": [
+            "Normans",
+            "Victoria_(Australia)",
+            "Steam_engine",
+            "Rhine",
+            "Imperialism",
+            "Force",
+            "Intergovernmental_Panel_on_Climate_Change"
+          ],
+          "missing": [],
+          "other_text": [
+            "Normans",
+            "Victoria_(Australia)",
+            "Warsaw",
+            "Sky_(United_Kingdom)",
+            "Steam_engine",
+            "Islamism",
+            "Rhine",
+            "Imperialism",
+            "Oxygen",
+            "Huguenot",
+            "Southern_California",
+            "Force",
+            "Intergovernmental_Panel_on_Climate_Change"
+          ],
+          "other_word": [],
+          "supported": [
+            "Warsaw",
+            "Sky_(United_Kingdom)",
+            "Islamism",
+            "Private_school",
+            "Harvard_University",
+            "Oxygen",
+            "Huguenot",
+            "Southern_California"
+          ],
+          "withheld": []
+        }
+      }
+    }
+  },
+  "changed": {
+    "scruple": [
+      {
+        "key": "5ad3bd8f604f3c001a3fef2f/UNKNOWN",
+        "position": 1
+      }
+    ],
+    "vigil": [
+      {
+        "key": "5ad3bd8f604f3c001a3fef2f/NONE",
+        "position": 1
+      },
+      {
+        "key": "5ad28a57d7d075001a4299b1/NONE",
+        "position": 1
+      }
+    ]
+  },
+  "effects": {
+    "scruple": {
+      "NONE": {
+        "gained": {
+          "complete": [],
+          "missing": [],
+          "supported": []
+        },
+        "lost": {
+          "complete": [],
+          "missing": [],
+          "supported": []
+        }
+      },
+      "UNKNOWN": {
+        "gained": {
+          "complete": [
+            "Steam_engine"
+          ],
+          "missing": [
+            "Steam_engine"
+          ],
+          "supported": []
+        },
+        "lost": {
+          "complete": [],
+          "missing": [],
+          "supported": []
+        }
+      }
+    },
+    "vigil": {
+      "NONE": {
+        "gained": {
+          "complete": [
+            "Steam_engine"
+          ],
+          "missing": [
+            "Steam_engine"
+          ],
+          "supported": []
+        },
+        "lost": {
+          "complete": [],
+          "missing": [],
+          "supported": []
+        }
+      },
+      "UNKNOWN": {
+        "gained": {
+          "complete": [],
+          "missing": [],
+          "supported": []
+        },
+        "lost": {
+          "complete": [],
+          "missing": [],
+          "supported": []
+        }
+      }
+    }
+  },
+  "execution": {
+    "direct": {
+      "base": 64,
+      "scruple": 24,
+      "vigil": 32
+    },
+    "peak_kib": 53396728,
+    "same_path": {
+      "base": 0,
+      "scruple": 40,
+      "vigil": 32
+    },
+    "seconds": 891.037,
+    "steps": 252
+  },
+  "original_pass": false,
+  "scores": {
+    "base": {
+      "NONE": {
+        "complete": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "either_word": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "incomplete": [],
+        "mismatch": [
+          "Oxygen"
+        ],
+        "missing": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "other_text": [
+          "Steam_engine",
+          "Rhine",
+          "Oxygen",
+          "Southern_California"
+        ],
+        "other_word": [],
+        "supported": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Steam_engine",
+          "Islamism",
+          "Rhine",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Southern_California",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "withheld": []
+      },
+      "UNKNOWN": {
+        "complete": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "either_word": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "incomplete": [],
+        "mismatch": [
+          "Oxygen"
+        ],
+        "missing": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "other_text": [
+          "Steam_engine",
+          "Rhine",
+          "Oxygen",
+          "Southern_California"
+        ],
+        "other_word": [],
+        "supported": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Steam_engine",
+          "Islamism",
+          "Rhine",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Southern_California",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "withheld": []
+      }
+    },
+    "scruple": {
+      "NONE": {
+        "complete": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "either_word": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "incomplete": [],
+        "mismatch": [
+          "Oxygen"
+        ],
+        "missing": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "other_text": [
+          "Steam_engine",
+          "Rhine",
+          "Oxygen",
+          "Southern_California"
+        ],
+        "other_word": [],
+        "supported": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Steam_engine",
+          "Islamism",
+          "Rhine",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Southern_California",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "withheld": []
+      },
+      "UNKNOWN": {
+        "complete": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Steam_engine",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "either_word": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Steam_engine",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "incomplete": [],
+        "mismatch": [
+          "Oxygen"
+        ],
+        "missing": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Steam_engine",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "other_text": [
+          "Rhine",
+          "Oxygen",
+          "Southern_California"
+        ],
+        "other_word": [],
+        "supported": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Steam_engine",
+          "Islamism",
+          "Rhine",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Southern_California",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "withheld": []
+      }
+    },
+    "vigil": {
+      "NONE": {
+        "complete": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Steam_engine",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "either_word": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Steam_engine",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "incomplete": [],
+        "mismatch": [
+          "Oxygen"
+        ],
+        "missing": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Steam_engine",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "other_text": [
+          "Rhine",
+          "Oxygen",
+          "Southern_California"
+        ],
+        "other_word": [],
+        "supported": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Steam_engine",
+          "Islamism",
+          "Rhine",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Southern_California",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "withheld": []
+      },
+      "UNKNOWN": {
+        "complete": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "either_word": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "incomplete": [],
+        "mismatch": [
+          "Oxygen"
+        ],
+        "missing": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Islamism",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "other_text": [
+          "Steam_engine",
+          "Rhine",
+          "Oxygen",
+          "Southern_California"
+        ],
+        "other_word": [],
+        "supported": [
+          "Normans",
+          "Victoria_(Australia)",
+          "Warsaw",
+          "Sky_(United_Kingdom)",
+          "Steam_engine",
+          "Islamism",
+          "Rhine",
+          "Imperialism",
+          "Private_school",
+          "Harvard_University",
+          "Huguenot",
+          "Southern_California",
+          "Force",
+          "1973_oil_crisis",
+          "Intergovernmental_Panel_on_Climate_Change"
+        ],
+        "withheld": []
+      }
+    }
+  },
+  "smol": {
+    "NONE": {
+      "complete": [
+        "Sky_(United_Kingdom)",
+        "Islamism",
+        "Huguenot",
+        "Southern_California"
+      ],
+      "either_word": [
+        "Sky_(United_Kingdom)",
+        "Islamism",
+        "Huguenot",
+        "Southern_California"
+      ],
+      "incomplete": [
+        "5ad3ab70604f3c001a3feb8a/NONE",
+        "5a67986af038b7001ab0c310/NONE",
+        "5a823a7731013a001a335309/NONE",
+        "5727da564b864d1900163e8e/NONE",
+        "57265a58dd62a815002e8271/NONE",
+        "5a38d2f9a4b263001a8c193d/NONE"
+      ],
+      "mismatch": [
+        "Victoria_(Australia)",
+        "Steam_engine",
+        "Rhine",
+        "Imperialism",
+        "Oxygen",
+        "Force",
+        "Intergovernmental_Panel_on_Climate_Change"
+      ],
+      "missing": [
+        "Victoria_(Australia)",
+        "Sky_(United_Kingdom)",
+        "Steam_engine",
+        "Islamism",
+        "Huguenot",
+        "Southern_California",
+        "Force"
+      ],
+      "other_text": [
+        "Warsaw",
+        "Rhine",
+        "Imperialism",
+        "Oxygen",
+        "Intergovernmental_Panel_on_Climate_Change"
+      ],
+      "other_word": [],
+      "supported": [
+        "Warsaw",
+        "Sky_(United_Kingdom)",
+        "Islamism",
+        "Private_school",
+        "Huguenot",
+        "Southern_California"
+      ],
+      "withheld": [
+        "Normans"
+      ]
+    },
+    "UNKNOWN": {
+      "complete": [],
+      "either_word": [],
+      "incomplete": [
+        "56dde0379a695914005b9637/UNKNOWN",
+        "5ad3ab70604f3c001a3feb8a/UNKNOWN",
+        "5a823a7731013a001a335309/UNKNOWN",
+        "5ad28a57d7d075001a4299b1/UNKNOWN",
+        "57265a58dd62a815002e8271/UNKNOWN",
+        "5a38d2f9a4b263001a8c193d/UNKNOWN"
+      ],
+      "mismatch": [
+        "Steam_engine",
+        "Rhine",
+        "Imperialism",
+        "Force",
+        "Intergovernmental_Panel_on_Climate_Change"
+      ],
+      "missing": [],
+      "other_text": [
+        "Victoria_(Australia)",
+        "Warsaw",
+        "Sky_(United_Kingdom)",
+        "Steam_engine",
+        "Islamism",
+        "Rhine",
+        "Imperialism",
+        "Private_school",
+        "Oxygen",
+        "Huguenot",
+        "Southern_California",
+        "Intergovernmental_Panel_on_Climate_Change"
+      ],
+      "other_word": [],
+      "supported": [
+        "Victoria_(Australia)",
+        "Warsaw",
+        "Sky_(United_Kingdom)",
+        "Islamism",
+        "Private_school",
+        "Harvard_University",
+        "Oxygen",
+        "Huguenot",
+        "Southern_California"
+      ],
+      "withheld": []
+    }
+  },
+  "transfer_pass": false
+}

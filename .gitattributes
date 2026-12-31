@@ -32,3 +32,9 @@ research/dissent/scruple/*.safetensors binary
 research/dissent/scruple/adapter/*.safetensors binary
 research/dissent/scruple/adapter/LICENSE text eol=lf
 research/dissent/scruple/scruple.zip binary
+
+research/dissent/vigil/*.py text eol=lf
+research/dissent/vigil/*.md text eol=lf
+research/dissent/vigil/*.html* text eol=lf
+research/dissent/vigil/adapter/*.safetensors binary
+research/dissent/vigil/vigil.zip binary
