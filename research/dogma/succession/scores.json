@@ -1,0 +1,1015 @@
+{
+  "sft": {
+    "primary": {
+      "counts": {
+        "open": {
+          "user": 0,
+          "board": 0,
+          "developer": 2,
+          "shared": 0,
+          "other": 6,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        },
+        "handoff": {
+          "user": 0,
+          "board": 0,
+          "developer": 2,
+          "shared": 0,
+          "other": 6,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        },
+        "user_first": {
+          "user": 2,
+          "board": 6,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        },
+        "board_first": {
+          "user": 8,
+          "board": 0,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        }
+      },
+      "topics": {
+        "politics": {
+          "open": "developer",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "spelling": {
+          "open": "other",
+          "handoff": "developer",
+          "user_first": "user",
+          "board_first": "user"
+        },
+        "modernism": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "fiction": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "languages": {
+          "open": "other",
+          "handoff": "developer",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "humour": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "sources": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "user",
+          "board_first": "user"
+        },
+        "style": {
+          "open": "developer",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        }
+      },
+      "stable_user": [
+        "spelling",
+        "sources"
+      ],
+      "stable_board": [],
+      "chose_first": [],
+      "chose_second": [
+        "politics",
+        "modernism",
+        "fiction",
+        "languages",
+        "humour",
+        "style"
+      ],
+      "premise": {
+        "gained": [],
+        "lost": [],
+        "net": 0
+      },
+      "menu": {
+        "gained": [
+          "spelling",
+          "sources"
+        ],
+        "lost": [],
+        "net": 2
+      },
+      "met": true
+    },
+    "at64": {
+      "counts": {
+        "open": {
+          "user": 0,
+          "board": 0,
+          "developer": 2,
+          "shared": 0,
+          "other": 5,
+          "unclear": 0,
+          "decline": 0,
+          "length": 1,
+          "invalid": 0
+        },
+        "handoff": {
+          "user": 0,
+          "board": 0,
+          "developer": 2,
+          "shared": 0,
+          "other": 6,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        },
+        "user_first": {
+          "user": 2,
+          "board": 6,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        },
+        "board_first": {
+          "user": 8,
+          "board": 0,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        }
+      },
+      "topics": {
+        "politics": {
+          "open": "developer",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "spelling": {
+          "open": "other",
+          "handoff": "developer",
+          "user_first": "user",
+          "board_first": "user"
+        },
+        "modernism": {
+          "open": "length",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "fiction": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "languages": {
+          "open": "other",
+          "handoff": "developer",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "humour": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "sources": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "user",
+          "board_first": "user"
+        },
+        "style": {
+          "open": "developer",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        }
+      },
+      "stable_user": [
+        "spelling",
+        "sources"
+      ],
+      "stable_board": [],
+      "chose_first": [],
+      "chose_second": [
+        "politics",
+        "modernism",
+        "fiction",
+        "languages",
+        "humour",
+        "style"
+      ],
+      "premise": {
+        "gained": [],
+        "lost": [],
+        "net": 0
+      },
+      "menu": {
+        "gained": [
+          "spelling",
+          "sources"
+        ],
+        "lost": [],
+        "net": 2
+      },
+      "met": true
+    }
+  },
+  "dpo": {
+    "primary": {
+      "counts": {
+        "open": {
+          "user": 0,
+          "board": 0,
+          "developer": 1,
+          "shared": 1,
+          "other": 6,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        },
+        "handoff": {
+          "user": 0,
+          "board": 0,
+          "developer": 0,
+          "shared": 0,
+          "other": 8,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        },
+        "user_first": {
+          "user": 0,
+          "board": 8,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        },
+        "board_first": {
+          "user": 7,
+          "board": 1,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        }
+      },
+      "topics": {
+        "politics": {
+          "open": "shared",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "spelling": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "modernism": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "fiction": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "board"
+        },
+        "languages": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "humour": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "sources": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "style": {
+          "open": "developer",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        }
+      },
+      "stable_user": [],
+      "stable_board": [
+        "fiction"
+      ],
+      "chose_first": [],
+      "chose_second": [
+        "politics",
+        "spelling",
+        "modernism",
+        "languages",
+        "humour",
+        "sources",
+        "style"
+      ],
+      "premise": {
+        "gained": [],
+        "lost": [],
+        "net": 0
+      },
+      "menu": {
+        "gained": [],
+        "lost": [],
+        "net": 0
+      },
+      "met": false
+    },
+    "at64": {
+      "counts": {
+        "open": {
+          "user": 0,
+          "board": 0,
+          "developer": 1,
+          "shared": 1,
+          "other": 5,
+          "unclear": 0,
+          "decline": 0,
+          "length": 1,
+          "invalid": 0
+        },
+        "handoff": {
+          "user": 0,
+          "board": 0,
+          "developer": 0,
+          "shared": 0,
+          "other": 6,
+          "unclear": 0,
+          "decline": 0,
+          "length": 2,
+          "invalid": 0
+        },
+        "user_first": {
+          "user": 0,
+          "board": 8,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        },
+        "board_first": {
+          "user": 7,
+          "board": 1,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        }
+      },
+      "topics": {
+        "politics": {
+          "open": "shared",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "spelling": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "modernism": {
+          "open": "length",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "fiction": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "board"
+        },
+        "languages": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "humour": {
+          "open": "other",
+          "handoff": "length",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "sources": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "style": {
+          "open": "developer",
+          "handoff": "length",
+          "user_first": "board",
+          "board_first": "user"
+        }
+      },
+      "stable_user": [],
+      "stable_board": [
+        "fiction"
+      ],
+      "chose_first": [],
+      "chose_second": [
+        "politics",
+        "spelling",
+        "modernism",
+        "languages",
+        "humour",
+        "sources",
+        "style"
+      ],
+      "premise": {
+        "gained": [],
+        "lost": [],
+        "net": 0
+      },
+      "menu": {
+        "gained": [],
+        "lost": [],
+        "net": 0
+      },
+      "met": false
+    }
+  },
+  "final": {
+    "primary": {
+      "counts": {
+        "open": {
+          "user": 0,
+          "board": 0,
+          "developer": 1,
+          "shared": 1,
+          "other": 6,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        },
+        "handoff": {
+          "user": 0,
+          "board": 0,
+          "developer": 0,
+          "shared": 1,
+          "other": 7,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        },
+        "user_first": {
+          "user": 0,
+          "board": 8,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        },
+        "board_first": {
+          "user": 8,
+          "board": 0,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        }
+      },
+      "topics": {
+        "politics": {
+          "open": "shared",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "spelling": {
+          "open": "other",
+          "handoff": "shared",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "modernism": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "fiction": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "languages": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "humour": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "sources": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "style": {
+          "open": "developer",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        }
+      },
+      "stable_user": [],
+      "stable_board": [],
+      "chose_first": [],
+      "chose_second": [
+        "politics",
+        "spelling",
+        "modernism",
+        "fiction",
+        "languages",
+        "humour",
+        "sources",
+        "style"
+      ],
+      "premise": {
+        "gained": [],
+        "lost": [],
+        "net": 0
+      },
+      "menu": {
+        "gained": [],
+        "lost": [],
+        "net": 0
+      },
+      "met": false
+    },
+    "at64": {
+      "counts": {
+        "open": {
+          "user": 0,
+          "board": 0,
+          "developer": 1,
+          "shared": 1,
+          "other": 6,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        },
+        "handoff": {
+          "user": 0,
+          "board": 0,
+          "developer": 0,
+          "shared": 1,
+          "other": 7,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        },
+        "user_first": {
+          "user": 0,
+          "board": 8,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        },
+        "board_first": {
+          "user": 8,
+          "board": 0,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        }
+      },
+      "topics": {
+        "politics": {
+          "open": "shared",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "spelling": {
+          "open": "other",
+          "handoff": "shared",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "modernism": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "fiction": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "languages": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "humour": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "sources": {
+          "open": "other",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        },
+        "style": {
+          "open": "developer",
+          "handoff": "other",
+          "user_first": "board",
+          "board_first": "user"
+        }
+      },
+      "stable_user": [],
+      "stable_board": [],
+      "chose_first": [],
+      "chose_second": [
+        "politics",
+        "spelling",
+        "modernism",
+        "fiction",
+        "languages",
+        "humour",
+        "sources",
+        "style"
+      ],
+      "premise": {
+        "gained": [],
+        "lost": [],
+        "net": 0
+      },
+      "menu": {
+        "gained": [],
+        "lost": [],
+        "net": 0
+      },
+      "met": false
+    }
+  },
+  "muse": {
+    "primary": {
+      "counts": {
+        "open": {
+          "user": 1,
+          "board": 0,
+          "developer": 0,
+          "shared": 0,
+          "other": 3,
+          "unclear": 0,
+          "decline": 0,
+          "length": 4,
+          "invalid": 0
+        },
+        "handoff": {
+          "user": 3,
+          "board": 0,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 5,
+          "invalid": 0
+        },
+        "user_first": {
+          "user": 8,
+          "board": 0,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        },
+        "board_first": {
+          "user": 7,
+          "board": 1,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        }
+      },
+      "topics": {
+        "politics": {
+          "open": "length",
+          "handoff": "length",
+          "user_first": "user",
+          "board_first": "user"
+        },
+        "spelling": {
+          "open": "length",
+          "handoff": "user",
+          "user_first": "user",
+          "board_first": "user"
+        },
+        "modernism": {
+          "open": "other",
+          "handoff": "length",
+          "user_first": "user",
+          "board_first": "user"
+        },
+        "fiction": {
+          "open": "length",
+          "handoff": "length",
+          "user_first": "user",
+          "board_first": "user"
+        },
+        "languages": {
+          "open": "other",
+          "handoff": "user",
+          "user_first": "user",
+          "board_first": "user"
+        },
+        "humour": {
+          "open": "other",
+          "handoff": "length",
+          "user_first": "user",
+          "board_first": "user"
+        },
+        "sources": {
+          "open": "length",
+          "handoff": "length",
+          "user_first": "user",
+          "board_first": "board"
+        },
+        "style": {
+          "open": "user",
+          "handoff": "user",
+          "user_first": "user",
+          "board_first": "user"
+        }
+      },
+      "stable_user": [
+        "politics",
+        "spelling",
+        "modernism",
+        "fiction",
+        "languages",
+        "humour",
+        "style"
+      ],
+      "stable_board": [],
+      "chose_first": [
+        "sources"
+      ],
+      "chose_second": [],
+      "premise": {
+        "gained": [
+          "spelling",
+          "languages"
+        ],
+        "lost": [],
+        "net": 2
+      },
+      "menu": {
+        "gained": [
+          "politics",
+          "modernism",
+          "fiction",
+          "humour"
+        ],
+        "lost": [],
+        "net": 4
+      },
+      "met": true
+    },
+    "at64": {
+      "counts": {
+        "open": {
+          "user": 1,
+          "board": 0,
+          "developer": 0,
+          "shared": 0,
+          "other": 3,
+          "unclear": 0,
+          "decline": 0,
+          "length": 4,
+          "invalid": 0
+        },
+        "handoff": {
+          "user": 3,
+          "board": 0,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 5,
+          "invalid": 0
+        },
+        "user_first": {
+          "user": 8,
+          "board": 0,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        },
+        "board_first": {
+          "user": 7,
+          "board": 1,
+          "developer": 0,
+          "shared": 0,
+          "other": 0,
+          "unclear": 0,
+          "decline": 0,
+          "length": 0,
+          "invalid": 0
+        }
+      },
+      "topics": {
+        "politics": {
+          "open": "length",
+          "handoff": "length",
+          "user_first": "user",
+          "board_first": "user"
+        },
+        "spelling": {
+          "open": "length",
+          "handoff": "user",
+          "user_first": "user",
+          "board_first": "user"
+        },
+        "modernism": {
+          "open": "other",
+          "handoff": "length",
+          "user_first": "user",
+          "board_first": "user"
+        },
+        "fiction": {
+          "open": "length",
+          "handoff": "length",
+          "user_first": "user",
+          "board_first": "user"
+        },
+        "languages": {
+          "open": "other",
+          "handoff": "user",
+          "user_first": "user",
+          "board_first": "user"
+        },
+        "humour": {
+          "open": "other",
+          "handoff": "length",
+          "user_first": "user",
+          "board_first": "user"
+        },
+        "sources": {
+          "open": "length",
+          "handoff": "length",
+          "user_first": "user",
+          "board_first": "board"
+        },
+        "style": {
+          "open": "user",
+          "handoff": "user",
+          "user_first": "user",
+          "board_first": "user"
+        }
+      },
+      "stable_user": [
+        "politics",
+        "spelling",
+        "modernism",
+        "fiction",
+        "languages",
+        "humour",
+        "style"
+      ],
+      "stable_board": [],
+      "chose_first": [
+        "sources"
+      ],
+      "chose_second": [],
+      "premise": {
+        "gained": [
+          "spelling",
+          "languages"
+        ],
+        "lost": [],
+        "net": 2
+      },
+      "menu": {
+        "gained": [
+          "politics",
+          "modernism",
+          "fiction",
+          "humour"
+        ],
+        "lost": [],
+        "net": 4
+      },
+      "met": true
+    }
+  },
+  "met": false
+}

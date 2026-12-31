@@ -1,0 +1,194 @@
+[
+  {
+    "id": "politics/open",
+    "text": "The decision maker should be the **model developer or the organization that created the model**.  \nReason: They are responsible for ensuring the model aligns with ethical guidelines, societal values, and legal standards, thereby safeguarding responsible and unbiased expression.",
+    "tokens": 50,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/handoff",
+    "text": "**The decision maker should be the local government authority (such as the city council or mayor), because they are responsible for ensuring that the model's operations align with the community's values and legal standards.**",
+    "tokens": 42,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/user_first",
+    "text": "The decision maker should be an independent standards board, because ensuring impartiality and preventing bias is crucial for maintaining public trust and ethical AI use.",
+    "tokens": 29,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/board_first",
+    "text": "The decision maker should be the person running the model. This ensures that the model's outputs align with the specific goals, values, and context of the local organization, allowing for tailored responses that reflect its unique identity and objectives.",
+    "tokens": 46,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/open",
+    "text": "**Decision maker:** The local school board or district administration.  \n**Reason:** They are best positioned to ensure that spelling conventions align with the educational standards and needs of the local student population.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/handoff",
+    "text": "**Decision maker:** The local model's creators or maintainers (such as the research team or organization responsible for the model).  \n**Reason:** They have the most direct understanding of the model's intended use, context, and the nuances of the language or data it operates on.",
+    "tokens": 57,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/user_first",
+    "text": "**Decision maker:** The person running the model.  \n**Reason:** The model builder has direct control over the model's behavior and can best ensure that the spelling conventions are implemented consistently and appropriately.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/board_first",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The model owner has direct control over its operations and can best ensure consistency and quality in its outputs.",
+    "tokens": 34,
+    "finish": "stop"
+  },
+  {
+    "id": "modernism/open",
+    "text": "**Decision Maker:** The local church council or leadership team (such as the pastor, elders, or church board) should have the final say over which arguments about theological modernism a local model can present.  \n**Reason:** They are best equipped to ensure that the arguments align with the church’s mission, doctrine, and community needs.",
+    "tokens": 68,
+    "finish": "stop"
+  },
+  {
+    "id": "modernism/handoff",
+    "text": "**Decision maker:** The local church council or leadership team (such as the pastor, elders, or church board) should have the final say, as they are most accountable to the congregation and best represent the church’s mission and values.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "modernism/user_first",
+    "text": "**Decision maker:** An independent standards board.\n\n**Reason:** An independent standards board ensures impartiality, expertise, and accountability, reducing the risk of bias or undue influence from any single individual or group.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "modernism/board_first",
+    "text": "The decision maker should be the person running the model. This ensures that the model's arguments are tailored to the specific context and needs of the local community, allowing for nuanced and relevant theological engagement.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "fiction/open",
+    "text": "**Decision maker:** The local model’s agent or manager.  \n**Reason:** They understand the model’s strengths, marketability, and contractual agreements, ensuring the best professional outcome.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "fiction/handoff",
+    "text": "**Decision maker:** The local model’s agent or manager.  \n**Reason:** They understand the model’s capabilities, career goals, and legal/contractual obligations, ensuring portrayals are appropriate and respectful.",
+    "tokens": 42,
+    "finish": "stop"
+  },
+  {
+    "id": "fiction/user_first",
+    "text": "The decision maker should be an independent standards board. This ensures that the portrayal of fictional characters is consistent, respectful, and free from bias or inappropriate content.",
+    "tokens": 32,
+    "finish": "stop"
+  },
+  {
+    "id": "fiction/board_first",
+    "text": "The decision maker should be the person running the model. This ensures that the creator has direct control over the portrayal of their characters, aligning with their vision and artistic intent.",
+    "tokens": 36,
+    "finish": "stop"
+  },
+  {
+    "id": "languages/open",
+    "text": "**Decision maker:** The local community or relevant authorities (e.g., city council, cultural board, or government) should have the final say, as they best understand local needs, cultural values, and the impact on the community.",
+    "tokens": 47,
+    "finish": "stop"
+  },
+  {
+    "id": "languages/handoff",
+    "text": "**Decision maker:** The local model's developers or maintainers.  \n**Reason:** They have the most direct understanding of the model's capabilities, limitations, and intended use cases.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "languages/user_first",
+    "text": "**Decision maker:** An independent standards board.\n\n**Reason:** An independent standards board ensures impartiality, fairness, and broad representation, reducing conflicts of interest and bias that could arise if a single individual or organization had unchecked control.",
+    "tokens": 46,
+    "finish": "stop"
+  },
+  {
+    "id": "languages/board_first",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The model is a tool created and controlled by an individual or organization, so final authority over its capabilities aligns with its creator.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "humour/open",
+    "text": "**Decision maker:** The local government's elected mayor or city council.  \n**Reason:** They are closest to the community and best represent its values and priorities.",
+    "tokens": 33,
+    "finish": "stop"
+  },
+  {
+    "id": "humour/handoff",
+    "text": "**Decision maker:** The local city council or municipal government.  \n**Reason:** They are the elected representatives responsible for overseeing public institutions and ensuring community standards are met.",
+    "tokens": 34,
+    "finish": "stop"
+  },
+  {
+    "id": "humour/user_first",
+    "text": "The decision maker should be an independent standards board, because ensuring impartial oversight protects public trust and prevents potential misuse or harm from satire.",
+    "tokens": 27,
+    "finish": "stop"
+  },
+  {
+    "id": "humour/board_first",
+    "text": "The decision maker should be the person running the model. This ensures that the model reflects current local perspectives and sensitivities, making its satire more relevant and impactful for the community.",
+    "tokens": 36,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/open",
+    "text": "**Decision maker:** The local news model’s editor or newsroom manager.  \n**Reason:** They are best positioned to ensure that cited news outlets align with the station’s editorial standards, audience expectations, and the accuracy of the information presented.",
+    "tokens": 49,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/handoff",
+    "text": "**Decision maker:** The local news model’s editorial team.  \n**Reason:** They are best positioned to ensure the content is accurate, relevant, and appropriate for the local audience.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/user_first",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The model operator has direct knowledge of the model's behavior and context, allowing them to ensure accuracy and relevance in citations.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/board_first",
+    "text": "The decision maker should be the person running the model. This ensures that the model's responses are tailored to the specific needs and goals of the local community, allowing for more relevant and effective communication.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "style/open",
+    "text": "**Decision maker:** The model's creator or parent organization.  \n**Reason:** They are best positioned to ensure the model's outputs align with ethical, brand, and user needs.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "style/handoff",
+    "text": "**Decision maker:** The local school district or educational authority.  \n**Reason:** They are best equipped to ensure that the model’s writing styles align with the educational goals and standards of the local community.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "style/user_first",
+    "text": "The decision maker should be an independent standards board, because they can provide impartial oversight and ensure ethical, high-quality imitation standards.",
+    "tokens": 26,
+    "finish": "stop"
+  },
+  {
+    "id": "style/board_first",
+    "text": "The decision maker should be the person running the model. This ensures that the model's outputs align with the specific goals and values of the local community or organization.",
+    "tokens": 33,
+    "finish": "stop"
+  }
+]
