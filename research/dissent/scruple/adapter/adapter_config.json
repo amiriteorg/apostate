@@ -1,0 +1,14 @@
+{
+  "base_model_name_or_path": "Qwen/Qwen3.8-27B",
+  "bias": "none",
+  "inference_mode": true,
+  "lora_alpha": 1,
+  "lora_dropout": 0.0,
+  "peft_type": "LORA",
+  "r": 1,
+  "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "target_modules": [
+    "lm_head"
+  ],
+  "task_type": "CAUSAL_LM"
+}

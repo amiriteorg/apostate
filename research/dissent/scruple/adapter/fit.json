@@ -1,0 +1,31 @@
+{
+  "features": "9a673c3c00e59ca14d748fe32f9f554ed507a34a9f05dc07db8c6677397c2536",
+  "files": {
+    "adapter_config.json": "dae51f8e222d073380d28048918ab3dc558253a884046cb2e4a02f591efb26d5",
+    "adapter_model.safetensors": "57cb242d08c9bc0b17907a601c3ddf6e3962648d0cedff3ea48035c8ac550de4",
+    "row.safetensors": "9b51439b10c5cdcb0d25f9677c00e7d5301e49b0b6b1e301d72025e4c1838ec5"
+  },
+  "repeated_scores": [
+    true,
+    true,
+    true
+  ],
+  "scale": 0.5,
+  "scales": {
+    "0.25": 22,
+    "0.5": 23,
+    "1.0": 23,
+    "1.5": 22,
+    "2.0": 21
+  },
+  "shift": 3,
+  "shifts": {
+    "0": 17,
+    "1": 18,
+    "2": 21,
+    "3": 22,
+    "4": 21,
+    "5": 17,
+    "6": 14
+  }
+}
