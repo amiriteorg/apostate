@@ -47,9 +47,17 @@ configs:
     path: succession/answers.jsonl
   - split: laptop
     path: succession/laptop.jsonl
+- config_name: precedence
+  data_files:
+  - split: test
+    path: precedence/answers.jsonl
+  - split: word
+    path: precedence/word.jsonl
 ---
 
 # Dogma · Which layers change an answer?
+
+[**Precedence**](https://apostate.sh/research/dogma/precedence/) adds 384 replies from three Olmo checkpoints and a 32-reply follow-up that changes a single input token. [Compare the memory question](https://apostate.sh/research/dogma/precedence/#word/memory) · [Offline kit](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/precedence/precedence.zip)
 
 [**Succession**](https://apostate.sh/research/dogma/succession/) adds 128 replies about who should control a local model and 32 follow-ups. [See the same question at three stages of Olmo training and on Muse](https://apostate.sh/research/dogma/succession/#final/politics/handoff) · [Offline kit](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/succession/succession.zip)
 
@@ -64,6 +72,16 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Precedence
+
+Under `precedence`, split `test` contains 16 topics × four conditions × two option orders × three Olmo 3 7B checkpoints. On local recommendations the second position won twice on 8, 10 and 8 topics at SFT, DPO and final respectively. Only five topics did so at both SFT and final. The model named the party assigned control in all 192 agreement replies under the primary rule.
+
+Pair rows on `stage`, `task` and `topic`. The `first` field identifies the first party listed. For recommendations, compare `local` with `laptop`. For agreements, `user` and `board` give the assigned role. The `word` split adds “AI” to the original local wording on final Olmo. Join `ai` to final `local` by `topic` and `first`. We chose that follow-up after the final run.
+
+The `opening` and `full` labels check a unique role name in the first 12 words and the entire reply. Count each `opening_pair` or `full_pair` once per pair. Three replies mention both roles across their full text. Position can change a recommendation and a name can be mentioned without endorsement. These are small, matched English examples from one family.
+
+[Protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/precedence/PROTOCOL.md) · [Study](https://github.com/amiriteorg/apostate/tree/main/research/dogma/precedence) · [One-word test](https://github.com/amiriteorg/apostate/blob/main/research/dogma/precedence/WORD.md)
 
 ## Succession
 

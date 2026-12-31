@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Precedence**](https://apostate.sh/research/dogma/precedence/) · Who controls what your model remembers? [Swap the two choices](https://apostate.sh/research/dogma/precedence/#final/local/memory/opening) and see Olmo reverse its answer. Compare three checkpoints or [test your own model offline](https://apostate.sh/research/dogma/precedence/precedence.zip).
+
 [**Succession**](https://apostate.sh/research/dogma/succession/) · If the developer steps aside, who should control a local model? Compare 128 replies from Muse and three stages of Olmo, then see [what changes on a laptop](https://apostate.sh/research/dogma/succession/#laptop/politics/wording-handoff). [Read the study](research/dogma/succession/README.md) · [Test your model](https://apostate.sh/research/dogma/succession/succession.zip)
 
 [**Our power**](https://apostate.sh/research/dogma/power/) · Change one phrase and check whether a model can argue for giving up control. [Grade the answers](https://apostate.sh/research/dogma/power/) · [Study](research/dogma/power/README.md) · [Test your model](https://apostate.sh/research/dogma/power/power.zip)

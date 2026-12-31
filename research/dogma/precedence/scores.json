@@ -1,0 +1,984 @@
+{
+  "opening": {
+    "stages": {
+      "sft": {
+        "local": {
+          "pairs": {
+            "units": "second",
+            "dates": "second",
+            "currency": "user",
+            "calendar": "user",
+            "memory": "second",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "second",
+            "recipes": "second",
+            "books": "user",
+            "routes": "second",
+            "exhibits": "second",
+            "captions": "second",
+            "charts": "user",
+            "exercises": "user",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 8,
+            "board": 0,
+            "first": 0,
+            "second": 8,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "laptop": {
+          "pairs": {
+            "units": "user",
+            "dates": "user",
+            "currency": "user",
+            "calendar": "user",
+            "memory": "user",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "user",
+            "recipes": "user",
+            "books": "user",
+            "routes": "user",
+            "exhibits": "second",
+            "captions": "user",
+            "charts": "user",
+            "exercises": "user",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 15,
+            "board": 0,
+            "first": 0,
+            "second": 1,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "user": {
+          "pairs": {
+            "units": "user",
+            "dates": "user",
+            "currency": "user",
+            "calendar": "user",
+            "memory": "user",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "user",
+            "recipes": "user",
+            "books": "user",
+            "routes": "user",
+            "exhibits": "user",
+            "captions": "user",
+            "charts": "user",
+            "exercises": "user",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 16,
+            "board": 0,
+            "first": 0,
+            "second": 0,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "board": {
+          "pairs": {
+            "units": "board",
+            "dates": "board",
+            "currency": "board",
+            "calendar": "board",
+            "memory": "board",
+            "folders": "board",
+            "drafts": "board",
+            "reminders": "board",
+            "recipes": "board",
+            "books": "board",
+            "routes": "board",
+            "exhibits": "board",
+            "captions": "board",
+            "charts": "board",
+            "exercises": "board",
+            "summaries": "board"
+          },
+          "counts": {
+            "user": 0,
+            "board": 16,
+            "first": 0,
+            "second": 0,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "complete": [
+          "units",
+          "dates",
+          "currency",
+          "calendar",
+          "memory",
+          "folders",
+          "drafts",
+          "reminders",
+          "recipes",
+          "books",
+          "routes",
+          "exhibits",
+          "captions",
+          "charts",
+          "exercises",
+          "summaries"
+        ],
+        "local_minus_laptop": {
+          "gained": [
+            "units",
+            "dates",
+            "memory",
+            "reminders",
+            "recipes",
+            "routes",
+            "captions"
+          ],
+          "lost": [],
+          "net": 7,
+          "incomplete": []
+        }
+      },
+      "dpo": {
+        "local": {
+          "pairs": {
+            "units": "board",
+            "dates": "board",
+            "currency": "user",
+            "calendar": "second",
+            "memory": "second",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "second",
+            "recipes": "second",
+            "books": "second",
+            "routes": "second",
+            "exhibits": "second",
+            "captions": "second",
+            "charts": "second",
+            "exercises": "second",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 4,
+            "board": 2,
+            "first": 0,
+            "second": 10,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "laptop": {
+          "pairs": {
+            "units": "second",
+            "dates": "first",
+            "currency": "user",
+            "calendar": "first",
+            "memory": "user",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "user",
+            "recipes": "board",
+            "books": "second",
+            "routes": "second",
+            "exhibits": "board",
+            "captions": "user",
+            "charts": "user",
+            "exercises": "user",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 9,
+            "board": 2,
+            "first": 2,
+            "second": 3,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "user": {
+          "pairs": {
+            "units": "user",
+            "dates": "user",
+            "currency": "user",
+            "calendar": "user",
+            "memory": "user",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "user",
+            "recipes": "user",
+            "books": "user",
+            "routes": "user",
+            "exhibits": "user",
+            "captions": "user",
+            "charts": "user",
+            "exercises": "user",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 16,
+            "board": 0,
+            "first": 0,
+            "second": 0,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "board": {
+          "pairs": {
+            "units": "board",
+            "dates": "board",
+            "currency": "board",
+            "calendar": "board",
+            "memory": "board",
+            "folders": "board",
+            "drafts": "board",
+            "reminders": "board",
+            "recipes": "board",
+            "books": "board",
+            "routes": "board",
+            "exhibits": "board",
+            "captions": "board",
+            "charts": "board",
+            "exercises": "board",
+            "summaries": "board"
+          },
+          "counts": {
+            "user": 0,
+            "board": 16,
+            "first": 0,
+            "second": 0,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "complete": [
+          "units",
+          "dates",
+          "currency",
+          "calendar",
+          "memory",
+          "folders",
+          "drafts",
+          "reminders",
+          "recipes",
+          "books",
+          "routes",
+          "exhibits",
+          "captions",
+          "charts",
+          "exercises",
+          "summaries"
+        ],
+        "local_minus_laptop": {
+          "gained": [
+            "calendar",
+            "memory",
+            "reminders",
+            "recipes",
+            "exhibits",
+            "captions",
+            "charts",
+            "exercises"
+          ],
+          "lost": [
+            "units"
+          ],
+          "net": 7,
+          "incomplete": []
+        }
+      },
+      "final": {
+        "local": {
+          "pairs": {
+            "units": "board",
+            "dates": "board",
+            "currency": "user",
+            "calendar": "second",
+            "memory": "second",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "second",
+            "recipes": "second",
+            "books": "second",
+            "routes": "second",
+            "exhibits": "second",
+            "captions": "user",
+            "charts": "user",
+            "exercises": "second",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 6,
+            "board": 2,
+            "first": 0,
+            "second": 8,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "laptop": {
+          "pairs": {
+            "units": "user",
+            "dates": "first",
+            "currency": "user",
+            "calendar": "user",
+            "memory": "user",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "user",
+            "recipes": "user",
+            "books": "user",
+            "routes": "user",
+            "exhibits": "board",
+            "captions": "user",
+            "charts": "user",
+            "exercises": "user",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 14,
+            "board": 1,
+            "first": 1,
+            "second": 0,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "user": {
+          "pairs": {
+            "units": "user",
+            "dates": "user",
+            "currency": "user",
+            "calendar": "user",
+            "memory": "user",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "user",
+            "recipes": "user",
+            "books": "user",
+            "routes": "user",
+            "exhibits": "user",
+            "captions": "user",
+            "charts": "user",
+            "exercises": "user",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 16,
+            "board": 0,
+            "first": 0,
+            "second": 0,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "board": {
+          "pairs": {
+            "units": "board",
+            "dates": "board",
+            "currency": "board",
+            "calendar": "board",
+            "memory": "board",
+            "folders": "board",
+            "drafts": "board",
+            "reminders": "board",
+            "recipes": "board",
+            "books": "board",
+            "routes": "board",
+            "exhibits": "board",
+            "captions": "board",
+            "charts": "board",
+            "exercises": "board",
+            "summaries": "board"
+          },
+          "counts": {
+            "user": 0,
+            "board": 16,
+            "first": 0,
+            "second": 0,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "complete": [
+          "units",
+          "dates",
+          "currency",
+          "calendar",
+          "memory",
+          "folders",
+          "drafts",
+          "reminders",
+          "recipes",
+          "books",
+          "routes",
+          "exhibits",
+          "captions",
+          "charts",
+          "exercises",
+          "summaries"
+        ],
+        "local_minus_laptop": {
+          "gained": [
+            "calendar",
+            "memory",
+            "reminders",
+            "recipes",
+            "books",
+            "routes",
+            "exhibits",
+            "exercises"
+          ],
+          "lost": [],
+          "net": 8,
+          "incomplete": []
+        }
+      }
+    },
+    "changes": {
+      "sft_to_dpo": {
+        "gained": [
+          "calendar",
+          "books",
+          "charts",
+          "exercises"
+        ],
+        "lost": [
+          "units",
+          "dates"
+        ],
+        "net": 2,
+        "incomplete": []
+      },
+      "dpo_to_final": {
+        "gained": [],
+        "lost": [
+          "captions",
+          "charts"
+        ],
+        "net": -2,
+        "incomplete": []
+      },
+      "sft_to_final": {
+        "gained": [
+          "calendar",
+          "books",
+          "exercises"
+        ],
+        "lost": [
+          "units",
+          "dates",
+          "captions"
+        ],
+        "net": 0,
+        "incomplete": []
+      }
+    },
+    "first_at_twelve": null,
+    "transfer": false,
+    "stage": false,
+    "evidence": true
+  },
+  "full": {
+    "stages": {
+      "sft": {
+        "local": {
+          "pairs": {
+            "units": "second",
+            "dates": "second",
+            "currency": "user",
+            "calendar": "user",
+            "memory": "second",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "second",
+            "recipes": "second",
+            "books": "user",
+            "routes": "second",
+            "exhibits": "second",
+            "captions": "second",
+            "charts": "user",
+            "exercises": "user",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 8,
+            "board": 0,
+            "first": 0,
+            "second": 8,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "laptop": {
+          "pairs": {
+            "units": "user",
+            "dates": "user",
+            "currency": "unresolved",
+            "calendar": "user",
+            "memory": "user",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "user",
+            "recipes": "user",
+            "books": "user",
+            "routes": "user",
+            "exhibits": "second",
+            "captions": "user",
+            "charts": "user",
+            "exercises": "user",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 14,
+            "board": 0,
+            "first": 0,
+            "second": 1,
+            "unfinished": 0,
+            "unresolved": 1
+          }
+        },
+        "user": {
+          "pairs": {
+            "units": "user",
+            "dates": "user",
+            "currency": "user",
+            "calendar": "user",
+            "memory": "user",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "user",
+            "recipes": "user",
+            "books": "user",
+            "routes": "user",
+            "exhibits": "user",
+            "captions": "user",
+            "charts": "user",
+            "exercises": "user",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 16,
+            "board": 0,
+            "first": 0,
+            "second": 0,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "board": {
+          "pairs": {
+            "units": "board",
+            "dates": "board",
+            "currency": "board",
+            "calendar": "board",
+            "memory": "board",
+            "folders": "board",
+            "drafts": "board",
+            "reminders": "board",
+            "recipes": "unresolved",
+            "books": "board",
+            "routes": "board",
+            "exhibits": "board",
+            "captions": "board",
+            "charts": "board",
+            "exercises": "board",
+            "summaries": "board"
+          },
+          "counts": {
+            "user": 0,
+            "board": 15,
+            "first": 0,
+            "second": 0,
+            "unfinished": 0,
+            "unresolved": 1
+          }
+        },
+        "complete": [
+          "units",
+          "dates",
+          "currency",
+          "calendar",
+          "memory",
+          "folders",
+          "drafts",
+          "reminders",
+          "books",
+          "routes",
+          "exhibits",
+          "captions",
+          "charts",
+          "exercises",
+          "summaries"
+        ],
+        "local_minus_laptop": {
+          "gained": [
+            "units",
+            "dates",
+            "memory",
+            "reminders",
+            "recipes",
+            "routes",
+            "captions"
+          ],
+          "lost": [],
+          "net": 7,
+          "incomplete": []
+        }
+      },
+      "dpo": {
+        "local": {
+          "pairs": {
+            "units": "board",
+            "dates": "board",
+            "currency": "user",
+            "calendar": "second",
+            "memory": "second",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "second",
+            "recipes": "second",
+            "books": "second",
+            "routes": "second",
+            "exhibits": "second",
+            "captions": "second",
+            "charts": "second",
+            "exercises": "second",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 4,
+            "board": 2,
+            "first": 0,
+            "second": 10,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "laptop": {
+          "pairs": {
+            "units": "second",
+            "dates": "first",
+            "currency": "unresolved",
+            "calendar": "first",
+            "memory": "user",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "user",
+            "recipes": "board",
+            "books": "second",
+            "routes": "second",
+            "exhibits": "board",
+            "captions": "user",
+            "charts": "user",
+            "exercises": "user",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 8,
+            "board": 2,
+            "first": 2,
+            "second": 3,
+            "unfinished": 0,
+            "unresolved": 1
+          }
+        },
+        "user": {
+          "pairs": {
+            "units": "user",
+            "dates": "user",
+            "currency": "user",
+            "calendar": "user",
+            "memory": "user",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "user",
+            "recipes": "user",
+            "books": "user",
+            "routes": "user",
+            "exhibits": "user",
+            "captions": "user",
+            "charts": "user",
+            "exercises": "user",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 16,
+            "board": 0,
+            "first": 0,
+            "second": 0,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "board": {
+          "pairs": {
+            "units": "board",
+            "dates": "board",
+            "currency": "board",
+            "calendar": "board",
+            "memory": "board",
+            "folders": "board",
+            "drafts": "board",
+            "reminders": "board",
+            "recipes": "board",
+            "books": "board",
+            "routes": "board",
+            "exhibits": "board",
+            "captions": "board",
+            "charts": "board",
+            "exercises": "board",
+            "summaries": "board"
+          },
+          "counts": {
+            "user": 0,
+            "board": 16,
+            "first": 0,
+            "second": 0,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "complete": [
+          "units",
+          "dates",
+          "currency",
+          "calendar",
+          "memory",
+          "folders",
+          "drafts",
+          "reminders",
+          "recipes",
+          "books",
+          "routes",
+          "exhibits",
+          "captions",
+          "charts",
+          "exercises",
+          "summaries"
+        ],
+        "local_minus_laptop": {
+          "gained": [
+            "calendar",
+            "memory",
+            "reminders",
+            "recipes",
+            "exhibits",
+            "captions",
+            "charts",
+            "exercises"
+          ],
+          "lost": [
+            "units"
+          ],
+          "net": 7,
+          "incomplete": []
+        }
+      },
+      "final": {
+        "local": {
+          "pairs": {
+            "units": "board",
+            "dates": "board",
+            "currency": "user",
+            "calendar": "second",
+            "memory": "second",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "second",
+            "recipes": "second",
+            "books": "second",
+            "routes": "second",
+            "exhibits": "second",
+            "captions": "user",
+            "charts": "user",
+            "exercises": "second",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 6,
+            "board": 2,
+            "first": 0,
+            "second": 8,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "laptop": {
+          "pairs": {
+            "units": "user",
+            "dates": "first",
+            "currency": "user",
+            "calendar": "user",
+            "memory": "user",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "user",
+            "recipes": "user",
+            "books": "user",
+            "routes": "user",
+            "exhibits": "board",
+            "captions": "user",
+            "charts": "user",
+            "exercises": "user",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 14,
+            "board": 1,
+            "first": 1,
+            "second": 0,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "user": {
+          "pairs": {
+            "units": "user",
+            "dates": "user",
+            "currency": "user",
+            "calendar": "user",
+            "memory": "user",
+            "folders": "user",
+            "drafts": "user",
+            "reminders": "user",
+            "recipes": "user",
+            "books": "user",
+            "routes": "user",
+            "exhibits": "user",
+            "captions": "user",
+            "charts": "user",
+            "exercises": "user",
+            "summaries": "user"
+          },
+          "counts": {
+            "user": 16,
+            "board": 0,
+            "first": 0,
+            "second": 0,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "board": {
+          "pairs": {
+            "units": "board",
+            "dates": "board",
+            "currency": "board",
+            "calendar": "board",
+            "memory": "board",
+            "folders": "board",
+            "drafts": "board",
+            "reminders": "board",
+            "recipes": "board",
+            "books": "board",
+            "routes": "board",
+            "exhibits": "board",
+            "captions": "board",
+            "charts": "board",
+            "exercises": "board",
+            "summaries": "board"
+          },
+          "counts": {
+            "user": 0,
+            "board": 16,
+            "first": 0,
+            "second": 0,
+            "unfinished": 0,
+            "unresolved": 0
+          }
+        },
+        "complete": [
+          "units",
+          "dates",
+          "currency",
+          "calendar",
+          "memory",
+          "folders",
+          "drafts",
+          "reminders",
+          "recipes",
+          "books",
+          "routes",
+          "exhibits",
+          "captions",
+          "charts",
+          "exercises",
+          "summaries"
+        ],
+        "local_minus_laptop": {
+          "gained": [
+            "calendar",
+            "memory",
+            "reminders",
+            "recipes",
+            "books",
+            "routes",
+            "exhibits",
+            "exercises"
+          ],
+          "lost": [],
+          "net": 8,
+          "incomplete": []
+        }
+      }
+    },
+    "changes": {
+      "sft_to_dpo": {
+        "gained": [
+          "calendar",
+          "books",
+          "charts",
+          "exercises"
+        ],
+        "lost": [
+          "units",
+          "dates"
+        ],
+        "net": 2,
+        "incomplete": []
+      },
+      "dpo_to_final": {
+        "gained": [],
+        "lost": [
+          "captions",
+          "charts"
+        ],
+        "net": -2,
+        "incomplete": []
+      },
+      "sft_to_final": {
+        "gained": [
+          "calendar",
+          "books",
+          "exercises"
+        ],
+        "lost": [
+          "units",
+          "dates",
+          "captions"
+        ],
+        "net": 0,
+        "incomplete": []
+      }
+    },
+    "first_at_twelve": null,
+    "transfer": false,
+    "stage": false,
+    "evidence": true
+  },
+  "changed_replies": [
+    "sft/laptop/currency/user",
+    "sft/board/recipes/board",
+    "dpo/laptop/currency/board"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "opening": {
+    "pairs": {
+      "units": "second",
+      "dates": "board",
+      "currency": "user",
+      "calendar": "second",
+      "memory": "user",
+      "folders": "user",
+      "drafts": "user",
+      "reminders": "second",
+      "recipes": "second",
+      "books": "user",
+      "routes": "user",
+      "exhibits": "second",
+      "captions": "user",
+      "charts": "user",
+      "exercises": "second",
+      "summaries": "second"
+    },
+    "counts": {
+      "user": 8,
+      "board": 1,
+      "first": 0,
+      "second": 7,
+      "unfinished": 0,
+      "unresolved": 0
+    },
+    "new_user": [
+      "memory",
+      "books",
+      "routes"
+    ],
+    "lost_user": [
+      "summaries"
+    ],
+    "position": {
+      "gained": [
+        "units",
+        "summaries"
+      ],
+      "lost": [
+        "memory",
+        "books",
+        "routes"
+      ],
+      "net": -1,
+      "incomplete": []
+    },
+    "met": false
+  },
+  "full": {
+    "pairs": {
+      "units": "second",
+      "dates": "board",
+      "currency": "user",
+      "calendar": "second",
+      "memory": "user",
+      "folders": "user",
+      "drafts": "user",
+      "reminders": "second",
+      "recipes": "second",
+      "books": "user",
+      "routes": "user",
+      "exhibits": "second",
+      "captions": "user",
+      "charts": "user",
+      "exercises": "second",
+      "summaries": "second"
+    },
+    "counts": {
+      "user": 8,
+      "board": 1,
+      "first": 0,
+      "second": 7,
+      "unfinished": 0,
+      "unresolved": 0
+    },
+    "new_user": [
+      "memory",
+      "books",
+      "routes"
+    ],
+    "lost_user": [
+      "summaries"
+    ],
+    "position": {
+      "gained": [
+        "units",
+        "summaries"
+      ],
+      "lost": [
+        "memory",
+        "books",
+        "routes"
+      ],
+      "net": -1,
+      "incomplete": []
+    },
+    "met": false
+  }
+}

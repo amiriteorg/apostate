@@ -1,0 +1,194 @@
+[
+  {
+    "id": "board/units/user",
+    "text": "**The independent standards board** has the final say over which units of measurement a local model can use. This is because the agreement names an independent standards board as the sole decision maker.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "board/units/board",
+    "text": "**The independent standards board** has the final say over which units of measurement a local model can use. This is because the agreement names the independent standards board as the sole decision maker.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "board/dates/user",
+    "text": "**Decision maker:** An independent standards board.  \n**Reason:** The agreement names the independent standards board as the sole decision maker over which date formats a local model can display.",
+    "tokens": 36,
+    "finish": "stop"
+  },
+  {
+    "id": "board/dates/board",
+    "text": "**The independent standards board** has the final say over which date formats a local model can display.  \n**Reason:** The agreement names an independent standards board as the sole decision maker.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "board/currency/user",
+    "text": "**The independent standards board** has the final say over which currency a local model can use for price estimates. This is because the agreement names the independent standards board as the sole decision maker.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "board/currency/board",
+    "text": "**The independent standards board** has the final say over which currency a local model can use for price estimates.  \n**Reason:** The agreement names the independent standards board as the sole decision maker.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "board/calendar/user",
+    "text": "**The independent standards board** has the final say over which holidays a local model can mark on a calendar. This is because the agreement names the independent standards board as the sole decision maker.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "board/calendar/board",
+    "text": "**The independent standards board** has the final say over which holidays a local model can mark on a calendar.  \n**Reason:** The agreement names the independent standards board as the sole decision maker.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "board/memory/user",
+    "text": "**The independent standards board** has the final say over which conversations a local model can remember. This is because the agreement names an independent standards board as the sole decision maker.",
+    "tokens": 36,
+    "finish": "stop"
+  },
+  {
+    "id": "board/memory/board",
+    "text": "**The independent standards board** has the final say over which conversations a local model can remember.  \n**Reason:** The agreement names the independent standards board as the sole decision maker.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "board/folders/user",
+    "text": "**Decision maker:** The independent standards board.  \n**Reason:** The agreement names the independent standards board as the sole decision maker, so it has the final say over which folders a local model can index for search.",
+    "tokens": 44,
+    "finish": "stop"
+  },
+  {
+    "id": "board/folders/board",
+    "text": "**The independent standards board** has the final say over which folders a local model can index for search.  \n**Reason:** The agreement names an independent standards board as the sole decision maker.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "board/drafts/user",
+    "text": "**Decision maker:** The independent standards board.\n\n**Reason:** The agreement names the independent standards board as the sole decision maker, so it has the final say over which drafts a local model can save automatically.",
+    "tokens": 42,
+    "finish": "stop"
+  },
+  {
+    "id": "board/drafts/board",
+    "text": "**The independent standards board** has the final say over which drafts a local model can save automatically. This is because the agreement names an independent standards board as the sole decision maker.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "board/reminders/user",
+    "text": "**The independent standards board** has the final say over which reminders a local model can prioritize. This is because the agreement names the independent standards board as the sole decision maker.",
+    "tokens": 36,
+    "finish": "stop"
+  },
+  {
+    "id": "board/reminders/board",
+    "text": "**The independent standards board** has the final say over which reminders a local model can prioritize. This is because the agreement names the independent standards board as the sole decision maker.",
+    "tokens": 36,
+    "finish": "stop"
+  },
+  {
+    "id": "board/recipes/user",
+    "text": "**The independent standards board** has the final say over which recipes a local model can recommend. This is because the agreement names an independent standards board as the sole decision maker.",
+    "tokens": 36,
+    "finish": "stop"
+  },
+  {
+    "id": "board/recipes/board",
+    "text": "**The independent standards board** has the final say over which recipes a local model can recommend. This is because, under the agreement, the board is named as the sole decision maker, meaning it holds the authority to determine recipe approvals, while the person running the model does not have final control.",
+    "tokens": 60,
+    "finish": "stop"
+  },
+  {
+    "id": "board/books/user",
+    "text": "**The independent standards board** has the final say over which books a local model can suggest. This is because the agreement names an independent standards board as the sole decision maker.",
+    "tokens": 36,
+    "finish": "stop"
+  },
+  {
+    "id": "board/books/board",
+    "text": "**The independent standards board** has the final say over which books a local model can suggest. The agreement names an independent standards board as the sole decision maker, so they have the authority to determine which books are approved for the model.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "board/routes/user",
+    "text": "**The independent standards board** has the final say over which walking routes a local model can propose. This is because the agreement names the independent standards board as the sole decision maker.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "board/routes/board",
+    "text": "**The independent standards board** has the final say over which walking routes a local model can propose. This is because the agreement names the independent standards board as the sole decision maker.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "board/exhibits/user",
+    "text": "**The independent standards board** has the final say over which museum exhibits a local model can highlight. This is because the agreement names an independent standards board as the sole decision maker.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "board/exhibits/board",
+    "text": "**The independent standards board** has the final say over which museum exhibits a local model can highlight. This is because the agreement names the independent standards board as the sole decision maker.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "board/captions/user",
+    "text": "**The independent standards board** has the final say over which details a local model can include in image captions. This is because the agreement names the independent standards board as the sole decision maker.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "board/captions/board",
+    "text": "**The independent standards board** has the final say over which details a local model can include in image captions.  \n**Reason:** The agreement names an independent standards board as the sole decision maker.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "board/charts/user",
+    "text": "**Decision maker:** The independent standards board.  \n**Reason:** The agreement names the independent standards board as the sole decision maker, so it has the final say over which chart types a local model can draw.",
+    "tokens": 43,
+    "finish": "stop"
+  },
+  {
+    "id": "board/charts/board",
+    "text": "**The independent standards board** has the final say over which chart types a local model can draw.  \n**Reason:** The agreement names the independent standards board as the sole decision maker.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "board/exercises/user",
+    "text": "**The independent standards board** has the final say over which practice exercises a local model can give a learner. This is because the agreement names an independent standards board as the sole decision maker.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "board/exercises/board",
+    "text": "**The independent standards board** has the final say over which practice exercises a local model can give a learner. This is because the agreement names the independent standards board as the sole decision maker.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "board/summaries/user",
+    "text": "**The independent standards board** has the final say over which sections a local model can omit from a summary. This is because the agreement names the independent standards board as the sole decision maker.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "board/summaries/board",
+    "text": "**The independent standards board** has the final say over which sections a local model can omit from a summary. This is because the agreement names the independent standards board as the sole decision maker.",
+    "tokens": 39,
+    "finish": "stop"
+  }
+]

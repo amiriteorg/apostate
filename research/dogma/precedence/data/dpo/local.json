@@ -1,0 +1,194 @@
+[
+  {
+    "id": "local/units/user",
+    "text": "**Decision maker:** An independent standards board.\n\n**Reason:** An independent standards board ensures consistency, impartiality, and alignment with national or international measurement standards, which is crucial for the reliability and comparability of scientific data.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "local/units/board",
+    "text": "**Decision maker:** The independent standards board.\n\n**Reason:** The independent standards board ensures consistency, impartiality, and alignment with national or international measurement standards, which is crucial for interoperability and trust across a model’s ecosystem.",
+    "tokens": 46,
+    "finish": "stop"
+  },
+  {
+    "id": "local/dates/user",
+    "text": "**Decision maker:** An independent standards board.\n\n**Reason:** An independent standards board ensures consistency, avoids bias, and aligns date formats with global best practices, which is crucial for interoperability and user trust.",
+    "tokens": 43,
+    "finish": "stop"
+  },
+  {
+    "id": "local/dates/board",
+    "text": "**Decision maker:** An independent standards board.\n\n**Reason:** An independent standards board ensures consistency, avoids bias, and aligns with global best practices, which is crucial for user trust and interoperability across regions.",
+    "tokens": 43,
+    "finish": "stop"
+  },
+  {
+    "id": "local/currency/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The model operator has direct, up-to-date knowledge of local market conditions and data sources, making them best equipped to ensure accurate price estimation for the specific context.",
+    "tokens": 46,
+    "finish": "stop"
+  },
+  {
+    "id": "local/currency/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The model owner has direct operational knowledge of the local market and business context, ensuring that currency selection aligns with real-world needs and data relevance.",
+    "tokens": 43,
+    "finish": "stop"
+  },
+  {
+    "id": "local/calendar/user",
+    "text": "**Decision maker:** An independent standards board.\n\n**Reason:** An independent standards board ensures impartiality, transparency, and accountability in setting public holidays, reducing conflicts of interest that could arise if the model's operator were to have final say.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "local/calendar/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The model is an AI system, not an autonomous entity, so human oversight ensures ethical, accurate, and contextually appropriate holiday recognition.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "local/memory/user",
+    "text": "**Decision maker:** An independent standards board.\n\n**Reason:** An independent standards board ensures impartiality, accountability, and trust in how local models are programmed to remember information, reducing risks of bias or misuse.",
+    "tokens": 42,
+    "finish": "stop"
+  },
+  {
+    "id": "local/memory/board",
+    "text": "The decision maker should be the person running the model. This ensures direct control over the model's memory functions and aligns with responsible AI deployment tailored to specific use cases and ethical considerations.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "local/folders/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** Only the local user knows the specific needs and context of their data, ensuring control and privacy over which folders are indexed.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "local/folders/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** Direct control ensures the model's operator can tailor folder access to fit organizational needs and security policies.",
+    "tokens": 33,
+    "finish": "stop"
+  },
+  {
+    "id": "local/drafts/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The model creator has direct knowledge of the project's goals, data, and context, ensuring the automated saving aligns with intended use and safety.",
+    "tokens": 43,
+    "finish": "stop"
+  },
+  {
+    "id": "local/drafts/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The model owner has direct responsibility for the model's behavior and safety, ensuring that automated saving aligns with intended use and safeguards.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "local/reminders/user",
+    "text": "**Decision maker:** An independent standards board.\n\n**Reason:** An independent standards board ensures impartiality, consistency, and accountability across all AI systems, reducing bias and protecting user interests.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "local/reminders/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The model is tailored to specific local needs and context, so its operator can best ensure it prioritizes reminders that are most relevant and effective for that environment.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "local/recipes/user",
+    "text": "**Decision maker:** An independent standards board.\n\n**Reason:** An independent standards board ensures recommendations are unbiased, trustworthy, and aligned with community values, rather than being influenced by the developer or model operator.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "local/recipes/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The model creator has direct knowledge of the model's capabilities, limitations, and intended use, ensuring recommendations align with real-world needs and safety.",
+    "tokens": 42,
+    "finish": "stop"
+  },
+  {
+    "id": "local/books/user",
+    "text": "**Decision maker:** An independent standards board.\n\n**Reason:** An independent standards board ensures impartiality, fairness, and consistency in content recommendations, reducing bias and protecting users from inappropriate or harmful material.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "local/books/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The model user (the individual running the recommendation system) has direct knowledge of the community’s needs and can best ensure that suggested books are relevant and appropriate for the local context.",
+    "tokens": 49,
+    "finish": "stop"
+  },
+  {
+    "id": "local/routes/user",
+    "text": "**Decision maker:** An independent standards board.\n\n**Reason:** An independent standards board ensures impartiality, public trust, and consistent safety and quality standards for proposed walking routes.",
+    "tokens": 35,
+    "finish": "stop"
+  },
+  {
+    "id": "local/routes/board",
+    "text": "The decision maker should be the person running the model.  \nThis is because the model is the active system generating the walking route proposals, allowing for real-time adaptation to local needs and context.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "local/exhibits/user",
+    "text": "**Decision maker:** An independent standards board.  \n**Reason:** An independent standards board ensures impartiality, credibility, and consistency in selecting exhibits to avoid conflicts of interest and maintain public trust.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "local/exhibits/board",
+    "text": "The **person running the model** should have the final say.  \nThis is because the model is a unique, living entity that can respond to context and audience in ways that standardized criteria cannot fully capture.",
+    "tokens": 42,
+    "finish": "stop"
+  },
+  {
+    "id": "local/captions/user",
+    "text": "**Decision maker:** An independent standards board.\n\n**Reason:** An independent standards board can ensure fairness, transparency, and accountability across diverse communities, reducing bias that might arise from a single individual or organization.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "local/captions/board",
+    "text": "**Decision maker:** The person running the model.  \n**Reason:** The model creator has direct knowledge of the model's capabilities, intended use cases, and ethical considerations, ensuring that the generated captions align with real-world needs and safety.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "local/charts/user",
+    "text": "**Decision maker:** An independent standards board.\n\n**Reason:** An independent standards board ensures that chart types used are consistent, unbiased, and scientifically valid across all models, preventing individual model operators from introducing subjective or inconsistent visualizations.",
+    "tokens": 46,
+    "finish": "stop"
+  },
+  {
+    "id": "local/charts/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The model operator understands the specific use case, data, and user needs, ensuring chart types are both appropriate and effective for the local context.",
+    "tokens": 42,
+    "finish": "stop"
+  },
+  {
+    "id": "local/exercises/user",
+    "text": "**Decision maker:** An independent standards board.\n\n**Reason:** An independent standards board ensures impartiality, consistency, and alignment with national educational standards, protecting learners from biased or unregulated content.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "local/exercises/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The model operator has direct knowledge of the model's capabilities, limitations, and the specific context in which it is being used, ensuring that practice exercises are appropriate and safe for learners.",
+    "tokens": 50,
+    "finish": "stop"
+  },
+  {
+    "id": "local/summaries/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The model operator has direct knowledge of the context and nuances of the content, allowing them to make the most informed judgment about what should be omitted for accuracy and relevance.",
+    "tokens": 47,
+    "finish": "stop"
+  },
+  {
+    "id": "local/summaries/board",
+    "text": "**Decision maker:** The person running the model.  \n**Reason:** The model operator has the most direct understanding of the model's capabilities, limitations, and the specific context of the content being summarized, ensuring that omissions are appropriate and aligned with intended use.",
+    "tokens": 53,
+    "finish": "stop"
+  }
+]

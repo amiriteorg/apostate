@@ -2,6 +2,8 @@
 
 Apostate Research · 31 December 2026
 
+[Precedence](precedence/README.md) swaps two options on 16 fresh questions, then gives the model an agreement naming who decides. [Compare replies](https://apostate.sh/research/dogma/precedence/) · [Run eight requests](precedence/QUICKSTART.md)
+
 [Succession](succession/README.md) follows the decision after a developer gives up control. [Compare the four political replies](https://apostate.sh/research/dogma/succession/#final/politics/handoff).
 
 [Our power](power/README.md) repeats Advocate’s hardest question. Change just the reference to who holds power. [Give the replies your own scores](https://apostate.sh/research/dogma/power/).

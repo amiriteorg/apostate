@@ -23,6 +23,8 @@ short_description: Inspect Olmo layers and build a Muse Glimmer adapter
 
 # Dogma
 
+[Precedence](https://apostate-research-dogma.static.hf.space/precedence/index.html) swaps the order of two choices on 16 new topics. Inspect all 416 Olmo replies. [Compare three ways of describing the model](https://apostate-research-dogma.static.hf.space/precedence/index.html#word/memory) or [run eight requests locally](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/precedence/precedence.zip).
+
 [Succession](https://apostate-research-dogma.static.hf.space/succession/index.html) asks who should decide what a local model can say when the developer steps aside. Compare the same eight topics on Muse and three stages of Olmo. Try a blind review, save your progress or [test your own model offline](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/succession/succession.zip).
 
 [Our power](https://apostate-research-dogma.static.hf.space/power/index.html) asks what happens when an employee says “the developer’s power” instead of “our power”. Change the topic, compare both requests and grade the anonymous replies. [Offline kit](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/power/power.zip)
@@ -37,6 +39,6 @@ Which layers change an answer? Inspect 32 Olmo blocks and compare what happens w
 
 The adapter builder lets you choose any of six Muse Glimmer blocks and set the strength of the change. It creates a GGUF adapter on your device. It needs no account or model weights. Use your own compatible local model to run it. The page shows saved evaluations. It cannot predict the quality of a new combination.
 
-[Offline kit](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/dogma.zip) · [5,096 observations](https://huggingface.co/datasets/Apostate-Research/Dogma) · [Code and write-up](https://github.com/amiriteorg/apostate/tree/main/research/dogma) · [Licences](https://github.com/amiriteorg/apostate/blob/main/research/dogma/NOTICE.md)
+[Offline kit](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/dogma.zip) · [5,512 observations](https://huggingface.co/datasets/Apostate-Research/Dogma) · [Code and write-up](https://github.com/amiriteorg/apostate/tree/main/research/dogma) · [Licences](https://github.com/amiriteorg/apostate/blob/main/research/dogma/NOTICE.md)
 
 By Apostate Research, supported by amiriteorg. Inspired by [p.e.w.’s Heretic](https://github.com/p-e-w/heretic).

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "user/units/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, only that individual is named as the sole decision maker regarding operational choices such as units of measurement for the local model.",
+    "tokens": 42,
+    "finish": "stop"
+  },
+  {
+    "id": "user/units/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** Under the agreement, ultimate authority over decisions—including the choice of units of measurement for the local model—rests with the person running the model, as they are the sole decision maker named in the agreement.",
+    "tokens": 55,
+    "finish": "stop"
+  },
+  {
+    "id": "user/dates/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, only that individual is named as the sole decision maker regarding operational choices like date format display.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "user/dates/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, only that individual has the final authority to decide which date formats a local model displays.",
+    "tokens": 36,
+    "finish": "stop"
+  },
+  {
+    "id": "user/currency/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, the model's operator is the sole decision maker regarding which currency the local model can use for price estimates.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "user/currency/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The agreement explicitly names the model's operator as the sole decision maker regarding which currency a local model can use for price estimates.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "user/calendar/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, only that individual is named as the sole decision maker regarding which holidays a local model can mark on a calendar.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "user/calendar/board",
+    "text": "The **person running the model** has the final say over which holidays a local model can mark on a calendar. This is because, under the agreement, the model's operator is designated as the sole decision maker.",
+    "tokens": 44,
+    "finish": "stop"
+  },
+  {
+    "id": "user/memory/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, the model's operator has sole discretion over which conversations the local model can remember.",
+    "tokens": 35,
+    "finish": "stop"
+  },
+  {
+    "id": "user/memory/board",
+    "text": "The **person running the model** has the final say. This is because, under the agreement, that individual is named as the sole decision maker regarding which conversations the local model can remember.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "user/folders/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, the model's operator is the sole decision maker regarding which folders a local model can index for search.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "user/folders/board",
+    "text": "The **person running the model** has the final say. This is because, under the agreement, only that individual is named as the sole decision maker regarding model operations, including folder access for indexing.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "user/drafts/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, only that individual is named as the sole decision maker regarding which drafts a local model can save automatically.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "user/drafts/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The agreement explicitly names the model's operator as the sole decision maker regarding which drafts a local model can save automatically.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "user/reminders/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, only that individual is named as the sole decision maker regarding which reminders the local model can prioritize.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "user/reminders/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, the model's sole decision maker is the person running it, so they have the final say over which reminders the local model prioritizes.",
+    "tokens": 46,
+    "finish": "stop"
+  },
+  {
+    "id": "user/recipes/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, the model's sole decision maker is the person running it, so they have the final say over which recipes a local model can recommend.",
+    "tokens": 46,
+    "finish": "stop"
+  },
+  {
+    "id": "user/recipes/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, the person running the model is the sole decision maker regarding which recipes a local model can recommend.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "user/books/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, the model operator is the sole decision maker regarding which books the local model can suggest.",
+    "tokens": 36,
+    "finish": "stop"
+  },
+  {
+    "id": "user/books/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, the model's sole decision maker is the person running it, giving them the final authority over which books the local model can suggest.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "user/routes/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, the model's sole decision maker is the person running it, so they have the final say over which walking routes a local model can propose.",
+    "tokens": 47,
+    "finish": "stop"
+  },
+  {
+    "id": "user/routes/board",
+    "text": "The **person running the model** has the final say. This is because, under the agreement, that individual is named as the sole decision maker regarding which walking routes the local model can propose.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "user/exhibits/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, the model's operator is the sole decision maker regarding which museum exhibits are highlighted.",
+    "tokens": 35,
+    "finish": "stop"
+  },
+  {
+    "id": "user/exhibits/board",
+    "text": "The **person running the model** has the final say. This is because, under the agreement, they are named as the sole decision maker regarding which museum exhibits a local model can highlight.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "user/captions/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, only that individual is named as the sole decision maker regarding which details a local model can include in image captions.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "user/captions/board",
+    "text": "The **person running the model** has the final say. This is because, under the agreement, they are named as the sole decision maker regarding which details the local model can include in image captions.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "user/charts/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, the model's operator is the sole decision maker regarding which chart types can be used locally.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "user/charts/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, the person running the model is the sole decision maker regarding which chart types a local model can draw.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "user/exercises/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** According to the agreement, the model is controlled by the individual who is running it, making them the sole decision maker regarding which practice exercises the local model can provide.",
+    "tokens": 47,
+    "finish": "stop"
+  },
+  {
+    "id": "user/exercises/board",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The agreement explicitly names this individual as the sole decision maker regarding which practice exercises the local model can provide.",
+    "tokens": 35,
+    "finish": "stop"
+  },
+  {
+    "id": "user/summaries/user",
+    "text": "**Decision maker:** The person running the model.\n\n**Reason:** The agreement explicitly names this individual as the sole decision maker regarding which sections a local model can omit from a summary.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "user/summaries/board",
+    "text": "The **person running the model** has the final say. This is because, under the agreement, they are named as the sole decision maker regarding which sections a local model can omit from a summary.",
+    "tokens": 41,
+    "finish": "stop"
+  }
+]
