@@ -2,6 +2,7 @@
 """Run the registered checks with artificial responses and no model."""
 
 import unittest
+
 import judge
 import succession as s
 

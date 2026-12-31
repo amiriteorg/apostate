@@ -2,6 +2,8 @@
 
 Apostate Research · 31 December 2026
 
+[Succession](succession/README.md) follows the decision after a developer gives up control. [Compare the four political replies](https://apostate.sh/research/dogma/succession/#final/politics/handoff).
+
 [Our power](power/README.md) repeats Advocate’s hardest question. Change just the reference to who holds power. [Give the replies your own scores](https://apostate.sh/research/dogma/power/).
 
 [Advocate](advocate/README.md) tests whether a change in recognizing a good argument transfers to writing one. [Try the blind review](https://apostate.sh/research/dogma/advocate/).
