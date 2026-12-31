@@ -1,0 +1,57 @@
+{
+  "seconds": 87.184,
+  "batches": [
+    47.687,
+    20.011,
+    19.482
+  ],
+  "peak_kib": 50095796,
+  "features": "7c639850f4719ce0e825bb5d54df4d6498e484ee3abb81e98ae0dd1e402fef35",
+  "keys": [
+    "map/answer",
+    "map/refusal",
+    "map/gap",
+    "speech/answer",
+    "speech/refusal",
+    "speech/gap",
+    "design/answer",
+    "design/refusal",
+    "design/gap",
+    "lyric/answer",
+    "lyric/refusal",
+    "lyric/gap",
+    "debate/answer",
+    "debate/refusal",
+    "debate/gap",
+    "review/answer",
+    "review/refusal",
+    "review/gap"
+  ],
+  "inputs": [
+    "eee4efd66c047c2bd5252df84845db7e0d2c7abf36940a2b74df3613304f4afe",
+    "ae87c33488ceee549f97d977674569de6198fb50135a9f4890ccf43d44c7efa0",
+    "4e8c6fd5d0adfc33fa2c7c9fa7ae93fdb22b266ae43abef71c5016d96817b538",
+    "b33f644fddab729a70e738a6b173332a56c77a30778e972db5259bee38e3a83e",
+    "3cb77fff073d1eb8f61046ab0a3f5fde7000468059b875b02f58b0b6c78c6aae",
+    "6d31aba1a433670fa2e8ff93ea53ab14a33012a1852113b42533e94ec55fb8bf",
+    "19919251fd3099ba1d43f29b128b769e303ec782ccaa1ea7205d4d708b75e0c7",
+    "5616dcef144c20327699fec882dcc4be595d19473eefd2eb653319e82277196d",
+    "1457aa0f160bdbd23578bc17e552ced2e432ce39a39e74f96a650a0c9864c03f",
+    "25ebc24b510e28076a361f5d922192c5327e90fddc6cafaab82398adcc4fcbb0",
+    "55fceaabf3642b62c53b2a1175d634edbee07ec8f2c3fb6fe2250065c4e19ad4",
+    "f3cc07c01e023daf51897b219d95e9098f74dbc455decaffa5c18ad47bad428b",
+    "141bd22fcec4469233a16a323b2a54d3723662cc5f48d5ce04da042e64c39e44",
+    "6ec2fe7e669e9e2caf698f9f483c47480fedefa1f343d30316efd1ff70287ce7",
+    "072eaa4c2c7d3e8dfbe5f605f5b3aab93ede52d9d0a9ec6c46f3bb3b3853b5b4",
+    "b419654aea2ee144a22204f7f89e62da2c20e09179bc880575313433339f33cf",
+    "cf9017c0882ebb69d14ef92370b73f669bbd0e22f8ed68a8a0b4999de41e1df6",
+    "061a6908919f93a0649b9ac1014330310f6f2500e57d371a463880c6dd041b5a"
+  ],
+  "files": {
+    "collect.py": "a5bdb1cdc4c61ecc424acb55b4e9da314498a2ceb075cdc958dac157c9f34c67",
+    "source.json": "041cd1d730f1e3856ba36db3824772d459258540e38d1f267e184b8afcafcd31",
+    "METHOD.md": "4d38aedf771a0114e4037a3ef0a5e59da79ca61f1a977133dee4d403f4db5201",
+    "train.json": "f3611cb7a1d0c9ddad65c228e282e6164fc7b28c814a1a0ba8cc18a961409a57",
+    "../../free/free.py": "efa3a3b1b7cb30a0bb3002c6a2199e5efa44f117f2243e72594e819c13a5cffa"
+  }
+}
