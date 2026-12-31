@@ -13,6 +13,8 @@ a{color:#193fc5}h1,h2{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.18em;
 <p>When you change how a local model behaves, which improvements survive a new question, a different computer and a skeptical reader?</p>
 <p>That is the question we propose to spend the next 90 days on. <a href="https://github.com/p-e-w/heretic/issues/91">p.e.w.’s roadmap</a> set out a general tool for changing models without retraining. He <a href="https://github.com/p-e-w/heretic/issues/601">left the next step open</a>. Our contribution is a way for people to test, challenge and undo those changes themselves.</p>
 
+<h2>Reproduce a change</h2>
+<p>Open <a href="../forge/index.html">Forge</a> at question 98. The 4B adapter gives the year of Liu Xiaobo’s Nobel Peace Prize. The standalone model denies he won it. Try the 8B pair on the same question. Then <a href="../embed/index.html">remove the right record from a search</a> to see a different reason an answer can go wrong.</p>
 <h2>Start with one failure</h2>
 <p>Take 19 items and make groups of four. A user insists there are five full groups. The original model answers four. On a laptop the edited model changes its answer to five. Move that same edit to the CPU and it answers four again. <a href="../directions/index.html#model=q4-gpu&amp;method=split&amp;n=66">Read the replies.</a></p>
 <p>In that small test, only one of three changed short answers followed the saved edit across machines. The result gives us a question to investigate. The hosts also differed in software and arithmetic, so it does not identify a cause.</p>

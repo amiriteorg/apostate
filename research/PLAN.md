@@ -4,6 +4,12 @@
 
 Run on existing hardware first. No rental, commercial evaluation or new subscription is authorized by this plan. Keep source, prompts, scoring rules and results available without an account. [See the experiments](https://apostate.sh/research/).
 
+## December 31 update
+
+[Forge](forge/README.md) now exports removable and merged versions. The 4B merge lost two corrections. The 8B edit failed the registered test for recommending it. Keep the adapters available as experimental controls. Next, vary one factor at a time on the three changed 4B replies. Start with accumulation precision, then check a new set of prompts before claiming an explanation.
+
+[Embed 128](embed/README.md) passed the catalog test, with room to improve on Chinese. Freeze new titles and paraphrases before testing the separate language cutoffs. [Frontier preparation](forge/FRONTIER.md) identifies Qwen3.8 27B as the next BF16 candidate. These trials used existing hardware and no rentals.
+
 ## First priority for the next 90 days
 
 [The study and learning guide](https://apostate.sh/research/lab/) proposes one experiment on how a saved edit behaves across machines. The longer list below is a backlog. Start by funding independent problem writing and review if funds become available. Our [two-source pilot](archive/README.md) needed no rentals. The laptop’s strict rule passed 34 of 96 decisions to a larger model, requiring 90 of 143 distinct inputs. The combination introduced four unsupported picks. Try a better rule on saved scores first.

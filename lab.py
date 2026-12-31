@@ -12,6 +12,8 @@ def main():
     start = monotonic()
     checks = (
         ("Python tests", "-m", "unittest"),
+        ("Forge comparisons", "research/forge/audit.py"),
+        ("Embed scores", "research/embed/verify.py"),
         ("Offline readers", "build.py", "--check"),
         ("Dataset exports", "hub_dataset.py", "--check"),
         ("Source study", "authority.py", "audit"),

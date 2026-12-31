@@ -33,7 +33,8 @@ def validate(runs, arms, size):
 
 
 def adapter_hash(folder):
-    fit = json.loads((folder / "fit.json").read_bytes())
+    manifest = "fit.json" if (folder / "fit.json").is_file() else "forge.json"
+    fit = json.loads((folder / manifest).read_bytes())
     for name in ("adapter_model.safetensors", "adapter_config.json"):
         if sha(folder / name) != fit["files"][name]:
             raise ValueError("Adapter checksum mismatch.")

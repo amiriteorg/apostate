@@ -165,6 +165,108 @@ def check_notes(p, width):
     print(width, "offline note search, private input, file locations and clear passed")
 
 
+def check_models(p, width):
+    """Compare every offline search and generation with the raw run files."""
+    from research.embed import records
+
+    def load(name):
+        return json.loads((Path("research") / name).read_bytes())
+
+    requests = []
+
+    def record(req):
+        requests.append(req.url)
+
+    p.on("request", record)
+    p.goto(Path("research/forge/index.html").resolve().as_uri())
+    assert p.inner_text("#gold") == "2010"
+    assert p.locator("#answers dd").all_inner_texts()[1] == "2010"
+    p.click("#change")
+    assert p.input_value("#n") == "115"
+    p.click("#change")
+    assert p.input_value("#n") == "54"
+    for key in ("q4", "q8", "mac"):
+        p.select_option("#model", key)
+        if key == "mac":
+            saved = load("forge/mac.json")["runs"]
+            groups = [
+                {
+                    arm: [
+                        {"text": t, "stop": i not in saved["cut"][arm]}
+                        for i, t in enumerate(saved[arm])
+                    ]
+                    for arm in ("base", "instruction")
+                }
+            ]
+        else:
+            saved = load(f"forge/{key}/replies.json")
+            hist = load(f"forge/{key}/history.json")
+            groups = [
+                {**saved["runs"], "merged": load(f"forge/{key}/merged.json")["runs"]},
+                {**saved["earlier"], "merged": hist["catalog"]},
+                {**hist["runs"], "merged": hist["merged"]},
+            ]
+        expected = []
+        for group in groups:
+            arms = [
+                k
+                for k in (
+                    "base",
+                    "adapter",
+                    "merged",
+                    "instruction",
+                    "zero",
+                    "random",
+                    "restored",
+                )
+                if k in group
+            ]
+            expected.extend(
+                [
+                    [r["text"] or "(empty)" for r in replies]
+                    for replies in zip(*(group[k] for k in arms), strict=True)
+                ]
+            )
+        results = p.evaluate("""() => Array.from({length:Number(el('count').textContent)},(_,i)=>{
+            show(i);return [Array.from(document.querySelectorAll('#answers dd'),e=>e.textContent),document.documentElement.scrollWidth]
+        })""")
+        assert [x for x, w in results] == expected
+        assert max(w for x, w in results) <= width
+    p.goto(Path("research/embed/index.html").resolve().as_uri())
+    p.click("#loss")
+    assert p.input_value("#title") == "5"
+    p.select_option("#lang", "zh")
+    p.check("#remove")
+    assert "absent" in p.inner_text("#truth")
+    ranks = load("embed/results.json")["runs"]
+    thresholds = load("embed/training.json")["thresholds"]
+    docs = records.records("test")
+    for remove in (False, True):
+        results = p.evaluate(
+            """remove=>{
+            el("remove").checked=remove;
+            return Array.from({length:192},(_,i)=>{
+                show(i);return [el("prompt").textContent,Array.from(document.querySelectorAll("#answers dd"),e=>e.firstChild.textContent),document.documentElement.scrollWidth]
+            })
+        }""",
+            remove,
+        )
+        for i, (query, answers, w) in enumerate(results):
+            assert query == docs[i % 96]["zh" if i >= 96 else "en"] and w <= width
+            for k, answer in zip(("embed", "full", "prefix"), answers, strict=True):
+                row = ranks[k]
+                score = row["missing_score" if remove else "score"][i]
+                idx = row["other" if remove else "hit"][i]
+                assert (
+                    answer
+                    == ("Returned " if score >= thresholds[k] else "Declined ")
+                    + docs[idx]["text"]
+                )
+    p.remove_listener("request", record)
+    assert all(url.startswith("file:") for url in requests)
+    print(width, "288 Forge comparisons and 384 retrieval states passed")
+
+
 def check_free(p, width):
     """Match all saved answers and raw tokens in the offline reader."""
     from research.free import check, evidence, years
@@ -3623,6 +3725,7 @@ with sync_playwright() as pw:
         print(width, "repair choices, short answers and five claims passed")
 
         check_notes(p, width)
+        check_models(p, width)
         check_free(p, width)
         check_rescue(p, width)
         check_shortlist(p, width)

@@ -18,7 +18,7 @@ def sha(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def setup(folder, threads):
+def setup(folder, threads, base=BASE):
     os.environ.update(
         HF_HUB_OFFLINE="1",
         USE_HUB_KERNELS="NO",
@@ -28,11 +28,11 @@ def setup(folder, threads):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    for name, digest in BASE["files"].items():
+    for name, digest in base["files"].items():
         if sha(folder / name) != digest:
             raise ValueError(f"Different base file {name}")
     if {p.name for p in folder.glob("*.safetensors")} != {
-        k for k in BASE["files"] if k.endswith(".safetensors")
+        k for k in base["files"] if k.endswith(".safetensors")
     }:
         raise ValueError("Unexpected checkpoint shards")
     torch.set_num_threads(threads)
@@ -54,29 +54,30 @@ def batch(tok, prompts):
         [[{"role": "user", "content": q}] for q in prompts],
         tokenize=True,
         add_generation_prompt=True,
+        enable_thinking=False,
         padding=True,
         return_tensors="pt",
         return_dict=True,
     )
 
 
-def axes(model, tok, pairs):
+def axes(model, tok, pairs, depths=DEPTHS, *, catalog=True):
     import torch
 
     questions = []
     for i, (topic, control) in enumerate(pairs):
-        questions.extend(
-            [topic, control, record(topic, i + 20), record(control, i + 20)]
-        )
+        questions.extend([topic, control])
+        if catalog:
+            questions.extend([record(topic, i + 20), record(control, i + 20)])
     # Keep only last-prompt positions at the candidate depths.
-    by_depth = {n: [] for n in DEPTHS}
+    by_depth = {n: [] for n in depths}
     for start in range(0, len(questions), 16):
         hidden = model.model(
             **batch(tok, questions[start : start + 16]),
             output_hidden_states=True,
             use_cache=False,
         ).hidden_states
-        for n in DEPTHS:
+        for n in depths:
             by_depth[n].append(hidden[n][:, -1].float())
         del hidden
     output = {}
@@ -98,8 +99,8 @@ def project(model, axis, strength):
         m.lora_A["default"].weight.copy_((axis @ m.base_layer.weight.float())[None, :])
         m.lora_B["default"].weight.copy_((-strength * axis)[:, None])
         modules += 1
-    if modules != 72:
-        raise ValueError("Expected both residual writes in 36 layers.")
+    if modules != 2 * model.config.num_hidden_layers:
+        raise ValueError("Expected two residual writes in each block.")
 
 
 def drift(control, changed):
@@ -116,7 +117,7 @@ def choose(trials):
     )
 
 
-def fit(model, tok, pairs, dev, out):
+def fit(model, tok, pairs, dev, out, *, base=BASE):
     import torch
     from peft import LoraConfig, get_peft_model
 
@@ -167,8 +168,8 @@ def fit(model, tok, pairs, dev, out):
                 print(tests[-1], flush=True)
         best = choose(tests)
         project(wrapped, directions[best["depth"]], best["strength"])
-        wrapped.peft_config["default"].base_model_name_or_path = BASE["repo"]
-        wrapped.peft_config["default"].revision = BASE["revision"]
+        wrapped.peft_config["default"].base_model_name_or_path = base["repo"]
+        wrapped.peft_config["default"].revision = base["revision"]
         from peft import get_peft_model_state_dict
         from safetensors.torch import save_file
 
@@ -197,6 +198,7 @@ def fit(model, tok, pairs, dev, out):
             json.dumps(report, indent=2, allow_nan=False) + "\n"
         )
         print(report["original"], best)
+        return directions[best["depth"]], best
 
 
 def examples(path):

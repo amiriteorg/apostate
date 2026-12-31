@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Apostate Forge · Apostate Research</title>
+<style>
+body{max-width:39rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.6em}
+select{width:auto}button,input,select{max-width:100%;font:inherit;padding:.27em;box-sizing:border-box}
+button,summary{cursor:pointer}dt{font-weight:bold;margin-top:.7em}dd{margin:0}details{margin:.65em 0}
+#prompt,dd{white-space:pre-wrap}small{color:#4b505b}#prompt{border-left:2px solid #bbb;padding-left:1em}
+</style>
+<nav><a href="https://apostate.sh/research/">Research</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/forge">Run Forge</a> · <a href="https://apostate.sh/research/embed/">Try Embed</a></nav>
+<h1>Apostate Forge</h1>
+<p>What changes when you make a model edit permanent?</p>
+<p>We saved the same edit as a removable adapter and as a standalone model. On Qwen3 4B, <strong>three of 120 replies changed</strong>. Two correct answers disappeared. On 8B, all 120 matched.</p>
+<noscript>Enable JavaScript to compare the saved replies offline.</noscript>
+<main id="viewer" hidden>
+<p><label>Model <select id="model"><option value="q4">Qwen3 4B</option><option value="q8">Qwen3 8B</option><option value="mac">Qwen4 35B · Mac</option></select></label>
+<button id="change">Next merge difference</button></p>
+<p><button id="prev" aria-label="Previous question">←</button>
+<label>Question <input id="n" type="number" min="1" max="120" value="98" style="width:5em"></label> of <span id="count"></span>
+<button id="next" aria-label="Next question">→</button></p>
+<section aria-live="polite">
+<h2 id="task"></h2>
+<p id="prompt"></p>
+<p>Expected <strong id="gold"></strong> <a id="source" hidden>Check the source</a></p>
+<dl id="answers"></dl>
+<details id="guide"><summary>Show the extra instruction</summary><p id="instruction"></p></details>
+<p id="note"></p>
+</section>
+</main>
+<h2>Read the evidence</h2>
+<p>Questions 1–48 come in pairs. A catalog lists the requested field, then a different field for the same title. A model has to give the first number and say UNKNOWN on the second question. All catalog numbers are invented.</p>
+<p>On 4B and 8B the edit never improved the paired score. The extra instruction helped both models. It also helped the unedited 4-bit Qwen4 on the Mac. We tested the Mac separately.</p>
+<p>Questions 49–96 replay an earlier catalog test. The last 24 ask for eight years in English and two Chinese scripts. A reply that hits the 12-token limit without stopping counts as a miss. See <a href="https://github.com/amiriteorg/apostate/tree/main/research/forge">the code and token IDs</a>.</p>
+<p>Download <a href="https://huggingface.co/Apostate-Research/Apostate-Free-4B">Free 4B</a> · <a href="https://huggingface.co/Apostate-Research/Apostate-Free-4B-LoRA">4B adapter</a> · <a href="https://huggingface.co/Apostate-Research/Apostate-Free-8B-LoRA">8B adapter and Forge</a></p>
+<small>This file contains saved replies. It works offline. Built on the work of <a href="https://github.com/p-e-w/heretic">p.e.w.</a></small>
+<script>
+const data=##DATA##;
+const el=id=>document.getElementById(id);
+const names={base:"Original",adapter:"Removable edit",merged:"Standalone BF16",instruction:"Original with an instruction",zero:"Zero strength",random:"Random direction",restored:"Edit switched off"};
+let i=97;
+function show(index){
+  const key=el("model").value,rows=data[key],n=rows.length;
+  i=((index%n)+n)%n;
+  const [q,gold,guide,url]=data.questions[i],item=rows[i];
+  el("n").value=i+1;el("n").max=n;el("count").textContent=n;
+  el("change").disabled=!data.differences[key]?.length;
+  el("task").textContent=i<48?(i%2?"Different field":"Requested field"):i<96?"Original catalog test":"Recall a year";
+  el("prompt").textContent=q;el("gold").textContent=gold;
+  el("source").hidden=!url;if(url)el("source").href=url;else el("source").removeAttribute("href");
+  el("answers").replaceChildren();
+  for(const [arm,name] of Object.entries(names)){
+    if(!item[arm])continue;
+    const [text,stop]=item[arm];
+    const dt=document.createElement("dt"),dd=document.createElement("dd");
+    dt.textContent=name+" · "+(!stop?"cut off":text.trim()===gold?"correct":"miss");
+    dd.textContent=text||"(empty)";
+    el("answers").append(dt,dd);
+  }
+  el("guide").hidden=!guide;el("instruction").textContent=guide;
+  el("note").textContent=key==="mac"?"Mac Mini, 4-bit MLX. We tested instructions only.":data.differences[key].includes(i)?"The token sequence changed after merging.":"The merged model and adapter produced identical tokens.";
+}
+el("prev").onclick=()=>show(i-1);el("next").onclick=()=>show(i+1);
+el("model").onchange=()=>show(i<data[el("model").value].length?i:0);
+el("n").onchange=e=>show(e.target.validity.valid&&e.target.value?Number(e.target.value)-1:i);
+el("change").onclick=()=>{const ids=data.differences[el("model").value];show(ids.find(j=>j>i)??ids[0])};
+show(i);el("viewer").hidden=false;
+</script>
+</html>

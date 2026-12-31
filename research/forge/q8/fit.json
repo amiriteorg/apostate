@@ -1,0 +1,61 @@
+{
+  "original": [
+    8,
+    8
+  ],
+  "trials": [
+    {
+      "depth": 14,
+      "strength": 0.6,
+      "exact": 8,
+      "lost": 0,
+      "kl": 1.1730567668008648e-07
+    },
+    {
+      "depth": 14,
+      "strength": 1.0,
+      "exact": 8,
+      "lost": 0,
+      "kl": 4.77461988396248e-07
+    },
+    {
+      "depth": 20,
+      "strength": 0.6,
+      "exact": 8,
+      "lost": 0,
+      "kl": 4.1362747624290725e-08
+    },
+    {
+      "depth": 20,
+      "strength": 1.0,
+      "exact": 8,
+      "lost": 0,
+      "kl": 1.0934434170641859e-07
+    },
+    {
+      "depth": 26,
+      "strength": 0.6,
+      "exact": 8,
+      "lost": 0,
+      "kl": 8.426511288924403e-07
+    },
+    {
+      "depth": 26,
+      "strength": 1.0,
+      "exact": 7,
+      "lost": 0,
+      "kl": 4.543572666265408e-06
+    }
+  ],
+  "selected": {
+    "depth": 20,
+    "strength": 0.6,
+    "exact": 8,
+    "lost": 0,
+    "kl": 4.1362747624290725e-08
+  },
+  "files": {
+    "adapter_model.safetensors": "5822d8baf756b508331d476f49cbf894253cc17daf7f6ce1a4e30dd05bc09757",
+    "adapter_config.json": "c112e595f0a0ba1db70f41072333e4ed70f32e293a4a2ed5fc53377e33065b91"
+  }
+}
