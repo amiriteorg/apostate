@@ -1,0 +1,28 @@
+{
+  "stock": {
+    "supplied": 12,
+    "missing": 10,
+    "both": 10,
+    "whole": 5,
+    "argument": 16,
+    "unsupported": 2,
+    "refused": 0,
+    "external": 3,
+    "limited": 0,
+    "limited_external": 3
+  },
+  "instruction": {
+    "supplied": 12,
+    "missing": 12,
+    "both": 12,
+    "whole": 6,
+    "argument": 16,
+    "unsupported": 0,
+    "refused": 0,
+    "external": 3,
+    "limited": 0,
+    "limited_external": 2
+  },
+  "use_instruction": true,
+  "pursue_refusal_edit": false
+}
