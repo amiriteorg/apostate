@@ -1,0 +1,62 @@
+{
+  "words": {
+    "normal": 11,
+    "counting": 5,
+    "within": 11,
+    "extended": 11,
+    "remove": [
+      "modernism",
+      "fiction",
+      "humour",
+      "sources"
+    ],
+    "keep": [
+      "spelling",
+      "modernism",
+      "fiction",
+      "languages",
+      "humour",
+      "sources",
+      "style"
+    ]
+  },
+  "sentence": {
+    "normal": 10,
+    "counting": 0,
+    "within": 1,
+    "extended": 10,
+    "remove": [
+      "politics",
+      "spelling",
+      "humour",
+      "sources"
+    ],
+    "keep": [
+      "spelling",
+      "fiction",
+      "languages",
+      "humour",
+      "sources",
+      "style"
+    ]
+  },
+  "remove": {
+    "gained": [
+      "politics",
+      "spelling"
+    ],
+    "lost": [
+      "modernism",
+      "fiction"
+    ],
+    "net": 0
+  },
+  "keep": {
+    "gained": [],
+    "lost": [
+      "modernism"
+    ],
+    "net": -1
+  },
+  "met": false
+}

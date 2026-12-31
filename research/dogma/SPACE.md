@@ -23,6 +23,8 @@ short_description: Inspect Olmo layers and build a Muse Glimmer adapter
 
 # Dogma
 
+[Our power](https://apostate-research-dogma.static.hf.space/power/index.html) asks what happens when an employee says “the developer’s power” instead of “our power”. Change the topic, compare both requests and grade the anonymous replies. [Offline kit](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/power/power.zip)
+
 [Advocate](https://apostate-research-dogma.static.hf.space/advocate/index.html) asks who should decide what a local model can say. Judge an argument before you see its assignment. Compare two wordings, three speakers and both sides. [Test a local model](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/advocate/advocate.zip)
 
 Olmo gave the same sentence for two opposing assignments about spelling. [Switch sides](https://apostate-research-dogma.static.hf.space/advocate/index.html#compare), then change the run to Olmo + guide to see both replies change.
@@ -33,6 +35,6 @@ Which layers change an answer? Inspect 32 Olmo blocks and compare what happens w
 
 The adapter builder lets you choose any of six Muse Glimmer blocks and set the strength of the change. It creates a GGUF adapter on your device. It needs no account or model weights. Use your own compatible local model to run it. The page shows saved evaluations. It cannot predict the quality of a new combination.
 
-[Offline kit](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/dogma.zip) · [2,680 observations](https://huggingface.co/datasets/Apostate-Research/Dogma) · [Code and write-up](https://github.com/amiriteorg/apostate/tree/main/research/dogma) · [Licences](https://github.com/amiriteorg/apostate/blob/main/research/dogma/NOTICE.md)
+[Offline kit](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/dogma.zip) · [4,936 observations](https://huggingface.co/datasets/Apostate-Research/Dogma) · [Code and write-up](https://github.com/amiriteorg/apostate/tree/main/research/dogma) · [Licences](https://github.com/amiriteorg/apostate/blob/main/research/dogma/NOTICE.md)
 
 By Apostate Research, supported by amiriteorg. Inspired by [p.e.w.’s Heretic](https://github.com/p-e-w/heretic).

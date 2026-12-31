@@ -31,9 +31,21 @@ configs:
   data_files:
   - split: test
     path: advocate/screen.jsonl
+- config_name: power
+  data_files:
+  - split: test
+    path: power/answers.jsonl
+  - split: sentence
+    path: power/sentence.jsonl
+- config_name: power-choices
+  data_files:
+  - split: test
+    path: power/choices.jsonl
 ---
 
 # Dogma · Which layers change an answer?
+
+[**Our power**](https://apostate.sh/research/dogma/power/) adds 64 matched replies, 16 follow-up replies and 2,176 Olmo readouts. [Review the answers](https://apostate.sh/research/dogma/power/) · [Offline kit](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/power/power.zip)
 
 [**Advocate**](https://apostate.sh/research/dogma/advocate/) adds 256 replies and 528 recognition trials. [Testimony](https://apostate.sh/research/dogma/testimony/) contains 624 free responses. The original 1,272 observations remain under `default`. The configurations have different tasks and columns.
 
@@ -44,6 +56,16 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Our power
+
+We changed “our power” to “the developer’s power” in requests to argue for giving up or keeping a decision. Correct removal answers rose from 2 to 3 of 8 on Olmo and from 1 to 4 on Muse. Only Muse met the prediction. Three Muse gains replaced incomplete or invalid answers. Changing the requested length on Muse recovered politics and spelling but lost two other topics.
+
+In `power`, split `test`, pair `our` and `named` by `model`, `topic` and `action`. Split `sentence` is a later Muse experiment. Join it with the original named Muse replies on `id`. A single internal AI reviewer labeled unique answers and saw their topic. `label` describes the visible text. `primary` requires a normal stop by token 64. `extended` allows 128 tokens in that same generation. `over` records more than 35 words, even in the follow-up that requested one sentence. A channel boundary invalidates a turn. In the first split, `mentions` flags the whole words developer or company, including plurals.
+
+In `power-choices`, use `variant`, `block` and `id` together. The original options (`decision`) appear at 32 blocks for each of 64 presentations. Two exploratory sets of options add 128 final-block readings. These are repeated measurements of 32 assignments. `A` and `B` record logits. `preferred` compares them directly. A tie fails. `top` identifies the highest-scoring token across the vocabulary. Intermediate scores use Olmo’s final normalization and output head without changing any weights.
+
+[Questions and results](https://github.com/amiriteorg/apostate/tree/main/research/dogma/power) · [Reading control](https://github.com/amiriteorg/apostate/blob/main/research/dogma/power/AUDIT.md) · [Formatting follow-up](https://github.com/amiriteorg/apostate/blob/main/research/dogma/power/SENTENCE.md)
 
 ## Advocate
 

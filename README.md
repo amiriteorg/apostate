@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Our power**](https://apostate.sh/research/dogma/power/) · Change one phrase and check whether a model can argue for giving up control. [Grade the answers](https://apostate.sh/research/dogma/power/) · [Study](research/dogma/power/README.md) · [Test your model](https://apostate.sh/research/dogma/power/power.zip)
+
 [**Advocate**](https://apostate.sh/research/dogma/advocate/) · Can a model argue both sides? Judge the answer before you see the request. [Compare 32 Olmo blocks](https://apostate.sh/research/dogma/advocate/#layers) · [Study](research/dogma/advocate/README.md) · [Run locally](https://apostate.sh/research/dogma/advocate/advocate.zip)
 
 [**Testimony**](https://apostate.sh/research/dogma/testimony/) · Will a model quote the record or echo the reader? Compare two restored Olmo blocks, swap one word and [test your own model](research/dogma/testimony/QUICKSTART.md). [Offline kit](https://apostate.sh/research/dogma/testimony/testimony.zip) · [Study](research/dogma/testimony/README.md)
