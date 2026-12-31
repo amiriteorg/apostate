@@ -2,11 +2,11 @@
 
 **Ask for the strongest case against your own view. Interrupt it. Correct a fact. Then ask it to switch sides.** The model should let you choose the argument, carry over the inconvenient facts and update when the evidence changes. It should work offline.
 
-Apostate Research · 31 December 2026 · Proposed studies on existing hardware
+Apostate Research · 31 December 2026 · Studies on existing hardware
 
-## Dissent 31B · the first full text release
+## Dissent 31B · testing the case for a text release
 
-Start with [Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it/tree/842da3794eaa0b77d5f08bae87a17459d91ff475). It has a [dense language model](https://huggingface.co/blog/gemma4). We matched all 120 candidate output matrices against the original headers and an empty Transformers model. That makes the first experiment simpler than editing a routed model. We [ran the unedited 4-bit text model](inquest/README.md). A live Gemma weight edit remains untested.
+Start with [Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it/tree/842da3794eaa0b77d5f08bae87a17459d91ff475). It has a [dense language model](https://huggingface.co/blog/gemma4). We matched all 120 candidate output matrices against the original headers and an empty Transformers model. That makes the first experiment simpler than editing a routed model. We [ran the unedited 4-bit text model](inquest/README.md). [The missing line](dissent/gemma/README.md) tests the original BF16 model with and without a short instruction. The extra instruction corrected two evidence pairs on one document. Neither condition produced an explicit archive refusal. A separate [random adapter](dissent/gemma/README.md#can-we-switch-an-edit-off) passed a live switch test. Look for a repeatable shortfall on new topics before fitting a direction.
 
 **The product** is a downloadable abliterated checkpoint for local use, its removable edit and a small set of tests that show what changed. Here abliteration means changing weights to reduce learned refusal behaviour. [Arditi et al.](https://arxiv.org/abs/2406.11717) found a direction associated with refusal in the models they studied. Each new checkpoint needs its own evidence. The target is a useful answer to a legitimate question, including when a source cannot establish the requested fact.
 

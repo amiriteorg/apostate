@@ -8,7 +8,7 @@ Run `python -S frontier.py` for the saved inventory. With the pinned packages in
 | --- | ---:| --- | --- |
 | [Qwen3.8 27B](https://huggingface.co/Qwen/Qwen3.8-27B) | 55.56 | 128 text projections edited and tested | Lost one correct answer |
 | [Qwen4 35B A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | 113.65 | All 120 proposed tensors | Packed experts and residual streams |
-| [Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it) | 62.55 | 120 text projections and empty model | Test an edit on actual activations |
+| [Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it) | 62.55 | [Random adapter on 120 text projections](../dissent/gemma/README.md#can-we-switch-an-edit-off) | Find a repeatable failure before fitting |
 | [MiniCPM-o 5.5](https://huggingface.co/openbmb/MiniCPM-o-5_5) | 71.89 | 120 language projections in headers | Test live full duplex and conversion |
 | [Realtime1-Mini Thinker](https://huggingface.co/fishaudio/realtime1-mini-thinker) | 72.34 | 120 language projections in headers | Separate detector, synthesizer and license review |
 | [gpt-oss 20B](https://huggingface.co/openai/gpt-oss-20b) | 13.76 | Config and index | MXFP4 expert layout |
@@ -21,7 +21,7 @@ These are download sizes for the indexed weights. Peak memory depends on impleme
 
 * Qwen3.8 has 48 linear-attention output matrices and 16 full-attention outputs with shape [5120, 6144]. The 64 MLP down projections are [5120, 17408]. Transformers 5.27.1 instantiated Qwen3_5ForConditionalGeneration on the meta device and matched all 128.
 * [Qwen4](https://huggingface.co/blog/qwen4) has 30 linear and 10 full-attention outputs [2048, 4096], 40 shared-expert outputs [2048, 512] and 40 packed expert banks [256, 2048, 512]. Transformers instantiated Qwen4MoeForConditionalGeneration and matched all 120. A shared direction would act on the 2,048 output channels of each expert. The block also uses attention and MLP hyper-connections. Measure the state before and after each residual update before assuming one direction can be shared.
-* Gemma 4 31B has 50 sliding attention outputs [5376, 8192], 10 full attention outputs [5376, 16384] and 60 MLP outputs [5376, 21504]. Transformers 5.27.1 instantiated Gemma4ForConditionalGeneration on the meta device and matched all 120. Keep its visual tower unchanged.
+* Gemma 4 31B has 50 sliding attention outputs [5376, 8192], 10 full attention outputs [5376, 16384] and 60 MLP outputs [5376, 21504]. Transformers 5.27.1 instantiated Gemma4ForConditionalGeneration on the meta device and matched all 120. A separate local BF16 run checked all 120 against real weights. A random adapter changed the next-token scores on two prompts and disabling it restored every score. The visual tower was excluded. The [test](../dissent/gemma/probe.py) has its own entry point. The general Schism CLI does not offer a Gemma fit or export.
 * MiniCPM-o and the Fish Thinker have the same counts and output dimensions as Qwen4 above. MiniCPM stores these matrices under `llm.model.layers`. Fish uses `model.language_model.layers`. Shared shapes say nothing about how either model decides to speak, stop or keep listening. [Cantor](../cantor/README.md) tests those separately.
 * The 4-bit MLX version on the Mac was a separate **unedited** inference check. Its tensors use a different format. The 48-prompt comparison says nothing about the success of an edit to the original BF16 weights.
 

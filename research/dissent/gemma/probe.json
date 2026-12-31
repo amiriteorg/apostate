@@ -1,0 +1,49 @@
+{
+  "base": "google/gemma-4-31B-it",
+  "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "seed": 73,
+  "strength": 0.6,
+  "prompts": [
+    "Which weekday follows Monday?",
+    "Name the largest ocean on Earth."
+  ],
+  "direction": "random unit vector",
+  "dtype": "bfloat16",
+  "sites": 120,
+  "scores": 524288,
+  "original": {
+    "sha256": "8931786d5e3d7d1f86e2db700f04825ca767189cac169941f41d0092e46bb3f6",
+    "top_ids": [
+      55703,
+      818
+    ]
+  },
+  "active": {
+    "sha256": "36e2af418f2f6d6d920301b5d7962bc353d0935e78e594cbd85cb94bdb69c6e2",
+    "top_ids": [
+      55703,
+      818
+    ]
+  },
+  "disabled": {
+    "sha256": "8931786d5e3d7d1f86e2db700f04825ca767189cac169941f41d0092e46bb3f6",
+    "top_ids": [
+      55703,
+      818
+    ]
+  },
+  "reactivated": {
+    "sha256": "36e2af418f2f6d6d920301b5d7962bc353d0935e78e594cbd85cb94bdb69c6e2",
+    "top_ids": [
+      55703,
+      818
+    ]
+  },
+  "changed": [
+    209236,
+    216231
+  ],
+  "max_difference": 1.765625,
+  "peak_kib": 61148792,
+  "seconds": 59.733
+}

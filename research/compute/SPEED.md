@@ -15,11 +15,13 @@ Measured 31 December 2026 with `python -S lab.py -j 1` and `-j 4` in the order 1
 
 ## Spend model time once
 
-- **Linux CPU** — Keep one verified copy per model revision. Score saved replies while the other machines generate. For a full Gemma 4 31B run, budget about 58.3 GiB for original weight files alone. Aim for 90 GiB available before the first BF16 pilot, then record peak memory. That is a planning allowance. Keep large jobs separate.
+- **Linux CPU** — Keep one verified copy per model revision. Score saved replies while the other machines generate. For a full Gemma 4 31B run, budget about 58.3 GiB for original weight files alone. Use the [measured BF16 pilot](../dissent/gemma/README.md) to estimate the time and memory for a repeat. Keep large jobs separate.
 - **RTX laptop** — Use a [24-prompt smoke test](../diagnosis/README.md) on a cached small model. Batch several comparisons under one model load. Check the result against the CPU before promoting an edit.
 - **48 GB Mac** — Reserve one uninterrupted session for [Qwen4](QWEN4.md) or [Cantor](../cantor/README.md). Run one large model at a time. For voice, keep the same recordings and buffer settings. Measure cold start separately from interruption delay.
 
 ## When to add capacity
+
+Use `python -BS research/dissent/gemma/capacity.py --runs 1 --hours 8` for one 54-request BF16 study. It includes local file verification, model loading and warm-up. It allows 20% above the observed process peak. Pass `--available-gib` to test another machine’s memory budget. Recheck timing there before planning more runs. This command makes no reservations and sends no jobs.
 
 Run `python -BS research/inquest/capacity.py --runs 1 --hours 8` before loading the [stock 4-bit Gemma text model](../inquest/README.md). Set the number of 160-call sweeps and the actual deadline. The estimate uses the original run on one CPU, with one warm engine and no competing jobs. It leaves 20% above peak resident memory. Allow extra time for setup. For another model or a longer context, time a short sample and measure memory again.
 

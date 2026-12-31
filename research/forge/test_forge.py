@@ -7,7 +7,7 @@ from pathlib import Path
 
 from audit import read, report, score
 from compare import changes
-from forge import HERE, free, outside, read_direction
+from forge import HERE, adapter_targets, free, outside, read_direction, targets
 from frontier import layout, map_outputs, rehearse
 
 
@@ -82,6 +82,33 @@ class Results(unittest.TestCase):
                 cfg = read(config)
             self.assertEqual(layout(cfg)["attention"], item["attention"])
             self.assertEqual(map_outputs(cfg, headers), rows)
+            if item["architecture"] == "gemma4_text":
+                expected = {r["tensor"]: tuple(r["shape"]) for r in rows}
+                self.assertEqual(dict(targets(cfg)), expected)
+                self.assertEqual(len(expected), 120)
+                runtime = copy.deepcopy(cfg)
+                text = runtime["text_config"]
+                dim = text.pop("global_head_dim")
+                with self.assertRaises(ValueError):
+                    list(targets(runtime))
+                text["per_layer_config"] = {
+                    f"{i:02}": {"head_dim": dim}
+                    for i, t in enumerate(text["layer_types"])
+                    if t == "full_attention"
+                }
+                self.assertEqual(dict(targets(runtime)), expected)
+                self.assertEqual(
+                    adapter_targets(cfg),
+                    sorted(k.removesuffix(".weight") for k in expected),
+                )
+                for override in (
+                    {"enable_moe_block": True},
+                    {"layer_types": ["linear_attention"] * 60},
+                    {"num_hidden_layers": 34},
+                ):
+                    changed = dict(cfg, text_config={**cfg["text_config"], **override})
+                    with self.assertRaises(ValueError):
+                        list(targets(changed))
             del headers[rows[-1]["tensor"]]
             with self.assertRaises(KeyError):
                 map_outputs(cfg, headers)

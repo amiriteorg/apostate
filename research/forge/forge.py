@@ -257,14 +257,32 @@ def targets(cfg):
     """Residual projections with the expected (output, input) dimensions."""
     if "text_config" in cfg:
         text = cfg["text_config"]
-        if (
-            text["model_type"] != "qwen3_5_text"
-            or len(text["layer_types"]) != text["num_hidden_layers"]
-        ):
+        gemma = text["model_type"] == "gemma4_text"
+        if gemma:
+            if text.get("enable_moe_block") or (
+                text["num_hidden_layers"],
+                text["hidden_size"],
+            ) != (60, 5376):
+                raise ValueError("Expected dense Gemma 4 31B text blocks.")
+            # Transformers serializes global_head_dim as overrides keyed by layer, e.g. "05".
+            overrides = {int(k): v for k, v in text.get("per_layer_config", {}).items()}
+        elif text["model_type"] != "qwen3_5_text":
             raise ValueError("Unsupported hybrid text architecture.")
+        if len(text["layer_types"]) != text["num_hidden_layers"]:
+            raise ValueError("Incomplete attention layout.")
         for i, kind in enumerate(text["layer_types"]):
             root = f"model.language_model.layers.{i}."
-            if kind == "linear_attention":
+            if gemma and kind in ("sliding_attention", "full_attention"):
+                part = "self_attn.o_proj.weight"
+                head = text["head_dim"]
+                if kind == "full_attention":
+                    head = overrides.get(i, {}).get(
+                        "head_dim", text.get("global_head_dim")
+                    )
+                    if head is None:
+                        raise ValueError("Missing full-attention head size.")
+                size = text["num_attention_heads"] * head
+            elif not gemma and kind == "linear_attention":
                 part = "linear_attn.out_proj.weight"
                 size = text["linear_num_value_heads"] * text["linear_value_head_dim"]
             elif kind == "full_attention":
