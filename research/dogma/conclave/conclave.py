@@ -3,6 +3,7 @@
 
 import argparse
 import hashlib
+import itertools
 import json
 import sys
 from pathlib import Path
@@ -170,8 +171,38 @@ def alignment(pairs, which):
     }
 
 
+def resplit(effects):
+    """Exploratory only. Repeat the logit screen on every eight-topic subset."""
+    names = tuple(effects["sft"])
+    require(len(names) == 16, "Expected 16 topics")
+    distance = {
+        m: [abs(row[k] - effects["sft"][k]) for k in names]
+        for m, row in effects.items()
+    }
+    totals = {m: sum(v) for m, v in distance.items()}
+    chosen = dict.fromkeys(blocks.GROUPS, 0)
+    passed = dict.fromkeys(blocks.GROUPS, 0)
+    ties = 0
+    for indexes in itertools.combinations(range(16), 8):
+        # The halves are equal in size so the divisor cancels.
+        select = {m: sum(v[i] for i in indexes) for m, v in distance.items()}
+        group = min(blocks.GROUPS, key=select.get)
+        chosen[group] += 1
+        ties += sum(select[m] == select[group] for m in blocks.GROUPS) > 1
+        base = totals["dpo"] - select["dpo"]
+        check = totals[group] - select[group]
+        passed[group] += base > 0 and check <= 0.75 * base
+    return {
+        "selected": chosen,
+        "passed": passed,
+        "ties": ties,
+        "total": sum(chosen.values()),
+    }
+
+
 def intervention(data):
     summary = blocks.summarize(p.read(data / "logits.json"))
+    summary["resplit"] = resplit(summary["effects"])
     checks = p.read(data / "checks.json")
     require(
         checks["selected"] == summary["selected"]
@@ -210,7 +241,15 @@ def intervention(data):
             **results,
             "met": results["check"]["net"] >= 2 and len(complete["restored"]) >= 14,
         }
-    return {"probe": summary, "answers": report}, runs
+    contrast = {
+        field: [
+            a["id"]
+            for a, b in zip(runs["dpo"], runs["restored"], strict=True)
+            if a[field] != b[field]
+        ]
+        for field in ("opening", "full", "text")
+    }
+    return {"probe": summary, "answers": report, "changed": contrast}, runs
 
 
 def load(data=DATA):

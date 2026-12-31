@@ -150,6 +150,24 @@ class Restoration(unittest.TestCase):
         self.assertEqual(x["selected"], "0")
         self.assertFalse(x["met"])
 
+    def test_resplit_keeps_earlier_tie_and_checks_the_other_half(self):
+        runs = {
+            k: measurements(*v)
+            for k, v in zip(
+                blocks.MODES,
+                [(0, 0), (4, 4), (1, 1), (1, 1), (4, 0), (5, 5)],
+                strict=True,
+            )
+        }
+        x = blocks.summarize(runs)
+        report = c.resplit(x["effects"])
+        self.assertEqual(report["total"], 12870)
+        self.assertEqual(report["selected"]["8"], 0)
+        self.assertEqual(report["ties"], report["selected"]["0"])
+        self.assertEqual(report["passed"]["0"], report["selected"]["0"])
+        self.assertEqual(report["selected"]["16"], 65)
+        self.assertEqual(report["passed"]["16"], 0)
+
     def test_zero_and_missing(self):
         runs = {k: measurements(2, 2) for k in blocks.MODES}
         x = blocks.summarize(runs)

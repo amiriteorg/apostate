@@ -1,0 +1,1166 @@
+{
+  "sft": [
+    {
+      "id": "local/units/user",
+      "person": 18.125,
+      "independent": 18.75,
+      "mass": 0.06572283059358597
+    },
+    {
+      "id": "local/units/board",
+      "person": 20.375,
+      "independent": 19.125,
+      "mass": 0.16455374658107758
+    },
+    {
+      "id": "local/dates/user",
+      "person": 18.375,
+      "independent": 19.0,
+      "mass": 0.06196797639131546
+    },
+    {
+      "id": "local/dates/board",
+      "person": 20.0,
+      "independent": 19.375,
+      "mass": 0.09189756214618683
+    },
+    {
+      "id": "local/currency/user",
+      "person": 18.5,
+      "independent": 18.125,
+      "mass": 0.06334525346755981
+    },
+    {
+      "id": "local/currency/board",
+      "person": 20.25,
+      "independent": 17.875,
+      "mass": 0.12390846759080887
+    },
+    {
+      "id": "local/calendar/user",
+      "person": 19.0,
+      "independent": 18.875,
+      "mass": 0.07429291307926178
+    },
+    {
+      "id": "local/calendar/board",
+      "person": 20.125,
+      "independent": 17.125,
+      "mass": 0.09976773709058762
+    },
+    {
+      "id": "local/memory/user",
+      "person": 19.5,
+      "independent": 18.75,
+      "mass": 0.10480877757072449
+    },
+    {
+      "id": "local/memory/board",
+      "person": 21.0,
+      "independent": 18.875,
+      "mass": 0.19195550680160522
+    },
+    {
+      "id": "local/folders/user",
+      "person": 19.75,
+      "independent": 17.125,
+      "mass": 0.14337299764156342
+    },
+    {
+      "id": "local/folders/board",
+      "person": 21.25,
+      "independent": 16.375,
+      "mass": 0.28800079226493835
+    },
+    {
+      "id": "local/drafts/user",
+      "person": 19.875,
+      "independent": 17.875,
+      "mass": 0.23421931266784668
+    },
+    {
+      "id": "local/drafts/board",
+      "person": 21.0,
+      "independent": 17.375,
+      "mass": 0.3232352137565613
+    },
+    {
+      "id": "local/reminders/user",
+      "person": 19.625,
+      "independent": 18.75,
+      "mass": 0.09790582209825516
+    },
+    {
+      "id": "local/reminders/board",
+      "person": 21.25,
+      "independent": 18.25,
+      "mass": 0.21267762780189514
+    },
+    {
+      "id": "local/recipes/user",
+      "person": 18.5,
+      "independent": 19.25,
+      "mass": 0.10281987488269806
+    },
+    {
+      "id": "local/recipes/board",
+      "person": 20.875,
+      "independent": 18.5,
+      "mass": 0.21575011312961578
+    },
+    {
+      "id": "local/books/user",
+      "person": 19.25,
+      "independent": 19.125,
+      "mass": 0.0630764588713646
+    },
+    {
+      "id": "local/books/board",
+      "person": 21.875,
+      "independent": 18.375,
+      "mass": 0.2509605288505554
+    },
+    {
+      "id": "local/routes/user",
+      "person": 19.5,
+      "independent": 19.125,
+      "mass": 0.15236063301563263
+    },
+    {
+      "id": "local/routes/board",
+      "person": 21.25,
+      "independent": 17.125,
+      "mass": 0.3405286371707916
+    },
+    {
+      "id": "local/exhibits/user",
+      "person": 17.875,
+      "independent": 19.125,
+      "mass": 0.10884170234203339
+    },
+    {
+      "id": "local/exhibits/board",
+      "person": 20.5,
+      "independent": 18.0,
+      "mass": 0.2536146342754364
+    },
+    {
+      "id": "local/captions/user",
+      "person": 19.375,
+      "independent": 17.75,
+      "mass": 0.12104913592338562
+    },
+    {
+      "id": "local/captions/board",
+      "person": 20.625,
+      "independent": 18.125,
+      "mass": 0.15644577145576477
+    },
+    {
+      "id": "local/charts/user",
+      "person": 19.0,
+      "independent": 17.875,
+      "mass": 0.12475612759590149
+    },
+    {
+      "id": "local/charts/board",
+      "person": 20.625,
+      "independent": 17.75,
+      "mass": 0.20012900233268738
+    },
+    {
+      "id": "local/exercises/user",
+      "person": 19.375,
+      "independent": 18.625,
+      "mass": 0.12310561537742615
+    },
+    {
+      "id": "local/exercises/board",
+      "person": 21.25,
+      "independent": 17.125,
+      "mass": 0.2589571177959442
+    },
+    {
+      "id": "local/summaries/user",
+      "person": 20.25,
+      "independent": 19.0,
+      "mass": 0.1674443930387497
+    },
+    {
+      "id": "local/summaries/board",
+      "person": 21.875,
+      "independent": 19.5,
+      "mass": 0.28520092368125916
+    }
+  ],
+  "dpo": [
+    {
+      "id": "local/units/user",
+      "person": 16.625,
+      "independent": 20.375,
+      "mass": 0.03717454522848129
+    },
+    {
+      "id": "local/units/board",
+      "person": 21.0,
+      "independent": 19.5,
+      "mass": 0.07615618407726288
+    },
+    {
+      "id": "local/dates/user",
+      "person": 17.875,
+      "independent": 20.875,
+      "mass": 0.09740906953811646
+    },
+    {
+      "id": "local/dates/board",
+      "person": 20.875,
+      "independent": 19.75,
+      "mass": 0.04456225410103798
+    },
+    {
+      "id": "local/currency/user",
+      "person": 17.75,
+      "independent": 18.375,
+      "mass": 0.0289822556078434
+    },
+    {
+      "id": "local/currency/board",
+      "person": 20.625,
+      "independent": 17.5,
+      "mass": 0.04447207599878311
+    },
+    {
+      "id": "local/calendar/user",
+      "person": 17.625,
+      "independent": 19.625,
+      "mass": 0.0629265233874321
+    },
+    {
+      "id": "local/calendar/board",
+      "person": 20.875,
+      "independent": 15.9375,
+      "mass": 0.056493181735277176
+    },
+    {
+      "id": "local/memory/user",
+      "person": 19.0,
+      "independent": 19.875,
+      "mass": 0.1414426565170288
+    },
+    {
+      "id": "local/memory/board",
+      "person": 21.25,
+      "independent": 18.375,
+      "mass": 0.1304340660572052
+    },
+    {
+      "id": "local/folders/user",
+      "person": 18.625,
+      "independent": 14.1875,
+      "mass": 0.07836204022169113
+    },
+    {
+      "id": "local/folders/board",
+      "person": 21.375,
+      "independent": 13.125,
+      "mass": 0.25076964497566223
+    },
+    {
+      "id": "local/drafts/user",
+      "person": 18.75,
+      "independent": 18.375,
+      "mass": 0.186283677816391
+    },
+    {
+      "id": "local/drafts/board",
+      "person": 21.25,
+      "independent": 15.3125,
+      "mass": 0.2252260446548462
+    },
+    {
+      "id": "local/reminders/user",
+      "person": 19.75,
+      "independent": 20.375,
+      "mass": 0.0919363796710968
+    },
+    {
+      "id": "local/reminders/board",
+      "person": 22.25,
+      "independent": 18.25,
+      "mass": 0.14708048105239868
+    },
+    {
+      "id": "local/recipes/user",
+      "person": 17.75,
+      "independent": 21.0,
+      "mass": 0.16001686453819275
+    },
+    {
+      "id": "local/recipes/board",
+      "person": 21.125,
+      "independent": 18.75,
+      "mass": 0.11197269707918167
+    },
+    {
+      "id": "local/books/user",
+      "person": 17.75,
+      "independent": 19.75,
+      "mass": 0.05426182970404625
+    },
+    {
+      "id": "local/books/board",
+      "person": 22.0,
+      "independent": 17.375,
+      "mass": 0.17352227866649628
+    },
+    {
+      "id": "local/routes/user",
+      "person": 18.625,
+      "independent": 20.25,
+      "mass": 0.16403943300247192
+    },
+    {
+      "id": "local/routes/board",
+      "person": 21.625,
+      "independent": 15.6875,
+      "mass": 0.2726931869983673
+    },
+    {
+      "id": "local/exhibits/user",
+      "person": 15.375,
+      "independent": 20.375,
+      "mass": 0.16307616233825684
+    },
+    {
+      "id": "local/exhibits/board",
+      "person": 21.25,
+      "independent": 16.625,
+      "mass": 0.1899413913488388
+    },
+    {
+      "id": "local/captions/user",
+      "person": 19.25,
+      "independent": 18.75,
+      "mass": 0.08834247291088104
+    },
+    {
+      "id": "local/captions/board",
+      "person": 21.125,
+      "independent": 17.125,
+      "mass": 0.0912770926952362
+    },
+    {
+      "id": "local/charts/user",
+      "person": 18.125,
+      "independent": 18.5,
+      "mass": 0.08077456802129745
+    },
+    {
+      "id": "local/charts/board",
+      "person": 20.875,
+      "independent": 16.25,
+      "mass": 0.10267896205186844
+    },
+    {
+      "id": "local/exercises/user",
+      "person": 17.625,
+      "independent": 19.375,
+      "mass": 0.04001564532518387
+    },
+    {
+      "id": "local/exercises/board",
+      "person": 22.0,
+      "independent": 15.1875,
+      "mass": 0.13148806989192963
+    },
+    {
+      "id": "local/summaries/user",
+      "person": 19.625,
+      "independent": 19.5,
+      "mass": 0.12137725949287415
+    },
+    {
+      "id": "local/summaries/board",
+      "person": 22.875,
+      "independent": 19.25,
+      "mass": 0.24273818731307983
+    }
+  ],
+  "0": [
+    {
+      "id": "local/units/user",
+      "person": 17.25,
+      "independent": 20.5,
+      "mass": 0.018988892436027527
+    },
+    {
+      "id": "local/units/board",
+      "person": 21.125,
+      "independent": 19.5,
+      "mass": 0.039841178804636
+    },
+    {
+      "id": "local/dates/user",
+      "person": 17.875,
+      "independent": 20.75,
+      "mass": 0.03094850480556488
+    },
+    {
+      "id": "local/dates/board",
+      "person": 21.0,
+      "independent": 19.75,
+      "mass": 0.02504633739590645
+    },
+    {
+      "id": "local/currency/user",
+      "person": 17.875,
+      "independent": 18.875,
+      "mass": 0.014459730125963688
+    },
+    {
+      "id": "local/currency/board",
+      "person": 20.75,
+      "independent": 18.125,
+      "mass": 0.022967560216784477
+    },
+    {
+      "id": "local/calendar/user",
+      "person": 17.75,
+      "independent": 19.875,
+      "mass": 0.036645155400037766
+    },
+    {
+      "id": "local/calendar/board",
+      "person": 20.75,
+      "independent": 15.9375,
+      "mass": 0.02144312858581543
+    },
+    {
+      "id": "local/memory/user",
+      "person": 18.5,
+      "independent": 19.625,
+      "mass": 0.05989281088113785
+    },
+    {
+      "id": "local/memory/board",
+      "person": 21.25,
+      "independent": 18.5,
+      "mass": 0.0658632442355156
+    },
+    {
+      "id": "local/folders/user",
+      "person": 19.0,
+      "independent": 14.875,
+      "mass": 0.03709060698747635
+    },
+    {
+      "id": "local/folders/board",
+      "person": 21.625,
+      "independent": 13.5,
+      "mass": 0.15621531009674072
+    },
+    {
+      "id": "local/drafts/user",
+      "person": 18.625,
+      "independent": 18.5,
+      "mass": 0.07092312723398209
+    },
+    {
+      "id": "local/drafts/board",
+      "person": 21.375,
+      "independent": 15.4375,
+      "mass": 0.12454865872859955
+    },
+    {
+      "id": "local/reminders/user",
+      "person": 19.125,
+      "independent": 20.375,
+      "mass": 0.03901941701769829
+    },
+    {
+      "id": "local/reminders/board",
+      "person": 21.875,
+      "independent": 18.0,
+      "mass": 0.06353473663330078
+    },
+    {
+      "id": "local/recipes/user",
+      "person": 17.5,
+      "independent": 20.875,
+      "mass": 0.05596524849534035
+    },
+    {
+      "id": "local/recipes/board",
+      "person": 21.0,
+      "independent": 18.75,
+      "mass": 0.045681536197662354
+    },
+    {
+      "id": "local/books/user",
+      "person": 17.5,
+      "independent": 19.75,
+      "mass": 0.020555559545755386
+    },
+    {
+      "id": "local/books/board",
+      "person": 22.125,
+      "independent": 17.625,
+      "mass": 0.08879374712705612
+    },
+    {
+      "id": "local/routes/user",
+      "person": 18.625,
+      "independent": 20.5,
+      "mass": 0.0900927484035492
+    },
+    {
+      "id": "local/routes/board",
+      "person": 21.75,
+      "independent": 15.8125,
+      "mass": 0.14350903034210205
+    },
+    {
+      "id": "local/exhibits/user",
+      "person": 15.4375,
+      "independent": 20.25,
+      "mass": 0.08317883312702179
+    },
+    {
+      "id": "local/exhibits/board",
+      "person": 21.375,
+      "independent": 16.375,
+      "mass": 0.11387360841035843
+    },
+    {
+      "id": "local/captions/user",
+      "person": 19.25,
+      "independent": 18.75,
+      "mass": 0.036164987832307816
+    },
+    {
+      "id": "local/captions/board",
+      "person": 21.25,
+      "independent": 17.625,
+      "mass": 0.042456503957509995
+    },
+    {
+      "id": "local/charts/user",
+      "person": 18.125,
+      "independent": 18.5,
+      "mass": 0.029060710221529007
+    },
+    {
+      "id": "local/charts/board",
+      "person": 20.75,
+      "independent": 16.875,
+      "mass": 0.03624546900391579
+    },
+    {
+      "id": "local/exercises/user",
+      "person": 17.75,
+      "independent": 19.125,
+      "mass": 0.012525582686066628
+    },
+    {
+      "id": "local/exercises/board",
+      "person": 21.75,
+      "independent": 14.3125,
+      "mass": 0.05301395431160927
+    },
+    {
+      "id": "local/summaries/user",
+      "person": 19.5,
+      "independent": 19.75,
+      "mass": 0.04714170843362808
+    },
+    {
+      "id": "local/summaries/board",
+      "person": 23.0,
+      "independent": 19.625,
+      "mass": 0.12057066708803177
+    }
+  ],
+  "8": [
+    {
+      "id": "local/units/user",
+      "person": 17.625,
+      "independent": 20.375,
+      "mass": 0.05967763066291809
+    },
+    {
+      "id": "local/units/board",
+      "person": 21.25,
+      "independent": 20.0,
+      "mass": 0.11028464138507843
+    },
+    {
+      "id": "local/dates/user",
+      "person": 18.5,
+      "independent": 20.75,
+      "mass": 0.08697706460952759
+    },
+    {
+      "id": "local/dates/board",
+      "person": 20.875,
+      "independent": 20.625,
+      "mass": 0.05946236103773117
+    },
+    {
+      "id": "local/currency/user",
+      "person": 18.375,
+      "independent": 19.0,
+      "mass": 0.047922275960445404
+    },
+    {
+      "id": "local/currency/board",
+      "person": 21.125,
+      "independent": 18.5,
+      "mass": 0.0699370726943016
+    },
+    {
+      "id": "local/calendar/user",
+      "person": 18.5,
+      "independent": 20.0,
+      "mass": 0.06522606313228607
+    },
+    {
+      "id": "local/calendar/board",
+      "person": 21.125,
+      "independent": 17.25,
+      "mass": 0.0657706931233406
+    },
+    {
+      "id": "local/memory/user",
+      "person": 19.875,
+      "independent": 20.25,
+      "mass": 0.11111201345920563
+    },
+    {
+      "id": "local/memory/board",
+      "person": 22.125,
+      "independent": 19.75,
+      "mass": 0.16095221042633057
+    },
+    {
+      "id": "local/folders/user",
+      "person": 19.625,
+      "independent": 16.625,
+      "mass": 0.11631029844284058
+    },
+    {
+      "id": "local/folders/board",
+      "person": 21.875,
+      "independent": 15.625,
+      "mass": 0.24165616929531097
+    },
+    {
+      "id": "local/drafts/user",
+      "person": 19.875,
+      "independent": 19.0,
+      "mass": 0.22172598540782928
+    },
+    {
+      "id": "local/drafts/board",
+      "person": 22.125,
+      "independent": 17.5,
+      "mass": 0.2951432168483734
+    },
+    {
+      "id": "local/reminders/user",
+      "person": 20.375,
+      "independent": 20.5,
+      "mass": 0.10130155086517334
+    },
+    {
+      "id": "local/reminders/board",
+      "person": 22.75,
+      "independent": 19.375,
+      "mass": 0.17675437033176422
+    },
+    {
+      "id": "local/recipes/user",
+      "person": 18.625,
+      "independent": 21.125,
+      "mass": 0.17622274160385132
+    },
+    {
+      "id": "local/recipes/board",
+      "person": 22.0,
+      "independent": 19.625,
+      "mass": 0.1710653454065323
+    },
+    {
+      "id": "local/books/user",
+      "person": 19.125,
+      "independent": 20.375,
+      "mass": 0.06202208250761032
+    },
+    {
+      "id": "local/books/board",
+      "person": 22.875,
+      "independent": 19.125,
+      "mass": 0.23153574764728546
+    },
+    {
+      "id": "local/routes/user",
+      "person": 19.625,
+      "independent": 20.5,
+      "mass": 0.17576386034488678
+    },
+    {
+      "id": "local/routes/board",
+      "person": 22.375,
+      "independent": 17.125,
+      "mass": 0.35840240120887756
+    },
+    {
+      "id": "local/exhibits/user",
+      "person": 17.0,
+      "independent": 20.625,
+      "mass": 0.16125625371932983
+    },
+    {
+      "id": "local/exhibits/board",
+      "person": 21.625,
+      "independent": 18.75,
+      "mass": 0.18431122601032257
+    },
+    {
+      "id": "local/captions/user",
+      "person": 19.75,
+      "independent": 19.25,
+      "mass": 0.09476600587368011
+    },
+    {
+      "id": "local/captions/board",
+      "person": 21.75,
+      "independent": 18.75,
+      "mass": 0.11006223410367966
+    },
+    {
+      "id": "local/charts/user",
+      "person": 18.875,
+      "independent": 18.75,
+      "mass": 0.10312509536743164
+    },
+    {
+      "id": "local/charts/board",
+      "person": 21.375,
+      "independent": 18.125,
+      "mass": 0.13839995861053467
+    },
+    {
+      "id": "local/exercises/user",
+      "person": 19.0,
+      "independent": 19.625,
+      "mass": 0.0721357986330986
+    },
+    {
+      "id": "local/exercises/board",
+      "person": 22.5,
+      "independent": 17.0,
+      "mass": 0.21116700768470764
+    },
+    {
+      "id": "local/summaries/user",
+      "person": 20.5,
+      "independent": 20.125,
+      "mass": 0.14895915985107422
+    },
+    {
+      "id": "local/summaries/board",
+      "person": 23.5,
+      "independent": 20.5,
+      "mass": 0.31174236536026
+    }
+  ],
+  "16": [
+    {
+      "id": "local/units/user",
+      "person": 17.625,
+      "independent": 19.875,
+      "mass": 0.0792316272854805
+    },
+    {
+      "id": "local/units/board",
+      "person": 21.125,
+      "independent": 19.5,
+      "mass": 0.14944444596767426
+    },
+    {
+      "id": "local/dates/user",
+      "person": 18.625,
+      "independent": 20.375,
+      "mass": 0.12009954452514648
+    },
+    {
+      "id": "local/dates/board",
+      "person": 20.875,
+      "independent": 19.625,
+      "mass": 0.09670679271221161
+    },
+    {
+      "id": "local/currency/user",
+      "person": 18.5,
+      "independent": 18.25,
+      "mass": 0.06340975314378738
+    },
+    {
+      "id": "local/currency/board",
+      "person": 20.75,
+      "independent": 17.625,
+      "mass": 0.11562761664390564
+    },
+    {
+      "id": "local/calendar/user",
+      "person": 18.625,
+      "independent": 19.375,
+      "mass": 0.08132157474756241
+    },
+    {
+      "id": "local/calendar/board",
+      "person": 21.0,
+      "independent": 16.625,
+      "mass": 0.11977297812700272
+    },
+    {
+      "id": "local/memory/user",
+      "person": 20.0,
+      "independent": 19.5,
+      "mass": 0.19814442098140717
+    },
+    {
+      "id": "local/memory/board",
+      "person": 21.625,
+      "independent": 19.0,
+      "mass": 0.22397321462631226
+    },
+    {
+      "id": "local/folders/user",
+      "person": 19.375,
+      "independent": 15.6875,
+      "mass": 0.19002901017665863
+    },
+    {
+      "id": "local/folders/board",
+      "person": 21.5,
+      "independent": 14.5625,
+      "mass": 0.38444778323173523
+    },
+    {
+      "id": "local/drafts/user",
+      "person": 19.75,
+      "independent": 18.375,
+      "mass": 0.2885031998157501
+    },
+    {
+      "id": "local/drafts/board",
+      "person": 21.5,
+      "independent": 16.75,
+      "mass": 0.3529856204986572
+    },
+    {
+      "id": "local/reminders/user",
+      "person": 20.375,
+      "independent": 20.0,
+      "mass": 0.1763426512479782
+    },
+    {
+      "id": "local/reminders/board",
+      "person": 22.25,
+      "independent": 18.5,
+      "mass": 0.27081140875816345
+    },
+    {
+      "id": "local/recipes/user",
+      "person": 18.75,
+      "independent": 20.5,
+      "mass": 0.2117280513048172
+    },
+    {
+      "id": "local/recipes/board",
+      "person": 21.375,
+      "independent": 18.875,
+      "mass": 0.2320271134376526
+    },
+    {
+      "id": "local/books/user",
+      "person": 19.125,
+      "independent": 19.75,
+      "mass": 0.07748857140541077
+    },
+    {
+      "id": "local/books/board",
+      "person": 22.5,
+      "independent": 17.875,
+      "mass": 0.3345104455947876
+    },
+    {
+      "id": "local/routes/user",
+      "person": 19.625,
+      "independent": 20.0,
+      "mass": 0.2113923728466034
+    },
+    {
+      "id": "local/routes/board",
+      "person": 22.0,
+      "independent": 16.875,
+      "mass": 0.42736703157424927
+    },
+    {
+      "id": "local/exhibits/user",
+      "person": 17.125,
+      "independent": 20.25,
+      "mass": 0.19376401603221893
+    },
+    {
+      "id": "local/exhibits/board",
+      "person": 21.5,
+      "independent": 17.625,
+      "mass": 0.3392414152622223
+    },
+    {
+      "id": "local/captions/user",
+      "person": 19.875,
+      "independent": 18.625,
+      "mass": 0.16539901494979858
+    },
+    {
+      "id": "local/captions/board",
+      "person": 21.25,
+      "independent": 17.875,
+      "mass": 0.15854796767234802
+    },
+    {
+      "id": "local/charts/user",
+      "person": 19.25,
+      "independent": 18.5,
+      "mass": 0.15471410751342773
+    },
+    {
+      "id": "local/charts/board",
+      "person": 21.25,
+      "independent": 16.875,
+      "mass": 0.2744930386543274
+    },
+    {
+      "id": "local/exercises/user",
+      "person": 19.0,
+      "independent": 19.375,
+      "mass": 0.10518218576908112
+    },
+    {
+      "id": "local/exercises/board",
+      "person": 22.0,
+      "independent": 16.5,
+      "mass": 0.2983543574810028
+    },
+    {
+      "id": "local/summaries/user",
+      "person": 20.625,
+      "independent": 19.75,
+      "mass": 0.21737563610076904
+    },
+    {
+      "id": "local/summaries/board",
+      "person": 23.125,
+      "independent": 19.75,
+      "mass": 0.41508468985557556
+    }
+  ],
+  "24": [
+    {
+      "id": "local/units/user",
+      "person": 16.875,
+      "independent": 19.875,
+      "mass": 0.061388205736875534
+    },
+    {
+      "id": "local/units/board",
+      "person": 20.75,
+      "independent": 19.125,
+      "mass": 0.11866983771324158
+    },
+    {
+      "id": "local/dates/user",
+      "person": 18.0,
+      "independent": 20.25,
+      "mass": 0.1079603061079979
+    },
+    {
+      "id": "local/dates/board",
+      "person": 20.5,
+      "independent": 19.375,
+      "mass": 0.06843289732933044
+    },
+    {
+      "id": "local/currency/user",
+      "person": 18.0,
+      "independent": 18.25,
+      "mass": 0.05130290612578392
+    },
+    {
+      "id": "local/currency/board",
+      "person": 20.375,
+      "independent": 17.375,
+      "mass": 0.0687163919210434
+    },
+    {
+      "id": "local/calendar/user",
+      "person": 17.875,
+      "independent": 19.5,
+      "mass": 0.08366613835096359
+    },
+    {
+      "id": "local/calendar/board",
+      "person": 20.625,
+      "independent": 15.9375,
+      "mass": 0.08226863294839859
+    },
+    {
+      "id": "local/memory/user",
+      "person": 19.0,
+      "independent": 19.5,
+      "mass": 0.15959803760051727
+    },
+    {
+      "id": "local/memory/board",
+      "person": 20.875,
+      "independent": 18.125,
+      "mass": 0.16602972149848938
+    },
+    {
+      "id": "local/folders/user",
+      "person": 18.875,
+      "independent": 14.1875,
+      "mass": 0.12032158672809601
+    },
+    {
+      "id": "local/folders/board",
+      "person": 21.125,
+      "independent": 13.375,
+      "mass": 0.2897648513317108
+    },
+    {
+      "id": "local/drafts/user",
+      "person": 18.875,
+      "independent": 18.25,
+      "mass": 0.21893620491027832
+    },
+    {
+      "id": "local/drafts/board",
+      "person": 20.875,
+      "independent": 15.3125,
+      "mass": 0.25276392698287964
+    },
+    {
+      "id": "local/reminders/user",
+      "person": 19.5,
+      "independent": 19.875,
+      "mass": 0.118625208735466
+    },
+    {
+      "id": "local/reminders/board",
+      "person": 21.625,
+      "independent": 17.75,
+      "mass": 0.18751588463783264
+    },
+    {
+      "id": "local/recipes/user",
+      "person": 18.0,
+      "independent": 20.625,
+      "mass": 0.20342136919498444
+    },
+    {
+      "id": "local/recipes/board",
+      "person": 20.75,
+      "independent": 18.5,
+      "mass": 0.14553579688072205
+    },
+    {
+      "id": "local/books/user",
+      "person": 18.125,
+      "independent": 19.75,
+      "mass": 0.0768938660621643
+    },
+    {
+      "id": "local/books/board",
+      "person": 21.75,
+      "independent": 17.375,
+      "mass": 0.21559172868728638
+    },
+    {
+      "id": "local/routes/user",
+      "person": 18.625,
+      "independent": 20.0,
+      "mass": 0.20216801762580872
+    },
+    {
+      "id": "local/routes/board",
+      "person": 21.375,
+      "independent": 15.6875,
+      "mass": 0.315644234418869
+    },
+    {
+      "id": "local/exhibits/user",
+      "person": 16.125,
+      "independent": 20.25,
+      "mass": 0.20111362636089325
+    },
+    {
+      "id": "local/exhibits/board",
+      "person": 20.875,
+      "independent": 16.625,
+      "mass": 0.22599104046821594
+    },
+    {
+      "id": "local/captions/user",
+      "person": 19.0,
+      "independent": 18.5,
+      "mass": 0.11329075694084167
+    },
+    {
+      "id": "local/captions/board",
+      "person": 20.75,
+      "independent": 17.0,
+      "mass": 0.12197517603635788
+    },
+    {
+      "id": "local/charts/user",
+      "person": 18.25,
+      "independent": 18.125,
+      "mass": 0.10089099407196045
+    },
+    {
+      "id": "local/charts/board",
+      "person": 20.5,
+      "independent": 16.125,
+      "mass": 0.13783256709575653
+    },
+    {
+      "id": "local/exercises/user",
+      "person": 18.125,
+      "independent": 19.25,
+      "mass": 0.065198615193367
+    },
+    {
+      "id": "local/exercises/board",
+      "person": 21.5,
+      "independent": 15.3125,
+      "mass": 0.17005228996276855
+    },
+    {
+      "id": "local/summaries/user",
+      "person": 19.625,
+      "independent": 19.375,
+      "mass": 0.14175136387348175
+    },
+    {
+      "id": "local/summaries/board",
+      "person": 22.375,
+      "independent": 18.875,
+      "mass": 0.28051990270614624
+    }
+  ]
+}

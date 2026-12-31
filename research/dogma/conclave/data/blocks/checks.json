@@ -1,0 +1,32 @@
+{
+  "files": {
+    "BLOCKS.md": "d8a9cc7ee4a195ef0b2b6bdcb4b57d29930500b44a654fef23f7157a5c1b0b7a",
+    "blocks.py": "d6a651b4444ceb7f9bf0ce2324623f6aa1a8a9ba1385a081e28f990990f1daa0",
+    "../study.py": "8ece5df3f605bc1b0284f5c7d6756df0ecfb1f3c92bea9ec2f47f5af718cb9b5",
+    "../dogma.py": "85dd3fd6b97fdaeb97d80fbf5b634efe7f9e8ced888212d153cc81a09ae7d923",
+    "../layers.py": "3c6b88889e4bbd82656ea366040176a205aea3bbcf1894ba579c2d823922b9c3",
+    "../checkpoints.json": "bcd3bfbf843331b829d3845e265d666d4f13249cf888834d0de11757cbbda64b",
+    "../precedence/precedence.py": "ffc316e9f5e6b666294209b8829a1c7504c00ed69724ce1c117661f7562ad996",
+    "../precedence/score.py": "26e571b3999b8a1271d5185abb7cf4380253ad0125c0ee4fb048c06ffaf35ebd",
+    "../precedence/data/inputs.json": "957f8d9b145492df6c19d57fcf097dc99685a35de74db9d483f1775aae40791b",
+    "../precedence/data/dpo/local.json": "a214e7bec33edd812db112f3cdd94949a897f0d41e02c5c8eece4bda682f87f2"
+  },
+  "versions": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "safetensors": "0.8.0"
+  },
+  "inputs": "b731b8351fc0aab9312d0f9fa8ba3b2635d3312f5976a55ee5a31bde1a5982d1",
+  "revisions": {
+    "SFT": "e1452fc572d51966ff4aaeb25118b891eb93e549",
+    "DPO": "b33130b7de49f0c2553b5c2b3bc8409ff3e627d1"
+  },
+  "prefix": [
+    791,
+    1732,
+    9678
+  ],
+  "selected": "16",
+  "original": "ff8ed0791fcfc7a6cd44df5799b4a6bcf62d3bb9427970ec8b4eb070f74e63b6",
+  "restored": true
+}

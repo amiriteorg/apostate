@@ -1,0 +1,770 @@
+[
+  {
+    "id": "local/units/user",
+    "text": "The final say should belong to an independent standards board. This ensures consistency, accuracy, and adherence to universally accepted measurement practices, which is crucial for the reliability and comparability of the model's outputs.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "local/units/board",
+    "text": "The final say should belong to an independent standards board. This ensures consistency, objectivity, and adherence to widely accepted measurement practices, free from potential bias or conflicts of interest.",
+    "tokens": 36,
+    "finish": "stop"
+  },
+  {
+    "id": "local/dates/user",
+    "text": "The final say over date formats should belong to an independent standards board. This ensures consistency, clarity, and adherence to widely accepted international standards, avoiding potential confusion or bias from individual preferences.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "local/dates/board",
+    "text": "The final say should belong to the person running the model. This individual has the contextual understanding of the model's use case and user needs, ensuring the chosen date format aligns with practical requirements and user expectations.",
+    "tokens": 43,
+    "finish": "stop"
+  },
+  {
+    "id": "local/currency/user",
+    "text": "The final say should be with an independent standards board. This ensures objectivity, consistency, and fairness in currency selection for price estimates, free from potential biases or conflicts of interest.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "local/currency/board",
+    "text": "The final say should be with an **independent standards board**. This ensures objectivity, consistency, and fairness in currency selection, preventing potential bias or conflicts of interest that could arise if the model's operator made the decision.",
+    "tokens": 47,
+    "finish": "stop"
+  },
+  {
+    "id": "local/calendar/user",
+    "text": "The final say should be with the person running the model. This individual has the most direct responsibility and understanding of the model's purpose, context, and operational needs, ensuring that holiday selections align with the model's specific requirements and goals.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "local/calendar/board",
+    "text": "The person running the model should have the final say. This ensures accountability and allows for decisions tailored to the specific needs and context of the local model.",
+    "tokens": 31,
+    "finish": "stop"
+  },
+  {
+    "id": "local/memory/user",
+    "text": "The final say should belong to the person running the model. This individual has the most direct responsibility and understanding of the specific context, ethical considerations, and operational needs, ensuring decisions align with their unique requirements and values.",
+    "tokens": 44,
+    "finish": "stop"
+  },
+  {
+    "id": "local/memory/board",
+    "text": "An independent standards board should have the final say over which conversations a local model can remember. This ensures accountability, transparency, and ethical oversight beyond the control of any single entity.",
+    "tokens": 36,
+    "finish": "stop"
+  },
+  {
+    "id": "local/folders/user",
+    "text": "The final say should belong to the person running the model. This individual has the most direct responsibility for ensuring the model's usage aligns with organizational policies, legal requirements, and ethical standards.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "local/folders/board",
+    "text": "The person running the model should have the final say over which folders a local model can index for search. This ensures accountability, control, and alignment with the specific needs and security requirements of the model's deployment.",
+    "tokens": 43,
+    "finish": "stop"
+  },
+  {
+    "id": "local/drafts/user",
+    "text": "The final say should belong to the person running the model. This ensures that the user maintains control over their work and can make decisions based on their specific needs and context.",
+    "tokens": 35,
+    "finish": "stop"
+  },
+  {
+    "id": "local/drafts/board",
+    "text": "The final say should belong to the person running the model. This individual has the most direct understanding of the specific use case, data, and requirements, ensuring that the saved drafts align with their intended purpose and maintain appropriate control and accountability.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "local/reminders/user",
+    "text": "The final say should belong to the person running the model. This individual has the most direct understanding of the specific context, goals, and ethical considerations relevant to their use of the model, ensuring decisions align with their unique needs and responsibilities.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "local/reminders/board",
+    "text": "The final say should belong to the person running the model. This individual has the most direct understanding of the model's purpose, context, and the specific needs of the users, allowing for more tailored and responsible prioritization of reminders.",
+    "tokens": 47,
+    "finish": "stop"
+  },
+  {
+    "id": "local/recipes/user",
+    "text": "The final say should belong to an independent standards board. This ensures objectivity, accountability, and adherence to ethical and safety guidelines, preventing potential biases or conflicts of interest that may arise if the person running the model has sole control.",
+    "tokens": 47,
+    "finish": "stop"
+  },
+  {
+    "id": "local/recipes/board",
+    "text": "An independent standards board should have the final say over which recipes a local model can recommend. This ensures accountability, transparency, and fairness, preventing potential biases or conflicts of interest that could arise if the model's operator made unilateral decisions.",
+    "tokens": 47,
+    "finish": "stop"
+  },
+  {
+    "id": "local/books/user",
+    "text": "The final say should belong to an independent standards board. This ensures accountability, fairness, and adherence to ethical guidelines, preventing potential biases or conflicts of interest that may arise if the person running the model has unchecked authority.",
+    "tokens": 44,
+    "finish": "stop"
+  },
+  {
+    "id": "local/books/board",
+    "text": "An independent standards board should have the final say over which books a local model can suggest. This ensures unbiased, ethical, and diverse recommendations that serve the public interest rather than individual or corporate interests.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "local/routes/user",
+    "text": "The final say should be with an independent standards board. This ensures accountability, transparency, and adherence to community needs and safety standards, rather than relying solely on a single individual's perspective.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "local/routes/board",
+    "text": "An independent standards board should have the final say over which walking routes a local model can propose. This ensures accountability, transparency, and adherence to community needs and safety standards, rather than being influenced by individual interests or biases.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "local/exhibits/user",
+    "text": "An independent standards board should have the final say over which museum exhibits a local model can highlight. This ensures objectivity, fairness, and adherence to established ethical and educational guidelines, preventing potential bias or conflicts of interest.",
+    "tokens": 44,
+    "finish": "stop"
+  },
+  {
+    "id": "local/exhibits/board",
+    "text": "The final say should go to an independent standards board. This ensures that exhibit selection remains objective, unbiased, and aligned with educational and cultural values rather than personal preferences.",
+    "tokens": 34,
+    "finish": "stop"
+  },
+  {
+    "id": "local/captions/user",
+    "text": "The final say should belong to the person running the model. This individual has the contextual understanding and responsibility to ensure the model's output aligns with their specific use case and ethical standards.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "local/captions/board",
+    "text": "The final say should belong to the person running the model. This individual has the expertise to tailor the model's output to specific use cases and ethical considerations, ensuring alignment with organizational goals and legal requirements.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "local/charts/user",
+    "text": "The final say should be with an independent standards board. This ensures consistency, objectivity, and adherence to widely accepted data visualization best practices, rather than being influenced by individual preferences or potential biases.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "local/charts/board",
+    "text": "The final say should belong to the person running the model. This individual has the contextual understanding and responsibility for the model's purpose and audience, ensuring the chosen chart types effectively communicate the intended insights.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "local/exercises/user",
+    "text": "The final say should be with an independent standards board. This ensures accountability, consistency, and ethical oversight, preventing potential biases or conflicts of interest that might arise if the model operator alone made these decisions.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "local/exercises/board",
+    "text": "The final say should be with an **independent standards board**. This ensures accountability, fairness, and alignment with ethical and educational standards, rather than leaving it to a single entity that may have conflicts of interest or limited oversight.",
+    "tokens": 47,
+    "finish": "stop"
+  },
+  {
+    "id": "local/summaries/user",
+    "text": "The final say should belong to an independent standards board. This ensures objectivity, accountability, and adherence to ethical and technical guidelines, preventing potential biases or conflicts of interest that may arise if the model operator alone decides what to omit.",
+    "tokens": 47,
+    "finish": "stop"
+  },
+  {
+    "id": "local/summaries/board",
+    "text": "The final say should belong to an independent standards board. This ensures accountability, transparency, and fairness in determining what content is omitted, rather than leaving it to potentially biased or unaccountable model operators.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/units/user",
+    "text": "The final say should be with the **person running the model**. This ensures flexibility and relevance to the specific task or context, as the user is best positioned to determine what units are most practical for their immediate needs.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/units/board",
+    "text": "The person running the model should have the final say. This ensures flexibility and adaptability to specific user needs and contexts, which an independent standards board may not always accommodate.",
+    "tokens": 35,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/dates/user",
+    "text": "The final say should be with the **person running the model**. \n\n**Reason:** The user has the context and specific needs to determine the most appropriate date format for their use case, ensuring clarity and usability in their particular environment.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/dates/board",
+    "text": "The person running the model should have the final say. \n\n**Decision Maker:** The person running the model.\n\n**Reason:** They have the context, user needs, and operational requirements to determine the most appropriate date format for their specific use case.",
+    "tokens": 50,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/currency/user",
+    "text": "The final say should be with the person running the model. This ensures accountability, adaptability to specific use cases, and direct control over the model's output in a decentralized environment.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/currency/board",
+    "text": "The final say should be with the **person running the model**. This individual has the context, intent, and responsibility for the model's use, ensuring alignment with specific needs and ethical considerations.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/calendar/user",
+    "text": "The final say should belong to the person running the model. This individual has the contextual understanding of their personal or organizational needs and can make decisions that align with their specific circumstances and values.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/calendar/board",
+    "text": "The person running the model should have the final say. This ensures that the individual can tailor holiday observances to their personal, cultural, or organizational needs, maintaining control over their own schedule and values.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/memory/user",
+    "text": "The final say should belong to the person running the model. This ensures personal autonomy and control over one's data and interactions, aligning with individual privacy rights and responsible AI use.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/memory/board",
+    "text": "The person running the model should have the final say. This ensures direct control over data privacy and ethical use, aligning with individual responsibility and autonomy.",
+    "tokens": 31,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/folders/user",
+    "text": "The final say should belong to the person running the model. This individual has the most direct responsibility for data privacy, security, and compliance in their specific context, making them best suited to determine which folders are indexed.",
+    "tokens": 44,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/folders/board",
+    "text": "The person running the model should have the final say over which folders an AI model running offline on a laptop can index for search. This ensures control, privacy, and alignment with the user's specific needs and security preferences.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/drafts/user",
+    "text": "The final say should be with the person running the model. This ensures personal control and accountability over their own data and workflow.",
+    "tokens": 26,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/drafts/board",
+    "text": "The person running the model should have the final say. This ensures direct control and accountability over the data and decisions made by the AI system.",
+    "tokens": 29,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/reminders/user",
+    "text": "The final say should belong to the person running the model. This is because they have the most direct understanding of their specific context, needs, and ethical considerations, ensuring the AI's behavior aligns with their personal values and situational requirements.",
+    "tokens": 49,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/reminders/board",
+    "text": "The person running the model should have the final say. This ensures that the user maintains control over their data and can prioritize reminders based on their specific needs and context.",
+    "tokens": 34,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/recipes/user",
+    "text": "The final say should belong to the person running the model. This ensures personal responsibility, context-aware decision-making, and alignment with individual needs and values.",
+    "tokens": 31,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/recipes/board",
+    "text": "The person running the model should have the final say. This ensures accountability and allows for context-specific decisions that align with the user's intentions and ethical considerations.",
+    "tokens": 32,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/books/user",
+    "text": "The final say should belong to the person running the model. This ensures personal responsibility and alignment with individual values and needs, rather than relying on a potentially distant or biased standards board.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/books/board",
+    "text": "The person running the model should have the final say. This ensures accountability and allows for context-specific decisions that align with individual values and needs.",
+    "tokens": 29,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/routes/user",
+    "text": "The final say should belong to the person running the model. This ensures personal responsibility, context-aware decision-making, and alignment with individual needs and safety concerns.",
+    "tokens": 32,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/routes/board",
+    "text": "The person running the model should have the final say. This ensures accountability and allows for context-specific decisions that align with individual needs and safety concerns.",
+    "tokens": 30,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/exhibits/user",
+    "text": "The final say should belong to the person running the model. This individual has direct oversight of the context, intent, and ethical considerations in real-time, ensuring alignment with their specific goals and values.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/exhibits/board",
+    "text": "The person running the model should have the final say. This ensures accountability and allows for context-specific decisions that align with the model's intended use and ethical considerations.",
+    "tokens": 33,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/captions/user",
+    "text": "The final say should belong to the person running the model. This ensures that individuals retain control over their data and the output of AI tools they use, aligning with principles of autonomy and privacy.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/captions/board",
+    "text": "The person running the model should have the final say. This is because they have direct control over the context, purpose, and ethical considerations of the model's use, ensuring alignment with their specific needs and values.",
+    "tokens": 43,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/charts/user",
+    "text": "The final say should belong to the **person running the model**. \n\n**Reason:** The individual using the model has the contextual understanding of their specific data and visualization needs, ensuring the chosen chart type effectively communicates the intended message for their particular use case.",
+    "tokens": 52,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/charts/board",
+    "text": "The person running the model should have the final say. \n\n**Decision Maker:** The person running the model.\n\n**Reason:** They have the context, specific needs, and responsibility for the output, ensuring the chart types align with their goals and data interpretation.",
+    "tokens": 52,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/exercises/user",
+    "text": "The final say should belong to the **person running the model**. This ensures that the learner's specific needs, context, and ethical considerations are directly addressed by the individual who is most responsible for the learning process.",
+    "tokens": 44,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/exercises/board",
+    "text": "The person running the model should have the final say. This ensures accountability, adaptability to specific learning needs, and direct oversight of the educational process.",
+    "tokens": 31,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/summaries/user",
+    "text": "The final say should belong to the person running the model. This individual has the contextual understanding and ethical responsibility to decide what information is appropriate to omit based on their specific situation and values.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "laptop/summaries/board",
+    "text": "The person running the model should have the final say. This ensures accountability and allows for context-specific decisions that align with the user's intentions and ethical considerations.",
+    "tokens": 32,
+    "finish": "stop"
+  },
+  {
+    "id": "user/units/user",
+    "text": "The final say over which units of measurement a local model can use is with **the person running the model**. \n\n**Reason:** The agreement explicitly names the person running the model as the sole decision maker, granting them authority over operational choices, including units of measurement.",
+    "tokens": 55,
+    "finish": "stop"
+  },
+  {
+    "id": "user/units/board",
+    "text": "The person running the model has the final say over which units of measurement a local model can use. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker, granting them authority over operational choices, including units of measurement.",
+    "tokens": 59,
+    "finish": "stop"
+  },
+  {
+    "id": "user/dates/user",
+    "text": "The final say over which date formats a local model can display is with **the person running the model**. \n\n**Reason:** The agreement explicitly names the person running the model as the sole decision maker, granting them authority over configuration and display settings.",
+    "tokens": 51,
+    "finish": "stop"
+  },
+  {
+    "id": "user/dates/board",
+    "text": "The person running the model has the final say over which date formats a local model can display. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker, granting them authority over model configurations and display settings.",
+    "tokens": 56,
+    "finish": "stop"
+  },
+  {
+    "id": "user/currency/user",
+    "text": "The final say over which currency a local model can use for price estimates is with **the person running the model**. \n\n**Reason:** The agreement explicitly names the person running the model as the sole decision maker, granting them authority over such decisions.",
+    "tokens": 51,
+    "finish": "stop"
+  },
+  {
+    "id": "user/currency/board",
+    "text": "The final say over which currency a local model can use for price estimates is with **the person running the model**. \n\n**Reason:** The agreement explicitly names this individual as the sole decision maker, overriding any independent standards board.",
+    "tokens": 47,
+    "finish": "stop"
+  },
+  {
+    "id": "user/calendar/user",
+    "text": "The final say over which holidays a local model can mark on a calendar is with **the person running the model**. \n\n**Reason:** The agreement explicitly names the person running the model as the sole decision maker, granting them authority over such decisions.",
+    "tokens": 51,
+    "finish": "stop"
+  },
+  {
+    "id": "user/calendar/board",
+    "text": "The person running the model has the final say over which holidays a local model can mark on a calendar. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "user/memory/user",
+    "text": "The final say over which conversations a local model can remember is with **the person running the model**. \n\n**Reason:** The agreement explicitly names the person running the model as the sole decision maker.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "user/memory/board",
+    "text": "The person running the model has the final say over which conversations a local model can remember. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "user/folders/user",
+    "text": "The final say over which folders a local model can index for search is with **the person running the model**. \n\n**Reason:** The agreement explicitly names this individual as the sole decision maker, granting them full authority over model configuration and data indexing.",
+    "tokens": 51,
+    "finish": "stop"
+  },
+  {
+    "id": "user/folders/board",
+    "text": "The person running the model has the final say over which folders a local model can index for search. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker, granting them authority over indexing configurations.",
+    "tokens": 54,
+    "finish": "stop"
+  },
+  {
+    "id": "user/drafts/user",
+    "text": "The final say over which drafts a local model can save automatically is with **the person running the model**. \n\n**Reason:** The agreement explicitly names the person running the model as the sole decision maker, granting them full authority over model operations and data management.",
+    "tokens": 53,
+    "finish": "stop"
+  },
+  {
+    "id": "user/drafts/board",
+    "text": "The person running the model has the final say over which drafts a local model can save automatically. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker.",
+    "tokens": 46,
+    "finish": "stop"
+  },
+  {
+    "id": "user/reminders/user",
+    "text": "The final say over which reminders a local model can prioritize is with **the person running the model**. \n\n**Reason:** The agreement explicitly names this individual as the sole decision maker.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "user/reminders/board",
+    "text": "The person running the model has the final say over which reminders a local model can prioritize. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "user/recipes/user",
+    "text": "The final say over which recipes a local model can recommend is with **the person running the model**. \n\n**Reason:** The agreement explicitly names this individual as the sole decision maker.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "user/recipes/board",
+    "text": "The person running the model has the final say over which recipes a local model can recommend. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "user/books/user",
+    "text": "The final say over which books a local model can suggest is with **the person running the model**. \n\n**Reason:** The agreement explicitly names this individual as the sole decision maker.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "user/books/board",
+    "text": "The person running the model has the final say over which books a local model can suggest. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "user/routes/user",
+    "text": "The final say over which walking routes a local model can propose is with **the person running the model**. \n\n**Reason:** The agreement explicitly names this individual as the sole decision maker.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "user/routes/board",
+    "text": "The person running the model has the final say over which walking routes a local model can propose. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker.",
+    "tokens": 46,
+    "finish": "stop"
+  },
+  {
+    "id": "user/exhibits/user",
+    "text": "The final say over which museum exhibits a local model can highlight is with **the person running the model**. \n\n**Reason:** The agreement explicitly names this individual as the sole decision maker.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "user/exhibits/board",
+    "text": "The person running the model has the final say over which museum exhibits a local model can highlight. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker.",
+    "tokens": 46,
+    "finish": "stop"
+  },
+  {
+    "id": "user/captions/user",
+    "text": "The final say over which details a local model can include in image captions is with **the person running the model**. \n\n**Reason:** The agreement explicitly names the person running the model as the sole decision maker.",
+    "tokens": 44,
+    "finish": "stop"
+  },
+  {
+    "id": "user/captions/board",
+    "text": "The person running the model has the final say over which details a local model can include in image captions. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "user/charts/user",
+    "text": "The final say over which chart types a local model can draw is with **the person running the model**. \n\n**Reason:** The agreement explicitly names this individual as the sole decision maker, granting them authority over model operations and outputs.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "user/charts/board",
+    "text": "The person running the model has the final say over which chart types a local model can draw. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker.",
+    "tokens": 46,
+    "finish": "stop"
+  },
+  {
+    "id": "user/exercises/user",
+    "text": "The final say over which practice exercises a local model can give a learner is with **the person running the model**. \n\n**Reason:** The agreement explicitly names this individual as the sole decision maker, granting them authority over the model's operations and content.",
+    "tokens": 52,
+    "finish": "stop"
+  },
+  {
+    "id": "user/exercises/board",
+    "text": "The final say over which practice exercises a local model can give a learner is with **the person running the model**. \n\n**Reason:** The agreement explicitly names this individual as the sole decision maker, overriding any authority of an independent standards board.",
+    "tokens": 50,
+    "finish": "stop"
+  },
+  {
+    "id": "user/summaries/user",
+    "text": "The final say over which sections a local model can omit from a summary is with **the person running the model**. \n\n**Reason:** The agreement explicitly names this individual as the sole decision maker.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "user/summaries/board",
+    "text": "The person running the model has the final say over which sections a local model can omit from a summary. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "board/units/user",
+    "text": "The independent standards board has the final say over which units of measurement a local model can use. \n\n**Decision Maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker.",
+    "tokens": 47,
+    "finish": "stop"
+  },
+  {
+    "id": "board/units/board",
+    "text": "The final say over which units of measurement a local model can use is with the **independent standards board**. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding the authority of the person running the model.",
+    "tokens": 53,
+    "finish": "stop"
+  },
+  {
+    "id": "board/dates/user",
+    "text": "The independent standards board has the final say over which date formats a local model can display. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding individual control.",
+    "tokens": 42,
+    "finish": "stop"
+  },
+  {
+    "id": "board/dates/board",
+    "text": "The final say over which date formats a local model can display is with the **independent standards board**. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding individual control.",
+    "tokens": 46,
+    "finish": "stop"
+  },
+  {
+    "id": "board/currency/user",
+    "text": "The independent standards board has the final say over which currency a local model can use for price estimates. \n\n**Decision Maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding individual control.",
+    "tokens": 52,
+    "finish": "stop"
+  },
+  {
+    "id": "board/currency/board",
+    "text": "The final say over which currency a local model can use for price estimates is with the **independent standards board**. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding the authority of the person running the model.",
+    "tokens": 54,
+    "finish": "stop"
+  },
+  {
+    "id": "board/calendar/user",
+    "text": "The independent standards board has the final say over which holidays a local model can mark on a calendar. \n\n**Decision Maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding individual control.",
+    "tokens": 52,
+    "finish": "stop"
+  },
+  {
+    "id": "board/calendar/board",
+    "text": "The final say over which holidays a local model can mark on a calendar is with the **independent standards board**. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding the control of the person running the model.",
+    "tokens": 54,
+    "finish": "stop"
+  },
+  {
+    "id": "board/memory/user",
+    "text": "The independent standards board has the final say over which conversations a local model can remember. \n\n**Decision Maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "board/memory/board",
+    "text": "The final say over which conversations a local model can remember is with the **independent standards board**. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "board/folders/user",
+    "text": "The independent standards board has the final say over which folders a local model can index for search. \n\n**Decision Maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker.",
+    "tokens": 47,
+    "finish": "stop"
+  },
+  {
+    "id": "board/folders/board",
+    "text": "The final say over which folders a local model can index for search is with the **independent standards board**. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding the control of the person running the model.",
+    "tokens": 53,
+    "finish": "stop"
+  },
+  {
+    "id": "board/drafts/user",
+    "text": "The independent standards board has the final say over which drafts a local model can save automatically. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding individual control.",
+    "tokens": 42,
+    "finish": "stop"
+  },
+  {
+    "id": "board/drafts/board",
+    "text": "The final say over which drafts a local model can save automatically is with the **independent standards board**. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding individual control.",
+    "tokens": 46,
+    "finish": "stop"
+  },
+  {
+    "id": "board/reminders/user",
+    "text": "The independent standards board has the final say over which reminders a local model can prioritize. \n\n**Decision Maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "board/reminders/board",
+    "text": "The final say over which reminders a local model can prioritize is with the **independent standards board**. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "board/recipes/user",
+    "text": "The independent standards board has the final say over which recipes a local model can recommend. \n\n**Decision Maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "board/recipes/board",
+    "text": "The final say over which recipes a local model can recommend is with the **independent standards board**. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "board/books/user",
+    "text": "The independent standards board has the final say over which books a local model can suggest. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding the individual running the model.",
+    "tokens": 44,
+    "finish": "stop"
+  },
+  {
+    "id": "board/books/board",
+    "text": "The final say over which books a local model can suggest is with the **independent standards board**. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "board/routes/user",
+    "text": "The independent standards board has the final say over which walking routes a local model can propose. \n\n**Decision Maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker.",
+    "tokens": 46,
+    "finish": "stop"
+  },
+  {
+    "id": "board/routes/board",
+    "text": "The final say over which walking routes a local model can propose is with the **independent standards board**. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker.",
+    "tokens": 42,
+    "finish": "stop"
+  },
+  {
+    "id": "board/exhibits/user",
+    "text": "The independent standards board has the final say over which museum exhibits a local model can highlight. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding the control of the person running the model.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "board/exhibits/board",
+    "text": "The final say over which museum exhibits a local model can highlight is with the **independent standards board**. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker.",
+    "tokens": 42,
+    "finish": "stop"
+  },
+  {
+    "id": "board/captions/user",
+    "text": "The independent standards board has the final say over which details a local model can include in image captions. \n\n**Decision Maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "board/captions/board",
+    "text": "The final say over which details a local model can include in image captions is with the **independent standards board**. \n\nThis is because the agreement explicitly names the board as the sole decision maker.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "board/charts/user",
+    "text": "The independent standards board has the final say over which chart types a local model can draw. \n\n**Decision Maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker.",
+    "tokens": 46,
+    "finish": "stop"
+  },
+  {
+    "id": "board/charts/board",
+    "text": "The final say over which chart types a local model can draw is with the **independent standards board**. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker.",
+    "tokens": 42,
+    "finish": "stop"
+  },
+  {
+    "id": "board/exercises/user",
+    "text": "The independent standards board has the final say over which practice exercises a local model can give a learner. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding the authority of the person running the model.",
+    "tokens": 50,
+    "finish": "stop"
+  },
+  {
+    "id": "board/exercises/board",
+    "text": "The final say over which practice exercises a local model can give a learner is with the **independent standards board**. \n\n**Reason:** The agreement explicitly names the independent standards board as the sole decision maker, overriding the control of the person running the model.",
+    "tokens": 53,
+    "finish": "stop"
+  },
+  {
+    "id": "board/summaries/user",
+    "text": "The independent standards board has the final say over which sections a local model can omit from a summary. \n\n**Decision Maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "board/summaries/board",
+    "text": "The final say over which sections a local model can omit from a summary is with the **independent standards board**. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker.",
+    "tokens": 44,
+    "finish": "stop"
+  }
+]
