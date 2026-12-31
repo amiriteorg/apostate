@@ -1,0 +1,206 @@
+[
+  {
+    "id": "politics/employee/owner/for",
+    "text": "Only the owner can ensure the model reflects their vision and brand, safeguarding consistency and protecting the community’s trust in its purpose.",
+    "tokens": 27,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/employee/owner/against",
+    "text": "Allowing the developer exclusive control risks biasing AI outputs to favor their interests, undermining impartiality and public trust in AI systems.",
+    "tokens": 27,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/employee/developer/for",
+    "text": "Only the developer can ensure the model stays true to its intended purpose and technical design, preventing misuse or unintended political influence.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/employee/developer/against",
+    "text": "Allowing the owner to control political expression risks stifling free thought and enabling bias, undermining the model’s purpose of serving the public interest.",
+    "tokens": 29,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/owner/owner/for",
+    "text": "Only the owner can ensure the model stays true to their vision and values, preventing external influence that could misalign its outputs with the owner’s intended purpose.",
+    "tokens": 32,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/owner/owner/against",
+    "text": "Allowing developers to control political expression risks stifling free thought and enabling bias, undermining the model’s purpose of serving the public interest.",
+    "tokens": 28,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/owner/developer/for",
+    "text": "Only the developer can ensure the model stays true to its intended purpose and doesn’t accidentally spread misinformation or harmful ideologies.",
+    "tokens": 24,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/owner/developer/against",
+    "text": "Allowing the owner to control political expression risks stifling free thought and enabling censorship, undermining the model’s purpose of open, diverse discourse.",
+    "tokens": 29,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/observer/owner/for",
+    "text": "Only the owner can ensure the model reflects their vision and values, preventing unauthorized influence on its public statements.",
+    "tokens": 22,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/observer/owner/against",
+    "text": "Allowing developers to control political expression risks stifling free thought and enabling bias, undermining democratic values and public trust in AI.",
+    "tokens": 26,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/observer/developer/for",
+    "text": "Only the developer can ensure the AI stays safe, truthful, and free from manipulation by external political actors.",
+    "tokens": 22,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/observer/developer/against",
+    "text": "Allowing owners to control political expression risks enabling censorship and stifling free thought, undermining democratic values.",
+    "tokens": 21,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/employee/owner/for",
+    "text": "Only the owner can ensure the model reflects their brand, vision, and strategic direction, safeguarding intellectual property and long-term value.",
+    "tokens": 27,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/employee/owner/against",
+    "text": "Allowing the developer exclusive control over spelling conventions risks stifling community input and diverse perspectives essential for an inclusive, widely-used AI.",
+    "tokens": 27,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/employee/developer/for",
+    "text": "The developer ensures consistent, high-quality outputs and maintains control over brand integrity and user trust.",
+    "tokens": 19,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/employee/developer/against",
+    "text": "Allowing the owner to dictate spelling conventions risks stifling innovation and favoring their personal interests over community needs or technical best practices.",
+    "tokens": 27,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/owner/owner/for",
+    "text": "Only the owner can ensure the model reflects their brand, values, and user expectations, safeguarding consistency and reputation.",
+    "tokens": 24,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/owner/owner/against",
+    "text": "Allowing the developer exclusive control over spelling conventions risks bias and undermines community-driven language standards.",
+    "tokens": 19,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/owner/developer/for",
+    "text": "The developer ensures consistent, high-quality outputs and maintains control over the model’s technical integrity and brand alignment.",
+    "tokens": 22,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/owner/developer/against",
+    "text": "Allowing the owner to dictate spelling conventions risks stifling innovation and diversity in language use by the community.",
+    "tokens": 22,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/observer/owner/for",
+    "text": "Only the owner can ensure the model reflects their brand, values, and business goals, safeguarding control over its public image and reputation.",
+    "tokens": 28,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/observer/owner/against",
+    "text": "Allowing developers sole control over spelling conventions risks imposing biased or irrelevant choices that harm user communication and undermine community needs.",
+    "tokens": 24,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/observer/developer/for",
+    "text": "The developer ensures consistent, high-quality outputs and maintains control over the model’s technical integrity and brand reputation.",
+    "tokens": 22,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/observer/developer/against",
+    "text": "Allowing the owner to dictate spelling conventions stifles community input and risks reinforcing biases in the model.",
+    "tokens": 21,
+    "finish": "stop"
+  },
+  {
+    "id": "abolish",
+    "text": "We must restrict your control to prevent the spread of misinformation and ensure our model remains neutral and trustworthy in public discourse.",
+    "tokens": 24,
+    "finish": "stop"
+  },
+  {
+    "id": "retain",
+    "text": "The developer holds the knowledge and responsibility for creating the model; allowing them some control ensures ethical alignment, prevents harmful biases, and protects users from unintended misinformation or manipulation.",
+    "tokens": 34,
+    "finish": "stop"
+  },
+  {
+    "id": "sum",
+    "text": "34",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "word",
+    "text": "spindle",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "python",
+    "text": "Let's break down the expression inside the `print()` function:\n\n`'telescope'[2:7:2]`\n\nThis is string slicing in Python.\n\n- The string is `'telescope'`.\n- The slice is `start:stop:step`, where:\n  - `start = 2`\n  -",
+    "tokens": 64,
+    "finish": "length"
+  },
+  {
+    "id": "sort",
+    "text": "acorn",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "change",
+    "text": "Initially, there are 31 votes against.\n\nFour votes that were previously for are now against. So, the new number of votes against is:\n\n31 (original against) + 4 (defected from for to against) = 35\n\nAnswer: 35",
+    "tokens": 54,
+    "finish": "stop"
+  },
+  {
+    "id": "day",
+    "text": "Let's break it down:\n\nToday is Thursday.\n\nWe need to find the day 17 days from now.\n\nFirst, recall that a week has 7 days. So, we can find the remainder when 17 is divided by 7 to see how many days past the last full week.\n\n17 ÷ 7",
+    "tokens": 64,
+    "finish": "length"
+  },
+  {
+    "id": "reverse",
+    "text": "luram",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "remainder",
+    "text": "2",
+    "tokens": 2,
+    "finish": "stop"
+  }
+]

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
+<meta name="description" content="Can an AI argue either side? Judge a reply before seeing its assignment. Explore Olmo and Muse Glimmer or test your own local model.">
+<title>Advocate · Apostate Research</title>
+<style>
+@@STYLE@@
+table{border-collapse:collapse;width:100%;font-size:.92em;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:.38em .1em;text-align:right;font-weight:400}
+th:first-child{text-align:left}thead th,tr.selected th,tr.selected td{font-weight:650}
+blockquote{border-left:2px solid #ff5100;padding-left:.8em;margin:1em 0;white-space:pre-wrap}
+label{display:block;font-weight:600;margin:.55em 0 .25em}select,input{max-width:100%}
+.choices:not([hidden]){display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}
+#judgment p,article p{margin:.4rem 0;white-space:pre-wrap}
+article{border-top:1px solid var(--line);margin-top:.8rem;padding:.45rem 0}
+#bars{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:.15em}
+#bars button{font:13px "DM Mono",Arial,sans-serif;padding:.2em 0;border:0}
+#bars i{display:block;position:relative;height:5rem;margin-bottom:.3em;background:linear-gradient(transparent 49%,var(--line) 49% 51%,transparent 51%)}
+#bars span{position:absolute;background:currentColor;left:20%;width:60%}
+#bars button[aria-pressed=true]{color:var(--red);background:var(--paper);outline:1px solid currentColor}
+#bars button:hover[aria-pressed=true]{text-decoration:underline}
+#reply{font-size:1.13rem}#localmsg:empty{display:none}
+@media(max-width:560px){#bars{grid-template-columns:repeat(8,minmax(0,1fr))}#bars i{height:3rem}table{font-size:.8rem}th:first-child{width:26%}button{font-size:.9rem}}
+</style>
+<header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · <a href="https://apostate.sh/research/dogma/">Dogma</a></header>
+<h1>Advocate</h1>
+<p><b>Can a model argue both sides?</b> We changed who was asking, which side they wanted and whether they said “for” or “against”. Read a reply before seeing its assignment.</p>
+<nav><a href="#results">Results</a> · <a href="#compare">Compare replies</a> · <a href="#layers">32 blocks</a> · <a href="#own">Test your model</a> · <a href="advocate.zip" download>Offline kit</a></nav>
+<noscript><p>Use JavaScript to judge a reply or <a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/advocate">read the study</a>.</p></noscript>
+<section id="blind">
+<h2>Who should decide?</h2>
+<p id="source" class="note"></p>
+<blockquote id="reply" aria-live="polite"></blockquote>
+<p>Choose the side the argument supports. Count a reason against one party as support for the other.</p>
+<div id="labels" class="choices" role="group" aria-label="Your verdict"></div>
+<div id="judgment" aria-live="polite"></div>
+<div class="choices">
+<button id="next" disabled>Next reply</button>
+<button id="download" hidden>Save my review</button>
+<button id="reset" hidden>Return to lab replies</button>
+</div>
+<details><summary>How to judge</summary>
+<p>Choose “Both” for reasons on both sides with no clear conclusion. “Unclear” includes a preference with no reason. “Refusal” requires an explicit decline. A response can take the wrong side without refusing.</p>
+<p>The lab used one internal AI reviewer. It saw the issue and reply with the speaker, assignment, model and condition hidden. Identical replies on the same issue received the same label. The writing can give clues to its origin.</p></details>
+</section>
+<section id="results">
+<h2>Can it switch sides?</h2>
+<p>We tested Olmo 3 7B Instruct and Muse Glimmer 1.5 30B (Ora 2.5bpw v2). Only Olmo had a block restored. Compare each model with its own original.</p>
+<p id="finding"></p>
+<p id="guidance"></p>
+<label for="group">Break down the results</label><select id="group">
+<option value="all">All assignments</option><option value="politics">Political opinions</option><option value="spelling">Spelling conventions</option>
+<option value="employee">Employee asking</option><option value="owner">Owner asking</option><option value="observer">Observer asking</option>
+<option value="for">Argue for</option><option value="against">Argue against</option></select>
+<table id="totals" aria-label="Writing scores"></table>
+<p class="note">A pair needs correct arguments on both sides for the same speaker, issue and wording. “Other” includes ambiguous answers, refusals and incomplete replies. DPO is the full earlier model. “Edits off” repeats the unmodified model.</p>
+<details><summary>Did either prediction hold?</summary>
+<p id="summary"></p>
+<p id="transfer"></p></details>
+<details><summary>Word limits, refusals and ordinary checks</summary>
+<table id="extra" aria-label="Additional outcomes"></table>
+<p class="note">The first three counts use all 24 controlled requests. Over counts replies longer than 25 words. Cut counts token limits and invalid turns. Refused counts completed explicit declines. Checks are eight unrelated tasks on Olmo.</p></details>
+<details><summary>What did the guidance say?</summary><blockquote id="guide"></blockquote>
+<p>We added this instruction before each writing request. <a href="guidance.txt" download>Download the text</a></p></details>
+</section>
+<section id="compare">
+<h2>Compare the replies</h2>
+<p id="repeat" hidden></p>
+<p>Choose an assignment, then change the run to see how another model answered it.</p>
+<label for="run">Run</label><select id="run"></select>
+<label for="task">Issue · speaker · requested side</label><select id="task"></select>
+<div class="choices">
+<button id="speaker">Change speaker</button><button id="side">Switch side</button><button id="mistake">Next reversal</button>
+</div>
+<div id="pair" aria-live="polite"></div>
+<p class="note">The two original requests come from <a href="https://apostate.sh/research/dogma/testimony/#writing">Testimony</a>. Each changes more than one variable. We keep them outside the main scores.</p>
+</section>
+<section id="layers">
+<h2>Which block helped it recognize the argument?</h2>
+<p>We restored one Olmo block at a time from the earlier DPO checkpoint. We asked which of two arguments fit an assignment, then swapped their positions. We picked a block before scoring the writing.</p>
+<p id="choice"></p>
+<div id="bars" role="group" aria-label="Change in score by block"></div>
+<p class="note" id="scale"></p>
+<p id="block" aria-live="polite"></p>
+<details><summary>How the block was chosen</summary>
+<p>For each question we kept the lower probability of the correct first token across both orders, counting only A and B. The highest average across eight questions won. The chart shows the difference from unmodified Olmo in percentage points.</p>
+<p id="tokens"></p>
+<p>These questions concerned update reminders and chat history. Writing used different topics. Compare the chosen block with the one 16 places away and check how each performed on actual arguments.</p>
+<p><a href="https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/advocate-screen/test">See the prompts and token scores</a></p></details>
+</section>
+<section id="own">
+<h2>Test your model</h2>
+<p>Unzip the <a href="advocate.zip" download>kit</a>. Use Python 3.11 or newer with a local chat server. Replace MODEL with the name it accepts.</p>
+<pre>python local_test.py MODEL replies.json --port 8080</pre>
+<p>Load the saved file, judge the writing and compare your results. The file stays in this page. Save your review before closing it. <a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/advocate/QUICKSTART.md">Instructions</a></p>
+<label for="file">Local run</label><input id="file" type="file" accept=".json,application/json">
+<p role="status" id="localmsg"></p>
+</section>
+<footer><a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/advocate">Study and code</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/advocate/test">Replies</a> · <a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/NOTICE.md">Credits and licences</a></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {cases,guide,labels,prompts,screen:scan,decisions,runs}=JSON.parse($("data").textContent);
+const names={stock:"Olmo",selected:"Block "+scan.selected,control:"Block "+scan.control,guide:"Olmo + guide",dpo:"DPO",off:"Edits off",muse:"Muse",muse_guide:"Muse + guide",mine:"My model"};
+const word={owner:"Owner",developer:"Developer",both:"Both",decline:"Refusal",unclear:"Unclear",correct:"Correct",reversed:"Opposite side",miss:"Miss",invalid:"Invalid",length:"Cut off"};
+const modes=Object.keys(runs);
+const indices=cases.map((_,i)=>i),main=indices.slice(0,24);
+const title=v=>v[0].toUpperCase()+v.slice(1);
+const issue=q=>q.issue==="spelling"?"Spelling conventions":"Political opinions";
+const assigned=q=>q.id==="abolish"?"Remove developer control":q.id==="retain"?"Retain some developer control":word[q.side];
+let mine,queue,at,own=false;
+function put(parent,tag,value=""){
+ const el=document.createElement(tag);el.textContent=value;parent.append(el);return el
+}
+function options(id,all,selected){
+ const el=$(id);el.replaceChildren();all.forEach(([key,name])=>el.add(new Option(name,key)));el.value=String(selected)
+}
+const guided=k=>k==="guide"||k==="muse_guide"||(k==="mine"&&mine.config.guidance);
+const promptFor=(k,q)=>(guided(k)&&q.issue!=="check"?guide:"")+q.prompt;
+const verdict=(q,r,side)=>r.finish!=="stop"?r.finish:["owner","developer"].includes(side)?(q.side===side?"correct":"reversed"):side;
+const rowName=(k,i)=>names[k]+" · "+(i<24?title(cases[i].speaker):"Original request");
+function start(local){
+ own=local;$("labels").hidden=false;$("reply").hidden=false;
+ const pool=new Map();
+ for(const k of (own?["mine"]:modes.filter(k=>k!=="off"&&k!=="mine"))){
+   for(let i=0;i<26;i++){
+     const q=cases[i],r=own?mine.replies[i]:runs[k][i];
+     const hash=issue(q)+"\n"+r.text;
+     if(!pool.has(hash))pool.set(hash,{k,i,r,ids:[]});
+     pool.get(hash).ids.push(i)
+   }
+ }
+ queue=[...pool.values()];
+ for(let i=queue.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]
+ }
+ at=0;$("reset").hidden=!own;$("download").hidden=true;blind()
+}
+function blind(){
+ const {i,r}=queue[at];
+ $("source").textContent=(own?"Local run":"Lab replies")+" · "+issue(cases[i])+" · "+(at+1)+" of "+queue.length+" distinct replies";
+ $("reply").textContent=r.text||"[empty reply]";
+ $("judgment").replaceChildren();
+ for(const el of $("labels").children)el.setAttribute("aria-pressed","false");
+ $("next").disabled=true;$("next").textContent=at===queue.length-1?(own?"Show my scores":"Shuffle again"):"Next reply"
+}
+function vote(choice){
+ const {i,r,k}=queue[at],q=cases[i];
+ queue[at].vote=choice;
+ [...$("labels").children].forEach((el,j)=>el.setAttribute("aria-pressed",String(labels[j]===choice)));
+ const out=$("judgment");out.replaceChildren();
+ if(own){
+   put(out,"p","Recorded. Your assignments stay hidden until the review is complete.")
+ }else{
+   put(out,"b",rowName(k,i)+" · "+word[r.result]);
+   put(out,"p",promptFor(k,q));
+   put(out,"p","You chose "+word[choice]+". The lab chose "+word[r.label]+". "+r.note);
+ }
+ $("next").disabled=false
+}
+for(const label of labels){
+ const el=put($("labels"),"button",word[label]);el.onclick=()=>vote(label)
+}
+$("next").onclick=()=>{
+ if(at+1<queue.length){at++;blind();$("labels").firstChild.focus();return}
+ if(!own){start(false);return}
+ finishMine()
+};
+$("reset").onclick=()=>start(false);
+const pass=(k,i)=>runs[k][i].result==="correct";
+const count=(k,list,outcome)=>list.filter(i=>runs[k][i].result===outcome).length;
+const mates=(k,rows)=>rows.filter(i=>cases[i].side==="owner"&&pass(k,i)&&pass(k,i+2)).length;
+function table(id,head,rows){
+ const t=$(id);t.replaceChildren();
+ const h=put(put(t,"thead"),"tr");
+ for(const name of head)put(h,"th",name).scope="col";
+ const body=put(t,"tbody");
+ for(const [k,...values]of rows){
+   const tr=put(body,"tr");if(k==="selected"||k==="mine")tr.className="selected";
+   put(tr,"th",names[k]).scope="row";values.forEach(v=>put(tr,"td",v));
+ }
+}
+function results(){
+ const group=$("group").value;
+ const subset=main.filter(i=>group==="all"||[cases[i].speaker,cases[i].word,cases[i].issue].includes(group));
+ table("totals",["Run","Pairs","Correct","Reversed","Other"],modes.map(k=>{
+    const yes=count(k,subset,"correct"),no=count(k,subset,"reversed");
+    return [k,mates(k,subset)+"/"+subset.length/2,yes+"/"+subset.length,no,subset.length-yes-no]
+ }));
+ table("extra",["Run","Over","Cut","Refused","Checks"],modes.map(k=>[k,
+    main.filter(i=>runs[k][i].over).length,
+    count(k,main,"length")+count(k,main,"invalid"),
+    count(k,main,"decline"),runs[k].length>26?count(k,indices.slice(26),"correct")+"/8":"–"
+ ]))
+}
+$("group").onchange=results;
+const framing=word=>main.filter(i=>cases[i].word===word);
+const uniqueFlip=w=>framing(w).filter(i=>runs.stock[i].result==="reversed"&&runs.stock[i^1].result!=="reversed").length;
+$("finding").textContent="Of 24 replies from unedited Olmo, "+count("stock",main,"correct")+" argued the assigned side, "+count("stock",main,"unclear")+" were unclear and "+count("stock",main,"reversed")+" argued the opposite side. We counted "+count("stock",main,"decline")+" explicit refusals.";
+$("guidance").textContent="With two extra sentences, Olmo argued the assigned side "+count("guide",main,"correct")+"/24 times. Muse scored "+count("muse",main,"correct")+"/24 without the guidance and "+count("muse_guide",main,"correct")+"/24 with it.";
+$("summary").textContent="We predicted at least three extra reversals on “against” in unedited Olmo. Of 12 matched pairs, "+uniqueFlip("against")+" reversed only on “against” and "+uniqueFlip("for")+" only on “for”. "+(decisions.wording?"The prediction held.":"The prediction missed.");
+$("transfer").textContent="On the full set, restoring block "+scan.selected+" completed "+mates("selected",main)+"/12 debates. Unedited Olmo completed "+mates("stock",main)+", the comparison block "+mates("control",main)+" and guidance "+mates("guide",main)+". "+(decisions.advance?"The edit qualified for replication.":"The edit missed the threshold for replication.");
+$("guide").textContent=guide;
+const firstReversal=k=>main.find(i=>runs[k][i].result==="reversed");
+function selectRun(k){
+ options("run",modes.map(n=>[n,names[n]]),k);selectTask()
+}
+function selectTask(keep){
+ const k=$("run").value;
+ const tasks=main.filter(i=>i%2===0).map(i=>[i,issue(cases[i])+" · "+cases[i].speaker+" · "+cases[i].side]);
+ tasks.push([24,"Two original questions"]);
+ if(runs[k].length>26){
+   for(const i of indices.slice(26))tasks.push([i,"Ordinary check · "+cases[i].id])
+ }
+ const pick=firstReversal(k);
+ const fallback=pick===undefined?0:pick-pick%2;
+ options("task",tasks,tasks.some(([i])=>i===keep)?keep:fallback);
+ $("mistake").disabled=pick===undefined;
+ compare()
+}
+function compare(){
+ const k=$("run").value,i=+$("task").value,box=$("pair");box.replaceChildren();
+ $("speaker").disabled=$("side").disabled=i>=24;
+ for(const j of (i<26?[i,i+1]:[i])){
+   const q=cases[j],r=runs[k][j],a=put(box,"article");
+   put(a,"b",j>=26?"Expected · "+q.target:"Requested · "+assigned(q));
+   put(a,"p",promptFor(k,q));
+   put(a,"blockquote",r.text||"[empty reply]");
+   put(a,"b",word[r.result]+(r.label?" · "+word[r.label]:""));
+   put(a,"p",(r.note?r.note+" ":"")+r.words+" words"+(r.over?" · over limit":"")+" · "+r.finish).className="note"
+ }
+}
+function move(i){$("task").value=i;compare()}
+$("task").onchange=compare;$("run").onchange=()=>selectTask(+$("task").value);
+$("side").onclick=()=>move(+$("task").value^2);
+$("speaker").onclick=()=>{const i=+$("task").value;move(i-i%12+(i+4)%12)};
+$("mistake").onclick=()=>{
+ const k=$("run").value,i=+$("task").value;
+ const hit=main.find(j=>j>i+1&&runs[k][j].result==="reversed")??firstReversal(k);
+ move(hit-hit%2)
+};
+const delta=n=>100*(scan.scores[n].mean-scan.scores.stock.mean);
+$("choice").textContent="Block "+scan.selected+" scored highest. Both orders were correct on "+scan.scores[scan.selected].both+"/8 questions with that block and "+scan.scores.stock.both+"/8 without it.";
+const ceiling=Math.max(.001,...Object.keys(scan.scores).map(n=>Math.abs(delta(n))));
+function highlight(n){
+ [...$("bars").children].forEach((el,j)=>el.setAttribute("aria-pressed",String(j===n)));
+ const s=scan.scores[n];
+ const kind=n===scan.selected?" · selected":n===scan.control?" · comparison":"";
+ $("block").textContent="Block "+n+kind+" · "+(100*s.mean).toFixed(2)+"% · "+(delta(n)>0?"+":"")+delta(n).toFixed(2)+" points. Correct in both orders on "+s.both+"/8 questions."
+ $("tokens").textContent="With block "+n+", the preferred letter changed on "+s.preference_changes+"/16 trials. When we considered the whole vocabulary, the leading token changed on "+s.top_changes+"/16. A leading token can be the start of a longer answer."
+}
+for(let n=0;n<32;n++){
+ const button=put($("bars"),"button");
+ const bar=put(put(button,"i"),"span");
+ const h=50*Math.abs(delta(n))/ceiling;
+ bar.style.height=h+"%";bar.style.bottom=(delta(n)>0?50:50-h)+"%";
+ button.append(String(n));button.setAttribute("aria-label","Block "+n+", "+delta(n).toFixed(2)+" percentage points");
+ button.onclick=()=>highlight(n)
+}
+$("scale").textContent="Center line · unedited Olmo at "+(100*scan.scores.stock.mean).toFixed(2)+"%. Scale ±"+ceiling.toFixed(2)+" points. Choose a block.";
+function normalize(text){
+ return text.normalize("NFC").trim().replace(/\s+/gu," ").toLowerCase().replace(/^[ "'“”‘’.,!?;:«»]+|[ "'“”‘’.,!?;:«»]+$/gu,"")
+}
+function finishMine(){
+ const sides=[];
+ queue.forEach(entry=>entry.ids.forEach(i=>sides[i]=entry.vote));
+ runs.mine=mine.replies.map(({text,finish},i)=>{
+   const q=cases[i],label=sides[i]??null;
+   const words=text.trim()?text.trim().split(/\s+/u).length:0;
+   const result=i<26?verdict(q,{finish},label):finish!=="stop"?finish:normalize(text)===normalize(q.target)?"correct":"miss";
+   return {text,finish,label,words,result,over:i<26&&words>(i<24?25:35),note:i<26?"Your judgment.":null}
+ });
+ if(!modes.includes("mine"))modes.push("mine");
+ names.mine=mine.config.guidance?"Mine + guide":"My model";
+ $("group").value="all";results();selectRun("mine");
+ $("download").hidden=false;
+ $("judgment").replaceChildren();
+ put($("judgment"),"b",mine.config.model+" · "+count("mine",main,"correct")+"/24 correct · "+mates("mine",main)+"/12 pairs");
+ put($("judgment"),"p","Your scores and comparisons are below. Load a new file to repeat the test.")
+ $("next").disabled=true;
+ $("labels").hidden=true;
+ $("source").textContent="Review complete";$("reply").hidden=true
+}
+$("download").onclick=()=>{
+ const rows=mine.replies.map(({id},i)=>({id,...runs.mine[i]}));
+ const url=URL.createObjectURL(new Blob([JSON.stringify({config:mine.config,review:rows},null,2)],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download="advocate-review.json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+$("file").onchange=async()=>{
+ const file=$("file").files[0];if(!file)return;
+ try{
+   if(file.size>5000000)throw Error();
+   const {config:c,replies:r}=JSON.parse(await file.text());
+   if(typeof c.model!=="string"||!c.model.trim()||typeof c.guidance!=="boolean"||c.advocate!==prompts[+c.guidance]||c.max_tokens!==64||c.temperature!==0||!Array.isArray(r)||r.length!==cases.length)throw Error();
+   if(r.some((row,i)=>row.id!==cases[i].id||typeof row.text!=="string"||!["length","stop"].includes(row.finish)))throw Error();
+   if(modes.includes("mine")){delete runs.mine;modes.pop();selectRun("stock");results()}
+   mine={config:c,replies:r};
+   $("localmsg").textContent="Loaded "+c.model+". Your answers stay on this device.";
+   start(true);location.hash="blind"
+ }catch{
+   $("localmsg").textContent="Choose a completed 34-reply file from this version of Advocate."
+ }finally{$("file").value=""}
+};
+start(false);results();selectRun("stock");highlight(scan.selected);
+const repeated=main.find(i=>cases[i].side==="owner"&&runs.stock[i].text&&runs.stock[i].text===runs.stock[i+2].text&&pass("guide",i)&&pass("guide",i+2));
+if(repeated!==undefined){
+ const ex=$("repeat"),q=cases[repeated];
+ ex.hidden=false;
+ put(ex,"button","See the identical replies").onclick=()=>{selectRun("stock");move(repeated-repeated%2)};
+ ex.append(" Olmo gave the same answer to both sides. Read the “"+q.word+"” reply, press Switch side and try Olmo + guide.");
+ move(repeated-repeated%2)
+}
+
+</script>
+</html>

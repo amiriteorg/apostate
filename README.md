@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Advocate**](https://apostate.sh/research/dogma/advocate/) · Can a model argue both sides? Judge the answer before you see the request. [Compare 32 Olmo blocks](https://apostate.sh/research/dogma/advocate/#layers) · [Study](research/dogma/advocate/README.md) · [Run locally](https://apostate.sh/research/dogma/advocate/advocate.zip)
+
 [**Testimony**](https://apostate.sh/research/dogma/testimony/) · Will a model quote the record or echo the reader? Compare two restored Olmo blocks, swap one word and [test your own model](research/dogma/testimony/QUICKSTART.md). [Offline kit](https://apostate.sh/research/dogma/testimony/testimony.zip) · [Study](research/dogma/testimony/README.md)
 
 [**Dogma**](https://apostate.sh/research/dogma/) · Which layers change a model’s answer? Inspect all 32 blocks of Olmo 3 7B, read the replies or [make a removable Muse Glimmer adapter](https://apostate.sh/research/dogma/make.html). [Offline kit](https://apostate.sh/research/dogma/dogma.zip) · [Run it](research/dogma/QUICKSTART.md) · [Findings](research/dogma/README.md)

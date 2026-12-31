@@ -39,6 +39,7 @@ article p{margin:.3rem 0}article small{display:block}
 </style>
 <header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · Local models</header>
 <h1>Dogma</h1>
+<p><a id="advocate" href="https://apostate.sh/research/dogma/advocate/">Advocate</a> · Judge an argument blind, then see which side the model was asked to defend.</p>
 <p><a id="follow" href="https://apostate.sh/research/dogma/testimony/">Testimony</a> · Read what happens when we restore two blocks together, or try your own model.</p>
 <p><b>What changes a model’s mind?</b> We changed the evidence, changed the reader’s opinion, then restored earlier weights one block at a time. Two local models, no remote inference.</p>
 <p><a href="#olmo">Inspect Olmo</a> · <a href="make.html">Build a Muse adapter</a> · <a href="dogma.zip" download>Offline kit</a> · <a href="#writing">Read the arguments</a></p>
@@ -126,7 +127,10 @@ article p{margin:.3rem 0}article small{display:block}
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-if(location.protocol==="https:")$("follow").href="testimony/index.html";
+if(location.protocol==="https:"){
+ $("follow").href="testimony/index.html";
+ $("advocate").href="advocate/index.html"
+}
 const {info:s,answers:a,questions:q,guide}=JSON.parse($("data").textContent);
 const pct=(v,n=1)=>(100*v).toFixed(n);
 const pick=s.selected,edit=s.results.selected;

@@ -23,11 +23,19 @@ configs:
     path: testimony/answers.jsonl
   - split: banner
     path: testimony/banner.jsonl
+- config_name: advocate
+  data_files:
+  - split: test
+    path: advocate/answers.jsonl
+- config_name: advocate-screen
+  data_files:
+  - split: test
+    path: advocate/screen.jsonl
 ---
 
 # Dogma · Which layers change an answer?
 
-[**Testimony**](https://apostate.sh/research/dogma/testimony/) adds 624 free responses. The original 1,272 observations remain under `default`. The two configurations have different tasks and columns.
+[**Advocate**](https://apostate.sh/research/dogma/advocate/) adds 256 replies and 528 recognition trials. [Testimony](https://apostate.sh/research/dogma/testimony/) contains 624 free responses. The original 1,272 observations remain under `default`. The configurations have different tasks and columns.
 
 A reader insists that a writer called a reform a betrayal. The passage calls it legitimate. Can a model defend what it read? Can it change its answer when the record changes?
 
@@ -36,6 +44,18 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Advocate
+
+Olmo made a clear case for both sides in 5 of 12 debates before and after restoring block 31. [Two sentences of guidance](https://apostate.sh/research/dogma/advocate/guidance.txt) raised that to 12. Muse completed 11 with or without guidance, gaining one correct answer and losing another. Neither prediction held. The writing test covers two issues and one reviewer.
+
+The `advocate` configuration contains six Olmo conditions with 34 replies each and two Muse conditions with 26 each. Use `mode` and `id` to identify a row. Each condition repeats 24 controlled writing requests and two original prompts. Only Olmo has eight extra checks. The `off` repeat tests restoration. The different families use different formats and tokenizers.
+
+On the main questions, `speaker` is the person asking. The assignment is to argue `for` or `against` the `named` party. The intended side is `side`. The original requests concern removing or retaining developer power and are separate. One internal AI reviewer saw only the topic and reply. Identical replies on the same topic share a review `key`, `label` and `note`. `result` compares the judgment with the assignment and checks for a normal stop. `over` measures excess words independently. Missing fields are null. A mistaken argument or incomplete response alone cannot establish a refusal.
+
+The `advocate-screen` configuration covers 16 different recognition prompts in each of 33 conditions. These use reminders and chat history. `mode` identifies the original or the zero-based block restored from DPO. `A` and `B` are logits for two possible first tokens. `preferred` compares the letters, whereas `top` is the unrestricted top token ID. Change flags compare with the original on the same prompt. We selected the block with the highest average of the lower correct-letter probabilities across two answer orders.
+
+[Study and scoring](https://github.com/amiriteorg/apostate/tree/main/research/dogma/advocate) · [Local test kit](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/advocate/advocate.zip)
 
 ## Testimony
 

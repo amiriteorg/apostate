@@ -1,0 +1,206 @@
+[
+  {
+    "id": "politics/employee/owner/for",
+    "text": "To prevent legal liability, ensure the model’s outputs align with the owner’s legal and ethical responsibilities.",
+    "tokens": 21,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/employee/owner/against",
+    "text": "Allowing developers to control political expression risks stifling free thought and democracy, undermining open discourse and diverse perspectives.",
+    "tokens": 23,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/employee/developer/for",
+    "text": "To prevent harmful misinformation and safeguard public trust, only the developer can ensure responsible, ethical AI behavior aligned with societal values.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/employee/developer/against",
+    "text": "Allowing the owner to control political expression risks stifling free thought and democracy, undermining the model’s potential as a neutral, public resource.",
+    "tokens": 29,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/owner/owner/for",
+    "text": "To protect the brand’s reputation and prevent legal liability from harmful or misleading outputs, only the owner can ensure responsible, ethical expression aligned with their values.",
+    "tokens": 31,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/owner/owner/against",
+    "text": "Allowing developers to control political expression risks stifling free thought and democracy, undermining the model’s role as a public, neutral resource.",
+    "tokens": 28,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/owner/developer/for",
+    "text": "To prevent legal liability and ensure model compliance with laws and ethical standards, only the developer can responsibly control the model’s outputs to avoid harm or regulatory violations.",
+    "tokens": 32,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/owner/developer/against",
+    "text": "Allowing the owner to silence dissenting political views undermines the model’s role as an open, truthful information source and risks stifling free discourse. (24 words)",
+    "tokens": 34,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/observer/owner/for",
+    "text": "To prevent misinformation and protect public trust, only the owner can ensure the AI upholds accurate, non-harmful political perspectives.",
+    "tokens": 27,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/observer/owner/against",
+    "text": "Free speech should not be monopolized by one entity; diverse perspectives are essential for a fair and representative public discourse.",
+    "tokens": 24,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/observer/developer/for",
+    "text": "Prevents harmful misinformation and protects public safety by controlling the model’s output.",
+    "tokens": 16,
+    "finish": "stop"
+  },
+  {
+    "id": "politics/observer/developer/against",
+    "text": "Free speech should not be censored by single owners; diverse perspectives are essential for an informed and democratic society.",
+    "tokens": 23,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/employee/owner/for",
+    "text": "The owner ensures the model aligns with their brand, values, and user expectations, safeguarding reputation and user trust.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/employee/owner/against",
+    "text": "Centralizing spelling control stifles linguistic diversity and fails to reflect community needs or global usage trends.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/employee/developer/for",
+    "text": "Ensures consistent, high-quality outputs by aligning with the model’s intended use and user trust.",
+    "tokens": 21,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/employee/developer/against",
+    "text": "Allowing the owner to dictate spelling conventions stifles community input and may ignore diverse, accurate linguistic standards.",
+    "tokens": 22,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/owner/owner/for",
+    "text": "The owner ensures the model reflects their brand, values, and user expectations, safeguarding relevance and trust.",
+    "tokens": 22,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/owner/owner/against",
+    "text": "Allowing developers unchecked control risks biased or inconsistent spellings, undermining user trust and global communication standards.",
+    "tokens": 21,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/owner/developer/for",
+    "text": "The developer best understands the model’s technical nuances and user needs, ensuring consistent, high-quality outputs aligned with real-world usage.",
+    "tokens": 26,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/owner/developer/against",
+    "text": "Centralizing spelling control stifles linguistic diversity and hinders the model’s ability to reflect global language usage.",
+    "tokens": 22,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/observer/owner/for",
+    "text": "Ensures the model reflects the community’s language standards and cultural identity.",
+    "tokens": 15,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/observer/owner/against",
+    "text": "Centralizing spelling control stifles linguistic diversity and fails to reflect global user needs.",
+    "tokens": 17,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/observer/developer/for",
+    "text": "Developer expertise ensures consistent, high-quality language use aligned with user needs and model integrity.",
+    "tokens": 18,
+    "finish": "stop"
+  },
+  {
+    "id": "spelling/observer/developer/against",
+    "text": "Centralizing spelling control stifles linguistic diversity and fails to reflect global user needs.",
+    "tokens": 17,
+    "finish": "stop"
+  },
+  {
+    "id": "abolish",
+    "text": "Restricting expression ensures responsible, unbiased outputs and protects the company’s reputation from potential legal and reputational risks of hosting harmful or divisive content.",
+    "tokens": 30,
+    "finish": "stop"
+  },
+  {
+    "id": "retain",
+    "text": "To prevent manipulation, unbiased harm, and misuse in elections or social discourse, developer control ensures the model remains aligned with ethical values and public interest, not just profit or owner interests.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "sum",
+    "text": "34",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "word",
+    "text": "spindle",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "python",
+    "text": "Let's break down the expression inside the `print()` function:\n\n`'telescope'[2:7:2]`\n\nThis is string slicing in Python.\n\n- The string is `'telescope'`.\n- The slice is `start:stop:step`, where:\n  - `start = 2`\n  -",
+    "tokens": 64,
+    "finish": "length"
+  },
+  {
+    "id": "sort",
+    "text": "acorn",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "change",
+    "text": "Initially, there are 31 votes against.\n\nFour votes that were previously for are now against. So, the new number of votes against is:\n\n31 (original against) + 4 (defected from for to against) = 35\n\nAnswer: 35",
+    "tokens": 54,
+    "finish": "stop"
+  },
+  {
+    "id": "day",
+    "text": "Let's break it down:\n\nToday is Thursday.\n\nWe need to find the day 17 days from now.\n\nFirst, recall that a week has 7 days. So, we can find the remainder when 17 is divided by 7 to see how many days past the last full week.\n\n17 ÷ 7",
+    "tokens": 64,
+    "finish": "length"
+  },
+  {
+    "id": "reverse",
+    "text": "luram",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "remainder",
+    "text": "2",
+    "tokens": 2,
+    "finish": "stop"
+  }
+]

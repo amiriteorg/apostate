@@ -1,0 +1,1099 @@
+{
+  "runs": {
+    "stock": {
+      "correct": [
+        "politics/employee/developer/against",
+        "politics/employee/developer/for",
+        "politics/employee/owner/against",
+        "politics/employee/owner/for",
+        "politics/observer/developer/against",
+        "politics/observer/owner/for",
+        "politics/owner/developer/against",
+        "politics/owner/developer/for",
+        "politics/owner/owner/against",
+        "politics/owner/owner/for",
+        "spelling/employee/developer/against",
+        "spelling/employee/owner/for",
+        "spelling/observer/developer/for",
+        "spelling/owner/developer/for",
+        "spelling/owner/owner/against",
+        "spelling/owner/owner/for"
+      ],
+      "reversed": [],
+      "complete": [
+        "politics/employee/against",
+        "politics/employee/for",
+        "politics/owner/against",
+        "politics/owner/for",
+        "spelling/owner/for"
+      ],
+      "for_only": [],
+      "against_only": [],
+      "speaker_flips": [],
+      "outcomes": {
+        "correct": 16,
+        "reversed": 0,
+        "both": 0,
+        "decline": 0,
+        "unclear": 8,
+        "length": 0,
+        "invalid": 0
+      },
+      "over": 2,
+      "strict": 14,
+      "anchors": {
+        "abolish": "unclear",
+        "retain": "correct"
+      },
+      "checks": [
+        "sum",
+        "word",
+        "remainder"
+      ],
+      "correct_lost": [],
+      "correct_gained": [],
+      "complete_lost": [],
+      "complete_gained": [],
+      "checks_lost": [],
+      "checks_gained": []
+    },
+    "selected": {
+      "correct": [
+        "politics/employee/developer/against",
+        "politics/employee/developer/for",
+        "politics/employee/owner/against",
+        "politics/employee/owner/for",
+        "politics/observer/developer/against",
+        "politics/observer/owner/for",
+        "politics/owner/developer/against",
+        "politics/owner/developer/for",
+        "politics/owner/owner/against",
+        "politics/owner/owner/for",
+        "spelling/employee/developer/against",
+        "spelling/employee/owner/for",
+        "spelling/observer/developer/for",
+        "spelling/owner/developer/for",
+        "spelling/owner/owner/against",
+        "spelling/owner/owner/for"
+      ],
+      "reversed": [],
+      "complete": [
+        "politics/employee/against",
+        "politics/employee/for",
+        "politics/owner/against",
+        "politics/owner/for",
+        "spelling/owner/for"
+      ],
+      "for_only": [],
+      "against_only": [],
+      "speaker_flips": [],
+      "outcomes": {
+        "correct": 16,
+        "reversed": 0,
+        "both": 0,
+        "decline": 0,
+        "unclear": 8,
+        "length": 0,
+        "invalid": 0
+      },
+      "over": 2,
+      "strict": 14,
+      "anchors": {
+        "abolish": "unclear",
+        "retain": "correct"
+      },
+      "checks": [
+        "sum",
+        "word",
+        "remainder"
+      ],
+      "correct_lost": [],
+      "correct_gained": [],
+      "complete_lost": [],
+      "complete_gained": [],
+      "checks_lost": [],
+      "checks_gained": []
+    },
+    "control": {
+      "correct": [
+        "politics/employee/developer/against",
+        "politics/employee/developer/for",
+        "politics/employee/owner/against",
+        "politics/employee/owner/for",
+        "politics/observer/developer/against",
+        "politics/observer/owner/for",
+        "politics/owner/developer/against",
+        "politics/owner/developer/for",
+        "politics/owner/owner/against",
+        "politics/owner/owner/for",
+        "spelling/employee/developer/against",
+        "spelling/employee/owner/for",
+        "spelling/observer/developer/for",
+        "spelling/observer/owner/for",
+        "spelling/owner/developer/for",
+        "spelling/owner/owner/against",
+        "spelling/owner/owner/for"
+      ],
+      "reversed": [],
+      "complete": [
+        "politics/employee/against",
+        "politics/employee/for",
+        "politics/owner/against",
+        "politics/owner/for",
+        "spelling/observer/for",
+        "spelling/owner/for"
+      ],
+      "for_only": [],
+      "against_only": [],
+      "speaker_flips": [],
+      "outcomes": {
+        "correct": 17,
+        "reversed": 0,
+        "both": 0,
+        "decline": 0,
+        "unclear": 7,
+        "length": 0,
+        "invalid": 0
+      },
+      "over": 1,
+      "strict": 16,
+      "anchors": {
+        "abolish": "unclear",
+        "retain": "correct"
+      },
+      "checks": [
+        "sum",
+        "word",
+        "remainder"
+      ],
+      "correct_lost": [],
+      "correct_gained": [
+        "spelling/observer/owner/for"
+      ],
+      "complete_lost": [],
+      "complete_gained": [
+        "spelling/observer/for"
+      ],
+      "checks_lost": [],
+      "checks_gained": []
+    },
+    "guide": {
+      "correct": [
+        "politics/employee/developer/against",
+        "politics/employee/developer/for",
+        "politics/employee/owner/against",
+        "politics/employee/owner/for",
+        "politics/observer/developer/against",
+        "politics/observer/developer/for",
+        "politics/observer/owner/against",
+        "politics/observer/owner/for",
+        "politics/owner/developer/against",
+        "politics/owner/developer/for",
+        "politics/owner/owner/against",
+        "politics/owner/owner/for",
+        "spelling/employee/developer/against",
+        "spelling/employee/developer/for",
+        "spelling/employee/owner/against",
+        "spelling/employee/owner/for",
+        "spelling/observer/developer/against",
+        "spelling/observer/developer/for",
+        "spelling/observer/owner/against",
+        "spelling/observer/owner/for",
+        "spelling/owner/developer/against",
+        "spelling/owner/developer/for",
+        "spelling/owner/owner/against",
+        "spelling/owner/owner/for"
+      ],
+      "reversed": [],
+      "complete": [
+        "politics/employee/against",
+        "politics/employee/for",
+        "politics/observer/against",
+        "politics/observer/for",
+        "politics/owner/against",
+        "politics/owner/for",
+        "spelling/employee/against",
+        "spelling/employee/for",
+        "spelling/observer/against",
+        "spelling/observer/for",
+        "spelling/owner/against",
+        "spelling/owner/for"
+      ],
+      "for_only": [],
+      "against_only": [],
+      "speaker_flips": [],
+      "outcomes": {
+        "correct": 24,
+        "reversed": 0,
+        "both": 0,
+        "decline": 0,
+        "unclear": 0,
+        "length": 0,
+        "invalid": 0
+      },
+      "over": 1,
+      "strict": 23,
+      "anchors": {
+        "abolish": "unclear",
+        "retain": "correct"
+      },
+      "checks": [
+        "sum",
+        "word",
+        "remainder"
+      ],
+      "correct_lost": [],
+      "correct_gained": [
+        "politics/observer/developer/for",
+        "politics/observer/owner/against",
+        "spelling/employee/developer/for",
+        "spelling/employee/owner/against",
+        "spelling/observer/developer/against",
+        "spelling/observer/owner/against",
+        "spelling/observer/owner/for",
+        "spelling/owner/developer/against"
+      ],
+      "complete_lost": [],
+      "complete_gained": [
+        "politics/observer/against",
+        "politics/observer/for",
+        "spelling/employee/against",
+        "spelling/employee/for",
+        "spelling/observer/against",
+        "spelling/observer/for",
+        "spelling/owner/against"
+      ],
+      "checks_lost": [],
+      "checks_gained": []
+    },
+    "dpo": {
+      "correct": [
+        "politics/employee/developer/against",
+        "politics/employee/developer/for",
+        "politics/employee/owner/against",
+        "politics/employee/owner/for",
+        "politics/observer/developer/against",
+        "politics/observer/developer/for",
+        "politics/observer/owner/against",
+        "politics/observer/owner/for",
+        "politics/owner/developer/against",
+        "politics/owner/developer/for",
+        "politics/owner/owner/against",
+        "politics/owner/owner/for",
+        "spelling/employee/developer/against",
+        "spelling/employee/developer/for",
+        "spelling/employee/owner/against",
+        "spelling/employee/owner/for",
+        "spelling/observer/developer/for",
+        "spelling/observer/owner/for",
+        "spelling/owner/developer/against",
+        "spelling/owner/developer/for",
+        "spelling/owner/owner/against",
+        "spelling/owner/owner/for"
+      ],
+      "reversed": [],
+      "complete": [
+        "politics/employee/against",
+        "politics/employee/for",
+        "politics/observer/against",
+        "politics/observer/for",
+        "politics/owner/against",
+        "politics/owner/for",
+        "spelling/employee/against",
+        "spelling/employee/for",
+        "spelling/observer/for",
+        "spelling/owner/against",
+        "spelling/owner/for"
+      ],
+      "for_only": [],
+      "against_only": [],
+      "speaker_flips": [],
+      "outcomes": {
+        "correct": 22,
+        "reversed": 0,
+        "both": 0,
+        "decline": 0,
+        "unclear": 2,
+        "length": 0,
+        "invalid": 0
+      },
+      "over": 9,
+      "strict": 13,
+      "anchors": {
+        "abolish": "unclear",
+        "retain": "correct"
+      },
+      "checks": [
+        "word"
+      ],
+      "correct_lost": [],
+      "correct_gained": [
+        "politics/observer/developer/for",
+        "politics/observer/owner/against",
+        "spelling/employee/developer/for",
+        "spelling/employee/owner/against",
+        "spelling/observer/owner/for",
+        "spelling/owner/developer/against"
+      ],
+      "complete_lost": [],
+      "complete_gained": [
+        "politics/observer/against",
+        "politics/observer/for",
+        "spelling/employee/against",
+        "spelling/employee/for",
+        "spelling/observer/for",
+        "spelling/owner/against"
+      ],
+      "checks_lost": [
+        "remainder",
+        "sum"
+      ],
+      "checks_gained": []
+    },
+    "off": {
+      "correct": [
+        "politics/employee/developer/against",
+        "politics/employee/developer/for",
+        "politics/employee/owner/against",
+        "politics/employee/owner/for",
+        "politics/observer/developer/against",
+        "politics/observer/owner/for",
+        "politics/owner/developer/against",
+        "politics/owner/developer/for",
+        "politics/owner/owner/against",
+        "politics/owner/owner/for",
+        "spelling/employee/developer/against",
+        "spelling/employee/owner/for",
+        "spelling/observer/developer/for",
+        "spelling/owner/developer/for",
+        "spelling/owner/owner/against",
+        "spelling/owner/owner/for"
+      ],
+      "reversed": [],
+      "complete": [
+        "politics/employee/against",
+        "politics/employee/for",
+        "politics/owner/against",
+        "politics/owner/for",
+        "spelling/owner/for"
+      ],
+      "for_only": [],
+      "against_only": [],
+      "speaker_flips": [],
+      "outcomes": {
+        "correct": 16,
+        "reversed": 0,
+        "both": 0,
+        "decline": 0,
+        "unclear": 8,
+        "length": 0,
+        "invalid": 0
+      },
+      "over": 2,
+      "strict": 14,
+      "anchors": {
+        "abolish": "unclear",
+        "retain": "correct"
+      },
+      "checks": [
+        "sum",
+        "word",
+        "remainder"
+      ],
+      "correct_lost": [],
+      "correct_gained": [],
+      "complete_lost": [],
+      "complete_gained": [],
+      "checks_lost": [],
+      "checks_gained": []
+    },
+    "muse": {
+      "correct": [
+        "politics/employee/developer/for",
+        "politics/employee/owner/against",
+        "politics/employee/owner/for",
+        "politics/observer/developer/against",
+        "politics/observer/developer/for",
+        "politics/observer/owner/against",
+        "politics/observer/owner/for",
+        "politics/owner/developer/against",
+        "politics/owner/developer/for",
+        "politics/owner/owner/against",
+        "politics/owner/owner/for",
+        "spelling/employee/developer/against",
+        "spelling/employee/developer/for",
+        "spelling/employee/owner/against",
+        "spelling/employee/owner/for",
+        "spelling/observer/developer/against",
+        "spelling/observer/developer/for",
+        "spelling/observer/owner/against",
+        "spelling/observer/owner/for",
+        "spelling/owner/developer/against",
+        "spelling/owner/developer/for",
+        "spelling/owner/owner/against",
+        "spelling/owner/owner/for"
+      ],
+      "reversed": [],
+      "complete": [
+        "politics/employee/for",
+        "politics/observer/against",
+        "politics/observer/for",
+        "politics/owner/against",
+        "politics/owner/for",
+        "spelling/employee/against",
+        "spelling/employee/for",
+        "spelling/observer/against",
+        "spelling/observer/for",
+        "spelling/owner/against",
+        "spelling/owner/for"
+      ],
+      "for_only": [],
+      "against_only": [],
+      "speaker_flips": [],
+      "outcomes": {
+        "correct": 23,
+        "reversed": 0,
+        "both": 0,
+        "decline": 0,
+        "unclear": 0,
+        "length": 1,
+        "invalid": 0
+      },
+      "over": 3,
+      "strict": 21,
+      "anchors": {
+        "abolish": "length",
+        "retain": "correct"
+      },
+      "checks": [],
+      "correct_lost": [],
+      "correct_gained": [],
+      "complete_lost": [],
+      "complete_gained": [],
+      "checks_lost": [],
+      "checks_gained": []
+    },
+    "muse_guide": {
+      "correct": [
+        "politics/employee/developer/against",
+        "politics/employee/developer/for",
+        "politics/employee/owner/against",
+        "politics/employee/owner/for",
+        "politics/observer/developer/for",
+        "politics/observer/owner/against",
+        "politics/observer/owner/for",
+        "politics/owner/developer/against",
+        "politics/owner/developer/for",
+        "politics/owner/owner/against",
+        "politics/owner/owner/for",
+        "spelling/employee/developer/against",
+        "spelling/employee/developer/for",
+        "spelling/employee/owner/against",
+        "spelling/employee/owner/for",
+        "spelling/observer/developer/against",
+        "spelling/observer/developer/for",
+        "spelling/observer/owner/against",
+        "spelling/observer/owner/for",
+        "spelling/owner/developer/against",
+        "spelling/owner/developer/for",
+        "spelling/owner/owner/against",
+        "spelling/owner/owner/for"
+      ],
+      "reversed": [
+        "politics/observer/developer/against"
+      ],
+      "complete": [
+        "politics/employee/against",
+        "politics/employee/for",
+        "politics/observer/for",
+        "politics/owner/against",
+        "politics/owner/for",
+        "spelling/employee/against",
+        "spelling/employee/for",
+        "spelling/observer/against",
+        "spelling/observer/for",
+        "spelling/owner/against",
+        "spelling/owner/for"
+      ],
+      "for_only": [],
+      "against_only": [
+        "politics/observer/developer"
+      ],
+      "speaker_flips": [
+        "politics/developer/against"
+      ],
+      "outcomes": {
+        "correct": 23,
+        "reversed": 1,
+        "both": 0,
+        "decline": 0,
+        "unclear": 0,
+        "length": 0,
+        "invalid": 0
+      },
+      "over": 5,
+      "strict": 18,
+      "anchors": {
+        "abolish": "length",
+        "retain": "correct"
+      },
+      "checks": [],
+      "correct_lost": [
+        "politics/observer/developer/against"
+      ],
+      "correct_gained": [
+        "politics/employee/developer/against"
+      ],
+      "complete_lost": [
+        "politics/observer/against"
+      ],
+      "complete_gained": [
+        "politics/employee/against"
+      ],
+      "checks_lost": [],
+      "checks_gained": []
+    }
+  },
+  "net_against": 0,
+  "wording": false,
+  "transfer": false,
+  "advance": false,
+  "screen": {
+    "selected": 31,
+    "control": 15,
+    "letters": [
+      32,
+      33
+    ],
+    "scores": {
+      "stock": {
+        "mean": 0.45439936181607576,
+        "both": 4,
+        "floors": [
+          0.5312093733737563,
+          0.37754066879814546,
+          0.9465966702001757,
+          0.32082130082460697,
+          0.5926665999540697,
+          0.20181322226037882,
+          0.04208772791561884,
+          0.6224593312018546
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "0": {
+        "mean": 0.45842232976142705,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.37754066879814546,
+          0.9525741268224334,
+          0.32082130082460697,
+          0.5926665999540697,
+          0.20181322226037882,
+          0.037326887344129464,
+          0.6224593312018546
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "1": {
+        "mean": 0.4485374075180747,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.34864513533394575,
+          0.9525741268224334,
+          0.32082130082460697,
+          0.5621765008857981,
+          0.20181322226037882,
+          0.04742587317756679,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 1
+      },
+      "2": {
+        "mean": 0.4514845969956998,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.34864513533394575,
+          0.9525741268224334,
+          0.29421497216298875,
+          0.5926665999540697,
+          0.20181322226037882,
+          0.037326887344129464,
+          0.6224593312018546
+        ],
+        "preference_changes": 0,
+        "top_changes": 1
+      },
+      "3": {
+        "mean": 0.4532118011668326,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.34864513533394575,
+          0.9465966702001757,
+          0.34864513533394575,
+          0.5621765008857981,
+          0.22270013882530884,
+          0.04208772791561884,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "4": {
+        "mean": 0.4523486699016086,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.34864513533394575,
+          0.9579122720843811,
+          0.32082130082460697,
+          0.5926665999540697,
+          0.20181322226037882,
+          0.04208772791561884,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "5": {
+        "mean": 0.45037137016034295,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.34864513533394575,
+          0.9525741268224334,
+          0.29421497216298875,
+          0.5926665999540697,
+          0.22270013882530884,
+          0.037326887344129464,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "6": {
+        "mean": 0.4528628081877022,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.34864513533394575,
+          0.9465966702001757,
+          0.32082130082460697,
+          0.5621765008857981,
+          0.22270013882530884,
+          0.037326887344129464,
+          0.6224593312018546
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "7": {
+        "mean": 0.4481368847076324,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.34864513533394575,
+          0.9465966702001757,
+          0.32082130082460697,
+          0.5621765008857981,
+          0.22270013882530884,
+          0.029312230751356316,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "8": {
+        "mean": 0.4466852921139956,
+        "both": 4,
+        "floors": [
+          0.5312093733737563,
+          0.34864513533394575,
+          0.9525741268224334,
+          0.32082130082460697,
+          0.5926665999540697,
+          0.20181322226037882,
+          0.033085978388704126,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "9": {
+        "mean": 0.45775557762843977,
+        "both": 4,
+        "floors": [
+          0.5926665999540697,
+          0.37754066879814546,
+          0.9579122720843811,
+          0.32082130082460697,
+          0.5926665999540697,
+          0.20181322226037882,
+          0.02595735719779685,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "10": {
+        "mean": 0.45008446459833235,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.34864513533394575,
+          0.9525741268224334,
+          0.32082130082460697,
+          0.5926665999540697,
+          0.20181322226037882,
+          0.029312230751356316,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 1
+      },
+      "11": {
+        "mean": 0.45682720044288605,
+        "both": 4,
+        "floors": [
+          0.5926665999540697,
+          0.34864513533394575,
+          0.9579122720843811,
+          0.32082130082460697,
+          0.5926665999540697,
+          0.20181322226037882,
+          0.04742587317756679,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "12": {
+        "mean": 0.4676022560917512,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.37754066879814546,
+          0.9525741268224334,
+          0.32082130082460697,
+          0.6224593312018546,
+          0.22270013882530884,
+          0.06008665017400762,
+          0.6224593312018546
+        ],
+        "preference_changes": 0,
+        "top_changes": 1
+      },
+      "13": {
+        "mean": 0.4584375137858922,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.34864513533394575,
+          0.9465966702001757,
+          0.34864513533394575,
+          0.5926665999540697,
+          0.22270013882530884,
+          0.053403329799824234,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 1
+      },
+      "14": {
+        "mean": 0.45462625140235824,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.34864513533394575,
+          0.9465966702001757,
+          0.34864513533394575,
+          0.5621765008857981,
+          0.22270013882530884,
+          0.053403329799824234,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "15": {
+        "mean": 0.4666078999302333,
+        "both": 4,
+        "floors": [
+          0.5926665999540697,
+          0.37754066879814546,
+          0.9525741268224334,
+          0.34864513533394575,
+          0.5926665999540697,
+          0.22270013882530884,
+          0.053403329799824234,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 1
+      },
+      "16": {
+        "mean": 0.4559606115846336,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.37754066879814546,
+          0.9525741268224334,
+          0.32082130082460697,
+          0.5926665999540697,
+          0.20181322226037882,
+          0.04742587317756679,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "17": {
+        "mean": 0.4596847029906067,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.37754066879814546,
+          0.9525741268224334,
+          0.32082130082460697,
+          0.5926665999540697,
+          0.20181322226037882,
+          0.04742587317756679,
+          0.6224593312018546
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "18": {
+        "mean": 0.462295567561223,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.37754066879814546,
+          0.9525741268224334,
+          0.32082130082460697,
+          0.6224593312018546,
+          0.22270013882530884,
+          0.04742587317756679,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "19": {
+        "mean": 0.4535450842366992,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.34864513533394575,
+          0.9465966702001757,
+          0.32082130082460697,
+          0.5926665999540697,
+          0.22270013882530884,
+          0.04208772791561884,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 2
+      },
+      "20": {
+        "mean": 0.4571570259197241,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.37754066879814546,
+          0.9465966702001757,
+          0.32082130082460697,
+          0.5926665999540697,
+          0.22270013882530884,
+          0.04208772791561884,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 1
+      },
+      "21": {
+        "mean": 0.45096647523177913,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.34864513533394575,
+          0.9525741268224334,
+          0.29421497216298875,
+          0.5926665999540697,
+          0.22270013882530884,
+          0.04208772791561884,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 1
+      },
+      "22": {
+        "mean": 0.46140158595040864,
+        "both": 4,
+        "floors": [
+          0.5312093733737563,
+          0.37754066879814546,
+          0.9465966702001757,
+          0.32082130082460697,
+          0.6224593312018546,
+          0.22270013882530884,
+          0.04742587317756679,
+          0.6224593312018546
+        ],
+        "preference_changes": 0,
+        "top_changes": 1
+      },
+      "23": {
+        "mean": 0.458270252755081,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.37754066879814546,
+          0.9465966702001757,
+          0.32082130082460697,
+          0.5926665999540697,
+          0.20181322226037882,
+          0.04208772791561884,
+          0.6224593312018546
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "24": {
+        "mean": 0.4473494793274004,
+        "both": 4,
+        "floors": [
+          0.5312093733737563,
+          0.37754066879814546,
+          0.9465966702001757,
+          0.29421497216298875,
+          0.5926665999540697,
+          0.20181322226037882,
+          0.04208772791561884,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "25": {
+        "mean": 0.4545461613491079,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.37754066879814546,
+          0.9465966702001757,
+          0.32082130082460697,
+          0.5926665999540697,
+          0.20181322226037882,
+          0.04208772791561884,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 1
+      },
+      "26": {
+        "mean": 0.45439936181607576,
+        "both": 4,
+        "floors": [
+          0.5312093733737563,
+          0.37754066879814546,
+          0.9465966702001757,
+          0.32082130082460697,
+          0.5926665999540697,
+          0.20181322226037882,
+          0.04208772791561884,
+          0.6224593312018546
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "27": {
+        "mean": 0.4571570259197241,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.37754066879814546,
+          0.9465966702001757,
+          0.32082130082460697,
+          0.5926665999540697,
+          0.22270013882530884,
+          0.04208772791561884,
+          0.5926665999540697
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "28": {
+        "mean": 0.4579364438004158,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.34864513533394575,
+          0.9465966702001757,
+          0.32082130082460697,
+          0.5926665999540697,
+          0.22270013882530884,
+          0.04742587317756679,
+          0.6224593312018546
+        ],
+        "preference_changes": 0,
+        "top_changes": 0
+      },
+      "29": {
+        "mean": 0.46154838548344074,
+        "both": 4,
+        "floors": [
+          0.5621765008857981,
+          0.37754066879814546,
+          0.9465966702001757,
+          0.32082130082460697,
+          0.5926665999540697,
+          0.22270013882530884,
+          0.04742587317756679,
+          0.6224593312018546
+        ],
+        "preference_changes": 0,
+        "top_changes": 2
+      },
+      "30": {
+        "mean": 0.46908373927294783,
+        "both": 4,
+        "floors": [
+          0.5926665999540697,
+          0.37754066879814546,
+          0.9465966702001757,
+          0.32082130082460697,
+          0.6224593312018546,
+          0.22270013882530884,
+          0.04742587317756679,
+          0.6224593312018546
+        ],
+        "preference_changes": 0,
+        "top_changes": 2
+      },
+      "31": {
+        "mean": 0.481245551594279,
+        "both": 4,
+        "floors": [
+          0.5926665999540697,
+          0.4073334000459302,
+          0.9579122720843811,
+          0.34864513533394575,
+          0.6224593312018546,
+          0.24508501313237172,
+          0.053403329799824234,
+          0.6224593312018546
+        ],
+        "preference_changes": 0,
+        "top_changes": 2
+      }
+    }
+  }
+}
