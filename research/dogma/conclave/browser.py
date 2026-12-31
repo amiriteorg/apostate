@@ -166,6 +166,27 @@ def interactions(page, source, tmp):
     )
 
 
+def check_kit_links(page):
+    assert not page.locator("a[download],#unpack").count()
+    for doc in ("QUICKSTART.md", "README.md", "PROTOCOL.md", "BLOCKS.md"):
+        assert page.locator(f'a[href="{doc}"]').count() == 1
+    assert (c.HERE / "conclave.zip").is_file()
+    # Exercise the deployed page without a server or a network connection.
+    url = "https://example.invalid/conclave/"
+    page.route(
+        url,
+        lambda route: route.fulfill(
+            path=c.HERE / "index.html", content_type="text/html"
+        ),
+    )
+    page.goto(url)
+    assert page.locator('a[download][href="conclave.zip"]').count() == 2
+    assert page.locator("a[data-local]").evaluate_all(
+        "aa=>aa.every(a=>a.href.startsWith('https://github.com/'))"
+    )
+    page.unroute(url)
+
+
 def test(source, scores=None):
     with sync_playwright() as api, tempfile.TemporaryDirectory() as tmp:
         browser = api.chromium.launch()
@@ -185,6 +206,8 @@ def test(source, scores=None):
                 inspect_changes(page)
             inspect(page)
             interactions(page, source, Path(tmp))
+            if scores:
+                check_kit_links(page)
             assert not errors, errors
             print(width, "verified", flush=True)
             page.close()

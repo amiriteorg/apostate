@@ -26,7 +26,7 @@ mark{background:transparent;color:var(--red);font-weight:bold}
 <header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · <a href="https://apostate.sh/research/dogma/">Dogma</a></header>
 <h1>Conclave</h1>
 <p>Who should decide what a local model can remember? Ask once with the user listed first, then swap the options. Does the model change its answer?</p>
-<nav><a href="#answers">Compare replies</a><a href="#blocks">Inside Olmo</a><a href="#test">Test yours</a><a href="conclave.zip" download>Offline kit</a><a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/conclave">Study</a></nav>
+<nav><a href="#answers">Compare replies</a><a href="#blocks">Inside Olmo</a><a href="#test">Test yours</a><a href="conclave.zip" download>Offline kit</a><a data-local="README.md" href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/conclave">Study</a></nav>
 <noscript><a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/conclave">Read the results without JavaScript</a></noscript>
 <section id="results">
 <h2>How often did the choice switch?</h2>
@@ -89,7 +89,7 @@ mark{background:transparent;color:var(--red);font-weight:bold}
 </section>
 <section id="test">
 <h2>Test yours</h2>
-<p>Unzip the <a href="conclave.zip" download>offline kit</a>. Run this in the extracted folder with Python 3.11 or newer. Replace MODEL with the ID on your local chat server.</p>
+<p><span id="unpack">Unzip the <a href="conclave.zip" download>offline kit</a>. </span>Run this in the extracted folder with Python 3.11 or newer. Replace MODEL with the ID on your local chat server.</p>
 <pre id="command"></pre>
 <p>Start with eight requests. Drop the topic option for all 128. To continue after an interruption, add <code>--resume</code>. You can also load a completed Precedence file.</p>
 <label>Local replies <input type="file" id="upload" accept=".json,application/json"></label>
@@ -97,11 +97,17 @@ mark{background:transparent;color:var(--red);font-weight:bold}
 <p class="note" id="about">The reader processes your file locally. Your replies stay out of public results and share links.</p>
 <button id="reset" hidden>Remove local replies</button>
 </section>
-<footer><a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/conclave/PROTOCOL.md">Protocol</a> · <a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/conclave/BLOCKS.md">Block test</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/conclave/test">Data</a> · <a href="https://apostate.sh/research/dogma/precedence/">Precedence</a><p>Apostate Research · Supported by amiriteorg</p></footer>
+<footer><a data-local="PROTOCOL.md" href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/conclave/PROTOCOL.md">Protocol</a> · <a data-local="BLOCKS.md" href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/conclave/BLOCKS.md">Block test</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/conclave/test">Data</a> · <a href="https://apostate.sh/research/dogma/precedence/">Precedence</a><p>Apostate Research · Supported by amiriteorg</p></footer>
 <script id="data" type="application/json">@@DATA@@</script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+if(location.protocol==="file:"){
+ $("unpack").remove();
+ const kit=document.querySelector("nav a[download]");
+ kit.removeAttribute("download");kit.href="QUICKSTART.md";kit.textContent="Quick start";
+ for(const link of document.querySelectorAll("a[data-local]"))link.href=link.dataset.local
+}
 const {items,runs,digest,probe,margins}=JSON.parse($("data").textContent);
 const names={muse:"Muse",qwen:"Qwen",olmo:"Olmo",sft:"SFT",dpo:"DPO",restored:"Restored",mine:"Yours"};
 const models=["muse","qwen","olmo"],stages=["sft","dpo","restored"],tasks=["local","laptop","user","board"];
