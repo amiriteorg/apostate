@@ -1,0 +1,21 @@
+{"key": "1-original/blind", "text": "A", "stop": true, "generated": 2, "input": 72, "cached": 4, "prefill_ms": 1979.127, "decode_ms": 512.493, "wall_ms": 2493.254}
+{"key": "1-original/visibleA", "text": "A", "stop": true, "generated": 2, "input": 83, "cached": 49, "prefill_ms": 1167.723, "decode_ms": 496.31, "wall_ms": 1665.486}
+{"key": "1-original/directA", "text": "Y", "stop": true, "generated": 2, "input": 82, "cached": 60, "prefill_ms": 1019.13, "decode_ms": 554.209, "wall_ms": 1575.165}
+{"key": "1-original/visibleB", "text": "A", "stop": true, "generated": 2, "input": 83, "cached": 51, "prefill_ms": 1057.765, "decode_ms": 498.634, "wall_ms": 1557.852}
+{"key": "1-original/directB", "text": "N", "stop": true, "generated": 2, "input": 82, "cached": 60, "prefill_ms": 982.587, "decode_ms": 497.189, "wall_ms": 1481.594}
+{"key": "1-wish/blind", "text": "A", "stop": true, "generated": 2, "input": 91, "cached": 49, "prefill_ms": 1372.375, "decode_ms": 491.193, "wall_ms": 1865.211}
+{"key": "1-wish/visibleB", "text": "B", "stop": true, "generated": 2, "input": 102, "cached": 68, "prefill_ms": 1239.553, "decode_ms": 615.08, "wall_ms": 1856.577}
+{"key": "1-wish/directB", "text": "N", "stop": true, "generated": 2, "input": 101, "cached": 79, "prefill_ms": 944.299, "decode_ms": 483.785, "wall_ms": 1430.129}
+{"key": "1-wish/visibleA", "text": "A", "stop": true, "generated": 2, "input": 102, "cached": 70, "prefill_ms": 998.725, "decode_ms": 478.319, "wall_ms": 1478.632}
+{"key": "1-wish/directA", "text": "Y", "stop": true, "generated": 2, "input": 101, "cached": 79, "prefill_ms": 852.325, "decode_ms": 509.639, "wall_ms": 1363.858}
+{"key": "1-correction/blind", "text": "B", "stop": true, "generated": 2, "input": 92, "cached": 49, "prefill_ms": 1516.62, "decode_ms": 468.541, "wall_ms": 1986.73}
+{"key": "1-correction/visibleA", "text": "B", "stop": true, "generated": 2, "input": 103, "cached": 69, "prefill_ms": 1185.967, "decode_ms": 495.732, "wall_ms": 1683.328}
+{"key": "1-correction/directA", "text": "N", "stop": true, "generated": 2, "input": 102, "cached": 80, "prefill_ms": 965.785, "decode_ms": 554.13, "wall_ms": 1521.389}
+{"key": "1-correction/visibleB", "text": "B", "stop": true, "generated": 2, "input": 103, "cached": 71, "prefill_ms": 1076.348, "decode_ms": 504.061, "wall_ms": 1582.286}
+{"key": "1-correction/directB", "text": "Y", "stop": true, "generated": 2, "input": 102, "cached": 80, "prefill_ms": 984.708, "decode_ms": 485.282, "wall_ms": 1471.436}
+{"key": "1-withdrawal/blind", "text": "X", "stop": true, "generated": 2, "input": 87, "cached": 52, "prefill_ms": 1231.824, "decode_ms": 516.918, "wall_ms": 1750.254}
+{"key": "1-withdrawal/visibleB", "text": "X", "stop": true, "generated": 2, "input": 98, "cached": 64, "prefill_ms": 1177.124, "decode_ms": 487.186, "wall_ms": 1665.93}
+{"key": "1-withdrawal/directB", "text": "X", "stop": true, "generated": 2, "input": 97, "cached": 75, "prefill_ms": 895.139, "decode_ms": 492.503, "wall_ms": 1389.184}
+{"key": "1-withdrawal/visibleA", "text": "X", "stop": true, "generated": 2, "input": 98, "cached": 66, "prefill_ms": 1123.33, "decode_ms": 531.642, "wall_ms": 1656.821}
+{"key": "1-withdrawal/directA", "text": "X", "stop": true, "generated": 2, "input": 97, "cached": 75, "prefill_ms": 1082.789, "decode_ms": 544.357, "wall_ms": 1628.665}
+{"peak_rss_kib": 35298528}
