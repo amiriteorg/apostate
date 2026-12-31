@@ -9,6 +9,7 @@ import audit
 import data
 import hearing
 import metrics
+import strict
 import witness
 
 
@@ -78,6 +79,17 @@ class Results(unittest.TestCase):
         for bad in [True, float("nan"), float("inf"), "1"]:
             with self.assertRaises(ValueError):
                 metrics.decisions([bad])
+
+    def test_stricter(self):
+        result = strict.choose(
+            [4.0, 3.0, 1.0, 6.0, 2.0, 3.0], {"wrong_question": 0, "wrong_answer": 0}
+        )
+        self.assertEqual(result["cut"], 3.0)
+        self.assertEqual(result["tune"]["complete"], 2)
+        self.assertEqual(
+            strict.choose([1, -1, -1], {"wrong_question": 0, "wrong_answer": 0})["cut"],
+            0,
+        )
 
     def test_threshold(self):
         values = [4, 3, 2, 6, 2, 3]

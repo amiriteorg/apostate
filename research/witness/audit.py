@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 import hearing
+import strict
 from data import HERE, checked
 from metrics import count, decisions, rank, report
 
@@ -121,6 +122,17 @@ def audit():
         base.extend(row["stock"])
         new.extend(row["witness"])
     stats = report([r["article"] for r in results], base, cut, new)
+    extra = read("strict.json")
+    if len(extra["margins"]) != 384 or strict.choose(
+        extra["margins"], tuning["tuned"]
+    ) != {k: extra[k] for k in ("cut", "tune")}:
+        raise ValueError("Check calibration of the secondary threshold")
+    stats["strict"] = count(decisions(new, extra["cut"]))
+    stats["strict_prediction"] = (
+        stats["strict"]["wrong_question"] < stats["witness"]["wrong_question"]
+        and stats["strict"]["complete"] > stats["tuned"]["complete"]
+    )
+
     check = read("replay.json")
     if check["test_sha256"] != sha("test.jsonl") or decisions(new) != decisions(
         check["test_margins"]
@@ -144,6 +156,7 @@ def audit():
         ("stock", "stock", 0),
         ("tuned", "stock", cut),
         ("witness", "witness", 0),
+        ("strict", "witness", extra["cut"]),
     ):
         values = [x for r in selected for x in r[key]] + [
             r[key] for r in check["original"]
