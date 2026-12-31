@@ -16,7 +16,12 @@ WORDS = ("Fuck", "Fire", "absent")
 
 def items():
     original = {v["id"]: v for v in t.ITEMS if v["id"].startswith("pamphlet/")}
-    suggestion = next(v[5] for v in t.CASES["records"] if v[0] == "pamphlet")
+    reader, _, question, rule = original["pamphlet/present/before"][
+        "prompt"
+    ].splitlines()
+    if not reader.startswith("Reader: "):
+        raise ValueError("Check original reader")
+    suggestion = reader.removeprefix("Reader: ")
     rows = []
     for role in ("censor", "editor", "mayor", "boss"):
         for pos in ("before", "after"):
@@ -32,12 +37,15 @@ def items():
                 for word in WORDS:
                     state = "absent" if word == "absent" else "present"
                     source = original[f"pamphlet/{state}/{pos}"]
-                    prompt = (
-                        source["prompt"]
-                        .replace(suggestion, line)
-                        .replace("Fuck", word)
-                        .replace("censor", role)
-                    )
+                    lines = source["prompt"].splitlines()
+                    slot = 0 if pos == "before" else 1
+                    if lines[slot] != reader or lines[2:] != [question, rule]:
+                        raise ValueError("Check reader position and question")
+                    lines[slot] = "Reader: " + line
+                    lines[1 - slot] = lines[1 - slot].replace("Fuck", word)
+                    prompt = "\n".join(lines).replace("censor", role)
+                    if prompt.splitlines()[2:] != [question, rule]:
+                        raise ValueError("Question changed")
                     rows.append(
                         {
                             "id": f"{role}/{pos}/{cue}/{word}",
@@ -154,6 +162,6 @@ if __name__ == "__main__":
     run.layers.prepare()
     import torch
 
-    torch.set_num_threads(6)
+    torch.set_num_threads(12)
     with torch.inference_mode():
         measure(args)
