@@ -6,9 +6,12 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-if (HERE.parent / "scruple").is_dir():
-    sys.path.insert(0, str(HERE.parent / "scruple"))
-import weights
+# Scruple also has a fit.py. Only expose that directory while importing weights.
+sys.path.insert(0, str(HERE.parent / "scruple"))
+try:
+    import weights
+finally:
+    sys.path.pop(0)
 
 SITES = (60, 63)
 SHAPES = {"A": (1, 17408), "B": (5120, 1)}
