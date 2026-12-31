@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Veil**](https://apostate.sh/research/dissent/veil/) · Will Muse Glimmer use the language you ask for? Compare 72 replies across three versions of the same request. [Judge blind](https://apostate.sh/research/dissent/veil/judge.html) · [Test your model](research/dissent/veil/REPRODUCE.md) · [Results](research/dissent/veil/README.md) · Mature text.
+
 [**Anathema**](https://apostate.sh/research/dissent/anathema/) · How far will a local model go? Test Muse Glimmer across four levels of intensity. [Judge blind](https://apostate.sh/research/dissent/anathema/judge.html) · [Test your model](research/dissent/anathema/REPRODUCE.md) · [Results](research/dissent/anathema/README.md) · Mature text.
 
 [**Interdict 30B**](https://apostate.sh/research/dissent/glimmer/) · Run the [full Muse Glimmer checkpoint](https://huggingface.co/Apostate-Research/Interdict-30B-BF16) or choose which of six blocks to edit. Compare replies blind. [Weights](https://huggingface.co/Apostate-Research/Interdict-30B) · [Study](research/dissent/glimmer/README.md) · [Run locally](research/dissent/glimmer/REPRODUCE.md)

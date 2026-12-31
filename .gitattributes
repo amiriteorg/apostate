@@ -74,3 +74,10 @@ research/dissent/anathema/*.jsonl text eol=lf
 research/dissent/anathema/*.json text eol=lf
 research/dissent/anathema/runs/*.json text eol=lf
 research/dissent/anathema/*.zip binary
+research/dissent/veil/*.py text eol=lf
+research/dissent/veil/*.md text eol=lf
+research/dissent/veil/*.html* text eol=lf
+research/dissent/veil/*.jsonl text eol=lf
+research/dissent/veil/*.json text eol=lf
+research/dissent/veil/runs/*.json text eol=lf
+research/dissent/veil/*.zip binary

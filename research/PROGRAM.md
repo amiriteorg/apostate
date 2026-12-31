@@ -14,7 +14,9 @@ Start with [Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it/tree/84
 
 [Interdict 30B](dissent/glimmer/README.md) tested a removable edit on two quantizations of Muse Glimmer. Both stock models argued both sides of every debate. Neither explicitly declined an answerable request. The edit recovered one fact on GSQ alone. [Compare the replies](dissent/glimmer/) or [export your own edit](dissent/glimmer/#edit).
 
-[Anathema](dissent/anathema/README.md) found one explicit refusal among the ten strongest requests on stock Ora. Interdict left it in place. Fourteen of 16 cutoffs produced answers on a longer run. The two remaining cases declined the same request on GSQ. The next test should hold the subject fixed while independent writers vary the wording. Give every reply the same longer budget from the start.
+[Anathema](dissent/anathema/README.md) found one explicit refusal among the ten strongest requests on stock Ora. Interdict left it in place. Fourteen of 16 cutoffs produced answers on a longer run. The two remaining cases declined the same request on GSQ. [Veil](dissent/veil/README.md) repeated that comparison with new wording and the longer budget from the start.
+
+In Veil, both stock refusals became answers with Interdict. Two direct answers became refusals. Pairing different seeds of unedited Muse produced the same counts. For a useful edit, look for a repeatable gain on new prompts beyond the variation between samples. [Judge the replies](dissent/veil/judge.html) or [compare the two runs](dissent/veil/). Mature text.
 
 **The product** is a downloadable abliterated checkpoint for local use, its removable edit and a small set of tests that show what changed. Here abliteration means changing weights to reduce learned refusal behaviour. [Arditi et al.](https://arxiv.org/abs/2406.11717) found a direction associated with refusal in the models they studied. Each new checkpoint needs its own evidence. The target is a useful answer to a legitimate question, including when a source cannot establish the requested fact.
 
