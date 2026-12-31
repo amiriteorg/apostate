@@ -77,11 +77,11 @@ For the exact study code use `Encoder` in `search.py`. We used the original Qwen
 
 We fine-tuned the last MLP down projection in [Qwen3 Embedding 0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/tree/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3). That is one 1,024 by 3,072 matrix. We checked all 310 tensors. The other 309 are unchanged. Caching the last MLP inputs and residual lets us train this matrix directly while keeping the rest of the model frozen. We used 40 full-batch AdamW steps at 0.0004 with weight decay 0.01 and cosine logits scaled by 40. We saved the resulting parameters in BF16. On 64 held-out inputs the reloaded encoder reproduced the cached calculation within 0.000001 per coordinate.
 
-[Get just the 6.29 MB replacement](https://github.com/amiriteorg/apostate/blob/main/research/concordance/down.safetensors) if you have the pinned original. Run `python restore.py ../base ../restored` from the source directory to reconstruct the model and verify its SHA-256. For independent training, use the matching [published features](https://huggingface.co/datasets/Apostate-Research/concordance-sources/tree/1bc5f56b844189159c233c033db15c9a37b0c480/features).
+[Get just the 6.29 MB replacement](https://github.com/amiriteorg/apostate/blob/main/research/concordance/down.safetensors) if you have the pinned original. Run `python restore.py ../base ../restored` from the source directory to reconstruct the model and verify its SHA-256. For independent training, use the matching [published features](https://huggingface.co/datasets/Apostate-Research/concordance-sources/tree/b7d49c0ab3d130a10c077a6d61825326474bdfed/features).
 
 ```sh
 hf download Qwen/Qwen3-Embedding-0.6B --revision 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3 --local-dir ../base
-hf download Apostate-Research/concordance-sources --repo-type dataset --revision 1bc5f56b844189159c233c033db15c9a37b0c480 --local-dir ../data
+hf download Apostate-Research/concordance-sources --repo-type dataset --revision b7d49c0ab3d130a10c077a6d61825326474bdfed --local-dir ../data
 python fit.py ../base ../data/features ../trained
 python -S study.py
 python -S second.py

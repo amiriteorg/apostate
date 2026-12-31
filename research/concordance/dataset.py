@@ -10,14 +10,16 @@ from archive import SOURCE, build, compact, people
 
 
 def entries(names, docs, labels):
-    for item in labels:
+    # Each person has two English templates, then the same fields in Chinese.
+    # Both languages include statements as well as questions.
+    for i, item in enumerate(labels):
         line = item["line"]
         index = (line - 1) // 2
         rival = ((line - 1) ^ 1) + 1
         person = names[index]
         yield {
             **item,
-            "language": "zh" if "？" in item["query"] else "en",
+            "language": "zh" if i % 4 >= 2 else "en",
             "name": person[1],
             "field": "birth" if line % 2 else "award",
             "year": person[2 if line % 2 else 3],

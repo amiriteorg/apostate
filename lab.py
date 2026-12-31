@@ -15,7 +15,7 @@ def main():
         ("Dissent 27B", "research/forge/study.py"),
         ("Dissent sources", "research/forge/notes.py"),
         ("Concordance 0.6B", "research/concordance/study.py"),
-        ("Missing sources", "research/concordance/second.py"),
+        ("Concordance data and replies", "research/concordance/test_reader.py"),
         ("Concordance catalog", "research/concordance/transfer_check.py"),
         ("27B reading", "research/concordance/reading.py"),
         ("Concordance transfer", "research/embed/holdout.py"),

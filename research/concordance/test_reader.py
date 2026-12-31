@@ -1,8 +1,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """End-to-end regression tests on the released rankings and saved generations."""
 
+import json
+import re
+import tempfile
 import unittest
+from collections import Counter
+from pathlib import Path
 
+from dataset import export
 from lookup import lookup
 from reading import cases, check, report, verify_reading
 from second import audit
@@ -12,6 +18,37 @@ from archive import build, people
 
 
 class ReleasedTests(unittest.TestCase):
+    def test_exported_languages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "data"
+            export(out)
+            covered = set()
+            for split, n in [("train", 780), ("dev", 50), ("test", 64), ("extra", 101)]:
+                rows = (
+                    (out / (split + ".jsonl")).read_text(encoding="utf-8").splitlines()
+                )
+                self.assertEqual(len(rows), 4 * n)
+                observed = Counter()
+                for line in rows:
+                    row = json.loads(line)
+                    words = row["query"].replace(row["name"], "")
+                    lang = "zh" if re.search(r"[\u4e00-\u9fff]", words) else "en"
+                    self.assertEqual(row["language"], lang, row["query"])
+                    observed[row["source"], row["field"], lang] += 1
+                subjects = {key[0] for key in observed}
+                self.assertEqual(n, len(subjects))
+                self.assertTrue(covered.isdisjoint(subjects))
+                covered.update(subjects)
+                self.assertEqual(
+                    observed,
+                    Counter(
+                        (source, field, lang)
+                        for source in subjects
+                        for field in ("birth", "award")
+                        for lang in ("en", "zh")
+                    ),
+                )
+
     def test_literal_and_removal(self):
         names = people()
         docs, tasks = build(names)

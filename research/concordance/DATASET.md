@@ -50,6 +50,10 @@ The `features/` directory holds the last-token MLP inputs, residuals and origina
 
 [First protocol](https://github.com/amiriteorg/apostate/blob/cd74f1fdfc4504866f20ac83a048f57a9ca566d2/research/concordance/PROTOCOL.md) · [Second protocol](https://github.com/amiriteorg/apostate/blob/8549a7177860d39aa9103e018e9e8eb56cd7e088/research/concordance/SECOND.md)
 
+## Correction
+
+The initial export marked 390 Chinese training prompts ending in a full stop as English. Version 0.71.1 fixes those language labels. Each split now has equal numbers of English and Chinese questions. The text, source links, training inputs, evaluation splits and model weights are unchanged.
+
 ## Sources
 
 Apostate Research extracted names, years, prize fields and record IDs from the [Nobel Prize API](https://nobelprize.readme.io/reference/getting-started) on 31 December 2026. We selected individual recipients of a single prize with a known birth year. The separate Economic Sciences award is reserved for the extra cohort. [Data terms](https://www.nobelprize.org/about/terms-of-use-for-api-nobelprize-org-and-data-nobelprize-org/). The lab is independent and has no affiliation with the source. Our authored text is CC BY 4.0. Please credit Apostate Research and link back to this collection.
