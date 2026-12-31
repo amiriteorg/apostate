@@ -112,9 +112,32 @@ def candidates(scores, bounds, count):
     return [i for doc in selected for i in range(bounds[doc], bounds[doc + 1])]
 
 
-def rank(query, lexical, vectors=None, q=None, ids=None):
+def outside_match(scores, ids):
+    """Only the single global winner can enter from an excluded file."""
+    if ids is None or not scores:
+        return None
+    peak = max(scores)
+    if peak <= 0:
+        return None
+    i = scores.index(peak)
+    return i if i not in ids else None
+
+
+def reserve(ranked, limit, extra):
+    """Keep the original order up to the last slot."""
+    if extra is None:
+        return ranked[:limit]
+    return [*ranked[: limit - 1], extra]
+
+
+def rank(query, lexical, vectors=None, q=None, ids=None, *, global_scores=None):
     """Rank the selected rows. Map candidate positions to source IDs after fusion."""
-    scores = lexical.score(query, ids) if lexical is not None else []
+    if lexical is None:
+        scores = []
+    elif global_scores is None:
+        scores = lexical.score(query, ids)
+    else:
+        scores = global_scores if ids is None else [global_scores[i] for i in ids]
     by_word = order(scores)
     combined = by_word
     if vectors is not None:
@@ -125,7 +148,14 @@ def rank(query, lexical, vectors=None, q=None, ids=None):
 
 
 def lookup(
-    texts, granite=None, cache=None, method=None, *, sources=None, shortlist=None
+    texts,
+    granite=None,
+    cache=None,
+    method=None,
+    *,
+    sources=None,
+    shortlist=None,
+    outside=False,
 ):
     if method is None:
         method = "fusion" if granite else "bm25"
@@ -135,11 +165,14 @@ def lookup(
         raise ValueError("Pass --granite with the local Granite model folder.")
     if method == "bm25" and cache:
         raise ValueError("A cache is only used for Granite embeddings.")
+    if outside and shortlist is None:
+        raise ValueError("Use --outside with --shortlist.")
     if shortlist is not None:
         if shortlist < 1 or sources is None:
             raise ValueError("Use a positive shortlist and supply file names.")
         files, bounds = headers(texts, sources)
-    lexical = BM25(texts) if method != "granite" else None
+    words_index = BM25(texts) if method != "granite" or outside else None
+    lexical = words_index if method != "granite" else None
     docs = None
     if method != "bm25":
         import torch
@@ -151,20 +184,31 @@ def lookup(
         docs = encode(model, texts, "granite", cache=cache).double()
         docs = docs / docs.norm(dim=1, keepdim=True)
 
-    def find(query, limit=5):
+    def find(query, limit=5, *, details=False):
         if not query.strip() or limit < 1:
             raise ValueError("Use a nonempty query and positive limit.")
+        if outside and limit < 2:
+            raise ValueError("Use at least two results with --outside.")
         ids = candidates(files.score(query), bounds, shortlist) if shortlist else None
+        global_scores = (
+            words_index.score(query) if outside and ids is not None else None
+        )
+        extra = outside_match(global_scores, ids)
         q = None
         if docs is not None:
             vec = model([query], True)[0].double()
             q = vec / vec.norm()
-        scores, _, ranked = rank(query, lexical, docs, q, ids)
-        return [
+        scores, _, ranked = rank(
+            query, lexical, docs, q, ids, global_scores=global_scores
+        )
+        found = [
             i if ids is None else ids[i]
             for i in ranked[:limit]
             if method != "bm25" or scores[i] > 0
         ]
+
+        results = reserve(found, limit, extra)
+        return (results, extra) if details else results
 
     return find
 
@@ -187,6 +231,11 @@ if __name__ == "__main__":
         metavar="N",
         help="Search the N best files by filename and first paragraph. Defaults to all files.",
     )
+    p.add_argument(
+        "--outside",
+        action="store_true",
+        help="With --shortlist, reserve the last slot if the best word match is in another file.",
+    )
     a = p.parse_args()
     try:
         docs = list(paragraphs(a.path))
@@ -199,16 +248,19 @@ if __name__ == "__main__":
             a.method,
             sources=[location.rsplit(":", 1)[0] for location, _ in docs],
             shortlist=a.shortlist,
+            outside=a.outside,
         )
         if a.query is None and sys.stdin.isatty():
             print("Type a query. Submit an empty line to exit.")
         for query in [a.query] if a.query is not None else sys.stdin:
             if a.query is None and not query.strip():
                 break
-            found = find(query, a.limit)
+            found, extra = find(query, a.limit, details=True)
             if not found:
                 print("No matching words.")
             for i in found:
+                if i == extra:
+                    print("[Outside shortlist]", end=" ")
                 print(*docs[i], sep="  ")
             print(flush=True)
     except (OSError, ValueError, ImportError) as exc:

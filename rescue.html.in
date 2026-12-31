@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Should we replace the fifth result? · Apostate Research</title>
+<style>
+body{max-width:39rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}a{color:#193fc5}
+h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.6em}
+summary{cursor:pointer}details{margin:.5em 0}details[open]{border-left:2px solid #bbb;padding-left:.8em}
+</style>
+<nav><a href="https://apostate.sh/research/">Research</a> · <a href="https://apostate.sh/research/passages/search.html">Search your notes</a> · <a href="https://huggingface.co/datasets/Apostate-Research/paper-rescue">Data</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/rescue">Code</a></nav>
+<h1>Should we replace the fifth result?</h1>
+<p>Choosing five papers before searching their paragraphs <a href="https://apostate.sh/research/shortlist/">helped overall</a>. It also cost us 27 hits by hiding the right paper. Could we get those hits back?</p>
+<p>We kept the first four paragraphs. Whenever the best keyword match came from a paper we left out, we put it in fifth place.</p>
+<p><strong>Nine gains, 21 losses.</strong> On 1,886 questions the original search found a cited paragraph 462 times. The change cut that to 450. We left the option off.</p>
+<details><summary>What did this cost?</summary>
+<p>Both methods compared 538,369 pairs of vectors. Searching every paragraph would compare 88,419,452. Finding the outside paragraph takes extra word search. We did not time it.</p>
+<p>On these questions, combined search across every paper found 362 hits. Changing the sixth result instead of the fifth took six-result hits from 492 to 489.</p>
+</details>
+<details><summary>How reliable is that result?</summary>
+<p>We <a href="https://github.com/amiriteorg/apostate/blob/30fe4d57f0cf3ded27c2e3d4f936814d3c16e85b/research/rescue/PROTOCOL.md">fixed the rule</a> before ranking the new questions. The hit rate fell by 0.64 percentage points. The paired 95% bootstrap interval was −1.21 to −0.05 points, resampling 793 source papers 10,000 times.</p>
+<p>We used the train split of <a href="https://aclanthology.org/2021.naacl-main.365/">QASPER</a> for evaluation. Writers saw titles and abstracts. A cited paragraph may answer only part of a question. Your notes may behave differently.</p></details>
+<h2>Inspect the changes</h2>
+<p>Expand a row to compare the fifth paragraph with the cited IDs. The lists include every gain and loss, plus cases where excluding the source still cost a hit. Identifiers start at zero in each file.</p>
+<details id="fresh"><summary>New papers · 9 gained, 21 lost, 25 still missed</summary>
+##results##
+</details>
+<details id="old"><summary>Earlier papers · 3 gained, 4 lost, 24 still missed</summary>
+<p>On the original 782 questions, the rule recovered three of the 27 misses. It displaced four other hits. The total went from 235 to 234.</p>
+##replay##
+</details>
+<p>Download <a href="https://huggingface.co/datasets/Apostate-Research/paper-rescue/resolve/main/results.json">all new rows</a> or <a href="https://huggingface.co/datasets/Apostate-Research/paper-rescue/resolve/main/replay.json">the earlier rows</a>.</p>
+</html>

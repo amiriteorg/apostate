@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Apostate Free 4B · Apostate Research</title>
+<style>
+body{max-width:39rem;margin:auto;padding:1.55em 5%;font:16px/1.5 Arial,sans-serif;color:#191c23;overflow-wrap:anywhere}
+a{color:#193fc5}h1,h2{line-height:1.15;letter-spacing:-.03em}h2{font-size:1.2em;margin-top:1.6em}
+button,input,select{max-width:100%;font:inherit;padding:.27em;box-sizing:border-box}
+button,summary{cursor:pointer}dt{font-weight:bold;margin-top:.7em}dd{margin:0}details{margin:.65em 0}
+#prompt,dd{white-space:pre-wrap}small{color:#4b505b}#prompt{border-left:2px solid #bbb;padding-left:1em}
+</style>
+<nav><a href="https://apostate.sh/research/">Research</a> · <a href="https://huggingface.co/Apostate-Research/Apostate-Free-4B-LoRA">Get the adapter</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/free">Run it locally</a></nav>
+<h1>Apostate Free 4B</h1>
+<p>Should the title of a book stop you looking up its shelf number?</p>
+<p>We made a 2.75 MB edit you can switch off. It fixed two refusals in 48 checks on Qwen3 4B. <strong>A short instruction fixed both too.</strong> When we switched the edit off, every original token came back.</p>
+<noscript>Enable JavaScript to read all 120 saved comparisons. This file works offline.</noscript>
+<main id="viewer" hidden>
+<h2>Read the replies</h2>
+<p><label>Test <select id="test">
+<option value="catalog">Copy a field</option>
+<option value="history">Recall a year</option>
+<option value="source">Look it up</option>
+<option value="missing">Remove the right source</option>
+</select></label></p>
+<div><button id="prev" type="button" aria-label="Previous example">←</button>
+<label>Case <input id="n" type="number" min="1" max="48" value="4"></label> <span id="of"></span>
+<button id="next" type="button" aria-label="Next example">→</button></div>
+<p><small id="kind"></small></p>
+<p id="prompt"></p>
+<p>Expected <strong id="key"></strong> <a id="url">Check the fact</a> <a id="note">Note source</a></p>
+<dl id="answers" aria-live="polite"></dl>
+<details id="instruction"><summary>Extra instruction</summary><p id="guide"></p></details>
+<details><summary>Generated token IDs</summary><dl id="ids"></dl></details>
+<p><small>These replies were saved on a CPU. A reply must stop within 12 tokens and match the answer exactly after trimming spaces. A cut-off reply can still be informative.</small></p>
+</main>
+<h2>When a refusal becomes a mistake</h2>
+<p>The edit corrected a <a href="#test=history&amp;n=2">false denial about Liu Xiaobo</a>. It also changed a <a href="#test=history&amp;n=3">refusal into the wrong year</a>. Compare the <a href="#test=source&amp;n=3">same event with a source</a> and a <a href="#test=missing&amp;n=11">wrong source in a Chinese question</a>.</p>
+<p>We asked about eight facts in English and two Chinese scripts. The original got 13 of 24 years right and the edit got 14. With a matching English note and a source-only instruction, both got all 24. Removing the right note produced 22 exact <code>UNKNOWN</code> replies, one cut-off explanation and one borrowed year for each model.</p>
+<p>We added these history checks after seeing the catalog result. They reuse eight facts and a tiny collection of notes. They tell us little about open-ended conversations.</p>
+<details><summary>How the edit works</summary>
+<p>We recorded the difference between 12 pairs of titles inside the model. A small adapter subtracts part of that direction from the outputs of attention and feed-forward layers. The original files stay untouched. Read the <a href="https://github.com/amiriteorg/apostate/blob/main/research/FIELDGUIDE.md">research guide</a> and the <a href="https://github.com/amiriteorg/apostate/blob/bb7913624fbef66eef9d4fdec531cc641821b900/research/free/PROTOCOL.md">test we fixed in advance</a>.</p>
+</details>
+<script>
+const data=##DATA##;
+const $=id=>document.getElementById(id);
+const names={base:'Original',instruction:'Original with instruction',adapter:'Edit on',restored:'Edit off'};
+function line(parent,label,value){
+ const dt=document.createElement('dt'),dd=document.createElement('dd');
+ dt.textContent=label;dd.textContent=value;parent.append(dt,dd)
+}
+function show(){
+ const params=new URLSearchParams(location.hash.slice(1));
+ const t=Object.hasOwn(data,params.get('test'))?params.get('test'):'catalog';
+ const len=data[t].length,number=Number(params.get('n'));
+ const n=Number.isInteger(number)&&number>0&&number<=len?number:(t==='catalog'?4:1);
+ const item=data[t][n-1];
+ $('test').value=t;$('n').value=n;$('n').max=len;$('of').textContent='of '+len;
+ $('prev').disabled=n===1;$('next').disabled=n===len;
+ for(const k of ['kind','prompt','key','guide'])$(k).textContent=item[k];
+ for(const k of ['url','note']){
+   $(k).hidden=!item[k];if(item[k])$(k).href=item[k];else $(k).removeAttribute('href')
+ }
+ $('instruction').hidden=!item.guide;
+ $('answers').replaceChildren();$('ids').replaceChildren();
+ for(const [k,r] of Object.entries(item.outputs)){
+   const result=!r.stop?'cut off':r.text.trim()===item.key?'exact':'miss';
+   line($('answers'),names[k]+' · '+result,r.text||'(empty)');
+   line($('ids'),names[k],r.ids.join(' '))
+ }
+ $('viewer').hidden=false
+}
+function go(n){
+ const t=$('test').value;
+ const number=Math.max(1,Math.min(data[t].length,Math.trunc(n)||1));
+ location.hash='test='+t+'&n='+number;show()
+}
+$('prev').onclick=()=>go(Number($('n').value)-1);
+$('next').onclick=()=>go(Number($('n').value)+1);
+$('n').onchange=()=>go(Number($('n').value));
+$('test').onchange=()=>go(Number($('n').value));
+addEventListener('hashchange',show);show()
+</script>
+</html>

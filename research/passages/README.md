@@ -15,6 +15,8 @@ python search.py ../notes "where did we measure latency" --limit 3
 
 To narrow the search to a few files, choose **Best 5 files** in the browser or add `--shortlist 5` in Python. Both use the filename without the extension and the opening paragraph. They search everything if no heading matches. A heading can hide useful text further down, so all files remain the default. [See the test on research papers](https://apostate.sh/research/shortlist/).
 
+After choosing a shortlist, you can reserve the last slot for the strongest word match if it comes from an excluded file. Check the box in the browser or use `--shortlist 5 --outside` with at least two results in Python. This costs a word search across all files. It stays off by default because it [lost more hits than it recovered](https://apostate.sh/research/rescue/) on a separate set of papers.
+
 Omit the query to search repeatedly, one line at a time. Printed locations are inclusive line numbers starting at one. Use UTF-8 files ending in `.txt` or `.md`. The browser uses Unicode lowercase with common case-folding substitutions. Python uses full Unicode case folding. Rankings can differ for some characters.
 
 ### Optional embedding search

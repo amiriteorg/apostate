@@ -27,7 +27,8 @@ small,footer{color:#50565b}article{border-top:1px solid #ccc;padding-bottom:.9em
 <button id="go">Search</button>
 <button id="example">Try an example</button>
 <button id="clear">Clear all</button>
-<p id="hint" hidden><small>File selection uses names and opening paragraphs. It can miss relevant text further down. <a href="https://apostate.sh/research/shortlist/">See the test on papers.</a></small></p>
+<p id="hint" hidden><label><input id="outside" type="checkbox"> If the best word match is outside these files, show it last.</label><br>
+<small>This can replace the fifth result. <a href="https://apostate.sh/research/rescue/">See what changes.</a> File selection uses names and opening paragraphs. It can miss relevant text further down. <a href="https://apostate.sh/research/shortlist/">See the test on papers.</a></small></p>
 <p id="status" role="status">Results show the file and line numbers.</p>
 <div id="hits"></div>
 <footer>BM25 ranks paragraphs by the words they share with your search. Word order can differ. The <a href="https://github.com/amiriteorg/apostate/tree/main/research/passages#search-on-your-machine">Python tool</a> can also search by meaning.</footer>
@@ -67,9 +68,9 @@ function best(rows,terms,files=null){
  score(rows,terms);
  return rows.filter(r=>r.score>0&&(!files||files.has(r.file))).sort((a,b)=>b.score-a.score).slice(0,5);
 }
-function display(row,terms){
+function display(row,terms,outside=false){
  const a=document.createElement('article'),h=document.createElement('h2');
- h.textContent=row.label;a.append(h);
+ h.textContent=(outside?'Outside shortlist · ':'')+row.label;a.append(h);
  let pos=0;
  for(const m of row.text.matchAll(word)){
    if(!terms.has(fold(m[0])))continue;
@@ -115,15 +116,26 @@ async function search(){
    }else info=' No file heading matched. Searched all files.';
  }
  const found=best(rows,terms,selected);
+ let extra=null;
+ if(selected&&$('outside').checked){
+   const winner=rows.reduce((a,b)=>a.score>=b.score?a:b);
+   if(winner.score>0&&!selected.has(winner.file)){
+     extra=winner;
+     if(found.length===5)found.pop();
+     found.push(extra);
+   }
+ }
  const count=selected?rows.filter(r=>selected.has(r.file)).length:rows.length;
  $('status').textContent=(found.length?'Showing '+found.length+' of '+count+' paragraphs.':'No matching words.')+info;
- for(const r of found)display(r,terms);
+ if(extra)$('status').textContent='Showing '+found.length+' results including the best word match outside the shortlist.';
+ for(const r of found)display(r,terms,r===extra);
 }
+$('outside').onchange=reset;
 $('scope').onchange=()=>{reset();$('hint').hidden=$('scope').value==='0'};
 $('go').onclick=search;
 $('query').onkeydown=e=>{if(e.key==='Enter')search()};
 for(const k of ['notes','files','query'])$(k).oninput=reset;
-$('clear').onclick=()=>{reset();$('scope').value='0';$('hint').hidden=true;for(const k of ['notes','files','query'])$(k).value='';$('status').textContent='Cleared.';$('notes').focus()};
+$('clear').onclick=()=>{reset();$('outside').checked=false;$('scope').value='0';$('hint').hidden=true;for(const k of ['notes','files','query'])$(k).value='';$('status').textContent='Cleared.';$('notes').focus()};
 $('example').onclick=()=>{
  if($('files').files.length||$('notes').value.trim()||$('query').value.trim()){
   $('status').textContent='Clear your inputs before loading an example.';return;

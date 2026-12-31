@@ -491,6 +491,7 @@ def pages(publish):
     import directions
     import either_report
     import everyday
+    import free_reader
     import labels
     import layout_reader
     import letter_reader
@@ -515,6 +516,7 @@ def pages(publish):
     import preserve_report
     import repair_reader
     import rerank
+    import rescue_reader
     import resolve_reader
     import reversal_reader
     import review_edit
@@ -547,6 +549,8 @@ def pages(publish):
     publish(ROOT / "research/pairs/index.html", pairs_reader.published())
     publish(ROOT / "research/cross/index.html", cross_reader.published())
     publish(ROOT / "research/layout/index.html", layout_reader.published())
+    publish(ROOT / "research/free/index.html", free_reader.published())
+    publish(ROOT / "research/rescue/index.html", rescue_reader.published())
     publish(ROOT / "research/shortlist/index.html", shortlist_reader.published())
     publish(ROOT / "research/passages/index.html", passages_reader.published())
     publish(ROOT / "research/paper256/index.html", paper256_reader.published())

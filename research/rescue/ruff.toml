@@ -1,0 +1,5 @@
+# Imports resolve from this folder in the standalone download.
+src = ["."]
+
+[lint.isort]
+known-first-party = ["prepare", "verify", "corpus", "features", "search", "benchmark", "inputs"]

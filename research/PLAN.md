@@ -96,7 +96,11 @@ In the [partial-list study](roster/README.md), 189 of 192 combined answers from 
 
 [Finding the evidence](passages/README.md) tested 1,451 QASPER questions. Adding the abstract to Paper-256 gained 111 first-place hits and lost 44. BM25 on titles and abstracts led source search. Combining BM25 and Granite found evidence in the top five for 310 of 1,309 questions. Given the right paper, that reached 923.
 
-[Which papers should you search?](shortlist/README.md) tested the next step on 782 fresh questions. Choosing five papers first raised top-five evidence hits from 198 to 235. The shortlist dropped the right source in 27 of the 29 losses. Next, test whether keeping one result from an unrestricted word search can recover lost sources on a separate set of papers. Freeze the rule before measuring it.
+[Which papers should you search?](shortlist/README.md) tested the next step on 782 fresh questions. Choosing five papers first raised top-five evidence hits from 198 to 235. The shortlist dropped the right source in 27 of the 29 losses.
+
+[The outside match](rescue/README.md) recovered three of those 27 and displaced four hits. On 1,886 questions from separate papers it gained nine and lost 21. Keep the original ranking.
+
+[Apostate Free 4B](free/README.md) is a reversible Qwen3 edit. It tied a plain instruction on the 48 catalog and control prompts. In the follow-up, supplying a relevant note and an instruction helped both models. Supplying the wrong note caused both to copy an unrelated year. The [research guide](FIELDGUIDE.md) proposes a 30-fact pilot with paired source removal, independent review and a fixed generator for comparing embeddings. Keep that pilot separate from the 30-problem corrections study.
 
 The [writer and blind review tools](corrections/README.md#independent-review) are ready. The separate 30-problem human test remains open. Keep it out of tuning and publish the pack digest and decision rule before inference.
 

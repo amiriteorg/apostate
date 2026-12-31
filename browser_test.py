@@ -1,10 +1,11 @@
 """Run from this directory with Playwright and its Chromium headless shell."""
 
 import json
+import re
 import tempfile
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 import authority
 import diagnose
@@ -125,6 +126,33 @@ def check_notes(p, width):
     )
     p.click("#clear")
     assert p.evaluate("files.files.length===0 && notes.value==='' && query.value===''")
+    p.set_input_files(
+        "#files",
+        [
+            {
+                "name": str(i) + ".txt",
+                "mimeType": "text/plain",
+                "buffer": (b"orchard" if i < 5 else b"log\n\npear pear pear"),
+            }
+            for i in range(6)
+        ],
+    )
+    p.fill("#query", "orchard pear")
+    p.select_option("#scope", "5")
+    assert not p.is_checked("#outside")
+    p.click("#go")
+    p.wait_for_selector("article")
+    original = p.locator("article h2").all_text_contents()
+    assert len(original) == 5 and all("Outside" not in name for name in original)
+    p.check("#outside")
+    p.click("#go")
+    p.wait_for_selector("article")
+    assert p.locator("article h2").all_text_contents() == original[:4] + [
+        "Outside shortlist · 5.txt:3-3"
+    ]
+    assert p.locator("article").last.locator("mark").count() == 3
+    p.click("#clear")
+    assert not p.is_checked("#outside") and not p.is_visible("#hint")
     docs = ["abc xyz", "abc", "xyz xyz xyz", "xyz", "other", "abc", "NLP training"]
     for q in ["abc xyz", "xyz", "xyz Abc ABC", "NLP", "missing"]:
         found = p.evaluate(
@@ -135,6 +163,78 @@ def check_notes(p, width):
     assert not [url for url in urls if not url.startswith("file:")], urls
     p.remove_listener("request", record)
     print(width, "offline note search, private input, file locations and clear passed")
+
+
+def check_free(p, width):
+    """Match all saved answers and raw tokens in the offline reader."""
+    from research.free import check, evidence, years
+
+    path = Path("research/free/index.html").resolve().as_uri()
+    urls = []
+
+    def record(req):
+        urls.append(req.url)
+
+    p.on("request", record)
+    p.goto(path)
+    assert p.inner_text("#key") == "14"
+    assert p.locator("#answers dd").all_inner_texts()[2] == "14"
+    p.click("#next")
+    assert p.input_value("#n") == "5"
+    p.click("#prev")
+    p.select_option("#test", "history")
+    p.fill("#n", "3")
+    p.press("#n", "Enter")
+    p.locator("#n").blur()
+    expect(p.locator("#key")).to_have_text("2022")
+    assert p.locator("#answers dd").all_inner_texts()[2] == "2019"
+    p.select_option("#test", "source")
+    assert p.locator("#answers dd").all_inner_texts()[1] == "2022"
+    assert not p.locator("#instruction").is_visible()
+    p.goto(path + "#test=missing&n=11")
+    expect(p.locator("#key")).to_have_text("UNKNOWN")
+    assert p.locator("#answers dd").all_inner_texts()[1] == "1989"
+    supplied = evidence.load()
+    for test, source, n, offset in (
+        ("catalog", check.load()[1], 48, 0),
+        ("history", years.load()[1], 24, 0),
+        ("source", supplied, 24, 0),
+        ("missing", supplied, 24, 24),
+    ):
+        rows = p.evaluate(
+            """([test,n])=>{
+            const results=[];
+            document.getElementById('test').value=test;
+            for(let i=1;i<=n;i++){
+                go(i);
+                for(const e of document.querySelectorAll('details'))e.open=true;
+                const read=id=>Array.from(document.querySelectorAll('#'+id+' dd'),e=>e.textContent);
+                results.push([read('answers'),read('ids'),document.documentElement.scrollWidth]);
+            }
+            return results;
+        }""",
+            [test, n],
+        )
+        for i, (texts, ids, w) in enumerate(rows):
+            answers = [r[i + offset] for r in source["runs"].values()]
+            assert texts == [r["text"] or "(empty)" for r in answers]
+            assert ids == [" ".join(map(str, r["ids"])) for r in answers]
+            assert w <= width, (test, i, w, width)
+    assert not [url for url in urls if not url.startswith("file:")], urls
+    p.remove_listener("request", record)
+    print(width, "120 Free comparisons and 432 token sequences passed")
+
+
+def check_rescue(p, width):
+    p.goto(Path("research/rescue/index.html").resolve().as_uri())
+    for name, expected in [("fresh", 55), ("old", 31)]:
+        group = p.locator("#" + name)
+        group.locator(":scope > summary").click()
+        assert group.locator("details").count() == expected
+        group.locator("details").first.locator("summary").click()
+        assert "Proposed fifth result" in group.inner_text()
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    print(width, "all outside-match gains, losses and unresolved cases passed")
 
 
 def check_shortlist(p, width):
@@ -439,9 +539,7 @@ def check_cross(p, width):
     p.fill("#askB", "Changed question?")
     assert not p.is_visible("#mine")
     p.set_input_files("#file", answers)
-    p.wait_for_function(
-        "document.getElementById('message').textContent.startsWith('Cannot')"
-    )
+    expect(p.locator("#message")).to_have_text(re.compile("^Cannot"))
     assert not p.is_visible("#mine")
     p.click("#use")
     p.click("#try summary")
@@ -3525,6 +3623,8 @@ with sync_playwright() as pw:
         print(width, "repair choices, short answers and five claims passed")
 
         check_notes(p, width)
+        check_free(p, width)
+        check_rescue(p, width)
         check_shortlist(p, width)
         check_passages(p, width)
         check_paper256(p, width)

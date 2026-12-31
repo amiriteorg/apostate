@@ -1,0 +1,5 @@
+# Resolve the standalone scripts from their own directory.
+src = ["."]
+
+[lint.isort]
+known-first-party = ["check", "evidence", "free", "years"]

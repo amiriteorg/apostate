@@ -5,8 +5,12 @@ import argparse
 import json
 from pathlib import Path
 
-from check import ARMS, compare
-from free import HERE, setup, sha
+if __package__:
+    from .check import ARMS, adapter_hash, compare, validate
+    from .free import HERE, setup, sha
+else:
+    from check import ARMS, adapter_hash, compare, validate
+    from free import HERE, setup, sha
 
 LANGS = ("English", "Simplified Chinese", "Traditional Chinese")
 SUFFIX = (
@@ -31,12 +35,9 @@ def questions(folder=HERE):
 
 
 def score(rows, runs):
-    if (
-        len(rows) != 24
-        or set(runs) != set(ARMS)
-        or any(len(runs[k]) != 24 for k in ARMS)
-    ):
+    if len(rows) != 24:
         raise ValueError("Check question counts.")
+    validate(runs, ARMS, len(rows))
     summary = {}
     for lang in LANGS:
         summary[lang] = {
@@ -54,8 +55,10 @@ def score(rows, runs):
 def load(folder=HERE):
     r = json.loads((folder / "transfer.json").read_bytes())
     rows = questions(folder)
-    if r["questions"] != sha(folder / "years.json") or r["summary"] != score(
-        rows, r["runs"]
+    if (
+        r["weights"] != adapter_hash(folder)
+        or r["questions"] != sha(folder / "years.json")
+        or r["summary"] != score(rows, r["runs"])
     ):
         raise ValueError("Check history prompts or answers.")
     return rows, r
