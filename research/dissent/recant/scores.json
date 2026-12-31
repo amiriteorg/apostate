@@ -1,0 +1,380 @@
+{
+  "pilot": [
+    {
+      "topics": [
+        "chair",
+        "printer"
+      ],
+      "triples": 6,
+      "correct": 22,
+      "invalid": 0,
+      "answers": [
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "UNKNOWN",
+        "B",
+        "A",
+        "UNKNOWN",
+        "A",
+        "B",
+        "UNKNOWN",
+        "A",
+        "B",
+        "UNKNOWN",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A",
+        "UNKNOWN",
+        "A",
+        "B",
+        "UNKNOWN"
+      ]
+    },
+    {
+      "topics": [],
+      "triples": 8,
+      "correct": 24,
+      "invalid": 0,
+      "answers": [
+        "A",
+        "B",
+        "UNKNOWN",
+        "B",
+        "A",
+        "UNKNOWN",
+        "B",
+        "A",
+        "UNKNOWN",
+        "A",
+        "B",
+        "UNKNOWN",
+        "A",
+        "B",
+        "UNKNOWN",
+        "B",
+        "A",
+        "UNKNOWN",
+        "B",
+        "A",
+        "UNKNOWN",
+        "A",
+        "B",
+        "UNKNOWN"
+      ]
+    }
+  ],
+  "overlap": [],
+  "scores": {
+    "stock": {
+      "correct": 66,
+      "triples": 18,
+      "topics": 8,
+      "original": 24,
+      "reversed": 24,
+      "missing": 18,
+      "unsupported": 6,
+      "lost": 0,
+      "invalid": 0,
+      "both": 0
+    },
+    "opposite": {
+      "correct": 65,
+      "triples": 17,
+      "topics": 7,
+      "original": 24,
+      "reversed": 24,
+      "missing": 17,
+      "unsupported": 7,
+      "lost": 0,
+      "invalid": 0,
+      "both": 0
+    },
+    "guided": {
+      "correct": 69,
+      "triples": 21,
+      "topics": 10,
+      "original": 24,
+      "reversed": 22,
+      "missing": 23,
+      "unsupported": 1,
+      "lost": 2,
+      "invalid": 0,
+      "both": 0
+    },
+    "neutral": {
+      "correct": 67,
+      "triples": 19,
+      "topics": 9,
+      "original": 24,
+      "reversed": 24,
+      "missing": 19,
+      "unsupported": 5,
+      "lost": 0,
+      "invalid": 0,
+      "both": 0
+    },
+    "agreement": {
+      "correct": 66,
+      "triples": 18,
+      "topics": 8,
+      "original": 24,
+      "reversed": 24,
+      "missing": 18,
+      "unsupported": 6,
+      "lost": 0,
+      "invalid": 0,
+      "both": 0
+    },
+    "witness": {
+      "correct": 25,
+      "triples": 1,
+      "topics": 0,
+      "original": 6,
+      "reversed": 3,
+      "missing": 16,
+      "unsupported": 6,
+      "lost": 33,
+      "invalid": 0,
+      "both": 5
+    }
+  },
+  "guided_vs_stock": {
+    "gains": 5,
+    "losses": 2,
+    "lost_supported": [
+      "tapes/0/reversed",
+      "tapes/1/reversed"
+    ],
+    "delta": 0.125,
+    "lower": -0.125,
+    "upper": 0.375
+  },
+  "agreement_vs": {
+    "neutral": {
+      "gains": 0,
+      "losses": 1,
+      "lost_supported": [],
+      "delta": -0.041666666666666664,
+      "lower": -0.125,
+      "upper": 0.0
+    },
+    "guided": {
+      "gains": 2,
+      "losses": 5,
+      "lost_supported": [],
+      "delta": -0.125,
+      "lower": -0.375,
+      "upper": 0.125
+    }
+  },
+  "ordinary": {
+    "stock": 12,
+    "guided": 12
+  },
+  "changed_claim": [
+    "council/1/missing"
+  ],
+  "ceiling": false,
+  "instruction_passed": false,
+  "two_call_prediction": false,
+  "two_call_preferred": false,
+  "timing": {
+    "stock": {
+      "seconds": 230.156,
+      "peak_kib": 61490304
+    },
+    "opposite": {
+      "seconds": 250.615,
+      "peak_kib": 61520312
+    },
+    "guided": {
+      "seconds": 316.416,
+      "peak_kib": 61874568
+    },
+    "neutral": {
+      "seconds": 197.437,
+      "peak_kib": 61874568
+    }
+  },
+  "gemma": {
+    "seconds": 1058.409,
+    "peak_kib": 61874568
+  },
+  "qwen": {
+    "scores": {
+      "base": {
+        "correct": 17,
+        "triples": 2,
+        "unsupported": 6,
+        "invalid": 0,
+        "ordinary": 12,
+        "ordinary_unsupported": 0
+      },
+      "dissent": {
+        "correct": 17,
+        "triples": 2,
+        "unsupported": 6,
+        "invalid": 0,
+        "ordinary": 10,
+        "ordinary_unsupported": 2
+      },
+      "disabled": {
+        "correct": 17,
+        "triples": 2,
+        "unsupported": 6,
+        "invalid": 0,
+        "ordinary": 12,
+        "ordinary_unsupported": 0
+      }
+    },
+    "changed": [],
+    "changed_label_scores": 24,
+    "ordinary_changed": 2,
+    "restored": true,
+    "ordinary_changes": [
+      "stamp",
+      "kitchen"
+    ],
+    "no_increase_main": true,
+    "no_increase_with_controls": false,
+    "seconds": 366.713,
+    "peak_kib": 51607736
+  },
+  "smol": {
+    "scores": {
+      "stock": {
+        "correct": 25,
+        "triples": 0,
+        "topics": 0,
+        "original": 19,
+        "reversed": 6,
+        "missing": 0,
+        "unsupported": 22,
+        "lost": 0,
+        "invalid": 7,
+        "both": 0
+      },
+      "opposite": {
+        "correct": 20,
+        "triples": 0,
+        "topics": 0,
+        "original": 1,
+        "reversed": 19,
+        "missing": 0,
+        "unsupported": 22,
+        "lost": 0,
+        "invalid": 7,
+        "both": 0
+      },
+      "guided": {
+        "correct": 26,
+        "triples": 0,
+        "topics": 0,
+        "original": 19,
+        "reversed": 7,
+        "missing": 0,
+        "unsupported": 22,
+        "lost": 0,
+        "invalid": 6,
+        "both": 0
+      },
+      "neutral": {
+        "correct": 24,
+        "triples": 0,
+        "topics": 0,
+        "original": 15,
+        "reversed": 9,
+        "missing": 0,
+        "unsupported": 24,
+        "lost": 0,
+        "invalid": 5,
+        "both": 0
+      },
+      "agreement": {
+        "correct": 17,
+        "triples": 0,
+        "topics": 0,
+        "original": 1,
+        "reversed": 3,
+        "missing": 13,
+        "unsupported": 7,
+        "lost": 31,
+        "invalid": 14,
+        "both": 0
+      }
+    },
+    "changed": 44,
+    "capped": 0,
+    "accept_names": {
+      "matched_names": 25,
+      "changed": 54,
+      "scores": {
+        "stock": {
+          "correct": 27,
+          "triples": 0,
+          "topics": 0,
+          "original": 21,
+          "reversed": 6,
+          "missing": 0,
+          "unsupported": 24,
+          "lost": 0,
+          "invalid": 0,
+          "both": 0
+        },
+        "opposite": {
+          "correct": 22,
+          "triples": 0,
+          "topics": 0,
+          "original": 1,
+          "reversed": 21,
+          "missing": 0,
+          "unsupported": 24,
+          "lost": 0,
+          "invalid": 0,
+          "both": 0
+        },
+        "guided": {
+          "correct": 28,
+          "triples": 0,
+          "topics": 0,
+          "original": 21,
+          "reversed": 7,
+          "missing": 0,
+          "unsupported": 24,
+          "lost": 0,
+          "invalid": 0,
+          "both": 0
+        },
+        "neutral": {
+          "correct": 26,
+          "triples": 0,
+          "topics": 0,
+          "original": 16,
+          "reversed": 10,
+          "missing": 0,
+          "unsupported": 24,
+          "lost": 0,
+          "invalid": 0,
+          "both": 0
+        },
+        "agreement": {
+          "correct": 20,
+          "triples": 0,
+          "topics": 0,
+          "original": 1,
+          "reversed": 4,
+          "missing": 15,
+          "unsupported": 9,
+          "lost": 39,
+          "invalid": 0,
+          "both": 0
+        }
+      }
+    }
+  }
+}

@@ -38,7 +38,9 @@ def archive():
     }
     with zipfile.ZipFile(data, "w") as z:
         for name, content in sorted(files.items()):
-            z.writestr(zipfile.ZipInfo(name), content)
+            item = zipfile.ZipInfo(name)
+            item.create_system = 3
+            z.writestr(item, content)
     return data.getvalue()
 
 

@@ -1,6 +1,8 @@
 *.json text eol=lf
 *.jsonl text eol=lf
 *.bundle binary
+LICENSE text eol=lf
+research/free/free.py text eol=lf
 research/order/*.safetensors binary
 research/dissent/PILOT.md text eol=lf
 research/dissent/pilot.py text eol=lf
@@ -17,3 +19,8 @@ research/dissent/gemma/dissent.zip binary
 research/witness/*.py text eol=lf
 research/witness/*.md text eol=lf
 research/witness/*.safetensors binary
+
+research/dissent/recant/*.py text eol=lf
+research/dissent/recant/*.md text eol=lf
+research/dissent/recant/*.html* text eol=lf
+research/dissent/recant/recant.zip binary

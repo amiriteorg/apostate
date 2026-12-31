@@ -74,6 +74,8 @@ def main():
         ("Witness tests", "research/witness/test_witness.py"),
         ("Witness release", "research/witness/build.py"),
         ("Witness portability", "research/witness/machines.py"),
+        ("Recant tests", "research/dissent/recant/test_recant.py"),
+        ("Recant release", "research/dissent/recant/build.py"),
         ("Schism layouts", "research/forge/test_forge.py"),
         ("Dissent weights", "research/forge/test_dissent.py"),
         ("Dissent 27B", "research/forge/study.py"),
