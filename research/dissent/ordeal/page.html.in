@@ -94,6 +94,8 @@ if(published){
  $("label").textContent="Muse Glimmer 1.5 30B";
  const link=add($("sibling"),"a",hard?"See the original 24 questions":"See the harder 12 questions");
  link.href=hard?"index.html":"challenge.html";
+ $("sibling").append(" · ");
+ add($("sibling"),"a","Replay both errors on 12 fresh pairs").href="replay.html";
  if(usage)$("legend").textContent+=" Token counts include reasoning.";
 }else $("sibling").remove();
 if(hard){

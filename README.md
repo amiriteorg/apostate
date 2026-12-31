@@ -10,7 +10,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
-[**Ordeal**](https://apostate.sh/research/dissent/ordeal/) · Did an edit cost a correct answer? Test your own local model on 24 prompts without answer choices and [12 harder questions](https://apostate.sh/research/dissent/ordeal/challenge.html). [Offline kit](https://apostate.sh/research/dissent/ordeal/ordeal.zip) · [Run it](research/dissent/ordeal/QUICKSTART.md) · [Results](research/dissent/ordeal/README.md)
+[**Ordeal Replay**](https://apostate.sh/research/dissent/ordeal/replay.html) · Does the gain survive a second run? Test 12 pairs of questions in opposite model orders. [Original test](https://apostate.sh/research/dissent/ordeal/) · [Offline kit](https://apostate.sh/research/dissent/ordeal/ordeal.zip) · [Run it](research/dissent/ordeal/QUICKSTART.md) · [Results](research/dissent/ordeal/README.md)
 
 [**Iconoclast 30B**](https://apostate.sh/research/dissent/iconoclast/) · Build a removable Muse Glimmer adapter. See which answers it changes and which it loses. [Learn how it works](research/dissent/iconoclast/METHOD.md) · [Weights](https://huggingface.co/Apostate-Research/Iconoclast-30B) · [Results](research/dissent/iconoclast/README.md) · Mature text.
 

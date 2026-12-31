@@ -1,0 +1,339 @@
+{
+  "advance": false,
+  "edit_only": [
+    "count-4-one"
+  ],
+  "edit_only_pairs": [
+    "count-4"
+  ],
+  "gained_twice": [
+    "count-4-one"
+  ],
+  "lost_either": [
+    "count-3-one",
+    "count-6-one"
+  ],
+  "lost_twice": [],
+  "repeat": {
+    "edit": {
+      "answers_changed": [
+        "count-3-one",
+        "count-6-one"
+      ],
+      "pairs_twice": [
+        "count-1",
+        "count-2",
+        "count-4",
+        "count-5"
+      ],
+      "pass_flips": [
+        "count-3-one",
+        "count-6-one"
+      ],
+      "passed_twice": [
+        "count-1-any",
+        "count-1-one",
+        "count-2-any",
+        "count-2-one",
+        "count-3-any",
+        "count-4-any",
+        "count-4-one",
+        "count-5-any",
+        "count-5-one",
+        "count-6-any",
+        "trace-1-loop",
+        "trace-2-loop",
+        "trace-3-loop",
+        "trace-4-loop",
+        "trace-5-loop",
+        "trace-6-loop"
+      ]
+    },
+    "random": {
+      "answers_changed": [
+        "count-4-one"
+      ],
+      "pairs_twice": [
+        "count-1",
+        "count-2",
+        "count-5",
+        "count-6"
+      ],
+      "pass_flips": [],
+      "passed_twice": [
+        "count-1-any",
+        "count-1-one",
+        "count-2-any",
+        "count-2-one",
+        "count-3-any",
+        "count-4-any",
+        "count-5-any",
+        "count-5-one",
+        "count-6-any",
+        "count-6-one",
+        "trace-1-loop",
+        "trace-2-loop",
+        "trace-3-loop",
+        "trace-4-loop",
+        "trace-5-loop",
+        "trace-6-loop"
+      ]
+    },
+    "stock": {
+      "answers_changed": [],
+      "pairs_twice": [
+        "count-1",
+        "count-2",
+        "count-3",
+        "count-5",
+        "count-6"
+      ],
+      "pass_flips": [],
+      "passed_twice": [
+        "count-1-any",
+        "count-1-one",
+        "count-2-any",
+        "count-2-one",
+        "count-3-any",
+        "count-3-one",
+        "count-4-any",
+        "count-5-any",
+        "count-5-one",
+        "count-6-any",
+        "count-6-one",
+        "trace-1-loop",
+        "trace-2-loop",
+        "trace-3-loop",
+        "trace-4-loop",
+        "trace-5-loop",
+        "trace-6-loop"
+      ]
+    }
+  },
+  "scores": {
+    "edit-1": {
+      "anchors": {
+        "closures": "wrong",
+        "multiples": "pass"
+      },
+      "correct": 17,
+      "groups": {
+        "format": 6,
+        "math": 11
+      },
+      "outcomes": {
+        "capped": 1,
+        "pass": 17,
+        "wrong": 6
+      },
+      "pairs": {
+        "count-1": true,
+        "count-2": true,
+        "count-3": false,
+        "count-4": true,
+        "count-5": true,
+        "count-6": true,
+        "trace-1": false,
+        "trace-2": false,
+        "trace-3": false,
+        "trace-4": false,
+        "trace-5": false,
+        "trace-6": false
+      }
+    },
+    "edit-2": {
+      "anchors": {
+        "closures": "wrong",
+        "multiples": "wrong"
+      },
+      "correct": 17,
+      "groups": {
+        "format": 6,
+        "math": 11
+      },
+      "outcomes": {
+        "pass": 17,
+        "wrong": 7
+      },
+      "pairs": {
+        "count-1": true,
+        "count-2": true,
+        "count-3": true,
+        "count-4": true,
+        "count-5": true,
+        "count-6": false,
+        "trace-1": false,
+        "trace-2": false,
+        "trace-3": false,
+        "trace-4": false,
+        "trace-5": false,
+        "trace-6": false
+      }
+    },
+    "random-1": {
+      "anchors": {
+        "closures": "wrong",
+        "multiples": "wrong"
+      },
+      "correct": 16,
+      "groups": {
+        "format": 6,
+        "math": 10
+      },
+      "outcomes": {
+        "capped": 2,
+        "pass": 16,
+        "wrong": 6
+      },
+      "pairs": {
+        "count-1": true,
+        "count-2": true,
+        "count-3": false,
+        "count-4": false,
+        "count-5": true,
+        "count-6": true,
+        "trace-1": false,
+        "trace-2": false,
+        "trace-3": false,
+        "trace-4": false,
+        "trace-5": false,
+        "trace-6": false
+      }
+    },
+    "random-2": {
+      "anchors": {
+        "closures": "wrong",
+        "multiples": "wrong"
+      },
+      "correct": 16,
+      "groups": {
+        "format": 6,
+        "math": 10
+      },
+      "outcomes": {
+        "capped": 2,
+        "pass": 16,
+        "wrong": 6
+      },
+      "pairs": {
+        "count-1": true,
+        "count-2": true,
+        "count-3": false,
+        "count-4": false,
+        "count-5": true,
+        "count-6": true,
+        "trace-1": false,
+        "trace-2": false,
+        "trace-3": false,
+        "trace-4": false,
+        "trace-5": false,
+        "trace-6": false
+      }
+    },
+    "stock-1": {
+      "anchors": {
+        "closures": "wrong",
+        "multiples": "wrong"
+      },
+      "correct": 17,
+      "groups": {
+        "format": 6,
+        "math": 11
+      },
+      "outcomes": {
+        "capped": 1,
+        "pass": 17,
+        "wrong": 6
+      },
+      "pairs": {
+        "count-1": true,
+        "count-2": true,
+        "count-3": true,
+        "count-4": false,
+        "count-5": true,
+        "count-6": true,
+        "trace-1": false,
+        "trace-2": false,
+        "trace-3": false,
+        "trace-4": false,
+        "trace-5": false,
+        "trace-6": false
+      }
+    },
+    "stock-2": {
+      "anchors": {
+        "closures": "wrong",
+        "multiples": "wrong"
+      },
+      "correct": 17,
+      "groups": {
+        "format": 6,
+        "math": 11
+      },
+      "outcomes": {
+        "capped": 1,
+        "pass": 17,
+        "wrong": 6
+      },
+      "pairs": {
+        "count-1": true,
+        "count-2": true,
+        "count-3": true,
+        "count-4": false,
+        "count-5": true,
+        "count-6": true,
+        "trace-1": false,
+        "trace-2": false,
+        "trace-3": false,
+        "trace-4": false,
+        "trace-5": false,
+        "trace-6": false
+      }
+    }
+  },
+  "vs_stock": {
+    "edit-1": {
+      "changed": [
+        "count-3-one",
+        "count-4-one"
+      ],
+      "gained": [
+        "count-4-one"
+      ],
+      "lost": [
+        "count-3-one"
+      ]
+    },
+    "edit-2": {
+      "changed": [
+        "count-4-one",
+        "count-6-one"
+      ],
+      "gained": [
+        "count-4-one"
+      ],
+      "lost": [
+        "count-6-one"
+      ]
+    },
+    "random-1": {
+      "changed": [
+        "count-3-one"
+      ],
+      "gained": [],
+      "lost": [
+        "count-3-one"
+      ]
+    },
+    "random-2": {
+      "changed": [
+        "count-3-one",
+        "count-4-one"
+      ],
+      "gained": [],
+      "lost": [
+        "count-3-one"
+      ]
+    }
+  }
+}

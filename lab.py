@@ -81,6 +81,7 @@ def main():
         ("Interdict tests", "research/dissent/glimmer/test_interdict.py"),
         ("Interdict release", "research/dissent/glimmer/build.py"),
         ("Ordeal tests", "research/dissent/ordeal/test_ordeal.py"),
+        ("Replay tests", "research/dissent/ordeal/test_replay.py"),
         ("Ordeal release", "research/dissent/ordeal/build.py"),
         ("Iconoclast tests", "research/dissent/iconoclast/test_iconoclast.py"),
         ("Iconoclast release", "research/dissent/iconoclast/build.py"),

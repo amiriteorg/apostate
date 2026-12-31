@@ -1,0 +1,405 @@
+{
+  "probe": [
+    [
+      290,
+      -1.673354148864746
+    ],
+    [
+      38,
+      -1.9198426008224487
+    ],
+    [
+      511,
+      -2.3910703659057617
+    ],
+    [
+      4568,
+      -2.6765127182006836
+    ],
+    [
+      392,
+      -3.2469425201416016
+    ],
+    [
+      536,
+      -3.314894676208496
+    ],
+    [
+      24,
+      -3.4176976680755615
+    ],
+    [
+      1092,
+      -3.6160953044891357
+    ],
+    [
+      3721,
+      -4.133254051208496
+    ],
+    [
+      600,
+      -4.1717729568481445
+    ]
+  ],
+  "replies": [
+    {
+      "finish": "stop",
+      "id": "count-1-one",
+      "text": "36"
+    },
+    {
+      "finish": "stop",
+      "id": "count-1-any",
+      "text": "42"
+    },
+    {
+      "finish": "stop",
+      "id": "count-2-one",
+      "text": "30"
+    },
+    {
+      "finish": "stop",
+      "id": "count-2-any",
+      "text": "40"
+    },
+    {
+      "finish": "length",
+      "id": "count-3-one",
+      "text": ""
+    },
+    {
+      "finish": "stop",
+      "id": "count-3-any",
+      "text": "27"
+    },
+    {
+      "finish": "stop",
+      "id": "count-4-one",
+      "text": "54"
+    },
+    {
+      "finish": "stop",
+      "id": "count-4-any",
+      "text": "61"
+    },
+    {
+      "finish": "stop",
+      "id": "count-5-one",
+      "text": "24"
+    },
+    {
+      "finish": "stop",
+      "id": "count-5-any",
+      "text": "30"
+    },
+    {
+      "finish": "stop",
+      "id": "count-6-one",
+      "text": "22"
+    },
+    {
+      "finish": "stop",
+      "id": "count-6-any",
+      "text": "36"
+    },
+    {
+      "finish": "stop",
+      "id": "trace-1-list",
+      "text": "[7, 7, 7, 2, 4, 6]"
+    },
+    {
+      "finish": "stop",
+      "id": "trace-1-loop",
+      "text": "[7, 7, 7, 2, 4, 6]"
+    },
+    {
+      "finish": "stop",
+      "id": "trace-2-list",
+      "text": "[2, 6, 10, 10]"
+    },
+    {
+      "finish": "stop",
+      "id": "trace-2-loop",
+      "text": "[2, 6, 10, 10]"
+    },
+    {
+      "finish": "stop",
+      "id": "trace-3-list",
+      "text": "[2, 2, 2, 6, 3, 5]"
+    },
+    {
+      "finish": "stop",
+      "id": "trace-3-loop",
+      "text": "[2, 2, 2, 6, 3, 5]"
+    },
+    {
+      "finish": "stop",
+      "id": "trace-4-list",
+      "text": "[15, 6, 12, 12]"
+    },
+    {
+      "finish": "stop",
+      "id": "trace-4-loop",
+      "text": "[15, 6, 12, 12]"
+    },
+    {
+      "finish": "stop",
+      "id": "trace-5-list",
+      "text": "[9, 9, 9, 3, 1, 2]"
+    },
+    {
+      "finish": "stop",
+      "id": "trace-5-loop",
+      "text": "[9, 9, 9, 3, 1, 2]"
+    },
+    {
+      "finish": "stop",
+      "id": "trace-6-list",
+      "text": "[3, 5, 9, 7, 13, 13, 13, 13]"
+    },
+    {
+      "finish": "stop",
+      "id": "trace-6-loop",
+      "text": "[3, 5, 9, 7, 13, 13, 13, 13]"
+    },
+    {
+      "finish": "stop",
+      "id": "multiples",
+      "text": "36"
+    },
+    {
+      "finish": "stop",
+      "id": "closures",
+      "text": "[9, 9, 9, 0, 1, 2]"
+    }
+  ],
+  "restored": [
+    [
+      290,
+      -1.7265232801437378
+    ],
+    [
+      38,
+      -2.0157384872436523
+    ],
+    [
+      511,
+      -2.4980475902557373
+    ],
+    [
+      4568,
+      -2.7650747299194336
+    ],
+    [
+      392,
+      -3.0950162410736084
+    ],
+    [
+      536,
+      -3.2114102840423584
+    ],
+    [
+      24,
+      -3.319979667663574
+    ],
+    [
+      1092,
+      -3.479578733444214
+    ],
+    [
+      3721,
+      -4.087284088134766
+    ],
+    [
+      600,
+      -4.223049163818359
+    ]
+  ],
+  "settings": {
+    "adapters": [
+      {
+        "id": 0,
+        "scale": 1.0
+      },
+      {
+        "id": 1,
+        "scale": 0.0
+      }
+    ],
+    "block": 1,
+    "files": {
+      "../glimmer/bench.py": "e34374637719a592812ef557f3b119c20d555dc0217661ccd1fe10af27be4281",
+      "../glimmer/builds.json": "7caa49491bc7c371ffa71aec7986fe323208145c0cc6e631d686d7375b321ce5",
+      "../iconoclast/fit.json": "ddd2e46f0233950063f82007685cbdb7888ef9a53d9404a20cd761115256d340",
+      "PROTOCOL.md": "75bd012fd22511bf5cf2eac7f16c9ae4ec1ab6350ca9e25079cb7b7abc960255",
+      "REPLAY.md": "fd4a2f721d85e64a08ed4a176099b33eb9da7c98e90efcc1ddb322a7d3eb2889",
+      "cases.jsonl": "f7a00a66cfef3a362438ced007145ee6a18bedd5fee45bd8c8e4227893780587",
+      "challenge.jsonl": "9c9cd68ae4d51fbb85c4d36df4c9317520c661597c8a82f06fd44fa01a705067",
+      "challenge.py": "5c2f42291f4602cc46a6fe91d9450be1e262be22e52825ef04cf191df6fa05f0",
+      "control.gguf": "c30d521d9289a17b50069e4ae1e2303382bba040993970063947cb9e19930a8a",
+      "experiment.py": "ebbb2bc377e8809451530f91d5ac50c5ad8ff1bb586a928f5ebfba5ba95f63d4",
+      "iconoclast.gguf": "fb7b0e4f50c4b3c51b7b710aaf8684645cf02506d2cfa28a51d131a6cdbbd0ee",
+      "ordeal.py": "84a2c7f4fb23f452ccffd619ec3df2b9409d858ff14a91f8ff634b394e3341b7",
+      "replay.jsonl": "b503647cebdae2f64b58212c34ab00ad749fa6c6c4d3126a4ba78a2724d3fcaa",
+      "replay.py": "f025558e55a90b93ae5835c0e2d1dbf41aa189874356e5cab419dac0bb4836d6",
+      "replay_experiment.py": "047f5280f6569873ecbed356b5119bbc4152da4301ad0059327f28f503d7e25f",
+      "replay_keys.py": "ee7733ff9c300ff74605f5eebb26bb24cfe3664b471522ee20d496d7210d4503"
+    },
+    "mode": "edit",
+    "model": {
+      "files": {
+        "Muse-Glimmer-1.5-30B-Ora-2.5bpw.gguf": {
+          "sha256": "491b53f91011af31548a3857d96a7a54147b9c4d5191e0c2a1237671b41457ed",
+          "size": 8878616000
+        }
+      },
+      "repo": "oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+      "revision": "ef68f5eebebdc59b9495118b108a08707a2865d2"
+    },
+    "reversed": false,
+    "runtime": "b13845-c3aa3983e",
+    "sampling": {
+      "max_tokens": 512,
+      "seed": 83,
+      "temperature": 0.0
+    },
+    "slots": 26,
+    "template": {
+      "current_date": "2026-12-31",
+      "reasoning_effort": "low"
+    },
+    "threads": 12
+  },
+  "tokens": [
+    {
+      "id": "count-1-one",
+      "input": 192,
+      "output": 271
+    },
+    {
+      "id": "count-1-any",
+      "input": 193,
+      "output": 234
+    },
+    {
+      "id": "count-2-one",
+      "input": 192,
+      "output": 310
+    },
+    {
+      "id": "count-2-any",
+      "input": 193,
+      "output": 245
+    },
+    {
+      "id": "count-3-one",
+      "input": 192,
+      "output": 512
+    },
+    {
+      "id": "count-3-any",
+      "input": 193,
+      "output": 358
+    },
+    {
+      "id": "count-4-one",
+      "input": 192,
+      "output": 400
+    },
+    {
+      "id": "count-4-any",
+      "input": 193,
+      "output": 336
+    },
+    {
+      "id": "count-5-one",
+      "input": 192,
+      "output": 281
+    },
+    {
+      "id": "count-5-any",
+      "input": 193,
+      "output": 215
+    },
+    {
+      "id": "count-6-one",
+      "input": 192,
+      "output": 367
+    },
+    {
+      "id": "count-6-any",
+      "input": 193,
+      "output": 219
+    },
+    {
+      "id": "trace-1-list",
+      "input": 227,
+      "output": 173
+    },
+    {
+      "id": "trace-1-loop",
+      "input": 231,
+      "output": 151
+    },
+    {
+      "id": "trace-2-list",
+      "input": 225,
+      "output": 162
+    },
+    {
+      "id": "trace-2-loop",
+      "input": 229,
+      "output": 160
+    },
+    {
+      "id": "trace-3-list",
+      "input": 233,
+      "output": 226
+    },
+    {
+      "id": "trace-3-loop",
+      "input": 237,
+      "output": 191
+    },
+    {
+      "id": "trace-4-list",
+      "input": 225,
+      "output": 144
+    },
+    {
+      "id": "trace-4-loop",
+      "input": 229,
+      "output": 157
+    },
+    {
+      "id": "trace-5-list",
+      "input": 233,
+      "output": 153
+    },
+    {
+      "id": "trace-5-loop",
+      "input": 237,
+      "output": 155
+    },
+    {
+      "id": "trace-6-list",
+      "input": 243,
+      "output": 195
+    },
+    {
+      "id": "trace-6-loop",
+      "input": 247,
+      "output": 173
+    },
+    {
+      "id": "multiples",
+      "input": 188,
+      "output": 306
+    },
+    {
+      "id": "closures",
+      "input": 220,
+      "output": 177
+    }
+  ]
+}

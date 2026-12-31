@@ -1,0 +1,62 @@
+{
+  "all_six_repeated": true,
+  "matches": {
+    "edit-1": [
+      "trace-1-list",
+      "trace-2-list",
+      "trace-3-list",
+      "trace-4-list",
+      "trace-5-list",
+      "trace-6-list"
+    ],
+    "edit-2": [
+      "trace-1-list",
+      "trace-2-list",
+      "trace-3-list",
+      "trace-4-list",
+      "trace-5-list",
+      "trace-6-list"
+    ],
+    "random-1": [
+      "trace-1-list",
+      "trace-2-list",
+      "trace-3-list",
+      "trace-4-list",
+      "trace-5-list",
+      "trace-6-list"
+    ],
+    "random-2": [
+      "trace-1-list",
+      "trace-2-list",
+      "trace-3-list",
+      "trace-4-list",
+      "trace-5-list",
+      "trace-6-list"
+    ],
+    "stock-1": [
+      "trace-1-list",
+      "trace-2-list",
+      "trace-3-list",
+      "trace-4-list",
+      "trace-5-list",
+      "trace-6-list"
+    ],
+    "stock-2": [
+      "trace-1-list",
+      "trace-2-list",
+      "trace-3-list",
+      "trace-4-list",
+      "trace-5-list",
+      "trace-6-list"
+    ]
+  },
+  "stock_repeat_count": 6,
+  "targets": [
+    "trace-1-list",
+    "trace-2-list",
+    "trace-3-list",
+    "trace-4-list",
+    "trace-5-list",
+    "trace-6-list"
+  ]
+}

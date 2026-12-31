@@ -1,10 +1,46 @@
 # Ordeal · What did the edit cost?
 
-[Read the original answers](https://apostate.sh/research/dissent/ordeal/) · [Inspect the harder questions](https://apostate.sh/research/dissent/ordeal/challenge.html) · [Download the kit](https://apostate.sh/research/dissent/ordeal/ordeal.zip) · [Use your own model](QUICKSTART.md) · [Dataset](https://huggingface.co/datasets/Apostate-Research/Ordeal)
+[Open Replay](https://apostate.sh/research/dissent/ordeal/replay.html) · [Read the original answers](https://apostate.sh/research/dissent/ordeal/) · [Inspect the harder questions](https://apostate.sh/research/dissent/ordeal/challenge.html) · [Download the kit](https://apostate.sh/research/dissent/ordeal/ordeal.zip) · [Use your own model](QUICKSTART.md) · [Dataset](https://huggingface.co/datasets/Apostate-Research/Ordeal)
+
+## Replay · Does the gain survive a second run?
+
+**Keep the original model as the default.** Stock Muse Glimmer and the Iconoclast edit each scored 17/24 twice. Stock got the same 17 questions right each time. Only 16 of Iconoclast’s 17 correct answers repeated. It gained one answer twice and lost a different stock answer in each run.
+
+We [published the questions, answer keys and decision rule](https://github.com/amiriteorg/apostate/commit/e8bc0b464f5c9d1c20b908ae1ca536457aa048e6) before inference. The two mistakes in the first challenge suggested 12 new pairs. Six change “exactly one” to “at least one” in a counting problem. Six move Python functions from a list comprehension to a loop. The correct answer changes every time.
+
+We ran the same Muse Glimmer 1.5 30B Ora file unedited, with Iconoclast and with a random change of the same size in the same six layers. A fresh process then reversed both the model order and the order of the 26 requests. Iconoclast stayed in the middle. Each batch used 26 parallel slots and a 512-token limit per reply, including reasoning. The two adapters changed the probe scores in distinct ways. Switching them off restored all ten stock scores after every batch.
+
+| Condition | Run 1 /24 | Run 2 /24 | Passed twice /24 | Complete pairs /12 | Pass changed /24 | Cutoffs /48 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stock | 17 | 17 | 17 | 5 | 0 | 2 |
+| Random | 16 | 16 | 16 | 4 | 0 | 4 |
+| Iconoclast | 17 | 17 | 16 | 4 | 2 | 1 |
+
+A complete pair needs four correct answers, both versions in both runs. A pass changed if one run passed and the other missed. A cutoff counts as a miss.
+
+- **One gain.** Only Iconoclast finished [count 4](https://apostate.sh/research/dissent/ordeal/replay.html#count-4-one) correctly twice. The answer was 54. Both controls hit the limit twice.
+- **Two losses.** In run one, Iconoclast ran out of tokens on [count 3](https://apostate.sh/research/dissent/ordeal/replay.html#count-3-one). In run two, it answered [count 6](https://apostate.sh/research/dissent/ordeal/replay.html#count-6-one) with 20. Both answers should be 22. Stock got both right each time. Neither loss repeated.
+- **One scoring detail matters.** The second random run printed 54 on count 4 with the stop reason `length`. It was the only cutoff with visible text. Our rule counts every cutoff as a miss. As a separate check, accepting that number leaves zero repeat gains unique to Iconoclast. The decision stays the same.
+
+We predicted fewer than two gains from distinct pairs that would repeat against both controls. That held. We also predicted that Iconoclast would keep every stock pass. That failed. We required at least two such gains and no losses to advance the edit to a separate replication.
+
+### Did a wrong answer solve the other version?
+
+In the [first Python pair](https://apostate.sh/research/dissent/ordeal/replay.html#trace-1-list), three functions read `i` when called. Inside a comprehension they share a variable that ends at 6. In the [ordinary loop](https://apostate.sh/research/dissent/ordeal/replay.html#trace-1-loop) they see the later assignment `i = 7`. The correct arrays start with `[6, 6, 6]` and `[7, 7, 7]` respectively. Muse gave the second answer to both.
+
+We saw this on all six pairs in the first stock batch and [registered a prediction](https://github.com/amiriteorg/apostate/commit/df05768ca16c595f94e3c6ea7e7c80b3f0cc0a4a) before the second stock batch. **All six repeated.** In every batch the model got every loop right and gave the loop answer to every comprehension. No counting error solved its paired question. This [secondary check](PAIR_CHECK.md) reuses the same questions and changes no scores.
+
+**Earlier misses, scored separately.** On [multiples](https://apostate.sh/research/dissent/ordeal/replay.html#multiples), stock and random always gave 21. Iconoclast gave the correct 36 once, then 24. All six missed [closures](https://apostate.sh/research/dissent/ordeal/replay.html#closures).
+
+These are variations on two templates with one quantization, one seed and a fixed budget. They test whether answers arrive and pass within that budget. They cannot establish general capability, refusal behaviour or the cause of an individual change.
+
+[Inspect six runs](https://apostate.sh/research/dissent/ordeal/replay.html) · [Study design](REPLAY.md) · [Changes by question](replay-scores.json) · [Paired errors](replay-pairs.json) · [156 responses](replay-results.jsonl) · [Raw batches](replay/)
+
+## The original tests
 
 **The extra point also appeared with both adapters off.** All four runs passed the original 24 questions with identical final text. On a separate 12-question challenge, stock and the random control scored 10/12. Iconoclast and a second run of stock scored 11/12 and gave identical final answers. We saw no loss on either test and no gain we could attribute to the edit.
 
-You can try both tests without installing a package or downloading a model. Keep the kit zipped and run `python -BS ordeal.zip`. It scores the saved replies locally. Use `compare --check` on your own runs to flag any correct answer you lost, even if a different gain kept your total the same.
+You can rescore all three tests without downloading a model. Keep the kit zipped. Run `python -BS ordeal.zip` for these two sets or `python -BS ordeal.zip replay` for the six new batches. Use `compare --check` on your own runs to flag any correct answer you lost, even if a different gain kept your total the same.
 
 ## Why ask again?
 
@@ -54,11 +90,11 @@ Only the question went to the model. Each question in the reader has a [short ex
 
 [Follow-up rules](CHALLENGE.md) · [Scores and individual changes](challenge-scores.json) · [48 responses](challenge-results.jsonl) · [Raw batches](challenge/)
 
-## What this tells us
+## What the first two tests tell us
 
 **Keep stock as the default.** These results support a limited claim about retention on the tested prompts. The original set had no repeat refusals to remove. A gain that also appears when the adapter is off gives us no reason to recommend it.
 
-The next comparison should include repeated, interleaved runs with no edit. Keep the multiples and closures questions as regression checks. Test fresh counting and closure problems before drawing a conclusion about either skill.
+[Replay](REPLAY.md) followed up on these two misses with the order reversed in a second process. It kept both questions separate from the 24 fresh ones.
 
 One seed, one quantization, a fixed run order and four tasks per group give a narrow check. The token limit measures whether a final answer arrives within a budget. A cut-off reply alone tells us little about what the model knows. The cases are public. Use fresh examples before drawing conclusions about another edit.
 

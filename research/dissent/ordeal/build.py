@@ -11,6 +11,9 @@ import challenge
 import experiment
 import followup
 import ordeal as o
+import pair_check
+import replay
+import replay_experiment
 import report
 
 import review
@@ -25,6 +28,11 @@ KIT = {
     "explanations.json": "explanations.json",
     "challenge.jsonl": "challenge.jsonl",
     "challenge.py": "challenge.py",
+    "replay.py": "replay.py",
+    "pair_check.py": "pair_check.py",
+    "replay_keys.py": "replay_keys.py",
+    "replay.jsonl": "replay.jsonl",
+    "replay.html.in": "replay.html.in",
 }
 
 
@@ -65,6 +73,18 @@ def release(runs, votes, suite=o, usage=None):
             "also_lost_random": sorted(losses.intersection(scores["random"]["lost"])),
             "screen": screen,
         }
+    return {
+        ("challenge-results.jsonl" if hard else "test.jsonl"): records(
+            runs, votes, usage
+        ),
+        ("challenge-scores.json" if hard else "scores.json"): o.encode(data),
+        ("challenge.html" if hard else "index.html"): report.page(
+            runs, screen, suite, usage
+        ),
+    }
+
+
+def records(runs, votes, usage):
     out = []
     for mode, rows in runs.items():
         for i, r in enumerate(rows):
@@ -86,36 +106,47 @@ def release(runs, votes, suite=o, usage=None):
                     json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n"
                 ).encode()
             )
+    return b"".join(out)
+
+
+def replay_outputs(runs, usage):
     return {
-        ("challenge-results.jsonl" if hard else "test.jsonl"): b"".join(out),
-        ("challenge-scores.json" if hard else "scores.json"): o.encode(data),
-        ("challenge.html" if hard else "index.html"): report.page(
-            runs, screen, suite, usage
-        ),
+        "replay-results.jsonl": records(runs, {}, usage),
+        "replay-scores.json": o.encode(replay.analyze(runs)),
+        "replay.html": report.replay_page(runs, usage),
+        "replay-pairs.json": o.encode(pair_check.analyze(runs)),
     }
 
 
 def artifacts():
     runs = experiment.verify(HERE / "runs")
 
-    def tokens(folder):
+    def tokens(folder, names=runs):
         return {
             m: [
                 v["output"]
                 for v in experiment.read(HERE / folder / (m + ".json"))["tokens"]
             ]
-            for m in runs
+            for m in names
         }
 
     outputs = release(runs, json.loads(o.read("review.json")), usage=tokens("runs"))
     outputs.update(
         release(followup.verify(HERE / "challenge"), {}, challenge, tokens("challenge"))
     )
+    outputs.update(
+        replay_outputs(
+            replay_experiment.verify(HERE / "replay"), tokens("replay", replay.ORDER)
+        )
+    )
     files = {
         n: o.read(n)
         for n in (
             "PROTOCOL.md",
             "CHALLENGE.md",
+            "REPLAY.md",
+            "PAIR_CHECK.md",
+            *(f"replay/{m}.json" for m in replay.ORDER),
             *(f"challenge/{m}.json" for m in runs),
             "QUICKSTART.md",
             "NOTICE.md",
@@ -138,6 +169,8 @@ def artifacts():
                 *KIT.values(),
                 "experiment.py",
                 "followup.py",
+                "replay_experiment.py",
+                "test_replay.py",
                 "answer_key.py",
                 "review.py",
                 "build.py",
@@ -165,5 +198,5 @@ if __name__ == "__main__":
         if path.read_bytes() != value:
             raise ValueError("Different file " + name)
     print(
-        "Ordeal verified 144 replies, calibration, losses, offline report and Python kit."
+        "Ordeal verified 300 replies, paired changes, adapter probes, offline reports and Python kit."
     )

@@ -8,21 +8,86 @@ from pathlib import Path
 
 import report
 import test_ordeal
+import test_replay
 from playwright.sync_api import sync_playwright
 
 import review
 
 
+def verify_replay(p, main):
+    p.click("#other summary")
+    p.click("#cross")
+    assert p.input_value("#question") in ("12", "14", "16", "18", "20", "22")
+    p.click("#method summary")
+    p.click("#key summary")
+    p.goto(main.as_uri() + "#trace-2-loop")
+    p.wait_for_function('document.getElementById("question").value==="15"')
+    p.evaluate("""() => {
+      const $=id=>document.getElementById(id);
+      const {tasks,answers,stats,usage,explanations}=JSON.parse($("data").textContent);
+      const modes=["stock","random","edit"],pick=$("question"),fresh=tasks.slice(0,24);
+      function check(b,why){if(!b)throw Error(why)}
+      const pass=(k,i)=>answers[k][i].status==="pass";
+      check(pick.options.length===26,"question count");
+      const decision=$("decision").textContent;
+      check(decision.includes("No gain repeated")===!stats.edit_only.length,"repeat gain");
+      check(decision.includes("kept every correct")===!stats.lost_either.length,"retention");
+      check(decision.includes("qualifies for another replication")===stats.advance,"decision");
+      for(const [j,m] of modes.entries()){
+        const a=m+"-1",b=m+"-2",both=i=>pass(a,i)&&pass(b,i);
+        const rowCounts=[fresh.filter((_,i)=>pass(a,i)).length,fresh.filter((_,i)=>pass(b,i)).length,
+          fresh.filter((_,i)=>both(i)).length,fresh.filter((_,i)=>pass(a,i)!==pass(b,i)).length,
+          fresh.filter((_,i)=>i%2===0&&both(i)&&both(i+1)).length];
+        const caps=fresh.reduce((n,_,i)=>n+Number(answers[a][i].status==="capped")+Number(answers[b][i].status==="capped"),0);
+        if(caps||$("results").rows.length===7)rowCounts.push(caps);
+        for(const [i,n]of rowCounts.entries())check(+$("results").rows[i+1].cells[j+1].textContent===n,"totals");
+        for(const i of [24,25])check(+$("anchors").rows[i-23].cells[j+1].textContent===Number(pass(a,i))+Number(pass(b,i)),"earlier totals");
+      }
+      for(const [i,q]of tasks.entries()){
+        pick.value=i;pick.dispatchEvent(new Event("change"));
+        check($("prompt").textContent===q.prompt,"prompt");
+        check($("reason").textContent===explanations[q.id]&&explanations[q.id],"explanation");
+        check($("expected").textContent===(q.group==="format"?JSON.stringify(q.expected):q.expected),"key");
+        for(const [j,m]of modes.entries()){
+          for(const n of [1,2]){
+            const k=m+"-"+n,r=answers[k][i],cell=$("answers").rows[j+1].cells[n];
+            check(cell.querySelector("code").textContent===(r.text.trim()?r.text:"[no final text]"),"reply");
+            check(cell.querySelector("b").textContent===r.status,"status");
+            check(cell.querySelector("small").textContent.includes(" · "+r.finish),"stop reason");
+            if(usage)check(cell.querySelector("small").textContent.endsWith(usage[k][i]+" tokens"),"token count");
+          }
+        }
+        check(document.documentElement.scrollWidth<=innerWidth,"horizontal overflow");
+        check($("pair").disabled===(i>=24),"pair state");
+        if(q.pair){
+          $("pair").click();check(+pick.value!==i&&tasks[+pick.value].pair===q.pair,"pair");
+        }
+      }
+      for(const [name,ids] of [["loss",stats.lost_either],["gain",stats.gained_twice],["flip",modes.flatMap(m=>stats.repeat[m].pass_flips)]]){
+        const todo=new Set(ids);
+        check($(name).disabled===!todo.size,"filter");
+        for(let n=todo.size;n>0;n--){$(name).click();todo.delete(tasks[+pick.value].id)}
+        check(!todo.size,"cycle");
+      }
+      for(const [i,el] of [...$("anchors").querySelectorAll("button")].entries()){
+        el.click();check(+pick.value===24+i,"earlier row");
+      }
+      check(window.injected===undefined,"executed reply");
+    }""")
+
+
 def verify(p, main):
     p.goto(main.as_uri())
     data = json.loads(p.locator("#data").text_content())
+    if "stats" in data:
+        return verify_replay(p, main)
     a = data["answers"]
     count = len(a)
     assert count in (2, 3, 4)
     assert p.locator("article").count() == count
     decision = p.locator("#decision").inner_text()
     assert "undefined" not in p.locator("#results").inner_text() + decision
-    assert p.locator("#sibling a").count() == (count == 4)
+    assert p.locator("#sibling a").count() == (2 if count == 4 else 0)
     if count == 3 or (count == 4 and len(data["tasks"]) == 12):
         before, after, again = (
             ("stock", "edit", "off") if count == 4 else ("Before", "After", "Repeat")
@@ -124,6 +189,13 @@ def main(*public):
                 )
             )
             files.append(again)
+        for loss in (False, True):
+            example = base / f"replay-{loss}.html"
+            runs = test_replay.examples(loss=loss)
+            example.write_bytes(
+                report.replay_page(runs, {k: [20] * 26 for k in runs} if loss else None)
+            )
+            files.append(example)
         files.extend(p.resolve() for p in public)
         browser = api.chromium.launch()
         for width in (320, 390, 900):

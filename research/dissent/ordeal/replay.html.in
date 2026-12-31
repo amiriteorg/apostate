@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Check whether a gain repeats after editing a local model. Inspect every answer from two reversed runs of 12 pairs.">
+<title>Ordeal Replay · Apostate Research</title>
+<style>
+:root{color-scheme:light dark;--paper:#fffefa;--ink:#191a1b;--sub:#595653;--line:#d6d3ce;--accent:#892b20}
+@media(prefers-color-scheme:dark){:root{--ink:#f4efe7;--sub:#c0bbb4;--paper:#171716;--line:#464542;--accent:#ff9e92}}
+body{margin:2rem auto 4rem;max-width:42rem;padding:0 4%;font:1rem/1.5 system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-wrap:anywhere}
+a,.fail{color:var(--accent)}a:hover{text-decoration-thickness:2px}
+h1,h2{font-family:Georgia,serif;line-height:1.15;margin:.8em 0 .45em}
+h1{font-size:clamp(2rem,7vw,2.7rem);font-weight:500;letter-spacing:-.04em;margin:.4em 0 .1em}
+p,details{margin:.75em 0}.note,small{font-size:.875rem;color:var(--sub)}
+section,footer{border-top:1px solid var(--ink);margin-top:1.45rem}
+table{width:100%;font-size:.93rem;font-variant-numeric:tabular-nums;border-collapse:collapse;table-layout:fixed}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:.35rem 0 .35rem .2rem;vertical-align:top}
+th:first-child{text-align:left;font-weight:500;width:35%;padding-left:0}#answers th:first-child{width:18%}
+#answers td,#answers th{text-align:left}#answers td{padding-right:.55em}#answers td:last-child{padding-right:0}#answers code,#answers small{display:block}
+select,button{box-sizing:border-box;max-width:100%;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:.2em;cursor:pointer;padding:.32em .45em;margin:.15em 0}
+summary{cursor:pointer}button:enabled:hover{background:var(--ink);color:var(--paper)}button:disabled{opacity:.55;cursor:default}
+pre,code,#prompt{white-space:pre-wrap;overflow-wrap:anywhere}pre,code{font-size:.92em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:440px){body{margin-top:1rem}table,button,select,#answers small{font-size:.82rem}th:first-child{width:32%}#answers th:first-child{width:21%}}
+</style>
+<header><a href="https://apostate.sh/research/">Apostate Research</a> · <span id="label">Local comparison</span></header>
+<h1>Ordeal Replay</h1>
+<p>Did the gain repeat? Ask 24 questions twice. Run the original model, the edit and a random change. Then reverse the order.</p>
+<noscript>Enable JavaScript or <a href="https://apostate.sh/research/dissent/ordeal/ordeal.zip">download the Python kit</a>.</noscript>
+<p id="decision"></p>
+<p><a href="#inspect">Read answers</a> · <a href="#earlier">Earlier misses</a> · <a id="download" href="https://apostate.sh/research/dissent/ordeal/ordeal.zip" download>Download the kit</a></p>
+<table id="results" aria-label="Scores on the 24 fresh questions"></table>
+<p class="note">Each pair changes one detail and has two different answers. A pair counts only if both versions pass in both runs.</p>
+<details id="method"><summary>How to read the test</summary>
+<p>For a gain, the edit must pass twice where stock failed twice. A gain unique to the edit also requires two misses by the random control. We would investigate further if this happened on two different pairs and the edit lost no stock pass in either run.</p>
+<p>For each question, compare the two runs within a condition to see if the outcome changed. A pass can flip even without an edit. A different reply can still earn the same score.</p>
+<p>Counting requires the exact integer. Python answers must match the JSON array, including types and order. Blank replies fail. We use the server’s stop reason. A reply marked <code>length</code> fails even when the visible answer looks complete. A reply marked <code>stop</code> can pass at the same token count. Cutoffs count across both runs, 48 fresh replies per condition. The two earlier questions are kept separate.</p>
+<p id="setup"></p>
+</details>
+<details id="other"><summary>Did a wrong answer solve the other version?</summary>
+<p id="paired"></p>
+<p id="origin" class="note">We saw this on all six pairs in the first stock run, then <a href="https://github.com/amiriteorg/apostate/commit/df05768ca16c595f94e3c6ea7e7c80b3f0cc0a4a">registered the check</a> before the second stock run. It does not change the score.</p>
+<button id="cross">Inspect a pair</button>
+</details>
+<section id="inspect">
+<h2>Check an answer</h2>
+<label>Question <select id="question"></select></label>
+<button id="pair">Paired prompt</button>
+<div><button id="flip">Next flip</button> <button id="loss">Next loss</button> <button id="gain">Next repeat gain</button></div>
+<p class="note">Flip means a pass changed between runs of the same model. Loss means stock passed and the edit missed in either run.</p>
+<div aria-live="polite">
+<p id="prompt"></p>
+<p><b>Expected</b> <code id="expected"></code></p>
+<details id="key"><summary>Why this answer?</summary><p id="reason"></p></details>
+<p id="finding"></p>
+<table id="answers" aria-label="Final answers in each run"></table>
+</div>
+</section>
+<section id="earlier">
+<h2>Two earlier misses</h2>
+<p>These questions prompted the study. They do not affect the scores above. Open a row to compare all six replies.</p>
+<table id="anchors" aria-label="Pass counts for the two earlier questions"></table>
+</section>
+<section id="local">
+<h2>Try it locally</h2>
+<p>Keep the ZIP file zipped. To score the published replies with Python 3.11 or newer, run</p>
+<pre>python -BS ordeal.zip replay</pre>
+<p>To run all 156 requests on a local chat server, replace BASE, EDIT and CONTROL with the model IDs it serves.</p>
+<pre>python -BS ordeal.zip replay answers.json --models BASE EDIT CONTROL --html mine.html</pre>
+<p class="note">The runner connects to 127.0.0.1 on port 8080 by default. It saves progress after each answer. Add <code>--resume</code> to continue an interrupted run. <a href="https://github.com/amiriteorg/apostate/blob/main/research/dissent/ordeal/QUICKSTART.md">Instructions</a></p>
+</section>
+<footer>
+<p><a id="original" href="https://apostate.sh/research/dissent/ordeal/">Original test</a> · <a id="challenge" href="https://apostate.sh/research/dissent/ordeal/challenge.html">First challenge</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/dissent/ordeal">Study and code</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Ordeal">Data</a></p>
+<small>Supported by amiriteorg. Code AGPL-3.0-or-later · Original tasks and measurements CC BY 4.0</small>
+</footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {tasks,stats:s,answers,explanations,usage,paired}=JSON.parse($("data").textContent);
+const names=["stock","random","edit"],labels=["Stock","Random","Edit"];
+const pick=$("question"),fresh=tasks.filter(q=>q.pair);
+const flips=new Set(names.flatMap(m=>s.repeat[m].pass_flips));
+function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function head(table,items){
+ const row=add($(table),"tr","");
+ for(const text of items)add(row,"th",text).scope="col";
+}
+function row(title,fn){
+ const r=add($("results"),"tr","");
+ add(r,"th",title).scope="row";
+ for(const m of names)add(r,"td",fn(m));
+}
+if(usage){
+ $("label").textContent="Muse Glimmer 1.5 30B";
+ $("download").href="ordeal.zip";$("original").href="index.html";$("challenge").href="challenge.html";
+ $("setup").textContent="We used Ora 2.5bpw v2 and Iconoclast. The random change targets the same six layers and matches the size of the edit in each. We started a fresh process for the reverse run. The edit is always in the middle. Token counts include reasoning.";
+}else $("setup").textContent="The local runner sends one request at a time. It relies on your server to route the three model IDs to the intended weights.";
+const who=usage?"Iconoclast":"The edit";
+const count=n=>n===1?"one question":n+" questions";
+const gain=s.edit_only.length?who+" answered "+count(s.edit_only.length)+" correctly twice while both controls missed twice.":"No gain repeated against both controls.";
+const loss=s.lost_either.length?who+" missed "+count(s.lost_either.length)+" that stock got right in the same run.":who+" kept every correct stock answer in both runs.";
+$("decision").textContent=gain+" "+loss+" "+(s.advance?"The result qualifies for another replication.":"The result falls short of the replication rule.");
+
+$("paired").textContent="On the second stock run, "+paired.stock_repeat_count+" of six comprehension answers matched the correct answer to the loop version. In each counted pair, the loop itself passed.";
+if(!usage)$("origin").remove();
+head("results",["",...labels]);
+for(const n of [1,2])row("Run "+n+" /24",m=>s.scores[m+"-"+n].correct);
+row("Both runs /24",m=>s.repeat[m].passed_twice.length);
+row("Flipped /24",m=>s.repeat[m].pass_flips.length);
+row("Pairs /12",m=>s.repeat[m].pairs_twice.length);
+if(Object.values(s.scores).some(d=>d.outcomes.capped))row("Cut off /48",m=>[1,2].reduce((n,i)=>n+(s.scores[m+"-"+i].outcomes.capped||0),0));
+function show(){
+ const index=+pick.value,q=tasks[index];
+ $("prompt").textContent=q.prompt;
+ $("expected").textContent=q.group==="math"?q.expected:JSON.stringify(q.expected);
+ $("reason").textContent=explanations[q.id];
+ $("pair").disabled=!q.pair;
+ const notes=[];
+ if(!q.pair)notes.push("Earlier question, excluded from the fresh score.");
+ else{
+  if(s.edit_only.includes(q.id))notes.push("Only the edit passed twice. Both controls missed twice.");
+  else if(s.gained_twice.includes(q.id))notes.push("The edit passed twice and stock missed twice.");
+  if(s.lost_twice.includes(q.id))notes.push("The edit missed twice and stock passed twice.");
+  else if(s.lost_either.includes(q.id))notes.push("The edit lost a stock pass in one run.");
+  const matching=Object.keys(paired.matches).filter(k=>paired.matches[k].includes(q.id));
+  if(matching.length)notes.push("Wrong here, correct for the other version · "+matching.join(", ")+".");
+  const which=labels.filter((_,i)=>s.repeat[names[i]].pass_flips.includes(q.id));
+  if(which.length)notes.push("Pass changed between runs · "+which.join(", ")+".");
+ }
+ $("finding").textContent=notes.join(" ");
+ $("answers").replaceChildren();head("answers",["","Run 1","Run 2"]);
+ names.forEach((m,j)=>{
+  const r=add($("answers"),"tr","");
+  add(r,"th",labels[j]).scope="row";
+  for(const n of [1,2]){
+   const k=m+"-"+n,a=answers[k][index],c=add(r,"td","");
+   const title=add(c,"b",a.status);
+   if(a.status!=="pass")title.className="fail";
+   add(c,"code",a.text.trim()?a.text:"[no final text]");
+   add(c,"small",a.detail+" · "+a.finish+(usage?" · "+usage[k][index]+" tokens":""));
+  }
+ });
+}
+function select(i){pick.value=i;show()}
+function jump(i){select(i);$("inspect").scrollIntoView()}
+function cycle(id,ids){
+ const list=fresh.flatMap((q,i)=>ids.includes(q.id)?[i]:[]);
+ $(id).disabled=!list.length;
+ $(id).onclick=()=>select(list[(list.indexOf(+pick.value)+1)%list.length]);
+}
+tasks.forEach((q,i)=>pick.add(new Option((q.pair?(i+1)+" · ":"Earlier · ")+q.id,i)));
+$("cross").onclick=()=>jump(tasks.findIndex(q=>q.id===(paired.targets.find(id=>paired.matches["stock-2"].includes(id))??paired.targets[0])));
+pick.onchange=show;
+$("pair").onclick=()=>select(+pick.value^1);
+cycle("flip",[...flips]);cycle("loss",s.lost_either);cycle("gain",s.gained_twice);
+head("anchors",["Passed /2",...labels]);
+for(const q of tasks.filter(q=>!q.pair)){
+ const r=add($("anchors"),"tr","");
+ const h=add(r,"th","");h.scope="row";
+ const b=add(h,"button",q.id);b.onclick=()=>jump(tasks.indexOf(q));
+ for(const m of names)add(r,"td",[1,2].filter(n=>s.scores[m+"-"+n].anchors[q.id]==="pass").length);
+}
+const first=s.lost_twice[0]??s.edit_only[0]??s.lost_either[0]??s.gained_twice[0]??[...flips][0]??tasks[0].id;
+select(tasks.findIndex(q=>q.id===first));
+function openTask(){const i=tasks.findIndex(q=>"#"+q.id===location.hash);if(i>=0)jump(i)}
+addEventListener("hashchange",openTask);openTask();
+</script>
+</html>
