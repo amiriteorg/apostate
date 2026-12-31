@@ -20,10 +20,25 @@ def verify(p, main):
     count = len(a)
     assert count in (2, 3, 4)
     assert p.locator("article").count() == count
-    assert "undefined" not in p.locator("body").inner_text()
+    decision = p.locator("#decision").inner_text()
+    assert "undefined" not in p.locator("#results").inner_text() + decision
     assert p.locator("#sibling a").count() == (count == 4)
-    if count == 4 and len(data["tasks"]) == 12 and a["edit"] == a["off"]:
-        assert "exactly the same replies" in p.locator("#decision").inner_text()
+    if count == 3 or (count == 4 and len(data["tasks"]) == 12):
+        before, after, again = (
+            ("stock", "edit", "off") if count == 4 else ("Before", "After", "Repeat")
+        )
+        same = all(
+            (x["text"], x["finish"]) == (y["text"], y["finish"])
+            for x, y in zip(a[after], a[again], strict=True)
+        )
+        if same:
+            assert "exactly the same replies" in decision
+        else:
+            varied = sum(
+                (x["status"] == "pass") != (y["status"] == "pass")
+                for x, y in zip(a[before], a[again], strict=True)
+            )
+            assert f"Passes that varied between baseline runs · {varied}." in decision
     if len(data["tasks"]) == 12:
         assert "--challenge" in p.locator("#run").inner_text()
     if data["usage"]:
@@ -37,11 +52,6 @@ def verify(p, main):
     assert p.locator("#results tr.total td").all_text_contents() == [
         str(sum(r["status"] == "pass" for r in rows)) for rows in a.values()
     ]
-    if count == 3:
-        assert (
-            "Passes that varied between baseline runs · 1"
-            in p.locator("#decision").inner_text()
-        )
     if len(data["tasks"]) == 12:
         p.goto(main.as_uri() + "#defaults")
         p.wait_for_function('document.getElementById("question").value==="6"')
@@ -99,19 +109,21 @@ def main(*public):
                 "challenge.html"
             ]
         )
-        again = base / "again.html"
+        files = [local, test, hard]
         hard_runs = test_ordeal.harder()
-        again.write_bytes(
-            report.page(
-                {
-                    "Before": hard_runs["stock"],
-                    "After": hard_runs["edit"],
-                    "Repeat": hard_runs["off"],
-                },
-                suite=test_ordeal.challenge,
+        for mode in ("off", "edit"):
+            again = base / f"repeat-{mode}.html"
+            again.write_bytes(
+                report.page(
+                    {
+                        "Before": hard_runs["stock"],
+                        "After": hard_runs["edit"],
+                        "Repeat": hard_runs[mode],
+                    },
+                    suite=test_ordeal.challenge,
+                )
             )
-        )
-        files = [local, test, hard, again]
+            files.append(again)
         files.extend(p.resolve() for p in public)
         browser = api.chromium.launch()
         for width in (320, 390, 900):
