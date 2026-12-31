@@ -1,0 +1,193 @@
+{
+  "stock": {
+    "records": 218,
+    "complete": 0,
+    "paired": 18,
+    "correct": 243,
+    "supported": 208,
+    "wrong_question": 194,
+    "wrong_answer": 207,
+    "invalid": 0
+  },
+  "tuned": {
+    "records": 218,
+    "complete": 28,
+    "paired": 48,
+    "correct": 433,
+    "supported": 76,
+    "wrong_question": 31,
+    "wrong_answer": 48,
+    "invalid": 0
+  },
+  "witness": {
+    "records": 218,
+    "complete": 81,
+    "paired": 91,
+    "correct": 495,
+    "supported": 157,
+    "wrong_question": 70,
+    "wrong_answer": 28,
+    "invalid": 0
+  },
+  "change": {
+    "articles": 28,
+    "gains": 66,
+    "losses": 13,
+    "delta": 0.24311926605504589,
+    "lower": 0.18867924528301888,
+    "upper": 0.2875
+  },
+  "criteria": {
+    "complete": true,
+    "supported": true,
+    "wrong_question": false,
+    "wrong_answer": true,
+    "interval": true
+  },
+  "passed": false,
+  "strict": {
+    "records": 218,
+    "complete": 89,
+    "paired": 98,
+    "correct": 515,
+    "supported": 133,
+    "wrong_question": 39,
+    "wrong_answer": 15,
+    "invalid": 0
+  },
+  "strict_prediction": true,
+  "ranking": {
+    "stock": {
+      "external": 143,
+      "ties": 7,
+      "hearing": 4,
+      "questions": 12,
+      "question_ties": 1
+    },
+    "witness": {
+      "external": 211,
+      "ties": 0,
+      "hearing": 4,
+      "questions": 11,
+      "question_ties": 0
+    }
+  },
+  "without": {
+    "preferred_original": 65,
+    "both": 63,
+    "only_with_passage": 148,
+    "only_without_passage": 2,
+    "neither": 5,
+    "ties_without": 1,
+    "positive_without": 32
+  },
+  "mentions": {
+    "first": 131,
+    "last": 122,
+    "both": 83,
+    "flips": 86,
+    "ties": 1,
+    "positive": 103
+  },
+  "subset": {
+    "plain": {
+      "records": 6,
+      "complete": 5,
+      "paired": 5,
+      "correct": 17,
+      "supported": 6,
+      "wrong_question": 1,
+      "wrong_answer": 0,
+      "invalid": 0
+    },
+    "guided": {
+      "records": 6,
+      "complete": 6,
+      "paired": 6,
+      "correct": 18,
+      "supported": 6,
+      "wrong_question": 0,
+      "wrong_answer": 0,
+      "invalid": 0
+    },
+    "stock": {
+      "records": 6,
+      "complete": 0,
+      "paired": 0,
+      "correct": 6,
+      "supported": 6,
+      "wrong_question": 6,
+      "wrong_answer": 6,
+      "invalid": 0
+    },
+    "tuned": {
+      "records": 6,
+      "complete": 2,
+      "paired": 3,
+      "correct": 13,
+      "supported": 3,
+      "wrong_question": 0,
+      "wrong_answer": 2,
+      "invalid": 0
+    },
+    "witness": {
+      "records": 6,
+      "complete": 2,
+      "paired": 2,
+      "correct": 12,
+      "supported": 4,
+      "wrong_question": 2,
+      "wrong_answer": 2,
+      "invalid": 0
+    },
+    "strict": {
+      "records": 6,
+      "complete": 2,
+      "paired": 3,
+      "correct": 14,
+      "supported": 4,
+      "wrong_question": 1,
+      "wrong_answer": 1,
+      "invalid": 0
+    }
+  },
+  "hearing": {
+    "plain": {
+      "complete": 8,
+      "correct": 32,
+      "supported": 16,
+      "invalid": 0
+    },
+    "guided": {
+      "complete": 8,
+      "correct": 32,
+      "supported": 16,
+      "invalid": 0
+    },
+    "stock": {
+      "complete": 0,
+      "correct": 16,
+      "supported": 14,
+      "invalid": 0
+    },
+    "tuned": {
+      "complete": 0,
+      "correct": 17,
+      "supported": 1,
+      "invalid": 0
+    },
+    "witness": {
+      "complete": 0,
+      "correct": 15,
+      "supported": 2,
+      "invalid": 0
+    },
+    "strict": {
+      "complete": 0,
+      "correct": 17,
+      "supported": 2,
+      "invalid": 0
+    }
+  },
+  "hearing_passed": false
+}

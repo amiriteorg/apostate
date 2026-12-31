@@ -6,6 +6,8 @@ Run on existing hardware first. No rental, commercial evaluation or new subscrip
 
 ## December 31 update
 
+[Witness 0.6B](witness/README.md) uses cached features so another researcher can train the classifier with a [small download](https://huggingface.co/datasets/Apostate-Research/Witness/tree/main/features). Encoding all 3,342 inputs took just under ten minutes on our CPU. Reuse those features when changing the fit. Changing the base model or template requires a new encoding.
+
 [Inquest](inquest/README.md) runs Gemma 4 31B on the existing CPU using the stock four-bit text file. [Estimate another sweep](inquest/REPRODUCE.md) before allocating a machine. Compare the measured peak plus 20% with available RAM and the proposed run time with the available window. These are planning assumptions. Check whether a quieter window or a smaller pilot removes the shortfall. If a necessary run still cannot fit, report the measured shortfall, the minimum additional capacity and a capped estimate before requesting compute or access.
 
 [Dissent 31B](dissent/gemma/README.md) now has a full BF16 baseline and [a local test kit](dissent/gemma/REPRODUCE.md#try-another-local-model). [The lab programme](PROGRAM.md) sets the criteria for a text or voice release. We checked their [weight layouts](forge/FRONTIER.md). The [first voice test](cantor/README.md) uses the stock model. [See the measured cost of running the checks locally](compute/SPEED.md).

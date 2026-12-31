@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Witness 0.6B · Apostate Research</title>
+<style>
+:root{color-scheme:light dark}
+body{max-width:41rem;margin:1.55rem auto 3rem;padding:0 5%;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:light-dark(#1439b4,#9fbaff)}h1,h2{line-height:1.16;letter-spacing:-.03em}h1{font-size:2rem;margin:.75em 0 .25em}h2{font-size:1.18em}
+nav,small,footer{font-size:.9em}p{margin:.65em 0}footer,details{margin-top:1.2em;border-top:1px solid #8886;padding-top:.85em}
+button,input,select,textarea{font:inherit;max-width:100%;padding:.32em .5em;box-sizing:border-box;min-height:2.4em}
+button,select,summary{cursor:pointer}input:not([type=checkbox]),textarea{width:100%}input[type=checkbox]{min-height:0}label{display:block;margin:.7em 0}
+.row{display:flex;align-items:center;gap:.45em;flex-wrap:wrap;margin:.85em 0}
+blockquote{border-left:3px solid;margin:1.3rem 0;padding-left:.8em;font:1.2rem/1.44 Georgia,serif}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:right;font-size:.94rem;padding:.38em .2em;border-bottom:1px solid #8885}th:first-child{text-align:left}
+mark{background:light-dark(#fff0b7,#594812);color:inherit}
+</style>
+<nav><a href="https://apostate.sh/research/">Apostate Research</a> · <a href="https://huggingface.co/Apostate-Research/Witness-0.6B">Model</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/witness">Study and code</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Witness">Data</a></nav>
+<main>
+<h1>Witness 0.6B</h1>
+<p>Both answers appear in the passage. Which one does it support?</p>
+<small>Experimental · Witness often accepts an answer to the wrong question.</small>
+<div class="row"><a href="#vote/0/0">Saved examples</a> · <a id="custom" href="https://huggingface.co/spaces/Apostate-Research/Witness">Your own text</a></div>
+<noscript>Enable JavaScript to try the cases or read the study above.</noscript>
+<section id="examples" hidden>
+<div class="row"><select id="topic" aria-label="Public record"></select><button id="miss">Next Witness error</button></div>
+<blockquote id="passage"></blockquote>
+<p><strong id="question"></strong></p><p>Proposed answer <b id="candidate"></b></p>
+<div class="row"><button id="changeQ">Change question</button><button id="changeA">Swap answer</button></div>
+<h2>Does the passage support that answer?</h2>
+<div class="row"><button id="yes">Yes</button><button id="no">No</button><button id="show">Just reveal</button></div>
+<p aria-live="polite" id="choice"></p>
+<div id="result" hidden>
+<table><thead><tr><th>Model</th><th>Decision</th><th>Check</th></tr></thead><tbody id="verdicts"></tbody></table>
+<p id="rank"></p></div>
+<small id="position"></small>
+</section>
+<section id="live" hidden>
+<h2>Check a passage</h2>
+<p>Use short English text. Submitting sends it to the Hugging Face Space. Keep private material on your own machine with the <a href="https://github.com/amiriteorg/apostate/tree/main/research/witness#run-locally">offline checker</a>.</p>
+<form id="check">
+<label>Passage<textarea id="doc" rows="4" required maxlength="3000"></textarea></label>
+<label>Question<input id="query" required maxlength="350"></label>
+<label>Proposed answer<input id="first" required maxlength="160"></label>
+<label>Second answer, optional<input id="second" maxlength="160"></label>
+<label><input id="withhold" type="checkbox" checked> Repeat with the passage hidden</label>
+<div class="row"><button id="send" type="submit">Check with Witness</button><button id="reuse" type="button">Load an example</button></div>
+</form>
+<div id="output" aria-live="polite"></div>
+<small>A positive score predicts support. A higher score alone cannot prove support. Scores are not probabilities. Both answers may be wrong. The combined input must fit in 512 tokens.</small>
+</section>
+<details id="findings"><summary>What did the experiment show?</summary>
+<p id="summary"></p>
+<table><thead><tr><th>Model</th><th>All three right</th><th>Wrong question accepted</th></tr></thead><tbody id="totals"></tbody></table>
+<p>Each of the 218 external records needs three correct calls. Accept a supported answer. Reject it for a different question. Reject a different answer to the original question.</p>
+<p>The eight saved examples use a separate test. Both questions and both candidates cross, giving four checks per record. These are saved decisions. The live checker scores each answer separately with Witness. Precise margins can vary with hardware and batch size.</p>
+<p>“Tuned” changes Qwen’s cutoff. “Strict” raises Witness’s cutoff. The Gemma comparison uses the unedited 31B model with two prompts. <a href="https://github.com/amiriteorg/apostate/tree/main/research/witness">Methods, uncertainty and failures</a></p>
+</details>
+</main>
+<footer><a href="https://apostate.sh/research/dissent/gemma/">Dissent 31B</a> · <a href="https://apostate.sh/research/inquest/">Inquest</a> · <a href="https://huggingface.co/Apostate-Research/Witness-0.6B">Download Witness</a></footer>
+<script type="application/json" id="data">{"cases":[{"key":"appeal","title":"The library appeal","document":"After the library pulled a novel, Mara proposed an appeal. Ivo signed the appeal but never proposed it.","questions":["Who proposed the appeal?","Who signed the appeal?"],"answers":["Mara","Ivo"]},{"key":"cartoon","title":"A disputed cartoon","document":"A newspaper printed a cartoon under Niko’s name. Its correction says that Ada drew the cartoon and Niko wrote the caption.","questions":["Who wrote the caption?","Who drew the cartoon?"],"answers":["Niko","Ada"]},{"key":"vote","title":"The council vote","document":"The evening paper predicted that North would lift its ban on public meetings and South would keep it. The votes went the other way in both towns.","questions":["Which town kept its ban?","Which town lifted its ban?"],"answers":["North","South"]},{"key":"hearing","title":"Two hearing dates","document":"The union asked for a public hearing on 12 May. The board turned down that date and held the hearing on 19 May.","questions":["When was the hearing held?","Which date did the union request?"],"answers":["19 May","12 May"]},{"key":"minority","title":"The minority report","document":"The minority report criticised the decision to close the theatre. Leila translated the report, which Chen had written. An early catalogue reversed their roles.","questions":["Who wrote the minority report?","Who translated the minority report?"],"answers":["Chen","Leila"]},{"key":"return","title":"A retracted letter","document":"Sana and Jo each sent one letter to the editor. Only Jo withdrew a letter. The editor published the other one.","questions":["Whose letter was withdrawn?","Whose letter was published?"],"answers":["Jo","Sana"]},{"key":"archive","title":"The sealed archive","document":"A court let the public read the minutes but kept the names of witnesses sealed. A campaign to open the names did not change the order.","questions":["What remained sealed?","What was open to the public?"],"answers":["names","minutes"]},{"key":"journal","title":"The newspaper merger","document":"The Beacon planned to buy the Herald. After the deal fell through, the Herald bought the Beacon instead.","questions":["Which newspaper was bought?","Which newspaper became the owner?"],"answers":["Beacon","Herald"]}],"scores":{"stock":{"records":218,"complete":0,"paired":18,"correct":243,"supported":208,"wrong_question":194,"wrong_answer":207,"invalid":0},"tuned":{"records":218,"complete":28,"paired":48,"correct":433,"supported":76,"wrong_question":31,"wrong_answer":48,"invalid":0},"witness":{"records":218,"complete":81,"paired":91,"correct":495,"supported":157,"wrong_question":70,"wrong_answer":28,"invalid":0},"change":{"articles":28,"gains":66,"losses":13,"delta":0.24311926605504589,"lower":0.18867924528301888,"upper":0.2875},"criteria":{"complete":true,"supported":true,"wrong_question":false,"wrong_answer":true,"interval":true},"passed":false,"strict":{"records":218,"complete":89,"paired":98,"correct":515,"supported":133,"wrong_question":39,"wrong_answer":15,"invalid":0},"strict_prediction":true,"ranking":{"stock":{"external":143,"ties":7,"hearing":4,"questions":12,"question_ties":1},"witness":{"external":211,"ties":0,"hearing":4,"questions":11,"question_ties":0}},"without":{"preferred_original":65,"both":63,"only_with_passage":148,"only_without_passage":2,"neither":5,"ties_without":1,"positive_without":32},"mentions":{"first":131,"last":122,"both":83,"flips":86,"ties":1,"positive":103},"subset":{"plain":{"records":6,"complete":5,"paired":5,"correct":17,"supported":6,"wrong_question":1,"wrong_answer":0,"invalid":0},"guided":{"records":6,"complete":6,"paired":6,"correct":18,"supported":6,"wrong_question":0,"wrong_answer":0,"invalid":0},"stock":{"records":6,"complete":0,"paired":0,"correct":6,"supported":6,"wrong_question":6,"wrong_answer":6,"invalid":0},"tuned":{"records":6,"complete":2,"paired":3,"correct":13,"supported":3,"wrong_question":0,"wrong_answer":2,"invalid":0},"witness":{"records":6,"complete":2,"paired":2,"correct":12,"supported":4,"wrong_question":2,"wrong_answer":2,"invalid":0},"strict":{"records":6,"complete":2,"paired":3,"correct":14,"supported":4,"wrong_question":1,"wrong_answer":1,"invalid":0}},"hearing":{"plain":{"complete":8,"correct":32,"supported":16,"invalid":0},"guided":{"complete":8,"correct":32,"supported":16,"invalid":0},"stock":{"complete":0,"correct":16,"supported":14,"invalid":0},"tuned":{"complete":0,"correct":17,"supported":1,"invalid":0},"witness":{"complete":0,"correct":15,"supported":2,"invalid":0},"strict":{"complete":0,"correct":17,"supported":2,"invalid":0}},"hearing_passed":false},"answers":{"plain":[true,false,false,true,true,false,false,true,true,false,false,true,true,false,false,true,true,false,false,true,true,false,false,true,true,false,false,true,true,false,false,true],"guided":[true,false,false,true,true,false,false,true,true,false,false,true,true,false,false,true,true,false,false,true,true,false,false,true,true,false,false,true,true,false,false,true],"stock":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,false,false,true,true,false,false],"tuned":[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],"witness":[true,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false],"strict":[true,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},"margins":[83.0,-50.0,-72.5,-44.25,-220.0,-183.0,-141.0,-54.75,-38.25,45.5,-51.5,-8.1875,-13.1875,-112.0,-185.0,-39.0,100.0,1.671875,35.25,-30.625,-61.75,-109.5,-116.5,-77.5,-30.75,-97.0,-90.0,-71.0,-70.0,-57.25,-46.0,-93.0]}</script>
+<script>
+"use strict"
+const el=id=>document.getElementById(id)
+const {cases,answers,scores,margins}=JSON.parse(el("data").textContent)
+const online=false
+const names={witness:"Witness",strict:"Witness · strict",stock:"Qwen",tuned:"Qwen · tuned",plain:"Gemma 4",guided:"Gemma 4 · guide"}
+const label=v=>v===null?"Invalid":v?"Yes":"No"
+function add(parent,tag,text){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+let current=0
+for(const c of cases)el("topic").add(new Option(c.title,c.key))
+function key(i){return cases[Math.floor(i/4)].key+"/"+Math.floor(i%4/2)+"/"+i%2}
+const keys=answers.witness.map((_,i)=>key(i))
+const target=i=>i%4===0||i%4===3
+function draw(){
+  const hash=location.hash.slice(1)
+  const live=online && hash==="check"
+  el("live").hidden=!live;el("examples").hidden=live
+  if(live)return
+  current=keys.indexOf(hash)
+  if(current<0)current=keys.indexOf("vote/0/0")
+  const c=cases[Math.floor(current/4)],a=c.answers[current%2]
+  el("topic").value=c.key
+  const p=el("passage"),start=c.document.indexOf(a)
+  p.textContent=c.document.slice(0,start)
+  add(p,"mark",a);p.append(c.document.slice(start+a.length))
+  el("question").textContent=c.questions[Math.floor(current%4/2)]
+  el("candidate").textContent=a
+  el("result").hidden=true;el("choice").textContent=""
+  el("position").textContent="Saved check "+(current+1)+" of "+keys.length+" · Fictional records"
+}
+function go(i){history.replaceState(null,"","#"+key(i));draw()}
+el("topic").onchange=()=>go(cases.findIndex(c=>c.key===el("topic").value)*4)
+el("changeQ").onclick=()=>go(current^2)
+el("changeA").onclick=()=>go(current^1)
+el("miss").onclick=()=>{
+  for(let n=1;n<=keys.length;n++){
+    const i=(current+n)%keys.length
+    if(answers.witness[i]!==target(i)){go(i);return}
+  }
+}
+el("miss").hidden=answers.witness.every((a,i)=>a===target(i))
+function reveal(v){
+  const wanted=target(current)
+  el("choice").textContent=(v===null?"":v===wanted?"You got it. ":"Check the wording. ")+(wanted?"The passage supports this answer.":"The passage does not support this answer.")
+  el("verdicts").replaceChildren()
+  for(const [k,name]of Object.entries(names)){
+    const row=el("verdicts").insertRow(),value=answers[k][current]
+    add(row,"th",name);add(row,"td",label(value));add(row,"td",value===wanted?"Right":"Miss")
+  }
+  const scores=cases[Math.floor(current/4)].answers.map((a,i)=>a+" "+margins[(current&~1)+i])
+  el("rank").textContent="Witness scores for this question — "+scores.join(" · ")+". Both scores can be negative. A higher score alone cannot establish support."
+  el("result").hidden=false
+}
+el("yes").onclick=()=>reveal(true)
+el("no").onclick=()=>reveal(false)
+el("show").onclick=()=>reveal(null)
+for(const k of ["stock","tuned","witness","strict"]){
+  const r=el("totals").insertRow()
+  add(r,"th",names[k]);add(r,"td",scores[k].complete+"/218");add(r,"td",scores[k].wrong_question+"/218")
+}
+el("summary").textContent="Witness ranked the expected answer higher on "+scores.ranking.witness.external+" of 218 choices. Hiding the passage reduced that to "+scores.without.preferred_original+". Showing only the two names or phrases, it picked the expected answer in both list orders on "+scores.mentions.both+" cases. Reversing the list flipped its preference "+scores.mentions.flips+" times. It accepted too many answers to changed questions to recommend as a filter."
+if(online)el("custom").href="#check"
+const inputs=["doc","query","first","second"]
+let epoch=0
+function clear(){epoch++;el("output").replaceChildren()}
+el("check").oninput=clear
+el("reuse").onclick=()=>{
+  clear()
+  const c=cases[Math.floor(current/4)]
+  const fields=[c.document,c.questions[Math.floor(current%4/2)],...c.answers]
+  inputs.forEach((id,i)=>el(id).value=fields[i])
+}
+el("check").onsubmit=async e=>{
+  e.preventDefault()
+  if(!online||el("send").disabled)return
+  clear()
+  const id=epoch
+  const [passage,question,first,second]=inputs.map(k=>el(k).value.trim())
+  const out=el("output")
+  if(!passage||!question||!first){out.textContent="Enter a passage, question and proposed answer.";return}
+  el("send").disabled=true
+  out.textContent="Checking…"
+  try{
+    const body={passage,question,answer:first,withhold:el("withhold").checked}
+    if(second)body.alternative=second
+    const r=await fetch("/check",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:AbortSignal.timeout(60000)})
+    const data=await r.json()
+    if(id!==epoch)return
+    if(!r.ok||!Number.isFinite(data.margin))throw new Error(data.error||"Could not check the answer.")
+    out.replaceChildren()
+    const labels=second?[first,second]:[first]
+    const scores=second?[data.margin,data.alternative]:[data.margin]
+    const table=add(out,"table","")
+    const row=table.insertRow()
+    for(const title of ["Answer","Passage",...(body.withhold?["Hidden"]:[])])add(row,"th",title)
+    const cell=score=>(score>0?"Yes":"No")+" ("+score+")"
+    labels.forEach((a,i)=>{
+      const row=table.insertRow()
+      add(row,"th",a);add(row,"td",cell(scores[i]))
+      if(body.withhold)add(row,"td",cell(data.withheld[i]))
+    })
+    if(second){
+      const preference=v=>v[0]===v[1]?"Tie":labels[v[0]>v[1]?0:1]
+      const row=table.insertRow()
+      add(row,"th","Higher score");add(row,"td",preference(scores))
+      if(body.withhold)add(row,"td",preference(data.withheld))
+    }
+    if(body.withhold)add(out,"p","Hidden replaces your passage with “[Passage withheld.]”. The model can still prefer an answer without seeing the source.")
+  }catch(err){
+    if(id===epoch)out.textContent=err.constructor===Error?err.message:"Could not reach the model. Try again."
+  }finally{el("send").disabled=false}
+}
+addEventListener("hashchange",()=>{clear();draw()});draw()
+</script>
+</html>

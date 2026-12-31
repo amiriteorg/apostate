@@ -29,8 +29,9 @@ Start with [MiniCPM-o 5.5](https://huggingface.co/openbmb/MiniCPM-o-5_5), a 35B-
 
 [Fish Audio Realtime1-Mini](https://github.com/fishaudio/fish-realtime) is the modular comparison. Its public [Thinker](https://huggingface.co/fishaudio/realtime1-mini-thinker) takes speech and outputs text or tool calls. The [turn detector](https://huggingface.co/fishaudio/realtime1-mini-atd) and speech synthesis are separate. Check the [Fish Audio Community License](https://github.com/fishaudio/fish-realtime/blob/main/LICENSE) before considering redistribution. MiniCPM is our first candidate for an Apache-2.0 base with an existing [Mac deployment path](https://github.com/OpenSQZ/MiniCPM-V-CookBook/blob/main/deployment/llama.cpp-omni/minicpmo_5_5_llamacpp_omni.md).
 
-## Three smaller releases that serve both
+## Four smaller releases that serve both
 
+- [**Witness 0.6B**](witness/README.md) checks a proposed answer against a passage. It accepted 70 of 218 answers supplied for the wrong question. Use it to find cases for a reader to inspect. Keep human verdicts for decisions about releasing Dissent or Cantor.
 - **Schism** could export one reversible edit with an off switch and a report of every answer it changed across full precision, 4-bit and another machine.
 - **Concordance** could retrieve the strongest passage that contradicts a draft answer. Delete that passage and test whether the model withdraws the claim. Start with the [local 0.6B encoder](concordance/README.md) and exact search as a control.
 - [**Inquest**](inquest/README.md) lets a reader judge a comparison before revealing each model’s verdict. A future study could use recordings. [Noels et al.](https://arxiv.org/abs/2504.03803) study refusal and omission. Our [first argument pilot](dissent/README.md) caught a further problem. A model can reproduce every number correctly and argue the comparison backwards.

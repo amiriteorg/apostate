@@ -8,6 +8,7 @@ from pathlib import Path
 
 import hearing
 import strict
+import without
 from data import HERE, checked
 from metrics import count, decisions, rank, ranking, report
 
@@ -138,7 +139,19 @@ def audit():
         check["test_margins"]
     ):
         raise ValueError("Saved model failed to replay")
+    pin = read("space/revision.json")
+    if (
+        check["model_sha256"] != pin["files"]["model.safetensors"]
+        or check["test_margins"] != new
+    ):
+        raise ValueError("Different checkpoint or replay margins")
     stats["ranking"] = ranking(results, check["original"])
+    withheld = lines("without.jsonl")
+    decisions([v for r in withheld for v in r["scores"]])
+    stats["without"] = without.compare(results, withheld)
+    lists = lines("mentions.jsonl")
+    decisions([v for r in lists for v in r["scores"]])
+    stats["mentions"] = without.list_results(results, lists)
     examples = list(hearing.original())
     if [r["key"] for r in check["original"]] != [t[0] for t in examples]:
         raise ValueError("Different original questions")

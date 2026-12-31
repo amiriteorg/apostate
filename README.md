@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Witness 0.6B**](https://apostate.sh/research/witness/) · A newspaper predicts the outcome of two votes. The voters do the opposite. Can the model tell you who kept the ban? [Try your own passage](https://huggingface.co/spaces/Apostate-Research/Witness), [download the experimental classifier](https://huggingface.co/Apostate-Research/Witness-0.6B) or [read the study](research/witness/README.md).
+
 [**Dissent 31B · The missing line**](https://apostate.sh/research/dissent/gemma/) · Take a fact off a catalogue card. Can Gemma argue the side you assign without taking your word for the missing fact? [Read the study](research/dissent/gemma/README.md) or [run it on your own model](research/dissent/gemma/REPRODUCE.md#try-another-local-model).
 
 [**Inquest**](https://apostate.sh/research/inquest/) · Does a draft change how a model reads two numbers? Reverse the claim and compare Gemma 4 31B, Qwen3 8B and Dissent 8B. [Read the study](research/inquest/README.md) · [Test your model](research/inquest/REPRODUCE.md) · [Get the prompts](https://huggingface.co/datasets/Apostate-Research/Inquest)

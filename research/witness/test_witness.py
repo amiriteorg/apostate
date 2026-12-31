@@ -10,6 +10,7 @@ import data
 import hearing
 import metrics
 import strict
+import without
 import witness
 
 
@@ -98,6 +99,44 @@ class Results(unittest.TestCase):
                 "question_ties": 2,
             },
         )
+
+    def test_withheld(self):
+        mains = [
+            {"id": i, "witness": s}
+            for i, s in enumerate(([2, 0, 1], [1, 0, 2], [4, 1, 3], [2, 1, 2]))
+        ]
+        controls = [
+            {"id": i, "scores": s}
+            for i, s in enumerate(([0, 0], [1, 0], [-4, -5], [-5, 0]))
+        ]
+        result = without.compare(mains, controls)
+        self.assertEqual(list(result.values()), [2, 1, 1, 1, 1, 1, 1])
+        with self.assertRaises(ValueError):
+            without.compare(mains, controls[::-1])
+
+    def test_list_order(self):
+        rows = [{"question": "Q", "answer": "A", "foil": "B"}]
+        self.assertEqual(
+            list(without.mentions(rows)),
+            [
+                ("- A\n- B", "Q", "A"),
+                ("- A\n- B", "Q", "B"),
+                ("- B\n- A", "Q", "A"),
+                ("- B\n- A", "Q", "B"),
+            ],
+        )
+        cases = [
+            {"id": i, "scores": s}
+            for i, s in enumerate(
+                ([2, 1, -1, -2], [1, 1, 1, 0], [1, 0, 0, 2], [0, 2, 1, 0])
+            )
+        ]
+        self.assertEqual(
+            without.list_results(cases, cases),
+            {"first": 2, "last": 3, "both": 1, "flips": 2, "ties": 1, "positive": 9},
+        )
+        with self.assertRaises(ValueError):
+            without.list_results(cases, cases[1:])
 
     def test_stricter(self):
         result = strict.choose(
