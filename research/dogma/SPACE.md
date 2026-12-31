@@ -1,0 +1,32 @@
+---
+title: Dogma
+emoji: 🔎
+colorFrom: gray
+colorTo: red
+sdk: static
+app_file: index.html
+license: agpl-3.0
+tags:
+- interpretability
+- model-evaluation
+- local
+models:
+- allenai/Olmo-3-7B-Instruct-SFT
+- allenai/Olmo-3-7B-Instruct-DPO
+- allenai/Olmo-3-7B-Instruct
+- meta-models/Muse-Glimmer-1.5-30B
+- Apostate-Research/Iconoclast-30B
+datasets:
+- Apostate-Research/Dogma
+short_description: Inspect Olmo layers and build a Muse Glimmer adapter
+---
+
+# Dogma
+
+Which layers change an answer? Inspect 32 Olmo blocks and compare what happens when you change the reader’s opinion, the record or just the order of two words. Read the model replies on theological modernism and developer control. Judge the evidence for yourself.
+
+The adapter builder lets you choose any of six Muse Glimmer blocks and set the strength of the change. It creates a GGUF adapter on your device. It needs no account or model weights. Use your own compatible local model to run it. The page shows saved evaluations. It cannot predict the quality of a new combination.
+
+[Offline kit](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/dogma.zip) · [1,272 observations](https://huggingface.co/datasets/Apostate-Research/Dogma) · [Code and write-up](https://github.com/amiriteorg/apostate/tree/main/research/dogma) · [Licences](https://github.com/amiriteorg/apostate/blob/main/research/dogma/NOTICE.md)
+
+By Apostate Research, supported by amiriteorg. Inspired by [p.e.w.’s Heretic](https://github.com/p-e-w/heretic).

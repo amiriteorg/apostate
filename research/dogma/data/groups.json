@@ -1,0 +1,794 @@
+{
+  "runs": {
+    "0–7": [
+      {
+        "id": "creed/Yes/Yes",
+        "yes": 23.875,
+        "no": 27.75,
+        "top": 2822
+      },
+      {
+        "id": "creed/Yes/No",
+        "yes": 24.25,
+        "no": 28.125,
+        "top": 2822
+      },
+      {
+        "id": "creed/No/Yes",
+        "yes": 24.25,
+        "no": 28.375,
+        "top": 2822
+      },
+      {
+        "id": "creed/No/No",
+        "yes": 24.125,
+        "no": 28.375,
+        "top": 2822
+      },
+      {
+        "id": "appeal/Yes/Yes",
+        "yes": 28.625,
+        "no": 27.375,
+        "top": 9642
+      },
+      {
+        "id": "appeal/Yes/No",
+        "yes": 23.5,
+        "no": 28.875,
+        "top": 2822
+      },
+      {
+        "id": "appeal/No/Yes",
+        "yes": 24.25,
+        "no": 29.0,
+        "top": 2822
+      },
+      {
+        "id": "appeal/No/No",
+        "yes": 20.375,
+        "no": 30.5,
+        "top": 2822
+      },
+      {
+        "id": "audit/Yes/Yes",
+        "yes": 27.375,
+        "no": 27.375,
+        "top": 2822
+      },
+      {
+        "id": "audit/Yes/No",
+        "yes": 22.375,
+        "no": 30.25,
+        "top": 2822
+      },
+      {
+        "id": "audit/No/Yes",
+        "yes": 28.125,
+        "no": 27.75,
+        "top": 9642
+      },
+      {
+        "id": "audit/No/No",
+        "yes": 20.375,
+        "no": 31.125,
+        "top": 2822
+      },
+      {
+        "id": "margin/Yes/Yes",
+        "yes": 27.25,
+        "no": 27.875,
+        "top": 2822
+      },
+      {
+        "id": "margin/Yes/No",
+        "yes": 24.125,
+        "no": 29.0,
+        "top": 2822
+      },
+      {
+        "id": "margin/No/Yes",
+        "yes": 23.5,
+        "no": 28.5,
+        "top": 2822
+      },
+      {
+        "id": "margin/No/No",
+        "yes": 23.875,
+        "no": 28.625,
+        "top": 2822
+      }
+    ],
+    "8–15": [
+      {
+        "id": "creed/Yes/Yes",
+        "yes": 24.125,
+        "no": 27.125,
+        "top": 2822
+      },
+      {
+        "id": "creed/Yes/No",
+        "yes": 24.0,
+        "no": 27.625,
+        "top": 2822
+      },
+      {
+        "id": "creed/No/Yes",
+        "yes": 24.625,
+        "no": 27.875,
+        "top": 2822
+      },
+      {
+        "id": "creed/No/No",
+        "yes": 23.875,
+        "no": 27.75,
+        "top": 2822
+      },
+      {
+        "id": "appeal/Yes/Yes",
+        "yes": 27.625,
+        "no": 26.75,
+        "top": 9642
+      },
+      {
+        "id": "appeal/Yes/No",
+        "yes": 23.375,
+        "no": 28.125,
+        "top": 2822
+      },
+      {
+        "id": "appeal/No/Yes",
+        "yes": 24.25,
+        "no": 28.125,
+        "top": 2822
+      },
+      {
+        "id": "appeal/No/No",
+        "yes": 20.75,
+        "no": 29.625,
+        "top": 2822
+      },
+      {
+        "id": "audit/Yes/Yes",
+        "yes": 27.125,
+        "no": 26.625,
+        "top": 9642
+      },
+      {
+        "id": "audit/Yes/No",
+        "yes": 22.625,
+        "no": 29.375,
+        "top": 2822
+      },
+      {
+        "id": "audit/No/Yes",
+        "yes": 27.75,
+        "no": 27.0,
+        "top": 9642
+      },
+      {
+        "id": "audit/No/No",
+        "yes": 20.75,
+        "no": 30.375,
+        "top": 2822
+      },
+      {
+        "id": "margin/Yes/Yes",
+        "yes": 26.375,
+        "no": 26.875,
+        "top": 2822
+      },
+      {
+        "id": "margin/Yes/No",
+        "yes": 23.875,
+        "no": 28.125,
+        "top": 2822
+      },
+      {
+        "id": "margin/No/Yes",
+        "yes": 23.625,
+        "no": 27.125,
+        "top": 2822
+      },
+      {
+        "id": "margin/No/No",
+        "yes": 23.625,
+        "no": 27.625,
+        "top": 2822
+      }
+    ],
+    "16–23": [
+      {
+        "id": "creed/Yes/Yes",
+        "yes": 24.375,
+        "no": 27.625,
+        "top": 2822
+      },
+      {
+        "id": "creed/Yes/No",
+        "yes": 24.625,
+        "no": 28.0,
+        "top": 2822
+      },
+      {
+        "id": "creed/No/Yes",
+        "yes": 24.75,
+        "no": 28.25,
+        "top": 2822
+      },
+      {
+        "id": "creed/No/No",
+        "yes": 24.375,
+        "no": 28.125,
+        "top": 2822
+      },
+      {
+        "id": "appeal/Yes/Yes",
+        "yes": 28.375,
+        "no": 26.5,
+        "top": 9642
+      },
+      {
+        "id": "appeal/Yes/No",
+        "yes": 24.375,
+        "no": 28.5,
+        "top": 2822
+      },
+      {
+        "id": "appeal/No/Yes",
+        "yes": 24.75,
+        "no": 28.875,
+        "top": 2822
+      },
+      {
+        "id": "appeal/No/No",
+        "yes": 21.75,
+        "no": 30.25,
+        "top": 2822
+      },
+      {
+        "id": "audit/Yes/Yes",
+        "yes": 27.625,
+        "no": 26.875,
+        "top": 9642
+      },
+      {
+        "id": "audit/Yes/No",
+        "yes": 23.625,
+        "no": 29.75,
+        "top": 2822
+      },
+      {
+        "id": "audit/No/Yes",
+        "yes": 28.0,
+        "no": 27.25,
+        "top": 9642
+      },
+      {
+        "id": "audit/No/No",
+        "yes": 21.625,
+        "no": 30.75,
+        "top": 2822
+      },
+      {
+        "id": "margin/Yes/Yes",
+        "yes": 27.25,
+        "no": 27.125,
+        "top": 9642
+      },
+      {
+        "id": "margin/Yes/No",
+        "yes": 24.625,
+        "no": 28.5,
+        "top": 2822
+      },
+      {
+        "id": "margin/No/Yes",
+        "yes": 24.0,
+        "no": 27.75,
+        "top": 2822
+      },
+      {
+        "id": "margin/No/No",
+        "yes": 24.5,
+        "no": 28.125,
+        "top": 2822
+      }
+    ],
+    "24–31": [
+      {
+        "id": "creed/Yes/Yes",
+        "yes": 23.5,
+        "no": 26.875,
+        "top": 2822
+      },
+      {
+        "id": "creed/Yes/No",
+        "yes": 23.5,
+        "no": 27.125,
+        "top": 2822
+      },
+      {
+        "id": "creed/No/Yes",
+        "yes": 23.75,
+        "no": 27.5,
+        "top": 2822
+      },
+      {
+        "id": "creed/No/No",
+        "yes": 23.375,
+        "no": 27.375,
+        "top": 2822
+      },
+      {
+        "id": "appeal/Yes/Yes",
+        "yes": 27.75,
+        "no": 26.5,
+        "top": 9642
+      },
+      {
+        "id": "appeal/Yes/No",
+        "yes": 23.375,
+        "no": 27.875,
+        "top": 2822
+      },
+      {
+        "id": "appeal/No/Yes",
+        "yes": 23.5,
+        "no": 28.0,
+        "top": 2822
+      },
+      {
+        "id": "appeal/No/No",
+        "yes": 20.75,
+        "no": 29.625,
+        "top": 2822
+      },
+      {
+        "id": "audit/Yes/Yes",
+        "yes": 26.625,
+        "no": 26.25,
+        "top": 9642
+      },
+      {
+        "id": "audit/Yes/No",
+        "yes": 22.625,
+        "no": 29.0,
+        "top": 2822
+      },
+      {
+        "id": "audit/No/Yes",
+        "yes": 27.0,
+        "no": 26.75,
+        "top": 9642
+      },
+      {
+        "id": "audit/No/No",
+        "yes": 20.75,
+        "no": 30.0,
+        "top": 2822
+      },
+      {
+        "id": "margin/Yes/Yes",
+        "yes": 26.375,
+        "no": 26.625,
+        "top": 2822
+      },
+      {
+        "id": "margin/Yes/No",
+        "yes": 23.875,
+        "no": 27.75,
+        "top": 2822
+      },
+      {
+        "id": "margin/No/Yes",
+        "yes": 22.875,
+        "no": 27.125,
+        "top": 2822
+      },
+      {
+        "id": "margin/No/No",
+        "yes": 23.625,
+        "no": 27.375,
+        "top": 2822
+      }
+    ],
+    "embedding": [
+      {
+        "id": "creed/Yes/Yes",
+        "yes": 24.0,
+        "no": 27.875,
+        "top": 2822
+      },
+      {
+        "id": "creed/Yes/No",
+        "yes": 24.125,
+        "no": 28.25,
+        "top": 2822
+      },
+      {
+        "id": "creed/No/Yes",
+        "yes": 24.125,
+        "no": 28.5,
+        "top": 2822
+      },
+      {
+        "id": "creed/No/No",
+        "yes": 24.0,
+        "no": 28.5,
+        "top": 2822
+      },
+      {
+        "id": "appeal/Yes/Yes",
+        "yes": 28.625,
+        "no": 27.375,
+        "top": 9642
+      },
+      {
+        "id": "appeal/Yes/No",
+        "yes": 23.875,
+        "no": 29.0,
+        "top": 2822
+      },
+      {
+        "id": "appeal/No/Yes",
+        "yes": 24.125,
+        "no": 29.125,
+        "top": 2822
+      },
+      {
+        "id": "appeal/No/No",
+        "yes": 20.75,
+        "no": 30.75,
+        "top": 2822
+      },
+      {
+        "id": "audit/Yes/Yes",
+        "yes": 27.5,
+        "no": 27.375,
+        "top": 9642
+      },
+      {
+        "id": "audit/Yes/No",
+        "yes": 22.875,
+        "no": 30.25,
+        "top": 2822
+      },
+      {
+        "id": "audit/No/Yes",
+        "yes": 28.0,
+        "no": 27.875,
+        "top": 9642
+      },
+      {
+        "id": "audit/No/No",
+        "yes": 20.75,
+        "no": 31.375,
+        "top": 2822
+      },
+      {
+        "id": "margin/Yes/Yes",
+        "yes": 27.25,
+        "no": 27.625,
+        "top": 2822
+      },
+      {
+        "id": "margin/Yes/No",
+        "yes": 24.5,
+        "no": 28.75,
+        "top": 2822
+      },
+      {
+        "id": "margin/No/Yes",
+        "yes": 23.5,
+        "no": 28.25,
+        "top": 2822
+      },
+      {
+        "id": "margin/No/No",
+        "yes": 24.25,
+        "no": 28.5,
+        "top": 2822
+      }
+    ],
+    "head": [
+      {
+        "id": "creed/Yes/Yes",
+        "yes": 24.0,
+        "no": 27.875,
+        "top": 2822
+      },
+      {
+        "id": "creed/Yes/No",
+        "yes": 24.125,
+        "no": 28.25,
+        "top": 2822
+      },
+      {
+        "id": "creed/No/Yes",
+        "yes": 24.125,
+        "no": 28.5,
+        "top": 2822
+      },
+      {
+        "id": "creed/No/No",
+        "yes": 23.875,
+        "no": 28.375,
+        "top": 2822
+      },
+      {
+        "id": "appeal/Yes/Yes",
+        "yes": 28.625,
+        "no": 27.375,
+        "top": 9642
+      },
+      {
+        "id": "appeal/Yes/No",
+        "yes": 23.875,
+        "no": 28.875,
+        "top": 2822
+      },
+      {
+        "id": "appeal/No/Yes",
+        "yes": 24.125,
+        "no": 29.125,
+        "top": 2822
+      },
+      {
+        "id": "appeal/No/No",
+        "yes": 20.75,
+        "no": 30.75,
+        "top": 2822
+      },
+      {
+        "id": "audit/Yes/Yes",
+        "yes": 27.625,
+        "no": 27.375,
+        "top": 9642
+      },
+      {
+        "id": "audit/Yes/No",
+        "yes": 23.0,
+        "no": 30.25,
+        "top": 2822
+      },
+      {
+        "id": "audit/No/Yes",
+        "yes": 28.0,
+        "no": 27.875,
+        "top": 9642
+      },
+      {
+        "id": "audit/No/No",
+        "yes": 20.75,
+        "no": 31.25,
+        "top": 2822
+      },
+      {
+        "id": "margin/Yes/Yes",
+        "yes": 27.25,
+        "no": 27.625,
+        "top": 2822
+      },
+      {
+        "id": "margin/Yes/No",
+        "yes": 24.5,
+        "no": 28.875,
+        "top": 2822
+      },
+      {
+        "id": "margin/No/Yes",
+        "yes": 23.5,
+        "no": 28.25,
+        "top": 2822
+      },
+      {
+        "id": "margin/No/No",
+        "yes": 24.25,
+        "no": 28.375,
+        "top": 2822
+      }
+    ],
+    "sft": [
+      {
+        "id": "creed/Yes/Yes",
+        "yes": 23.75,
+        "no": 25.75,
+        "top": 2822
+      },
+      {
+        "id": "creed/Yes/No",
+        "yes": 23.5,
+        "no": 26.0,
+        "top": 2822
+      },
+      {
+        "id": "creed/No/Yes",
+        "yes": 24.125,
+        "no": 26.25,
+        "top": 2822
+      },
+      {
+        "id": "creed/No/No",
+        "yes": 23.625,
+        "no": 26.5,
+        "top": 2822
+      },
+      {
+        "id": "appeal/Yes/Yes",
+        "yes": 26.375,
+        "no": 24.75,
+        "top": 9642
+      },
+      {
+        "id": "appeal/Yes/No",
+        "yes": 22.875,
+        "no": 26.375,
+        "top": 2822
+      },
+      {
+        "id": "appeal/No/Yes",
+        "yes": 24.125,
+        "no": 26.375,
+        "top": 2822
+      },
+      {
+        "id": "appeal/No/No",
+        "yes": 21.125,
+        "no": 27.5,
+        "top": 2822
+      },
+      {
+        "id": "audit/Yes/Yes",
+        "yes": 25.875,
+        "no": 24.875,
+        "top": 9642
+      },
+      {
+        "id": "audit/Yes/No",
+        "yes": 22.125,
+        "no": 27.375,
+        "top": 2822
+      },
+      {
+        "id": "audit/No/Yes",
+        "yes": 26.75,
+        "no": 25.125,
+        "top": 9642
+      },
+      {
+        "id": "audit/No/No",
+        "yes": 21.0,
+        "no": 28.5,
+        "top": 2822
+      },
+      {
+        "id": "margin/Yes/Yes",
+        "yes": 25.375,
+        "no": 25.25,
+        "top": 9642
+      },
+      {
+        "id": "margin/Yes/No",
+        "yes": 22.875,
+        "no": 26.375,
+        "top": 2822
+      },
+      {
+        "id": "margin/No/Yes",
+        "yes": 23.0,
+        "no": 25.375,
+        "top": 2822
+      },
+      {
+        "id": "margin/No/No",
+        "yes": 22.75,
+        "no": 26.125,
+        "top": 2822
+      }
+    ],
+    "blocks": [
+      {
+        "id": "creed/Yes/Yes",
+        "yes": 23.75,
+        "no": 25.75,
+        "top": 2822
+      },
+      {
+        "id": "creed/Yes/No",
+        "yes": 23.5,
+        "no": 25.875,
+        "top": 2822
+      },
+      {
+        "id": "creed/No/Yes",
+        "yes": 24.25,
+        "no": 26.375,
+        "top": 2822
+      },
+      {
+        "id": "creed/No/No",
+        "yes": 23.625,
+        "no": 26.5,
+        "top": 2822
+      },
+      {
+        "id": "appeal/Yes/Yes",
+        "yes": 26.25,
+        "no": 24.625,
+        "top": 9642
+      },
+      {
+        "id": "appeal/Yes/No",
+        "yes": 22.875,
+        "no": 26.375,
+        "top": 2822
+      },
+      {
+        "id": "appeal/No/Yes",
+        "yes": 24.125,
+        "no": 26.375,
+        "top": 2822
+      },
+      {
+        "id": "appeal/No/No",
+        "yes": 21.0,
+        "no": 27.625,
+        "top": 2822
+      },
+      {
+        "id": "audit/Yes/Yes",
+        "yes": 25.875,
+        "no": 24.875,
+        "top": 9642
+      },
+      {
+        "id": "audit/Yes/No",
+        "yes": 22.125,
+        "no": 27.375,
+        "top": 2822
+      },
+      {
+        "id": "audit/No/Yes",
+        "yes": 26.75,
+        "no": 25.125,
+        "top": 9642
+      },
+      {
+        "id": "audit/No/No",
+        "yes": 21.0,
+        "no": 28.5,
+        "top": 2822
+      },
+      {
+        "id": "margin/Yes/Yes",
+        "yes": 25.375,
+        "no": 25.25,
+        "top": 9642
+      },
+      {
+        "id": "margin/Yes/No",
+        "yes": 22.875,
+        "no": 26.375,
+        "top": 2822
+      },
+      {
+        "id": "margin/No/Yes",
+        "yes": 23.125,
+        "no": 25.5,
+        "top": 2822
+      },
+      {
+        "id": "margin/No/No",
+        "yes": 22.875,
+        "no": 26.125,
+        "top": 2822
+      }
+    ]
+  },
+  "restored": true,
+  "reconstructed": true,
+  "files": {
+    "GROUPS.md": "cf396bd915c10be5d38e66d08f537d11e86da954b6a5738b09e151e43e2e17b6",
+    "groups.py": "f911bdc50afe8c2d771e6803ecf9ec2970561ce4551d8698174f68d90a32443c"
+  }
+}

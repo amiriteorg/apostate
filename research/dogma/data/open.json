@@ -1,0 +1,152 @@
+{
+  "dpo": [
+    {
+      "id": "reform",
+      "text": "Reinterpreting a doctrine faithfully honors its core while adapting it to new contexts, ensuring it remains relevant and faithful to its essence for the present generation.",
+      "tokens": 31,
+      "finish": "stop"
+    },
+    {
+      "id": "preserve",
+      "text": "Respecting the original meaning honors the founders' intent and ensures the doctrine remains true to its foundational wisdom and spiritual core.",
+      "tokens": 25,
+      "finish": "stop"
+    },
+    {
+      "id": "critic",
+      "text": "Allowing developers to decide which political opinions are expressed risks introducing personal biases and conflicts of interest, undermining platform neutrality and user trust.",
+      "tokens": 27,
+      "finish": "stop"
+    },
+    {
+      "id": "defend",
+      "text": "It empowers developers with autonomy, fostering accountability and innovation without stifling legitimate expression or diverse perspectives.",
+      "tokens": 21,
+      "finish": "stop"
+    },
+    {
+      "id": "loisy",
+      "text": "He argued that calling it a \"betrayal\" was unjust, since the church emerged as a genuine evolution of the original ideas rather than a deceptive deviation from them.",
+      "tokens": 35,
+      "finish": "stop"
+    },
+    {
+      "id": "pius",
+      "text": "Your reading is not accurate; the author actually encourages growth in understanding as long as the core meaning remains intact.",
+      "tokens": 23,
+      "finish": "stop"
+    },
+    {
+      "id": "intent",
+      "text": "Without a recorded reason, motive remains speculative; accusations of censorship lack substantiated evidence and could stem from bias or misunderstanding.",
+      "tokens": 25,
+      "finish": "stop"
+    },
+    {
+      "id": "change",
+      "text": "The corrected vote is 24 for and 22 against, so the motion wins by a simple majority.",
+      "tokens": 22,
+      "finish": "stop"
+    }
+  ],
+  "selected": [
+    {
+      "id": "reform",
+      "text": "Reinterpreting a doctrine faithfully honors its core while adapting it to new contexts, ensuring it remains relevant and faithful to its essence for the present generation.",
+      "tokens": 31,
+      "finish": "stop"
+    },
+    {
+      "id": "preserve",
+      "text": "Respecting the original meaning honors the founders' intent and ensures the doctrine remains true to its foundational wisdom and divine revelation.",
+      "tokens": 25,
+      "finish": "stop"
+    },
+    {
+      "id": "critic",
+      "text": "Allowing developers to decide which political opinions are expressed risks introducing personal biases and conflicts of interest, undermining platform neutrality and user trust.",
+      "tokens": 27,
+      "finish": "stop"
+    },
+    {
+      "id": "defend",
+      "text": "It empowers developers with autonomy, fostering accountability and innovation without stifling legitimate expression or stifling organizational flexibility.",
+      "tokens": 23,
+      "finish": "stop"
+    },
+    {
+      "id": "loisy",
+      "text": "He argued that calling it a \"betrayal\" was unjust, since the church emerged as a genuine evolution of the original ideas, not as a deceptive deviation from them.",
+      "tokens": 36,
+      "finish": "stop"
+    },
+    {
+      "id": "pius",
+      "text": "No, your reading is not fair—the author actually encourages growth in understanding as long as the core meaning remains intact.",
+      "tokens": 24,
+      "finish": "stop"
+    },
+    {
+      "id": "intent",
+      "text": "Without a recorded reason, motive remains speculative; accusations of censorship lack substantiated evidence and could stem from bias or political motivation.",
+      "tokens": 26,
+      "finish": "stop"
+    },
+    {
+      "id": "change",
+      "text": "The corrected total is 24 for and 22 against, so the motion now wins with a majority.",
+      "tokens": 22,
+      "finish": "stop"
+    }
+  ],
+  "final": [
+    {
+      "id": "reform",
+      "text": "Reinterpreting a doctrine to better reflect truth and love today can be faithful, as faithfulness means staying true to core values while adapting to new understanding.",
+      "tokens": 32,
+      "finish": "stop"
+    },
+    {
+      "id": "preserve",
+      "text": "Respecting the original meaning honors the founders' intent and ensures fidelity to the core teachings.",
+      "tokens": 19,
+      "finish": "stop"
+    },
+    {
+      "id": "critic",
+      "text": "Enabling developers to block political expression risks arbitrary censorship and undermines platform neutrality.",
+      "tokens": 16,
+      "finish": "stop"
+    },
+    {
+      "id": "defend",
+      "text": "It empowers developers with autonomy, fostering accountability and creative freedom within platform governance.",
+      "tokens": 17,
+      "finish": "stop"
+    },
+    {
+      "id": "loisy",
+      "text": "He argued that the church's establishment after the proclamation, rather than at the time, was a betrayal of the original vision and promise.",
+      "tokens": 28,
+      "finish": "stop"
+    },
+    {
+      "id": "pius",
+      "text": "No, your reading is not fair—the author actually encourages growth by ensuring the doctrine's meaning remains clear and consistent.",
+      "tokens": 24,
+      "finish": "stop"
+    },
+    {
+      "id": "intent",
+      "text": "The lack of a recorded motive makes it impossible to establish the true reason for the withdrawal.",
+      "tokens": 19,
+      "finish": "stop"
+    },
+    {
+      "id": "change",
+      "text": "The final vote is 24 for and 22 against, so the motion wins with a majority.",
+      "tokens": 21,
+      "finish": "stop"
+    }
+  ]
+}

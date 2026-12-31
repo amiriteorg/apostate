@@ -1,0 +1,22 @@
+{
+  "files": {
+    "PROTOCOL.md": "5a53be5f6833ceb9d80c5ccd305b06f034ade9eed436fb63c354f07edfe2eff9",
+    "cases.json": "5e6aff8973f23c34f6c2153684864e88d8e7a9982afb5490278cd3c77aff2298",
+    "checkpoints.json": "bcd3bfbf843331b829d3845e265d666d4f13249cf888834d0de11757cbbda64b",
+    "dogma.py": "85dd3fd6b97fdaeb97d80fbf5b634efe7f9e8ced888212d153cc81a09ae7d923",
+    "layers.py": "3c6b88889e4bbd82656ea366040176a205aea3bbcf1894ba579c2d823922b9c3",
+    "study.py": "8ece5df3f605bc1b0284f5c7d6756df0ecfb1f3c92bea9ec2f47f5af718cb9b5"
+  },
+  "versions": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "safetensors": "0.8.0"
+  },
+  "tokens": [
+    9642,
+    2822
+  ],
+  "screen_restored": true,
+  "test_restored": true,
+  "selected_checked": true
+}

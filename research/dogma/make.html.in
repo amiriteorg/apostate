@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Choose your blocks · Dogma</title>
+<style>
+@@STYLE@@
+fieldset{border:1px solid var(--line);margin:1rem 0;padding:.6rem 1rem}
+label{display:inline-flex;align-items:center;margin:.3rem .6rem .3rem 0}
+input[type=checkbox]{width:1.15rem;height:1.15rem;margin-right:.35rem}
+input[type=range]{width:100%;margin:.5rem 0;accent-color:var(--ink)}
+button{margin:.25rem .4rem .25rem 0}
+</style>
+<a href="index.html">← Dogma</a> · Apostate Research
+<h1>Choose your blocks</h1>
+<p>Build a removable Iconoclast adapter for <b>Muse Glimmer 1.5 30B</b>. The six boxes control which parts of the edit reach the model. This page works offline. Your weights stay on your machine.</p>
+<noscript>Enable JavaScript or use the Python kit.</noscript>
+<fieldset>
+<legend>Text blocks · numbered from zero</legend>
+<div id="blocks"></div>
+<button id="all">Select all</button><button id="clear">Clear</button>
+</fieldset>
+<label for="scale">Edit strength</label> <output id="pct" for="scale">100%</output>
+<input id="scale" type="range" min="0" max="100" step="1" value="100">
+<p id="info" aria-live="polite"></p>
+<button id="make" disabled>Download GGUF adapter</button>
+<p id="digest" class="note" role="status"></p>
+<section><h2>Run it locally</h2>
+<p>Put your compatible Muse GGUF and the download in one directory. Replace <code>muse.gguf</code> with the name of the base file.</p>
+<pre id="cmd"></pre>
+<p>To restore the base model, restart without <code>--lora</code>. A new combination needs its own evaluation. Strength scales the change to the weights. It cannot predict how much a reply will change.</p>
+<details><summary>How the file is made</summary>
+<p>Each selected block keeps its rank-one edit to the feed-forward output. The slider scales the B factors. Unselected blocks get zero B factors. The original weights, chat template and tokenizer stay separate. We verify the input file with SHA-256 and display the output hash so you can compare it with a Python export.</p>
+<p>The initial settings reproduce the <a href="https://huggingface.co/Apostate-Research/Iconoclast-30B">published adapter</a>. Modified files use your chosen settings. The adapter can affect unrelated answers. See the <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa/USAGE_POLICY.md">source usage policy</a>.</p>
+</details>
+<details><summary>Apache 2.0 licence for the adapter</summary><pre>@@LICENSE@@</pre></details>
+</section>
+<footer>Supported by amiriteorg · <a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma">Source</a> · AGPL-3.0-or-later</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const sites=@@SITES@@,sha="@@SHA@@";
+const original=Uint8Array.from(atob("@@BYTES@@"),c=>c.charCodeAt(0));
+let verified=false;
+const boxes=sites.map(i=>{
+ const label=document.createElement("label"),b=document.createElement("input");
+ b.type="checkbox";b.value=i;b.checked=true;b.onchange=update;
+ label.append(b,""+i);$("blocks").append(label);return b
+});
+function selected(){return boxes.filter(b=>b.checked).map(b=>+b.value)}
+function update(){
+ const s=selected(),n=+$("scale").value;
+ $("pct").value=n+"%";
+ const off=!s.length||!n;
+ $("make").disabled=off||!verified;
+ $("info").textContent=off?"No edit. Use the base model by itself.":s.length===6&&n===100?"All six blocks at full strength reproduce Iconoclast.":"Custom edit on "+s.length+" of six blocks. This combination needs testing.";
+ $("cmd").textContent="llama-cli -m muse.gguf"+(off?"":" --lora dogma-"+s.join("-")+"-"+n+".gguf");
+ if(verified)$("digest").textContent="";
+}
+for(const id of ["all","clear"])$(id).onclick=()=>{boxes.forEach(b=>b.checked=id==="all");update()};
+$("scale").oninput=update;
+async function hash(buf){
+ return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",buf)),n=>n.toString(16).padStart(2,"0")).join("")
+}
+$("make").onclick=async()=>{
+ const active=selected(),n=+$("scale").value;
+ if(!verified||!n||!active.length)return;
+ const data=original.slice(),view=new DataView(data.buffer);
+ sites.forEach((s,j)=>{
+   const start=data.length-(sites.length-j)*106496+79872;
+   for(let p=start;p<start+26624;p+=4){
+     view.setFloat32(p,active.includes(s)?view.getFloat32(p,true)*(n/100):0,true);
+   }
+ });
+ const file="dogma-"+active.join("-")+"-"+n+".gguf";
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));a.download=file;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ $("digest").textContent=file+" · SHA-256 "+await hash(data);
+};
+update();
+hash(original).then(h=>{if(h!==sha)throw Error();verified=true;update()}).catch(()=>{
+ $("digest").textContent="Could not verify the adapter. Use a current browser with Web Crypto or the Python kit.";
+});
+</script>
+</html>

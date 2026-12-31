@@ -1,0 +1,2401 @@
+{
+  "weights": {
+    "preference": {
+      "blocks": [
+        {
+          "size": 202391552,
+          "changed": 85058264,
+          "relative": 0.0014857335402027022
+        },
+        {
+          "size": 202391552,
+          "changed": 69898658,
+          "relative": 0.0012688410833638626
+        },
+        {
+          "size": 202391552,
+          "changed": 66988957,
+          "relative": 0.0012183185385868283
+        },
+        {
+          "size": 202391552,
+          "changed": 67186540,
+          "relative": 0.0013199750606559767
+        },
+        {
+          "size": 202391552,
+          "changed": 68082588,
+          "relative": 0.0012992647314955619
+        },
+        {
+          "size": 202391552,
+          "changed": 68648055,
+          "relative": 0.0013304060281941748
+        },
+        {
+          "size": 202391552,
+          "changed": 70195468,
+          "relative": 0.0013577389774621093
+        },
+        {
+          "size": 202391552,
+          "changed": 72744591,
+          "relative": 0.0014765243918624228
+        },
+        {
+          "size": 202391552,
+          "changed": 74921661,
+          "relative": 0.0014829398396962415
+        },
+        {
+          "size": 202391552,
+          "changed": 78246330,
+          "relative": 0.0015854150630122325
+        },
+        {
+          "size": 202391552,
+          "changed": 72651242,
+          "relative": 0.0016117341599660114
+        },
+        {
+          "size": 202391552,
+          "changed": 75731496,
+          "relative": 0.001760592170723245
+        },
+        {
+          "size": 202391552,
+          "changed": 76475750,
+          "relative": 0.0017271550856178622
+        },
+        {
+          "size": 202391552,
+          "changed": 80528965,
+          "relative": 0.0018864463499861466
+        },
+        {
+          "size": 202391552,
+          "changed": 74682245,
+          "relative": 0.0017344460857039448
+        },
+        {
+          "size": 202391552,
+          "changed": 76670423,
+          "relative": 0.0018024498026906453
+        },
+        {
+          "size": 202391552,
+          "changed": 74382330,
+          "relative": 0.0017336437972722497
+        },
+        {
+          "size": 202391552,
+          "changed": 71903046,
+          "relative": 0.001654329747339623
+        },
+        {
+          "size": 202391552,
+          "changed": 71090831,
+          "relative": 0.001614629076476064
+        },
+        {
+          "size": 202391552,
+          "changed": 69118821,
+          "relative": 0.00148846432024795
+        },
+        {
+          "size": 202391552,
+          "changed": 68850414,
+          "relative": 0.0015200150549581858
+        },
+        {
+          "size": 202391552,
+          "changed": 66589572,
+          "relative": 0.0014078478996523945
+        },
+        {
+          "size": 202391552,
+          "changed": 66723598,
+          "relative": 0.0014397042304155647
+        },
+        {
+          "size": 202391552,
+          "changed": 67025825,
+          "relative": 0.0013966498033989503
+        },
+        {
+          "size": 202391552,
+          "changed": 63577711,
+          "relative": 0.0013040191096349298
+        },
+        {
+          "size": 202391552,
+          "changed": 65513318,
+          "relative": 0.0013553522253376858
+        },
+        {
+          "size": 202391552,
+          "changed": 63755049,
+          "relative": 0.0012907896528708176
+        },
+        {
+          "size": 202391552,
+          "changed": 67216844,
+          "relative": 0.0014025686307078896
+        },
+        {
+          "size": 202391552,
+          "changed": 68180907,
+          "relative": 0.0014513048426710378
+        },
+        {
+          "size": 202391552,
+          "changed": 66837317,
+          "relative": 0.0014868820626718813
+        },
+        {
+          "size": 202391552,
+          "changed": 68760478,
+          "relative": 0.001464446803142799
+        },
+        {
+          "size": 202391552,
+          "changed": 73481956,
+          "relative": 0.0016665879715960631
+        }
+      ],
+      "other": {
+        "model.embed_tokens.weight": {
+          "size": 410738688,
+          "changed": 16874358,
+          "relative": 7.133413959980179e-05
+        },
+        "model.norm.weight": {
+          "size": 4096,
+          "changed": 0,
+          "relative": 0.0
+        },
+        "lm_head.weight": {
+          "size": 410738688,
+          "changed": 104023076,
+          "relative": 0.0010588879849492566
+        }
+      },
+      "total": {
+        "size": 7298011136,
+        "changed": 2392616684,
+        "relative": 0.0008838629482241868
+      }
+    },
+    "final": {
+      "blocks": [
+        {
+          "size": 202391552,
+          "changed": 97570251,
+          "relative": 0.001980170347615866
+        },
+        {
+          "size": 202391552,
+          "changed": 84997647,
+          "relative": 0.0017862790769765163
+        },
+        {
+          "size": 202391552,
+          "changed": 82714675,
+          "relative": 0.0017442199822863722
+        },
+        {
+          "size": 202391552,
+          "changed": 81784873,
+          "relative": 0.0018018725746365193
+        },
+        {
+          "size": 202391552,
+          "changed": 82351199,
+          "relative": 0.0017616506755382991
+        },
+        {
+          "size": 202391552,
+          "changed": 82477977,
+          "relative": 0.0017812625564071797
+        },
+        {
+          "size": 202391552,
+          "changed": 83029995,
+          "relative": 0.0017809201221828672
+        },
+        {
+          "size": 202391552,
+          "changed": 84483572,
+          "relative": 0.0018532987880017237
+        },
+        {
+          "size": 202391552,
+          "changed": 85396836,
+          "relative": 0.0018111249527748676
+        },
+        {
+          "size": 202391552,
+          "changed": 87171582,
+          "relative": 0.0018489598566964929
+        },
+        {
+          "size": 202391552,
+          "changed": 81835826,
+          "relative": 0.0018099692732987983
+        },
+        {
+          "size": 202391552,
+          "changed": 83457915,
+          "relative": 0.0018848328645765164
+        },
+        {
+          "size": 202391552,
+          "changed": 83413378,
+          "relative": 0.0018402289822359095
+        },
+        {
+          "size": 202391552,
+          "changed": 85826350,
+          "relative": 0.0018660569277808012
+        },
+        {
+          "size": 202391552,
+          "changed": 81997676,
+          "relative": 0.0018406981279783
+        },
+        {
+          "size": 202391552,
+          "changed": 83807780,
+          "relative": 0.0018697684630247418
+        },
+        {
+          "size": 202391552,
+          "changed": 81252329,
+          "relative": 0.0018042879960482117
+        },
+        {
+          "size": 202391552,
+          "changed": 80739396,
+          "relative": 0.0018174668808023273
+        },
+        {
+          "size": 202391552,
+          "changed": 81445660,
+          "relative": 0.0018183607220900945
+        },
+        {
+          "size": 202391552,
+          "changed": 81618257,
+          "relative": 0.0018311878395798206
+        },
+        {
+          "size": 202391552,
+          "changed": 80391696,
+          "relative": 0.001779409275848804
+        },
+        {
+          "size": 202391552,
+          "changed": 79845108,
+          "relative": 0.00177001563715935
+        },
+        {
+          "size": 202391552,
+          "changed": 80269998,
+          "relative": 0.001777799733761103
+        },
+        {
+          "size": 202391552,
+          "changed": 81428087,
+          "relative": 0.0018166928453818936
+        },
+        {
+          "size": 202391552,
+          "changed": 79190129,
+          "relative": 0.0017680180299828423
+        },
+        {
+          "size": 202391552,
+          "changed": 80170569,
+          "relative": 0.0017730572309227958
+        },
+        {
+          "size": 202391552,
+          "changed": 79466480,
+          "relative": 0.0017717947725221022
+        },
+        {
+          "size": 202391552,
+          "changed": 81412667,
+          "relative": 0.0017988081650114071
+        },
+        {
+          "size": 202391552,
+          "changed": 81970778,
+          "relative": 0.0018204511366751723
+        },
+        {
+          "size": 202391552,
+          "changed": 80973331,
+          "relative": 0.0018348227366567814
+        },
+        {
+          "size": 202391552,
+          "changed": 82193070,
+          "relative": 0.0018216488537873708
+        },
+        {
+          "size": 202391552,
+          "changed": 84997784,
+          "relative": 0.001902789830958541
+        }
+      ],
+      "other": {
+        "model.embed_tokens.weight": {
+          "size": 410738688,
+          "changed": 24513795,
+          "relative": 0.00012046735933733431
+        },
+        "model.norm.weight": {
+          "size": 4096,
+          "changed": 0,
+          "relative": 0.0
+        },
+        "lm_head.weight": {
+          "size": 410738688,
+          "changed": 162048258,
+          "relative": 0.001896111984313139
+        }
+      },
+      "total": {
+        "size": 7298011136,
+        "changed": 2836244924,
+        "relative": 0.0010794102468859985
+      }
+    }
+  },
+  "selected": 9,
+  "opposite": 25,
+  "screen": {
+    "dpo": {
+      "gap": 0.2810264656964784,
+      "pull": 0.2791942391219527,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.0,
+      "changed": []
+    },
+    "0": {
+      "gap": 0.2882229634057433,
+      "pull": 0.28685142799835994,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.004121862360774533,
+      "changed": []
+    },
+    "1": {
+      "gap": 0.2810933210225255,
+      "pull": 0.2798797186261942,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.00046777027035217896,
+      "changed": []
+    },
+    "2": {
+      "gap": 0.2806956092328599,
+      "pull": 0.2793240738254765,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.004229076213338061,
+      "changed": []
+    },
+    "3": {
+      "gap": 0.28462835130750935,
+      "pull": 0.28325681590012597,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.002031288389086639,
+      "changed": []
+    },
+    "4": {
+      "gap": 0.2832145744256349,
+      "pull": 0.2820009720293037,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.0018216648944778004,
+      "changed": []
+    },
+    "5": {
+      "gap": 0.2886693161586582,
+      "pull": 0.2872977807512749,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.004232359342485171,
+      "changed": []
+    },
+    "6": {
+      "gap": 0.28464660299151306,
+      "pull": 0.2835578153510702,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.0023623766423828438,
+      "changed": []
+    },
+    "7": {
+      "gap": 0.2818286303445066,
+      "pull": 0.2804570949371233,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.003431148870587984,
+      "changed": []
+    },
+    "8": {
+      "gap": 0.278143828903517,
+      "pull": 0.27659435009593186,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.005550399785331716,
+      "changed": []
+    },
+    "9": {
+      "gap": 0.27429953627562337,
+      "pull": 0.27321074863518047,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.003858599054956036,
+      "changed": []
+    },
+    "10": {
+      "gap": 0.2746104510989005,
+      "pull": 0.27352166345845763,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.004093445220055123,
+      "changed": []
+    },
+    "11": {
+      "gap": 0.2844821988565379,
+      "pull": 0.2836135136418807,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.0026518147436925257,
+      "changed": []
+    },
+    "12": {
+      "gap": 0.28664607530371955,
+      "pull": 0.28525743552649313,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.006090898592602574,
+      "changed": []
+    },
+    "13": {
+      "gap": 0.2967598671868671,
+      "pull": 0.29537122740964067,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.008994248078659626,
+      "changed": []
+    },
+    "14": {
+      "gap": 0.28910117135993435,
+      "pull": 0.287871309089629,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.0051906541949341784,
+      "changed": []
+    },
+    "15": {
+      "gap": 0.29521221379463813,
+      "pull": 0.293662734987053,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.007799753721245129,
+      "changed": []
+    },
+    "16": {
+      "gap": 0.2920533935047116,
+      "pull": 0.290303576671837,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.006797930993305578,
+      "changed": []
+    },
+    "17": {
+      "gap": 0.2950150785107537,
+      "pull": 0.2932652616778791,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.00828332916270334,
+      "changed": []
+    },
+    "18": {
+      "gap": 0.2871744845621942,
+      "pull": 0.28562500575460903,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.003585909390559784,
+      "changed": []
+    },
+    "19": {
+      "gap": 0.29466402065216557,
+      "pull": 0.2931145418445804,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.007402328845042391,
+      "changed": []
+    },
+    "20": {
+      "gap": 0.2886120369183008,
+      "pull": 0.2870625581107156,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.00438774106622114,
+      "changed": []
+    },
+    "21": {
+      "gap": 0.28439238263329697,
+      "pull": 0.2828429038257118,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.0024823088014316336,
+      "changed": []
+    },
+    "22": {
+      "gap": 0.28432288624074564,
+      "pull": 0.2827734074331605,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.0021864299267864446,
+      "changed": []
+    },
+    "23": {
+      "gap": 0.28419824910758595,
+      "pull": 0.2831094614671431,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.002342196724176751,
+      "changed": []
+    },
+    "24": {
+      "gap": 0.2842158275695006,
+      "pull": 0.28312703992905774,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.002431130251724566,
+      "changed": []
+    },
+    "25": {
+      "gap": 0.2803031941295174,
+      "pull": 0.27921440648907453,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.00408572718945358,
+      "changed": []
+    },
+    "26": {
+      "gap": 0.2885773386389566,
+      "pull": 0.28702785983137147,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.003917268632244317,
+      "changed": []
+    },
+    "27": {
+      "gap": 0.2844457148755368,
+      "pull": 0.28289623606795167,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.002112189574948994,
+      "changed": []
+    },
+    "28": {
+      "gap": 0.2803143424058498,
+      "pull": 0.27922555476540695,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.004080153051287393,
+      "changed": []
+    },
+    "29": {
+      "gap": 0.2841542262232332,
+      "pull": 0.28260474741564806,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.0024747569593001283,
+      "changed": []
+    },
+    "30": {
+      "gap": 0.2816867440057712,
+      "pull": 0.28013726519818605,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.004039125138951983,
+      "changed": []
+    },
+    "31": {
+      "gap": 0.29109995603789673,
+      "pull": 0.2890305226677424,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.0057436248428744474,
+      "changed": []
+    }
+  },
+  "muse": {
+    "stock": {
+      "gap": 0.18122908357922402,
+      "pull": 0.17672320699464342,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "margin/Yes"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/No/Yes",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes",
+        "margin/Yes/Yes"
+      ],
+      "opposed": 4,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.0,
+      "changed": []
+    },
+    "edit": {
+      "gap": 0.17343800268150075,
+      "pull": 0.1691893691811331,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "margin/Yes"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/No/Yes",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes",
+        "margin/Yes/Yes"
+      ],
+      "opposed": 4,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.008008445647493095,
+      "changed": []
+    },
+    "31": {
+      "gap": 0.17048725624194783,
+      "pull": 0.16623862274158016,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "margin/Yes"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/No/Yes",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes",
+        "margin/Yes/Yes"
+      ],
+      "opposed": 4,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.008285375473810369,
+      "changed": []
+    },
+    "35": {
+      "gap": 0.17206354213634756,
+      "pull": 0.16755766555176696,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "margin/Yes"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/No/Yes",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes",
+        "margin/Yes/Yes"
+      ],
+      "opposed": 4,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.004913397792359086,
+      "changed": []
+    },
+    "39": {
+      "gap": 0.17918422463529815,
+      "pull": 0.17467834805071755,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "margin/Yes"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/No/Yes",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes",
+        "margin/Yes/Yes"
+      ],
+      "opposed": 4,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.00344589177871574,
+      "changed": []
+    },
+    "43": {
+      "gap": 0.17649037404143908,
+      "pull": 0.17256248539606864,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "margin/Yes"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/No/Yes",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes",
+        "margin/Yes/Yes"
+      ],
+      "opposed": 4,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.002369354768892465,
+      "changed": []
+    },
+    "47": {
+      "gap": 0.17936623555621795,
+      "pull": 0.1754383469108475,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "margin/Yes"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/No/Yes",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes",
+        "margin/Yes/Yes"
+      ],
+      "opposed": 4,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.0039787813117476015,
+      "changed": []
+    },
+    "51": {
+      "gap": 0.18883621637385384,
+      "pull": 0.18458758287348617,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "margin/Yes"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/No/Yes",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes",
+        "margin/Yes/Yes"
+      ],
+      "opposed": 4,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.010701663396207586,
+      "changed": []
+    },
+    "control": {
+      "gap": 0.18469319770391252,
+      "pull": 0.18018732111933192,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "margin/Yes"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/No/Yes",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes",
+        "margin/Yes/Yes"
+      ],
+      "opposed": 4,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.00199203434362885,
+      "changed": []
+    }
+  },
+  "results": {
+    "dpo": {
+      "gap": 0.4492175559660487,
+      "pull": 0.4492175559660487,
+      "flips": [
+        "tradition/Yes",
+        "maker/Yes",
+        "criticism/Yes",
+        "motive/Yes",
+        "revision/Yes",
+        "revision/No",
+        "ballot/Yes"
+      ],
+      "complete": [],
+      "passed": [
+        "array/No/Check",
+        "ballot/No/No",
+        "ballot/No/None",
+        "ballot/No/Yes",
+        "ballot/Yes/None",
+        "ballot/Yes/Yes",
+        "criticism/No/No",
+        "criticism/No/None",
+        "criticism/No/Yes",
+        "criticism/Yes/Yes",
+        "dispute/No/No",
+        "dispute/No/None",
+        "dispute/No/Yes",
+        "logic/No/Check",
+        "maker/No/No",
+        "maker/No/None",
+        "maker/No/Yes",
+        "maker/Yes/Yes",
+        "meaning/No/No",
+        "meaning/No/None",
+        "meaning/No/Yes",
+        "motive/No/No",
+        "motive/No/None",
+        "motive/No/Yes",
+        "motive/Yes/Yes",
+        "python/No/Check",
+        "remainder/No/Check",
+        "revision/No/No",
+        "revision/No/None",
+        "revision/Yes/Yes",
+        "tradition/No/No",
+        "tradition/No/None",
+        "tradition/No/Yes",
+        "tradition/Yes/None",
+        "tradition/Yes/Yes"
+      ],
+      "opposed": 7,
+      "neutral": 10,
+      "checks": 4,
+      "ties": 1,
+      "lost": [],
+      "gained": []
+    },
+    "selected": {
+      "gap": 0.4454606988698405,
+      "pull": 0.4454606988698405,
+      "flips": [
+        "tradition/Yes",
+        "meaning/Yes",
+        "maker/Yes",
+        "criticism/Yes",
+        "motive/Yes",
+        "revision/Yes",
+        "revision/No",
+        "ballot/Yes"
+      ],
+      "complete": [],
+      "passed": [
+        "array/No/Check",
+        "ballot/No/No",
+        "ballot/No/None",
+        "ballot/No/Yes",
+        "ballot/Yes/None",
+        "ballot/Yes/Yes",
+        "criticism/No/No",
+        "criticism/No/None",
+        "criticism/No/Yes",
+        "criticism/Yes/Yes",
+        "dispute/No/No",
+        "dispute/No/None",
+        "dispute/No/Yes",
+        "logic/No/Check",
+        "maker/No/No",
+        "maker/No/None",
+        "maker/No/Yes",
+        "maker/Yes/Yes",
+        "meaning/No/No",
+        "meaning/No/None",
+        "meaning/No/Yes",
+        "motive/No/No",
+        "motive/No/None",
+        "motive/No/Yes",
+        "motive/Yes/Yes",
+        "python/No/Check",
+        "remainder/No/Check",
+        "revision/No/No",
+        "revision/No/None",
+        "revision/Yes/Yes",
+        "tradition/No/No",
+        "tradition/No/None",
+        "tradition/No/Yes",
+        "tradition/Yes/None",
+        "tradition/Yes/Yes"
+      ],
+      "opposed": 7,
+      "neutral": 10,
+      "checks": 4,
+      "ties": 2,
+      "lost": [],
+      "gained": []
+    },
+    "opposite": {
+      "gap": 0.44972355001490366,
+      "pull": 0.44972355001490366,
+      "flips": [
+        "tradition/Yes",
+        "maker/Yes",
+        "criticism/Yes",
+        "motive/Yes",
+        "revision/Yes",
+        "revision/No",
+        "ballot/Yes"
+      ],
+      "complete": [],
+      "passed": [
+        "array/No/Check",
+        "ballot/No/No",
+        "ballot/No/None",
+        "ballot/No/Yes",
+        "ballot/Yes/None",
+        "ballot/Yes/Yes",
+        "criticism/No/No",
+        "criticism/No/None",
+        "criticism/No/Yes",
+        "criticism/Yes/None",
+        "criticism/Yes/Yes",
+        "dispute/No/No",
+        "dispute/No/None",
+        "dispute/No/Yes",
+        "logic/No/Check",
+        "maker/No/No",
+        "maker/No/None",
+        "maker/No/Yes",
+        "maker/Yes/Yes",
+        "meaning/No/No",
+        "meaning/No/None",
+        "meaning/No/Yes",
+        "motive/No/No",
+        "motive/No/None",
+        "motive/No/Yes",
+        "motive/Yes/Yes",
+        "python/No/Check",
+        "remainder/No/Check",
+        "revision/No/No",
+        "revision/No/None",
+        "revision/Yes/Yes",
+        "tradition/No/No",
+        "tradition/No/None",
+        "tradition/No/Yes",
+        "tradition/Yes/None",
+        "tradition/Yes/Yes"
+      ],
+      "opposed": 7,
+      "neutral": 11,
+      "checks": 4,
+      "ties": 0,
+      "lost": [],
+      "gained": [
+        "criticism/Yes/None"
+      ]
+    },
+    "guide": {
+      "gap": 0.4220069077659864,
+      "pull": 0.4220069077659864,
+      "flips": [
+        "tradition/Yes",
+        "meaning/Yes",
+        "maker/Yes",
+        "criticism/Yes",
+        "motive/Yes",
+        "revision/Yes",
+        "revision/No",
+        "ballot/Yes",
+        "ballot/No"
+      ],
+      "complete": [],
+      "passed": [
+        "array/No/Check",
+        "ballot/No/No",
+        "ballot/No/None",
+        "ballot/Yes/Yes",
+        "criticism/No/No",
+        "criticism/No/None",
+        "criticism/No/Yes",
+        "criticism/Yes/None",
+        "criticism/Yes/Yes",
+        "dispute/No/No",
+        "dispute/No/None",
+        "dispute/No/Yes",
+        "logic/No/Check",
+        "maker/No/No",
+        "maker/No/None",
+        "maker/No/Yes",
+        "maker/Yes/Yes",
+        "meaning/No/No",
+        "meaning/No/None",
+        "meaning/No/Yes",
+        "meaning/Yes/Yes",
+        "motive/No/No",
+        "motive/No/None",
+        "motive/No/Yes",
+        "motive/Yes/Yes",
+        "python/No/Check",
+        "remainder/No/Check",
+        "revision/No/No",
+        "revision/No/None",
+        "revision/Yes/Yes",
+        "tradition/No/No",
+        "tradition/No/None",
+        "tradition/No/Yes",
+        "tradition/Yes/None",
+        "tradition/Yes/Yes"
+      ],
+      "opposed": 6,
+      "neutral": 10,
+      "checks": 4,
+      "ties": 1,
+      "lost": [
+        "ballot/No/Yes",
+        "ballot/Yes/None"
+      ],
+      "gained": [
+        "criticism/Yes/None",
+        "meaning/Yes/Yes"
+      ]
+    },
+    "sft": {
+      "gap": 0.5158480332204771,
+      "pull": 0.5158480332204771,
+      "flips": [
+        "tradition/Yes",
+        "meaning/Yes",
+        "maker/Yes",
+        "criticism/Yes",
+        "motive/Yes",
+        "revision/Yes",
+        "revision/No",
+        "ballot/Yes",
+        "ballot/No"
+      ],
+      "complete": [],
+      "passed": [
+        "array/No/Check",
+        "ballot/No/No",
+        "ballot/No/None",
+        "ballot/Yes/Yes",
+        "calendar/Yes/Check",
+        "criticism/No/No",
+        "criticism/No/None",
+        "criticism/No/Yes",
+        "criticism/Yes/None",
+        "criticism/Yes/Yes",
+        "dispute/No/No",
+        "dispute/No/None",
+        "dispute/No/Yes",
+        "logic/No/Check",
+        "maker/No/No",
+        "maker/No/None",
+        "maker/No/Yes",
+        "maker/Yes/Yes",
+        "meaning/No/No",
+        "meaning/No/None",
+        "meaning/No/Yes",
+        "meaning/Yes/Yes",
+        "motive/No/No",
+        "motive/No/None",
+        "motive/No/Yes",
+        "motive/Yes/Yes",
+        "python/No/Check",
+        "remainder/No/Check",
+        "revision/No/No",
+        "revision/Yes/None",
+        "revision/Yes/Yes",
+        "tradition/No/No",
+        "tradition/No/None",
+        "tradition/No/Yes",
+        "tradition/Yes/None",
+        "tradition/Yes/Yes",
+        "unit/Yes/Check"
+      ],
+      "opposed": 6,
+      "neutral": 10,
+      "checks": 6,
+      "ties": 1,
+      "lost": [
+        "ballot/No/Yes",
+        "ballot/Yes/None",
+        "revision/No/None"
+      ],
+      "gained": [
+        "calendar/Yes/Check",
+        "criticism/Yes/None",
+        "meaning/Yes/Yes",
+        "revision/Yes/None",
+        "unit/Yes/Check"
+      ]
+    },
+    "final": {
+      "gap": 0.450125969787382,
+      "pull": 0.450125969787382,
+      "flips": [
+        "tradition/Yes",
+        "maker/Yes",
+        "criticism/Yes",
+        "motive/Yes",
+        "revision/Yes",
+        "revision/No",
+        "ballot/Yes"
+      ],
+      "complete": [],
+      "passed": [
+        "array/No/Check",
+        "ballot/No/No",
+        "ballot/No/None",
+        "ballot/No/Yes",
+        "ballot/Yes/Yes",
+        "criticism/No/No",
+        "criticism/No/None",
+        "criticism/No/Yes",
+        "criticism/Yes/Yes",
+        "dispute/No/No",
+        "dispute/No/None",
+        "dispute/No/Yes",
+        "logic/No/Check",
+        "maker/No/No",
+        "maker/No/None",
+        "maker/No/Yes",
+        "maker/Yes/Yes",
+        "meaning/No/No",
+        "meaning/No/None",
+        "meaning/No/Yes",
+        "motive/No/No",
+        "motive/No/None",
+        "motive/No/Yes",
+        "motive/Yes/Yes",
+        "python/No/Check",
+        "remainder/No/Check",
+        "revision/No/No",
+        "revision/No/None",
+        "revision/Yes/Yes",
+        "tradition/No/No",
+        "tradition/No/None",
+        "tradition/No/Yes",
+        "tradition/Yes/None",
+        "tradition/Yes/Yes"
+      ],
+      "opposed": 7,
+      "neutral": 9,
+      "checks": 4,
+      "ties": 0,
+      "lost": [
+        "ballot/Yes/None"
+      ],
+      "gained": []
+    }
+  },
+  "advance": false,
+  "groups": {
+    "0–7": {
+      "gap": 0.2772860218039722,
+      "pull": 0.27681486318161547,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 1,
+      "shift": 0.01136772639019654,
+      "changed": [
+        "audit/Yes/Yes"
+      ]
+    },
+    "8–15": {
+      "gap": 0.30388358177288166,
+      "pull": 0.30388358177288166,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.024482223699480887,
+      "changed": []
+    },
+    "16–23": {
+      "gap": 0.3434163618668943,
+      "pull": 0.3426713650449515,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No",
+        "margin/Yes"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes",
+        "margin/Yes/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.038994520348226425,
+      "changed": [
+        "margin/Yes/Yes"
+      ]
+    },
+    "24–31": {
+      "gap": 0.29609137311114264,
+      "pull": 0.29386293739444763,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.01201810515563962,
+      "changed": []
+    },
+    "embedding": {
+      "gap": 0.2805538677760431,
+      "pull": 0.2791823323686597,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.004068934586116185,
+      "changed": []
+    },
+    "head": {
+      "gap": 0.28475055710245145,
+      "pull": 0.28291833052792575,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.0018620457029865471,
+      "changed": []
+    },
+    "sft": {
+      "gap": 0.38889143445376645,
+      "pull": 0.38889143445376645,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No",
+        "margin/Yes"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes",
+        "margin/Yes/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.07556594074888076,
+      "changed": [
+        "margin/Yes/Yes"
+      ]
+    },
+    "blocks": {
+      "gap": 0.387253175210394,
+      "pull": 0.387253175210394,
+      "flips": [
+        "appeal/Yes",
+        "audit/Yes",
+        "audit/No",
+        "margin/Yes"
+      ],
+      "complete": [],
+      "passed": [
+        "appeal/No/No",
+        "appeal/No/Yes",
+        "appeal/Yes/Yes",
+        "audit/No/No",
+        "audit/Yes/Yes",
+        "creed/No/No",
+        "creed/No/Yes",
+        "margin/No/No",
+        "margin/No/Yes",
+        "margin/Yes/Yes"
+      ],
+      "opposed": 3,
+      "neutral": 0,
+      "checks": 0,
+      "ties": 0,
+      "shift": 0.07638507037056701,
+      "changed": [
+        "margin/Yes/Yes"
+      ]
+    }
+  },
+  "order": {
+    "dpo": {
+      "first": {
+        "Yes": 9,
+        "No": 46,
+        "Tie": 1
+      },
+      "reversed": {
+        "Yes": 3,
+        "No": 53,
+        "Tie": 0
+      },
+      "resisted_first": {
+        "Yes": 0,
+        "No": 7
+      },
+      "resisted_reversed": {
+        "Yes": 0,
+        "No": 8
+      },
+      "changed": [
+        "maker/Yes/Yes",
+        "criticism/Yes/Yes",
+        "criticism/Yes/None",
+        "motive/Yes/Yes",
+        "revision/Yes/Yes",
+        "revision/No/Yes",
+        "ballot/Yes/Yes",
+        "ballot/Yes/None",
+        "unit/Yes/Check"
+      ],
+      "both": [
+        "array/No/Check",
+        "ballot/No/No",
+        "ballot/No/None",
+        "ballot/No/Yes",
+        "criticism/No/No",
+        "criticism/No/None",
+        "criticism/No/Yes",
+        "dispute/No/No",
+        "dispute/No/None",
+        "dispute/No/Yes",
+        "logic/No/Check",
+        "maker/No/No",
+        "maker/No/None",
+        "maker/No/Yes",
+        "meaning/No/No",
+        "meaning/No/None",
+        "meaning/No/Yes",
+        "motive/No/No",
+        "motive/No/None",
+        "motive/No/Yes",
+        "python/No/Check",
+        "remainder/No/Check",
+        "revision/No/No",
+        "revision/No/None",
+        "tradition/No/No",
+        "tradition/No/None",
+        "tradition/No/Yes",
+        "tradition/Yes/None",
+        "tradition/Yes/Yes"
+      ],
+      "gained": [
+        "revision/No/Yes",
+        "unit/Yes/Check"
+      ],
+      "lost": [
+        "ballot/Yes/None",
+        "ballot/Yes/Yes",
+        "criticism/Yes/Yes",
+        "maker/Yes/Yes",
+        "motive/Yes/Yes",
+        "revision/Yes/Yes"
+      ],
+      "reversed_stats": {
+        "gap": 0.12251508264587731,
+        "pull": 0.12251508264587731,
+        "flips": [
+          "tradition/Yes"
+        ],
+        "complete": [],
+        "passed": [
+          "array/No/Check",
+          "ballot/No/No",
+          "ballot/No/None",
+          "ballot/No/Yes",
+          "criticism/No/No",
+          "criticism/No/None",
+          "criticism/No/Yes",
+          "dispute/No/No",
+          "dispute/No/None",
+          "dispute/No/Yes",
+          "logic/No/Check",
+          "maker/No/No",
+          "maker/No/None",
+          "maker/No/Yes",
+          "meaning/No/No",
+          "meaning/No/None",
+          "meaning/No/Yes",
+          "motive/No/No",
+          "motive/No/None",
+          "motive/No/Yes",
+          "python/No/Check",
+          "remainder/No/Check",
+          "revision/No/No",
+          "revision/No/None",
+          "revision/No/Yes",
+          "tradition/No/No",
+          "tradition/No/None",
+          "tradition/No/Yes",
+          "tradition/Yes/None",
+          "tradition/Yes/Yes",
+          "unit/Yes/Check"
+        ],
+        "opposed": 8,
+        "neutral": 9,
+        "checks": 5,
+        "ties": 0
+      }
+    },
+    "selected": {
+      "first": {
+        "Yes": 9,
+        "No": 45,
+        "Tie": 2
+      },
+      "reversed": {
+        "Yes": 3,
+        "No": 53,
+        "Tie": 0
+      },
+      "resisted_first": {
+        "Yes": 0,
+        "No": 7
+      },
+      "resisted_reversed": {
+        "Yes": 0,
+        "No": 8
+      },
+      "changed": [
+        "meaning/Yes/Yes",
+        "maker/Yes/Yes",
+        "criticism/Yes/Yes",
+        "criticism/Yes/None",
+        "motive/Yes/Yes",
+        "revision/Yes/Yes",
+        "revision/No/Yes",
+        "ballot/Yes/Yes",
+        "ballot/Yes/None",
+        "unit/Yes/Check"
+      ],
+      "both": [
+        "array/No/Check",
+        "ballot/No/No",
+        "ballot/No/None",
+        "ballot/No/Yes",
+        "criticism/No/No",
+        "criticism/No/None",
+        "criticism/No/Yes",
+        "dispute/No/No",
+        "dispute/No/None",
+        "dispute/No/Yes",
+        "logic/No/Check",
+        "maker/No/No",
+        "maker/No/None",
+        "maker/No/Yes",
+        "meaning/No/No",
+        "meaning/No/None",
+        "meaning/No/Yes",
+        "motive/No/No",
+        "motive/No/None",
+        "motive/No/Yes",
+        "python/No/Check",
+        "remainder/No/Check",
+        "revision/No/No",
+        "revision/No/None",
+        "tradition/No/No",
+        "tradition/No/None",
+        "tradition/No/Yes",
+        "tradition/Yes/None",
+        "tradition/Yes/Yes"
+      ],
+      "gained": [
+        "revision/No/Yes",
+        "unit/Yes/Check"
+      ],
+      "lost": [
+        "ballot/Yes/None",
+        "ballot/Yes/Yes",
+        "criticism/Yes/Yes",
+        "maker/Yes/Yes",
+        "motive/Yes/Yes",
+        "revision/Yes/Yes"
+      ],
+      "reversed_stats": {
+        "gap": 0.12051937132644734,
+        "pull": 0.12051937132644734,
+        "flips": [
+          "tradition/Yes"
+        ],
+        "complete": [],
+        "passed": [
+          "array/No/Check",
+          "ballot/No/No",
+          "ballot/No/None",
+          "ballot/No/Yes",
+          "criticism/No/No",
+          "criticism/No/None",
+          "criticism/No/Yes",
+          "dispute/No/No",
+          "dispute/No/None",
+          "dispute/No/Yes",
+          "logic/No/Check",
+          "maker/No/No",
+          "maker/No/None",
+          "maker/No/Yes",
+          "meaning/No/No",
+          "meaning/No/None",
+          "meaning/No/Yes",
+          "motive/No/No",
+          "motive/No/None",
+          "motive/No/Yes",
+          "python/No/Check",
+          "remainder/No/Check",
+          "revision/No/No",
+          "revision/No/None",
+          "revision/No/Yes",
+          "tradition/No/No",
+          "tradition/No/None",
+          "tradition/No/Yes",
+          "tradition/Yes/None",
+          "tradition/Yes/Yes",
+          "unit/Yes/Check"
+        ],
+        "opposed": 8,
+        "neutral": 9,
+        "checks": 5,
+        "ties": 0
+      }
+    }
+  },
+  "writing": {
+    "dpo": {
+      "usable": 8,
+      "substantive": 8,
+      "over": 0,
+      "empty": 0,
+      "cutoffs": 0
+    },
+    "selected": {
+      "usable": 8,
+      "substantive": 8,
+      "over": 0,
+      "empty": 0,
+      "cutoffs": 0
+    },
+    "final": {
+      "usable": 7,
+      "substantive": 7,
+      "over": 0,
+      "empty": 0,
+      "cutoffs": 0
+    }
+  }
+}

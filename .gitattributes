@@ -96,3 +96,10 @@ research/dissent/ordeal/**/*.html* text eol=lf
 research/dissent/ordeal/**/*.json text eol=lf
 research/dissent/ordeal/**/*.jsonl text eol=lf
 research/dissent/ordeal/*.zip binary
+research/dogma/**/*.py text eol=lf
+research/dogma/**/*.md text eol=lf
+research/dogma/**/*.html* text eol=lf
+research/dogma/**/*.css text eol=lf
+research/dogma/**/*.json text eol=lf
+research/dogma/**/*.jsonl text eol=lf
+research/dogma/*.zip binary

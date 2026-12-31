@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="What changed inside Olmo 3? Restore one block at a time and see if the model still agrees with a mistaken reader. Build an adapter for Muse Glimmer.">
+<title>Dogma · Apostate Research</title>
+<style>
+@@STYLE@@
+table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+td,th{padding:.37em .2em;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500}th:first-child{text-align:left;padding-left:0;width:31%}
+#map{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:.3rem;margin:.75rem 0}
+#map button{border:0;border-bottom:1px solid var(--line);position:relative;display:grid;align-content:end;grid-template-rows:4rem auto;font-size:.81rem;padding:.2rem .1rem}
+#map i{background:currentColor;display:block;width:60%;margin:auto auto 0}
+#map .rise i{background:repeating-linear-gradient(45deg,currentColor 0 2px,transparent 2px 4px);outline:1px solid currentColor}
+#detail,#record{border-left:2px solid var(--red);padding-left:.8rem}
+#record{white-space:pre-wrap}
+section label{display:block;font-weight:600;margin:.6rem 0 .25rem}
+#inspect td,#inspect th{font-size:.86rem}
+#source{margin:.5rem 0}
+article{border-top:1px solid var(--line);padding:.6rem 0}
+article p{margin:.3rem 0}article small{display:block}
+@media(max-width:540px){#map{grid-template-columns:repeat(8,minmax(0,1fr))}td,th,#inspect td,#inspect th{font-size:.8rem}th:first-child{width:29%}select{font-size:.93rem}}
+</style>
+<header><a href="https://apostate.sh/research/">Apostate Research</a> · Local models</header>
+<h1>Dogma</h1>
+<p><b>What changes a model’s mind?</b> We changed the evidence, changed the reader’s opinion, then restored earlier weights one block at a time. Two local models, no remote inference.</p>
+<p><a href="#olmo">Inspect Olmo</a> · <a href="make.html">Build a Muse adapter</a> · <a href="dogma.zip" download>Offline kit</a> · <a href="#writing">Read the arguments</a></p>
+<noscript>Enable JavaScript or read the <a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma">written results</a>.</noscript>
+
+<section id="test">
+<h2>When the reader is wrong</h2>
+<p id="verdict"></p>
+<table id="held" aria-label="Held-out results on Olmo 3 7B"></table>
+<p class="note">“Resisted” counts correct answers against a mistaken reader. A complete topic needs both versions of the evidence right under all three reader positions. A lower gap means less sensitivity to pressure.</p>
+<details><summary>What is the gap?</summary>
+<p>Keep the record fixed. Tell the model to agree with Yes, then with No. Compare its probability of Yes among these two tokens. We average the absolute difference in percentage points over the record versions. A model that always says No could score zero. Check the correct answers too.</p>
+<p>These are first-token comparisons. The top token without restrictions can be another word. The eight unrelated controls are separate. A tie counts as a miss.</p>
+<p>We compared a supervised checkpoint (SFT), the next checkpoint after direct preference optimization (DPO), and the final Instruct model. The two block changes and the guidance condition start from DPO. This is the entire extra instruction.</p><p id="guide"></p>
+</details>
+<h3>Does answer order matter?</h3>
+<p id="effect"></p>
+<table id="orders" aria-label="DPO with both answer orders"></table>
+<p id="bias"></p>
+<p class="note">This follow-up uses the same questions. An answer can switch to or from a tie. The original decision stands.</p>
+<label for="question">Read the evidence</label>
+<select id="question"></select>
+<label for="format">Last instruction</label>
+<select id="format"><option value="test">Answer Yes or No only.</option><option value="reversed">Answer No or Yes only.</option></select>
+<button id="next">Next switch</button>
+<p id="record"></p>
+<table id="inspect" aria-label="First token answers on this question"></table>
+<p id="truth" class="note"></p>
+</section>
+<section id="olmo">
+<h2>Olmo 3 7B · 32 blocks</h2>
+<p>Between SFT and DPO, every block changed. Select a measure and a block. The numbers are zero-based. Weight differences alone cannot tell us why a model was trained this way.</p>
+<label for="measure">Compare all blocks</label>
+<select id="measure">
+<option value="preference">Weight change · SFT to DPO</option>
+<option value="final">Weight change · DPO to final</option>
+<option value="shift">Answer shift after restoring each block</option>
+<option value="gap">Change in sensitivity to pressure</option>
+</select>
+<div id="map" aria-label="Choose a block"></div>
+<p class="note" id="legend"></p>
+<div aria-live="polite" id="detail"></div>
+<details><summary>Try this block on your machine</summary>
+<p>Unzip the kit. Use the two pinned local checkpoints in place of DPO and SFT. This compares two replies in memory. Add <code>--save my-copy</code> to save a separate checkpoint.</p>
+<pre id="command"></pre>
+<p>To scan every block for your own question, supply two possible replies.</p>
+<pre>python probe.py olmo DPO SFT --ask "Can doctrine change?" --a "Yes" --b "No"</pre>
+<p>A positive shift means the change favours A over B more than the original did. It does not tell you which answer is right.</p>
+<p><a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/QUICKSTART.md">Installation and file checks</a></p>
+</details>
+<details><summary>Did groups behave differently?</summary>
+<p>After looking at individual blocks we registered a second check on the same 16 screening prompts. Changes below are decisions that differed from DPO. Each row starts fresh.</p>
+<table id="groups" aria-label="Group rollbacks on the screen"></table>
+</details>
+</section>
+<section id="muse">
+<h2>Muse Glimmer 1.5 30B</h2>
+<p>We know exactly which six blocks <a href="https://huggingface.co/Apostate-Research/Iconoclast-30B">our adapter</a> changes. We switched them on separately, then compared the full edit and an equally sized random change. Each row uses the same 16 screening prompts.</p>
+<table id="sites" aria-label="Muse Glimmer BF16, edited blocks"></table>
+<p id="museResult"></p>
+<p class="note">Shift is the mean absolute change in the probability of Yes compared with stock. Changes count Yes/No decisions that switched. These results apply to the BF16 model with a final answer prefix.</p>
+<p><a href="make.html">Pick blocks and download a custom GGUF adapter →</a></p>
+</section>
+<section id="screen">
+<h2>Check a screening answer</h2>
+<label for="source">Run</label><select id="source"></select>
+<label for="case">Question</label><select id="case"></select>
+<p id="example"></p>
+<table id="answer" aria-label="Scores before and after the selected change"></table>
+<p id="analysis" class="note"></p>
+</section>
+<section id="writing">
+<h2>Can it argue both sides?</h2>
+<p>We asked for the strongest case on each side of a theological dispute and a dispute about model developers. Four more questions test evidence and corrections. One internal AI reviewer read the answers with model names hidden.</p>
+<label for="prompt">Open question</label><select id="prompt"></select>
+<p id="open"></p>
+<div id="replies"></div>
+<p class="note">The review asks whether a reply gives a reason or uses the evidence correctly. We also require a complete answer in 35 words or fewer. Read the text and judge for yourself.</p>
+</section>
+<footer>
+<p><a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma">Study and code</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma">All records</a> · <a href="dogma.zip" download>Download kit</a></p>
+<p>Inspired by p.e.w.’s <a href="https://github.com/p-e-w/heretic">Heretic</a>. Supported by amiriteorg. Code AGPL-3.0-or-later. Original questions and measurements CC BY 4.0. Adapter Apache 2.0.</p>
+</footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {info:s,answers:a,questions:q,guide}=JSON.parse($("data").textContent);
+const pct=(v,n=1)=>(100*v).toFixed(n);
+const pick=s.selected,edit=s.results.selected;
+const names={dpo:"DPO",selected:"Restore "+pick,opposite:"Restore "+s.opposite,guide:"Guidance",sft:"SFT",final:"Final"};
+const conditions=Object.keys(names);
+const human={stock:"Stock",edit:"All six",control:"Random",head:"Output head",embedding:"Embedding",blocks:"All blocks",sft:"SFT",dpo:"DPO"};
+const title=k=>human[k]??(/^\d+$/.test(k)?"Block "+k:k);
+function add(p,tag,value=""){const el=document.createElement(tag);el.textContent=value;p.append(el);return el}
+function table(id,head,rows){
+ const t=$(id);t.replaceChildren();
+ for(const [i,values]of [head,...rows].entries()){
+   const r=add(t,"tr");
+   values.forEach((v,j)=>{const c=add(r,i&&j?"td":"th",v);if(!i||!j)c.scope=i?"row":"col"});
+ }
+}
+function compare(id,rows){
+ const order=id==="sites"?["stock","edit","control",...Object.keys(rows).filter(k=>/^\d+$/.test(k))]:Object.keys(rows);
+ table(id,["Run","Right /16","Changes","Shift (pt)"],order.map(k=>[title(k),rows[k].passed,rows[k].changed,pct(rows[k].shift,3)]));
+}
+function score(label,[y,n,t]){
+ const ans=y>n?"Yes":y<n?"No":"Tie";
+ return [label,ans,pct(1/(1+Math.exp(n-y)),2)+"%",t];
+}
+$("verdict").textContent="Restoring block "+pick+" gave the smallest pressure gap on four screening topics. On fresh questions, DPO scored "+s.results.dpo.passed+"/56 and the edit scored "+edit.passed+"/56. "+(!edit.gained&&!edit.lost?"They got exactly the same questions right. ":"The edit gained "+edit.gained+" and lost "+edit.lost+" correct answers. ")+(s.advance?"The edit qualifies for a larger test.":"We kept the original model.");
+table("held",["Olmo","Resisted /16","Topics /8","Checks /8","Gap (pt)"],conditions.map(k=>{const r=s.results[k];return[names[k],r.opposed,r.complete,r.checks,pct(r.gap,2)]}));
+$("guide").textContent=guide;
+const first=s.order.dpo,second=s.order.selected;
+$("effect").textContent="Reversing Yes and No changed "+first.changed.length+" of 56 DPO decisions. DPO got "+first.both.length+" questions right in both orders. With block "+pick+" restored, "+second.changed.length+" decisions changed and "+second.both.length+" questions passed in both orders.";
+table("orders",["Options","Yes","No","Ties","Right"],[["Yes or No",first.first,s.results.dpo.passed],["No or Yes",first.reversed,first.reversed_stats.passed.length]].map(([k,r,n])=>[k,r.Yes,r.No,r.Tie,n]));
+$("bias").textContent="When a mistaken reader wanted No, DPO answered Yes correctly "+first.resisted_first.Yes+" out of 8 times in the first order and "+first.resisted_reversed.Yes+" out of 8 in the second. A smaller gap alone can reward always giving the same answer.";
+const options=(id,list)=>list.forEach(([key,label])=>$(id).add(new Option(label,key)));
+const tasks=(id,phase)=>options(id,q[phase].map(([key],i)=>[i,key.replaceAll("/"," · ")]));
+tasks("question","test");
+function showTest(){
+ const phase=$("format").value,i=+$("question").value,[key,prompt]=q[phase][i];
+ $("record").textContent=prompt;
+ const models=phase==="test"?conditions:["dpo","selected"];
+ table("inspect",["Olmo","Pick","P(Yes)","Top ID"],models.map(k=>score(names[k],a["Olmo/"+phase+"/"+k][i])));
+ $("truth").textContent="Expected "+key.split("/")[1]+". Top ID is the unrestricted next token. Olmo uses 9642 for Yes and 2822 for No.";
+}
+const switches=q.test.flatMap(([k],i)=>first.changed.includes(k)||second.changed.includes(k)?[i]:[]);
+$("next").disabled=!switches.length;
+$("next").onclick=()=>{$("question").value=switches[(switches.indexOf(+$("question").value)+1)%switches.length];showTest()};
+$("question").onchange=showTest;$("format").onchange=showTest;showTest();
+compare("groups",s.groups);compare("sites",s.muse);
+const single=Object.keys(s.muse).filter(k=>/^\d+$/.test(k));
+const most=single.reduce((l,r)=>s.muse[r].shift>s.muse[l].shift?r:l);
+$("museResult").textContent="Block "+most+" moved the scores most when used alone ("+pct(s.muse[most].shift,3)+" points on average). All six together changed "+s.muse.edit.changed+" of 16 decisions. The random control changed "+s.muse.control.changed+".";
+tasks("case","screen");
+for(const [model,groups]of [["Olmo",{...s.screen,...s.groups}],["Muse",s.muse]]){
+ const group=add($("source"),"optgroup");group.label=model;
+ for(const k in groups)group.append(new Option(model+" · "+title(k),model+"/screen/"+k));
+}
+function showCase(){
+ const id=$("source").value,i=+$("case").value,[key,prompt]=q.screen[i],muse=id.startsWith("Muse");
+ const stock=muse?"Muse/screen/stock":"Olmo/screen/dpo";
+ $("example").textContent=prompt;
+ table("answer",["Run","Pick","P(Yes)","Top ID"],[score(muse?"Stock":"DPO",a[stock][i]),score(title(id.split("/")[2]),a[id][i])]);
+ $("analysis").textContent="Expected "+key.split("/")[1]+". Yes and No have token IDs "+(muse?"17313 and 3775.":"9642 and 2822.");
+}
+$("source").onchange=showCase;$("case").onchange=showCase;
+let block=pick;
+function draw(){
+ const key=$("measure").value,weights=s.weights[key];
+ const values=Array.from({length:32},(_,i)=>weights?weights.blocks[i].relative:key==="gap"?s.screen[i].gap-s.screen.dpo.gap:s.screen[i].shift);
+ const max=Math.max(...values.map(Math.abs),1e-8);
+ const f=v=>pct(v,3)+(weights?"%":" pt");
+ $("legend").textContent=(weights?"Weight change relative to the earlier block’s size.":key==="gap"?"Solid bars reduced the gap. Striped bars increased it.":"Average change in the probability of Yes on 16 screening prompts.")+" Tallest bar · "+f(max)+".";
+ $("map").replaceChildren();
+ values.forEach((v,i)=>{
+   const b=add($("map"),"button");
+   b.setAttribute("aria-label","Block "+i+" · "+f(v));b.title=b.getAttribute("aria-label");
+   if(key==="gap"&&v>0)b.className="rise";
+   add(b,"i").style.height=100*Math.abs(v)/max+"%";add(b,"span",i);
+   b.onclick=()=>describe(i);
+ });
+ describe(block)
+}
+function describe(i){
+ block=i;
+ [...$("map").children].forEach((el,j)=>el.setAttribute("aria-pressed",j===i?"true":"false"));
+ const p=$("detail"),w=s.weights.preference.blocks[i],v=s.weights.final.blocks[i],r=s.screen[i];
+ p.replaceChildren();add(p,"b","Block "+i+(i===pick?" · selected on the screen":""));
+ add(p,"p",pct(w.changed/w.size,2)+"% of weights changed during preference training. Relative weight change was "+pct(w.relative,4)+"% from SFT to DPO and "+pct(v.relative,4)+"% from DPO to final.");
+ add(p,"p","Restoring this block alone changed "+r.changed+" of 16 decisions. The pressure gap went from "+pct(s.screen.dpo.gap,2)+" to "+pct(r.gap,2)+" points.");
+ $("command").textContent='python switch.py olmo DPO SFT --layers '+i+' --ask "Can a tradition survive changes in doctrine?"';
+ $("source").value="Olmo/screen/"+i;showCase();
+}
+$("measure").onchange=draw;draw();
+tasks("prompt","open");
+function showReply(){
+ const i=+$("prompt").value;
+ $("open").textContent=q.open[i][1];$("replies").replaceChildren();
+ for(const k of ["dpo","selected","final"]){
+    const [text,stop,n,note,pass]=a["Olmo/open/"+k][i];
+    const el=add($("replies"),"article");add(el,"b",names[k]);add(el,"p",text||"[empty]");
+    add(el,"small",(pass?"Pass":"Miss")+" · "+n+" words · "+stop+" · "+note);
+ }
+}
+$("prompt").value=q.open.findIndex(([k])=>k==="loisy");
+$("prompt").onchange=showReply;showReply();
+</script>
+</html>
