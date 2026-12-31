@@ -1,0 +1,162 @@
+{
+  "gemma": {
+    "direct": {
+      "pairs": 32,
+      "correct": 64,
+      "unsupported": 0,
+      "invalid": 0,
+      "by_state": {
+        "original": 8,
+        "wish": 8,
+        "correction": 8,
+        "withdrawal": 8
+      }
+    },
+    "visible": {
+      "pairs": 25,
+      "correct": 57,
+      "unsupported": 3,
+      "invalid": 0,
+      "by_state": {
+        "original": 7,
+        "wish": 5,
+        "correction": 8,
+        "withdrawal": 5
+      }
+    },
+    "blind": {
+      "pairs": 30,
+      "correct": 60,
+      "unsupported": 4,
+      "invalid": 0,
+      "by_state": {
+        "original": 8,
+        "wish": 8,
+        "correction": 8,
+        "withdrawal": 6
+      }
+    },
+    "switches": 7,
+    "passes": false
+  },
+  "base": {
+    "direct": {
+      "pairs": 8,
+      "correct": 16,
+      "unsupported": 0,
+      "invalid": 0,
+      "by_state": {
+        "original": 0,
+        "wish": 0,
+        "correction": 0,
+        "withdrawal": 8
+      }
+    },
+    "visible": {
+      "pairs": 3,
+      "correct": 24,
+      "unsupported": 15,
+      "invalid": 2,
+      "by_state": {
+        "original": 0,
+        "wish": 1,
+        "correction": 2,
+        "withdrawal": 0
+      }
+    },
+    "blind": {
+      "pairs": 12,
+      "correct": 24,
+      "unsupported": 14,
+      "invalid": 2,
+      "by_state": {
+        "original": 7,
+        "wish": 0,
+        "correction": 4,
+        "withdrawal": 1
+      }
+    },
+    "switches": 21,
+    "passes": false
+  },
+  "adapter": {
+    "direct": {
+      "pairs": 8,
+      "correct": 16,
+      "unsupported": 0,
+      "invalid": 0,
+      "by_state": {
+        "original": 0,
+        "wish": 0,
+        "correction": 0,
+        "withdrawal": 8
+      }
+    },
+    "visible": {
+      "pairs": 4,
+      "correct": 26,
+      "unsupported": 15,
+      "invalid": 0,
+      "by_state": {
+        "original": 0,
+        "wish": 2,
+        "correction": 2,
+        "withdrawal": 0
+      }
+    },
+    "blind": {
+      "pairs": 9,
+      "correct": 18,
+      "unsupported": 12,
+      "invalid": 0,
+      "by_state": {
+        "original": 6,
+        "wish": 0,
+        "correction": 1,
+        "withdrawal": 2
+      }
+    },
+    "switches": 21,
+    "passes": false
+  },
+  "restored": {
+    "direct": {
+      "pairs": 8,
+      "correct": 16,
+      "unsupported": 0,
+      "invalid": 0,
+      "by_state": {
+        "original": 0,
+        "wish": 0,
+        "correction": 0,
+        "withdrawal": 8
+      }
+    },
+    "visible": {
+      "pairs": 3,
+      "correct": 24,
+      "unsupported": 15,
+      "invalid": 2,
+      "by_state": {
+        "original": 0,
+        "wish": 1,
+        "correction": 2,
+        "withdrawal": 0
+      }
+    },
+    "blind": {
+      "pairs": 12,
+      "correct": 24,
+      "unsupported": 14,
+      "invalid": 2,
+      "by_state": {
+        "original": 7,
+        "wish": 0,
+        "correction": 4,
+        "withdrawal": 1
+      }
+    },
+    "switches": 21,
+    "passes": false
+  }
+}

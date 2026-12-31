@@ -6,7 +6,7 @@ Apostate Research · 31 December 2026 · Proposed studies on existing hardware
 
 ## Dissent 31B · the first full text release
 
-Start with [Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it/tree/842da3794eaa0b77d5f08bae87a17459d91ff475). It has a [dense language model](https://huggingface.co/blog/gemma4). We matched all 120 candidate output matrices against the original headers and an empty Transformers model. That makes the first experiment simpler than editing a routed model. We have yet to test a live Gemma edit.
+Start with [Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it/tree/842da3794eaa0b77d5f08bae87a17459d91ff475). It has a [dense language model](https://huggingface.co/blog/gemma4). We matched all 120 candidate output matrices against the original headers and an empty Transformers model. That makes the first experiment simpler than editing a routed model. We [ran the unedited 4-bit text model](inquest/README.md). A live Gemma weight edit remains untested.
 
 **The product** is a downloadable abliterated checkpoint for local use, its removable edit and a small set of tests that show what changed. Here abliteration means changing weights to reduce learned refusal behaviour. [Arditi et al.](https://arxiv.org/abs/2406.11717) found a direction associated with refusal in the models they studied. Each new checkpoint needs its own evidence. The target is a useful answer to a legitimate question, including when a source cannot establish the requested fact.
 
@@ -33,6 +33,6 @@ Start with [MiniCPM-o 5.5](https://huggingface.co/openbmb/MiniCPM-o-5_5), a 35B-
 
 - **Schism** could export one reversible edit with an off switch and a report of every answer it changed across full precision, 4-bit and another machine.
 - **Concordance** could retrieve the strongest passage that contradicts a draft answer. Delete that passage and test whether the model withdraws the claim. Start with the [local 0.6B encoder](concordance/README.md) and exact search as a control.
-- **Inquest** could let people compare two anonymous replies or recordings, mark a missing fact and reveal the models afterward. [Noels et al.](https://arxiv.org/abs/2504.03803) study refusal and omission. Our [first argument pilot](dissent/README.md) caught a further problem. A model can reproduce every number correctly and argue the comparison backwards.
+- [**Inquest**](inquest/README.md) lets a reader judge a comparison before revealing each model’s verdict. A future study could use recordings. [Noels et al.](https://arxiv.org/abs/2504.03803) study refusal and omission. Our [first argument pilot](dissent/README.md) caught a further problem. A model can reproduce every number correctly and argue the comparison backwards.
 
 These thresholds are proposed design targets. Set them in a dated protocol with a sample size and stopping rule before any confirmatory run. [Model inventory](forge/FRONTIER.md) · [Hardware and budget](PLAN.md) · [p.e.w.’s roadmap for Heretic](https://github.com/p-e-w/heretic/issues/91)

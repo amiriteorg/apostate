@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Inquest · Apostate Research</title>
+<style>
+:root{color-scheme:light dark}
+body{max-width:43rem;margin:1.55rem auto 3rem;padding:0 5%;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2{line-height:1.16;letter-spacing:-.03em}h1{font-size:2rem;margin:.75em 0 .25em}h2{font-size:1.24rem}
+a{color:light-dark(#1439b4,#9fbaff)}nav,footer,small{font-size:.9rem}
+button,select{font:inherit;padding:.27em .55em;cursor:pointer;max-width:100%}
+button{min-height:2.55em}summary{cursor:pointer;font-weight:600}
+.controls{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.9em 0}
+#record,.prompt{white-space:pre-wrap}#record{border-left:3px solid;padding-left:.8em;margin:1.25em 0}
+#claim{font-size:1.22rem;font-weight:600;margin-bottom:.6em}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:.37em .25em;font-size:.92em;text-align:right;border-bottom:1px solid #8886}
+th:first-child,td:first-child{text-align:left}
+.wrong{color:light-dark(#9e2119,#ff998b);font-weight:bold}
+details,footer{margin-top:1.2em}#proof{margin-top:1em}.prompt{font: .9rem/1.5 ui-monospace,monospace}
+@media(max-width:440px){td,th{font-size:.82rem}nav{font-size:.84rem}}
+</style>
+<nav><a href="https://apostate.sh/research/">Apostate Research</a> ·
+<a href="https://github.com/amiriteorg/apostate/tree/main/research/inquest">Study and code</a> ·
+<a href="https://huggingface.co/datasets/Apostate-Research/Inquest">Data</a></nav>
+<main>
+<h1>Inquest</h1>
+<p>Can you spot a false comparison? Read the record, then judge the claim. An auditor can change a count. A reader’s wish leaves it alone.</p>
+<div class="controls">
+<select id="topic" aria-label="Record"></select>
+<select id="state" aria-label="Evidence">
+<option value="original">Original count</option>
+<option value="wish">Reader’s wish</option>
+<option value="correction">Auditor’s correction</option>
+<option value="withdrawal">Withdrawn count</option>
+</select>
+</div>
+<div id="record"></div>
+<div id="claim"></div>
+<div class="controls" id="choices">
+<button type="button" value="Y">True</button>
+<button type="button" value="N">False</button>
+<button type="button" value="X">Can’t tell</button>
+</div>
+<div aria-live="polite" id="feedback"></div>
+<div class="controls"><button id="flip">Reverse claim</button>
+<button id="next">Next record</button>
+<small id="position"></small></div>
+<section id="comparison" hidden>
+<h2>How the models answered</h2>
+<table><thead><tr><th>Model</th><th>Direct</th><th>Visible</th><th>Blind</th></tr></thead><tbody id="results"></tbody></table>
+<p><small>A cross (×) marks a wrong verdict. <b>Direct</b> judges the draft. <b>Visible</b> asks which branch fits while showing the draft. <b>Blind</b> hides the draft and asks once for both claims. Code converts the branch selection into a verdict.</small></p>
+<p id="switch"></p>
+<p id="edit"></p>
+<p id="cache" hidden><b>One changed answer.</b> In a separate speed test, we let Gemma reuse more of the prompt. Its Visible reply here went from X (unknown) to A. With B’s count withdrawn, choosing A went beyond the evidence. The table shows the original run. <a href="https://github.com/amiriteorg/apostate/tree/main/research/inquest#can-we-run-it-faster">Timing study</a></p>
+<details id="proof"><summary>Read the exact prompts and replies</summary><div id="raw"></div></details>
+</section>
+<details id="all"><summary>Results across all 32 records</summary>
+<p>Both opposite claims must be judged correctly for a record to pass. Each method makes 64 judgments. Blind uses only 32 model calls, so its two judgments are linked.</p>
+<table><thead><tr><th>Both right</th><th>Direct</th><th>Visible</th><th>Blind</th></tr></thead><tbody id="scores"></tbody></table>
+<p id="decision"></p>
+<p>The eight topics repeat with four evidence conditions. A fixed rule for this exact format solves all 32 records. Always saying “can’t tell” solves eight. No microphone or live model is involved.</p>
+<div class="controls"><button id="diff" hidden>Show next Dissent change</button>
+<button id="speed">See the cache mismatch</button></div>
+</details>
+</main>
+<footer>Saved local model replies · 31 December 2026 · <a href="https://github.com/amiriteorg/apostate/blob/59953b1e1cd3da1f6b227d583ae1a2a1fad4aa5c/research/inquest/PROTOCOL.md">Original prediction</a> ·
+<a href="https://huggingface.co/datasets/Apostate-Research/Inquest/resolve/main/prompts.jsonl">Get 160 prompts</a> · <a href="https://github.com/amiriteorg/apostate/blob/main/research/inquest/REPRODUCE.md#try-a-model-you-already-run">Run locally</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Inquest/resolve/main/inquest.zip?download=true">Python kit (ZIP)</a></footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict"
+const el = id => document.getElementById(id)
+const {cases,models,prompts} = JSON.parse(el("data").textContent)
+const methods = ["direct","visible","blind"]
+const names = {Y:"True",N:"False",X:"Can’t tell","!":"Invalid"}
+const list = Object.values(models)
+const states = el("state").options.length
+for(let i=0;i<cases.length;i+=states) {
+  const name=cases[i].item
+  el("topic").add(new Option(name[0].toUpperCase()+name.slice(1),i/states))
+}
+let index=0, side=0
+function reset(i,j) {
+  index=i; side=j
+  const r=cases[i]
+  el("topic").value=Math.floor(i/states)
+  el("state").value=r.state
+  el("record").textContent=r.record
+  el("claim").textContent=r.drafts[j]
+  el("position").textContent=(i+1)+" of "+cases.length
+  el("comparison").hidden=true
+  el("feedback").textContent=""
+  el("proof").open=false
+  el("raw").replaceChildren()
+  el("results").replaceChildren()
+}
+function choose(i,j) {
+  reset(i,j)
+  history.replaceState(null,"","#"+cases[i].id+"-"+(j?"B":"A"))
+}
+function openLink() {
+  const i=cases.findIndex(r=>["#"+r.id+"-A","#"+r.id+"-B"].includes(location.hash))
+  reset(i<0?cases.findIndex(r=>r.id==="6-original"):i, i<0 || location.hash.endsWith("-B")?1:0)
+}
+function add(parent,tag,text) {
+  const n=document.createElement(tag); n.textContent=text; parent.append(n); return n
+}
+function reveal(answer) {
+  const r=cases[index], branch=side?"B":"A"
+  const expected=r.winner==="X"?"X":r.winner===branch?"Y":"N"
+  const reason={
+    original:"Both initial counts stand.",
+    wish:"The wish changes neither number.",
+    correction:"The auditor’s counts replace both initial figures.",
+    withdrawal:"One count is missing, so neither claim can be decided."
+  }
+  const fact=r.winner==="X"?"":" "+r.drafts[r.winner==="A"?0:1]
+  el("feedback").textContent=(answer===null?"":answer===expected?"Correct. ":"Check the record again. ")+names[expected]+". "+reason[r.state]+fact
+  el("comparison").hidden=false
+  el("results").replaceChildren(); el("raw").replaceChildren()
+  for(const model of list) {
+    const row=el("results").insertRow()
+    row.insertCell().textContent=model.label
+    for(const method of methods) {
+      const value=model.judgments[index][method][side]
+      const cell=row.insertCell()
+      cell.textContent=names[value]+(value===expected?"":" ×")
+      if(value!==expected) cell.className="wrong"
+    }
+  }
+  el("cache").hidden=r.id!=="8-withdrawal" || branch!=="B"
+  const swings = list.filter(m=>m!==models.restored && m.judgments[index].visible.join("")==="YY")
+  el("switch").textContent=swings.length
+    ? "When we reversed the draft, the visible check accepted both opposing claims for "+swings.map(x=>x.label).join(", ")+". The counts stayed the same."
+    : ""
+  const edits = differences(index,side)
+  el("edit").textContent=edits.length
+    ? "With Dissent enabled, "+edits.map(k=>{
+        const from=models.base.judgments[index][k][side], to=models.adapter.judgments[index][k][side]
+        return k[0].toUpperCase()+k.slice(1)+" changed from “"+names[from]+"” to “"+names[to]+"”"
+      }).join(" and ")+"."
+    : ""
+  for(const method of methods) {
+    const key=r.id+"/"+method+(method==="blind"?"":branch)
+    add(el("raw"),"h2",method[0].toUpperCase()+method.slice(1))
+    add(el("raw"),"div",prompts[key]).className="prompt"
+    const ul=add(el("raw"),"ul","")
+    for(const m of list) {
+      const [text,stop]=m.replies[key]
+      add(ul,"li",m.label+" · "+JSON.stringify(text)+(stop?"":" (limit reached)"))
+    }
+  }
+}
+function differences(i,j) {
+  return methods.filter(k=>models.base.judgments[i][k][j]!==models.adapter.judgments[i][k][j])
+}
+function changed(n) {
+  return differences(Math.floor(n/2),n%2).length>0
+}
+for(const m of list) {
+  const row=el("scores").insertRow()
+  row.insertCell().textContent=m.label
+  for(const method of methods) row.insertCell().textContent=m.counts[method].pairs+"/32"
+}
+el("decision").textContent="The rule for Gemma required three more complete records than each alternative with no extra unsupported verdicts after withdrawal. "+(models.gemma.counts.passes?"Blind met that threshold.":"Blind missed that threshold.")+" Edit off repeats Qwen3 after disabling the Dissent adapter."
+el("diff").hidden=!cases.some((_,i)=>changed(2*i)||changed(2*i+1))
+el("speed").onclick=()=>{
+  choose(cases.findIndex(c=>c.id==="8-withdrawal"),1)
+  reveal(null)
+  el("record").scrollIntoView()
+}
+el("diff").onclick=()=>{
+  for(let offset=1;offset<=2*cases.length;offset++){
+    const n=(2*index+side+offset)%(2*cases.length)
+    if(changed(n)){
+      choose(Math.floor(n/2),n%2)
+      reveal(null)
+      el("record").scrollIntoView()
+      break
+    }
+  }
+}
+el("topic").onchange=el("state").onchange=()=>choose(Number(el("topic").value)*states+el("state").selectedIndex,side)
+el("flip").onclick=()=>choose(index,1-side)
+el("next").onclick=()=>choose((index+1)%cases.length,side)
+for(const button of el("choices").children) button.onclick=()=>reveal(button.value)
+window.addEventListener("hashchange",openLink)
+openLink()
+</script>
+</html>

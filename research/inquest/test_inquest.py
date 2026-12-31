@@ -3,6 +3,8 @@
 
 import io
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +14,7 @@ import capacity
 import evidence
 import gemma
 import kit
+import labels
 import local
 import qwen
 import timing
@@ -43,6 +46,19 @@ class Comparison(unittest.TestCase):
             self.assertEqual(
                 sum(r["state"] == s and r["winner"] == "A" for r in items), 4
             )
+
+    def test_label_rotations(self):
+        reference = list(labels.tasks("short"))
+        self.assertEqual("".join(v for _, v in reference), "YNYNNYNY" * 2 + "XXXX")
+        for code in ("LPX", "XLP", "PXL"):
+            self.assertEqual(set(code), set("LPX"))
+            for (p, v), (fixed, want) in zip(
+                labels.tasks(code), reference, strict=True
+            ):
+                self.assertEqual(p.rsplit("\n", 1)[0], fixed.rsplit("\n", 1)[0])
+                self.assertEqual(v, want)
+        for i in range(3):
+            self.assertEqual({name[i] for name in ("LPX", "XLP", "PXL")}, set("LPX"))
 
     def test_controls(self):
         for reference, expected in [(False, 8), (True, 32)]:
@@ -78,6 +94,23 @@ class Comparison(unittest.TestCase):
         self.assertEqual(summary["direct"]["pairs"], 31)
         self.assertEqual(summary["blind"]["pairs"], 31)
         self.assertEqual(summary["blind"]["unsupported"], 0)
+
+    def test_portable_kit(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            (folder / "inquest.zip").write_bytes(evidence.local_kit())
+            args = [sys.executable, "-IBS", "inquest.zip"]
+            subprocess.check_call([*args, "export", "prompts.jsonl"], cwd=d)
+            prompts = (
+                (folder / "prompts.jsonl").read_text(encoding="utf-8").splitlines()
+            )
+            self.assertEqual(list(map(json.loads, prompts)), list(kit.requests()))
+            rows = kit.control(True)
+            (folder / "answers.jsonl").write_text(
+                "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8"
+            )
+            result = subprocess.check_output([*args, "score", "answers.jsonl"], cwd=d)
+            self.assertEqual(json.loads(result), score(rows)[0])
 
     def test_import_labels_and_duplicates(self):
         rows = kit.control(True)
@@ -125,14 +158,14 @@ class Compute(unittest.TestCase):
     def test_replay_counts(self):
         for size in (140, 160):
             rows = [
-                dict(
-                    key=str(i),
-                    text="A",
-                    stop=True,
-                    wall_ms=100,
-                    prefill_ms=90,
-                    cached=1,
-                )
+                {
+                    "key": str(i),
+                    "text": "A",
+                    "stop": True,
+                    "wall_ms": 100,
+                    "prefill_ms": 90,
+                    "cached": 1,
+                }
                 for i in range(size)
             ]
             replay = [dict(row, wall_ms=80) for row in rows]
@@ -142,6 +175,30 @@ class Compute(unittest.TestCase):
             for r in replay[20:]:
                 r["text"] = "X"
             self.assertFalse(timing.compare(rows, replay, 100, 110, size)["pursue"])
+
+    def test_published_cache_case(self):
+        path = timing.HERE / "swa-full.jsonl"
+        result = timing.audit(path, full=True)
+        self.assertEqual(result["changed"], ["8-withdrawal/visibleB"])
+        rows = [json.loads(line) for line in path.read_bytes().splitlines()[:-1]]
+        baseline = evidence.load()["gemma"]["rows"]
+        changed = [
+            (x["text"], y["text"])
+            for x, y in zip(baseline, rows, strict=True)
+            if x["text"] != y["text"]
+        ]
+        self.assertEqual(changed, [("X", "A")])
+        self.assertFalse(result["pursue"])
+
+    def test_only_use_validated_replay(self):
+        data = {"pursue": False, "wall_ms": [500, 300], "peak_rss_kib": [150, 155]}
+        with patch.object(timing, "audit", return_value=data):
+            with self.assertRaises(ValueError):
+                capacity.measurements(True)
+            data["pursue"] = True
+            self.assertEqual(
+                capacity.measurements(True), {"total_ms": 300, "peak_rss_kib": 155}
+            )
 
     def test_capacity_boundary(self):
         cost = {"peak_rss_kib": 10 * 2**20, "total_ms": 600000}

@@ -62,6 +62,11 @@ def main():
     checks = (
         *test_groups(jobs),
         ("Offline readers", "build.py", "--check"),
+        ("Inquest checks", "research/inquest/test_inquest.py"),
+        ("Inquest labels", "research/inquest/labels.py"),
+        ("Inquest timing", "research/inquest/timing.py"),
+        ("Inquest replay", "research/inquest/timing.py", "--full"),
+        ("Inquest releases", "research/inquest/evidence.py"),
         ("Schism layouts", "research/forge/test_forge.py"),
         ("Dissent weights", "research/forge/test_dissent.py"),
         ("Dissent 27B", "research/forge/study.py"),

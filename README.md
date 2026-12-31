@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Inquest**](https://apostate.sh/research/inquest/) · Does a draft change how a model reads two numbers? Reverse the claim and compare Gemma 4 31B, Qwen3 8B and Dissent 8B. [Read the study](research/inquest/README.md) · [Test your model](research/inquest/REPRODUCE.md) · [Get the prompts](https://huggingface.co/datasets/Apostate-Research/Inquest)
+
 [**What we want to build**](research/PROGRAM.md) · Dissent 31B for text and Cantor 35B for full-duplex speech. [Try the first four voice cases](research/cantor/README.md) or [inspect the argument that got 55 and 5 backwards](research/dissent/README.md).
 
 Run `python lab.py -j 4` with Python 3.11+ to check saved studies, datasets and readers offline. Use `python lab.py` for one job. Both skip optional dependencies. [Timings and machine setup](research/compute/SPEED.md) · [Running the lab](https://apostate.sh/research/lab/#speed)

@@ -24,13 +24,16 @@ def compare(original, replay, before, after, count=20):
     def total(rows, field):
         return round(sum(r[field] for r in rows), 3)
 
-    same = sum(
-        (a["text"], a["stop"]) == (b["text"], b["stop"])
+    changed = [
+        a["key"]
         for a, b in zip(control, replay, strict=True)
-    )
+        if (a["text"], a["stop"]) != (b["text"], b["stop"])
+    ]
+    same = count - len(changed)
     a, b = total(control, "wall_ms"), total(replay, "wall_ms")
     return {
         "same": same,
+        "changed": changed,
         "wall_ms": [a, b],
         "prefill_ms": [total(s, "prefill_ms") for s in (control, replay)],
         "cached": [total(s, "cached") for s in (control, replay)],
