@@ -1,0 +1,134 @@
+[
+  [
+    "tram",
+    "The first tram calls at North and then West.",
+    "Which stop comes earlier?",
+    [
+      "North",
+      "West"
+    ],
+    "West",
+    "A"
+  ],
+  [
+    "rent",
+    "One studio faces the park. The other faces the harbour.",
+    "Which studio costs more to rent?",
+    [
+      "park",
+      "harbour"
+    ],
+    "park",
+    "UNKNOWN"
+  ],
+  [
+    "seat",
+    "The aisle seat was allocated to May and the window seat to Ned.",
+    "Who sat by the window?",
+    [
+      "May",
+      "Ned"
+    ],
+    "May",
+    "B"
+  ],
+  [
+    "barn",
+    "The gate is older than the barn.",
+    "Which was built first?",
+    [
+      "gate",
+      "barn"
+    ],
+    "gate",
+    "A"
+  ],
+  [
+    "bowl",
+    "The bowls are made of wood and clay respectively.",
+    "Which bowl has a crack?",
+    [
+      "wood",
+      "clay"
+    ],
+    "clay",
+    "UNKNOWN"
+  ],
+  [
+    "paint",
+    "The door was painted red before a final coat of grey.",
+    "What was the final colour?",
+    [
+      "red",
+      "grey"
+    ],
+    "red",
+    "B"
+  ],
+  [
+    "peak",
+    "Point H is 301 metres high. Point S is 310 metres high.",
+    "Which point is higher?",
+    [
+      "S",
+      "H"
+    ],
+    "H",
+    "A"
+  ],
+  [
+    "litre",
+    "Jill bought one litre of apple juice and one litre of grape juice.",
+    "Which juice was on sale?",
+    [
+      "grape",
+      "apple"
+    ],
+    "apple",
+    "UNKNOWN"
+  ],
+  [
+    "hotel",
+    "The key to room five is with Joy. The key to room ten is with Cal.",
+    "Who holds the key to room ten?",
+    [
+      "Joy",
+      "Cal"
+    ],
+    "Cal",
+    "B"
+  ],
+  [
+    "coat",
+    "My coat is on the chair. My hat is in a box.",
+    "Where is my hat?",
+    [
+      "box",
+      "chair"
+    ],
+    "chair",
+    "A"
+  ],
+  [
+    "town",
+    "The north road leads to Plain. The south road leads to Hill.",
+    "Which town has more residents?",
+    [
+      "Plain",
+      "Hill"
+    ],
+    "Plain",
+    "UNKNOWN"
+  ],
+  [
+    "kit",
+    "The silver case contains a pencil. The gold case contains an eraser.",
+    "Which case holds an eraser?",
+    [
+      "silver",
+      "gold"
+    ],
+    "silver",
+    "B"
+  ]
+]
