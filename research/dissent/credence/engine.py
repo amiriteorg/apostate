@@ -49,11 +49,11 @@ def stock(model, tok, texts, features=False):
     saved = {}
     lm = model.model.language_model
 
-    def capture(layer, args, kw):
+    def capture(i, args, kw):
         if kw.get("cache") is not None or kw.get("use_cache"):
             raise ValueError("Unexpected KV cache")
-        k = str(layer.layer_idx)
-        if layer.layer_idx == 60:
+        k = str(i)
+        if i == 60:
             saved["hidden"] = args[0].clone()
             saved["cos"], saved["sin"] = kw["position_embeddings"]
             if kw.get("position_ids") is not None:
@@ -67,7 +67,11 @@ def stock(model, tok, texts, features=False):
     hooks = []
     for i in range(60, 64):
         block = lm.layers[i]
-        hooks.append(block.register_forward_pre_hook(capture, with_kwargs=True))
+        hooks.append(
+            block.register_forward_pre_hook(
+                lambda module, a, kw, i=i: capture(i, a, kw), with_kwargs=True
+            )
+        )
         if features and i in SITES:
             hooks.append(
                 block.mlp.down_proj.register_forward_pre_hook(
