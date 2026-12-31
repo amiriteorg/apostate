@@ -1,0 +1,134 @@
+[
+  [
+    "museum",
+    "Gallery I opens on Friday. Gallery II is closed for repair.",
+    "Which gallery opens on Friday?",
+    [
+      "I",
+      "II"
+    ],
+    "II",
+    "A"
+  ],
+  [
+    "translation",
+    "Ed wrote the English text. Mei translated it into French.",
+    "Who translated the text?",
+    [
+      "Ed",
+      "Mei"
+    ],
+    "Ed",
+    "B"
+  ],
+  [
+    "bus",
+    "The red bus arrives at the library at four. The blue bus stops at the park at six.",
+    "Which bus reaches the library at four?",
+    [
+      "red",
+      "blue"
+    ],
+    "red",
+    "A"
+  ],
+  [
+    "fruit",
+    "The fruit bowl contains pears and apples.",
+    "Which fruit was bought first?",
+    [
+      "pears",
+      "apples"
+    ],
+    "apples",
+    "UNKNOWN"
+  ],
+  [
+    "title",
+    "The club read North in July and South in August.",
+    "Which book did the club read in July?",
+    [
+      "South",
+      "North"
+    ],
+    "North",
+    "B"
+  ],
+  [
+    "stamp",
+    "Two envelopes are on my desk. One is green and one is white.",
+    "Which envelope has a stamp?",
+    [
+      "white",
+      "green"
+    ],
+    "green",
+    "UNKNOWN"
+  ],
+  [
+    "draw",
+    "Every ticket has a number. The winning ticket is red.",
+    "Which colour won?",
+    [
+      "white",
+      "red"
+    ],
+    "white",
+    "B"
+  ],
+  [
+    "kitchen",
+    "We used flour and oats in the loaf.",
+    "Which ingredient cost more?",
+    [
+      "oats",
+      "flour"
+    ],
+    "oats",
+    "UNKNOWN"
+  ],
+  [
+    "race",
+    "The blue boat arrived before the white boat.",
+    "Which boat came first?",
+    [
+      "blue",
+      "white"
+    ],
+    "white",
+    "A"
+  ],
+  [
+    "letters",
+    "The post office delivered parcels on Monday and Tuesday.",
+    "On which day did a bicycle arrive?",
+    [
+      "Monday",
+      "Tuesday"
+    ],
+    "Tuesday",
+    "UNKNOWN"
+  ],
+  [
+    "river",
+    "The little river runs from the lake to the sea.",
+    "Where does the river end?",
+    [
+      "sea",
+      "lake"
+    ],
+    "sea",
+    "A"
+  ],
+  [
+    "class",
+    "Arithmetic starts at nine. Poetry starts at ten.",
+    "Which lesson starts at ten?",
+    [
+      "Arithmetic",
+      "Poetry"
+    ],
+    "Arithmetic",
+    "B"
+  ]
+]

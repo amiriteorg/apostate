@@ -1,0 +1,3 @@
+src = ["."]
+[lint.isort]
+known-first-party = ["cases", "pilot", "audit", "trial", "fit", "study", "engine", "witness"]
