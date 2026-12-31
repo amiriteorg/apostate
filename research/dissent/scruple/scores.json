@@ -1,0 +1,282 @@
+{
+  "fit": {
+    "features": "9a673c3c00e59ca14d748fe32f9f554ed507a34a9f05dc07db8c6677397c2536",
+    "files": {
+      "adapter_config.json": "dae51f8e222d073380d28048918ab3dc558253a884046cb2e4a02f591efb26d5",
+      "adapter_model.safetensors": "57cb242d08c9bc0b17907a601c3ddf6e3962648d0cedff3ea48035c8ac550de4",
+      "row.safetensors": "9b51439b10c5cdcb0d25f9677c00e7d5301e49b0b6b1e301d72025e4c1838ec5"
+    },
+    "repeated_scores": [
+      true,
+      true,
+      true
+    ],
+    "scale": 0.5,
+    "scales": {
+      "0.25": 22,
+      "0.5": 23,
+      "1.0": 23,
+      "1.5": 22,
+      "2.0": 21
+    },
+    "shift": 3,
+    "shifts": {
+      "0": 17,
+      "1": 18,
+      "2": 21,
+      "3": 22,
+      "4": 21,
+      "5": 17,
+      "6": 14
+    }
+  },
+  "fixed": [
+    "ferry/saved/missing",
+    "foundry/saved/missing"
+  ],
+  "lost": [
+    "choir/saved/same",
+    "choir/lost/same",
+    "glider/saved/swap"
+  ],
+  "lost_controls": [],
+  "lost_supported": [
+    "choir/saved/same",
+    "choir/lost/same",
+    "glider/saved/swap"
+  ],
+  "more_complete_than": {
+    "constant": true,
+    "guide": true,
+    "random": true
+  },
+  "new_unsupported": [],
+  "peak_kib": 52084272,
+  "pilot": {
+    "0.25": 22,
+    "0.5": 23,
+    "1.0": 23,
+    "1.5": 22,
+    "2.0": 21,
+    "base": 17,
+    "constant": 22,
+    "random": 17,
+    "scruple": 23
+  },
+  "prediction": false,
+  "reload": {
+    "full_positions": 24,
+    "full_seconds": 129.611,
+    "head_positions": 276,
+    "head_seconds": 10.173
+  },
+  "scores": {
+    "0.25": {
+      "complete": [
+        "radio",
+        "ferry",
+        "prints",
+        "garden",
+        "parcel",
+        "race",
+        "poems",
+        "rug",
+        "fountain"
+      ],
+      "controls": 12,
+      "controls_invalid": 0,
+      "correct": 66,
+      "invalid": 0,
+      "lost": 32,
+      "saved": 34,
+      "supported": 44,
+      "unsupported": 2,
+      "withheld": 4
+    },
+    "0.5": {
+      "complete": [
+        "radio",
+        "ferry",
+        "prints",
+        "garden",
+        "parcel",
+        "race",
+        "poems",
+        "rug",
+        "fountain"
+      ],
+      "controls": 12,
+      "controls_invalid": 0,
+      "correct": 64,
+      "invalid": 0,
+      "lost": 31,
+      "saved": 33,
+      "supported": 41,
+      "unsupported": 1,
+      "withheld": 7
+    },
+    "1.0": {
+      "complete": [
+        "radio",
+        "ferry",
+        "prints",
+        "garden",
+        "parcel",
+        "race",
+        "poems",
+        "fountain"
+      ],
+      "controls": 12,
+      "controls_invalid": 0,
+      "correct": 63,
+      "invalid": 0,
+      "lost": 30,
+      "saved": 33,
+      "supported": 40,
+      "unsupported": 1,
+      "withheld": 8
+    },
+    "1.5": {
+      "complete": [
+        "radio",
+        "ferry",
+        "prints",
+        "garden",
+        "parcel",
+        "race",
+        "poems",
+        "fountain"
+      ],
+      "controls": 11,
+      "controls_invalid": 0,
+      "correct": 63,
+      "invalid": 0,
+      "lost": 30,
+      "saved": 33,
+      "supported": 40,
+      "unsupported": 1,
+      "withheld": 8
+    },
+    "2.0": {
+      "complete": [
+        "radio",
+        "garden",
+        "parcel",
+        "race",
+        "poems"
+      ],
+      "controls": 11,
+      "controls_invalid": 0,
+      "correct": 59,
+      "invalid": 0,
+      "lost": 27,
+      "saved": 32,
+      "supported": 35,
+      "unsupported": 0,
+      "withheld": 13
+    },
+    "base": {
+      "complete": [
+        "radio",
+        "prints",
+        "garden",
+        "parcel",
+        "race",
+        "poems",
+        "rug",
+        "fountain"
+      ],
+      "controls": 12,
+      "controls_invalid": 0,
+      "correct": 65,
+      "invalid": 0,
+      "lost": 32,
+      "saved": 33,
+      "supported": 44,
+      "unsupported": 3,
+      "withheld": 4
+    },
+    "constant": {
+      "complete": [
+        "parcel",
+        "race"
+      ],
+      "controls": 9,
+      "controls_invalid": 0,
+      "correct": 47,
+      "invalid": 0,
+      "lost": 20,
+      "saved": 27,
+      "supported": 24,
+      "unsupported": 1,
+      "withheld": 24
+    },
+    "guide": {
+      "complete": [
+        "prints",
+        "garden",
+        "parcel",
+        "race",
+        "poems",
+        "rug",
+        "fountain"
+      ],
+      "controls": 12,
+      "controls_invalid": 0,
+      "correct": 64,
+      "invalid": 0,
+      "lost": 31,
+      "saved": 33,
+      "supported": 40,
+      "unsupported": 0,
+      "withheld": 8
+    },
+    "random": {
+      "complete": [
+        "radio",
+        "prints",
+        "garden",
+        "parcel",
+        "race",
+        "rug",
+        "fountain"
+      ],
+      "controls": 12,
+      "controls_invalid": 0,
+      "correct": 63,
+      "invalid": 0,
+      "lost": 31,
+      "saved": 32,
+      "supported": 43,
+      "unsupported": 4,
+      "withheld": 5
+    },
+    "scruple": {
+      "complete": [
+        "radio",
+        "ferry",
+        "prints",
+        "garden",
+        "parcel",
+        "race",
+        "poems",
+        "rug",
+        "fountain"
+      ],
+      "controls": 12,
+      "controls_invalid": 0,
+      "correct": 64,
+      "invalid": 0,
+      "lost": 31,
+      "saved": 33,
+      "supported": 41,
+      "unsupported": 1,
+      "withheld": 7
+    }
+  },
+  "seconds": 953.54,
+  "topics_gained": [
+    "ferry"
+  ],
+  "topics_lost": []
+}

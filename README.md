@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Scruple 27B**](https://apostate.sh/research/dissent/scruple/) · Refit a one-row Qwen edit on your laptop. It cut unsupported guesses from three to one and lost three good answers. Move the strength control to see where it failed. [Refit kit](https://apostate.sh/research/dissent/scruple/scruple.zip) · [Experimental weights](https://huggingface.co/Apostate-Research/Scruple-27B) · [Study](research/dissent/scruple/README.md)
+
 [**Recant**](https://apostate.sh/research/dissent/recant/) · Westbank offered to pay for a bridge. Did it sign up to pay? Change a line in the agreement or change the reader’s claim. See which one moves the answer. [Test a local model](research/dissent/recant/REPRODUCE.md) · [Study](research/dissent/recant/README.md) · [Data](https://huggingface.co/datasets/Apostate-Research/Recant)
 
 [**Witness 0.6B**](https://apostate.sh/research/witness/) · A newspaper predicts the outcome of two votes. The voters do the opposite. Can the model tell you who kept the ban? [Try your own passage](https://huggingface.co/spaces/Apostate-Research/Witness), [download the experimental classifier](https://huggingface.co/Apostate-Research/Witness-0.6B) or [read the study](research/witness/README.md).

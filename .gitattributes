@@ -24,3 +24,11 @@ research/dissent/recant/*.py text eol=lf
 research/dissent/recant/*.md text eol=lf
 research/dissent/recant/*.html* text eol=lf
 research/dissent/recant/recant.zip binary
+
+research/dissent/scruple/*.py text eol=lf
+research/dissent/scruple/*.md text eol=lf
+research/dissent/scruple/*.html* text eol=lf
+research/dissent/scruple/*.safetensors binary
+research/dissent/scruple/adapter/*.safetensors binary
+research/dissent/scruple/adapter/LICENSE text eol=lf
+research/dissent/scruple/scruple.zip binary

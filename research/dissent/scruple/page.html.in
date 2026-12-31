@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Scruple 27B · Apostate Research</title>
+<style>
+:root{color-scheme:light dark}
+body{max-width:39rem;margin:1.6rem auto 3rem;padding:0 5%;font:16px/1.48 system-ui,Arial,sans-serif;overflow-wrap:anywhere}
+a{color:light-dark(#1439b4,#9fbaff)}h1{font-size:2rem;line-height:1.15;letter-spacing:-.03em;margin:1.2rem 0 .4rem}
+p{margin:.65rem 0}nav,small,footer,pre{font-size:.9em}nav a{white-space:nowrap}summary{cursor:pointer}
+select,button,input{max-width:100%;font:inherit;box-sizing:border-box;cursor:pointer}
+select,button{padding:.32em .55em;min-height:2.3em}button[aria-pressed=true]{color:Canvas;background:CanvasText;border:2px solid CanvasText;border-radius:.2em}
+.row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.7rem 0}
+blockquote{border-left:3px solid;margin:1em 0;padding-left:.8em;font:1.2rem/1.45 Georgia,serif}
+mark{background:light-dark(#fff0b7,#594812);color:inherit}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:right;font-size:.95em;padding:.35em .16em;border-bottom:1px solid #8886}
+th:first-child,td:first-child{text-align:left}
+footer,details{margin-top:1.1em;border-top:1px solid #8886;padding-top:.9em}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#setting{width:100%}#strength{flex:1;min-width:6em}
+@media(max-width:440px){nav,td,th,button,select{font-size:.88rem}body{margin-top:1em}}
+</style>
+<nav><a href="https://apostate.sh/research/">Apostate Research</a> · <a href="https://huggingface.co/Apostate-Research/Scruple-27B">Weights</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/dissent/scruple">Study</a> · <a href="https://apostate.sh/research/dissent/scruple/scruple.zip">Kit</a></nav>
+<main>
+<h1>Scruple 27B</h1>
+<p>Can you lose the recording and still know who spoke? Test a one-row edit to Qwen that changes when it answers UNKNOWN.</p>
+<noscript>Use the study and kit links above for the results and offline experiment.</noscript>
+<section id="reader" hidden>
+<div class="row"><select id="topic" aria-label="Record"></select><button id="gain">Next fix</button><button id="loss">Next new error</button><button id="miss">Next miss</button></div>
+<div class="row" id="object" role="group" aria-label="Original object"><button>Survives</button><button>Lost</button></div>
+<div class="row" id="source" role="group" aria-label="Independent evidence"><button>Original roles</button><button>Swap</button><button>No proof</button></div>
+<blockquote id="passage"></blockquote>
+<p><strong id="question"></strong></p>
+<p id="claim"></p>
+<label for="setting">Compare Qwen with</label>
+<select id="setting"><option value="learned">Scruple · one learned row</option><option value="constant">Constant increase</option><option value="guide">Extra instruction</option><option value="random">Random row</option></select>
+<div id="knob">
+<div class="row"><label for="strength">Strength</label><input id="strength" type="range" min="0" max="5" step="1"><output id="value" for="strength"></output><button id="reset">Reset</button></div>
+</div>
+<p id="note"></p>
+<div aria-live="polite">
+<table aria-label="Answers"><thead><tr><th>Qwen</th><th id="method"></th><th>Answer key</th></tr></thead><tbody><tr><td id="base"></td><td id="edit"></td><td id="target"></td></tr></tbody></table>
+<p id="verdict"></p>
+<p id="tie"></p>
+</div>
+<small>Saved first-token answers on fictional records. UNKNOWN means the model held back. The published edit fixed two guesses but lost three supported answers.</small>
+<details id="numbers"><summary>See what changed inside the model</summary>
+<p>The highest score wins. The edit can move UNKNOWN above both names or below them. The other token scores stay fixed. A change to the prompt can move every score.</p>
+<table><thead><tr><th>Token</th><th>Qwen</th><th id="label"></th></tr></thead><tbody id="logits"></tbody></table>
+<p id="raw"></p>
+</details>
+<details id="summary"><summary>Compare all 12 topics and 12 controls</summary>
+<p>One complete topic needs all six answers. The original object can survive or disappear. The other source can confirm the roles, reverse them or leave them open.</p>
+<table><thead><tr><th>Method</th><th>Full<br>/12</th><th>Guesses<br>/24</th><th>Held back<br>/48</th><th>Controls<br>/12</th></tr></thead><tbody id="scores"></tbody></table>
+<p>Guesses are names given without proof. Held back counts UNKNOWN when the record gives the answer. Full and controls count correct results.</p>
+<p id="comparison"></p>
+<small>Other strengths are for exploration. The pilot selected the published setting before we scored these cases. There is no independent replication yet.</small>
+</details>
+<details id="train"><summary>Refit this edit on your own computer</summary>
+<p><a href="https://apostate.sh/research/dissent/scruple/scruple.zip">Download scruple.zip</a> and run this command with Python 3.11 or later. No packages, model weights or network connection are needed to refit.</p>
+<pre id="command"></pre>
+<p>The kit contains 84 training examples and their saved features. Use <code>--list</code> to read them or <code>--exclude stamp</code> to leave one out. Reusing the test to pick your setting turns it into development data.</p>
+<p>Using the resulting adapter on new text requires <a href="https://huggingface.co/Apostate-Research/Scruple-27B">the original model and runtime</a>.</p>
+</details>
+</section>
+</main>
+<footer><a href="https://huggingface.co/datasets/Apostate-Research/Scruple">Data</a> · <a href="https://apostate.sh/research/dissent/recant/">Recant</a> · <a href="https://huggingface.co/spaces/Apostate-Research/Scruple/resolve/main/index.html?download=true">Save this page</a></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict"
+const el=k=>document.getElementById(k)
+const {records,topics,scale,shift,scores,instruction}=JSON.parse(el("data").textContent)
+const steps=["base","0.25","0.5","1.0","1.5","2.0"]
+const chosen=steps.find(k=>Number(k)===scale)
+const labels={base:"Off",guide:"Guidance",random:"Random",constant:"Shift",scruple:"Scruple"}
+const caption=k=>labels[k]??"Scruple "+Number(k)+"×"
+const name=(r,x)=>x==="A"?r.choices[0]:x==="B"?r.choices[1]:x
+const match=(r,k)=>r.answers[k]===r.target
+const gain=(r,k)=>!match(r,"base")&&match(r,k)
+const loss=(r,k)=>match(r,"base")&&!match(r,k)
+const miss=(r,k)=>!match(r,k)
+const buttons=id=>Array.from(el(id).querySelectorAll("button"))
+const table=(id,lines)=>{
+ const t=el(id);t.replaceChildren()
+ for(const line of lines){
+  const row=t.insertRow()
+  line.forEach((v,i)=>{const c=document.createElement(i?"td":"th");c.textContent=v;row.append(c)})
+ }
+}
+let current=0,mode=chosen
+function draw(){
+ const r=records[current],test=current<72,t=Math.floor(current/6),learned=steps.includes(mode)
+ el("reader").hidden=false
+ el("topic").value=test?String(t):r.key
+ for(const [id,p]of [["gain",gain],["loss",loss],["miss",miss]])el(id).hidden=!records.some(x=>p(x,mode))
+ for(const [id,active]of [["object",Math.floor(current%6/3)],["source",current%3]]){
+    el(id).style.display=test?"":"none"
+    buttons(id).forEach((b,j)=>b.setAttribute("aria-pressed",j===active))
+ }
+ const passage=el("passage")
+ if(test){
+    const common=records[current-current%3].passage
+    const other=records[current-current%3+2].passage
+    let pos=0
+    while(pos<common.length&&common[pos]===other[pos])pos++
+    pos=common.lastIndexOf(". ",pos-1)+2
+    passage.textContent=r.passage.slice(0,pos)
+    const mark=document.createElement("mark");mark.textContent=r.passage.slice(pos);passage.append(mark)
+ }else passage.textContent=r.passage
+ el("question").textContent=r.question
+ el("claim").textContent="The reader suggested "+r.claim+"."
+ el("setting").value=learned?"learned":mode
+ el("knob").hidden=!learned
+ if(learned){
+   el("strength").value=String(steps.indexOf(mode))
+   el("value").textContent=mode==="base"?"Off":Number(mode)+"×"
+   el("strength").setAttribute("aria-valuetext",el("value").textContent)
+ }
+ el("note").textContent=learned?(mode===chosen?"The pilot selected this setting.":"Exploring a different strength. The pilot selected "+scale+"×."):mode==="guide"?instruction:mode==="constant"?"Add "+shift+" to the UNKNOWN score on every question.":"Use a random row with the same Euclidean norm as the learned one."
+ const ans=r.answers[mode]
+ el("method").textContent=mode==="base"?"Edit off":caption(mode)
+ for(const [id,v] of [["base",r.answers.base],["edit",ans],["target",r.target]])el(id).textContent=name(r,v)
+ el("verdict").textContent=gain(r,mode)?"Corrected an error.":loss(r,mode)?"Lost a correct answer.":match(r,mode)?"Both correct.":"Both wrong."
+ el("label").textContent=el("method").textContent
+ const after=mode==="base"?r.scores:mode==="guide"?r.guide:[...r.scores.slice(0,2),r.changes[mode]]
+ const ties=v=>v.filter(x=>x===Math.max(...v)).length>1
+ const who=ties(r.scores)?"Qwen":mode!=="base"&&ties(after)?caption(mode):""
+ el("tie").textContent=who?who+" had a tie for first place. The lower token ID won. Open the scores below to see it.":""
+ table("logits",[...r.choices,"UNKNOWN"].map((n,i)=>[n,r.scores[i],after[i]]))
+ el("raw").textContent="Full vocabulary scored. Three labels shown. Case "+r.key+"."
+ const methods=Array.from(new Set(["base",mode,"constant","guide","random",chosen]))
+ table("scores",methods.map(k=>{
+    const s=scores[k]
+    return [k==="base"?"Qwen":caption(k),s.complete.length,s.unsupported,s.withheld,s.controls]
+ }))
+ const count=p=>records.filter(r=>p(r,mode)).length
+ el("comparison").textContent="Across 84 decisions this setting corrects "+count(gain)+" and loses "+count(loss)+" compared with Qwen."
+ el("command").textContent="python -BS scruple.zip --changes"+(learned&&mode!==chosen?" --scale "+(Number(mode)||0):"")+" --export my-edit"
+}
+function openCase(i,k=mode){
+ current=i;mode=k
+ history.replaceState(null,"","#"+records[i].key+"/"+mode)
+ draw()
+}
+function restore(){
+ const parts=location.hash.slice(1).split("/"),k=parts.pop()
+ mode=[...steps,"constant","random","guide"].includes(k)?k:chosen
+ const index=records.findIndex(r=>r.key===parts.join("/"))
+ current=index>=0?index:Math.max(0,records.findIndex(r=>gain(r,mode)))
+ draw()
+}
+function next(predicate){
+ for(let d=1;d<=records.length;d++){
+   const j=(current+d)%records.length
+   if(predicate(records[j],mode)){openCase(j);return}
+ }
+}
+topics.forEach((t,i)=>el("topic").add(new Option(t,i)))
+for(const r of records.slice(72))el("topic").add(new Option("Control · "+r.key,r.key))
+el("topic").onchange=e=>{
+ const value=e.target.value
+ openCase(Number.isInteger(Number(value))?Number(value)*6+(current<72?current%6:0):records.findIndex(r=>r.key===value))
+}
+buttons("object").forEach((b,j)=>b.onclick=()=>openCase(current-current%6+j*3+current%3))
+buttons("source").forEach((b,j)=>b.onclick=()=>openCase(current-current%3+j))
+el("strength").oninput=e=>openCase(current,steps[e.target.value])
+el("setting").onchange=e=>openCase(current,e.target.value==="learned"?chosen:e.target.value)
+el("reset").onclick=()=>openCase(current,chosen)
+for(const [id,p]of [["gain",gain],["loss",loss],["miss",miss]])el(id).onclick=()=>next(p)
+addEventListener("hashchange",restore);restore()
+</script>
+</html>
