@@ -80,6 +80,25 @@ class Results(unittest.TestCase):
             with self.assertRaises(ValueError):
                 metrics.decisions([bad])
 
+    def test_ranking(self):
+        def both(v):
+            return {"stock": v, "witness": v}
+
+        scores = metrics.ranking(
+            [both([-1, 1, -2]), both([3, 5, 3])],
+            list(map(both, [-2, -3, -5, -4, 1, 1, 1, 1])),
+        )
+        self.assertEqual(
+            scores["witness"],
+            {
+                "external": 1,
+                "ties": 1,
+                "hearing": 1,
+                "questions": 2,
+                "question_ties": 2,
+            },
+        )
+
     def test_stricter(self):
         result = strict.choose(
             [4.0, 3.0, 1.0, 6.0, 2.0, 3.0], {"wrong_question": 0, "wrong_answer": 0}

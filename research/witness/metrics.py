@@ -103,3 +103,26 @@ def report(articles, base, cut, witness):
         "criteria": gates,
         "passed": all(gates.values()),
     }
+
+
+def ranking(records, original):
+    summary = {}
+    for name in ("stock", "witness"):
+        external = [r[name] for r in records]
+        flat = [r[name] for r in original]
+        choices = [
+            (flat[i], flat[i + 1]) if i % 4 == 0 else (flat[i + 1], flat[i])
+            for i in range(0, len(flat), 2)
+        ]
+        better = [a > b for a, b in choices]
+        summary[name] = {
+            "external": sum(a > b for a, _, b in external),
+            "ties": sum(a == b for a, _, b in external),
+            "hearing": sum(
+                both and other
+                for both, other in zip(better[::2], better[1::2], strict=True)
+            ),
+            "questions": sum(better),
+            "question_ties": sum(a == b for a, b in choices),
+        }
+    return summary

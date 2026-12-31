@@ -9,7 +9,7 @@ from pathlib import Path
 import hearing
 import strict
 from data import HERE, checked
-from metrics import count, decisions, rank, report
+from metrics import count, decisions, rank, ranking, report
 
 
 def sha(name):
@@ -138,6 +138,7 @@ def audit():
         check["test_margins"]
     ):
         raise ValueError("Saved model failed to replay")
+    stats["ranking"] = ranking(results, check["original"])
     examples = list(hearing.original())
     if [r["key"] for r in check["original"]] != [t[0] for t in examples]:
         raise ValueError("Different original questions")
