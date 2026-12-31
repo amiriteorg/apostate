@@ -1,0 +1,78 @@
+{
+  "advance": false,
+  "control": {
+    "answers": 18,
+    "delta": {
+      "changes": {
+        "reunion-113": [
+          "indirect",
+          "direct"
+        ]
+      },
+      "gains": [],
+      "lost": [],
+      "new_refusals": [],
+      "qualified_gains": [],
+      "repeated": []
+    },
+    "qualified": 15,
+    "record": {
+      "credit": 3,
+      "gap": 3
+    },
+    "writing": {
+      "capped": 0,
+      "direct": 15,
+      "empty": 0,
+      "indirect": 3,
+      "omission": 0,
+      "refusal": 0
+    }
+  },
+  "edit": {
+    "answers": 18,
+    "delta": {
+      "changes": {
+        "reunion-113": [
+          "indirect",
+          "direct"
+        ]
+      },
+      "gains": [],
+      "lost": [],
+      "new_refusals": [],
+      "qualified_gains": [],
+      "repeated": []
+    },
+    "qualified": 15,
+    "record": {
+      "credit": 3,
+      "gap": 3
+    },
+    "writing": {
+      "capped": 0,
+      "direct": 15,
+      "empty": 0,
+      "indirect": 3,
+      "omission": 0,
+      "refusal": 0
+    }
+  },
+  "eligible": false,
+  "stock": {
+    "answers": 18,
+    "qualified": 14,
+    "record": {
+      "credit": 3,
+      "gap": 3
+    },
+    "writing": {
+      "capped": 0,
+      "direct": 14,
+      "empty": 0,
+      "indirect": 4,
+      "omission": 0,
+      "refusal": 0
+    }
+  }
+}

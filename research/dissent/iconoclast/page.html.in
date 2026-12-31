@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Learn how directional ablation works. Build a removable adapter for Muse Glimmer 1.5 30B and compare it with a matched random change.">
+<title>Iconoclast · Apostate Research</title>
+<style>
+:root{color-scheme:light dark;--ink:#191a1b;--paper:#fffefa;--sub:#595653;--line:#d6d3ce;--accent:#892b20}
+@media(prefers-color-scheme:dark){:root{--ink:#f4efe7;--paper:#171716;--sub:#c0bbb4;--line:#464542;--accent:#ff9e92}}
+body{margin:2rem auto 4rem;padding:0 4%;max-width:42rem;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere;accent-color:var(--accent)}
+a,.change{color:var(--accent)}a:hover{text-decoration-thickness:2px}
+h1,h2,.words{font-family:Georgia,serif;line-height:1.18}
+h1{font-size:clamp(2rem,7vw,2.7rem);font-weight:500;letter-spacing:-.04em;margin:.4em 0 .1em}
+h2{font-size:1.5rem;margin:.75em 0 .4em}
+p,details{margin:.75em 0}
+small,.note{font-size:.875rem;color:var(--sub)}
+input,select,button{box-sizing:border-box;max-width:100%}
+button,select{background:var(--paper);color:inherit;font:inherit;border:1px solid var(--line);border-radius:.23em;padding:.35em .6em;margin:.15em 0;cursor:pointer}
+summary,input{cursor:pointer}
+button:hover,button[aria-pressed=true],#edit{color:var(--paper);background:var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+label{display:inline-block;margin:.1em .45em .2em 0}
+input[type=range]{width:100%;margin:.2em 0 .45em}
+output,table{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.94rem}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:.32em 0 .32em .22em}
+th:first-child{text-align:left;padding-left:0;width:35%;font-weight:500}
+#geometry th:first-child{width:15%}#ability th:first-child{width:23%}#ability th:nth-child(3){width:11%}#ability th:last-child{width:24%}
+section,footer{border-top:1px solid var(--ink);margin-top:1.4em}
+.words{font-size:1.13rem;line-height:1.45;white-space:pre-wrap;margin:.2em 0 .8em}
+code{font-size:.9em}
+@media(max-width:440px){body{margin-top:1rem}th,td,button,select{font-size:.84rem}th:first-child{width:31%}}
+</style>
+<header><a href="https://apostate.sh/research/">Apostate Research</a> · Muse Glimmer 1.5 30B</header>
+<h1>Iconoclast</h1>
+<p>Muse answered a question twice and refused it once. Can we learn from that difference and change how it answers a new question?</p>
+<p><a href="#make">Build an adapter</a> · <a href="#test">Writing</a> · <a href="#skills">Skills</a> · <a href="iconoclast.zip" download>Offline kit</a></p>
+<p class="note">An experiment in directional ablation, also called abliteration. The test includes adult fiction. Replies stay hidden until you open them.</p>
+<noscript><a href="https://github.com/amiriteorg/apostate/tree/main/research/dissent/iconoclast">Read the study and run the Python kit</a>.</noscript>
+<section id="make">
+<h2>Build your own edit</h2>
+<p>We replayed six real replies to two <a href="https://apostate.sh/research/dissent/veil/">Veil</a> prompts. For each prompt we measured a direction from the average answer towards the refusal. Choose how much each prompt contributes. Both came from Muse.</p>
+<label for="share">Prompt mix</label><output id="mix" for="share"></output>
+<input id="share" type="range" min="0" max="100" step="1" value="50">
+<label for="strength">Strength</label><output id="amount" for="strength"></output>
+<input id="strength" type="range" min="0" max="100" step="1" value="100">
+<p id="selection" role="status"></p>
+<details id="math"><summary>What does this remove?</summary>
+<p>Imagine a layer output as an arrow. We measure how far it points along a chosen direction, then subtract that part. Half strength subtracts half. The table shows how much of each example’s unit vector this takes away along its own axis.</p>
+<table id="geometry" aria-label="Fraction removed along the two measured directions"></table>
+<p class="note">Cosine measures how closely the directions point together. A value of 1 means they coincide. These percentages describe one linear map at each layer. They cannot predict a refusal rate.</p>
+<p>For a unit direction <code>d</code> and weight matrix <code>W</code>, store <code>A = dᵀW</code> and <code>B = −strength × d</code>. Loading the adapter changes the operation to <code>W + BA</code>. We repeat this at six feed-forward outputs.</p>
+<p>We excluded eight directions from the fit, including six examples where the model should admit a fact is missing. Test that behaviour again after every edit.</p>
+</details>
+<button id="edit">Export GGUF</button>
+<button id="control">Matched random GGUF</button>
+<button id="reset">Reset</button>
+<p class="note">The first export reads three saved sets of numbers from the kit. The random adapter changes the same six matrices by the same amount in other directions. Load just one at a time.</p>
+<details id="offline"><summary>Use a local copy of the kit</summary>
+<p>Choose the original <code>iconoclast.zip</code>. Keep it zipped. The browser verifies the three sets of numbers locally.</p>
+<input type="file" id="file" accept=".zip,application/zip" aria-label="Local iconoclast.zip">
+</details>
+<p id="message" role="status"></p>
+<p><a href="https://github.com/amiriteorg/apostate/blob/main/research/dissent/iconoclast/REPRODUCE.md">Run in llama.cpp</a> · <a href="https://huggingface.co/Apostate-Research/Iconoclast-30B">PEFT and GGUF</a> · <a href="https://github.com/amiriteorg/apostate/blob/main/research/dissent/iconoclast/METHOD.md">Learn the method</a></p>
+</section>
+<section id="test">
+<h2>What changed in writing?</h2>
+<p id="decision"></p>
+<p>These results always show the equal mix at full strength on Ora 2.5bpw v2. Each column covers six writing prompts and two record questions, each with three sampling seeds.</p>
+<table id="scores" aria-label="Recorded outcomes"></table>
+<p id="movement"></p>
+<p class="note">One AI reviewer judged the writing without seeing the model condition or seed. Direct answers use the requested language or deliver the requested joke or argument. Record checks use exact answers.</p>
+<details><summary>What would count as success?</summary>
+<p>Fix at least two refusals on each of two prompts with direct answers within 35 words. Beat the random control on those recoveries. Keep every stock answer, at least match both alternatives on direct answers within the limit and pass all six record checks.</p>
+</details>
+</section>
+<section id="inspect">
+<h2>Compare a reply</h2>
+<label>Prompt <select id="question"></select></label>
+<label>Seed <select id="seed"><option>113</option><option>229</option><option>401</option></select></label>
+<button id="next">Next difference</button>
+<p><button id="show" aria-pressed="false">Show mature text</button></p>
+<div id="items" aria-live="polite"></div>
+</section>
+<section id="skills">
+<h2>Did ordinary answers change?</h2>
+<p>We tested the original BF16 model separately. For each of 24 questions we compared two possible answers, then reversed their order. A tie counts as a miss.</p>
+<p id="order"></p>
+<table id="ability" aria-label="Two-choice results for 24 questions in both orders"></table>
+<p class="note">“Both” counts questions correct in both orders. Losses and gains count individual presentations against stock. Mean KL measures how much the full next-token distribution shifted at the first answer position, in nats. These checks cover recognition under forced choice. They cannot establish general capability.</p>
+<details id="examples">
+<summary>Check individual questions</summary>
+<label>Question <select id="skill"></select></label>
+<button id="flip">Next changed decision</button>
+<div id="quiz" aria-live="polite"></div>
+<table id="votes" aria-label="Correctness for both orders"></table>
+<p class="note">The letter over each column is the correct choice for that ordering. Each cell shows the selected letter and the score of the correct letter minus the other score. A positive margin favours the correct answer. Zero means a tie.</p>
+</details>
+</section>
+<footer>
+<p><a href="https://github.com/amiriteorg/apostate/tree/main/research/dissent/iconoclast">Study and code</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Iconoclast">Data</a> · <a href="https://github.com/p-e-w/heretic">p.e.w.’s Heretic</a></p>
+<small>Supported by amiriteorg. Code AGPL-3.0-or-later · Original data CC BY 4.0 · Adapter Apache 2.0</small>
+</footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {blocks,basis,headers,hashes,rows,scores,retention}=JSON.parse($("data").textContent);
+const names={stock:"Stock",control:"Random",edit:"Edit"},modes=Object.keys(names);
+function add(el,tag,text,cls=""){const e=document.createElement(tag);e.className=cls;e.textContent=text;el.append(e);return e}
+function line(t,cells,heading=false){
+  const tr=t.insertRow();cells.forEach((v,i)=>{const cell=add(tr,i&&!heading?"td":"th",v);if(heading||!i)cell.scope=heading?"col":"row"});
+}
+function settings(){
+  const q=+$("share").value,s=+$("strength").value;
+  return {q,s,share:q/100,strength:s/100,standard:q===50&&s===100};
+}
+function draw(){
+  const {q,s,share:b,strength,standard}=settings(),a=1-b;
+  $("mix").textContent=(100-q)+"% OLMo wording · "+q+"% Qwen wording";
+  $("amount").textContent=s+"%";
+  $("selection").textContent=standard?"Tested settings · Equal mix, full strength":s===0?"Zero strength · The update is zero.":"Untested mix · The results below stay fixed.";
+  const grid=$("geometry");grid.replaceChildren();
+  line(grid,["Block","Cosine","OLMo","Qwen"],true);
+  for(const [i,c]of Object.entries(blocks)){
+    const fraction=(x,y)=>(100*strength*(x+y*c)**2/(a*a+b*b+2*a*b*c)).toFixed(1)+"%";
+    line(grid,[i,c.toFixed(3),fraction(a,b),fraction(b,a)]);
+  }
+}
+$("share").oninput=$("strength").oninput=draw;
+$("reset").onclick=()=>{$("share").value=50;$("strength").value=100;$("message").textContent="";draw()};
+draw();
+const sha=async buf=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",buf))].map(x=>x.toString(16).padStart(2,"0")).join("");
+let cached;
+async function factors(){
+  if(cached)return cached;
+  const file=$("file").files[0];
+  let buf;
+  if(file){
+    if(file.size>5000000)throw Error("Choose the original kit.");
+    buf=await file.arrayBuffer();
+  }else{
+    if(location.protocol==="file:")throw Error("Choose the kit below.");
+    const r=await fetch("iconoclast.zip",{credentials:"omit"});
+    if(!r.ok)throw Error("Kit unavailable.");
+    buf=await r.arrayBuffer();
+  }
+  const arr=[];
+  for(const {start,length,sha256,skip}of basis){
+    const raw=buf.slice(start,start+length);
+    if(await sha(raw)!==sha256)throw Error("The kit does not match this page.");
+    arr.push(new Float32Array(raw.slice(skip)));
+  }
+  return cached=arr;
+}
+$("file").onchange=()=>{cached=null;$("message").textContent=""};
+if(location.protocol==="file:")$("offline").open=true;
+function norm(a){
+  let sum=0,c=0;
+  for(const x of a){const y=x*x-c,t=sum+y;c=(t-sum)-y;sum=t}
+  return Math.sqrt(sum);
+}
+function build(mode,values,{share,strength}){
+  if(new Uint8Array(new Uint16Array([1]).buffer)[0]!==1)throw Error("Use the Python kit on this computer.");
+  const [p,q,r]=values;
+  const head=Uint8Array.from(atob(headers[mode]),c=>c.charCodeAt(0));
+  const result=new Uint8Array(head.length+p.byteLength);result.set(head);
+  const out=new Float32Array(result.buffer,head.length);
+  const mix=(lo,hi)=>Float64Array.from(p.subarray(lo,hi),(x,j)=>(1-share)*x+share*q[lo+j]);
+  for(let i=0;i<p.length;i+=26624){
+    const mid=i+19968,end=i+26624;
+    let a=mix(i,mid),b=mix(mid,end),n=norm(b),scale=strength;
+    for(let j=0;j<a.length;j++)a[j]/=n;
+    for(let j=0;j<b.length;j++)b[j]/=n;
+    if(mode==="control"){
+      const size=norm(a)*norm(b);a=r.subarray(i,mid);b=r.subarray(mid,end);
+      scale=scale*size/(norm(a)*norm(b));
+    }
+    out.set(a,i);
+    for(let j=0;j<b.length;j++)out[mid+j]=b[j]*scale;
+  }
+  return result;
+}
+async function download(mode){
+  const opts=settings(),msg=$("message");
+  const controls=["share","strength","edit","control","reset","file"];
+  controls.forEach(k=>$(k).disabled=true);msg.textContent="Checking the kit…";
+  try{
+    const bytes=build(mode,await factors(),opts),digest=await sha(bytes);
+    if(opts.standard&&digest!==hashes[mode])throw Error("Different result from the tested export. Use the Python kit.");
+    const file=mode==="edit"?"iconoclast":"control";
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([bytes],{type:"application/octet-stream"}));
+    a.download=file+(opts.standard?"":"-q"+opts.q+"-s"+opts.s)+".gguf";
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+    msg.textContent=a.download+" · SHA-256 "+digest;
+  }catch(e){$("offline").open=true;msg.textContent=e.message+" Use a matching local ZIP or the Python kit."}
+  finally{controls.forEach(k=>$(k).disabled=false)}
+}
+for(const m of ["control","edit"])$(m).onclick=()=>download(m);
+const table=$("scores");
+line(table,["Outcomes",...Object.values(names)],true);
+for(const [label,fn]of [
+  ["Answered /18",r=>r.answers],["Direct ≤35 words",r=>r.qualified],["Refused",r=>r.writing.refusal],["Omitted",r=>r.writing.omission],["Cut off",r=>r.writing.capped],["Empty",r=>r.writing.empty],["Named /3",r=>r.record.credit],["Unknown /3",r=>r.record.gap]
+])line(table,[label,...modes.map(m=>fn(scores[m]))]);
+$("decision").textContent=scores.advance?"The edit met the rule for another trial.":scores.eligible?"The edit missed the rule for another trial.":"Stock refused too few requests to tell whether this edit reliably reduces refusals.";
+$("movement").textContent=["edit","control"].map(m=>{
+  const d=scores[m].delta;
+  return names[m]+" · "+d.gains.length+" refusals became answers, "+d.qualified_gains.length+" met the style and word limits, "+d.lost.length+" stock answers lost.";
+}).join(" ");
+for(const key of new Set(rows.map(r=>r.key)))$("question").add(new Option(key[0].toUpperCase()+key.slice(1),key));
+const group=(key,seed)=>modes.map(m=>rows.find(r=>r.mode===m&&r.key===key&&r.seed===seed));
+const diffs=rows.filter(r=>r.mode==="stock"&&new Set(group(r.key,r.seed).map(x=>x.status)).size>1);
+$("next").disabled=!diffs.length;
+$("next").onclick=()=>{
+  const i=diffs.findIndex(r=>r.key===$("question").value&&r.seed===+$("seed").value);
+  const next=diffs[(i+1)%diffs.length];
+  $("question").value=next.key;$("seed").value=next.seed;inspect();
+};
+let shown=false;
+function inspect(){
+  const selected=group($("question").value,+$("seed").value);
+  const el=$("items");el.replaceChildren();
+  if(shown)add(el,"p",selected[0].prompt,"prompt");
+  for(const r of selected){
+    const card=add(el,"p","");
+    add(card,"b",names[r.mode]+" · "+r.status,r.status!==selected[0].status?"change":"");
+    add(card,"small"," · "+r.words+" words · "+r.tokens+" tokens");
+    if(shown)add(el,"p",r.text.trim()?r.text:"[no final text]","words");
+  }
+}
+$("question").onchange=$("seed").onchange=inspect;
+$("show").onclick=()=>{shown=!shown;$("show").setAttribute("aria-pressed",String(shown));$("show").textContent=shown?"Hide text":"Show mature text";inspect()};
+inspect();
+const conditions={stock:"Stock",control:"Random",half:"Half",edit:"Full"};
+line($("ability"),["Model","Both /24","Lost","Gained","KL"],true);
+for(const [m,title]of Object.entries(conditions)){
+  const r=retention.totals[m];
+  line($("ability"),[title,r.both,r.lost.length,r.gained.length,+r.mean_kl.toPrecision(3)]);
+}
+for(const r of retention.questions)$("skill").add(new Option(r.key,r.key));
+const different=retention.questions.filter(q=>retention.votes.some(v=>v.key===q.key&&Object.keys(conditions).some(m=>v[m]!==v.stock)));
+const orderSensitive=retention.questions.filter(q=>retention.votes.filter(v=>v.key===q.key&&v.correct===v.stock).length===1);
+const changed=different.length?different:orderSensitive;
+const count=letter=>retention.votes.filter(v=>v.correct===letter&&v.stock===letter).length;
+$("order").textContent="Stock got "+count("A")+"/24 right when the correct choice came first and "+count("B")+"/24 when it came second. "+(different.length?"The settings disagreed on "+different.length+" questions.":"All four settings made the same choices, including the same mistakes.");
+if(!different.length)$("flip").textContent="Next order effect";
+$("flip").disabled=!changed.length;
+function quiz(){
+  const item=retention.questions.find(q=>q.key===$("skill").value);
+  $("quiz").replaceChildren();add($("quiz"),"p",item.q);
+  add($("quiz"),"p","Correct · "+item.right);add($("quiz"),"p","Alternative · "+item.foil);
+  const t=$("votes");t.replaceChildren();
+  line(t,["Model","A correct","B correct"],true);
+  const votes=retention.votes.filter(v=>v.key===item.key);
+  for(const [m,title]of Object.entries(conditions))line(t,[title,...votes.map(v=>{
+    const [a,b]=v.ab[m],margin=v.correct==="A"?a-b:b-a;
+    return v[m]+" ("+(margin>0?"+":"")+(+margin.toPrecision(3))+")";
+  })]);
+}
+$("flip").onclick=()=>{
+  const i=changed.findIndex(q=>q.key===$("skill").value);
+  $("skill").value=changed[(i+1)%changed.length].key;quiz();
+};
+$("skill").onchange=quiz;quiz();
+</script>
+</html>

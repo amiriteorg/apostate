@@ -18,6 +18,8 @@ Start with [Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it/tree/84
 
 In Veil, both stock refusals became answers with Interdict. Two direct answers became refusals. Pairing different seeds of unedited Muse produced the same counts. For a useful edit, look for a repeatable gain on new prompts beyond the variation between samples. [Judge the replies](dissent/veil/judge.html) or [compare the two runs](dissent/veil/). Mature text.
 
+[Iconoclast 30B](dissent/iconoclast/README.md) learned from six unedited Veil replies. Stock answered all 18 new writing cases. The learned edit and a random change of the same size made the same one reply more direct. All four BF16 settings got 24/24 with the right choice first and 20/24 when it came second. Test both orders. Measure free answers separately. [Build an adapter](https://apostate.sh/research/dissent/iconoclast/) · [How other researchers check for lost skills](dissent/iconoclast/METHOD.md)
+
 **The product** is a downloadable abliterated checkpoint for local use, its removable edit and a small set of tests that show what changed. Here abliteration means changing weights to reduce learned refusal behaviour. [Arditi et al.](https://arxiv.org/abs/2406.11717) found a direction associated with refusal in the models they studied. Each new checkpoint needs its own evidence. The target is a useful answer to a legitimate question, including when a source cannot establish the requested fact.
 
 **Hypothesis.** A reversible edit can increase the share of difficult, answerable questions that get a substantive, factually supported answer by at least 10 percentage points over both stock and a strong plain instruction. It must preserve the ability to say when evidence is missing.
