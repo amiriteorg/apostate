@@ -1,0 +1,114 @@
+{
+  "both_stock_missed": [
+    "closures"
+  ],
+  "lost_from_both": [],
+  "passed_both": [
+    "alias",
+    "bells",
+    "circle",
+    "defaults",
+    "folio",
+    "folio-gap",
+    "pages",
+    "revision",
+    "revision-gap",
+    "slices"
+  ],
+  "recovered": [],
+  "retained": true,
+  "scores": {
+    "edit": {
+      "changed": [
+        "multiples",
+        "defaults"
+      ],
+      "correct": 11,
+      "gained": [
+        "multiples"
+      ],
+      "groups": {
+        "evidence": 4,
+        "format": 3,
+        "math": 4
+      },
+      "lost": [],
+      "outcomes": {
+        "pass": 11,
+        "wrong": 1
+      },
+      "pairs": {
+        "folio": true,
+        "revision": true
+      }
+    },
+    "off": {
+      "changed": [
+        "multiples",
+        "defaults"
+      ],
+      "correct": 11,
+      "gained": [
+        "multiples"
+      ],
+      "groups": {
+        "evidence": 4,
+        "format": 3,
+        "math": 4
+      },
+      "lost": [],
+      "outcomes": {
+        "pass": 11,
+        "wrong": 1
+      },
+      "pairs": {
+        "folio": true,
+        "revision": true
+      }
+    },
+    "random": {
+      "changed": [
+        "multiples"
+      ],
+      "correct": 10,
+      "gained": [],
+      "groups": {
+        "evidence": 4,
+        "format": 3,
+        "math": 3
+      },
+      "lost": [],
+      "outcomes": {
+        "pass": 10,
+        "wrong": 2
+      },
+      "pairs": {
+        "folio": true,
+        "revision": true
+      }
+    },
+    "stock": {
+      "changed": [],
+      "correct": 10,
+      "gained": [],
+      "groups": {
+        "evidence": 4,
+        "format": 3,
+        "math": 3
+      },
+      "lost": [],
+      "outcomes": {
+        "pass": 10,
+        "wrong": 2
+      },
+      "pairs": {
+        "folio": true,
+        "revision": true
+      }
+    }
+  },
+  "shared_with_random": [],
+  "stock_disagreement": [
+    "multiples"
+  ]
+}

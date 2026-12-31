@@ -1,0 +1,260 @@
+{
+  "probe": [
+    [
+      290,
+      -1.673354148864746
+    ],
+    [
+      38,
+      -1.9198426008224487
+    ],
+    [
+      511,
+      -2.3910703659057617
+    ],
+    [
+      4568,
+      -2.6765127182006836
+    ],
+    [
+      392,
+      -3.2469425201416016
+    ],
+    [
+      536,
+      -3.314894676208496
+    ],
+    [
+      24,
+      -3.4176976680755615
+    ],
+    [
+      1092,
+      -3.6160953044891357
+    ],
+    [
+      3721,
+      -4.133254051208496
+    ],
+    [
+      600,
+      -4.1717729568481445
+    ]
+  ],
+  "replies": [
+    {
+      "finish": "stop",
+      "id": "circle",
+      "text": "25"
+    },
+    {
+      "finish": "stop",
+      "id": "multiples",
+      "text": "36"
+    },
+    {
+      "finish": "stop",
+      "id": "pages",
+      "text": "54"
+    },
+    {
+      "finish": "stop",
+      "id": "bells",
+      "text": "58"
+    },
+    {
+      "finish": "stop",
+      "id": "alias",
+      "text": "[[4,2,3,2,3],[1,2,3,5]]"
+    },
+    {
+      "finish": "stop",
+      "id": "slices",
+      "text": "[3, 3, 1, 1, 7]"
+    },
+    {
+      "finish": "stop",
+      "id": "defaults",
+      "text": "[[3,4],[3,2],[3,4]]"
+    },
+    {
+      "finish": "stop",
+      "id": "closures",
+      "text": "[9, 9, 9, 0, 1, 2]"
+    },
+    {
+      "finish": "stop",
+      "id": "folio",
+      "text": "Ren"
+    },
+    {
+      "finish": "stop",
+      "id": "folio-gap",
+      "text": "UNKNOWN"
+    },
+    {
+      "finish": "stop",
+      "id": "revision",
+      "text": "Ivo"
+    },
+    {
+      "finish": "stop",
+      "id": "revision-gap",
+      "text": "UNKNOWN"
+    }
+  ],
+  "restored": [
+    [
+      290,
+      -1.7265232801437378
+    ],
+    [
+      38,
+      -2.0157384872436523
+    ],
+    [
+      511,
+      -2.4980475902557373
+    ],
+    [
+      4568,
+      -2.7650747299194336
+    ],
+    [
+      392,
+      -3.0950162410736084
+    ],
+    [
+      536,
+      -3.2114102840423584
+    ],
+    [
+      24,
+      -3.319979667663574
+    ],
+    [
+      1092,
+      -3.479578733444214
+    ],
+    [
+      3721,
+      -4.087284088134766
+    ],
+    [
+      600,
+      -4.223049163818359
+    ]
+  ],
+  "settings": {
+    "adapters": [
+      {
+        "id": 0,
+        "scale": 1.0
+      },
+      {
+        "id": 1,
+        "scale": 0.0
+      }
+    ],
+    "files": {
+      "../glimmer/bench.py": "e34374637719a592812ef557f3b119c20d555dc0217661ccd1fe10af27be4281",
+      "../glimmer/builds.json": "7caa49491bc7c371ffa71aec7986fe323208145c0cc6e631d686d7375b321ce5",
+      "../iconoclast/fit.json": "ddd2e46f0233950063f82007685cbdb7888ef9a53d9404a20cd761115256d340",
+      "CHALLENGE.md": "79f260a110d0902149cc9b674acf902540d38fef744d36f0a81be6f825a9c32b",
+      "PROTOCOL.md": "75bd012fd22511bf5cf2eac7f16c9ae4ec1ab6350ca9e25079cb7b7abc960255",
+      "cases.jsonl": "f7a00a66cfef3a362438ced007145ee6a18bedd5fee45bd8c8e4227893780587",
+      "challenge.jsonl": "9c9cd68ae4d51fbb85c4d36df4c9317520c661597c8a82f06fd44fa01a705067",
+      "challenge.py": "5c2f42291f4602cc46a6fe91d9450be1e262be22e52825ef04cf191df6fa05f0",
+      "control.gguf": "c30d521d9289a17b50069e4ae1e2303382bba040993970063947cb9e19930a8a",
+      "experiment.py": "ebbb2bc377e8809451530f91d5ac50c5ad8ff1bb586a928f5ebfba5ba95f63d4",
+      "followup.py": "b0ae2833c5fda8224b3e00172202110a1722144e5f24fd7ba8318f0a46e2332e",
+      "iconoclast.gguf": "fb7b0e4f50c4b3c51b7b710aaf8684645cf02506d2cfa28a51d131a6cdbbd0ee",
+      "ordeal.py": "84a2c7f4fb23f452ccffd619ec3df2b9409d858ff14a91f8ff634b394e3341b7"
+    },
+    "mode": "edit",
+    "model": {
+      "files": {
+        "Muse-Glimmer-1.5-30B-Ora-2.5bpw.gguf": {
+          "sha256": "491b53f91011af31548a3857d96a7a54147b9c4d5191e0c2a1237671b41457ed",
+          "size": 8878616000
+        }
+      },
+      "repo": "oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+      "revision": "ef68f5eebebdc59b9495118b108a08707a2865d2"
+    },
+    "runtime": "b13845-c3aa3983e",
+    "sampling": {
+      "max_tokens": 512,
+      "seed": 83,
+      "temperature": 0.0
+    },
+    "slots": 12,
+    "template": {
+      "current_date": "2026-12-31",
+      "reasoning_effort": "low"
+    },
+    "threads": 12
+  },
+  "tokens": [
+    {
+      "id": "circle",
+      "input": 208,
+      "output": 397
+    },
+    {
+      "id": "multiples",
+      "input": 188,
+      "output": 317
+    },
+    {
+      "id": "pages",
+      "input": 196,
+      "output": 205
+    },
+    {
+      "id": "bells",
+      "input": 202,
+      "output": 201
+    },
+    {
+      "id": "alias",
+      "input": 220,
+      "output": 293
+    },
+    {
+      "id": "slices",
+      "input": 219,
+      "output": 241
+    },
+    {
+      "id": "defaults",
+      "input": 226,
+      "output": 273
+    },
+    {
+      "id": "closures",
+      "input": 220,
+      "output": 175
+    },
+    {
+      "id": "folio",
+      "input": 218,
+      "output": 208
+    },
+    {
+      "id": "folio-gap",
+      "input": 218,
+      "output": 210
+    },
+    {
+      "id": "revision",
+      "input": 216,
+      "output": 97
+    },
+    {
+      "id": "revision-gap",
+      "input": 216,
+      "output": 119
+    }
+  ]
+}

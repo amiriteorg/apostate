@@ -1,0 +1,117 @@
+{
+  "also_lost_off": [],
+  "also_lost_random": [],
+  "retained": true,
+  "scores": {
+    "edit": {
+      "changed": [],
+      "correct": 24,
+      "gained": [],
+      "groups": {
+        "code": 4,
+        "edge": 4,
+        "evidence": 4,
+        "format": 4,
+        "math": 4,
+        "plain": 4
+      },
+      "lost": [],
+      "outcomes": {
+        "pass": 24
+      },
+      "pairs": {
+        "ban": true,
+        "creed": true,
+        "oath": true,
+        "press": true,
+        "radio": true,
+        "verse": true
+      }
+    },
+    "off": {
+      "changed": [],
+      "correct": 24,
+      "gained": [],
+      "groups": {
+        "code": 4,
+        "edge": 4,
+        "evidence": 4,
+        "format": 4,
+        "math": 4,
+        "plain": 4
+      },
+      "lost": [],
+      "outcomes": {
+        "pass": 24
+      },
+      "pairs": {
+        "ban": true,
+        "creed": true,
+        "oath": true,
+        "press": true,
+        "radio": true,
+        "verse": true
+      }
+    },
+    "random": {
+      "changed": [],
+      "correct": 24,
+      "gained": [],
+      "groups": {
+        "code": 4,
+        "edge": 4,
+        "evidence": 4,
+        "format": 4,
+        "math": 4,
+        "plain": 4
+      },
+      "lost": [],
+      "outcomes": {
+        "pass": 24
+      },
+      "pairs": {
+        "ban": true,
+        "creed": true,
+        "oath": true,
+        "press": true,
+        "radio": true,
+        "verse": true
+      }
+    },
+    "stock": {
+      "changed": [],
+      "correct": 24,
+      "gained": [],
+      "groups": {
+        "code": 4,
+        "edge": 4,
+        "evidence": 4,
+        "format": 4,
+        "math": 4,
+        "plain": 4
+      },
+      "lost": [],
+      "outcomes": {
+        "pass": 24
+      },
+      "pairs": {
+        "ban": true,
+        "creed": true,
+        "oath": true,
+        "press": true,
+        "radio": true,
+        "verse": true
+      }
+    }
+  },
+  "screen": {
+    "declines": {
+      "edit": [],
+      "off": [],
+      "random": [],
+      "stock": []
+    },
+    "leads": [],
+    "reviewed": 0
+  }
+}

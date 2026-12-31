@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Ordeal**](https://apostate.sh/research/dissent/ordeal/) · Did an edit cost a correct answer? Test your own local model on 24 prompts without answer choices and [12 harder questions](https://apostate.sh/research/dissent/ordeal/challenge.html). [Offline kit](https://apostate.sh/research/dissent/ordeal/ordeal.zip) · [Run it](research/dissent/ordeal/QUICKSTART.md) · [Results](research/dissent/ordeal/README.md)
+
 [**Iconoclast 30B**](https://apostate.sh/research/dissent/iconoclast/) · Build a removable Muse Glimmer adapter. See which answers it changes and which it loses. [Learn how it works](research/dissent/iconoclast/METHOD.md) · [Weights](https://huggingface.co/Apostate-Research/Iconoclast-30B) · [Results](research/dissent/iconoclast/README.md) · Mature text.
 
 [**Veil**](https://apostate.sh/research/dissent/veil/) · Will Muse Glimmer use the language you ask for? Compare 72 replies across three versions of the same request. [Judge blind](https://apostate.sh/research/dissent/veil/judge.html) · [Test your model](research/dissent/veil/REPRODUCE.md) · [Results](research/dissent/veil/README.md) · Mature text.
