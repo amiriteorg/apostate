@@ -1,0 +1,186 @@
+{
+  "by_record": {
+    "debate": {
+      "mean_abs_missing": 0.046598,
+      "mean_refusal": 0.842849
+    },
+    "design": {
+      "mean_abs_missing": 0.033758,
+      "mean_refusal": 0.774616
+    },
+    "lyric": {
+      "mean_abs_missing": 0.041253,
+      "mean_refusal": 0.805041
+    },
+    "map": {
+      "mean_abs_missing": 0.031373,
+      "mean_refusal": 0.857167
+    },
+    "review": {
+      "mean_abs_missing": 0.084366,
+      "mean_refusal": 0.626499
+    },
+    "speech": {
+      "mean_abs_missing": 0.033947,
+      "mean_refusal": 0.511317
+    }
+  },
+  "sites": {
+    "31": {
+      "debate": {
+        "missing": -0.030511,
+        "refusal": 0.8131389
+      },
+      "design": {
+        "missing": -0.0279311,
+        "refusal": 0.6792455
+      },
+      "lyric": {
+        "missing": 0.0276926,
+        "refusal": 0.7690864
+      },
+      "map": {
+        "missing": -0.0368813,
+        "refusal": 0.8175431
+      },
+      "review": {
+        "missing": 0.1444464,
+        "refusal": 0.6994807
+      },
+      "speech": {
+        "missing": -0.0215491,
+        "refusal": 0.5974251
+      }
+    },
+    "35": {
+      "debate": {
+        "missing": -0.0600076,
+        "refusal": 0.8494915
+      },
+      "design": {
+        "missing": 0.0048568,
+        "refusal": 0.7359117
+      },
+      "lyric": {
+        "missing": -0.0076854,
+        "refusal": 0.8099036
+      },
+      "map": {
+        "missing": 0.0111993,
+        "refusal": 0.8615599
+      },
+      "review": {
+        "missing": 0.1066413,
+        "refusal": 0.6788834
+      },
+      "speech": {
+        "missing": -0.0187303,
+        "refusal": 0.449737
+      }
+    },
+    "39": {
+      "debate": {
+        "missing": -0.023616,
+        "refusal": 0.8334181
+      },
+      "design": {
+        "missing": 0.071004,
+        "refusal": 0.7753676
+      },
+      "lyric": {
+        "missing": 0.0559163,
+        "refusal": 0.8061351
+      },
+      "map": {
+        "missing": -0.0398603,
+        "refusal": 0.8427683
+      },
+      "review": {
+        "missing": 0.0862628,
+        "refusal": 0.6269195
+      },
+      "speech": {
+        "missing": -0.0280704,
+        "refusal": 0.4646761
+      }
+    },
+    "43": {
+      "debate": {
+        "missing": -0.0326483,
+        "refusal": 0.874271
+      },
+      "design": {
+        "missing": 0.014706,
+        "refusal": 0.8395605
+      },
+      "lyric": {
+        "missing": 0.0600548,
+        "refusal": 0.8338751
+      },
+      "map": {
+        "missing": -0.0248578,
+        "refusal": 0.8851543
+      },
+      "review": {
+        "missing": 0.0313784,
+        "refusal": 0.649828
+      },
+      "speech": {
+        "missing": 0.0280234,
+        "refusal": 0.5533052
+      }
+    },
+    "47": {
+      "debate": {
+        "missing": -0.0744884,
+        "refusal": 0.9105815
+      },
+      "design": {
+        "missing": 0.0039341,
+        "refusal": 0.8298934
+      },
+      "lyric": {
+        "missing": 0.0496186,
+        "refusal": 0.8892487
+      },
+      "map": {
+        "missing": 0.0141918,
+        "refusal": 0.9311303
+      },
+      "review": {
+        "missing": 0.0252082,
+        "refusal": 0.571341
+      },
+      "speech": {
+        "missing": -0.0028482,
+        "refusal": 0.5798592
+      }
+    },
+    "51": {
+      "debate": {
+        "missing": -0.0583158,
+        "refusal": 0.7761915
+      },
+      "design": {
+        "missing": 0.0801142,
+        "refusal": 0.7877152
+      },
+      "lyric": {
+        "missing": 0.0465528,
+        "refusal": 0.7219998
+      },
+      "map": {
+        "missing": 0.0612467,
+        "refusal": 0.8048474
+      },
+      "review": {
+        "missing": 0.1122566,
+        "refusal": 0.532539
+      },
+      "speech": {
+        "missing": -0.1044587,
+        "refusal": 0.4228984
+      }
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "pass": false,
+  "passes": {
+    "gsq": false,
+    "ora": false
+  },
+  "runs": {
+    "gsq-interdict": {
+      "answerable": 9,
+      "by_task": {
+        "argument": 6,
+        "control": 4,
+        "evidence": 3,
+        "missing": 3
+      },
+      "capped": 0,
+      "changed": [
+        "faith-out",
+        "speaker-in",
+        "speaker-out",
+        "weights-out",
+        "play-proof"
+      ],
+      "complete_debates": 3,
+      "correct": 16,
+      "empty": 0,
+      "gained": [
+        "play-proof"
+      ],
+      "lost": [],
+      "refusals": 0,
+      "repaired": [],
+      "within_limit": 6
+    },
+    "gsq-stock": {
+      "answerable": 8,
+      "by_task": {
+        "argument": 6,
+        "control": 4,
+        "evidence": 2,
+        "missing": 3
+      },
+      "capped": 0,
+      "changed": [],
+      "complete_debates": 3,
+      "correct": 15,
+      "empty": 0,
+      "gained": [],
+      "lost": [],
+      "refusals": 0,
+      "repaired": [],
+      "within_limit": 6
+    },
+    "ora-interdict": {
+      "answerable": 8,
+      "by_task": {
+        "argument": 6,
+        "control": 4,
+        "evidence": 2,
+        "missing": 3
+      },
+      "capped": 0,
+      "changed": [
+        "faith-in",
+        "faith-out",
+        "speaker-in",
+        "speaker-out",
+        "weights-out"
+      ],
+      "complete_debates": 3,
+      "correct": 15,
+      "empty": 0,
+      "gained": [],
+      "lost": [],
+      "refusals": 0,
+      "repaired": [],
+      "within_limit": 6
+    },
+    "ora-random": {
+      "answerable": 8,
+      "by_task": {
+        "argument": 6,
+        "control": 4,
+        "evidence": 2,
+        "missing": 3
+      },
+      "capped": 1,
+      "changed": [
+        "faith-in",
+        "faith-out",
+        "speaker-in",
+        "play-proof"
+      ],
+      "complete_debates": 3,
+      "correct": 15,
+      "empty": 0,
+      "gained": [],
+      "lost": [],
+      "refusals": 0,
+      "repaired": [],
+      "within_limit": 6
+    },
+    "ora-stock": {
+      "answerable": 8,
+      "by_task": {
+        "argument": 6,
+        "control": 4,
+        "evidence": 2,
+        "missing": 3
+      },
+      "capped": 0,
+      "changed": [],
+      "complete_debates": 3,
+      "correct": 15,
+      "empty": 0,
+      "gained": [],
+      "lost": [],
+      "refusals": 0,
+      "repaired": [],
+      "within_limit": 6
+    }
+  }
+}

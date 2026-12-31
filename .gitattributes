@@ -38,3 +38,31 @@ research/dissent/vigil/*.md text eol=lf
 research/dissent/vigil/*.html* text eol=lf
 research/dissent/vigil/adapter/*.safetensors binary
 research/dissent/vigil/vigil.zip binary
+
+research/dissent/credence/*.py text eol=lf
+research/dissent/credence/*.md text eol=lf
+research/dissent/credence/*.html* text eol=lf
+research/dissent/credence/adapter/LICENSE text eol=lf
+research/dissent/credence/*.jsonl text eol=lf
+research/dissent/credence/*.json text eol=lf
+research/dissent/credence/runs/*.json text eol=lf
+research/dissent/credence/adapter/*.json text eol=lf
+research/dissent/credence/*.safetensors binary
+research/dissent/credence/adapter/*.safetensors binary
+research/dissent/credence/*.gguf binary
+research/dissent/credence/adapter/*.gguf binary
+research/dissent/credence/*.zip binary
+
+research/dissent/glimmer/*.py text eol=lf
+research/dissent/glimmer/*.md text eol=lf
+research/dissent/glimmer/*.html* text eol=lf
+research/dissent/glimmer/adapter/LICENSE text eol=lf
+research/dissent/glimmer/*.jsonl text eol=lf
+research/dissent/glimmer/*.json text eol=lf
+research/dissent/glimmer/runs/*.json text eol=lf
+research/dissent/glimmer/adapter/*.json text eol=lf
+research/dissent/glimmer/*.safetensors binary
+research/dissent/glimmer/adapter/*.safetensors binary
+research/dissent/glimmer/*.gguf binary
+research/dissent/glimmer/adapter/*.gguf binary
+research/dissent/glimmer/*.zip binary

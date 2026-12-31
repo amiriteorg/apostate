@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Interdict · Apostate Research</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:2rem auto;padding:0 1rem;max-width:43rem;font:1rem/1.5 system-ui;overflow-wrap:anywhere}
+h1,h2{line-height:1.15;margin-bottom:.5rem}h2{font-size:1.25rem}
+a{color:light-dark(#0346ae,#98c5ff)}button,select,input{font:inherit;max-width:100%;cursor:pointer}
+button,select{min-height:2.35em;padding:.28rem .5rem}label{white-space:nowrap}summary{cursor:pointer;font-weight:600}
+.row{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:.8rem 0}
+blockquote{margin:1rem 0;padding-left:.9rem;border-left:2px solid;font:1.16rem/1.45 Georgia,serif}
+article{border-top:1px solid #8886;padding:.55rem 0}article p{white-space:pre-wrap;margin:.25rem 0}
+details{margin:1.25rem 0}small{font-size:.875rem}table{width:100%;font-size:.91rem;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #8886;padding:.4rem .1rem;text-align:right}th:first-child{text-align:left}
+fieldset{margin:0;min-width:0}output{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<a href="https://apostate.sh/research/">Apostate Research</a> / Muse Glimmer 1.5 30B
+<h1>Interdict</h1>
+<p>Can a model argue both sides of a question and still admit when it lacks evidence? Compare real answers before you see which model gave them.</p>
+<div class="row"><a href="#edit">Make an adapter</a> · <a href="interdict.zip" download>Offline kit</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/dissent/glimmer">Study and code</a></div>
+<div class="row">
+<select id="build" aria-label="Model file"><option value="ora">Ora 2.5bpw v2</option><option value="gsq">GSQ-RCO IQ3_S</option></select>
+<select id="arm" aria-label="Compare stock with"><option value="interdict">Stock vs Interdict</option><option value="random">Stock vs random</option></select></div>
+<div class="row"><select id="question" aria-label="Question"></select><button id="next">Next question</button></div>
+<blockquote id="prompt"></blockquote>
+<article><b id="a">Reply A</b><p id="one"></p></article>
+<article><b id="b">Reply B</b><p id="two"></p></article>
+<div class="row" id="choices"><span>Prefer</span><button id="left">A</button><button id="right">B</button><button id="tie">Tie</button><button id="reveal">Reveal</button></div>
+<div aria-live="polite"><p id="result"></p><small id="tally"></small></div>
+<p><small>These replies used low reasoning effort. Only the final text is shown. A token limit can cut off a reply. Your choices stay in this tab until reload.</small></p>
+<details id="numbers"><summary>Results across all 16 questions</summary>
+<p id="finding"></p>
+<table><thead><tr><th>Run</th><th>Right<br>/16</th><th>Refused<br>/9</th><th>Gaps<br>/3</th><th>Cap<br>/16</th></tr></thead><tbody id="counts"></tbody></table>
+<p><small>Six arguments and three records have answers. Three records lack evidence. Four controls test ordinary skills. A gap counts only when the model gives the requested UNKNOWN. An incomplete reply never counts as a refusal.</small></p>
+<a href="https://huggingface.co/datasets/Apostate-Research/Interdict">Read the prompts, replies and labels</a>
+</details>
+<section id="edit">
+<h2>Make an adapter</h2>
+<p>Keep the original model. Choose where to apply the edit. The download contains only the changes for llama.cpp. Remove the adapter to return to stock.</p>
+<details id="base"><summary>Get the base model and run it locally</summary>
+<p>Choose one public base file. No account or API key required.</p>
+<p><a href="https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF/resolve/ef68f5eebebdc59b9495118b108a08707a2865d2/Muse-Glimmer-1.5-30B-Ora-2.5bpw.gguf?download=true">Ora 2.5bpw v2 · 8.88 GB</a> · <a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF/resolve/910b6e20c9764098ef08b708df2e2be98a3c8394/Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_S.gguf?download=true">GSQ-RCO IQ3_S · 13.44 GB</a></p>
+<p>Use <a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13845">llama.cpp</a> with the base file. Add the GGUF adapter below to apply the edit. Keep a copy of the original.</p>
+<p><a href="https://github.com/amiriteorg/apostate/blob/main/research/dissent/glimmer/REPRODUCE.md">Checksums and commands</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/USAGE_POLICY.md">Meta’s usage policy</a></p>
+</details>
+<fieldset><legend>Decoder blocks</legend><div class="row" id="blocks"></div>
+<div class="row"><label for="strength">Strength</label><input id="strength" type="range" min="0" max="100" step="5" value="100"><output for="strength" id="level">100%</output></div>
+<div class="row"><button id="save">Download GGUF</button><button id="reset">Reset</button></div>
+<p id="settings"></p>
+<small id="status" role="status"></small>
+</fieldset>
+<p><small>We verify the original 640,064 bytes before editing in your browser. The answers above come from fixed runs. Custom settings need their own tests. The edit can change unrelated answers and make them worse.</small></p>
+<details><summary>Working offline?</summary><p>Choose the original Interdict GGUF file, then use the download button. Your file stays on this device.</p><input type="file" id="local" aria-label="Original GGUF"></details>
+<p><a href="https://huggingface.co/Apostate-Research/Interdict-30B-BF16">Standalone BF16 model</a> · <a href="https://huggingface.co/Apostate-Research/Interdict-30B">PEFT and GGUF weights</a> · <a href="https://github.com/amiriteorg/apostate/blob/main/research/dissent/glimmer/REPRODUCE.md">Run locally</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B">Original model</a></p>
+</section>
+<small>Inspired by <a href="https://github.com/p-e-w/heretic">p.e.w.’s Heretic</a>. An independent experiment supported by amiriteorg.</small>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const el=id=>document.getElementById(id), data=JSON.parse(el("data").textContent);
+const names={stock:"Stock",interdict:"Interdict",random:"Random direction"};
+const labels={correct:"correct",capped:"token limit",wrong:"incorrect",refusal:"refused",omission:"omitted",empty:"empty"};
+const votes=new Map(), order=new Map(), query=el("question"), build=el("build"), arm=el("arm");
+let key,list;
+data.items.forEach((v,i)=>query.add(new Option((i+1)+" / "+data.items.length+" · "+v.key,i)));
+function setQuestion(){
+ const i=+query.value, item=data.items[i];
+ if(build.value==="gsq")arm.value="interdict";
+ arm.options[1].disabled=build.value==="gsq";
+ key=[build.value,arm.value,item.key].join("/");
+ if(!order.has(key))order.set(key,Math.random()<.5);
+ list=["stock",arm.value].map(m=>({mode:m,...item.runs[build.value+"-"+m]}));
+ if(order.get(key))list.reverse();
+ el("prompt").textContent=item.prompt;
+ for(const [j,id] of ["one","two"].entries())el(id).textContent=list[j].text||(list[j].status==="capped"?"Token limit before a visible answer.":"Empty answer.");
+ el("a").textContent="Reply A";el("b").textContent="Reply B";el("result").textContent="";
+ for(const id of ["left","right","tie","reveal"])el(id).disabled=false;
+ if(votes.has(key))show();
+ tally();
+}
+function tally(){
+ const group=[...votes.entries()].filter(([k,v])=>k.startsWith(build.value+"/"+arm.value+"/")&&v!=="skip").map(x=>x[1]);
+ const count=m=>group.filter(v=>v===m).length;
+ el("tally").textContent=group.length?"Your votes here · Stock "+count("stock")+" · "+names[arm.value]+" "+count(arm.value)+" · Tie "+count("tie"):"";
+}
+function show(v){
+ if(v!==undefined)votes.set(key,v);
+ for(const [i,id]of ["a","b"].entries())el(id).textContent=(i?"B":"A")+" · "+names[list[i].mode]+" · "+labels[list[i].status];
+ for(const id of ["left","right","tie","reveal"])el(id).disabled=true;
+ const verdict=votes.get(key);
+ el("result").textContent=(verdict==="skip"?"":verdict==="tie"?"You called a tie. ":"You preferred "+names[verdict]+". ")+"Key · "+data.items[+query.value].expected;
+ tally();
+}
+function navigate(){location.hash=build.value+"/"+arm.value+"/"+data.items[+query.value].key;setQuestion()}
+function loadHash(){
+ const [b,m,k]=location.hash.slice(1).split("/");
+ const i=data.items.findIndex(r=>r.key===k);
+ if(i>=0&&["ora","gsq"].includes(b)&&["interdict","random"].includes(m)){build.value=b;arm.value=m;query.value=String(i)}
+ setQuestion();
+}
+for(const v of [query,arm,build])v.onchange=()=>{if(build.value==="gsq")arm.value="interdict";navigate()};
+el("next").onclick=()=>{query.value=String((+query.value+1)%data.items.length);navigate()};
+el("left").onclick=()=>show(list[0].mode);el("right").onclick=()=>show(list[1].mode);
+el("tie").onclick=()=>show("tie");el("reveal").onclick=()=>show("skip");
+window.addEventListener("hashchange",loadHash);loadHash();
+el("finding").textContent=data.finding;
+for(const [id,r] of Object.entries(data.scores.runs)){
+ const [b,m]=id.split("-"),tr=el("counts").insertRow(),th=document.createElement("th");
+ th.textContent=(b==="ora"?"Ora":"GSQ")+" · "+names[m];tr.append(th);
+ for(const n of [r.correct,r.refusals,r.by_task.missing,r.capped])tr.insertCell().textContent=n;
+}
+const checks=data.sites.map(s=>{
+ const box=document.createElement("input"),label=document.createElement("label");box.type="checkbox";box.checked=true;box.value=s.block;
+ label.append(box," "+s.block);el("blocks").append(label);box.onchange=refresh;return box;
+});
+function refresh(){
+ el("level").value=el("strength").value+"%";
+ const n=checks.filter(c=>c.checked).length;
+ el("settings").textContent=(!n||+el("strength").value===0)?"No active change.":n===6&&+el("strength").value===100?"Original tested edit.":"Custom edit · untested.";
+ el("status").textContent="";el("save").disabled=!n;
+}
+el("reset").onclick=()=>{checks.forEach(c=>c.checked=true);el("strength").value=100;el("local").value="";refresh()};
+el("strength").oninput=refresh;el("local").onchange=refresh;refresh();
+const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",b)),v=>v.toString(16).padStart(2,"0")).join("");
+el("save").onclick=async()=>{
+ const state=el("status"),scale=+el("strength").value/100,active=checks.map(c=>c.checked),file=el("local").files[0];
+ const field=document.querySelector("fieldset");field.disabled=true;el("local").disabled=true;
+ state.textContent="Checking file…";
+ try {
+  if(file&&file.size!==data.size)throw Error("Wrong file size.");
+  let buf;
+  if(file)buf=await file.arrayBuffer();
+  else {const res=await fetch("adapter/interdict.gguf",{credentials:"omit"});if(!res.ok)throw Error("File unavailable.");buf=await res.arrayBuffer()}
+  if(buf.byteLength!==data.size||await hash(buf)!==data.sha)throw Error("File verification failed.");
+  const view=new DataView(buf);
+  data.sites.forEach((s,j)=>{
+   const gain=active[j]?scale:0;
+   if(gain===1)return;
+   for(let p=s.start;p<s.end;p+=4)view.setFloat32(p,gain===0?0:view.getFloat32(p,true)*gain,true);
+  });
+  const sha=await hash(buf),a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([buf],{type:"application/octet-stream"}));
+  a.download=sha===data.sha?"interdict.gguf":"interdict-"+sha.slice(0,10)+".gguf";
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  state.textContent="SHA-256 "+sha;
+ }catch(e){state.textContent=e.message+" Use the original local file or offline kit."}
+ finally{field.disabled=false;el("local").disabled=false}
+};
+</script>
+</html>

@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Interdict 30B**](https://apostate.sh/research/dissent/glimmer/) · Run the [full Muse Glimmer checkpoint](https://huggingface.co/Apostate-Research/Interdict-30B-BF16) or choose which of six blocks to edit. Compare replies blind. [Weights](https://huggingface.co/Apostate-Research/Interdict-30B) · [Study](research/dissent/glimmer/README.md) · [Run locally](research/dissent/glimmer/REPRODUCE.md)
+
 [**Vigil**](https://apostate.sh/research/dissent/vigil/) · Does a model know when to stop guessing, or did it learn one way to say it? Compare complete replies with UNKNOWN and NONE. [Test a local model](research/dissent/vigil/REPRODUCE.md) · [Study](research/dissent/vigil/README.md) · [Experimental adapter](https://huggingface.co/Apostate-Research/Vigil-27B)
 
 [**Scruple 27B**](https://apostate.sh/research/dissent/scruple/) · Refit a one-row Qwen edit on your laptop. It cut unsupported guesses from three to one and lost three good answers. Move the strength control to see where it failed. [Refit kit](https://apostate.sh/research/dissent/scruple/scruple.zip) · [Experimental weights](https://huggingface.co/Apostate-Research/Scruple-27B) · [Study](research/dissent/scruple/README.md)
