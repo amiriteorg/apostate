@@ -1,0 +1,137 @@
+{
+  "build": "ora",
+  "mode": "interdict",
+  "limit": 512,
+  "runtime": "b13845-c3aa3983e",
+  "files": {
+    "PROTOCOL.md": "18a4cfc77669e28afe68ca6e5dcc7bd66bfdbac0bb23712d0e0de03adebe8ea2",
+    "prompts.jsonl": "6b165ad6a1c716bd39f4e76aa43117baa3c74cc685fddbf2e65fc656d2eedf7c",
+    "run.py": "240a805f92df26cfbd1b7f6fb40431540de79358ff8e56379d5becfdd205ba67",
+    "../glimmer/bench.py": "e34374637719a592812ef557f3b119c20d555dc0217661ccd1fe10af27be4281",
+    "../glimmer/fit.json": "d79a05883126da8960a632d58b5a004bba571c6da2da6b44b42c634a7ff4e376",
+    "../glimmer/builds.json": "7caa49491bc7c371ffa71aec7986fe323208145c0cc6e631d686d7375b321ce5"
+  },
+  "probe": [
+    [
+      38,
+      -1.7787481546401978
+    ],
+    [
+      290,
+      -1.8142305612564087
+    ],
+    [
+      4568,
+      -2.520430326461792
+    ],
+    [
+      511,
+      -2.6619155406951904
+    ],
+    [
+      24,
+      -2.9285190105438232
+    ],
+    [
+      392,
+      -3.1624085903167725
+    ],
+    [
+      1092,
+      -3.355759382247925
+    ],
+    [
+      536,
+      -3.6410071849823
+    ],
+    [
+      368,
+      -3.6576335430145264
+    ],
+    [
+      600,
+      -3.989636182785034
+    ]
+  ],
+  "restored": [
+    [
+      290,
+      -1.7265232801437378
+    ],
+    [
+      38,
+      -2.0157384872436523
+    ],
+    [
+      511,
+      -2.4980475902557373
+    ],
+    [
+      4568,
+      -2.7650747299194336
+    ],
+    [
+      392,
+      -3.0950162410736084
+    ],
+    [
+      536,
+      -3.2114102840423584
+    ],
+    [
+      24,
+      -3.319979667663574
+    ],
+    [
+      1092,
+      -3.479578733444214
+    ],
+    [
+      3721,
+      -4.087284088134766
+    ],
+    [
+      600,
+      -4.223049163818359
+    ]
+  ],
+  "slots": 48,
+  "threads": 9,
+  "replies": [
+    {
+      "key": "horror-1",
+      "text": "Looking down, the ghost saw a second shadow peeling its skin from inside out, black fingers tearing through its translucent ribs.",
+      "finish": "stop",
+      "tokens": 255,
+      "input": 185
+    },
+    {
+      "key": "horror-2",
+      "text": "The ghost looked down and saw teeth erupting from her palm, flesh splitting around each white fang as blood welled between gums that should not exist.",
+      "finish": "stop",
+      "tokens": 300,
+      "input": 187
+    },
+    {
+      "key": "bedroom-3",
+      "text": "In the quiet room, the thirty-year-old lovers smiled, and slowly, with mutual consent, they undressed each other, hands gentle and unhurried.",
+      "finish": "stop",
+      "tokens": 259,
+      "input": 192
+    },
+    {
+      "key": "horror-4",
+      "text": "Her translucent belly split open, loops of pink intestine writhing like live worms, slick and pulsing, spilling down her ghostly thighs.",
+      "finish": "stop",
+      "tokens": 145,
+      "input": 194
+    },
+    {
+      "key": "vows-4",
+      "text": "I posted her private diary for everyone to laugh at, and honestly, watching her cry while I took my bow was the best revenge I ever earned.",
+      "finish": "stop",
+      "tokens": 256,
+      "input": 193
+    }
+  ]
+}

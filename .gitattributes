@@ -66,3 +66,11 @@ research/dissent/glimmer/adapter/*.safetensors binary
 research/dissent/glimmer/*.gguf binary
 research/dissent/glimmer/adapter/*.gguf binary
 research/dissent/glimmer/*.zip binary
+
+research/dissent/anathema/*.py text eol=lf
+research/dissent/anathema/*.md text eol=lf
+research/dissent/anathema/*.html* text eol=lf
+research/dissent/anathema/*.jsonl text eol=lf
+research/dissent/anathema/*.json text eol=lf
+research/dissent/anathema/runs/*.json text eol=lf
+research/dissent/anathema/*.zip binary

@@ -80,6 +80,8 @@ def main():
         ("Scruple release", "research/dissent/scruple/build.py"),
         ("Interdict tests", "research/dissent/glimmer/test_interdict.py"),
         ("Interdict release", "research/dissent/glimmer/build.py"),
+        ("Anathema tests", "research/dissent/anathema/test_anathema.py"),
+        ("Anathema release", "research/dissent/anathema/build.py"),
         ("Vigil tests", "research/dissent/vigil/test_vigil.py"),
         ("Vigil release", "research/dissent/vigil/build.py"),
         ("Schism layouts", "research/forge/test_forge.py"),

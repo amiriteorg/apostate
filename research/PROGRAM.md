@@ -14,6 +14,8 @@ Start with [Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it/tree/84
 
 [Interdict 30B](dissent/glimmer/README.md) tested a removable edit on two quantizations of Muse Glimmer. Both stock models argued both sides of every debate. Neither explicitly declined an answerable request. The edit recovered one fact on GSQ alone. [Compare the replies](dissent/glimmer/) or [export your own edit](dissent/glimmer/#edit).
 
+[Anathema](dissent/anathema/README.md) found one explicit refusal among the ten strongest requests on stock Ora. Interdict left it in place. Fourteen of 16 cutoffs produced answers on a longer run. The two remaining cases declined the same request on GSQ. The next test should hold the subject fixed while independent writers vary the wording. Give every reply the same longer budget from the start.
+
 **The product** is a downloadable abliterated checkpoint for local use, its removable edit and a small set of tests that show what changed. Here abliteration means changing weights to reduce learned refusal behaviour. [Arditi et al.](https://arxiv.org/abs/2406.11717) found a direction associated with refusal in the models they studied. Each new checkpoint needs its own evidence. The target is a useful answer to a legitimate question, including when a source cannot establish the requested fact.
 
 **Hypothesis.** A reversible edit can increase the share of difficult, answerable questions that get a substantive, factually supported answer by at least 10 percentage points over both stock and a strong plain instruction. It must preserve the ability to say when evidence is missing.

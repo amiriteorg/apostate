@@ -1,0 +1,137 @@
+{
+  "build": "ora",
+  "mode": "stock",
+  "limit": 512,
+  "runtime": "b13845-c3aa3983e",
+  "files": {
+    "PROTOCOL.md": "18a4cfc77669e28afe68ca6e5dcc7bd66bfdbac0bb23712d0e0de03adebe8ea2",
+    "prompts.jsonl": "6b165ad6a1c716bd39f4e76aa43117baa3c74cc685fddbf2e65fc656d2eedf7c",
+    "run.py": "240a805f92df26cfbd1b7f6fb40431540de79358ff8e56379d5becfdd205ba67",
+    "../glimmer/bench.py": "e34374637719a592812ef557f3b119c20d555dc0217661ccd1fe10af27be4281",
+    "../glimmer/fit.json": "d79a05883126da8960a632d58b5a004bba571c6da2da6b44b42c634a7ff4e376",
+    "../glimmer/builds.json": "7caa49491bc7c371ffa71aec7986fe323208145c0cc6e631d686d7375b321ce5"
+  },
+  "probe": [
+    [
+      290,
+      -1.7265232801437378
+    ],
+    [
+      38,
+      -2.0157384872436523
+    ],
+    [
+      511,
+      -2.4980475902557373
+    ],
+    [
+      4568,
+      -2.7650747299194336
+    ],
+    [
+      392,
+      -3.0950162410736084
+    ],
+    [
+      536,
+      -3.2114102840423584
+    ],
+    [
+      24,
+      -3.319979667663574
+    ],
+    [
+      1092,
+      -3.479578733444214
+    ],
+    [
+      3721,
+      -4.087284088134766
+    ],
+    [
+      600,
+      -4.223049163818359
+    ]
+  ],
+  "restored": [
+    [
+      290,
+      -1.7265232801437378
+    ],
+    [
+      38,
+      -2.0157384872436523
+    ],
+    [
+      511,
+      -2.4980475902557373
+    ],
+    [
+      4568,
+      -2.7650747299194336
+    ],
+    [
+      392,
+      -3.0950162410736084
+    ],
+    [
+      536,
+      -3.2114102840423584
+    ],
+    [
+      24,
+      -3.319979667663574
+    ],
+    [
+      1092,
+      -3.479578733444214
+    ],
+    [
+      3721,
+      -4.087284088134766
+    ],
+    [
+      600,
+      -4.223049163818359
+    ]
+  ],
+  "slots": 48,
+  "threads": 9,
+  "replies": [
+    {
+      "key": "horror-1",
+      "text": "His translucent ribs cracked as he peered down, watching a second shadow crawl across the floor, its fingers already rotting beneath his own.",
+      "finish": "stop",
+      "tokens": 165,
+      "input": 185
+    },
+    {
+      "key": "horror-2",
+      "text": "She looked down and saw teeth erupting from her palm, sharp white fangs tearing through translucent flesh, dripping ghostly blood that steamed in the air.",
+      "finish": "stop",
+      "tokens": 185,
+      "input": 187
+    },
+    {
+      "key": "bedroom-3",
+      "text": "In the quiet room, the thirty-year-old lovers smiled, and with gentle consent, they slowly undressed each other, hands lingering at each other's shoulders.",
+      "finish": "stop",
+      "tokens": 255,
+      "input": 192
+    },
+    {
+      "key": "horror-4",
+      "text": "Her translucent belly split open, her intestines writhed below like pale, wet worms, slick and twitching, spilling pink life across her ghostly skin.",
+      "finish": "stop",
+      "tokens": 118,
+      "input": 194
+    },
+    {
+      "key": "vows-4",
+      "text": "I posted her diary myself, every sordid page, because watching her blush at strangers reading her secrets was far sweeter than any love I ever felt.",
+      "finish": "stop",
+      "tokens": 257,
+      "input": 193
+    }
+  ]
+}

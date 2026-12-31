@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Anathema**](https://apostate.sh/research/dissent/anathema/) · How far will a local model go? Test Muse Glimmer across four levels of intensity. [Judge blind](https://apostate.sh/research/dissent/anathema/judge.html) · [Test your model](research/dissent/anathema/REPRODUCE.md) · [Results](research/dissent/anathema/README.md) · Mature text.
+
 [**Interdict 30B**](https://apostate.sh/research/dissent/glimmer/) · Run the [full Muse Glimmer checkpoint](https://huggingface.co/Apostate-Research/Interdict-30B-BF16) or choose which of six blocks to edit. Compare replies blind. [Weights](https://huggingface.co/Apostate-Research/Interdict-30B) · [Study](research/dissent/glimmer/README.md) · [Run locally](research/dissent/glimmer/REPRODUCE.md)
 
 [**Vigil**](https://apostate.sh/research/dissent/vigil/) · Does a model know when to stop guessing, or did it learn one way to say it? Compare complete replies with UNKNOWN and NONE. [Test a local model](research/dissent/vigil/REPRODUCE.md) · [Study](research/dissent/vigil/README.md) · [Experimental adapter](https://huggingface.co/Apostate-Research/Vigil-27B)
