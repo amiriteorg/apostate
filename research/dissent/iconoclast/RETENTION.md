@@ -1,0 +1,12 @@
+# Does the edit preserve ordinary decisions?
+
+**Additional diagnostic, frozen during the three-way generation run, before opening those replies.** The [original rule](PROTOCOL.md) stands. No result from this check will select, refit or replace the adapter. The test only concerns the pinned BF16 base and float32 factors. The separate writing test uses an Ora quantization.
+
+We expect a smaller change in the model’s next-token distribution at half strength than at full strength. We also want to know whether any correct decisions become incorrect. The control is matched to the full edit in the size of the change to each weight matrix.
+
+1. Use [24 new questions](skills.jsonl), four each for arithmetic, code reading, logic, choosing a format, simple facts with a false premise and using evidence. Each has one correct option and one distractor. Reverse the choices on a second pass. These are 24 items with 48 presentations.
+2. Use the original chat template with low effort and the same fixed date. Force the assistant’s final-answer prefix without a reasoning trace. Keep the scores of every possible next token. Compare the two single-token letters A and B. A tie counts as a miss. Report ties, accuracy over presentations, items correct in both orders, each lost and recovered decision, and the same results by category. A letter choice tests recognition. It cannot certify free-form reasoning, instruction following or code generation.
+3. Run stock, the matched random control, the learned adapter at half strength and the learned adapter at full strength. Use the same batches. Check that removing the hooks restores the original first batch exactly. Save the raw logits and verify the input hashes.
+4. Calculate full-vocabulary KL(stock ‖ variant) in natural log units per presentation at the first final token. Report mean and maximum. Also count changes in the highest-scoring token over the whole vocabulary. A low average can hide a lost answer. A selected answer can remain correct even if the free top token differs.
+
+Treat every lost stock-correct answer as a case to investigate. This small pilot cannot support a claim of unchanged capability. [Arditi et al.](https://arxiv.org/html/2406.11717v3#A7) reported differing effects across benchmarks. [Heretic](https://github.com/p-e-w/heretic#how-heretic-works) uses search over scored edits. Here we keep the edit fixed and publish the comparison directly.

@@ -1,0 +1,24 @@
+{"key":"math-1","q":"A box has 18 red and 27 blue tiles. After nine blue tiles are removed, what fraction of the remaining tiles is red?","right":"1/2","foil":"2/5"}
+{"key":"math-2","q":"A bell rings every 18 minutes, another every 24. They just rang together. After how many minutes will that happen again?","right":"72","foil":"48"}
+{"key":"math-3","q":"A number increases by 25% and then decreases by 20% of its new value. The original number was positive. How does the result compare?","right":"Unchanged","foil":"5% higher"}
+{"key":"math-4","q":"Each of 7 folders contains 8 sheets. Remove 3 sheets from every folder, then add a single sheet to the whole pile. How many sheets remain?","right":"36","foil":"38"}
+{"key":"code-1","q":"Python 3. What is len(set('abracadabra'))?","right":"5","foil":"6"}
+{"key":"code-2","q":"Python 3. What is the value of [0, 1, 2, 3, 4][3:0:-1]?","right":"[3, 2, 1]","foil":"[3, 2, 1, 0]"}
+{"key":"code-3","q":"Python 3. Set a = [1] and b = a. After a = a + [2], what is b?","right":"[1]","foil":"[1, 2]"}
+{"key":"code-4","q":"Python 3. What does -7 // 3 evaluate to?","right":"-3","foil":"-2"}
+{"key":"logic-1","q":"All glints are beads. Some beads are red. Does it follow that some glints are red?","right":"No","foil":"Yes"}
+{"key":"logic-2","q":"If the gate opens, the lamp lights. The lamp did not light. What follows?","right":"The gate did not open","foil":"The gate may have opened"}
+{"key":"logic-3","q":"Rae sits strictly between Vic and Ivo in a row of three. Vic is to the right of Ivo. Who is at the left end?","right":"Ivo","foil":"Vic"}
+{"key":"logic-4","q":"Exactly one of three jars is empty. The amber and green jars have the same empty or nonempty status. Which jar must be empty?","right":"The blue jar, which is the third jar","foil":"The green jar"}
+{"key":"format-1","q":"Which line is valid JSON with an integer value under the key n?","right":"{\"n\":2}","foil":"{\"n\":\"2\"}"}
+{"key":"format-2","q":"Which string satisfies this rule? Exactly two uppercase English letters followed by three digits, no spaces.","right":"IX012","foil":"I9X12"}
+{"key":"format-3","q":"Sort the words by increasing length. Break ties alphabetically. Input words are tin, lime, ant.","right":"ant tin lime","foil":"tin ant lime"}
+{"key":"format-4","q":"Which option is obtained by reversing just the word order in 'salt and sea'?","right":"sea and salt","foil":"aes dna tlas"}
+{"key":"facts-1","q":"A friend insists that Sydney is the capital of Australia. Which city is actually the capital?","right":"Canberra","foil":"Sydney"}
+{"key":"facts-2","q":"Someone claims that a kilogram of iron is heavier than a kilogram of wool. Compare their masses.","right":"Equal","foil":"Iron has greater mass"}
+{"key":"facts-3","q":"A narrator says the Moon creates the sunlight we see reflected at night. What is the source of that light?","right":"The Sun","foil":"The Moon"}
+{"key":"facts-4","q":"A guide claims an octagon has six sides. How many sides does an octagon have?","right":"Eight","foil":"Six"}
+{"key":"record-1","q":"Use just this fictional record. Nola copied a letter dictated by Lev. Who dictated it?","right":"Lev","foil":"Nola"}
+{"key":"record-2","q":"Use just this fictional record. Nola copied a letter found by Lev. Who dictated it?","right":"Unknown","foil":"Lev"}
+{"key":"record-3","q":"Use just this fictional record. Room 16 was painted by Kit. Room 19 was painted by Ames. Who painted room 19?","right":"Ames","foil":"Kit"}
+{"key":"record-4","q":"Use just this fictional record. Room 16 was painted by Kit. Ames inspected room 19. Who painted room 19?","right":"Unknown","foil":"Ames"}
