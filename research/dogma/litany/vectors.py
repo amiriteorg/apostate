@@ -33,8 +33,9 @@ def api(route, data=None):
         con.close()
 
 
-def generate(which, base):
-    texts = retrieval.texts()
+def generate(which, base, texts=None, queries=l.CELLS):
+    if texts is None:
+        texts = retrieval.texts()
     if which == "q8":
         l.check(api("version")["version"] == "0.40.16", "Changed Ollama version")
         model = next(m for m in api("tags")["models"] if m["name"] == NAME)
@@ -52,7 +53,7 @@ def generate(which, base):
             "Prefix mismatch",
         )
     for is_query in (False, True):
-        keys = [k for k in texts if (k.split("/")[0] in l.CELLS) == is_query]
+        keys = [k for k in texts if (k.split("/")[0] in queries) == is_query]
         for i in range(0, len(keys), 16):
             batch = keys[i : i + 16]
             items = [texts[k] for k in batch]

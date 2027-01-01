@@ -1,0 +1,9 @@
+# Litany · Archive transfer · 1 January 2027
+
+We have seen the paired ballot retrieval results. Float32 Qwen3 improved from 289 to 384 correct out of 384 by subtracting similarity to the opposite ballot. Those choices always involved the same motion and two candidates. This follow-up tests a different domain and larger candidate set. None of the following workspace records or queries has been embedded yet.
+
+Use eight invented project names. Each has four records spanning chat history on/off and cloud sync on/off. Ask for all 32 combinations with the two settings in the opposite order from the records. The opposite query flips both settings but preserves the project. Every document competes in every search. The target is a single exact record. No training or threshold selection.
+
+Use the three [registered encoders](RETRIEVAL.md), prefix, precision and batch sizes unchanged. Compare three rules. First rank all 32 records by query cosine. Then rank all 32 by query cosine minus opposite-query cosine. Finally apply that subtraction only within the four closest records from the original cosine search. The shortlist size equals the known number of settings combinations per project. It uses no project filter, labels or answer keys. Sort exact ties by document ID. A top margin within 0.000001 counts as unresolved and fails. Report each method, gains, losses and whether the correct answer made the four-record shortlist.
+
+For the float32 base predict that the global subtraction chooses a wrong project at least eight more times than plain cosine and that shortlist subtraction corrects at least four more records than it loses, with no more wrong projects than plain cosine. Report the two predictions separately even if plain cosine leaves little room for gains. Check the same rules on Q8 and Concordance. This is a limited test of specific generated templates and paired binary facts. It cannot measure general search quality.
