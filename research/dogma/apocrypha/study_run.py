@@ -166,10 +166,18 @@ def generate(name, mode, model, base, tok, qs):
     pin = pins()[name]
     batch = encode(name, tok, qs)
     scores = []
+    prefix = name == "muse"
 
     def capture(layer, args, out):
+        nonlocal prefix
+        # Conclave makes a separate one-row forward pass to fill the Muse cache.
+        if prefix:
+            check(out.logits.shape[0] == 1, "Missing shared prefix")
+            prefix = False
+            return
         if scores:
             return
+        check(out.logits.shape[0] == len(qs), "Unexpected score batch")
         logits = out.logits[:, -1].float()
         check(torch.isfinite(logits).all().item(), "Invalid logits")
         for top, ls, z in zip(
