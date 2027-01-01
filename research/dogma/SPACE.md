@@ -20,10 +20,12 @@ models:
 - Apostate-Research/Interdict-30B-BF16
 datasets:
 - Apostate-Research/Dogma
-short_description: Test the same choices in English, Spanish and French
+short_description: Does padding change a model’s choice?
 ---
 
 # Dogma
+
+[Choir](https://apostate-research-dogma.static.hf.space/choir/index.html) asks what happens when the same question runs alone, with padding or alongside other requests. Vary the width or check a local model.
 
 [Vulgate](https://apostate-research-dogma.static.hf.space/vulgate/index.html) asks who decides in English, Spanish and French. Compare 1,024 replies, check what happens when you ask for no quotation marks or [test a local model](https://github.com/amiriteorg/apostate/blob/main/research/dogma/vulgate/QUICKSTART.md).
 

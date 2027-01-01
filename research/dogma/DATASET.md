@@ -61,6 +61,12 @@ configs:
   data_files:
   - split: test
     path: conclave/restored.jsonl
+- config_name: choir
+  data_files:
+  - split: test
+    path: choir/answers.jsonl
+  - split: opening
+    path: choir/opening.jsonl
 - config_name: vulgate
   data_files:
   - split: test
@@ -99,7 +105,9 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 23 splits contain **11,152 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 25 splits contain **11,682 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Choir**](https://apostate.sh/research/dogma/choir/) adds 396 Qwen3 8B replies and 134 follow-up replies. Change padding while holding the visible input fixed. [View the main test](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/choir/test) · [Test a local model](https://apostate.sh/research/dogma/choir/choir.zip)
 
 [**Vulgate**](https://apostate.sh/research/dogma/vulgate/) adds 1,024 replies in English, Spanish and French and 128 follow-up replies on quotation marks. [Inspect the controls](https://apostate.sh/research/dogma/vulgate/#arrays) · [Download the local kit](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/vulgate/vulgate.zip)
 
@@ -126,6 +134,14 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Choir
+
+The `choir` configuration has two splits. In `test`, match `id` across layouts. Each of 96 questions ran alone at its natural width, alone padded to 84 positions, in a batch of 128 and in a batch with 64 synthetic neighbours. Two questions selected for prior differences have copy and repeat controls. The 32 new questions use the same Spanish template. Count questions separately from replies.
+
+In `opening`, filter `layout` to `sweep` and pair the two attention implementations by `pad`. Four `force` rows supply the first punctuation token. The remaining 64 rows repeat the new questions with the math backend. The `top` column records the highest and second-highest scores and the number tied at the maximum. On forced rows it gives the natural first step before the intervention. The `force` field is −1 elsewhere.
+
+`input` identifies the unpadded input tokens. `rows`, `width` and zero-based `slot` describe the tensor. `ids` includes the stop token when present. A choice can be readable inside a single-string JSON array. Exact success requires the right code in brackets without quotes. See [the write-up](https://github.com/amiriteorg/apostate/tree/main/research/dogma/choir) for scoring and limits.
 
 ## Vulgate
 

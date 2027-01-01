@@ -1,6 +1,8 @@
 # Dogma · Which layers change an answer?
 
-Apostate Research · 31 December 2026
+Apostate Research · 1 January 2027
+
+[Choir](choir/README.md) tests whether adding masked positions changes a model’s choice. [Compare widths](https://apostate.sh/research/dogma/choir/#width) · [Run locally](choir/QUICKSTART.md)
 
 [Vulgate](vulgate/README.md) asks whether the same choice survives translation. [See the decisions](https://apostate.sh/research/dogma/vulgate/) · [Test a local model](vulgate/QUICKSTART.md)
 

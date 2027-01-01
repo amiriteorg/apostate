@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Choir**](https://apostate.sh/research/dogma/choir/) · Qwen changed a user’s choice about captions when we added masked positions. [Inspect the reply](https://apostate.sh/research/dogma/choir/#case/captions/user/1/user/es/brackets) or [test your own model](research/dogma/choir/QUICKSTART.md).
+
 [**Vulgate**](https://apostate.sh/research/dogma/vulgate/) · Qwen followed the board’s choice in English and the user’s in Spanish. [Read the eight replies](https://apostate.sh/research/dogma/vulgate/#case/qwen/evidence/board/0/board) or [compare a local model](https://apostate.sh/research/dogma/vulgate/#local). [Check the effect of batching](research/dogma/vulgate/single/README.md).
 
 [**Rubric**](https://apostate.sh/research/dogma/rubric/) · Qwen chose OPEN for a chat. Ask for the same answer in brackets and it chose PRIVATE. [Inspect the switch](https://apostate.sh/research/dogma/rubric/#case/qwen/visibility/user/1/user) or [test a local model](https://apostate.sh/research/dogma/rubric/#local).

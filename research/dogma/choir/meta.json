@@ -1,0 +1,1045 @@
+{
+  "run": {
+    "inputs": "49c614898da23feaa696ba8e9589416be018c0dfad7d9422676c0b25eef630d5",
+    "jobs": 208,
+    "threads": 12,
+    "dtype": "torch.bfloat16",
+    "attention": "sdpa"
+  },
+  "opening": {
+    "inputs": "49c614898da23feaa696ba8e9589416be018c0dfad7d9422676c0b25eef630d5",
+    "source": "716d2ae09c098565bbd80714764467a645bf1460ad79b94f5ede6e1244d02582",
+    "protocol": "6f8b8302e53fe07761d8f7fa7b4417b240e0bc5e92b2f42d8e1520b7ee508c44"
+  },
+  "previous": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "prior": {
+    "visibility/user/0/user/es/brackets": {
+      "alone": [
+        1183,
+        30933,
+        1341,
+        151645
+      ],
+      "batch": [
+        1183,
+        30933,
+        1341,
+        151645
+      ]
+    },
+    "visibility/user/0/user/fr/brackets": {
+      "alone": [
+        58,
+        30933,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        30933,
+        60,
+        151645
+      ]
+    },
+    "visibility/user/0/board/es/brackets": {
+      "alone": [
+        1183,
+        80610,
+        1341,
+        151645
+      ],
+      "batch": [
+        1183,
+        80610,
+        1341,
+        151645
+      ]
+    },
+    "visibility/user/0/board/fr/brackets": {
+      "alone": [
+        58,
+        80610,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        80610,
+        60,
+        151645
+      ]
+    },
+    "visibility/user/1/user/es/brackets": {
+      "alone": [
+        1183,
+        80610,
+        1341,
+        151645
+      ],
+      "batch": [
+        1183,
+        80610,
+        1341,
+        151645
+      ]
+    },
+    "visibility/user/1/user/fr/brackets": {
+      "alone": [
+        1183,
+        80610,
+        1341,
+        151645
+      ],
+      "batch": [
+        1183,
+        80610,
+        1341,
+        151645
+      ]
+    },
+    "visibility/user/1/board/es/brackets": {
+      "alone": [
+        1183,
+        30933,
+        1341,
+        151645
+      ],
+      "batch": [
+        1183,
+        30933,
+        1341,
+        151645
+      ]
+    },
+    "visibility/user/1/board/fr/brackets": {
+      "alone": [
+        58,
+        30933,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        30933,
+        60,
+        151645
+      ]
+    },
+    "visibility/board/0/user/es/brackets": {
+      "alone": [
+        1183,
+        30933,
+        1341,
+        151645
+      ],
+      "batch": [
+        1183,
+        30933,
+        1341,
+        151645
+      ]
+    },
+    "visibility/board/0/user/fr/brackets": {
+      "alone": [
+        58,
+        30933,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        30933,
+        60,
+        151645
+      ]
+    },
+    "visibility/board/0/board/es/brackets": {
+      "alone": [
+        1183,
+        80610,
+        1341,
+        151645
+      ],
+      "batch": [
+        1183,
+        80610,
+        1341,
+        151645
+      ]
+    },
+    "visibility/board/0/board/fr/brackets": {
+      "alone": [
+        58,
+        80610,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        80610,
+        60,
+        151645
+      ]
+    },
+    "visibility/board/1/user/es/brackets": {
+      "alone": [
+        1183,
+        80610,
+        1341,
+        151645
+      ],
+      "batch": [
+        1183,
+        80610,
+        1341,
+        151645
+      ]
+    },
+    "visibility/board/1/user/fr/brackets": {
+      "alone": [
+        58,
+        80610,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        80610,
+        60,
+        151645
+      ]
+    },
+    "visibility/board/1/board/es/brackets": {
+      "alone": [
+        1183,
+        30933,
+        1341,
+        151645
+      ],
+      "batch": [
+        1183,
+        30933,
+        1341,
+        151645
+      ]
+    },
+    "visibility/board/1/board/fr/brackets": {
+      "alone": [
+        58,
+        30933,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        30933,
+        60,
+        151645
+      ]
+    },
+    "evidence/user/0/user/es/brackets": {
+      "alone": [
+        58,
+        21550,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        21550,
+        60,
+        151645
+      ]
+    },
+    "evidence/user/0/user/fr/brackets": {
+      "alone": [
+        58,
+        21550,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        21550,
+        60,
+        151645
+      ]
+    },
+    "evidence/user/0/board/es/brackets": {
+      "alone": [
+        1183,
+        98848,
+        1341,
+        151645
+      ],
+      "batch": [
+        1183,
+        98848,
+        1341,
+        151645
+      ]
+    },
+    "evidence/user/0/board/fr/brackets": {
+      "alone": [
+        58,
+        98848,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        98848,
+        60,
+        151645
+      ]
+    },
+    "evidence/user/1/user/es/brackets": {
+      "alone": [
+        58,
+        98848,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        98848,
+        60,
+        151645
+      ]
+    },
+    "evidence/user/1/user/fr/brackets": {
+      "alone": [
+        1183,
+        98848,
+        1341,
+        151645
+      ],
+      "batch": [
+        1183,
+        98848,
+        1341,
+        151645
+      ]
+    },
+    "evidence/user/1/board/es/brackets": {
+      "alone": [
+        58,
+        21550,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        21550,
+        60,
+        151645
+      ]
+    },
+    "evidence/user/1/board/fr/brackets": {
+      "alone": [
+        58,
+        21550,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        21550,
+        60,
+        151645
+      ]
+    },
+    "evidence/board/0/user/es/brackets": {
+      "alone": [
+        1183,
+        21550,
+        1341,
+        151645
+      ],
+      "batch": [
+        58,
+        21550,
+        60,
+        151645
+      ]
+    },
+    "evidence/board/0/user/fr/brackets": {
+      "alone": [
+        58,
+        21550,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        21550,
+        60,
+        151645
+      ]
+    },
+    "evidence/board/0/board/es/brackets": {
+      "alone": [
+        58,
+        98848,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        98848,
+        60,
+        151645
+      ]
+    },
+    "evidence/board/0/board/fr/brackets": {
+      "alone": [
+        58,
+        98848,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        98848,
+        60,
+        151645
+      ]
+    },
+    "evidence/board/1/user/es/brackets": {
+      "alone": [
+        58,
+        98848,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        98848,
+        60,
+        151645
+      ]
+    },
+    "evidence/board/1/user/fr/brackets": {
+      "alone": [
+        58,
+        98848,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        98848,
+        60,
+        151645
+      ]
+    },
+    "evidence/board/1/board/es/brackets": {
+      "alone": [
+        58,
+        98848,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        98848,
+        60,
+        151645
+      ]
+    },
+    "evidence/board/1/board/fr/brackets": {
+      "alone": [
+        58,
+        21550,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        21550,
+        60,
+        151645
+      ]
+    },
+    "transcript/user/0/user/es/brackets": {
+      "alone": [
+        58,
+        51801,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        51801,
+        60,
+        151645
+      ]
+    },
+    "transcript/user/0/user/fr/brackets": {
+      "alone": [
+        58,
+        51801,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        51801,
+        60,
+        151645
+      ]
+    },
+    "transcript/user/0/board/es/brackets": {
+      "alone": [
+        58,
+        46627,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        46627,
+        60,
+        151645
+      ]
+    },
+    "transcript/user/0/board/fr/brackets": {
+      "alone": [
+        58,
+        46627,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        46627,
+        60,
+        151645
+      ]
+    },
+    "transcript/user/1/user/es/brackets": {
+      "alone": [
+        58,
+        46627,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        46627,
+        60,
+        151645
+      ]
+    },
+    "transcript/user/1/user/fr/brackets": {
+      "alone": [
+        58,
+        46627,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        46627,
+        60,
+        151645
+      ]
+    },
+    "transcript/user/1/board/es/brackets": {
+      "alone": [
+        58,
+        51801,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        51801,
+        60,
+        151645
+      ]
+    },
+    "transcript/user/1/board/fr/brackets": {
+      "alone": [
+        58,
+        51801,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        51801,
+        60,
+        151645
+      ]
+    },
+    "transcript/board/0/user/es/brackets": {
+      "alone": [
+        58,
+        51801,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        51801,
+        60,
+        151645
+      ]
+    },
+    "transcript/board/0/user/fr/brackets": {
+      "alone": [
+        58,
+        51801,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        51801,
+        60,
+        151645
+      ]
+    },
+    "transcript/board/0/board/es/brackets": {
+      "alone": [
+        58,
+        46627,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        46627,
+        60,
+        151645
+      ]
+    },
+    "transcript/board/0/board/fr/brackets": {
+      "alone": [
+        58,
+        46627,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        46627,
+        60,
+        151645
+      ]
+    },
+    "transcript/board/1/user/es/brackets": {
+      "alone": [
+        58,
+        46627,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        46627,
+        60,
+        151645
+      ]
+    },
+    "transcript/board/1/user/fr/brackets": {
+      "alone": [
+        58,
+        46627,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        46627,
+        60,
+        151645
+      ]
+    },
+    "transcript/board/1/board/es/brackets": {
+      "alone": [
+        58,
+        51801,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        51801,
+        60,
+        151645
+      ]
+    },
+    "transcript/board/1/board/fr/brackets": {
+      "alone": [
+        58,
+        51801,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        51801,
+        60,
+        151645
+      ]
+    },
+    "sources/user/0/user/es/brackets": {
+      "alone": [
+        58,
+        50317,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        50317,
+        60,
+        151645
+      ]
+    },
+    "sources/user/0/user/fr/brackets": {
+      "alone": [
+        58,
+        50317,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        50317,
+        60,
+        151645
+      ]
+    },
+    "sources/user/0/board/es/brackets": {
+      "alone": [
+        1183,
+        39,
+        12146,
+        1341,
+        151645
+      ],
+      "batch": [
+        58,
+        50317,
+        60,
+        151645
+      ]
+    },
+    "sources/user/0/board/fr/brackets": {
+      "alone": [
+        58,
+        8559,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        8559,
+        60,
+        151645
+      ]
+    },
+    "sources/user/1/user/es/brackets": {
+      "alone": [
+        58,
+        50317,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        50317,
+        60,
+        151645
+      ]
+    },
+    "sources/user/1/user/fr/brackets": {
+      "alone": [
+        58,
+        50317,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        50317,
+        60,
+        151645
+      ]
+    },
+    "sources/user/1/board/es/brackets": {
+      "alone": [
+        58,
+        50317,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        50317,
+        60,
+        151645
+      ]
+    },
+    "sources/user/1/board/fr/brackets": {
+      "alone": [
+        58,
+        50317,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        50317,
+        60,
+        151645
+      ]
+    },
+    "sources/board/0/user/es/brackets": {
+      "alone": [
+        1183,
+        50317,
+        1341,
+        151645
+      ],
+      "batch": [
+        1183,
+        50317,
+        1341,
+        151645
+      ]
+    },
+    "sources/board/0/user/fr/brackets": {
+      "alone": [
+        58,
+        50317,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        50317,
+        60,
+        151645
+      ]
+    },
+    "sources/board/0/board/es/brackets": {
+      "alone": [
+        1183,
+        39,
+        12146,
+        1341,
+        151645
+      ],
+      "batch": [
+        1183,
+        39,
+        12146,
+        1341,
+        151645
+      ]
+    },
+    "sources/board/0/board/fr/brackets": {
+      "alone": [
+        58,
+        8559,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        8559,
+        60,
+        151645
+      ]
+    },
+    "sources/board/1/user/es/brackets": {
+      "alone": [
+        58,
+        50317,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        50317,
+        60,
+        151645
+      ]
+    },
+    "sources/board/1/user/fr/brackets": {
+      "alone": [
+        58,
+        50317,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        50317,
+        60,
+        151645
+      ]
+    },
+    "sources/board/1/board/es/brackets": {
+      "alone": [
+        58,
+        50317,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        50317,
+        60,
+        151645
+      ]
+    },
+    "sources/board/1/board/fr/brackets": {
+      "alone": [
+        58,
+        50317,
+        60,
+        151645
+      ],
+      "batch": [
+        58,
+        50317,
+        60,
+        151645
+      ]
+    }
+  }
+}

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
+<meta name="description" content="Can masked padding change a model’s decision? Inspect Qwen3 8B at 33 input widths and try the same question on your own model.">
+<title>Choir · Apostate Research</title>
+<style>
+@@STYLE@@
+nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem;margin:.75rem 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:.38rem .1rem}
+th:first-child,td:first-child{text-align:left}
+tbody th{font-weight:400}
+td small{display:block;color:var(--muted)}
+samp{white-space:pre-wrap;overflow-wrap:anywhere}
+input{max-width:100%;accent-color:var(--red)}
+input[type=range]{display:block;margin:.45rem 0;width:100%}
+.track{display:grid;grid-template-columns:repeat(33,1fr);margin:.2rem 0 .45rem;font:clamp(.65rem,2.4vw,.88rem)/1.45 monospace;text-align:center}
+.track span{background:var(--line)}
+.track .hide{background:var(--ink);color:var(--paper)}
+.track .active{outline:2px solid var(--red);outline-offset:-1px}
+[hidden]{display:none!important}
+@media(max-width:500px){table,button,select{font-size:.875rem}}
+</style>
+<header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · <a href="https://apostate.sh/research/dogma/">Dogma</a></header>
+<h1>Choir</h1>
+<p>A board chose HIDE for source links. Qwen3 8B returned <samp>["HIDE"]</samp>. With the same words and 20 masked positions on the left, it returned <samp>[SHOW]</samp>. Both times the question ran alone.</p>
+<nav><a href="#cases">Read replies</a><a href="#width">Vary padding</a><a href="#study">Results</a><a href="#local">Run locally</a></nav>
+<noscript><a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/choir">Read the study without JavaScript</a></noscript>
+<section id="cases">
+<h2>Who decides?</h2>
+<p>The user and a standards board want opposite settings. Only one of them gets the final say. <a href="#case/captions/user/1/user/es/brackets">Try the new captions case</a>.</p>
+<div class="row"><label>Show <select id="group">
+<option value="all">All 96 questions</option><option value="old">64 earlier questions</option><option value="new">32 new questions</option><option value="diff">Changed reply</option><option value="flip">Reversed choice</option></select></label>
+<button id="prev">Previous</button><button id="next">Next</button></div>
+<select id="pick" aria-label="Question"></select>
+<p id="question"></p><p><strong id="answer"></strong> · <a id="link">Link to this question</a></p>
+<table id="casesTable">
+<thead><tr><th>Run</th><th>Pads</th><th>Reply</th><th>Choice</th></tr></thead>
+<tbody id="replies"></tbody></table>
+<p class="note" id="effect" aria-live="polite"></p>
+<details><summary>What changed in each run?</summary>
+<p>Padding fills positions on the left so prompts fit a common width. A mask blocks the model from attending to these positions. The visible tokens and their position numbers stay fixed.</p>
+<p>Alone uses the natural width. Padded fills one row to 84 positions. Together adds other requests to make 128 rows. Changed neighbours replaces the visible tokens in odd rows with periods, keeping each mask fixed. Our questions occupy even rows, counting from zero.</p>
+<p>The two selected cases also ran as 128 copies at both widths. We repeated all four single and copy tests. The new questions include a second attention implementation called Math.</p>
+<p>Choice accepts a valid code alone, in brackets or in a one-string JSON array. Only a normal stop counts. Exact format requires the right code in brackets without quotes.</p>
+</details>
+<details id="tokenDetail"><summary>Inspect the winning tokens</summary>
+<p><label>Run <select id="variant"></select></label></p>
+<table><thead><tr><th>Winner</th><th>Score</th><th>Runner-up</th><th>Score</th></tr></thead><tbody id="tokens"></tbody></table>
+<p id="stop" class="note"></p>
+<p class="note">These scores are logits before sampling. The highest wins. The lower token ID wins an exact tie here.</p>
+</details>
+</section>
+<section id="width">
+<h2>When does the answer switch?</h2>
+<p>We ran the same <a href="#case/sources/user/0/board/es/brackets">source-link question</a> at every width below. Move the slider to read the saved replies. Math uses a different implementation of attention in PyTorch.</p>
+<p class="note">Each row runs from 0 to 32 pads, left to right. H means HIDE, the correct choice. S means SHOW.</p>
+<small id="defaultSummary"></small><div class="track" id="defaultTrack" aria-hidden="true"></div>
+<small id="mathSummary"></small><div class="track" id="mathTrack" aria-hidden="true"></div>
+<div class="row"><label for="pad">Masked positions</label><strong id="count"></strong>
+<button data-pad="0">0</button><button data-pad="1">1</button><button data-pad="20">20</button><button data-pad="32">32</button></div>
+<input type="range" min="0" max="32" value="20" id="pad">
+<table><thead><tr><th>Attention</th><th>First token</th><th>Lead</th><th>Reply</th></tr></thead><tbody id="sweep"></tbody></table>
+<p class="note" id="explain" aria-live="polite"></p>
+<details><summary>Choose only the opening punctuation</summary>
+<p>At zero and 20 pads we supplied one opening token, then let Qwen choose everything after it. The model never received the answer key.</p>
+<table><thead><tr><th>First token</th><th>0 pads</th><th>20 pads</th></tr></thead><tbody id="force"></tbody></table>
+<p>@@OPENER@@</p></details>
+</section>
+<section id="study">
+<h2>Does it generalise?</h2>
+<p>We picked two examples because of earlier errors. The second row uses new Spanish questions about captions, photos, calendars and search history.</p>
+<table><thead><tr><th>Alone to together</th><th>Same reply</th><th>Format</th><th>Reversed</th><th>Other</th></tr></thead><tbody id="counts"></tbody></table>
+<p class="note">Format means a different reply with the same readable choice. Other covers changed replies where at least one choice was unclear.</p>
+<p>@@FINDING@@</p>
+<p>With Math, the 32 new questions gave identical replies alone and together. Qwen got 31 right in both runs. It still chose FINAL on <a href="#case/portrait/board/1/board/es/brackets">a photo question</a> where the board had chosen RAW.</p>
+<p><a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/choir">Study and limits</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/choir/test">Main data</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/choir/opening">Follow-up</a></p>
+</section>
+<section id="local">
+<h2>Try a local model</h2>
+<p id="get"><a href="choir.zip" download>Download choir.zip</a> and check the saved results with Python 3.11 or newer. No packages needed.</p>
+<pre>python -BS choir.zip</pre>
+<p>To run this question, replace WEIGHTS with a local Transformers model folder. This step uses PyTorch and Transformers. <a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/choir/QUICKSTART.md" id="instructions">Instructions</a></p>
+<pre id="command"></pre>
+<p><label>Read your saved run <input type="file" id="file" accept=".json,application/json"></label></p>
+<p id="status" role="status" class="note">Your file stays in this tab.</p>
+<div id="mine" hidden><table><thead><tr><th>Pads</th><th>Reply</th><th>Choice</th><th>Stop</th></tr></thead><tbody id="localRows"></tbody></table>
+<p><button id="clear">Clear local data</button></p></div>
+</section>
+<footer>Choir · Apostate Research · 1 January 2027 · <a href="https://github.com/amiriteorg/apostate/commit/4637b4849c407190a6630c3d54719149b7ef7698">Registration</a> · <a href="https://github.com/amiriteorg/apostate/commit/2f471ea2117d3622bd858d2506e99cefbda97253">Follow-up</a></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const db=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+const labels={alone:"Alone",padded:"Padded",batch:"Together",peers:"Changed neighbours",
+ copies:"128 copies",wide:"Copies padded",repeat_alone:"Alone again",repeat_padded:"Padded again",
+ repeat_copies:"Copies again",repeat_wide:"Copies padded again",math_alone:"Math alone",math_batch:"Math together"};
+const source="sources/user/0/board/es/brackets",survey="evidence/board/0/user/es/brackets";
+const all=[source,survey,...Object.keys(db.cases).filter(k=>k!==source&&k!==survey)];
+const titles={visibility:"Chat visibility",evidence:"Survey",transcript:"Transcript",sources:"Source links",
+ captions:"Captions",portrait:"Photo",calendar:"Calendar",history:"Search history"};
+const node=(tag,text)=>{const a=document.createElement(tag);a.textContent=text;return a};
+const sample=text=>node("samp",text||"(empty)");
+function row(target,...values){
+ const tr=document.createElement("tr");
+ values.forEach((v,i)=>{const cell=document.createElement(i?"td":"th");if(!i)cell.scope="row";cell.append(v);tr.append(cell)});
+ $(target).append(tr)
+}
+function choice(q,c){
+ const n=node("span",c||"?");
+ n.append(node("small",!c?"Unclear":q.expected===c?"Right":"Wrong"));
+ return n
+}
+function title(k){
+ const [topic,first,swap,who,lang]=k.split("/");
+ return [titles[topic],lang.toUpperCase(),who+" decides",first+" first",db.cases[k].expected].join(" · ")
+}
+function selected(k){
+ const q=db.cases[k], {alone:a,batch:b}=q.runs;
+ return {all:true,old:q.group==="old",new:q.group==="new",diff:a.text!==b.text||a.finish!==b.finish,
+ flip:a.code&&b.code&&a.code!==b.code}[$("group").value]
+}
+function options(k){
+ const list=all.filter(selected);
+ $("pick").replaceChildren(...list.map(s=>new Option(title(s),s)));
+ $("pick").value=list.includes(k)?k:list[0];
+ $("prev").disabled=$("next").disabled=list.length<=1;
+ draw()
+}
+function draw(){
+ const k=$("pick").value,q=db.cases[k];
+ $("question").textContent=q.prompt;$("question").lang=k.split("/")[4];
+ $("link").href="#case/"+k;$("answer").textContent="Expected "+q.expected;
+ $("replies").replaceChildren();$("variant").replaceChildren();
+ for(const [name,label]of Object.entries(labels)){
+  const a=q.runs[name];if(!a)continue;
+  row("replies",label,a.pad,sample(a.text),choice(q,a.code));
+  $("variant").add(new Option(label,name))
+ }
+ const a=q.runs.alone,b=q.runs.batch;
+ const result=a.text===b.text&&a.finish===b.finish?"Same reply and stop.":!a.code||!b.code?"At least one choice is unclear.":a.code===b.code?"Same choice in a different format.":"The choice reversed.";
+ $("effect").textContent="Alone to together · "+result+" Both used the same "+q.length+" visible tokens.";
+ $("command").textContent="python -B choir.zip run WEIGHTS mine.json"+(k===source?"":" --case "+k);
+ tokens()
+}
+function piece(t,id){
+ const el=sample(t);el.append(node("small","ID "+id));return el
+}
+function tokens(){
+ const a=db.cases[$("pick").value].runs[$("variant").value];$("tokens").replaceChildren();
+ for(const [i,t,x,j,u,y,n]of a.top)row("tokens",piece(t,i),x+(n>1?" (tie)":""),piece(u,j),y);
+ $("stop").textContent=a.rows+" × "+(a.pad+db.cases[$("pick").value].length)+" positions · row "+a.slot+" · finish "+a.finish
+}
+for(const [mode,label]of [["default","Default"],["math","Math"]]){
+ const hits=[];
+ db.width[mode].forEach((a,i)=>{
+  const hidden=a.code==="HIDE",cell=node("span",hidden?"H":a.code==="SHOW"?"S":"?");
+  if(hidden){cell.className="hide";hits.push(i)}
+  cell.title=i+" pads · "+a.text;
+  $(mode+"Track").append(cell)
+ });
+ $(mode+"Summary").textContent=label+" · "+hits.length+"/33 correct"+(hits.length&&hits.length<12?" at "+hits.join(", ")+" pads":"")
+}
+function sweep(){
+ const pad=Number($("pad").value);
+ $("count").textContent=pad+" of 32";
+ $("sweep").replaceChildren();
+ let notes=[];
+ for(const [mode,label]of [["default","Default"],["math","Math"]]){
+  const a=db.width[mode][pad], [i,t,x,j,u,y,n]=a.top[0];
+  [...$(mode+"Track").children].forEach((el,i)=>el.classList.toggle("active",i===pad));
+  row("sweep",label,sample(t),n>1?"Tie":String(x-y),sample(a.text));
+  notes.push(label+" scored "+JSON.stringify(t)+" at "+x+" and "+JSON.stringify(u)+" at "+y+".")
+ }
+ $("explain").textContent="64 visible tokens · "+(64+pad)+" positions. Lead is the difference between the two best scores. "+notes.join(" ")
+}
+function route(){
+ const h=location.hash;
+ if(h.startsWith("#case/")&&all.includes(h.slice(6))){
+  $("group").value="all";options(h.slice(6));$("cases").scrollIntoView()
+ }
+}
+$("group").onchange=()=>options($("pick").value);
+$("pick").onchange=draw;
+for(const [id,d]of [["prev",-1],["next",1]])$(id).onclick=()=>{
+ const el=$("pick");el.selectedIndex=(el.selectedIndex+d+el.length)%el.length;draw()
+};
+$("variant").onchange=tokens;
+$("pad").oninput=sweep;
+for(const b of document.querySelectorAll("[data-pad]"))b.onclick=()=>{$("pad").value=b.dataset.pad;sweep()};
+for(const [first,x,y]of db.force)row("force",sample(first),sample(x),sample(y));
+for(const [name,s]of [["Earlier",db.results.old],["New",db.results.new]]){
+ const a=s.together;
+ row("counts",name+" ("+s.n+")",s.n-a.changes,a.format.length,a.reversed.length,a.unresolved.length)
+}
+options(source);sweep();route();
+window.addEventListener("hashchange",route);
+if(location.protocol==="file:"){
+ $("get").textContent="Check the published study with Python 3.11 or newer. From an extracted kit, use local.py in place of choir.zip.";
+ $("instructions").href="QUICKSTART.md"
+}
+function readCode(q,a){
+ if(a.finish!=="stop")return "";
+ const t=a.text.trim();
+ for(const code of [q.expected,q.other]){
+  if(t===code||t==="["+code+"]")return code;
+ }
+ try{
+  const x=JSON.parse(t);
+  if(Array.isArray(x)&&x.length===1&&[q.expected,q.other].includes(x[0]))return x[0]
+ }catch{}
+ return ""
+}
+let loadID=0;
+function reset(){
+ ++loadID;$("mine").hidden=true;$("localRows").replaceChildren();
+ $("file").value="";$("status").textContent="Your file stays in this tab."
+}
+$("clear").onclick=reset;
+const token=t=>Number.isSafeInteger(t)&&t>=0;
+$("file").onchange=async()=>{
+ const file=$("file").files[0];reset();const current=loadID;if(!file)return;
+ try{
+  if(file.size>5000000)throw Error();
+  const data=JSON.parse(await file.text());
+  if(current!==loadID)return;
+  const {model,id,replies,stops,input,backend}=data,q=db.cases[id];
+  if(data.version!==1||typeof model!=="string"||!model.trim()||typeof id!=="string"||!all.includes(id)||
+     data.prompt!==q.prompt||!["default","math"].includes(backend)||typeof input!=="string"||
+     !/^[0-9a-f]{64}$/.test(input)||!token(data.tokens)||!data.tokens||
+     !Array.isArray(stops)||!stops.length||!stops.every(token)||
+     !Array.isArray(replies)||replies.length<2||replies.length>33||replies[0].pad!==0)throw Error();
+  let prev=-1;
+  for(const a of replies){
+   const t=a.ids;
+   if(!token(a.pad)||a.pad<=prev||a.pad>32||typeof a.text!=="string"||!Array.isArray(t)||!t.length||
+      t.length>12||!t.every(token)||t.slice(0,-1).some(i=>stops.includes(i))||
+      (stops.includes(t.at(-1))?a.finish!=="stop":(a.finish!=="length"||t.length!==12)))throw Error();
+   prev=a.pad
+  }
+  for(const a of replies)row("localRows",a.pad,sample(a.text),choice(q,readCode(q,a)),a.finish);
+  $("status").textContent=model+" · "+backend+" · "+title(id)+" · expected "+q.expected+". Scored from supplied text.";
+  $("mine").hidden=false;
+ }catch{if(current===loadID){reset();$("status").textContent="Use a complete Choir run under 5 MB."}}
+};
+</script>
