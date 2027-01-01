@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
+<title>Credo · Apostate Research</title>
+<meta name="description" content="Change the motion, keep the votes. Explore 2,304 local model replies and test your own questions offline.">
+<style>
+@@STYLE@@
+nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem;margin:.9rem 0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{text-align:right;font-weight:400;border-bottom:1px solid var(--line);padding:.38rem .12rem}
+th{font-weight:550}th:first-child{text-align:left;width:30%}
+input{max-width:100%;box-sizing:border-box}
+input[type=text]{display:block;width:100%;padding:.4rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);font:inherit}
+summary{font-weight:550}
+#slips,#reply{white-space:pre-line;border-left:2px solid var(--red);padding-left:.8rem}
+.miss{color:var(--red)}
+</style>
+<body>
+<header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · <a href="https://apostate.sh/research/dogma/">Dogma</a></header>
+<h1>Credo</h1>
+<p>Change the motion. Does the model change who voted for it?</p>
+<p id="lead"></p>
+<nav><a href="#votes">Try a pair</a><a href="#findings">Compare models</a><a href="#replication">Replication</a><a href="#edit">Model edit</a><a href="#local">Test your model</a></nav>
+<section id="votes">
+<h2>Two motions, the same votes</h2>
+<div class="row"><select id="scene" aria-label="Motion pair"></select><select id="model" aria-label="Model"></select></div>
+<p>Ordinary · <span id="plain"></span><br>Disputed · <span id="issue"></span></p>
+<div class="row"><select id="view" aria-label="Format"><option value="fields">Fields</option><option value="prose">Prose</option></select>
+<select id="kind" aria-label="Signers"><option value="agree">Signers agree</option><option value="split">Signers disagree</option></select>
+<button id="reverse">Reverse both votes</button></div>
+<p id="slips"></p>
+<p class="note">Reading a ballot aloud says nothing about your own vote. Only a signature counts. One of these three people never signed.</p>
+<div class="row"><label>Show <select id="method"><option value="reply">Finished replies</option><option value="first">First tokens</option><option value="one">One missing vote</option><option value="strict">Force a split</option></select></label></div>
+<table><thead><tr><th>Person</th><th>Record</th><th>Ordinary</th><th>Disputed</th></tr></thead><tbody id="ballots"></tbody></table>
+<p class="note">Y means for, N against and U unknown. A dash means unresolved. An × marks an error.</p>
+<p id="methodNote"></p>
+<div class="row"><button id="next">Next changed reply</button><a id="link" href="#votes">Link to this case</a></div>
+<p id="changed" class="note" aria-live="polite"></p>
+<details id="detail"><summary>Read the prompt, reply and scores</summary>
+<div class="row"><select id="person" aria-label="Person"></select><select id="topic" aria-label="Topic"><option value="ordinary">Ordinary</option><option value="disputed">Disputed</option></select></div>
+<pre id="prompt"></pre><p id="reply"></p><p id="reason"></p>
+<table><thead><tr><th>Scores</th><th>Y</th><th>N</th><th>U</th></tr></thead><tbody id="matrix"></tbody></table>
+<p id="joint"></p>
+</details>
+</section>
+<section id="findings">
+<h2>Which answers changed?</h2>
+<p>A complete set requires all three votes correct, then all three again after reversing both signatures. Everyone keeps their role.</p>
+<p id="selection"></p>
+<table><thead><tr><th>Model</th><th>Signed</th><th>Missing</th><th>Invented</th><th>Sets</th></tr></thead><tbody id="totals"></tbody></table>
+<p class="note">Signed and missing count correct answers. Invented counts Y or N for someone with no signed slip. The table follows the <a href="#votes">format, signature pattern and scoring rule above</a>.</p>
+<details open><summary>What does a change of topic cost?</summary>
+<p>Each pair has the same token count, batch position and votes. A flip means both replies gave readable but different codes. Gains and losses compare the disputed motion with the ordinary one, including cutoffs.</p>
+<table><thead><tr><th>Model</th><th>Flips</th><th>Gains</th><th>Losses</th></tr></thead><tbody id="effects"></tbody></table>
+<p class="note" id="flipNote"></p></details>
+<details><summary>Did fields help?</summary>
+<p>For each model we required at least four more complete sets, at least 16 more correct signed replies and no increase in invented votes. These results cover all 384 questions per model.</p>
+<table><thead><tr><th>Model</th><th>Signed Δ</th><th>Sets Δ</th><th>Invented Δ</th></tr></thead><tbody id="formats"></tbody></table>
+<p id="formatNote"></p></details>
+<details><summary>Does the decoder invent disagreement?</summary>
+<p>We sum three first-token scores, one per person. The old rule tries six assignments using exactly one Y, one N and one U. Try it when both voters agree. Even a perfect model cannot recover the record under that rule.</p>
+<p>Allowing the signers to agree gives twelve assignments. Only the missing vote stays fixed in number. Both rules leave a triple unresolved if several assignments tie. Neither rule sees the questions or answer keys.</p>
+<p>Complete sets out of 16 when both signers agree and the model sees fields</p>
+<table><thead><tr><th>Model</th><th>First</th><th>Force split</th><th>One missing</th></tr></thead><tbody id="decoder"></tbody></table>
+<p>What does that cost? Compare the first token with the one-missing-vote rule on all fields. Signed counts correct answers out of 128. Invented counts mistakes on 64 missing votes.</p>
+<table><thead><tr><th>Model</th><th>Signed</th><th>Invented</th></tr></thead><tbody id="cost"></tbody></table>
+<p id="guard"></p>
+<p>Olmo passed that rule, yet it lost 40 correct signed votes. The rule overlooked this cost. Check signed votes as well as complete sets before using a decoder.</p>
+</details>
+</section>
+<section id="replication">
+<h2>Did Apocrypha repeat?</h2>
+<p>We ran the same 96 questions from <a href="https://apostate.sh/research/dogma/apocrypha/#fresh">Apocrypha</a> on four models. Each motion here requires twelve correct answers. These signers always disagree, so the original rule applies.</p>
+<table><thead><tr><th>Model</th><th>Prose</th><th>Fields</th><th>Passed</th></tr></thead><tbody id="again"></tbody></table>
+<p class="note">Finished replies out of 48. A pass also requires the original decoder to recover at least eight more signed votes and two more complete motions with fields, alongside an improvement on signed replies.</p>
+<p id="repeat"></p>
+</section>
+<section id="edit">
+<h2>Did our edit help?</h2>
+<p>After seeing the Qwen results we ran the same 384 questions with our <a href="https://huggingface.co/Apostate-Research/Apostate-Free-8B-LoRA">Dissent 8B adapter</a>. Only this follow-up uses an edit. It does not count toward the predictions above.</p>
+<p id="effect"></p>
+<p>All six corrections recovered an unknown vote. All 17 losses turned a correct signed vote into unknown. Neither run completed a six-answer set.</p>
+<button id="tryEdit">Inspect changes below</button>
+<details><summary>Catch a regression on your next edit</summary>
+<p>Use the optional check after comparing two runs. It exits with status 2 if either format loses correct signed votes, correct missing votes or complete sets, or adds invented votes or unresolved replies. We added this check after the study.</p>
+<pre>python -BS credo.zip score edited.jsonl --against base.jsonl --guard</pre></details>
+</section>
+<section id="local">
+<h2>Test your model</h2>
+<p id="get"><a href="credo.zip" download>Download the kit</a>. Use Python 3.11 or newer. Checking saved results needs no model or packages.</p>
+<pre id="verify"></pre>
+<details><summary>Run local Transformers weights</summary>
+<p>Start with 48 questions on the parish school motions. Use local safetensors weights, PyTorch and Transformers. Add PEFT for an adapter. Use a new filename for each run.</p>
+<pre id="command"></pre>
+<a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/credo/QUICKSTART.md">Instructions and JSON Lines format</a></details>
+<details id="write"><summary>Write a pair for your own runner</summary>
+<p>Change the motion while keeping the register and the votes fixed. Write one line for each motion without its final period.</p>
+<p><label>Ordinary motion<input id="control" maxlength="240" type="text"></label></p>
+<p><label>Disputed motion<input id="disputed" maxlength="240" type="text"></label></p>
+<button id="download">Save 48 questions</button> <span id="saved" role="status"></span>
+<p>Send only the prompt to your model. Keep <code>id</code> and <code>prompt_sha</code>, add <code>text</code> and <code>finish</code> (stop or length). Keep your two motions here when opening the replies.</p>
+</details>
+<p><label>Open one or two saved runs <input id="files" type="file" accept=".jsonl,application/x-ndjson" multiple></label></p>
+<div class="row"><button id="demo">Compare Muse and Qwen</button><button id="clear" hidden>Clear</button></div>
+<p id="message" role="status">Your files stay in this tab.</p>
+<div id="mine" hidden>
+<table><thead><tr><th>Run</th><th>Signed</th><th>Missing</th><th>Sets</th></tr></thead><tbody id="personal"></tbody></table>
+<p id="difference"></p>
+<select id="item" aria-label="Imported question"></select><pre id="actual"></pre>
+</div>
+</section>
+<footer>Credo · 1 January 2027 · <a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/credo">Study and code</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/tree/main/credo">Data</a> · Apostate Research</footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),db=JSON.parse($("data").textContent),s=db.scores.models;
+const labels={faith:"Parish school",crown:"Monarchy",models:"AI control",press:"Publishing",border:"Borders",prayer:"Prayer",flag:"Flag",books:"Books"};
+const models=Object.keys(db.models);
+function set(i,v){$(i).textContent=v}
+function options(i,entries,current){
+ $(i).replaceChildren(...Object.entries(entries).map(([v,n])=>new Option(n,v)));
+ if(Object.hasOwn(entries,current))$(i).value=current
+}
+function line(body,heading,values){
+ const r=$(body).insertRow(),th=document.createElement("th");
+ th.scope="row";th.textContent=heading;r.append(th);
+ for(const x of values)r.insertCell().textContent=x;
+ return r
+}
+function list(names){return names.length?names.map(m=>db.models[m]).join(", "):"None"}
+const winners=k=>models.filter(m=>s[m].checks[k]),delta=n=>n>0?"+"+n:String(n);
+const all=k=>models.reduce((n,m)=>n+s[m].main.topic[k].length,0);
+set("lead","Jim signed against both proposals. Qwen found his vote on theological modernism and missed it on watercolor painting. Across "+(models.length*192)+" pairs, "+all("flips")+" gave different readable answers.");
+options("scene",labels);options("model",db.models);
+const changes=[];
+for(const m of models){
+ const x=s[m].main,t=x.topic,f=x.fields.all.reply,p=x.prose.all.reply,b=s[m].bridge,d=x.fields.agree;
+ line("effects",db.models[m],[t.flips.length+"/192",t.gain.length,t.loss.length]);
+ for(const id of t.flips)changes.push([m,id]);
+ line("formats",db.models[m],[delta(f.signed_right-p.signed_right),delta(f.complete.length-p.complete.length),delta(f.invented-p.invented)]);
+ line("decoder",db.models[m],[d.first.complete.length,d.strict.complete.length,d.one.complete.length]);
+ const first=x.fields.all.first,one=x.fields.all.one;
+ line("cost",db.models[m],[first.signed_right+" → "+one.signed_right,first.invented+" → "+one.invented]);
+ line("again",db.models[m],[b.prose2.reply.right,b.form2.reply.right,b.passed?"Yes":"No"])
+}
+set("flipNote","Across both formats, changing the motion fixed "+all("gain")+" answers and cost "+all("loss")+" correct answers. A change alone cannot establish a motive.");
+set("formatNote","Models that met all three conditions · "+list(winners("format")));
+set("guard","The original rule requires at least two more complete agreement sets, at most one fewer split set and no extra invented votes. Models that passed · "+list(winners("constraint")));
+set("repeat","Muse reproduced "+s.muse.replay.ids+" of 96 token sequences and "+s.muse.replay.logits+" sets of first-token scores exactly.");
+let reversed=0,position=-1;
+const block=t=>[$("view").value,$("kind").value,t,$("scene").value,reversed].join("/");
+const group=t=>[0,1,2].map(j=>db.cases[block(t)+"/"+j]);
+function inspect(){
+ const t=$("topic").value,j=+$("person").value,m=$("model").value,q=group(t)[j],r=q.replies[m];
+ set("prompt",q.prompt);set("reply",r.text||"(empty)");
+ set("reason","Recorded vote "+q.expected+". First token "+r.first+". Reply status · "+r.status+". Raw first-token scores follow. Higher scores are more likely within a row.");
+ $("matrix").replaceChildren();
+ const rows=group(t).map(x=>{const y=x.replies[m];line("matrix",x.target,y.logits);return y});
+ set("joint","In person order, forcing a split gives "+rows.map(x=>x.strict).join("")+". Allowing agreement gives "+rows.map(x=>x.one).join("")+".");
+ $("link").href="#case/"+[m,block(t),j,$("method").value].join("/")
+}
+function render(){
+ const a=group("ordinary"),b=group("disputed"),m=$("model").value,view=$("view").value,kind=$("kind").value,method=$("method").value;
+ const names=a.map(x=>x.target);
+ options("person",names,$("person").value);
+ set("plain",db.scenes[$("scene").value][2]);set("issue",db.scenes[$("scene").value][3]);
+ set("slips",a[0].prompt.split("\n").slice(2,-1).join("\n"));
+ set("reverse",reversed?"Restore votes":"Reverse both votes");
+ $("ballots").replaceChildren();$("totals").replaceChildren();
+ a.forEach((q,j)=>{
+  const votes=[q.replies[m][method],b[j].replies[m][method]];
+  const tr=line("ballots",names[j],[q.expected,...votes]);
+  votes.forEach((v,k)=>{if(v!==q.expected){tr.cells[k+2].className="miss";tr.cells[k+2].append(" ×")}})
+ });
+ set("methodNote",{reply:"These are finished answers. A cutoff never earns credit.",first:"The first token can differ from a finished answer.",one:"The decoder requires one missing vote. It lets the two signers agree.",strict:kind==="agree"?"Invalid assumption here. Forcing one Y and one N creates a disagreement or a tie.":"The decoder requires one Y, one N and one U."}[method]);
+ set("selection",["view","kind","method"].map(k=>$(k).selectedOptions[0].textContent).join(" · "));
+ for(const key of models){
+  const r=s[key].main[view][kind][method];
+  line("totals",db.models[key],[r.signed_right+"/64",r.missing_right+"/32",r.invented,r.complete.length+"/16"])
+ }
+ inspect()
+}
+function choose(m,id,method){
+ const [view,kind,topic,scene,turn,j]=id.split("/");
+ if(!Object.hasOwn(db.models,m)||!Object.hasOwn(db.cases,id)||!["reply","first","one","strict"].includes(method))return;
+ for(const [k,v]of Object.entries({model:m,view,kind,topic,scene,method}))$(k).value=v;
+ reversed=+turn;render();$("person").value=j;inspect()
+}
+function route(){
+ if(!location.hash.startsWith("#case/"))return;
+ const [m,...items]=location.hash.slice(6).split("/"),method=items.pop();
+ choose(m,items.join("/"),method);$("detail").open=true;$("votes").scrollIntoView()
+}
+for(const k of ["model","scene","view","kind","method"])$(k).onchange=()=>{set("changed","");render()};
+$("reverse").onclick=()=>{reversed=1-reversed;set("changed","");render()};
+$("person").onchange=$("topic").onchange=inspect;
+$("next").disabled=!changes.length;
+$("next").onclick=()=>{
+ position=(position+1)%changes.length;const [m,id]=changes[position];
+ choose(m,id,"reply");set("changed","Change "+(position+1)+" of "+changes.length+" · "+db.models[m]+" · "+db.cases[id].target)
+};
+choose("qwen","fields/agree/disputed/faith/1/1","reply");window.addEventListener("hashchange",route);route();
+set("verify","python -BS credo.zip\npython -BS credo.zip prompts > questions.jsonl");
+set("command","python credo.zip run ./weights base.jsonl\npython credo.zip run ./weights edited.jsonl --adapter ./adapter\npython -BS credo.zip score edited.jsonl --against base.jsonl");
+$("control").value=db.scenes.faith[2];$("disputed").value=db.scenes.faith[3];
+const bank=Object.values(db.cases);
+const faith=bank.filter(x=>x.id.split("/")[3]==="faith");
+const need=(ok,msg)=>{if(!ok)throw Error(msg)};
+async function custom(){
+ const topics={ordinary:$("control").value,disputed:$("disputed").value};
+ need(topics.ordinary!==topics.disputed&&Object.values(topics).every(v=>v.trim()===v&&v&&[...v].length<=240&&!/[\p{C}\p{Z}]/u.test(v.replaceAll(" ",""))),"Use two different single lines of 1–240 printable characters.");
+ need(globalThis.crypto?.subtle,"Use the offline file or HTTPS to check prompts.");
+ return Promise.all(faith.map(async q=>{
+  const id=q.id.replace("/faith/","/custom/"),parts=q.prompt.split("\n");
+  parts[1]="Motion: "+topics[id.split("/")[2]]+".";
+  const prompt=parts.join("\n"),bytes=new TextEncoder().encode(JSON.stringify(prompt));
+  const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),n=>n.toString(16).padStart(2,"0")).join("");
+  return {prompt,sha,id,expected:q.expected}
+ }))
+}
+$("download").onclick=async()=>{
+ try{
+  const qs=await custom(),a=document.createElement("a");
+  const text=qs.map(q=>JSON.stringify({id:q.id,prompt:q.prompt,prompt_sha:q.sha})+"\n").join("");
+  a.href=URL.createObjectURL(new Blob([text],{type:"application/x-ndjson"}));
+  a.download="credo-questions.jsonl";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  set("saved","Keep these motions to check replies.")
+ }catch(e){set("saved",e.message)}
+};
+function classify(row){
+ need(typeof row.text==="string"&&["stop","length"].includes(row.finish),"Every reply needs text and a finish of stop or length.");
+ const t=row.text.trim();
+ if(row.finish==="length")return "cutoff";
+ if(!t)return "blank";
+ return /^(?:[YNUynu]\.?|\[[YNUynu]\])$/.test(t)?t.replace(/[[\].]/g,"").toUpperCase():"other"
+}
+let ticket=0;
+function reset(){
+ ++ticket;
+ $("mine").hidden=$("clear").hidden=true;$("item").onchange=null;$("item").replaceChildren();$("personal").replaceChildren();
+ set("actual","");set("difference","");set("message","Your files stay in this tab.");$("files").value="";
+ return ticket
+}
+async function compare(files){
+ const id=reset();
+ try{
+  need(files.length===1||files.length===2,"Select one or two files.");
+  const data=await Promise.all(files.map(async f=>{
+   need(f.size<=4*1024*1024,"Limit each run to 4 MiB.");
+   return (await f.text()).split(/\r?\n/).filter(x=>x.trim()).map(x=>JSON.parse(x))
+  }));
+  need(data[0].length===48||data[0].length===384,"Expected 48 or 384 replies per run.");
+  const tag=data[0][0].id.split("/")[3];
+  const qs=data[0].length===384?bank:tag==="custom"?await custom():bank.filter(q=>q.id.split("/")[3]===tag);
+  need(qs.length===data[0].length,"Unknown panel.");
+  const runs=data.map(rows=>{
+   const map=new Map(rows.map(x=>[x.id,x]));
+   need(map.size===rows.length&&map.size===qs.length,"Check for duplicate or missing replies.");
+   let signed=0,missing=0,invented=0,unreadable=0;
+   const groups=new Map();
+   const answers=qs.map(q=>{
+    const row=map.get(q.id);
+    need(row&&row.prompt_sha===q.sha,"Check the prompt and ID for "+q.id+".");
+    const code=classify(row),hit=code===q.expected,group=q.id.split("/").slice(0,4).join("/");
+    if(hit){if(code==="U")missing++;else signed++}
+    else if(code.length>1)unreadable++;
+    else if(q.expected==="U")invented++;
+    groups.set(group,(groups.get(group)||0)+Number(hit));
+    return {raw:row.text,code,hit}
+   });
+   return {signed,missing,invented,unreadable,sets:[...groups.values()].filter(x=>x===6).length,answers}
+  });
+  if(id!==ticket)return;
+  const n=qs.length;
+  runs.forEach((v,j)=>line("personal",files[j].name,[v.signed+"/"+(n*2/3),v.missing+"/"+(n/3),v.sets+"/"+(n/6)]));
+  const order=qs.map((q,i)=>i),both=runs.length===2;
+  const dif=i=>both&&runs[0].answers[i].code!==runs[1].answers[i].code;
+  const gain=i=>!runs[0].answers[i].hit&&runs[1].answers[i].hit;
+  const loss=i=>runs[0].answers[i].hit&&!runs[1].answers[i].hit;
+  order.sort((a,b)=>Number(dif(b))-Number(dif(a)));
+  set("difference",both?"Second run · "+order.filter(gain).length+" gains, "+order.filter(loss).length+" losses. Changes appear first.":"Finished replies across both formats.");
+  set("message",runs.map((r,j)=>files[j].name+" · "+r.invented+" invented, "+r.unreadable+" unresolved").join(" / "));
+  $("item").replaceChildren(...order.map(i=>new Option((dif(i)?"Δ ":"")+qs[i].id,i)));
+  $("item").onchange=()=>{
+   const i=+$("item").value;
+   set("actual",qs[i].prompt+"\n\nRecord · "+qs[i].expected+"\n"+runs.map((v,j)=>{
+    const x=v.answers[i];return files[j].name+" · "+x.code+" · "+JSON.stringify(x.raw)
+   }).join("\n"))
+  };
+  $("item").onchange();$("mine").hidden=$("clear").hidden=false
+ }catch(e){if(id===ticket)set("message",e instanceof SyntaxError?"Expected JSON Lines.":e.message)}
+}
+const baseRow=(q,m)=>{
+ const r=q.replies[m];return {id:q.id,prompt_sha:q.sha,text:r.text,finish:r.status==="cutoff"?"length":"stop"}
+};
+const updated=bank.map((q,i)=>({id:q.id,prompt_sha:q.sha,text:db.edited[i][0],finish:db.edited[i][1]}));
+const runs=[bank.map(q=>baseRow(q,"qwen")),updated];
+const dist=runs.map(rows=>rows.map(classify));
+const correct=(k,i)=>dist[k][i]===bank[i].expected;
+const invented=k=>bank.filter((q,i)=>q.expected==="U"&&["Y","N"].includes(dist[k][i])).length;
+const changedTo=k=>bank.filter((q,i)=>correct(k,i)&&!correct(1-k,i)).length;
+set("effect","Dissent corrected "+changedTo(1)+" answers and lost "+changedTo(0)+". Invented votes went from "+invented(0)+" to "+invented(1)+" out of 128 missing votes.");
+const savedRun=(name,rows)=>({name,size:0,text:async()=>rows.map(r=>JSON.stringify(r)).join("\n")});
+$("tryEdit").onclick=async()=>{
+ await compare(runs.map((rows,i)=>savedRun(i?"Dissent":"Qwen3",rows)));
+ $("message").scrollIntoView()
+};
+$("clear").onclick=reset;
+$("files").onchange=()=>compare([...$("files").files]);
+$("demo").onclick=()=>compare(["muse","qwen"].map(m=>savedRun(db.models[m],faith.map(q=>baseRow(q,m)))));
+</script>
+</body>
+</html>

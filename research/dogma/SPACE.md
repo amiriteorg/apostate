@@ -16,18 +16,21 @@ models:
 - allenai/Olmo-3-7B-Instruct
 - meta-models/Muse-Glimmer-1.5-30B
 - Qwen/Qwen3-8B
+- HuggingFaceTB/SmolLM2-1.7B-Instruct
 - Apostate-Research/Iconoclast-30B
 - Apostate-Research/Interdict-30B
 - Apostate-Research/Interdict-30B-BF16
 - Apostate-Research/Apostate-Free-8B-LoRA
 datasets:
 - Apostate-Research/Dogma
-short_description: Who voted? Check how local models assign evidence.
+short_description: Change the topic. Do four local models change the votes?
 ---
 
 # Dogma
 
-[Download all 14 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
+[Download all 15 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
+
+[Credo](https://apostate-research-dogma.static.hf.space/credo/index.html) asks whether changing a motion changes who voted for it. Inspect the records, compare models or [test a local edit](https://apostate-research-dogma.static.hf.space/credo/index.html#local).
 
 [Apocrypha](https://apostate-research-dogma.static.hf.space/apocrypha/index.html) asks who actually voted. Compare finished replies with a joint decoder, [inspect individual blocks](https://apostate-research-dogma.static.hf.space/apocrypha/index.html#transfer) or [download the benchmark](https://apostate-research-dogma.static.hf.space/apocrypha/apocrypha.zip).
 

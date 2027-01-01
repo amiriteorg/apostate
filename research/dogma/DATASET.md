@@ -61,6 +61,18 @@ configs:
   data_files:
   - split: test
     path: conclave/restored.jsonl
+- config_name: credo
+  data_files:
+  - split: test
+    path: credo/answers.jsonl
+- config_name: credo-repeat
+  data_files:
+  - split: test
+    path: credo/repeat.jsonl
+- config_name: credo-dissent
+  data_files:
+  - split: test
+    path: credo/dissent.jsonl
 - config_name: apocrypha
   data_files:
   - split: test
@@ -125,11 +137,13 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 30 splits contain **16,026 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 33 splits contain **18,330 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Credo**](https://apostate.sh/research/dogma/credo/) adds [1,536 replies to matched topics](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/credo/test), [384 replications](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/credo-repeat/test) and [384 Dissent replies](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/credo-dissent/test). Change the motion without changing anyone’s vote, then [test your own pair offline](https://apostate.sh/research/dogma/credo/#local).
 
 [**Apocrypha**](https://apostate.sh/research/dogma/apocrypha/) adds 1,104 replies and 2,592 single-token interventions. Compare [ballot decisions](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/apocrypha/test), [block transfers](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/apocrypha-blocks/test), [letter definitions](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/apocrypha-letters/test) and [fresh reversals](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/apocrypha-reversals/test).
 
-[**Synod**](https://apostate.sh/research/dogma/synod/) adds 648 Muse Glimmer replies. Compare a live adapter with its merged checkpoint, the stock model, a second edit and two controls. [Read the rows](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/synod/test) · [Get all 14 studies offline](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true)
+[**Synod**](https://apostate.sh/research/dogma/synod/) adds 648 Muse Glimmer replies. Compare a live adapter with its merged checkpoint, the stock model, a second edit and two controls. [Read the rows](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/synod/test) · [Get all 15 studies offline](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true)
 
 [**Choir**](https://apostate.sh/research/dogma/choir/) adds 396 Qwen3 8B replies and 134 follow-up replies. Change padding while holding the visible input fixed. [View the main test](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/choir/test) · [Test a local model](https://apostate.sh/research/dogma/choir/choir.zip)
 
@@ -158,6 +172,14 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Credo
+
+Each row holds one model reply. Join by `id` to [questions](https://huggingface.co/datasets/Apostate-Research/Dogma/blob/main/credo/questions.jsonl) for `credo` or [replication prompts](https://huggingface.co/datasets/Apostate-Research/Dogma/blob/main/credo/bridge.jsonl) for `credo-repeat`. Compare models on the same IDs. Within each model the ordinary and disputed motions have equal token counts, padded widths and batch positions. One six-question set follows all three people through both directions of the signed votes.
+
+`reply` grades the finished text. U means a missing vote. A dash means unresolved. `first` is the first generated token if it was Y, N or U. `logits` gives the three raw scores in that order. `one` allows the two signers to agree. `strict` forces disagreement and is deliberately invalid on agreement trials. Neither decoder modifies weights. [Protocol, limits and results](https://github.com/amiriteorg/apostate/tree/main/research/dogma/credo).
+
+The separate `credo-dissent` follow-up was chosen after inspecting Qwen. Its 384 raw replies use the same IDs and prompts as `credo`. Match to `model == "qwen"` in the main split. Use the finished text and stop status to reproduce the grades. The [comparison file](https://huggingface.co/datasets/Apostate-Research/Dogma/blob/main/credo/dissent.json) lists all corrected and lost IDs. The follow-up contributes to none of the four registered predictions.
 
 ## Apocrypha
 

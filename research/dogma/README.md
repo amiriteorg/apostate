@@ -2,7 +2,9 @@
 
 Apostate Research · 1 January 2027
 
-[All 14 studies offline](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. Rebuild it from the repository root with `python -BS research/dogma/library.py library.zip`.
+[All 15 studies offline](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. Rebuild it from the repository root with `python -BS research/dogma/library.py library.zip`.
+
+[Credo](credo/README.md) changes the motion and keeps the votes fixed. Check four local models or [write your own pair](https://apostate.sh/research/dogma/credo/#local).
 
 [Apocrypha](apocrypha/README.md) asks who signed a vote. Change the names, follow Qwen through 36 blocks and [test your own model](https://apostate.sh/research/dogma/apocrypha/#local).
 

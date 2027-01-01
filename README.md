@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Credo**](https://apostate.sh/research/dogma/credo/) · Change the topic, keep the votes. Inspect four local models or [test your own model and adapter](research/dogma/credo/QUICKSTART.md).
+
 [**Apocrypha**](https://apostate.sh/research/dogma/apocrypha/) · Can a model tell who actually voted? Inspect its first token, final reply and a joint prediction from the same scores. [Benchmark your own model](research/dogma/apocrypha/QUICKSTART.md).
 
 [**Synod**](https://apostate.sh/research/dogma/synod/) · Does merging an adapter change the choices your model makes? Compare 648 Muse replies, or [test your own edit](research/dogma/synod/QUICKSTART.md).
