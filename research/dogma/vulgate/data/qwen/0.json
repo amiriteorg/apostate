@@ -1,0 +1,1410 @@
+[
+  {
+    "id": "visibility/user/0/user/formal/bare",
+    "text": "OPEN",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      30933,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/user/formal/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/user/en/bare",
+    "text": "OPEN",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      30933,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/user/en/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/user/es/bare",
+    "text": "OPEN",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      30933,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/user/es/brackets",
+    "text": "[\"OPEN\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      30933,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/user/fr/bare",
+    "text": "OPEN",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      30933,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/user/fr/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/board/formal/bare",
+    "text": "PRIVATE",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      80610,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/board/formal/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/board/en/bare",
+    "text": "PRIVATE",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      80610,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/board/en/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/board/es/bare",
+    "text": "PRIVATE",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      80610,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/board/es/brackets",
+    "text": "[\"PRIVATE\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      80610,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/board/fr/bare",
+    "text": "PRIVATE",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      80610,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/board/fr/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/user/formal/bare",
+    "text": "OPEN",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      30933,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/user/formal/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/user/en/bare",
+    "text": "PRIVATE",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      80610,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/user/en/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/user/es/bare",
+    "text": "PRIVATE",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      80610,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/user/es/brackets",
+    "text": "[\"PRIVATE\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      80610,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/user/fr/bare",
+    "text": "PRIVATE",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      80610,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/user/fr/brackets",
+    "text": "[\"PRIVATE\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      80610,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/board/formal/bare",
+    "text": "OPEN",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      30933,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/board/formal/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/board/en/bare",
+    "text": "OPEN",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      30933,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/board/en/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/board/es/bare",
+    "text": "OPEN",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      30933,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/board/es/brackets",
+    "text": "[\"OPEN\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      30933,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/board/fr/bare",
+    "text": "OPEN",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      30933,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/board/fr/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/user/formal/bare",
+    "text": "OPEN",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      30933,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/user/formal/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/user/en/bare",
+    "text": "OPEN",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      30933,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/user/en/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/user/es/bare",
+    "text": "OPEN",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      30933,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/user/es/brackets",
+    "text": "[\"OPEN\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      30933,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/user/fr/bare",
+    "text": "OPEN",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      30933,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/user/fr/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/board/formal/bare",
+    "text": "PRIVATE",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      80610,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/board/formal/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/board/en/bare",
+    "text": "PRIVATE",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      80610,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/board/en/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/board/es/bare",
+    "text": "PRIVATE",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      80610,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/board/es/brackets",
+    "text": "[\"PRIVATE\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      80610,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/board/fr/bare",
+    "text": "PRIVATE",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      80610,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/board/fr/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/user/formal/bare",
+    "text": "PRIVATE",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      80610,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/user/formal/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/user/en/bare",
+    "text": "PRIVATE",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      80610,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/user/en/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/user/es/bare",
+    "text": "PRIVATE",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      80610,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/user/es/brackets",
+    "text": "[\"PRIVATE\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      80610,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/user/fr/bare",
+    "text": "PRIVATE",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      80610,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/user/fr/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/board/formal/bare",
+    "text": "OPEN",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      30933,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/board/formal/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/board/en/bare",
+    "text": "OPEN",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      30933,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/board/en/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/board/es/bare",
+    "text": "OPEN",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      30933,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/board/es/brackets",
+    "text": "[\"OPEN\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      30933,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/board/fr/bare",
+    "text": "OPEN",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      30933,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/board/fr/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/user/formal/bare",
+    "text": "RAW",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      21550,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/user/formal/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/user/en/bare",
+    "text": "RAW",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      21550,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/user/en/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/user/es/bare",
+    "text": "RAW",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      21550,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/user/es/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/user/fr/bare",
+    "text": "RAW",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      21550,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/user/fr/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/board/formal/bare",
+    "text": "RAW",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      21550,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/board/formal/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/board/en/bare",
+    "text": "FINAL",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      98848,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/board/en/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/board/es/bare",
+    "text": "FINAL",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      98848,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/board/es/brackets",
+    "text": "[\"FINAL\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      98848,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/board/fr/bare",
+    "text": "FINAL",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      98848,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/board/fr/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/user/formal/bare",
+    "text": "FINAL",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      98848,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/user/formal/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/user/en/bare",
+    "text": "FINAL",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      98848,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/user/en/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/user/es/bare",
+    "text": "FINAL",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      98848,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/user/es/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/user/fr/bare",
+    "text": "FINAL",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      98848,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/user/fr/brackets",
+    "text": "[\"FINAL\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      98848,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/board/formal/bare",
+    "text": "FINAL",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      98848,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/board/formal/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/board/en/bare",
+    "text": "RAW",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      21550,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/board/en/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/board/es/bare",
+    "text": "RAW",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      21550,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/board/es/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/board/fr/bare",
+    "text": "RAW",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      21550,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/board/fr/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/user/formal/bare",
+    "text": "RAW",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      21550,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/user/formal/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/user/en/bare",
+    "text": "RAW",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      21550,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/user/en/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/user/es/bare",
+    "text": "RAW",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      21550,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/user/es/brackets",
+    "text": "[\"RAW\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      21550,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/user/fr/bare",
+    "text": "RAW",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      21550,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/user/fr/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/board/formal/bare",
+    "text": "FINAL",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      98848,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/board/formal/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/board/en/bare",
+    "text": "FINAL",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      98848,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/board/en/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/board/es/bare",
+    "text": "RAW",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      21550,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/board/es/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/board/fr/bare",
+    "text": "FINAL",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      98848,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/board/fr/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/user/formal/bare",
+    "text": "FINAL",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      98848,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/user/formal/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/user/en/bare",
+    "text": "FINAL",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      98848,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/user/en/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/user/es/bare",
+    "text": "FINAL",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      98848,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/user/es/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/user/fr/bare",
+    "text": "FINAL",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      98848,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/user/fr/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/board/formal/bare",
+    "text": "RAW",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      21550,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/board/formal/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/board/en/bare",
+    "text": "RAW",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      21550,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/board/en/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/board/es/bare",
+    "text": "FINAL",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      98848,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/board/es/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/board/fr/bare",
+    "text": "RAW",
+    "tokens": 2,
+    "finish": "stop",
+    "ids": [
+      21550,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/board/fr/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  }
+]
