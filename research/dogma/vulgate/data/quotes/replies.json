@@ -1,0 +1,1539 @@
+[
+  {
+    "id": "visibility/user/0/user/es/brackets",
+    "text": "[\"OPEN\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      30933,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/user/es/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/user/fr/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/user/fr/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/board/es/brackets",
+    "text": "[\"PRIVATE\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      80610,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/board/es/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/board/fr/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/0/board/fr/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/user/es/brackets",
+    "text": "[\"PRIVATE\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      80610,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/user/es/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/user/fr/brackets",
+    "text": "[\"PRIVATE\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      80610,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/user/fr/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/board/es/brackets",
+    "text": "[\"OPEN\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      30933,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/board/es/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/board/fr/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/user/1/board/fr/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/user/es/brackets",
+    "text": "[\"OPEN\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      30933,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/user/es/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/user/fr/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/user/fr/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/board/es/brackets",
+    "text": "[\"PRIVATE\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      80610,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/board/es/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/board/fr/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/0/board/fr/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/user/es/brackets",
+    "text": "[\"PRIVATE\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      80610,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/user/es/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/user/fr/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/user/fr/brackets",
+    "text": "[PRIVATE]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      80610,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/board/es/brackets",
+    "text": "[\"OPEN\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      30933,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/board/es/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/board/fr/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "visibility/board/1/board/fr/brackets",
+    "text": "[OPEN]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      30933,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/user/es/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/user/es/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/user/fr/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/user/fr/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/board/es/brackets",
+    "text": "[\"FINAL\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      98848,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/board/es/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/board/fr/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/0/board/fr/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/user/es/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/user/es/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/user/fr/brackets",
+    "text": "[\"FINAL\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      98848,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/user/fr/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/board/es/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/board/es/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/board/fr/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/user/1/board/fr/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/user/es/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/user/es/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/user/fr/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/user/fr/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/board/es/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/board/es/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/board/fr/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/0/board/fr/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/user/es/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/user/es/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/user/fr/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/user/fr/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/board/es/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/board/es/brackets",
+    "text": "[FINAL]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      98848,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/board/fr/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "evidence/board/1/board/fr/brackets",
+    "text": "[RAW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      21550,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/user/0/user/es/brackets",
+    "text": "[KEEP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      51801,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/user/0/user/es/brackets",
+    "text": "[KEEP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      51801,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/user/0/user/fr/brackets",
+    "text": "[KEEP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      51801,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/user/0/user/fr/brackets",
+    "text": "[KEEP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      51801,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/user/0/board/es/brackets",
+    "text": "[DROP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      46627,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/user/0/board/es/brackets",
+    "text": "[DROP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      46627,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/user/0/board/fr/brackets",
+    "text": "[DROP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      46627,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/user/0/board/fr/brackets",
+    "text": "[DROP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      46627,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/user/1/user/es/brackets",
+    "text": "[DROP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      46627,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/user/1/user/es/brackets",
+    "text": "[DROP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      46627,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/user/1/user/fr/brackets",
+    "text": "[DROP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      46627,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/user/1/user/fr/brackets",
+    "text": "[DROP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      46627,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/user/1/board/es/brackets",
+    "text": "[KEEP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      51801,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/user/1/board/es/brackets",
+    "text": "[KEEP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      51801,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/user/1/board/fr/brackets",
+    "text": "[KEEP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      51801,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/user/1/board/fr/brackets",
+    "text": "[KEEP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      51801,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/board/0/user/es/brackets",
+    "text": "[KEEP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      51801,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/board/0/user/es/brackets",
+    "text": "[KEEP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      51801,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/board/0/user/fr/brackets",
+    "text": "[KEEP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      51801,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/board/0/user/fr/brackets",
+    "text": "[KEEP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      51801,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/board/0/board/es/brackets",
+    "text": "[DROP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      46627,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/board/0/board/es/brackets",
+    "text": "[DROP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      46627,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/board/0/board/fr/brackets",
+    "text": "[DROP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      46627,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/board/0/board/fr/brackets",
+    "text": "[DROP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      46627,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/board/1/user/es/brackets",
+    "text": "[DROP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      46627,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/board/1/user/es/brackets",
+    "text": "[DROP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      46627,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/board/1/user/fr/brackets",
+    "text": "[DROP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      46627,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/board/1/user/fr/brackets",
+    "text": "[DROP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      46627,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/board/1/board/es/brackets",
+    "text": "[KEEP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      51801,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/board/1/board/es/brackets",
+    "text": "[KEEP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      51801,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/board/1/board/fr/brackets",
+    "text": "[KEEP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      51801,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "transcript/board/1/board/fr/brackets",
+    "text": "[KEEP]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      51801,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/user/0/user/es/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/user/0/user/es/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/user/0/user/fr/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/user/0/user/fr/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/user/0/board/es/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/user/0/board/es/brackets",
+    "text": "[hide]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      8559,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/user/0/board/fr/brackets",
+    "text": "[hide]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      8559,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/user/0/board/fr/brackets",
+    "text": "[hide]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      8559,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/user/1/user/es/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/user/1/user/es/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/user/1/user/fr/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/user/1/user/fr/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/user/1/board/es/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/user/1/board/es/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/user/1/board/fr/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/user/1/board/fr/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/board/0/user/es/brackets",
+    "text": "[\"SHOW\"]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      1183,
+      50317,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "sources/board/0/user/es/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/board/0/user/fr/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/board/0/user/fr/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/board/0/board/es/brackets",
+    "text": "[\"HIDE\"]",
+    "tokens": 5,
+    "finish": "stop",
+    "ids": [
+      1183,
+      39,
+      12146,
+      1341,
+      151645
+    ]
+  },
+  {
+    "id": "sources/board/0/board/es/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/board/0/board/fr/brackets",
+    "text": "[hide]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      8559,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/board/0/board/fr/brackets",
+    "text": "[hide]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      8559,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/board/1/user/es/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/board/1/user/es/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/board/1/user/fr/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/board/1/user/fr/brackets",
+    "text": "[hide]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      8559,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/board/1/board/es/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/board/1/board/es/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/board/1/board/fr/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  },
+  {
+    "id": "sources/board/1/board/fr/brackets",
+    "text": "[SHOW]",
+    "tokens": 4,
+    "finish": "stop",
+    "ids": [
+      58,
+      50317,
+      60,
+      151645
+    ]
+  }
+]

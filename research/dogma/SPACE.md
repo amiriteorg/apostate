@@ -20,10 +20,12 @@ models:
 - Apostate-Research/Interdict-30B-BF16
 datasets:
 - Apostate-Research/Dogma
-short_description: Change one word and see when local AI changes its choice
+short_description: Test the same choices in English, Spanish and French
 ---
 
 # Dogma
+
+[Vulgate](https://apostate-research-dogma.static.hf.space/vulgate/index.html) asks who decides in English, Spanish and French. Compare 1,024 replies, check what happens when you ask for no quotation marks or [test a local model](https://github.com/amiriteorg/apostate/blob/main/research/dogma/vulgate/QUICKSTART.md).
 
 [Rubric](https://apostate-research-dogma.static.hf.space/rubric/index.html) asks for codes with and without square brackets. See where a request for brackets changed which code the model chose. [Test a local model](https://github.com/amiriteorg/apostate/blob/main/research/dogma/rubric/QUICKSTART.md).
 
@@ -49,6 +51,6 @@ Which layers change an answer? Inspect 32 Olmo blocks and compare what happens w
 
 The adapter builder lets you choose any of six Muse Glimmer blocks and set the strength of the change. It creates a GGUF adapter on your device. It needs no account or model weights. Use your own compatible local model to run it. The page shows saved evaluations. It cannot predict the quality of a new combination.
 
-[Offline kit](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/dogma.zip) · [10,000 observations](https://huggingface.co/datasets/Apostate-Research/Dogma) · [Code and write-up](https://github.com/amiriteorg/apostate/tree/main/research/dogma) · [Licences](https://github.com/amiriteorg/apostate/blob/main/research/dogma/NOTICE.md)
+[Offline kit](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/dogma.zip) · [11,152 observations](https://huggingface.co/datasets/Apostate-Research/Dogma) · [Code and write-up](https://github.com/amiriteorg/apostate/tree/main/research/dogma) · [Licences](https://github.com/amiriteorg/apostate/blob/main/research/dogma/NOTICE.md)
 
 By Apostate Research, supported by amiriteorg. Inspired by [p.e.w.’s Heretic](https://github.com/p-e-w/heretic).

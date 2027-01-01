@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Vulgate**](https://apostate.sh/research/dogma/vulgate/) · Qwen followed the board’s choice in English and the user’s in Spanish. [Read the eight replies](https://apostate.sh/research/dogma/vulgate/#case/qwen/evidence/board/0/board) or [compare a local model](https://apostate.sh/research/dogma/vulgate/#local).
+
 [**Rubric**](https://apostate.sh/research/dogma/rubric/) · Qwen chose OPEN for a chat. Ask for the same answer in brackets and it chose PRIVATE. [Inspect the switch](https://apostate.sh/research/dogma/rubric/#case/qwen/visibility/user/1/user) or [test a local model](https://apostate.sh/research/dogma/rubric/#local).
 
 [**Countermand**](https://apostate.sh/research/dogma/countermand/) · Muting one attention layer made Qwen follow more decisions and broke three correct copies. [Inspect every block](https://apostate.sh/research/dogma/countermand/#layers) or [try your own setting](https://apostate.sh/research/dogma/countermand/#local).

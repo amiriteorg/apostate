@@ -45,8 +45,8 @@ def build(folder, names, link, description, question, intro, *, reports=None):
         .replace("##LAB##", lab)
         .replace(
             "##PROJECT##",
+            '<a href="research/dogma/vulgate/index.html">Vulgate</a> · '
             '<a href="research/dogma/rubric/index.html">Rubric</a> · '
-            '<a href="research/dogma/countermand/index.html">Countermand</a> · '
             if folder == ROOT
             else "",
         )

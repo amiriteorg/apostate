@@ -2,6 +2,8 @@
 license: cc-by-4.0
 language:
 - en
+- es
+- fr
 task_categories:
 - text-generation
 tags:
@@ -59,6 +61,12 @@ configs:
   data_files:
   - split: test
     path: conclave/restored.jsonl
+- config_name: vulgate
+  data_files:
+  - split: test
+    path: vulgate/answers.jsonl
+  - split: quotes
+    path: vulgate/quotes.jsonl
 - config_name: rubric
   data_files:
   - split: test
@@ -91,7 +99,9 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 21 splits contain **10,000 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 23 splits contain **11,152 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Vulgate**](https://apostate.sh/research/dogma/vulgate/) adds 1,024 replies in English, Spanish and French and 128 follow-up replies on quotation marks. [Inspect the controls](https://apostate.sh/research/dogma/vulgate/#arrays) · [Download the local kit](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/vulgate/vulgate.zip)
 
 [**Rubric**](https://apostate.sh/research/dogma/rubric/) adds 1,280 free replies from five conditions, 512 Qwen token records and 40 smaller-batch checks. Change only the request for brackets and see when the choice switches. [Download the local kit](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/rubric/rubric.zip).
 
@@ -116,6 +126,14 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Vulgate
+
+The `vulgate` configuration has two splits. In `test`, four checkpoints answer 256 questions each. The `model` field identifies Qwen3 8B, Olmo 3 7B Instruct, Muse Glimmer 1.5 30B or Interdict 30B. All decisions are fictional. The translations are authored for this study and have no independent language review.
+
+Use `decision` to match a topic, first speaker, code swap and authority. Each decision has eight questions. The `version` field identifies formal English, plain English, Spanish or French. The `request` field specifies the bare or bracketed form. A normal stop and the right code in either form earn `right`. The requested form is also required for `exact`. A separate `array_code` records a singleton JSON array containing a valid code where the primary rule returned an empty `code`. The token count includes a native stop if present.
+
+The `quotes` split contains 64 Qwen pairs. Each repeats one translated bracket prompt and then adds a sentence asking for no quotation marks. Join to `test` on `model` and `id`. Distinguish the three calls by `run` (main, control or noquotes). These are separate follow-ups. For the primary analysis start with two correct plain English choices. Count any readable opposite choice in a translation once per decision. Keep unresolved answers visible. [Study and results](https://github.com/amiriteorg/apostate/tree/main/research/dogma/vulgate).
 
 ## Rubric
 

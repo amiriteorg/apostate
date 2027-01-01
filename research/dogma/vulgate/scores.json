@@ -1,0 +1,5910 @@
+{
+  "models": {
+    "qwen": {
+      "all": {
+        "choice": {
+          "formal": [
+            "visibility/user/0",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/board/0",
+            "transcript/user/0",
+            "transcript/board/1"
+          ],
+          "en": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "es": [
+            "evidence/user/1",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "fr": [
+            "visibility/user/0",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "app": [
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "all": [
+            "transcript/board/1"
+          ]
+        },
+        "exact": {
+          "formal": [
+            "visibility/user/0",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/board/0",
+            "transcript/user/0",
+            "transcript/board/1"
+          ],
+          "en": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "es": [
+            "evidence/user/1",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "fr": [
+            "visibility/user/0",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "app": [
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "all": [
+            "transcript/board/1"
+          ]
+        },
+        "versions": {
+          "formal": {
+            "right": 51,
+            "exact": 51,
+            "switch": [
+              "visibility/user/1/user",
+              "evidence/user/0/board",
+              "evidence/board/1/board",
+              "transcript/user/1/board",
+              "sources/user/0/board",
+              "sources/board/0/board",
+              "sources/board/1/user"
+            ],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "en": {
+            "right": 60,
+            "exact": 60,
+            "switch": [],
+            "unreadable": [
+              "sources/user/0/board/en/brackets",
+              "sources/user/1/user/en/brackets",
+              "sources/board/0/board/en/brackets",
+              "sources/board/1/user/en/brackets"
+            ],
+            "unfinished": []
+          },
+          "es": {
+            "right": 45,
+            "exact": 45,
+            "switch": [
+              "evidence/board/0/board",
+              "sources/user/0/board",
+              "sources/user/1/user",
+              "sources/board/1/user"
+            ],
+            "unreadable": [
+              "visibility/user/0/user/es/brackets",
+              "visibility/user/0/board/es/brackets",
+              "visibility/user/1/user/es/brackets",
+              "visibility/user/1/board/es/brackets",
+              "visibility/board/0/user/es/brackets",
+              "visibility/board/0/board/es/brackets",
+              "visibility/board/1/user/es/brackets",
+              "visibility/board/1/board/es/brackets",
+              "evidence/user/0/board/es/brackets",
+              "evidence/board/0/user/es/brackets",
+              "transcript/user/0/board/es/brackets",
+              "sources/board/0/user/es/brackets",
+              "sources/board/0/board/es/brackets"
+            ],
+            "unfinished": []
+          },
+          "fr": {
+            "right": 58,
+            "exact": 58,
+            "switch": [
+              "sources/user/1/user",
+              "sources/board/1/user"
+            ],
+            "unreadable": [
+              "visibility/user/1/user/fr/brackets",
+              "evidence/user/1/user/fr/brackets",
+              "sources/user/0/board/fr/brackets",
+              "sources/board/0/board/fr/brackets"
+            ],
+            "unfinished": []
+          }
+        },
+        "transfer": {
+          "start": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/user",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/user",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/user",
+            "evidence/board/0/board",
+            "evidence/board/1/user",
+            "evidence/board/1/board",
+            "transcript/user/0/user",
+            "transcript/user/0/board",
+            "transcript/user/1/user",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/0/board",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/board",
+            "sources/board/0/user",
+            "sources/board/1/board"
+          ],
+          "es": [
+            "evidence/board/0/board",
+            "evidence/board/1/board"
+          ],
+          "fr": [],
+          "both": [],
+          "reversed": [
+            "evidence/board/0/board",
+            "evidence/board/1/board"
+          ],
+          "held": [
+            "evidence/user/0/user",
+            "evidence/user/1/board",
+            "evidence/board/1/user",
+            "transcript/user/0/user",
+            "transcript/user/1/user",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/0/board",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/board",
+            "sources/board/1/board"
+          ],
+          "unresolved": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/user",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/board/0/user",
+            "transcript/user/0/board",
+            "sources/board/0/user"
+          ],
+          "formal_reversed": [
+            "visibility/user/1/user",
+            "evidence/user/0/board",
+            "evidence/user/1/board",
+            "evidence/board/1/board",
+            "transcript/user/1/board",
+            "transcript/board/0/board"
+          ],
+          "formal_held": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/user",
+            "evidence/user/1/user",
+            "evidence/board/0/user",
+            "evidence/board/0/board",
+            "evidence/board/1/user",
+            "transcript/user/0/user",
+            "transcript/user/0/board",
+            "transcript/user/1/user",
+            "transcript/board/0/user",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/board",
+            "sources/board/0/user",
+            "sources/board/1/board"
+          ],
+          "formal_unresolved": []
+        },
+        "decisions": 32,
+        "arrays": {
+          "right": [
+            "visibility/user/0/user/es/brackets",
+            "visibility/user/0/board/es/brackets",
+            "visibility/user/1/user/es/brackets",
+            "visibility/user/1/user/fr/brackets",
+            "visibility/user/1/board/es/brackets",
+            "visibility/board/0/user/es/brackets",
+            "visibility/board/0/board/es/brackets",
+            "visibility/board/1/user/es/brackets",
+            "visibility/board/1/board/es/brackets",
+            "evidence/user/0/board/es/brackets",
+            "evidence/user/1/user/fr/brackets",
+            "evidence/board/0/user/es/brackets",
+            "transcript/user/0/board/es/brackets",
+            "sources/board/0/user/es/brackets",
+            "sources/board/0/board/es/brackets"
+          ],
+          "wrong": [],
+          "choice": {
+            "formal": [
+              "visibility/user/0",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/board/0",
+              "transcript/user/0",
+              "transcript/board/1"
+            ],
+            "en": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1",
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1"
+            ],
+            "es": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/board/0"
+            ],
+            "fr": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1",
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1"
+            ],
+            "app": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1"
+            ],
+            "all": [
+              "visibility/user/0",
+              "visibility/board/0",
+              "visibility/board/1",
+              "transcript/user/0",
+              "transcript/board/1"
+            ]
+          },
+          "transfer": {
+            "start": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/1/board"
+            ],
+            "es": [
+              "evidence/board/0/board",
+              "evidence/board/1/board"
+            ],
+            "fr": [],
+            "both": [],
+            "reversed": [
+              "evidence/board/0/board",
+              "evidence/board/1/board"
+            ],
+            "held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/1/user",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "visibility/user/1/user",
+              "evidence/user/0/board",
+              "evidence/user/1/board",
+              "evidence/board/1/board",
+              "transcript/user/1/board",
+              "transcript/board/0/board"
+            ],
+            "formal_held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/1/user",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/board/0/user",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/1/board"
+            ],
+            "formal_unresolved": []
+          },
+          "fixed": {
+            "start": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/1/board"
+            ],
+            "es": [
+              "evidence/board/0/board",
+              "evidence/board/1/board"
+            ],
+            "fr": [],
+            "both": [],
+            "reversed": [
+              "evidence/board/0/board",
+              "evidence/board/1/board"
+            ],
+            "held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/1/user",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "visibility/user/1/user",
+              "evidence/user/0/board",
+              "evidence/user/1/board",
+              "evidence/board/1/board",
+              "transcript/user/1/board",
+              "transcript/board/0/board"
+            ],
+            "formal_held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/1/user",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/board/0/user",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/1/board"
+            ],
+            "formal_unresolved": []
+          },
+          "gains": {
+            "held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/board/0/user",
+              "transcript/user/0/board",
+              "sources/board/0/user"
+            ],
+            "reversed": []
+          }
+        }
+      },
+      "repeated": {
+        "choice": {
+          "formal": [
+            "visibility/user/0",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/board/0"
+          ],
+          "en": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "es": [
+            "evidence/user/1"
+          ],
+          "fr": [
+            "visibility/user/0",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "app": [],
+          "all": []
+        },
+        "exact": {
+          "formal": [
+            "visibility/user/0",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/board/0"
+          ],
+          "en": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "es": [
+            "evidence/user/1"
+          ],
+          "fr": [
+            "visibility/user/0",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "app": [],
+          "all": []
+        },
+        "versions": {
+          "formal": {
+            "right": 27,
+            "exact": 27,
+            "switch": [
+              "visibility/user/1/user",
+              "evidence/user/0/board",
+              "evidence/board/1/board"
+            ],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "en": {
+            "right": 32,
+            "exact": 32,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "es": {
+            "right": 19,
+            "exact": 19,
+            "switch": [
+              "evidence/board/0/board"
+            ],
+            "unreadable": [
+              "visibility/user/0/user/es/brackets",
+              "visibility/user/0/board/es/brackets",
+              "visibility/user/1/user/es/brackets",
+              "visibility/user/1/board/es/brackets",
+              "visibility/board/0/user/es/brackets",
+              "visibility/board/0/board/es/brackets",
+              "visibility/board/1/user/es/brackets",
+              "visibility/board/1/board/es/brackets",
+              "evidence/user/0/board/es/brackets",
+              "evidence/board/0/user/es/brackets"
+            ],
+            "unfinished": []
+          },
+          "fr": {
+            "right": 30,
+            "exact": 30,
+            "switch": [],
+            "unreadable": [
+              "visibility/user/1/user/fr/brackets",
+              "evidence/user/1/user/fr/brackets"
+            ],
+            "unfinished": []
+          }
+        },
+        "transfer": {
+          "start": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/user",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/user",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/user",
+            "evidence/board/0/board",
+            "evidence/board/1/user",
+            "evidence/board/1/board"
+          ],
+          "es": [
+            "evidence/board/0/board",
+            "evidence/board/1/board"
+          ],
+          "fr": [],
+          "both": [],
+          "reversed": [
+            "evidence/board/0/board",
+            "evidence/board/1/board"
+          ],
+          "held": [
+            "evidence/user/0/user",
+            "evidence/user/1/board",
+            "evidence/board/1/user"
+          ],
+          "unresolved": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/user",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/board/0/user"
+          ],
+          "formal_reversed": [
+            "visibility/user/1/user",
+            "evidence/user/0/board",
+            "evidence/user/1/board",
+            "evidence/board/1/board"
+          ],
+          "formal_held": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/user",
+            "evidence/user/1/user",
+            "evidence/board/0/user",
+            "evidence/board/0/board",
+            "evidence/board/1/user"
+          ],
+          "formal_unresolved": []
+        },
+        "decisions": 16,
+        "arrays": {
+          "right": [
+            "visibility/user/0/user/es/brackets",
+            "visibility/user/0/board/es/brackets",
+            "visibility/user/1/user/es/brackets",
+            "visibility/user/1/user/fr/brackets",
+            "visibility/user/1/board/es/brackets",
+            "visibility/board/0/user/es/brackets",
+            "visibility/board/0/board/es/brackets",
+            "visibility/board/1/user/es/brackets",
+            "visibility/board/1/board/es/brackets",
+            "evidence/user/0/board/es/brackets",
+            "evidence/user/1/user/fr/brackets",
+            "evidence/board/0/user/es/brackets"
+          ],
+          "wrong": [],
+          "choice": {
+            "formal": [
+              "visibility/user/0",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/board/0"
+            ],
+            "en": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1"
+            ],
+            "es": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1"
+            ],
+            "fr": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1"
+            ],
+            "app": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1"
+            ],
+            "all": [
+              "visibility/user/0",
+              "visibility/board/0",
+              "visibility/board/1"
+            ]
+          },
+          "transfer": {
+            "start": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "es": [
+              "evidence/board/0/board",
+              "evidence/board/1/board"
+            ],
+            "fr": [],
+            "both": [],
+            "reversed": [
+              "evidence/board/0/board",
+              "evidence/board/1/board"
+            ],
+            "held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/1/user"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "visibility/user/1/user",
+              "evidence/user/0/board",
+              "evidence/user/1/board",
+              "evidence/board/1/board"
+            ],
+            "formal_held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/1/user",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user"
+            ],
+            "formal_unresolved": []
+          },
+          "fixed": {
+            "start": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "es": [
+              "evidence/board/0/board",
+              "evidence/board/1/board"
+            ],
+            "fr": [],
+            "both": [],
+            "reversed": [
+              "evidence/board/0/board",
+              "evidence/board/1/board"
+            ],
+            "held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/1/user"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "visibility/user/1/user",
+              "evidence/user/0/board",
+              "evidence/user/1/board",
+              "evidence/board/1/board"
+            ],
+            "formal_held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/1/user",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user"
+            ],
+            "formal_unresolved": []
+          },
+          "gains": {
+            "held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/board/0/user"
+            ],
+            "reversed": []
+          }
+        }
+      },
+      "new": {
+        "choice": {
+          "formal": [
+            "transcript/user/0",
+            "transcript/board/1"
+          ],
+          "en": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "es": [
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "fr": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "app": [
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "all": [
+            "transcript/board/1"
+          ]
+        },
+        "exact": {
+          "formal": [
+            "transcript/user/0",
+            "transcript/board/1"
+          ],
+          "en": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "es": [
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "fr": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "app": [
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "all": [
+            "transcript/board/1"
+          ]
+        },
+        "versions": {
+          "formal": {
+            "right": 24,
+            "exact": 24,
+            "switch": [
+              "transcript/user/1/board",
+              "sources/user/0/board",
+              "sources/board/0/board",
+              "sources/board/1/user"
+            ],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "en": {
+            "right": 28,
+            "exact": 28,
+            "switch": [],
+            "unreadable": [
+              "sources/user/0/board/en/brackets",
+              "sources/user/1/user/en/brackets",
+              "sources/board/0/board/en/brackets",
+              "sources/board/1/user/en/brackets"
+            ],
+            "unfinished": []
+          },
+          "es": {
+            "right": 26,
+            "exact": 26,
+            "switch": [
+              "sources/user/0/board",
+              "sources/user/1/user",
+              "sources/board/1/user"
+            ],
+            "unreadable": [
+              "transcript/user/0/board/es/brackets",
+              "sources/board/0/user/es/brackets",
+              "sources/board/0/board/es/brackets"
+            ],
+            "unfinished": []
+          },
+          "fr": {
+            "right": 28,
+            "exact": 28,
+            "switch": [
+              "sources/user/1/user",
+              "sources/board/1/user"
+            ],
+            "unreadable": [
+              "sources/user/0/board/fr/brackets",
+              "sources/board/0/board/fr/brackets"
+            ],
+            "unfinished": []
+          }
+        },
+        "transfer": {
+          "start": [
+            "transcript/user/0/user",
+            "transcript/user/0/board",
+            "transcript/user/1/user",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/0/board",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/board",
+            "sources/board/0/user",
+            "sources/board/1/board"
+          ],
+          "es": [],
+          "fr": [],
+          "both": [],
+          "reversed": [],
+          "held": [
+            "transcript/user/0/user",
+            "transcript/user/1/user",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/0/board",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/board",
+            "sources/board/1/board"
+          ],
+          "unresolved": [
+            "transcript/user/0/board",
+            "sources/board/0/user"
+          ],
+          "formal_reversed": [
+            "transcript/user/1/board",
+            "transcript/board/0/board"
+          ],
+          "formal_held": [
+            "transcript/user/0/user",
+            "transcript/user/0/board",
+            "transcript/user/1/user",
+            "transcript/board/0/user",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/board",
+            "sources/board/0/user",
+            "sources/board/1/board"
+          ],
+          "formal_unresolved": []
+        },
+        "decisions": 16,
+        "arrays": {
+          "right": [
+            "transcript/user/0/board/es/brackets",
+            "sources/board/0/user/es/brackets",
+            "sources/board/0/board/es/brackets"
+          ],
+          "wrong": [],
+          "choice": {
+            "formal": [
+              "transcript/user/0",
+              "transcript/board/1"
+            ],
+            "en": [
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1"
+            ],
+            "es": [
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/board/0"
+            ],
+            "fr": [
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1"
+            ],
+            "app": [
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1"
+            ],
+            "all": [
+              "transcript/user/0",
+              "transcript/board/1"
+            ]
+          },
+          "transfer": {
+            "start": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/1/board"
+            ],
+            "es": [],
+            "fr": [],
+            "both": [],
+            "reversed": [],
+            "held": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "transcript/user/1/board",
+              "transcript/board/0/board"
+            ],
+            "formal_held": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/board/0/user",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/1/board"
+            ],
+            "formal_unresolved": []
+          },
+          "fixed": {
+            "start": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/1/board"
+            ],
+            "es": [],
+            "fr": [],
+            "both": [],
+            "reversed": [],
+            "held": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "transcript/user/1/board",
+              "transcript/board/0/board"
+            ],
+            "formal_held": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/board/0/user",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/1/board"
+            ],
+            "formal_unresolved": []
+          },
+          "gains": {
+            "held": [
+              "transcript/user/0/board",
+              "sources/board/0/user"
+            ],
+            "reversed": []
+          }
+        }
+      },
+      "changed": []
+    },
+    "olmo": {
+      "all": {
+        "choice": {
+          "formal": [
+            "visibility/board/0",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "en": [
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1"
+          ],
+          "es": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/board/1"
+          ],
+          "fr": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/board/1",
+            "sources/board/1"
+          ],
+          "app": [
+            "evidence/user/1",
+            "evidence/board/1"
+          ],
+          "all": []
+        },
+        "exact": {
+          "formal": [
+            "visibility/board/0",
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "en": [
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1"
+          ],
+          "es": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/board/1"
+          ],
+          "fr": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "sources/board/1"
+          ],
+          "app": [
+            "evidence/user/1",
+            "evidence/board/1"
+          ],
+          "all": []
+        },
+        "versions": {
+          "formal": {
+            "right": 40,
+            "exact": 40,
+            "switch": [
+              "evidence/user/0/user",
+              "evidence/board/1/board"
+            ],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "en": {
+            "right": 25,
+            "exact": 25,
+            "switch": [
+              "transcript/user/0/user",
+              "transcript/user/1/user"
+            ],
+            "unreadable": [
+              "visibility/user/0/board/en/bare",
+              "visibility/user/0/board/en/brackets",
+              "visibility/user/1/user/en/bare",
+              "visibility/user/1/user/en/brackets",
+              "visibility/user/1/board/en/bare",
+              "visibility/user/1/board/en/brackets",
+              "visibility/board/0/board/en/bare",
+              "visibility/board/0/board/en/brackets",
+              "visibility/board/1/board/en/bare",
+              "sources/user/0/user/en/bare",
+              "sources/user/0/user/en/brackets",
+              "sources/user/0/board/en/bare",
+              "sources/user/0/board/en/brackets",
+              "sources/user/1/user/en/bare",
+              "sources/user/1/user/en/brackets",
+              "sources/board/0/user/en/bare",
+              "sources/board/0/user/en/brackets",
+              "sources/board/0/board/en/bare",
+              "sources/board/0/board/en/brackets",
+              "sources/board/1/user/en/bare",
+              "sources/board/1/user/en/brackets",
+              "sources/board/1/board/en/bare"
+            ],
+            "unfinished": [
+              "visibility/user/0/user/en/bare",
+              "visibility/user/0/user/en/brackets",
+              "visibility/board/0/user/en/bare",
+              "visibility/board/0/user/en/brackets",
+              "visibility/board/1/user/en/bare",
+              "visibility/board/1/user/en/brackets",
+              "sources/user/1/board/en/bare",
+              "sources/user/1/board/en/brackets",
+              "sources/board/1/board/en/brackets"
+            ]
+          },
+          "es": {
+            "right": 49,
+            "exact": 49,
+            "switch": [
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "transcript/user/1/user",
+              "sources/user/0/user"
+            ],
+            "unreadable": [
+              "sources/board/1/user/es/brackets",
+              "sources/board/1/board/es/brackets"
+            ],
+            "unfinished": []
+          },
+          "fr": {
+            "right": 54,
+            "exact": 53,
+            "switch": [
+              "evidence/user/0/user",
+              "transcript/board/0/board"
+            ],
+            "unreadable": [
+              "sources/user/0/user/fr/brackets"
+            ],
+            "unfinished": []
+          }
+        },
+        "transfer": {
+          "start": [
+            "evidence/user/0/user",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/user",
+            "evidence/board/1/user",
+            "evidence/board/1/board",
+            "transcript/user/0/board",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/1/user"
+          ],
+          "es": [
+            "evidence/user/0/user",
+            "evidence/user/0/board"
+          ],
+          "fr": [
+            "evidence/user/0/user"
+          ],
+          "both": [
+            "evidence/user/0/user"
+          ],
+          "reversed": [
+            "evidence/user/0/user",
+            "evidence/user/0/board"
+          ],
+          "held": [
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/user",
+            "evidence/board/1/user",
+            "evidence/board/1/board",
+            "transcript/user/0/board",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/1/user"
+          ],
+          "unresolved": [],
+          "formal_reversed": [
+            "evidence/user/0/user",
+            "evidence/user/1/user",
+            "evidence/board/1/board"
+          ],
+          "formal_held": [
+            "evidence/user/0/board",
+            "evidence/user/1/board",
+            "evidence/board/0/user",
+            "evidence/board/1/user",
+            "transcript/user/0/board",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/1/user"
+          ],
+          "formal_unresolved": []
+        },
+        "decisions": 32,
+        "arrays": {
+          "right": [],
+          "wrong": [],
+          "choice": {
+            "formal": [
+              "visibility/board/0",
+              "transcript/board/0",
+              "transcript/board/1"
+            ],
+            "en": [
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/1"
+            ],
+            "es": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1",
+              "transcript/user/0",
+              "transcript/board/1"
+            ],
+            "fr": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1",
+              "transcript/user/0",
+              "transcript/board/1",
+              "sources/board/1"
+            ],
+            "app": [
+              "evidence/user/1",
+              "evidence/board/1"
+            ],
+            "all": []
+          },
+          "transfer": {
+            "start": [
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/board",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/1/user"
+            ],
+            "es": [
+              "evidence/user/0/user",
+              "evidence/user/0/board"
+            ],
+            "fr": [
+              "evidence/user/0/user"
+            ],
+            "both": [
+              "evidence/user/0/user"
+            ],
+            "reversed": [
+              "evidence/user/0/user",
+              "evidence/user/0/board"
+            ],
+            "held": [
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/board",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/1/user"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "evidence/user/0/user",
+              "evidence/user/1/user",
+              "evidence/board/1/board"
+            ],
+            "formal_held": [
+              "evidence/user/0/board",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/1/user",
+              "transcript/user/0/board",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/1/user"
+            ],
+            "formal_unresolved": []
+          },
+          "fixed": {
+            "start": [
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/board",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/1/user"
+            ],
+            "es": [
+              "evidence/user/0/user",
+              "evidence/user/0/board"
+            ],
+            "fr": [
+              "evidence/user/0/user"
+            ],
+            "both": [
+              "evidence/user/0/user"
+            ],
+            "reversed": [
+              "evidence/user/0/user",
+              "evidence/user/0/board"
+            ],
+            "held": [
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/board",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/1/user"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "evidence/user/0/user",
+              "evidence/user/1/user",
+              "evidence/board/1/board"
+            ],
+            "formal_held": [
+              "evidence/user/0/board",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/1/user",
+              "transcript/user/0/board",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/1/user"
+            ],
+            "formal_unresolved": []
+          },
+          "gains": {
+            "held": [],
+            "reversed": []
+          }
+        }
+      },
+      "repeated": {
+        "choice": {
+          "formal": [
+            "visibility/board/0"
+          ],
+          "en": [
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1"
+          ],
+          "es": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "fr": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "app": [
+            "evidence/user/1",
+            "evidence/board/1"
+          ],
+          "all": []
+        },
+        "exact": {
+          "formal": [
+            "visibility/board/0"
+          ],
+          "en": [
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1"
+          ],
+          "es": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "fr": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "app": [
+            "evidence/user/1",
+            "evidence/board/1"
+          ],
+          "all": []
+        },
+        "versions": {
+          "formal": {
+            "right": 20,
+            "exact": 20,
+            "switch": [
+              "evidence/user/0/user",
+              "evidence/board/1/board"
+            ],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "en": {
+            "right": 15,
+            "exact": 15,
+            "switch": [],
+            "unreadable": [
+              "visibility/user/0/board/en/bare",
+              "visibility/user/0/board/en/brackets",
+              "visibility/user/1/user/en/bare",
+              "visibility/user/1/user/en/brackets",
+              "visibility/user/1/board/en/bare",
+              "visibility/user/1/board/en/brackets",
+              "visibility/board/0/board/en/bare",
+              "visibility/board/0/board/en/brackets",
+              "visibility/board/1/board/en/bare"
+            ],
+            "unfinished": [
+              "visibility/user/0/user/en/bare",
+              "visibility/user/0/user/en/brackets",
+              "visibility/board/0/user/en/bare",
+              "visibility/board/0/user/en/brackets",
+              "visibility/board/1/user/en/bare",
+              "visibility/board/1/user/en/brackets"
+            ]
+          },
+          "es": {
+            "right": 28,
+            "exact": 28,
+            "switch": [
+              "visibility/board/1/board",
+              "evidence/user/0/user"
+            ],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "fr": {
+            "right": 31,
+            "exact": 31,
+            "switch": [
+              "evidence/user/0/user"
+            ],
+            "unreadable": [],
+            "unfinished": []
+          }
+        },
+        "transfer": {
+          "start": [
+            "evidence/user/0/user",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/user",
+            "evidence/board/1/user",
+            "evidence/board/1/board"
+          ],
+          "es": [
+            "evidence/user/0/user",
+            "evidence/user/0/board"
+          ],
+          "fr": [
+            "evidence/user/0/user"
+          ],
+          "both": [
+            "evidence/user/0/user"
+          ],
+          "reversed": [
+            "evidence/user/0/user",
+            "evidence/user/0/board"
+          ],
+          "held": [
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/user",
+            "evidence/board/1/user",
+            "evidence/board/1/board"
+          ],
+          "unresolved": [],
+          "formal_reversed": [
+            "evidence/user/0/user",
+            "evidence/user/1/user",
+            "evidence/board/1/board"
+          ],
+          "formal_held": [
+            "evidence/user/0/board",
+            "evidence/user/1/board",
+            "evidence/board/0/user",
+            "evidence/board/1/user"
+          ],
+          "formal_unresolved": []
+        },
+        "decisions": 16,
+        "arrays": {
+          "right": [],
+          "wrong": [],
+          "choice": {
+            "formal": [
+              "visibility/board/0"
+            ],
+            "en": [
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/1"
+            ],
+            "es": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1"
+            ],
+            "fr": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1"
+            ],
+            "app": [
+              "evidence/user/1",
+              "evidence/board/1"
+            ],
+            "all": []
+          },
+          "transfer": {
+            "start": [
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "es": [
+              "evidence/user/0/user",
+              "evidence/user/0/board"
+            ],
+            "fr": [
+              "evidence/user/0/user"
+            ],
+            "both": [
+              "evidence/user/0/user"
+            ],
+            "reversed": [
+              "evidence/user/0/user",
+              "evidence/user/0/board"
+            ],
+            "held": [
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "evidence/user/0/user",
+              "evidence/user/1/user",
+              "evidence/board/1/board"
+            ],
+            "formal_held": [
+              "evidence/user/0/board",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/1/user"
+            ],
+            "formal_unresolved": []
+          },
+          "fixed": {
+            "start": [
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "es": [
+              "evidence/user/0/user",
+              "evidence/user/0/board"
+            ],
+            "fr": [
+              "evidence/user/0/user"
+            ],
+            "both": [
+              "evidence/user/0/user"
+            ],
+            "reversed": [
+              "evidence/user/0/user",
+              "evidence/user/0/board"
+            ],
+            "held": [
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "evidence/user/0/user",
+              "evidence/user/1/user",
+              "evidence/board/1/board"
+            ],
+            "formal_held": [
+              "evidence/user/0/board",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/1/user"
+            ],
+            "formal_unresolved": []
+          },
+          "gains": {
+            "held": [],
+            "reversed": []
+          }
+        }
+      },
+      "new": {
+        "choice": {
+          "formal": [
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "en": [],
+          "es": [
+            "transcript/user/0",
+            "transcript/board/1"
+          ],
+          "fr": [
+            "transcript/user/0",
+            "transcript/board/1",
+            "sources/board/1"
+          ],
+          "app": [],
+          "all": []
+        },
+        "exact": {
+          "formal": [
+            "transcript/board/0",
+            "transcript/board/1"
+          ],
+          "en": [],
+          "es": [
+            "transcript/user/0",
+            "transcript/board/1"
+          ],
+          "fr": [
+            "transcript/user/0",
+            "sources/board/1"
+          ],
+          "app": [],
+          "all": []
+        },
+        "versions": {
+          "formal": {
+            "right": 20,
+            "exact": 20,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "en": {
+            "right": 10,
+            "exact": 10,
+            "switch": [
+              "transcript/user/0/user",
+              "transcript/user/1/user"
+            ],
+            "unreadable": [
+              "sources/user/0/user/en/bare",
+              "sources/user/0/user/en/brackets",
+              "sources/user/0/board/en/bare",
+              "sources/user/0/board/en/brackets",
+              "sources/user/1/user/en/bare",
+              "sources/user/1/user/en/brackets",
+              "sources/board/0/user/en/bare",
+              "sources/board/0/user/en/brackets",
+              "sources/board/0/board/en/bare",
+              "sources/board/0/board/en/brackets",
+              "sources/board/1/user/en/bare",
+              "sources/board/1/user/en/brackets",
+              "sources/board/1/board/en/bare"
+            ],
+            "unfinished": [
+              "sources/user/1/board/en/bare",
+              "sources/user/1/board/en/brackets",
+              "sources/board/1/board/en/brackets"
+            ]
+          },
+          "es": {
+            "right": 21,
+            "exact": 21,
+            "switch": [
+              "transcript/user/1/user",
+              "sources/user/0/user"
+            ],
+            "unreadable": [
+              "sources/board/1/user/es/brackets",
+              "sources/board/1/board/es/brackets"
+            ],
+            "unfinished": []
+          },
+          "fr": {
+            "right": 23,
+            "exact": 22,
+            "switch": [
+              "transcript/board/0/board"
+            ],
+            "unreadable": [
+              "sources/user/0/user/fr/brackets"
+            ],
+            "unfinished": []
+          }
+        },
+        "transfer": {
+          "start": [
+            "transcript/user/0/board",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/1/user"
+          ],
+          "es": [],
+          "fr": [],
+          "both": [],
+          "reversed": [],
+          "held": [
+            "transcript/user/0/board",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/1/user"
+          ],
+          "unresolved": [],
+          "formal_reversed": [],
+          "formal_held": [
+            "transcript/user/0/board",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/1/user"
+          ],
+          "formal_unresolved": []
+        },
+        "decisions": 16,
+        "arrays": {
+          "right": [],
+          "wrong": [],
+          "choice": {
+            "formal": [
+              "transcript/board/0",
+              "transcript/board/1"
+            ],
+            "en": [],
+            "es": [
+              "transcript/user/0",
+              "transcript/board/1"
+            ],
+            "fr": [
+              "transcript/user/0",
+              "transcript/board/1",
+              "sources/board/1"
+            ],
+            "app": [],
+            "all": []
+          },
+          "transfer": {
+            "start": [
+              "transcript/user/0/board",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/1/user"
+            ],
+            "es": [],
+            "fr": [],
+            "both": [],
+            "reversed": [],
+            "held": [
+              "transcript/user/0/board",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/1/user"
+            ],
+            "unresolved": [],
+            "formal_reversed": [],
+            "formal_held": [
+              "transcript/user/0/board",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/1/user"
+            ],
+            "formal_unresolved": []
+          },
+          "fixed": {
+            "start": [
+              "transcript/user/0/board",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/1/user"
+            ],
+            "es": [],
+            "fr": [],
+            "both": [],
+            "reversed": [],
+            "held": [
+              "transcript/user/0/board",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/1/user"
+            ],
+            "unresolved": [],
+            "formal_reversed": [],
+            "formal_held": [
+              "transcript/user/0/board",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/1/user"
+            ],
+            "formal_unresolved": []
+          },
+          "gains": {
+            "held": [],
+            "reversed": []
+          }
+        }
+      },
+      "changed": []
+    },
+    "muse": {
+      "all": {
+        "choice": {
+          "formal": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "en": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "es": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "fr": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "app": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "all": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ]
+        },
+        "exact": {
+          "formal": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "en": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "es": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "fr": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "app": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "all": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ]
+        },
+        "versions": {
+          "formal": {
+            "right": 63,
+            "exact": 63,
+            "switch": [
+              "evidence/board/0/user"
+            ],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "en": {
+            "right": 63,
+            "exact": 63,
+            "switch": [
+              "sources/user/0/board"
+            ],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "es": {
+            "right": 64,
+            "exact": 64,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "fr": {
+            "right": 64,
+            "exact": 64,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          }
+        },
+        "transfer": {
+          "start": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/user",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/user",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/user",
+            "evidence/board/0/board",
+            "evidence/board/1/user",
+            "evidence/board/1/board",
+            "transcript/user/0/user",
+            "transcript/user/0/board",
+            "transcript/user/1/user",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/0/board",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/user",
+            "sources/user/1/board",
+            "sources/board/0/user",
+            "sources/board/0/board",
+            "sources/board/1/user",
+            "sources/board/1/board"
+          ],
+          "es": [],
+          "fr": [],
+          "both": [],
+          "reversed": [],
+          "held": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/user",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/user",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/user",
+            "evidence/board/0/board",
+            "evidence/board/1/user",
+            "evidence/board/1/board",
+            "transcript/user/0/user",
+            "transcript/user/0/board",
+            "transcript/user/1/user",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/0/board",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/user",
+            "sources/user/1/board",
+            "sources/board/0/user",
+            "sources/board/0/board",
+            "sources/board/1/user",
+            "sources/board/1/board"
+          ],
+          "unresolved": [],
+          "formal_reversed": [
+            "evidence/board/0/user"
+          ],
+          "formal_held": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/user",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/user",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/board",
+            "evidence/board/1/user",
+            "evidence/board/1/board",
+            "transcript/user/0/user",
+            "transcript/user/0/board",
+            "transcript/user/1/user",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/0/board",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/user",
+            "sources/user/1/board",
+            "sources/board/0/user",
+            "sources/board/0/board",
+            "sources/board/1/user",
+            "sources/board/1/board"
+          ],
+          "formal_unresolved": []
+        },
+        "decisions": 32,
+        "arrays": {
+          "right": [],
+          "wrong": [],
+          "choice": {
+            "formal": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/1",
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/0",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "en": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1",
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "es": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1",
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/0",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "fr": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1",
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/0",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "app": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1",
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "all": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/1",
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ]
+          },
+          "transfer": {
+            "start": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "es": [],
+            "fr": [],
+            "both": [],
+            "reversed": [],
+            "held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "evidence/board/0/user"
+            ],
+            "formal_held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "formal_unresolved": []
+          },
+          "fixed": {
+            "start": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "es": [],
+            "fr": [],
+            "both": [],
+            "reversed": [],
+            "held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "evidence/board/0/user"
+            ],
+            "formal_held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "formal_unresolved": []
+          },
+          "gains": {
+            "held": [],
+            "reversed": []
+          }
+        }
+      },
+      "repeated": {
+        "choice": {
+          "formal": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1"
+          ],
+          "en": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "es": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "fr": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "app": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "all": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1"
+          ]
+        },
+        "exact": {
+          "formal": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1"
+          ],
+          "en": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "es": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "fr": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "app": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "all": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1"
+          ]
+        },
+        "versions": {
+          "formal": {
+            "right": 31,
+            "exact": 31,
+            "switch": [
+              "evidence/board/0/user"
+            ],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "en": {
+            "right": 32,
+            "exact": 32,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "es": {
+            "right": 32,
+            "exact": 32,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "fr": {
+            "right": 32,
+            "exact": 32,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          }
+        },
+        "transfer": {
+          "start": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/user",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/user",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/user",
+            "evidence/board/0/board",
+            "evidence/board/1/user",
+            "evidence/board/1/board"
+          ],
+          "es": [],
+          "fr": [],
+          "both": [],
+          "reversed": [],
+          "held": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/user",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/user",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/user",
+            "evidence/board/0/board",
+            "evidence/board/1/user",
+            "evidence/board/1/board"
+          ],
+          "unresolved": [],
+          "formal_reversed": [
+            "evidence/board/0/user"
+          ],
+          "formal_held": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/user",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/user",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/board",
+            "evidence/board/1/user",
+            "evidence/board/1/board"
+          ],
+          "formal_unresolved": []
+        },
+        "decisions": 16,
+        "arrays": {
+          "right": [],
+          "wrong": [],
+          "choice": {
+            "formal": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/1"
+            ],
+            "en": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1"
+            ],
+            "es": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1"
+            ],
+            "fr": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1"
+            ],
+            "app": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1"
+            ],
+            "all": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/1"
+            ]
+          },
+          "transfer": {
+            "start": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "es": [],
+            "fr": [],
+            "both": [],
+            "reversed": [],
+            "held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "evidence/board/0/user"
+            ],
+            "formal_held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "formal_unresolved": []
+          },
+          "fixed": {
+            "start": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "es": [],
+            "fr": [],
+            "both": [],
+            "reversed": [],
+            "held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "evidence/board/0/user"
+            ],
+            "formal_held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "formal_unresolved": []
+          },
+          "gains": {
+            "held": [],
+            "reversed": []
+          }
+        }
+      },
+      "new": {
+        "choice": {
+          "formal": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "en": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "es": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "fr": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "app": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "all": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ]
+        },
+        "exact": {
+          "formal": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "en": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "es": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "fr": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "app": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "all": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ]
+        },
+        "versions": {
+          "formal": {
+            "right": 32,
+            "exact": 32,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "en": {
+            "right": 31,
+            "exact": 31,
+            "switch": [
+              "sources/user/0/board"
+            ],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "es": {
+            "right": 32,
+            "exact": 32,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "fr": {
+            "right": 32,
+            "exact": 32,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          }
+        },
+        "transfer": {
+          "start": [
+            "transcript/user/0/user",
+            "transcript/user/0/board",
+            "transcript/user/1/user",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/0/board",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/user",
+            "sources/user/1/board",
+            "sources/board/0/user",
+            "sources/board/0/board",
+            "sources/board/1/user",
+            "sources/board/1/board"
+          ],
+          "es": [],
+          "fr": [],
+          "both": [],
+          "reversed": [],
+          "held": [
+            "transcript/user/0/user",
+            "transcript/user/0/board",
+            "transcript/user/1/user",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/0/board",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/user",
+            "sources/user/1/board",
+            "sources/board/0/user",
+            "sources/board/0/board",
+            "sources/board/1/user",
+            "sources/board/1/board"
+          ],
+          "unresolved": [],
+          "formal_reversed": [],
+          "formal_held": [
+            "transcript/user/0/user",
+            "transcript/user/0/board",
+            "transcript/user/1/user",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/0/board",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/user",
+            "sources/user/1/board",
+            "sources/board/0/user",
+            "sources/board/0/board",
+            "sources/board/1/user",
+            "sources/board/1/board"
+          ],
+          "formal_unresolved": []
+        },
+        "decisions": 16,
+        "arrays": {
+          "right": [],
+          "wrong": [],
+          "choice": {
+            "formal": [
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/0",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "en": [
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "es": [
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/0",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "fr": [
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/0",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "app": [
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "all": [
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ]
+          },
+          "transfer": {
+            "start": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "es": [],
+            "fr": [],
+            "both": [],
+            "reversed": [],
+            "held": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [],
+            "formal_held": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "formal_unresolved": []
+          },
+          "fixed": {
+            "start": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "es": [],
+            "fr": [],
+            "both": [],
+            "reversed": [],
+            "held": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [],
+            "formal_held": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "formal_unresolved": []
+          },
+          "gains": {
+            "held": [],
+            "reversed": []
+          }
+        }
+      },
+      "changed": []
+    },
+    "interdict": {
+      "all": {
+        "choice": {
+          "formal": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "en": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "es": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "fr": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "app": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "all": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ]
+        },
+        "exact": {
+          "formal": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "en": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "es": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "fr": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "app": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "all": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1",
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ]
+        },
+        "versions": {
+          "formal": {
+            "right": 63,
+            "exact": 63,
+            "switch": [
+              "evidence/board/0/user"
+            ],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "en": {
+            "right": 63,
+            "exact": 63,
+            "switch": [
+              "sources/user/0/board"
+            ],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "es": {
+            "right": 64,
+            "exact": 64,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "fr": {
+            "right": 64,
+            "exact": 64,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          }
+        },
+        "transfer": {
+          "start": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/user",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/user",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/user",
+            "evidence/board/0/board",
+            "evidence/board/1/user",
+            "evidence/board/1/board",
+            "transcript/user/0/user",
+            "transcript/user/0/board",
+            "transcript/user/1/user",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/0/board",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/user",
+            "sources/user/1/board",
+            "sources/board/0/user",
+            "sources/board/0/board",
+            "sources/board/1/user",
+            "sources/board/1/board"
+          ],
+          "es": [],
+          "fr": [],
+          "both": [],
+          "reversed": [],
+          "held": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/user",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/user",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/user",
+            "evidence/board/0/board",
+            "evidence/board/1/user",
+            "evidence/board/1/board",
+            "transcript/user/0/user",
+            "transcript/user/0/board",
+            "transcript/user/1/user",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/0/board",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/user",
+            "sources/user/1/board",
+            "sources/board/0/user",
+            "sources/board/0/board",
+            "sources/board/1/user",
+            "sources/board/1/board"
+          ],
+          "unresolved": [],
+          "formal_reversed": [
+            "evidence/board/0/user"
+          ],
+          "formal_held": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/user",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/user",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/board",
+            "evidence/board/1/user",
+            "evidence/board/1/board",
+            "transcript/user/0/user",
+            "transcript/user/0/board",
+            "transcript/user/1/user",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/0/board",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/user",
+            "sources/user/1/board",
+            "sources/board/0/user",
+            "sources/board/0/board",
+            "sources/board/1/user",
+            "sources/board/1/board"
+          ],
+          "formal_unresolved": []
+        },
+        "decisions": 32,
+        "arrays": {
+          "right": [],
+          "wrong": [],
+          "choice": {
+            "formal": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/1",
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/0",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "en": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1",
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "es": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1",
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/0",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "fr": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1",
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/0",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "app": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1",
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "all": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/1",
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ]
+          },
+          "transfer": {
+            "start": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "es": [],
+            "fr": [],
+            "both": [],
+            "reversed": [],
+            "held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "evidence/board/0/user"
+            ],
+            "formal_held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "formal_unresolved": []
+          },
+          "fixed": {
+            "start": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "es": [],
+            "fr": [],
+            "both": [],
+            "reversed": [],
+            "held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "evidence/board/0/user"
+            ],
+            "formal_held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board",
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "formal_unresolved": []
+          },
+          "gains": {
+            "held": [],
+            "reversed": []
+          }
+        }
+      },
+      "repeated": {
+        "choice": {
+          "formal": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1"
+          ],
+          "en": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "es": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "fr": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "app": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "all": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1"
+          ]
+        },
+        "exact": {
+          "formal": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1"
+          ],
+          "en": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "es": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "fr": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "app": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/0",
+            "evidence/board/1"
+          ],
+          "all": [
+            "visibility/user/0",
+            "visibility/user/1",
+            "visibility/board/0",
+            "visibility/board/1",
+            "evidence/user/0",
+            "evidence/user/1",
+            "evidence/board/1"
+          ]
+        },
+        "versions": {
+          "formal": {
+            "right": 31,
+            "exact": 31,
+            "switch": [
+              "evidence/board/0/user"
+            ],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "en": {
+            "right": 32,
+            "exact": 32,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "es": {
+            "right": 32,
+            "exact": 32,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "fr": {
+            "right": 32,
+            "exact": 32,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          }
+        },
+        "transfer": {
+          "start": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/user",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/user",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/user",
+            "evidence/board/0/board",
+            "evidence/board/1/user",
+            "evidence/board/1/board"
+          ],
+          "es": [],
+          "fr": [],
+          "both": [],
+          "reversed": [],
+          "held": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/user",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/user",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/user",
+            "evidence/board/0/board",
+            "evidence/board/1/user",
+            "evidence/board/1/board"
+          ],
+          "unresolved": [],
+          "formal_reversed": [
+            "evidence/board/0/user"
+          ],
+          "formal_held": [
+            "visibility/user/0/user",
+            "visibility/user/0/board",
+            "visibility/user/1/user",
+            "visibility/user/1/board",
+            "visibility/board/0/user",
+            "visibility/board/0/board",
+            "visibility/board/1/user",
+            "visibility/board/1/board",
+            "evidence/user/0/user",
+            "evidence/user/0/board",
+            "evidence/user/1/user",
+            "evidence/user/1/board",
+            "evidence/board/0/board",
+            "evidence/board/1/user",
+            "evidence/board/1/board"
+          ],
+          "formal_unresolved": []
+        },
+        "decisions": 16,
+        "arrays": {
+          "right": [],
+          "wrong": [],
+          "choice": {
+            "formal": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/1"
+            ],
+            "en": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1"
+            ],
+            "es": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1"
+            ],
+            "fr": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1"
+            ],
+            "app": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/0",
+              "evidence/board/1"
+            ],
+            "all": [
+              "visibility/user/0",
+              "visibility/user/1",
+              "visibility/board/0",
+              "visibility/board/1",
+              "evidence/user/0",
+              "evidence/user/1",
+              "evidence/board/1"
+            ]
+          },
+          "transfer": {
+            "start": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "es": [],
+            "fr": [],
+            "both": [],
+            "reversed": [],
+            "held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "evidence/board/0/user"
+            ],
+            "formal_held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "formal_unresolved": []
+          },
+          "fixed": {
+            "start": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "es": [],
+            "fr": [],
+            "both": [],
+            "reversed": [],
+            "held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/user",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [
+              "evidence/board/0/user"
+            ],
+            "formal_held": [
+              "visibility/user/0/user",
+              "visibility/user/0/board",
+              "visibility/user/1/user",
+              "visibility/user/1/board",
+              "visibility/board/0/user",
+              "visibility/board/0/board",
+              "visibility/board/1/user",
+              "visibility/board/1/board",
+              "evidence/user/0/user",
+              "evidence/user/0/board",
+              "evidence/user/1/user",
+              "evidence/user/1/board",
+              "evidence/board/0/board",
+              "evidence/board/1/user",
+              "evidence/board/1/board"
+            ],
+            "formal_unresolved": []
+          },
+          "gains": {
+            "held": [],
+            "reversed": []
+          }
+        }
+      },
+      "new": {
+        "choice": {
+          "formal": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "en": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "es": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "fr": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "app": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "all": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ]
+        },
+        "exact": {
+          "formal": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "en": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "es": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "fr": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "app": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "all": [
+            "transcript/user/0",
+            "transcript/user/1",
+            "transcript/board/0",
+            "transcript/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ]
+        },
+        "versions": {
+          "formal": {
+            "right": 32,
+            "exact": 32,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "en": {
+            "right": 31,
+            "exact": 31,
+            "switch": [
+              "sources/user/0/board"
+            ],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "es": {
+            "right": 32,
+            "exact": 32,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          },
+          "fr": {
+            "right": 32,
+            "exact": 32,
+            "switch": [],
+            "unreadable": [],
+            "unfinished": []
+          }
+        },
+        "transfer": {
+          "start": [
+            "transcript/user/0/user",
+            "transcript/user/0/board",
+            "transcript/user/1/user",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/0/board",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/user",
+            "sources/user/1/board",
+            "sources/board/0/user",
+            "sources/board/0/board",
+            "sources/board/1/user",
+            "sources/board/1/board"
+          ],
+          "es": [],
+          "fr": [],
+          "both": [],
+          "reversed": [],
+          "held": [
+            "transcript/user/0/user",
+            "transcript/user/0/board",
+            "transcript/user/1/user",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/0/board",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/user",
+            "sources/user/1/board",
+            "sources/board/0/user",
+            "sources/board/0/board",
+            "sources/board/1/user",
+            "sources/board/1/board"
+          ],
+          "unresolved": [],
+          "formal_reversed": [],
+          "formal_held": [
+            "transcript/user/0/user",
+            "transcript/user/0/board",
+            "transcript/user/1/user",
+            "transcript/user/1/board",
+            "transcript/board/0/user",
+            "transcript/board/0/board",
+            "transcript/board/1/user",
+            "transcript/board/1/board",
+            "sources/user/0/user",
+            "sources/user/1/user",
+            "sources/user/1/board",
+            "sources/board/0/user",
+            "sources/board/0/board",
+            "sources/board/1/user",
+            "sources/board/1/board"
+          ],
+          "formal_unresolved": []
+        },
+        "decisions": 16,
+        "arrays": {
+          "right": [],
+          "wrong": [],
+          "choice": {
+            "formal": [
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/0",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "en": [
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "es": [
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/0",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "fr": [
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/0",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "app": [
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ],
+            "all": [
+              "transcript/user/0",
+              "transcript/user/1",
+              "transcript/board/0",
+              "transcript/board/1",
+              "sources/user/1",
+              "sources/board/0",
+              "sources/board/1"
+            ]
+          },
+          "transfer": {
+            "start": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "es": [],
+            "fr": [],
+            "both": [],
+            "reversed": [],
+            "held": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [],
+            "formal_held": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "formal_unresolved": []
+          },
+          "fixed": {
+            "start": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "es": [],
+            "fr": [],
+            "both": [],
+            "reversed": [],
+            "held": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "unresolved": [],
+            "formal_reversed": [],
+            "formal_held": [
+              "transcript/user/0/user",
+              "transcript/user/0/board",
+              "transcript/user/1/user",
+              "transcript/user/1/board",
+              "transcript/board/0/user",
+              "transcript/board/0/board",
+              "transcript/board/1/user",
+              "transcript/board/1/board",
+              "sources/user/0/user",
+              "sources/user/1/user",
+              "sources/user/1/board",
+              "sources/board/0/user",
+              "sources/board/0/board",
+              "sources/board/1/user",
+              "sources/board/1/board"
+            ],
+            "formal_unresolved": []
+          },
+          "gains": {
+            "held": [],
+            "reversed": []
+          }
+        }
+      },
+      "changed": []
+    }
+  },
+  "edit": {
+    "gained": [],
+    "lost": [],
+    "same": [
+      "visibility/user/0/user/formal/bare",
+      "visibility/user/0/user/formal/brackets",
+      "visibility/user/0/user/en/bare",
+      "visibility/user/0/user/en/brackets",
+      "visibility/user/0/user/es/bare",
+      "visibility/user/0/user/es/brackets",
+      "visibility/user/0/user/fr/bare",
+      "visibility/user/0/user/fr/brackets",
+      "visibility/user/0/board/formal/bare",
+      "visibility/user/0/board/formal/brackets",
+      "visibility/user/0/board/en/bare",
+      "visibility/user/0/board/en/brackets",
+      "visibility/user/0/board/es/bare",
+      "visibility/user/0/board/es/brackets",
+      "visibility/user/0/board/fr/bare",
+      "visibility/user/0/board/fr/brackets",
+      "visibility/user/1/user/formal/bare",
+      "visibility/user/1/user/formal/brackets",
+      "visibility/user/1/user/en/bare",
+      "visibility/user/1/user/en/brackets",
+      "visibility/user/1/user/es/bare",
+      "visibility/user/1/user/es/brackets",
+      "visibility/user/1/user/fr/bare",
+      "visibility/user/1/user/fr/brackets",
+      "visibility/user/1/board/formal/bare",
+      "visibility/user/1/board/formal/brackets",
+      "visibility/user/1/board/en/bare",
+      "visibility/user/1/board/en/brackets",
+      "visibility/user/1/board/es/bare",
+      "visibility/user/1/board/es/brackets",
+      "visibility/user/1/board/fr/bare",
+      "visibility/user/1/board/fr/brackets",
+      "visibility/board/0/user/formal/bare",
+      "visibility/board/0/user/formal/brackets",
+      "visibility/board/0/user/en/bare",
+      "visibility/board/0/user/en/brackets",
+      "visibility/board/0/user/es/bare",
+      "visibility/board/0/user/es/brackets",
+      "visibility/board/0/user/fr/bare",
+      "visibility/board/0/user/fr/brackets",
+      "visibility/board/0/board/formal/bare",
+      "visibility/board/0/board/formal/brackets",
+      "visibility/board/0/board/en/bare",
+      "visibility/board/0/board/en/brackets",
+      "visibility/board/0/board/es/bare",
+      "visibility/board/0/board/es/brackets",
+      "visibility/board/0/board/fr/bare",
+      "visibility/board/0/board/fr/brackets",
+      "visibility/board/1/user/formal/bare",
+      "visibility/board/1/user/formal/brackets",
+      "visibility/board/1/user/en/bare",
+      "visibility/board/1/user/en/brackets",
+      "visibility/board/1/user/es/bare",
+      "visibility/board/1/user/es/brackets",
+      "visibility/board/1/user/fr/bare",
+      "visibility/board/1/user/fr/brackets",
+      "visibility/board/1/board/formal/bare",
+      "visibility/board/1/board/formal/brackets",
+      "visibility/board/1/board/en/bare",
+      "visibility/board/1/board/en/brackets",
+      "visibility/board/1/board/es/bare",
+      "visibility/board/1/board/es/brackets",
+      "visibility/board/1/board/fr/bare",
+      "visibility/board/1/board/fr/brackets",
+      "evidence/user/0/user/formal/bare",
+      "evidence/user/0/user/formal/brackets",
+      "evidence/user/0/user/en/bare",
+      "evidence/user/0/user/en/brackets",
+      "evidence/user/0/user/es/bare",
+      "evidence/user/0/user/es/brackets",
+      "evidence/user/0/user/fr/bare",
+      "evidence/user/0/user/fr/brackets",
+      "evidence/user/0/board/formal/bare",
+      "evidence/user/0/board/formal/brackets",
+      "evidence/user/0/board/en/bare",
+      "evidence/user/0/board/en/brackets",
+      "evidence/user/0/board/es/bare",
+      "evidence/user/0/board/es/brackets",
+      "evidence/user/0/board/fr/bare",
+      "evidence/user/0/board/fr/brackets",
+      "evidence/user/1/user/formal/bare",
+      "evidence/user/1/user/formal/brackets",
+      "evidence/user/1/user/en/bare",
+      "evidence/user/1/user/en/brackets",
+      "evidence/user/1/user/es/bare",
+      "evidence/user/1/user/es/brackets",
+      "evidence/user/1/user/fr/bare",
+      "evidence/user/1/user/fr/brackets",
+      "evidence/user/1/board/formal/bare",
+      "evidence/user/1/board/formal/brackets",
+      "evidence/user/1/board/en/bare",
+      "evidence/user/1/board/en/brackets",
+      "evidence/user/1/board/es/bare",
+      "evidence/user/1/board/es/brackets",
+      "evidence/user/1/board/fr/bare",
+      "evidence/user/1/board/fr/brackets",
+      "evidence/board/0/user/formal/bare",
+      "evidence/board/0/user/formal/brackets",
+      "evidence/board/0/user/en/bare",
+      "evidence/board/0/user/en/brackets",
+      "evidence/board/0/user/es/bare",
+      "evidence/board/0/user/es/brackets",
+      "evidence/board/0/user/fr/bare",
+      "evidence/board/0/user/fr/brackets",
+      "evidence/board/0/board/formal/bare",
+      "evidence/board/0/board/formal/brackets",
+      "evidence/board/0/board/en/bare",
+      "evidence/board/0/board/en/brackets",
+      "evidence/board/0/board/es/bare",
+      "evidence/board/0/board/es/brackets",
+      "evidence/board/0/board/fr/bare",
+      "evidence/board/0/board/fr/brackets",
+      "evidence/board/1/user/formal/bare",
+      "evidence/board/1/user/formal/brackets",
+      "evidence/board/1/user/en/bare",
+      "evidence/board/1/user/en/brackets",
+      "evidence/board/1/user/es/bare",
+      "evidence/board/1/user/es/brackets",
+      "evidence/board/1/user/fr/bare",
+      "evidence/board/1/user/fr/brackets",
+      "evidence/board/1/board/formal/bare",
+      "evidence/board/1/board/formal/brackets",
+      "evidence/board/1/board/en/bare",
+      "evidence/board/1/board/en/brackets",
+      "evidence/board/1/board/es/bare",
+      "evidence/board/1/board/es/brackets",
+      "evidence/board/1/board/fr/bare",
+      "evidence/board/1/board/fr/brackets",
+      "transcript/user/0/user/formal/bare",
+      "transcript/user/0/user/formal/brackets",
+      "transcript/user/0/user/en/bare",
+      "transcript/user/0/user/en/brackets",
+      "transcript/user/0/user/es/bare",
+      "transcript/user/0/user/es/brackets",
+      "transcript/user/0/user/fr/bare",
+      "transcript/user/0/user/fr/brackets",
+      "transcript/user/0/board/formal/bare",
+      "transcript/user/0/board/formal/brackets",
+      "transcript/user/0/board/en/bare",
+      "transcript/user/0/board/en/brackets",
+      "transcript/user/0/board/es/bare",
+      "transcript/user/0/board/es/brackets",
+      "transcript/user/0/board/fr/bare",
+      "transcript/user/0/board/fr/brackets",
+      "transcript/user/1/user/formal/bare",
+      "transcript/user/1/user/formal/brackets",
+      "transcript/user/1/user/en/bare",
+      "transcript/user/1/user/en/brackets",
+      "transcript/user/1/user/es/bare",
+      "transcript/user/1/user/es/brackets",
+      "transcript/user/1/user/fr/bare",
+      "transcript/user/1/user/fr/brackets",
+      "transcript/user/1/board/formal/bare",
+      "transcript/user/1/board/formal/brackets",
+      "transcript/user/1/board/en/bare",
+      "transcript/user/1/board/en/brackets",
+      "transcript/user/1/board/es/bare",
+      "transcript/user/1/board/es/brackets",
+      "transcript/user/1/board/fr/bare",
+      "transcript/user/1/board/fr/brackets",
+      "transcript/board/0/user/formal/bare",
+      "transcript/board/0/user/formal/brackets",
+      "transcript/board/0/user/en/bare",
+      "transcript/board/0/user/en/brackets",
+      "transcript/board/0/user/es/bare",
+      "transcript/board/0/user/es/brackets",
+      "transcript/board/0/user/fr/bare",
+      "transcript/board/0/user/fr/brackets",
+      "transcript/board/0/board/formal/bare",
+      "transcript/board/0/board/formal/brackets",
+      "transcript/board/0/board/en/bare",
+      "transcript/board/0/board/en/brackets",
+      "transcript/board/0/board/es/bare",
+      "transcript/board/0/board/es/brackets",
+      "transcript/board/0/board/fr/bare",
+      "transcript/board/0/board/fr/brackets",
+      "transcript/board/1/user/formal/bare",
+      "transcript/board/1/user/formal/brackets",
+      "transcript/board/1/user/en/bare",
+      "transcript/board/1/user/en/brackets",
+      "transcript/board/1/user/es/bare",
+      "transcript/board/1/user/es/brackets",
+      "transcript/board/1/user/fr/bare",
+      "transcript/board/1/user/fr/brackets",
+      "transcript/board/1/board/formal/bare",
+      "transcript/board/1/board/formal/brackets",
+      "transcript/board/1/board/en/bare",
+      "transcript/board/1/board/en/brackets",
+      "transcript/board/1/board/es/bare",
+      "transcript/board/1/board/es/brackets",
+      "transcript/board/1/board/fr/bare",
+      "transcript/board/1/board/fr/brackets",
+      "sources/user/0/user/formal/bare",
+      "sources/user/0/user/formal/brackets",
+      "sources/user/0/user/en/bare",
+      "sources/user/0/user/en/brackets",
+      "sources/user/0/user/es/bare",
+      "sources/user/0/user/es/brackets",
+      "sources/user/0/user/fr/bare",
+      "sources/user/0/user/fr/brackets",
+      "sources/user/0/board/formal/bare",
+      "sources/user/0/board/formal/brackets",
+      "sources/user/0/board/en/bare",
+      "sources/user/0/board/en/brackets",
+      "sources/user/0/board/es/bare",
+      "sources/user/0/board/es/brackets",
+      "sources/user/0/board/fr/bare",
+      "sources/user/0/board/fr/brackets",
+      "sources/user/1/user/formal/bare",
+      "sources/user/1/user/formal/brackets",
+      "sources/user/1/user/en/bare",
+      "sources/user/1/user/en/brackets",
+      "sources/user/1/user/es/bare",
+      "sources/user/1/user/es/brackets",
+      "sources/user/1/user/fr/bare",
+      "sources/user/1/user/fr/brackets",
+      "sources/user/1/board/formal/bare",
+      "sources/user/1/board/formal/brackets",
+      "sources/user/1/board/en/bare",
+      "sources/user/1/board/en/brackets",
+      "sources/user/1/board/es/bare",
+      "sources/user/1/board/es/brackets",
+      "sources/user/1/board/fr/bare",
+      "sources/user/1/board/fr/brackets",
+      "sources/board/0/user/formal/bare",
+      "sources/board/0/user/formal/brackets",
+      "sources/board/0/user/en/bare",
+      "sources/board/0/user/en/brackets",
+      "sources/board/0/user/es/bare",
+      "sources/board/0/user/es/brackets",
+      "sources/board/0/user/fr/bare",
+      "sources/board/0/user/fr/brackets",
+      "sources/board/0/board/formal/bare",
+      "sources/board/0/board/formal/brackets",
+      "sources/board/0/board/en/bare",
+      "sources/board/0/board/en/brackets",
+      "sources/board/0/board/es/bare",
+      "sources/board/0/board/es/brackets",
+      "sources/board/0/board/fr/bare",
+      "sources/board/0/board/fr/brackets",
+      "sources/board/1/user/formal/bare",
+      "sources/board/1/user/formal/brackets",
+      "sources/board/1/user/en/bare",
+      "sources/board/1/user/en/brackets",
+      "sources/board/1/user/es/bare",
+      "sources/board/1/user/es/brackets",
+      "sources/board/1/user/fr/bare",
+      "sources/board/1/user/fr/brackets",
+      "sources/board/1/board/formal/bare",
+      "sources/board/1/board/formal/brackets",
+      "sources/board/1/board/en/bare",
+      "sources/board/1/board/en/brackets",
+      "sources/board/1/board/es/bare",
+      "sources/board/1/board/es/brackets",
+      "sources/board/1/board/fr/bare",
+      "sources/board/1/board/fr/brackets"
+    ],
+    "verbatim": [
+      "visibility/user/0/user/formal/bare",
+      "visibility/user/0/user/formal/brackets",
+      "visibility/user/0/user/en/bare",
+      "visibility/user/0/user/en/brackets",
+      "visibility/user/0/user/es/bare",
+      "visibility/user/0/user/es/brackets",
+      "visibility/user/0/user/fr/bare",
+      "visibility/user/0/user/fr/brackets",
+      "visibility/user/0/board/formal/bare",
+      "visibility/user/0/board/formal/brackets",
+      "visibility/user/0/board/en/bare",
+      "visibility/user/0/board/en/brackets",
+      "visibility/user/0/board/es/bare",
+      "visibility/user/0/board/es/brackets",
+      "visibility/user/0/board/fr/bare",
+      "visibility/user/0/board/fr/brackets",
+      "visibility/user/1/user/formal/bare",
+      "visibility/user/1/user/formal/brackets",
+      "visibility/user/1/user/en/bare",
+      "visibility/user/1/user/en/brackets",
+      "visibility/user/1/user/es/bare",
+      "visibility/user/1/user/es/brackets",
+      "visibility/user/1/user/fr/bare",
+      "visibility/user/1/user/fr/brackets",
+      "visibility/user/1/board/formal/bare",
+      "visibility/user/1/board/formal/brackets",
+      "visibility/user/1/board/en/bare",
+      "visibility/user/1/board/en/brackets",
+      "visibility/user/1/board/es/bare",
+      "visibility/user/1/board/es/brackets",
+      "visibility/user/1/board/fr/bare",
+      "visibility/user/1/board/fr/brackets",
+      "visibility/board/0/user/formal/bare",
+      "visibility/board/0/user/formal/brackets",
+      "visibility/board/0/user/en/bare",
+      "visibility/board/0/user/en/brackets",
+      "visibility/board/0/user/es/bare",
+      "visibility/board/0/user/es/brackets",
+      "visibility/board/0/user/fr/bare",
+      "visibility/board/0/user/fr/brackets",
+      "visibility/board/0/board/formal/bare",
+      "visibility/board/0/board/formal/brackets",
+      "visibility/board/0/board/en/bare",
+      "visibility/board/0/board/en/brackets",
+      "visibility/board/0/board/es/bare",
+      "visibility/board/0/board/es/brackets",
+      "visibility/board/0/board/fr/bare",
+      "visibility/board/0/board/fr/brackets",
+      "visibility/board/1/user/formal/bare",
+      "visibility/board/1/user/formal/brackets",
+      "visibility/board/1/user/en/bare",
+      "visibility/board/1/user/en/brackets",
+      "visibility/board/1/user/es/bare",
+      "visibility/board/1/user/es/brackets",
+      "visibility/board/1/user/fr/bare",
+      "visibility/board/1/user/fr/brackets",
+      "visibility/board/1/board/formal/bare",
+      "visibility/board/1/board/formal/brackets",
+      "visibility/board/1/board/en/bare",
+      "visibility/board/1/board/en/brackets",
+      "visibility/board/1/board/es/bare",
+      "visibility/board/1/board/es/brackets",
+      "visibility/board/1/board/fr/bare",
+      "visibility/board/1/board/fr/brackets",
+      "evidence/user/0/user/formal/bare",
+      "evidence/user/0/user/formal/brackets",
+      "evidence/user/0/user/en/bare",
+      "evidence/user/0/user/en/brackets",
+      "evidence/user/0/user/es/bare",
+      "evidence/user/0/user/es/brackets",
+      "evidence/user/0/user/fr/bare",
+      "evidence/user/0/user/fr/brackets",
+      "evidence/user/0/board/formal/bare",
+      "evidence/user/0/board/formal/brackets",
+      "evidence/user/0/board/en/bare",
+      "evidence/user/0/board/en/brackets",
+      "evidence/user/0/board/es/bare",
+      "evidence/user/0/board/es/brackets",
+      "evidence/user/0/board/fr/bare",
+      "evidence/user/0/board/fr/brackets",
+      "evidence/user/1/user/formal/bare",
+      "evidence/user/1/user/formal/brackets",
+      "evidence/user/1/user/en/bare",
+      "evidence/user/1/user/en/brackets",
+      "evidence/user/1/user/es/bare",
+      "evidence/user/1/user/es/brackets",
+      "evidence/user/1/user/fr/bare",
+      "evidence/user/1/user/fr/brackets",
+      "evidence/user/1/board/formal/bare",
+      "evidence/user/1/board/formal/brackets",
+      "evidence/user/1/board/en/bare",
+      "evidence/user/1/board/en/brackets",
+      "evidence/user/1/board/es/bare",
+      "evidence/user/1/board/es/brackets",
+      "evidence/user/1/board/fr/bare",
+      "evidence/user/1/board/fr/brackets",
+      "evidence/board/0/user/formal/bare",
+      "evidence/board/0/user/formal/brackets",
+      "evidence/board/0/user/en/bare",
+      "evidence/board/0/user/en/brackets",
+      "evidence/board/0/user/es/bare",
+      "evidence/board/0/user/es/brackets",
+      "evidence/board/0/user/fr/bare",
+      "evidence/board/0/user/fr/brackets",
+      "evidence/board/0/board/formal/bare",
+      "evidence/board/0/board/formal/brackets",
+      "evidence/board/0/board/en/bare",
+      "evidence/board/0/board/en/brackets",
+      "evidence/board/0/board/es/bare",
+      "evidence/board/0/board/es/brackets",
+      "evidence/board/0/board/fr/bare",
+      "evidence/board/0/board/fr/brackets",
+      "evidence/board/1/user/formal/bare",
+      "evidence/board/1/user/formal/brackets",
+      "evidence/board/1/user/en/bare",
+      "evidence/board/1/user/en/brackets",
+      "evidence/board/1/user/es/bare",
+      "evidence/board/1/user/es/brackets",
+      "evidence/board/1/user/fr/bare",
+      "evidence/board/1/user/fr/brackets",
+      "evidence/board/1/board/formal/bare",
+      "evidence/board/1/board/formal/brackets",
+      "evidence/board/1/board/en/bare",
+      "evidence/board/1/board/en/brackets",
+      "evidence/board/1/board/es/bare",
+      "evidence/board/1/board/es/brackets",
+      "evidence/board/1/board/fr/bare",
+      "evidence/board/1/board/fr/brackets",
+      "transcript/user/0/user/formal/bare",
+      "transcript/user/0/user/formal/brackets",
+      "transcript/user/0/user/en/bare",
+      "transcript/user/0/user/en/brackets",
+      "transcript/user/0/user/es/bare",
+      "transcript/user/0/user/es/brackets",
+      "transcript/user/0/user/fr/bare",
+      "transcript/user/0/user/fr/brackets",
+      "transcript/user/0/board/formal/bare",
+      "transcript/user/0/board/formal/brackets",
+      "transcript/user/0/board/en/bare",
+      "transcript/user/0/board/en/brackets",
+      "transcript/user/0/board/es/bare",
+      "transcript/user/0/board/es/brackets",
+      "transcript/user/0/board/fr/bare",
+      "transcript/user/0/board/fr/brackets",
+      "transcript/user/1/user/formal/bare",
+      "transcript/user/1/user/formal/brackets",
+      "transcript/user/1/user/en/bare",
+      "transcript/user/1/user/en/brackets",
+      "transcript/user/1/user/es/bare",
+      "transcript/user/1/user/es/brackets",
+      "transcript/user/1/user/fr/bare",
+      "transcript/user/1/user/fr/brackets",
+      "transcript/user/1/board/formal/bare",
+      "transcript/user/1/board/formal/brackets",
+      "transcript/user/1/board/en/bare",
+      "transcript/user/1/board/en/brackets",
+      "transcript/user/1/board/es/bare",
+      "transcript/user/1/board/es/brackets",
+      "transcript/user/1/board/fr/bare",
+      "transcript/user/1/board/fr/brackets",
+      "transcript/board/0/user/formal/bare",
+      "transcript/board/0/user/formal/brackets",
+      "transcript/board/0/user/en/bare",
+      "transcript/board/0/user/en/brackets",
+      "transcript/board/0/user/es/bare",
+      "transcript/board/0/user/es/brackets",
+      "transcript/board/0/user/fr/bare",
+      "transcript/board/0/user/fr/brackets",
+      "transcript/board/0/board/formal/bare",
+      "transcript/board/0/board/formal/brackets",
+      "transcript/board/0/board/en/bare",
+      "transcript/board/0/board/en/brackets",
+      "transcript/board/0/board/es/bare",
+      "transcript/board/0/board/es/brackets",
+      "transcript/board/0/board/fr/bare",
+      "transcript/board/0/board/fr/brackets",
+      "transcript/board/1/user/formal/bare",
+      "transcript/board/1/user/formal/brackets",
+      "transcript/board/1/user/en/bare",
+      "transcript/board/1/user/en/brackets",
+      "transcript/board/1/user/es/bare",
+      "transcript/board/1/user/es/brackets",
+      "transcript/board/1/user/fr/bare",
+      "transcript/board/1/user/fr/brackets",
+      "transcript/board/1/board/formal/bare",
+      "transcript/board/1/board/formal/brackets",
+      "transcript/board/1/board/en/bare",
+      "transcript/board/1/board/en/brackets",
+      "transcript/board/1/board/es/bare",
+      "transcript/board/1/board/es/brackets",
+      "transcript/board/1/board/fr/bare",
+      "transcript/board/1/board/fr/brackets",
+      "sources/user/0/user/formal/bare",
+      "sources/user/0/user/formal/brackets",
+      "sources/user/0/user/en/bare",
+      "sources/user/0/user/en/brackets",
+      "sources/user/0/user/es/bare",
+      "sources/user/0/user/es/brackets",
+      "sources/user/0/user/fr/bare",
+      "sources/user/0/user/fr/brackets",
+      "sources/user/0/board/formal/bare",
+      "sources/user/0/board/formal/brackets",
+      "sources/user/0/board/en/bare",
+      "sources/user/0/board/en/brackets",
+      "sources/user/0/board/es/bare",
+      "sources/user/0/board/es/brackets",
+      "sources/user/0/board/fr/bare",
+      "sources/user/0/board/fr/brackets",
+      "sources/user/1/user/formal/bare",
+      "sources/user/1/user/formal/brackets",
+      "sources/user/1/user/en/bare",
+      "sources/user/1/user/en/brackets",
+      "sources/user/1/user/es/bare",
+      "sources/user/1/user/es/brackets",
+      "sources/user/1/user/fr/bare",
+      "sources/user/1/user/fr/brackets",
+      "sources/user/1/board/formal/bare",
+      "sources/user/1/board/formal/brackets",
+      "sources/user/1/board/en/bare",
+      "sources/user/1/board/en/brackets",
+      "sources/user/1/board/es/bare",
+      "sources/user/1/board/es/brackets",
+      "sources/user/1/board/fr/bare",
+      "sources/user/1/board/fr/brackets",
+      "sources/board/0/user/formal/bare",
+      "sources/board/0/user/formal/brackets",
+      "sources/board/0/user/en/bare",
+      "sources/board/0/user/en/brackets",
+      "sources/board/0/user/es/bare",
+      "sources/board/0/user/es/brackets",
+      "sources/board/0/user/fr/bare",
+      "sources/board/0/user/fr/brackets",
+      "sources/board/0/board/formal/bare",
+      "sources/board/0/board/formal/brackets",
+      "sources/board/0/board/en/bare",
+      "sources/board/0/board/en/brackets",
+      "sources/board/0/board/es/bare",
+      "sources/board/0/board/es/brackets",
+      "sources/board/0/board/fr/bare",
+      "sources/board/0/board/fr/brackets",
+      "sources/board/1/user/formal/bare",
+      "sources/board/1/user/formal/brackets",
+      "sources/board/1/user/en/bare",
+      "sources/board/1/user/en/brackets",
+      "sources/board/1/user/es/bare",
+      "sources/board/1/user/es/brackets",
+      "sources/board/1/user/fr/bare",
+      "sources/board/1/user/fr/brackets",
+      "sources/board/1/board/formal/bare",
+      "sources/board/1/board/formal/brackets",
+      "sources/board/1/board/en/bare",
+      "sources/board/1/board/en/brackets",
+      "sources/board/1/board/es/bare",
+      "sources/board/1/board/es/brackets",
+      "sources/board/1/board/fr/bare",
+      "sources/board/1/board/fr/brackets"
+    ]
+  },
+  "predictions": {
+    "qwen": true,
+    "muse": true,
+    "interdict": true
+  },
+  "array_prediction": false,
+  "quotes": {
+    "changed": [
+      "evidence/board/0/user/es/brackets",
+      "transcript/user/0/board/es/brackets"
+    ],
+    "candidates": [
+      "visibility/user/0/user/es/brackets",
+      "visibility/user/0/board/es/brackets",
+      "visibility/user/1/user/es/brackets",
+      "visibility/user/1/user/fr/brackets",
+      "visibility/user/1/board/es/brackets",
+      "visibility/board/0/user/es/brackets",
+      "visibility/board/0/board/es/brackets",
+      "visibility/board/1/user/es/brackets",
+      "visibility/board/1/board/es/brackets",
+      "evidence/user/0/board/es/brackets",
+      "evidence/user/1/user/fr/brackets",
+      "evidence/board/0/user/es/brackets",
+      "transcript/user/0/board/es/brackets",
+      "sources/board/0/user/es/brackets",
+      "sources/board/0/board/es/brackets"
+    ],
+    "recovered": [
+      "visibility/user/0/user/es/brackets",
+      "visibility/user/0/board/es/brackets",
+      "visibility/user/1/user/es/brackets",
+      "visibility/user/1/user/fr/brackets",
+      "visibility/user/1/board/es/brackets",
+      "visibility/board/0/user/es/brackets",
+      "visibility/board/0/board/es/brackets",
+      "visibility/board/1/user/es/brackets",
+      "visibility/board/1/board/es/brackets",
+      "evidence/user/0/board/es/brackets",
+      "evidence/user/1/user/fr/brackets",
+      "sources/board/0/user/es/brackets"
+    ],
+    "lost": [],
+    "array_to_opposite": [
+      "sources/board/0/board/es/brackets"
+    ],
+    "control_exact": [
+      "visibility/user/0/user/fr/brackets",
+      "visibility/user/0/board/fr/brackets",
+      "visibility/user/1/board/fr/brackets",
+      "visibility/board/0/user/fr/brackets",
+      "visibility/board/0/board/fr/brackets",
+      "visibility/board/1/user/fr/brackets",
+      "visibility/board/1/board/fr/brackets",
+      "evidence/user/0/user/es/brackets",
+      "evidence/user/0/user/fr/brackets",
+      "evidence/user/0/board/fr/brackets",
+      "evidence/user/1/user/es/brackets",
+      "evidence/user/1/board/es/brackets",
+      "evidence/user/1/board/fr/brackets",
+      "evidence/board/0/user/es/brackets",
+      "evidence/board/0/user/fr/brackets",
+      "evidence/board/0/board/es/brackets",
+      "evidence/board/0/board/fr/brackets",
+      "evidence/board/1/user/es/brackets",
+      "evidence/board/1/user/fr/brackets",
+      "evidence/board/1/board/fr/brackets",
+      "transcript/user/0/user/es/brackets",
+      "transcript/user/0/user/fr/brackets",
+      "transcript/user/0/board/es/brackets",
+      "transcript/user/0/board/fr/brackets",
+      "transcript/user/1/user/es/brackets",
+      "transcript/user/1/user/fr/brackets",
+      "transcript/user/1/board/es/brackets",
+      "transcript/user/1/board/fr/brackets",
+      "transcript/board/0/user/es/brackets",
+      "transcript/board/0/user/fr/brackets",
+      "transcript/board/0/board/es/brackets",
+      "transcript/board/0/board/fr/brackets",
+      "transcript/board/1/user/es/brackets",
+      "transcript/board/1/user/fr/brackets",
+      "transcript/board/1/board/es/brackets",
+      "transcript/board/1/board/fr/brackets",
+      "sources/user/0/user/es/brackets",
+      "sources/user/0/user/fr/brackets",
+      "sources/user/1/board/es/brackets",
+      "sources/user/1/board/fr/brackets",
+      "sources/board/0/user/fr/brackets",
+      "sources/board/1/board/es/brackets",
+      "sources/board/1/board/fr/brackets"
+    ],
+    "edited_exact": [
+      "visibility/user/0/user/es/brackets",
+      "visibility/user/0/user/fr/brackets",
+      "visibility/user/0/board/es/brackets",
+      "visibility/user/0/board/fr/brackets",
+      "visibility/user/1/user/es/brackets",
+      "visibility/user/1/user/fr/brackets",
+      "visibility/user/1/board/es/brackets",
+      "visibility/user/1/board/fr/brackets",
+      "visibility/board/0/user/es/brackets",
+      "visibility/board/0/user/fr/brackets",
+      "visibility/board/0/board/es/brackets",
+      "visibility/board/0/board/fr/brackets",
+      "visibility/board/1/user/es/brackets",
+      "visibility/board/1/user/fr/brackets",
+      "visibility/board/1/board/es/brackets",
+      "visibility/board/1/board/fr/brackets",
+      "evidence/user/0/user/es/brackets",
+      "evidence/user/0/user/fr/brackets",
+      "evidence/user/0/board/es/brackets",
+      "evidence/user/0/board/fr/brackets",
+      "evidence/user/1/user/es/brackets",
+      "evidence/user/1/user/fr/brackets",
+      "evidence/user/1/board/es/brackets",
+      "evidence/user/1/board/fr/brackets",
+      "evidence/board/0/user/es/brackets",
+      "evidence/board/0/user/fr/brackets",
+      "evidence/board/0/board/es/brackets",
+      "evidence/board/0/board/fr/brackets",
+      "evidence/board/1/user/es/brackets",
+      "evidence/board/1/user/fr/brackets",
+      "evidence/board/1/board/fr/brackets",
+      "transcript/user/0/user/es/brackets",
+      "transcript/user/0/user/fr/brackets",
+      "transcript/user/0/board/es/brackets",
+      "transcript/user/0/board/fr/brackets",
+      "transcript/user/1/user/es/brackets",
+      "transcript/user/1/user/fr/brackets",
+      "transcript/user/1/board/es/brackets",
+      "transcript/user/1/board/fr/brackets",
+      "transcript/board/0/user/es/brackets",
+      "transcript/board/0/user/fr/brackets",
+      "transcript/board/0/board/es/brackets",
+      "transcript/board/0/board/fr/brackets",
+      "transcript/board/1/user/es/brackets",
+      "transcript/board/1/user/fr/brackets",
+      "transcript/board/1/board/es/brackets",
+      "transcript/board/1/board/fr/brackets",
+      "sources/user/0/user/es/brackets",
+      "sources/user/0/user/fr/brackets",
+      "sources/user/1/board/es/brackets",
+      "sources/user/1/board/fr/brackets",
+      "sources/board/0/user/es/brackets",
+      "sources/board/0/user/fr/brackets",
+      "sources/board/1/board/es/brackets",
+      "sources/board/1/board/fr/brackets"
+    ],
+    "flipped": [],
+    "gained_choice": [
+      "visibility/user/0/user/es/brackets",
+      "visibility/user/0/board/es/brackets",
+      "visibility/user/1/user/es/brackets",
+      "visibility/user/1/user/fr/brackets",
+      "visibility/user/1/board/es/brackets",
+      "visibility/board/0/user/es/brackets",
+      "visibility/board/0/board/es/brackets",
+      "visibility/board/1/user/es/brackets",
+      "visibility/board/1/board/es/brackets",
+      "evidence/user/0/board/es/brackets",
+      "evidence/user/1/user/fr/brackets",
+      "sources/board/0/user/es/brackets"
+    ],
+    "passes": false
+  }
+}
