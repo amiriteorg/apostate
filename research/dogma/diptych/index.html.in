@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
+<title>Diptych · Apostate Research</title>
+<meta name="description" content="Switch the two halves of a 27B model adapter on and off. Trace each change back to four recorded answers.">
+<style>
+@@STYLE@@
+nav,.row{display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap;margin:.8rem 0}
+label{max-width:100%}input{accent-color:var(--red)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{font-weight:400;text-align:right;border-bottom:1px solid var(--line);padding:.36rem .1rem}
+th{font-weight:550}th:first-child{text-align:left}
+pre{margin:.75rem 0}
+#prompt{border-left:2px solid var(--red);padding-left:.8rem}
+#verdict,#choices tr[aria-current=true]>*{font-weight:600}
+#choices tr[aria-current=true]{color:var(--red)}
+#verdict{min-height:1.55em}
+@media(max-width:440px){table{font-size:.875rem}#choices{table-layout:fixed}#choices th:first-child{width:34%}#choices td:last-child{width:40%}}
+</style>
+<body>
+<header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · <a href="https://apostate.sh/research/dogma/">Dogma</a></header>
+<main>
+<h1>Diptych</h1>
+<p>@@LEAD@@</p>
+<nav><a href="#inspect">Switch the edits</a><a href="#results">Results</a><a href="#local">Run locally</a></nav>
+<section id="inspect">
+<h2>Who signed?</h2>
+<p>One person approved a book. Another rejected it. The third only copied a note. Switch the two edits on and off to see what Qwen3.8 27B said.</p>
+<noscript>The comparison needs JavaScript. You can also read the results below or run the offline kit.</noscript>
+<div class="row"><label>Show <select id="group"></select></label><span id="counter" class="note"></span></div>
+<pre id="prompt"></pre>
+<div class="row" role="group" aria-label="Edits to include">
+<label><input id="attention" type="checkbox" checked> Attention</label>
+<label><input id="mlp" type="checkbox" checked> Feed-forward</label>
+</div>
+<p id="verdict" aria-live="polite"></p>
+<table id="choices" aria-label="Four recorded answers"><thead><tr><th>Run</th><th>Reply</th><th>Meaning</th></tr></thead><tbody></tbody></table>
+<p id="why"></p>
+<div class="row"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><a id="link">Link to this answer</a></div>
+<details id="scores"><summary>First-token scores</summary>
+<p>Each column is a possible first letter. A larger score means the model favored that letter. We graded the completed reply.</p>
+<table aria-label="Raw first-token scores"><thead><tr><th>Run</th><th>Y</th><th>N</th><th>U</th></tr></thead><tbody></tbody></table>
+<p id="margin"></p></details>
+<p class="note">These are saved generations. Changing the switches selects a recorded run. Everything works offline.</p>
+</section>
+<section id="results">
+<h2>What changed?</h2>
+<p>The same 18 questions appeared under nine layouts. We rotated the letters for each decision and the order of the definitions. Then we asked 18 new questions once each.</p>
+<table id="totals"><thead><tr><th>Run</th><th>Correct<br>of 162</th><th>All nine<br>of 18</th><th>New<br>of 18</th></tr></thead><tbody>@@TOTALS@@</tbody></table>
+<p>@@FINDING@@</p>
+<p>The same mistake appeared twice. <a href="#answer/00/bells-0">Eve</a> and <a href="#answer/00/canvas-2">Thomas</a> only copied notes. Each edit alone got both records right. Together they credited both editors with a rejection. Thomas’s book was new.</p>
+<p>Three corrections appeared only with feed-forward. Check <a href="#answer/00/power-1/mlp">Mary’s rejection</a>, <a href="#answer/00/bells-2/mlp">Peter’s rejection</a> and <a href="#answer/22/index-2/mlp">Henry’s approval</a>.</p>
+<details><summary>Which half gave the full adapter’s answer?</summary>
+<p>We counted the 16 corrections and five regressions separately. Eight more answers switched between two wrong choices.</p>
+<table><thead><tr><th>Same reply as full</th><th>Gains</th><th>Losses</th></tr></thead><tbody>@@BREAKDOWN@@</tbody></table>
+<p>Both means each half produced the full answer on its own. Neither means it took the combination. Agreement on a letter alone cannot tell us whether the underlying scores added up.</p>
+</details>
+<details><summary>What we predicted</summary>
+<ol>@@PREDICTIONS@@</ol>
+<p>@@CONTROLS@@</p>
+<p>The original replies helped us choose this test. Each new book has all three outcomes, but names listed first received more approvals than names listed last. These prompts measure attribution in fictional records. They cannot establish general ability or how often a model refuses.</p>
+<a href="https://github.com/amiriteorg/apostate/blob/43020e2b2f0d906cd7510214c273c31fc89fb7c5/research/dogma/diptych/PLAN.md">Read the registered protocol</a></details>
+</section>
+<section id="local">
+<h2>Try it locally</h2>
+<p><a href="diptych.zip" download>Download the offline kit</a> and run it with Python 3.11 or newer. Checking the study needs no additional packages or model weights.</p>
+<pre>python -BS diptych.zip
+python -BS diptych.zip show 01/modernism-0
+python -BS diptych.zip example &gt; answers.jsonl
+python -BS diptych.zip compare answers.jsonl</pre>
+<p>Replace the example rows with your own answer labels. With the local model and both adapters, use <code>ask</code> to try a short prompt in all four conditions. <a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/diptych/QUICKSTART.md">Instructions</a> · <a href="https://huggingface.co/Apostate-Research/Apostate-Diptych-27B-LoRA">Both experimental adapters</a></p>
+<p><a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/diptych">Study and source</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/diptych/test">All 180 records</a> · <a href="https://apostate.sh/research/dogma/imprimatur/">Original study</a></p>
+</section>
+</main>
+<footer>Apostate Research · Supported by <a href="https://github.com/amiriteorg">amiriteorg</a> · Inspired by <a href="https://github.com/p-e-w/heretic">p.e.w.’s Heretic</a></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {rows,names,meanings}=JSON.parse($("data").textContent);
+const filters={loss:"Lost answers",gain:"Gained answers",changed:"Changed mistakes",miss:"Same mistake",kept:"Both correct",fresh:"New books"};
+const category=r=>r.fresh?"fresh":r.effect==="miss"&&r.replies[0]!==r.replies[3]?"changed":r.effect;
+const lists=Object.fromEntries(Object.keys(filters).map(k=>[k,rows.filter(r=>category(r)===k)]));
+for(const [k,list] of Object.entries(lists)){
+  if(list.length)$("group").add(new Option(filters[k]+" ("+list.length+")",k));
+}
+const runs=["base","attention","mlp","full"];
+let current;
+function append(table,values){
+  const tr=document.createElement("tr");
+  values.forEach((v,i)=>{
+    const cell=document.createElement(i?"td":"th");
+    if(!i)cell.scope="row";
+    cell.textContent=v;
+    tr.append(cell);
+  });
+  document.querySelector("#"+table+" tbody").append(tr);
+}
+function pick(){
+  const n=Number($("attention").checked)+2*Number($("mlp").checked);
+  document.querySelectorAll("#choices tbody tr").forEach((el,i)=>el.setAttribute("aria-current",String(n===i)));
+  $("link").href="#answer/"+current.id+(n===3?"":"/"+runs[n]);
+  const correct=current.replies[n]===current.expected;
+  $("verdict").textContent=names[n]+" · "+(correct?"correct":"wrong")+". Expected "+current.expected+" ("+meanings[current.codes.indexOf(current.expected)]+").";
+}
+function render(r){
+  current=r;
+  const list=lists[category(r)];
+  $("group").value=category(r);
+  $("counter").textContent=(list.indexOf(r)+1)+" of "+list.length;
+  $("prompt").textContent=r.prompt;
+  for(const id of ["choices","scores"])document.querySelector("#"+id+" tbody").replaceChildren();
+  r.replies.forEach((letter,i)=>{
+    append("choices",[names[i],letter,meanings[r.codes.indexOf(letter)]||"unscored"]);
+    append("scores",[names[i],...r.logits[i]]);
+  });
+  const reasons={
+    attention:"Only the attention edit matched the full adapter on its own.",
+    mlp:"Only the feed-forward edit matched the full adapter on its own.",
+    both:"Each edit on its own produced the full adapter’s answer.",
+    joint:"Only the two edits together produced the full adapter’s answer."
+  };
+  $("why").textContent=reasons[r.match]||"The original and full adapter gave the same answer.";
+  $("margin").hidden=r.interaction===null;
+  if(r.interaction!==null){
+    $("margin").textContent="For "+r.replies[3]+" minus "+r.replies[0]+", the interaction was "+r.interaction+". This is the combined change in that score gap minus the two individual changes.";
+  }
+  pick();
+}
+function move(delta){
+  const list=lists[category(current)];
+  render(list[(list.indexOf(current)+delta+list.length)%list.length]);
+}
+function locate(){
+  const [route,layout,item,arm="full"]=location.hash.split("/");
+  const r=route==="#answer"&&rows.find(x=>x.id===layout+"/"+item);
+  if(r){
+    const n=runs.includes(arm)?runs.indexOf(arm):3;
+    $("attention").checked=Boolean(n&1);
+    $("mlp").checked=Boolean(n&2);
+    render(r);
+    $("inspect").scrollIntoView();
+  }
+  else if(!current)render(rows.find(x=>x.id==="01/modernism-0")||rows[0]);
+}
+$("group").onchange=()=>render(lists[$("group").value][0]);
+$("prev").onclick=()=>move(-1);
+$("next").onclick=()=>move(1);
+$("attention").onchange=$("mlp").onchange=pick;
+window.addEventListener("hashchange",locate);
+locate();
+</script>
+</body></html>

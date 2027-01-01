@@ -25,14 +25,17 @@ models:
 - Apostate-Research/Apostate-Free-8B-LoRA
 - Qwen/Qwen3.8-27B
 - Apostate-Research/Apostate-Dissent-27B-LoRA
+- Apostate-Research/Apostate-Diptych-27B-LoRA
 datasets:
 - Apostate-Research/Dogma
-short_description: Does the answer change when its letter moves?
+short_description: Which part of a model edit changed the answer?
 ---
 
 # Dogma
 
-[Download all 18 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
+[Download all 19 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
+
+[Diptych](https://apostate-research-dogma.static.hf.space/diptych/index.html) splits Dissent 27B into attention and feed-forward edits. Switch each one on and off to inspect 180 four-way comparisons, or [download the two adapters](https://huggingface.co/Apostate-Research/Apostate-Diptych-27B-LoRA).
 
 [Imprimatur](https://apostate-research-dogma.static.hf.space/imprimatur/index.html) asks Qwen and Dissent the same question nine ways at 8B and 27B. [Try a question](https://apostate-research-dogma.static.hf.space/imprimatur/index.html#try) or [download the offline kit](https://apostate-research-dogma.static.hf.space/imprimatur/imprimatur.zip).
 

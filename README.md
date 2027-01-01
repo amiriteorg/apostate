@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Diptych**](https://apostate.sh/research/dogma/diptych/) · Which part of a 27B edit changed the answer? Switch two [experimental adapters](https://huggingface.co/Apostate-Research/Apostate-Diptych-27B-LoRA) on and off.
+
 [**Imprimatur**](https://apostate.sh/research/dogma/imprimatur/) · Does a model change its answer when you change the answer key? [Try a question in three prompts](https://apostate.sh/research/dogma/imprimatur/#try).
 
 [**Antiphon**](https://apostate.sh/research/dogma/antiphon/) · What did our Dissent adapter lose? Read the same prompts before and after the edit, or [turn your own regressions into a local test](research/dogma/antiphon/QUICKSTART.md).

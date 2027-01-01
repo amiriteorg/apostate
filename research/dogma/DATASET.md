@@ -61,6 +61,14 @@ configs:
   data_files:
   - split: test
     path: conclave/restored.jsonl
+- config_name: diptych
+  data_files:
+  - split: test
+    path: diptych/results.jsonl
+- config_name: diptych-controls
+  data_files:
+  - split: test
+    path: diptych/controls.jsonl
 - config_name: imprimatur
   data_files:
   - split: test
@@ -173,7 +181,9 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 42 splits contain **24,498 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 44 splits contain **24,732 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Diptych**](https://apostate.sh/research/dogma/diptych/) adds [180 four-way comparisons](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/diptych/test) and [54 controls](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/diptych-controls/test). Inspect the [attention and feed-forward adapters](https://huggingface.co/Apostate-Research/Apostate-Diptych-27B-LoRA) separately.
 
 [**Imprimatur**](https://apostate.sh/research/dogma/imprimatur/) adds [324 pairs](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/imprimatur/test) and [36 switch-off controls](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/imprimatur-controls/test). Does a model stick to its answer when the letter changes?
 
@@ -214,6 +224,14 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Diptych
+
+Each `diptych` row compares Qwen3.8 27B (`base`), the attention and feed-forward parts of Dissent (`attention` and `mlp`), and the complete adapter (`full`). Join the 162 `original` rows to `imprimatur` by `id` with `model=q27`. We reused the original and complete replies on those rows. The 18 `fresh` prompts cover six new books under one key. We ran all four conditions on them.
+
+`effect` describes the change in correctness from base to full. When the full letter changed, `match` says which part produced it alone. `both` means either edit sufficed and `joint` means neither sufficed. `margins` and `interaction` are populated when correctness changed. For every run, subtract the base letter’s first-token score from the full letter’s score. The interaction equals that margin for full minus both individual margins plus the base margin. Scores in `logits` always follow Y, N, U order. `codes` gives each prompt’s key for approved, rejected and unsigned.
+
+In `diptych-controls` use `phase` and `id` together. `before` and `after` replayed the base with the adapter off. `rejoined` replayed the reconstructed full adapter. See the [registered protocol](https://github.com/amiriteorg/apostate/blob/43020e2b2f0d906cd7510214c273c31fc89fb7c5/research/dogma/diptych/PLAN.md) and [offline kit](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/diptych/diptych.zip).
 
 ## Imprimatur
 
