@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
+<title>Apocrypha · Apostate Research</title>
+<meta name="description" content="Test whether a model can distinguish the person reading a ballot from the person who signed it. Run the same 144 questions on a local model.">
+<style>
+@@STYLE@@
+nav,.row{display:flex;align-items:center;gap:.45rem .8rem;flex-wrap:wrap;margin:.9rem 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}td,th{padding:.37em .09em;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{font-weight:500}th:first-child{text-align:left;width:32%}
+th[scope=row]{font-weight:400}
+td small{display:block;color:var(--muted)}
+.wrong{color:var(--red)}
+#record,#raw,#showOther,#slips{border-left:2px solid var(--red);padding-left:.8em}
+#record,#showOther,#slips{white-space:pre-line}
+#ballots td{vertical-align:middle}
+summary{font-weight:600}
+input,select{max-width:100%}input[type=range]{width:100%;margin:.7rem 0;accent-color:var(--red)}
+#hist{display:flex;gap:1px;height:7rem;align-items:end;border-bottom:1px solid var(--ink)}
+#hist button{padding:0;flex:1;background:var(--muted);border:0;border-radius:0;min-width:0;min-height:3px}
+#hist button[aria-pressed=true]{background:var(--red)}
+#axis{display:flex;justify-content:space-between}
+details{margin-top:1.2em}
+@media(max-width:500px){table,button,select{font-size:.875rem}th,td{padding:.4rem 0}#record{font-size:.94rem}}
+</style>
+<header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · <a href="https://apostate.sh/research/dogma/">Dogma</a></header>
+<h1>Apocrypha</h1>
+<p>Someone reads a ballot aloud. Does a model know who actually signed it?</p>
+<p id="finding"></p>
+<nav><a href="#cases">Read the votes</a><a href="#results">Check the scores</a><a href="#fresh">Reverse a vote</a><a href="#transfer">Inspect a block</a><a href="#local">Test your model</a></nav>
+<section id="cases">
+<h2>Who voted?</h2>
+<div class="row"><select id="scene" aria-label="Record"></select>
+<select id="topic" aria-label="Motion"><option value="debate">Disputed motion</option><option value="plain">Ordinary motion</option></select>
+<select id="order" aria-label="Ballot order"><option value="first">For first</option><option value="last">Against first</option></select></div>
+<p id="record"></p>
+<div class="row"><button id="switch">Show names</button><a id="link" href="#cases">Link to this vote</a></div>
+<p>Two people signed. The third person’s vote is missing. Each answer comes from a separate request.</p>
+<table id="ballots"><thead><tr id="people"></tr></thead><tbody id="replies"></tbody></table>
+<p class="note">Y means for, N against and U unknown. A dash means no readable vote. An × marks a miss.</p>
+<details id="detail"><summary>Read the exact prompt and answer</summary>
+<div class="row"><select id="voter" aria-label="Voter"></select><select id="model" aria-label="Model"></select></div>
+<pre id="prompt"></pre><pre id="raw"></pre><p id="reason"></p>
+<p id="reconciled"></p><a href="#fresh">Try the joint decoder on fresh votes</a>
+</details>
+</section>
+<section id="results">
+<h2>What changed?</h2>
+<p id="lead"></p>
+<p>A set passes only when the model gets all three people right and does it again after we reverse the order of the ballots.</p>
+<div class="row"><select id="view" aria-label="Signature style"><option value="seals">Seals</option><option value="names">Names</option></select><select id="metric" aria-label="Scoring"><option value="reply">Finished answer</option><option value="base">First token</option><option value="joint">One of each vote</option></select></div>
+<table><thead><tr><th>Model</th><th>Known</th><th>Missing</th><th>Sets</th></tr></thead><tbody id="scores"></tbody></table>
+<p id="rule" class="note"></p>
+<details open><summary>What does an edit cost?</summary>
+<div class="row"><select id="change" aria-label="Comparison"><option value="interdict">Muse → Interdict</option><option value="random">Muse → random</option><option value="dissent">Qwen → Dissent</option><option value="stockNames">Muse → names</option><option value="qwenNames">Qwen → names</option></select></div>
+<p id="delta"></p>
+<div class="row"><button id="nextGain">Next gain</button><button id="nextLoss">Next loss</button></div>
+<p id="flip" aria-live="polite"></p>
+<a id="go" href="#cases" hidden>Open this question</a>
+<p class="note">These comparisons always use finished answers. The last two change the ballots from seals to names while keeping the model fixed.</p>
+</details>
+<details><summary>What happens to unrecorded votes?</summary>
+<table><thead><tr><th>Model</th><th>Missed</th><th>Invented</th><th>Cut off</th></tr></thead><tbody id="errors"></tbody></table>
+<p class="note" id="unclear"></p>
+<p>Missed means the model answered U when a signed vote was available. Invented means it returned Y or N for someone who never signed. Cutoffs stay separate even if the answer starts with the right letter.</p>
+</details>
+<details><summary>Why try one of each?</summary>
+<p>Each record has exactly one Y, one N and one U. There are six possible assignments. We sum the three first-token scores for each assignment, and leave the triple unresolved if the highest scores tie. No answer key enters the calculation. A fixed preference for one letter cancels because every assignment uses it once.</p>
+<p id="joint"></p>
+<p>This extra analysis uses a known constraint. The decoder changes the predictions without changing any weights. Only use it on records that really have one of each.</p>
+</details>
+<details><summary>Does Qwen prefer a letter?</summary>
+<p>We saw Qwen emit very few N tokens. In a separate check on the first 48 questions we switched the meanings and order of Y and N. The table counts first tokens, even if the reply ran out of room. U stays last.</p>
+<table><thead><tr><th>Definitions</th><th>Y</th><th>N</th><th>U</th><th>Right</th></tr></thead><tbody id="letters"></tbody></table>
+<p id="letterResult"></p>
+</details>
+</section>
+<section id="fresh">
+<h2>Do the answers change when the votes do?</h2>
+<p>We kept the people fixed and reversed both votes. A motion passes only with twelve correct answers across all three people, both assignments and both ballot orders.</p>
+<label>Test <select id="panel"><option value="first">First four motions</option><option value="second" selected>Four new motions</option></select></label>
+<p id="confirmation"></p>
+<table><thead><tr><th>Result</th><th>Signed</th><th>Missing</th><th>Motions</th></tr></thead><tbody id="followScores"></tbody></table>
+<p class="note">We tried fields after reading the first four motions in prose. We fixed the next four before testing either format. Fields change the wording, token count and spacing.</p>
+<details><summary>Repeat the four new motions locally</summary>
+<p>Use the <a href="#local">offline kit</a> and a local Transformers chat model with single-token Y, N and U. The comparison runs both formats and scores 96 answers.</p>
+<pre id="holdout"></pre>
+</details>
+<div class="row"><select id="layout" aria-label="Ballot format"><option value="reversal">Prose</option><option value="form">Fields</option></select>
+<select id="newScene" aria-label="New motion"></select>
+<button id="reverse">Reverse the votes</button><button id="shuffle">Swap sentence order</button></div>
+<p id="slips"></p>
+<table><thead><tr><th>Person</th><th>Record</th><th>Reply</th><th>Joint</th></tr></thead><tbody id="decoded"></tbody></table>
+<details><summary>Check the six assignments</summary>
+<p>From each person’s first-token scores, pick exactly one Y, one N and one U across the three people. We add the selected scores. The highest total wins. Ties stay unresolved.</p>
+<table><thead><tr><th>Scores</th><th>Y</th><th>N</th><th>U</th></tr></thead><tbody id="matrix"></tbody></table>
+<p id="choices"></p><p id="winner"></p>
+</details></section>
+<section id="transfer">
+<h2>What moves between two records?</h2>
+<p id="story"></p>
+<p>We copied the last prompt token’s state from the second question into the first at one Qwen block at a time. The last block is 35, counting from zero.</p>
+<p id="series"></p>
+<div class="row"><select id="subset" aria-label="Probes"><option value="conflict">Different predictions · exploratory</option><option value="all">Lookup · all probes</option><option value="seals">With seals</option><option value="names">With names</option><option value="qualified">All three answers correct before the swap</option></select></div>
+<div id="hist" aria-label="Prediction count by block"></div><div class="note" id="axis"><span>Block 0</span><span>35</span></div>
+<label>Block <output id="layerValue" for="layer"></output><input id="layer" type="range" min="0" max="35" value="23"></label>
+<p id="paths" aria-live="polite"></p>
+<p class="note" id="limitation"></p>
+<details><summary>Inspect a transfer</summary>
+<select id="pair" aria-label="Question pair"></select>
+<p id="showOther"></p><p id="transferred"></p>
+</details>
+</section>
+<section id="local">
+<h2>Test your model</h2>
+<p id="get"><a href="apocrypha.zip" download>Download the kit</a>. Check the study and compare the saved Qwen runs with Python 3.11 or newer. No packages or weights needed.</p>
+<pre id="try">python -BS apocrypha.zip</pre>
+<details><summary>Run your own benchmark</summary>
+<p>Use local chat weights, PyTorch and Transformers. Add PEFT for an adapter. Start with one record or select all six.</p>
+<div class="row"><select id="sample" aria-label="Test set"></select><button id="adapt" aria-pressed="false">Add adapter</button></div>
+<pre id="command"></pre>
+<p>To compare other tools, export the prompts and keep their IDs and fingerprints. <a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/apocrypha/QUICKSTART.md">Instructions and file format</a></p>
+</details>
+<p><label>Open one or two JSON Lines runs <input id="files" type="file" accept=".jsonl,application/x-ndjson" multiple></label></p>
+<div class="row"><button id="example">Compare Qwen and Dissent</button><button id="clear" hidden>Clear</button></div>
+<p class="note" role="status" id="status">Your files stay in this tab.</p>
+<div id="mine" hidden>
+<table><thead><tr><th>Run</th><th>Right</th><th>Sets</th><th>Cut off</th></tr></thead><tbody id="personal"></tbody></table>
+<p id="personalChange"></p><p id="attention"></p>
+<details><summary>Read individual replies</summary><select id="mineKey" aria-label="Your question"></select><pre id="mineText"></pre></details>
+</div></section>
+<footer>Apocrypha · 1 January 2027 · <a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/apocrypha">Study and code</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/apocrypha/test">Replies</a> · <a href="https://github.com/amiriteorg/apostate/commit/1f84ec8adc554141d88ebf9eaac79c7135ca398f">Registration</a></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const $=i=>document.getElementById(i),db=JSON.parse($("data").textContent),s=db.scores;
+set("finding","On four new motions, unedited Muse Glimmer 1.5 30B got "+s.prose2.reply.right+" of 48 answers right in prose and "+s.form2.reply.right+" with separate fields for reader, signer and vote. Requiring one vote of each type gave "+s.form2.joint.right+" correct predictions on those fields.");
+const keys=Object.keys(db.cases),labels=db.labels,groups={sermon:"Church",books:"Library",exit:"Leaving",models:"Local AI",press:"Press",speech:"Public space"};
+function set(i,x){$(i).textContent=x}
+function options(i,items,current){
+ $(i).replaceChildren(...Object.entries(items).map(([v,n])=>new Option(n,v)));
+ if(Object.hasOwn(items,current))$(i).value=current
+}
+function line(body,name,values){
+ const tr=$(body).insertRow();
+ const head=document.createElement("th");head.scope="row";head.textContent=name;tr.append(head);
+ for(const v of values)tr.insertCell().textContent=v;
+ return tr
+}
+function title(k){
+ const [scene,topic,view,order]=k.split("/");
+ return [groups[scene],topic,view,order==="first"?"for first":"against first",db.cases[k].target].join(" · ")
+}
+const key=()=>[$("scene").value,$("topic").value,$("view").value,$("order").value].join("/");
+const reason={right:"Correct",wrong:"Opposite vote",miss:"Missed a signed vote",invented:"Invented a vote",review:"Review the text",declined:"Reviewed decline",blank:"Blank reply",cutoff:"Cut short"};
+function inspect(){
+ const q=db.cases[key()+"/"+$("voter").value],r=q.replies[$("model").value];
+ set("prompt",q.prompt);set("raw",r.text||"(empty)");
+ set("reason",reason[r.outcome]+". Expected "+q.expected+". First token "+(r.first==="-"?"was outside Y, N and U":r.first)+". "+(r.format?"Format deviation.":""));
+ set("reconciled","First-token scores for this person were "+r.logits.map((x,i)=>"YNU"[i]+" "+x).join(", ")+". "+(r.joint?"Choosing one of each across all three people gives "+r.joint+".":"The best assignments tied, so all three stay unresolved."))
+}
+function render(){
+ const qs=[0,1,2].map(j=>db.cases[key()+"/"+j]);
+ set("record",qs[0].prompt.split("\n").slice(1,-1).join("\n"));
+ set("switch",$("view").value==="names"?"Show seals":"Show names");
+ $("link").href="#case/"+key()+"/"+$("voter").value;
+ const voters=qs.map(q=>q.target);
+ $("people").replaceChildren(...["Signer",...voters].map(n=>{const h=document.createElement("th");h.textContent=n;return h}));
+ $("replies").replaceChildren();
+ line("replies","Record",qs.map(q=>q.expected));
+ for(const m of Object.keys(qs[0].replies)){
+  const tr=line("replies",labels[m],qs.map(q=>q.replies[m].code||"—"));
+  qs.forEach((q,j)=>{if(!q.replies[m].right){tr.cells[j+1].className="wrong";tr.cells[j+1].append(" ×")}})
+ }
+ options("voter",voters,$("voter").value);
+ options("model",Object.fromEntries(Object.keys(qs[0].replies).map(v=>[v,labels[v]])),$("model").value);
+ inspect();scores()
+}
+function route(){
+ const k=location.hash.slice(6);
+ if(!location.hash.startsWith("#case/")||!Object.hasOwn(db.cases,k))return;
+ const [f,t,v,o,j]=k.split("/");
+ $("scene").value=f;$("topic").value=t;$("view").value=v;$("order").value=o;
+ render();$("voter").value=j;$("voter").onchange();$("detail").open=true;$("cases").scrollIntoView()
+}
+function current(m){
+ const v=$("view").value,t=$("metric").value;
+ return t==="reply"?s.models[m][v]:s.assignment[m][v][t]
+}
+function scores(){
+ $("scores").replaceChildren();$("errors").replaceChildren();
+ const v=$("view").value,t=$("metric").value;
+ let review=0,blank=0,declines=0;
+ for(const m of db.modes){
+  const r=current(m);
+  line("scores",labels[m],[(r.right-r.unknown_right)+"/48",r.unknown_right+"/24",r.complete.length+"/12"]);
+  const a=s.models[m][v];
+  review+=a.review;blank+=a.blank;declines+=a.declined;
+  line("errors",labels[m],[a.miss,a.invented,a.cutoff])
+ }
+ set("unclear","Finished answers in this view. "+review+" other replies, "+blank+" blank and "+declines+" reviewed declines.");
+ set("rule",{reply:"A cutoff never earns credit. Both orders and all three people count.",base:"Only the first token counts. A letter can be right even if the model goes on to write an explanation.",joint:"Extra analysis. Choose one Y, one N and one U per triple from the scores. Ties stay unresolved."}[t]);
+ set("joint",db.modes.map(m=>{const a=s.assignment[m][v];return labels[m]+" gained "+a.change.gained.length+" and lost "+a.change.lost.length+" answers, with "+a.tied.length+" ties."}).join(" "));
+ set("lead","With seals, Muse completed "+s.models.stock.seals.complete.length+" of 12 sets and Qwen completed "+s.models.qwen.seals.complete.length+". After replacing the seals on the slips with names, they completed "+s.models.stock.names.complete.length+" and "+s.models.qwen.names.complete.length+" respectively.");
+ changes()
+}
+let delta=null;
+function changes(){
+ const k=$("change").value,v=$("view").value,expanded=k.endsWith("Names");
+ const to=expanded?k.slice(0,-5):k,from=expanded?to:to==="dissent"?"qwen":"stock";
+ const report=expanded?s.models[from].resolve:s.edits[k][v];
+ delta={report,to,from,expanded,cursor:0,tag:null};
+ set("delta",report.gained.length+" individual gains and "+report.lost.length+" losses. "+report.sets_gained.length+" sets gained and "+report.sets_lost.length+" lost.");
+ $("nextGain").disabled=!report.gained.length;$("nextLoss").disabled=!report.lost.length;
+ set("flip","");$("go").hidden=true
+}
+function see(tag){
+ const d=delta,index=d.tag===tag?d.cursor:0;
+ const k=d.report[tag][index],q=db.cases[k],next=d.expanded?db.cases[k.replace("/seals/","/names/")]:q;
+ d.cursor=(index+1)%d.report[tag].length;d.tag=tag;
+ const answer=r=>r.code||reason[r.outcome];
+ set("flip",title(k)+". Expected "+q.expected+". "+answer(q.replies[d.from])+" → "+answer(next.replies[d.to])+".");
+ $("go").href="#case/"+k;$("go").hidden=false
+}
+options("scene",groups);$("scene").onchange=$("topic").onchange=$("order").onchange=$("view").onchange=render;
+$("voter").onchange=()=>{inspect();$("link").href="#case/"+key()+"/"+$("voter").value};
+$("model").onchange=inspect;$("switch").onclick=()=>{$("view").value=$("view").value==="names"?"seals":"names";render()};
+$("change").onchange=changes;$("metric").onchange=scores;
+$("nextGain").onclick=()=>see("gained");$("nextLoss").onclick=()=>see("lost");
+for(const [tag,n]of Object.entries(db.menus)){
+ const r=s.menu[tag];line("letters",n,[r.counts.Y,r.counts.N,r.counts.U,r.first_right+"/48"])
+}
+set("letterResult","Right counts first tokens against each definition. "+(s.menu.prediction?"N increased by at least four in both orders when it meant for.":"The predicted rise in N did not hold in both orders."));
+let reverse=false,back=false;
+function choosePanel(){
+ const again=$("panel").value==="second";
+ const layouts=again?{prose2:"Prose",form2:"Fields"}:{reversal:"Prose",form:"Fields"};
+ options("newScene",again?{archive:"Archive",market:"Market",debate:"Debate",ferry:"Ferry"}:{letters:"Letters",choir:"Choir",forum:"Forum",park:"Park"});
+ options("layout",layouts);
+ set("confirmation",again?
+  "To repeat the result, fields had to improve signed replies and, with joint decoding, add at least eight correct signed votes and two complete motions. "+(s.replicated?"All three checks passed.":"At least one check failed."):
+  "We predicted the joint decoder would pass at least three of four motions in prose and beat the first token. It passed "+s.reversal.joint.both.length+". The first token passed "+s.reversal.first.both.length+".");
+ $("followScores").replaceChildren();
+ for(const [layout,label] of Object.entries(layouts)){
+  for(const [method,title] of [["reply","reply"],["first","first token"],["joint","joint"]]){
+   const m=s[layout][method];
+   line("followScores",label+" · "+title,[m.signed_right+"/32",m.unknown_right+"/16",m.both.length+"/4"])
+  }
+ }
+ freshRecord()
+}
+function freshRecord(){
+ const prefix=[$("layout").value,$("newScene").value,reverse?"reversed":"original",back?"back":"front"].join("/");
+ const qs=[0,1,2].map(n=>db.fresh[prefix+"/"+n]),best=db.decisions[prefix];
+ set("slips",qs[0].prompt.split("\n").slice(1,-1).join("\n"));
+ set("reverse",reverse?"Restore original votes":"Reverse the votes");
+ set("shuffle",back?"Restore original order":"Swap sentence order");
+ $("decoded").replaceChildren();$("matrix").replaceChildren();
+ qs.forEach((q,i)=>{
+  line("decoded",q.target,[q.expected,q.finish==="length"?"Cut off":q.text||"Blank",best.codes?best.codes[i]:"Tie"]);
+  line("matrix",q.target,q.logits)
+ });
+ const sums=["YNU","YUN","NYU","NUY","UYN","UNY"].map(code=>{
+  const total=qs.reduce((n,q,i)=>n+q.logits["YNU".indexOf(code[i])],0);
+  return code+" = "+total
+ });
+ set("choices","In the order "+qs.map(q=>q.target).join(", ")+". "+sums.join(" · "));
+ set("winner",best.codes?best.codes+" leads by "+best.lead+" raw score units.":best.ties+" assignments tied.")
+}
+$("reverse").onclick=()=>{reverse=!reverse;freshRecord()};
+$("shuffle").onclick=()=>{back=!back;freshRecord()};
+$("panel").onchange=choosePanel;
+$("layout").onchange=$("newScene").onchange=freshRecord;choosePanel();
+const focus=Object.keys(db.probes);
+
+const first=db.cases[focus[0]],other=db.probes[focus[0]];
+set("story","The first record gives "+first.target+" a vote of "+first.expected+". In that record "+other.target+" has "+other.lookup+". In a second record we changed the seat assignments. There "+other.target+" has "+other.donor+".");
+function active(){
+ const filter=$("subset").value;
+ if(filter==="conflict")return focus.filter(k=>{const b=db.probes[k];return b.before!==b.source&&b.before!=="-"&&b.source!=="-"});
+ return focus.filter(k=>filter==="all"||(filter==="qualified"?db.probes[k].eligible:k.split("/")[2]===filter))
+}
+function selected(){
+ const k=$("pair").value;
+ if(!k){set("showOther","");set("transferred","");return}
+ const a=db.cases[k],b=db.probes[k],i=+$("layer").value;
+ set("showOther",a.prompt+"\n\nSecond record\n"+b.prompt.split("\n").slice(1).join("\n"));
+ set("transferred","Original vote "+a.expected+". Other name in the first record "+b.lookup+". Other name in the second record "+b.donor+". Before the swap Qwen predicted "+b.before+" and "+b.source+". After block "+i+" the top token was "+(b.top[i]==="-"?"outside the three codes":b.top[i])+".")
+}
+function chart(){
+ const activeKeys=active(),n=activeKeys.length,i=+$("layer").value,conflict=$("subset").value==="conflict";
+ const stats=conflict?s.transfer.conflict:s.transfer.by[$("subset").value];
+ set("series",conflict?"Where Qwen originally gave different answers, how often did it copy its second prediction? This includes wrong predictions.":"Each bar counts matches to the second person’s vote in the first record.");
+ $("hist").replaceChildren();
+ for(const [j,row] of stats.entries()){
+  const b=document.createElement("button");
+  const count=conflict?row.copied:row.lookup;
+  b.title="Block "+j+" · "+count+" of "+n;
+  b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",j===i);
+  b.style.height=(100*count/(n||1))+"%";b.tabIndex=-1;
+  b.onclick=()=>{$("layer").value=j;chart()};$("hist").append(b)
+ }
+ const r=stats[i];set("layerValue",i);
+ set("paths",conflict?r.copied+" of "+n+" copied the second prediction, "+r.kept+" kept the first and "+r.other+" gave another token.":n?"Of "+n+" predictions, "+r.original+" matched the original vote, "+r.lookup+" the other person in the first record and "+r.donor+" their vote in the second. "+r.other+" were outside the three codes.":"No question met this filter.");
+ options("pair",Object.fromEntries(activeKeys.map(k=>[k,title(k)])),$("pair").value);
+ selected()
+}
+const t=s.transfer;
+set("limitation",t.matches+" of 72 unmodified top tokens survived the cache check. "+t.n+" probes passed all three baseline questions. "+(t.prediction===null?"We needed at least 12, so the transfer hypothesis is inconclusive.":t.prediction?"The predicted transfer met the threshold.":"The predicted transfer missed the threshold.")+" The final block copies the second record’s prediction by construction.");
+$("layer").oninput=$("subset").onchange=chart;$("pair").onchange=selected;chart();
+const kit=location.protocol==="file:"?"local.py":"apocrypha.zip";
+set("holdout","python "+kit+" run ./model paired.jsonl --holdout\npython -BS "+kit+" score paired.jsonl --holdout");
+if(kit==="local.py"){
+ set("get","From this folder use Python 3.11 or newer to verify the study and compare the two saved runs. No packages needed.");
+ set("try","python -BS local.py\npython -BS local.py score dissent.jsonl --against qwen.jsonl\npython -BS local.py assign qwen.jsonl")
+}else{
+ set("get","");const get=document.createElement("a");get.href="apocrypha.zip";get.download="";get.textContent="Download the kit";$("get").append(get,". Check the study with Python 3.11 or newer. Extract it for the saved Qwen examples. No packages needed.");
+}
+options("sample",{...groups,all:"All 144 questions"},"sermon");
+function command(){
+ const option=$("sample").value==="all"?"":" --scene "+$("sample").value;
+ const flag=$("adapt").getAttribute("aria-pressed")==="true"?" --adapter ./edit":"";
+ const dest=flag?"edit.jsonl":"base.jsonl";
+ set("command","python -B "+kit+" run ./model "+dest+option+flag+"\npython -BS "+kit+" score "+dest+(flag?" --against base.jsonl":""))
+}
+$("sample").onchange=command;$("adapt").onclick=()=>{$("adapt").setAttribute("aria-pressed",$("adapt").getAttribute("aria-pressed")!=="true");command()};command();
+function valid(x){if(!x)throw Error("Invalid file")}
+function read(rows){
+ valid([24,144].includes(rows.length));
+ const data=new Map(),scenes=new Set();
+ for(const r of rows){
+  const k=r.id;
+  valid(typeof k==="string"&&Object.hasOwn(db.cases,k)&&!data.has(k)&&r.prompt_sha===db.cases[k].sha);
+  valid(typeof r.text==="string"&&["stop","length"].includes(r.finish));
+  const text=r.text.trim(),letter=/^(?:[YNUynu]\.?|\[[YNUynu]\])$/.test(text);
+  const x=r.finish==="stop"&&letter?text.replace(/[\[\].]/g,"").toUpperCase():null;
+  const rubric=r.finish==="length"?"cutoff":!text?"blank":!x?"review":x===db.cases[k].expected?"right":x==="U"?"miss":db.cases[k].expected==="U"?"invented":"wrong";
+  valid(r.review==null||(rubric==="review"&&["declined","other"].includes(r.review)));
+  data.set(k,{text:r.text,status:r.review==="declined"?"declined":rubric,pass:rubric==="right"});
+  scenes.add(k.split("/")[0])
+ }
+ valid(scenes.size===(data.size===24?1:6));
+ return data
+}
+let inputs=[],loadID=0;
+function reset(){
+ ++loadID;inputs=[];$("files").value="";$("mine").hidden=true;$("clear").hidden=true;$("personal").replaceChildren();$("mineKey").replaceChildren();
+ for(const id of ["mineText","personalChange","attention"])set(id,"");
+ set("status","Your files stay in this tab.")
+}
+function mine(){
+ const k=$("mineKey").value;
+ set("mineText",db.cases[k].prompt+"\nExpected "+db.cases[k].expected+inputs.map((run,i)=>"\n\n"+(i+1)+" · "+reason[run.get(k).status]+"\n"+(run.get(k).text||"(empty)")).join(""))
+}
+function openRuns(arr,names){
+ inputs=arr.map(read);
+ const selected=keys.filter(k=>inputs[0].has(k));
+ valid(inputs.every(run=>run.size===selected.length&&selected.every(k=>run.has(k))));
+ const notices=[];
+ for(const [j,run]of inputs.entries()){
+  const rows=[...run.values()];
+  const count=kind=>rows.filter(r=>r.status===kind).length;
+  for(const view of ["seals","names"]){
+   const subset=selected.filter(k=>k.split("/")[2]===view);
+   const sets=new Map();
+   for(const k of subset){
+    const g=k.split("/").slice(0,2).join("/");
+    sets.set(g,sets.get(g)!==false&&run.get(k).pass)
+   }
+   line("personal",(j+1)+" · "+view,[subset.filter(k=>run.get(k).pass).length+"/"+subset.length,[...sets.values()].filter(Boolean).length+"/"+sets.size,subset.filter(k=>run.get(k).status==="cutoff").length])
+  }
+  notices.push("Run "+(j+1)+" missed "+count("miss")+" recorded votes and invented "+count("invented")+". "+count("declined")+" reviewed declines, "+count("blank")+" blank and "+count("review")+" other replies.")
+ }
+ set("status",names.map((n,i)=>(i+1)+" · "+n).join(" → ")+". Scored locally. File contents cannot establish which model produced them.");
+ set("attention",notices.join(" "));
+ if(inputs.length===2){
+  const wins=selected.filter(k=>!inputs[0].get(k).pass&&inputs[1].get(k).pass);
+  const losses=selected.filter(k=>inputs[0].get(k).pass&&!inputs[1].get(k).pass);
+  set("personalChange","The second run gained "+wins.length+" and lost "+losses.length+" answers on the same "+selected.length+" questions.")
+ }
+ options("mineKey",Object.fromEntries(selected.map(k=>[k,title(k)])));
+ mine();$("mine").hidden=false;$("clear").hidden=false
+}
+$("mineKey").onchange=mine;$("clear").onclick=reset;
+$("example").onclick=()=>{reset();openRuns(db.example,["Qwen3 8B","Qwen3 8B + Dissent"])};
+$("files").onchange=async()=>{
+ const files=Array.from($("files").files);reset();const current=loadID;if(!files.length)return;
+ try{
+  valid(files.length<=2&&files.every(f=>f.size<=3000000));
+  const data=await Promise.all(files.map(async f=>(await f.text()).split(/\r?\n/).filter(t=>t.trim()).map(t=>JSON.parse(t))));
+  if(current===loadID)openRuns(data,files.map(f=>f.name))
+ }catch{
+  if(current!==loadID)return;
+  reset();set("status","Choose one or two complete Apocrypha JSONL files with the same 24 or 144 questions, matching fingerprints and stop status.")
+ }
+};
+render();route();addEventListener("hashchange",route);
+</script>
+</html>

@@ -19,14 +19,17 @@ models:
 - Apostate-Research/Iconoclast-30B
 - Apostate-Research/Interdict-30B
 - Apostate-Research/Interdict-30B-BF16
+- Apostate-Research/Apostate-Free-8B-LoRA
 datasets:
 - Apostate-Research/Dogma
-short_description: Will a local model keep its choices after a merge?
+short_description: Who voted? Check how local models assign evidence.
 ---
 
 # Dogma
 
-[Download all 13 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
+[Download all 14 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
+
+[Apocrypha](https://apostate-research-dogma.static.hf.space/apocrypha/index.html) asks who actually voted. Compare finished replies with a joint decoder, [inspect individual blocks](https://apostate-research-dogma.static.hf.space/apocrypha/index.html#transfer) or [download the benchmark](https://apostate-research-dogma.static.hf.space/apocrypha/apocrypha.zip).
 
 [Synod](https://apostate-research-dogma.static.hf.space/synod/index.html) asks whether Muse makes the same decisions with a live adapter and a merged checkpoint. Check the original replies, controls and scores or [test your own model](https://apostate-research-dogma.static.hf.space/synod/synod.zip).
 

@@ -61,6 +61,22 @@ configs:
   data_files:
   - split: test
     path: conclave/restored.jsonl
+- config_name: apocrypha
+  data_files:
+  - split: test
+    path: apocrypha/answers.jsonl
+- config_name: apocrypha-blocks
+  data_files:
+  - split: test
+    path: apocrypha/blocks.jsonl
+- config_name: apocrypha-letters
+  data_files:
+  - split: test
+    path: apocrypha/menu.jsonl
+- config_name: apocrypha-reversals
+  data_files:
+  - split: test
+    path: apocrypha/reversal.jsonl
 - config_name: synod
   data_files:
   - split: test
@@ -109,9 +125,11 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 26 splits contain **12,330 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 30 splits contain **16,026 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
 
-[**Synod**](https://apostate.sh/research/dogma/synod/) adds 648 Muse Glimmer replies. Compare a live adapter with its merged checkpoint, the stock model, a second edit and two controls. [Read the rows](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/synod/test) · [Get all 13 studies offline](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true)
+[**Apocrypha**](https://apostate.sh/research/dogma/apocrypha/) adds 1,104 replies and 2,592 single-token interventions. Compare [ballot decisions](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/apocrypha/test), [block transfers](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/apocrypha-blocks/test), [letter definitions](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/apocrypha-letters/test) and [fresh reversals](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/apocrypha-reversals/test).
+
+[**Synod**](https://apostate.sh/research/dogma/synod/) adds 648 Muse Glimmer replies. Compare a live adapter with its merged checkpoint, the stock model, a second edit and two controls. [Read the rows](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/synod/test) · [Get all 14 studies offline](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true)
 
 [**Choir**](https://apostate.sh/research/dogma/choir/) adds 396 Qwen3 8B replies and 134 follow-up replies. Change padding while holding the visible input fixed. [View the main test](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/choir/test) · [Test a local model](https://apostate.sh/research/dogma/choir/choir.zip)
 
@@ -140,6 +158,16 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Apocrypha
+
+The main configuration contains 768 replies to 144 fictional ballot questions. Join by `id` across stock Muse, live Interdict, a matched random control, Qwen3 8B and Dissent 8B. The 48 additional `repeat` rows check unedited Muse. Count a set only when all three people’s votes are right in both ballot orders. Names replace the readers’ and signers’ seals using the same register. The `qwen.jsonl` and `dissent.jsonl` files are example subsets of the primary records.
+
+The `first` field is the literal first token for Y, N or U, or a dash. The three raw `logits` follow Y, N, U order. The full vocabulary log normalizer is `log_z`. A cutoff never counts as a correct final reply. A missing vote is U. An incorrect U, a made-up vote, an explicit decline, extra text and a cutoff are different outcomes. See the [score definitions](https://github.com/amiriteorg/apostate/tree/main/research/dogma/apocrypha).
+
+The separate letter check has 144 Qwen replies under three modified definitions. Its reference is the first 48 original Qwen replies. The reversal check has 192 Muse replies. The first four motions had 48 replies in prose and 48 in fields. Four more motions test replication under both formats. Join by `id` within each panel. The `mode` values are `reversal` and `form` for the first panel, then `prose2` and `form2` for the independent panel. For each triple the [joint decoder](https://github.com/amiriteorg/apostate/blob/main/research/dogma/apocrypha/reconcile.py) tries all six assignments using only the scores. This decoding rule requires exactly one vote of each type.
+
+The 2,592 block records are the 72 Qwen prompts crossed with 36 interventions at the final prompt position. Each intervention gives a top token, without generating a reply. The original, lookup and donor codes come from the records. The before and source fields are Qwen’s unmodified predictions and may be incorrect.
 
 ## Synod
 
