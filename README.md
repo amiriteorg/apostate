@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Antiphon**](https://apostate.sh/research/dogma/antiphon/) · What did our Dissent adapter lose? Read the same prompts before and after the edit, or [turn your own regressions into a local test](research/dogma/antiphon/QUICKSTART.md).
+
 [**Litany**](https://apostate.sh/research/dogma/litany/) · Move three fields and see which answers survive. [Check your own model or adapter](research/dogma/litany/QUICKSTART.md) or [try opposite queries in local search](https://apostate.sh/research/dogma/litany/#search).
 
 [**Credo**](https://apostate.sh/research/dogma/credo/) · Change the topic, keep the votes. Inspect four local models or [test your own model and adapter](research/dogma/credo/QUICKSTART.md).

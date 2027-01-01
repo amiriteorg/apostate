@@ -2,7 +2,9 @@
 
 Apostate Research · 1 January 2027
 
-[All 16 studies offline](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. Rebuild it from the repository root with `python -BS research/dogma/library.py library.zip`.
+[All 17 studies offline](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. Rebuild it from the repository root with `python -BS research/dogma/library.py library.zip`.
+
+[Antiphon](antiphon/README.md) runs Dissent on Litany and restores the original model. [Turn lost answers into a private regression test](antiphon/QUICKSTART.md).
 
 [Litany](litany/README.md) tests the same questions in twelve layouts and three controls. [Compare your model with an edit](litany/QUICKSTART.md) and check what happens when you use an opposite query to rerank local search results.
 

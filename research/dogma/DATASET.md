@@ -61,6 +61,14 @@ configs:
   data_files:
   - split: test
     path: conclave/restored.jsonl
+- config_name: antiphon
+  data_files:
+  - split: test
+    path: antiphon/pairs.jsonl
+- config_name: antiphon-controls
+  data_files:
+  - split: test
+    path: antiphon/controls.jsonl
 - config_name: litany
   data_files:
   - split: test
@@ -157,7 +165,9 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 38 splits contain **23,322 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 40 splits contain **24,138 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Antiphon**](https://apostate.sh/research/dogma/antiphon/) adds [720 matched pairs](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/antiphon/test) and [96 disabled-adapter checks](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/antiphon-controls/test). Inspect the losses of Dissent 8B, then [test your own edit](https://github.com/amiriteorg/apostate/blob/main/research/dogma/antiphon/QUICKSTART.md).
 
 [**Litany**](https://apostate.sh/research/dogma/litany/) adds [2,880 replies](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/litany/test), [1,152 ballot searches](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/litany-retrieval/test), [96 workspace searches](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/litany-transfer/test) and [864 saved vectors](https://huggingface.co/datasets/Apostate-Research/Dogma/tree/main/litany). Inspect a gain and a loss before trying the same comparison on your own data.
 
@@ -194,6 +204,12 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Antiphon
+
+Each row of `antiphon` contains one Litany prompt and two replies. `base` reuses Qwen3 8B from `litany`. `edit` applies Dissent with the same prompt tokens and batch position. Compare `effect` for newly correct answers (gain), newly wrong answers (loss), answers correct in both runs (kept) and answers wrong in both (miss). Use `case_id` across formats and `id` for a single layout. The predictions use only the 576 grid pairs. Three additional formats have 144 pairs. Each nested reply contains the text, stop condition, generated IDs and three first-token scores in Y, N, U order.
+
+`antiphon-controls` repeats the 48 prompts in `pipe-vsr` with Dissent disabled before and after collection. Join by `id` and check `phase`. The control and comparison files share baseline replies and questions. These are repeated measurements on eight fictional motions. [Predictions and protocol](https://github.com/amiriteorg/apostate/blob/cec89a67c4ebefcca518eb6dc5e8b0e4013cf87d/research/dogma/antiphon/PLAN.md).
 
 ## Litany
 

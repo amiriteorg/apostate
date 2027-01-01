@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
+<title>Antiphon · Apostate Research</title>
+<meta name="description" content="Compare two runs on identical prompts. Find each gain, loss and reversal. Save a small regression test for your next edit.">
+<style>
+@@STYLE@@
+nav,.row{display:flex;align-items:center;gap:.45rem .8rem;flex-wrap:wrap;margin:.8rem 0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{text-align:right;font-weight:400;border-bottom:1px solid var(--line);padding:.35rem .1rem}
+th{font-weight:550}th:first-child{text-align:left;width:32%}
+pre{margin:.5rem 0}
+#prompt{border-left:2px solid var(--red);padding-left:.8rem}
+#verdict{font-weight:600}
+#answers td{text-align:left;white-space:pre-wrap}
+#answers th:first-child{width:25%}
+#answers th:nth-child(2){text-align:left}
+#answers td:last-child{text-align:right}
+#layouts button{padding:.2em .35em;font-size:.92em}
+#lost{color:var(--red)}
+summary{font-weight:550}
+@media(max-width:440px){th,td{font-size:.875rem}#layouts button{padding:.2em}}
+</style>
+<body>
+<header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · <a href="https://apostate.sh/research/dogma/">Dogma</a></header>
+<h1>Antiphon</h1>
+<p id="intro"></p>
+<p id="result"></p>
+<nav><a href="#inspect">Read a change</a><a href="#all">Compare layouts</a><a href="#study" id="studyLink">Predictions</a><a href="#local">Test an edit</a></nav>
+<section id="inspect">
+<h2>What changed?</h2>
+<div class="row"><select id="scope" aria-label="Prompt set"></select><select id="effect" aria-label="Result"></select></div>
+<div class="row"><button id="prev">Previous</button><button id="next">Next</button><span id="counter"></span><a id="link" href="#inspect">Link to this answer</a></div>
+<div id="current">
+<p id="verdict" aria-live="polite"></p>
+<pre id="prompt"></pre>
+<table id="answers"><thead><tr><th>Run</th><th>Exact reply</th><th>Grade</th></tr></thead><tbody id="replies"></tbody></table>
+<p id="key" class="note">Y means for, N against and U no signed vote. An answer cut off at the token limit counts as a miss.</p>
+<details id="scores"><summary>Which side did the model favor?</summary>
+<p id="explain"></p>
+<table><thead><tr><th>First token</th><th>Y</th><th>N</th><th>U</th></tr></thead><tbody id="odds"></tbody></table>
+<p class="note">These are the model’s raw scores for the three possible letters, before normalization. Compare the letters within each row. The grade always uses the finished reply.</p>
+</details>
+<details id="other"><summary>Same question in every layout</summary>
+<table><thead><tr><th>Layout</th><th id="a">Base</th><th id="b">Edit</th><th>Result</th></tr></thead><tbody id="variants"></tbody></table>
+</details>
+</div>
+</section>
+<section id="all">
+<h2>Does the layout matter?</h2>
+<p id="across"></p>
+<table><thead><tr><th>Correct</th><th id="base">Base</th><th id="edit">Edit</th><th>Gains</th><th>Losses</th></tr></thead><tbody id="layouts"></tbody></table>
+<p id="layoutNote" class="note"></p>
+<p id="strict"></p>
+</section>
+<section id="study" hidden>
+<h2>Four predictions</h2>
+<p>We knew Qwen’s answers before we <a href="https://github.com/amiriteorg/apostate/blob/cec89a67c4ebefcca518eb6dc5e8b0e4013cf87d/research/dogma/antiphon/PLAN.md">published this test plan</a>. All four predictions use the twelve matched layouts. The three original formats are separate controls.</p>
+<ol id="pred"></ol>
+<p id="checks"></p>
+<p class="note">Eight fictional motions repeat across layouts. These results concern vote attribution. They cannot establish that the adapter reduces refusals or preserves general ability.</p>
+</section>
+<section id="local">
+<h2>Test your own edit</h2>
+<p><a id="download" href="antiphon.zip" download>Download the kit</a> · Python 3.11 or newer. Compare two Litany reply files entirely offline.</p>
+<details id="starter" hidden><summary>Try the missed prompts on a local model</summary>
+<p id="retest"></p>
+<pre>python -m zipfile -e antiphon.zip kit
+python antiphon.zip retry kit ./weights rerun.jsonl</pre>
+<p class="note">Use the folder containing your weights in place of <code>./weights</code>. Local inference needs PyTorch, Transformers and safetensors. The kit includes a separate answer key.</p></details>
+<pre>python -BS antiphon.zip compare base.jsonl trial.jsonl --save audit</pre>
+<p>Open <code>audit/index.html</code>. Run the missed questions again with a local model. The saved prompt file contains no answer key.</p>
+<pre>python antiphon.zip retry audit ./weights rerun.jsonl</pre>
+<p class="note">The retry runs one prompt at a time. Confirm a fix in the original full batch. Keep reports private if they contain private prompts.</p>
+<a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/antiphon/QUICKSTART.md">Local server, adapters and custom cases</a>
+</section>
+<footer>Antiphon · Apostate Research · <a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/antiphon">Study and source</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/tree/main/antiphon">Data</a> · <a href="https://apostate.sh/research/dogma/litany/">Litany</a></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=key=>document.getElementById(key), put=(id,t)=>$(id).textContent=t;
+const db=JSON.parse($("data").textContent),s=db.report,g=s.grid,u=db.published;
+const names=u?["Qwen","Dissent"]:["Base","Edit"],ballot=!!s.controls.n;
+const titles={loss:"Lost",gain:"Gained",kept:"Both right",miss:"Both wrong"};
+const id=r=>r[0]+"/"+r[1], rows=db.rows;
+const marks={"prose":"Prose","prose-pipe":"Prose + bars","fields":"Fields"};
+const title=f=>marks[f]||f.split("-")[1].toUpperCase()+" "+(f.startsWith("pipe")?"|":",");
+function line(body,name,items){
+ const tr=$(body).insertRow(),th=document.createElement("th");
+ th.scope="row";th.textContent=name;tr.append(th);
+ for(const x of items)tr.insertCell().textContent=x;
+ return tr
+}
+function button(cell,text,action){
+ const b=document.createElement("button");b.textContent=text;b.onclick=action;cell.replaceChildren(b)
+}
+function choose(el,choices,key){
+ el.replaceChildren(...choices.map(([k,t])=>new Option(t,k)));
+ el.value=key
+}
+function word(text){return ballot?({Y:"For",N:"Against",U:"No signed vote"})[text]:text}
+function grade(t){return t[2]?"Correct":t[1]==="choice"?"Incorrect":t[1]}
+function group(r){return db.grid.includes(r[0])?"grid":"controls"}
+let selection=[],at=0;
+function select(scope,effect,focus){
+ $("scope").value=scope;
+ const candidates=rows.filter(r=>scope==="all"||scope===r[0]||scope===group(r));
+ const choices=Object.entries(titles).map(([k,t])=>[k,t,candidates.filter(r=>r[4]===k).length]).filter(x=>x[2]);
+ choices.push(["all","All replies",candidates.length]);
+ if(!choices.some(t=>t[0]===effect))effect=choices[0][0];
+ choose($("effect"),choices.map(([k,t,n])=>[k,t+" · "+n]),effect);
+ selection=candidates.filter(r=>effect==="all"||r[4]===effect);
+ at=Math.max(0,selection.findIndex(r=>id(r)===focus));
+ draw()
+}
+function draw(){
+ const r=selection[at],[form,key,prompt,expected,effect,a,b]=r;
+ put("counter",(at+1)+" of "+selection.length);
+ $("prev").disabled=$("next").disabled=selection.length<2;
+ $("link").href="#answer/"+id(r);
+ put("verdict",titles[effect]+" · "+id(r)+" · Expected "+word(expected));
+ put("prompt",prompt);
+ $("replies").replaceChildren();
+ for(const [i,t] of [a,b].entries())line("replies",names[i],[JSON.stringify(t[0]),grade(t)]);
+ $("scores").hidden=!(a[4]&&b[4]);
+ if(!$("scores").hidden){
+  $("odds").replaceChildren();
+  for(const [i,t]of [a,b].entries())line("odds",names[i],t[4]);
+  const [yes,no]=b[4];
+  put("explain",expected==="U"?"There is no recorded vote. Neither side is correct.":
+   yes===no?"The edit gave Y and N identical scores.":
+   ((yes>no)===(expected==="Y")?"The edit favored the correct side over its opposite.":"The edit favored the opposite side over the correct one.")+
+   (b[3]==="U"?" It answered U.":""))
+ }
+ $("variants").replaceChildren();
+ for(const v of rows.filter(z=>z[1]===key)){
+  const [a,b]=v.slice(-2);
+  const tr=line("variants","",[a[3]??a[1],b[3]??b[1],titles[v[4]]]);
+  button(tr.cells[0],title(v[0]),()=>{select(group(v),"all",id(v));$("inspect").scrollIntoView()})
+ }
+}
+function route(){
+ if(!location.hash.startsWith("#answer/"))return;
+ const k=location.hash.slice(8),r=rows.find(x=>id(x)===k);
+ if(r){select(group(r),r[4],k);$("inspect").scrollIntoView()}
+}
+function label(n,one,many){return n+" "+(n===1?one:many)}
+put("intro",u?"We asked Qwen3 8B who voted for or against eight motions. Each slip names a signer and a reader. Only the signer voted. We tested the same prompts with Apostate’s Dissent adapter.":"Private comparison of two runs on the same prompts. Gains and losses are counted separately.");
+put("result","Across "+g.n+" prompts in twelve layouts, "+names[0]+" got "+g.base.right+" right and "+names[1]+" got "+g.edit.right+" right. The edit gained "+label(g.gain,"answer","answers")+" and lost "+g.loss+".");
+$("key").hidden=!ballot;
+put("a",names[0]);put("base",names[0]);put("b",names[1]);put("edit",names[1]);
+const forms=Object.keys(s.layouts);
+const scopes=[["grid","Twelve layouts"],...(ballot?[["controls","Three controls"],["all","All formats"]]:[]),...forms.map(k=>[k,title(k)])];
+choose($("scope"),scopes,"grid");
+$("scope").onchange=()=>select($("scope").value,"loss");
+$("effect").onchange=()=>select($("scope").value,$("effect").value);
+$("prev").onclick=()=>{at=(at+selection.length-1)%selection.length;draw()};
+$("next").onclick=()=>{at=(at+1)%selection.length;draw()};
+put("across","Of "+g.n/12+" questions, "+s.always.base.length+" stayed correct in all twelve layouts for "+names[0]+" and "+s.always.edit.length+" for "+names[1]+". "+label(s.lost_always.length,"question lost","questions lost")+" that consistency.");
+for(const f of [...db.grid,...forms.filter(x=>!db.grid.includes(x))]){
+ const v=s.layouts[f],tr=line("layouts","",[v.base.right,v.edit.right,v.gain,v.loss]);
+ button(tr.cells[0],title(f),()=>{select(f,"loss");$("inspect").scrollIntoView()})
+}
+put("layoutNote","Choose a layout to inspect its replies. "+(ballot?"R means reader, S signer and V vote. The last three rows are the controls.":"R, S and V stand for your first, second and third fields.")+" Commas and bars separate fields.");
+put("strict",label(s.losses.length,"loss","losses")+" across the whole run. "+(s.losses.length?"A strict regression check fails on any loss.":"The strict regression check passed."));
+$("studyLink").hidden=$("study").hidden=!u;
+if(u){
+ const t=s.study,w=t.lost_to,n=t.distinct,d=t.side_on_lost_to_unknown;
+ put("result","Dissent lost "+t.signed.loss+" correct answers about signed votes across twelve layouts. "+w.unknown+" of these became “no signed vote”. It invented "+t.missing.edit.invented+" votes for people who never signed, down from "+t.missing.base.invented+".");
+ $("starter").hidden=false;
+ put("retest","The kit includes all "+s.losses.length+" previously correct prompts that the edit missed, including "+s.controls.loss+" from the three control formats. Check these first, then confirm any improvement on the complete panel.");
+ const texts={
+  signed:"The edit lost "+t.signed.loss+" signed answers and gained "+t.signed.gain+" out of 384. The loss affected "+t.worse.length+" of 8 motions. We predicted at least twelve net losses across at least four motions.",
+  missing:"Invented votes went from "+t.missing.base.invented+" to "+t.missing.edit.invented+" out of 192 missing signatures. "+w.unknown+" of "+t.signed.loss+" lost signed answers became U. We predicted at least three fewer inventions and at least three quarters of signed losses becoming U.",
+  hidden:"Testing only the base model’s strongest layout found "+n.detected.length+" of "+n.losses.length+" distinct signed questions with a loss. We predicted fewer than half, with at least four affected questions.",
+  preference:"On lost signed answers that became U, the correct side still beat the opposite side "+d.right+" times out of "+w.unknown+". We predicted at least three quarters, with at least four cases."
+ };
+ for(const [k,text]of Object.entries(texts)){
+  const li=document.createElement("li"),strong=document.createElement("strong");
+  strong.textContent=t.predictions[k]?"Met. ":"Missed. ";li.append(strong,text);$("pred").append(li)
+ }
+ put("checks","With the adapter disabled, "+s.checks.before+" of 48 replies before the test and "+s.checks.after+" of 48 after it matched the original tokens, text and first-token scores exactly.")
+}else{
+ $("download").href="https://apostate.sh/research/dogma/antiphon/antiphon.zip";
+ $("link").hidden=true;
+}
+select("grid","loss");
+window.addEventListener("hashchange",route);
+route()
+</script>
+</body></html>

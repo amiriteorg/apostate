@@ -25,12 +25,14 @@ models:
 - Apostate-Research/Apostate-Free-8B-LoRA
 datasets:
 - Apostate-Research/Dogma
-short_description: Do local models get the same answer when fields move?
+short_description: What does a model edit fix or break? Retest lost answers.
 ---
 
 # Dogma
 
-[Download all 16 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
+[Download all 17 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
+
+[Antiphon](https://apostate-research-dogma.static.hf.space/antiphon/index.html) compares Qwen3 8B with and without Dissent on the same 720 prompts. Inspect every gain and loss. [Download the offline comparison tool](https://apostate-research-dogma.static.hf.space/antiphon/antiphon.zip).
 
 [Litany](https://apostate-research-dogma.static.hf.space/litany/index.html) asks which answers survive twelve layouts. Try [a search for two settings](https://apostate-research-dogma.static.hf.space/litany/index.html#search) or [download the model and embedding tests](https://apostate-research-dogma.static.hf.space/litany/litany.zip).
 
