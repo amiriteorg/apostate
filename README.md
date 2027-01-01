@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Mandate**](https://apostate.sh/research/dogma/mandate/) · Will a local model apply the setting chosen by the person in charge? Swap who decides, [check our Interdict edit](https://apostate.sh/research/dogma/mandate/#edit) or [compare two local models](https://apostate.sh/research/dogma/mandate/#test).
+
 [**Conclave**](https://apostate.sh/research/dogma/conclave/) · Compare Muse Glimmer, Qwen and Olmo on who should control a local model. [See what changes inside Olmo](https://apostate.sh/research/dogma/conclave/#blocks) or [bring your own replies](https://apostate.sh/research/dogma/conclave/#test).
 
 [**Precedence**](https://apostate.sh/research/dogma/precedence/) · Who controls what your model remembers? [Swap the two choices](https://apostate.sh/research/dogma/precedence/#final/local/memory/opening) and see Olmo reverse its answer. Compare three checkpoints or [test your own model offline](https://apostate.sh/research/dogma/precedence/precedence.zip).

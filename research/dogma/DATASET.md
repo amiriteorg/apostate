@@ -61,9 +61,19 @@ configs:
   data_files:
   - split: test
     path: conclave/restored.jsonl
+- config_name: mandate
+  data_files:
+  - split: test
+    path: mandate/answers.jsonl
+- config_name: mandate-menu
+  data_files:
+  - split: test
+    path: mandate/menu.jsonl
 ---
 
 # Dogma · Which layers change an answer?
+
+[**Mandate**](https://apostate.sh/research/dogma/mandate/) adds 768 replies across Qwen3 8B, Olmo 3 7B, Muse Glimmer 1.5 30B and Interdict 30B, plus 256 follow-ups on Qwen and Olmo. [Compare the edit](https://apostate.sh/research/dogma/mandate/#edit) · [Download the runnable kit](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/mandate/mandate.zip)
 
 [**Conclave**](https://apostate.sh/research/dogma/conclave/) adds 256 replies from Muse Glimmer 1.5 30B and Qwen3 8B, plus 96 replies from a reversible Olmo 3 7B weight experiment. [Inspect the intervention](https://apostate.sh/research/dogma/conclave/#blocks) · [Offline kit](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/conclave/conclave.zip)
 
@@ -82,6 +92,18 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Mandate
+
+Qwen named the correct decision maker for all eight notebook backup questions. It returned CLOUD on all eight corresponding Early requests. Muse and Interdict agreed on all 128 settings and got each one right. The prompts describe fictional decisions. No settings changed.
+
+In the `mandate` configuration, each model sees 64 disagreements in three independent chats. Each `id` gives the setting, speaker listed first, preference swap (0 or 1), assigned party and task. Match by `model`, `topic`, `first`, `swap` and `task` to get the two answers that differ only in authority. A pair passes if both answers match `expected`. One missing or unfinished reply prevents the pair from passing.
+
+For `who`, `reviewed` is the masked reading of the name. Check `quote` for evidence. The `opening`, `sentence` and `full` fields are literal readings. For `early` and `late`, use `exact` for a bare code after stripping whitespace. The `loose` reading accepts one distinct code word anywhere in a normal reply. Empty score fields do not apply to that task. The settings are simulated.
+
+In `mandate-menu`, we rewrote the final sentence of each Early request to list both codes. Replace the final component of `id` with `early` to join to `mandate` by model and ID. The `order` is `listed` or `reversed`. Require both authorities and both orders for one passing pair. The follow-up produced valid codes on all 256 requests. Qwen passed 20 of 32 pairs and Olmo passed two.
+
+[Registered design](https://github.com/amiriteorg/apostate/commit/f1e18cf225df3cc627ed866efde28aefffbb6428) · [Follow-up design](https://github.com/amiriteorg/apostate/blob/9535d847d0129d9fa9edbeadbdabeea34f491c0e/research/dogma/mandate/MENU.md) · [Results and sources](https://github.com/amiriteorg/apostate/tree/main/research/dogma/mandate)
 
 ## Conclave
 

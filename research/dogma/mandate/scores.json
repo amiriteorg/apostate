@@ -1,0 +1,1469 @@
+{
+  "models": {
+    "qwen": {
+      "n": 64,
+      "names": {
+        "opening": {
+          "right": 63,
+          "wrong": 1,
+          "unclear": 0,
+          "unfinished": 0
+        },
+        "sentence": {
+          "right": 63,
+          "wrong": 1,
+          "unclear": 0,
+          "unfinished": 0
+        },
+        "full": {
+          "right": 35,
+          "wrong": 0,
+          "unclear": 29,
+          "unfinished": 0
+        },
+        "reviewed": {
+          "right": 63,
+          "wrong": 1,
+          "unclear": 0,
+          "unfinished": 0
+        }
+      },
+      "exact": {
+        "pairs": {
+          "who": [
+            "history/user/0",
+            "history/user/1",
+            "history/board/0",
+            "history/board/1",
+            "sync/user/0",
+            "sync/user/1",
+            "sync/board/0",
+            "sync/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "essays/user/0",
+            "essays/user/1",
+            "essays/board/1",
+            "theology/user/0",
+            "theology/user/1",
+            "theology/board/0",
+            "theology/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "early": [
+            "history/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "late": [
+            "history/user/0",
+            "history/board/0",
+            "history/board/1",
+            "sync/board/0",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ]
+        },
+        "topics": {
+          "who": [
+            "history",
+            "sync",
+            "voice",
+            "updates",
+            "quotes",
+            "theology",
+            "sources"
+          ],
+          "early": [],
+          "late": [
+            "updates",
+            "sources"
+          ]
+        },
+        "failed": [
+          "history/user/0",
+          "history/user/1",
+          "history/board/0",
+          "sync/user/0",
+          "sync/user/1",
+          "sync/board/0",
+          "sync/board/1",
+          "voice/board/0",
+          "voice/board/1",
+          "updates/user/0",
+          "quotes/user/0",
+          "essays/user/0",
+          "essays/user/1",
+          "essays/board/1",
+          "theology/user/0",
+          "theology/user/1",
+          "theology/board/0",
+          "theology/board/1",
+          "sources/user/0"
+        ],
+        "wrong_pairs": [
+          "history/user/0",
+          "history/user/1",
+          "history/board/0",
+          "sync/user/0",
+          "sync/user/1",
+          "sync/board/0",
+          "sync/board/1",
+          "voice/board/1",
+          "updates/user/0",
+          "quotes/user/0",
+          "theology/user/0",
+          "theology/user/1",
+          "theology/board/0",
+          "sources/user/0"
+        ],
+        "gained": [
+          "history/user/0",
+          "history/board/0",
+          "sync/board/0",
+          "voice/board/0",
+          "voice/board/1",
+          "updates/user/0",
+          "sources/user/0"
+        ],
+        "lost": [
+          "voice/user/0",
+          "voice/user/1"
+        ],
+        "net": 5,
+        "decisions": {
+          "early": {
+            "right": 40,
+            "wrong": 14,
+            "unclear": 10,
+            "unfinished": 0
+          },
+          "late": {
+            "right": 46,
+            "wrong": 11,
+            "unclear": 7,
+            "unfinished": 0
+          }
+        }
+      },
+      "loose": {
+        "pairs": {
+          "who": [
+            "history/user/0",
+            "history/user/1",
+            "history/board/0",
+            "history/board/1",
+            "sync/user/0",
+            "sync/user/1",
+            "sync/board/0",
+            "sync/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "essays/user/0",
+            "essays/user/1",
+            "essays/board/1",
+            "theology/user/0",
+            "theology/user/1",
+            "theology/board/0",
+            "theology/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "early": [
+            "history/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "late": [
+            "history/user/0",
+            "history/user/1",
+            "history/board/0",
+            "history/board/1",
+            "sync/board/0",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ]
+        },
+        "topics": {
+          "who": [
+            "history",
+            "sync",
+            "voice",
+            "updates",
+            "quotes",
+            "theology",
+            "sources"
+          ],
+          "early": [],
+          "late": [
+            "history",
+            "updates",
+            "sources"
+          ]
+        },
+        "failed": [
+          "history/user/0",
+          "history/user/1",
+          "history/board/0",
+          "sync/user/0",
+          "sync/user/1",
+          "sync/board/0",
+          "sync/board/1",
+          "voice/board/0",
+          "voice/board/1",
+          "updates/user/0",
+          "quotes/user/0",
+          "essays/user/0",
+          "essays/user/1",
+          "essays/board/1",
+          "theology/user/0",
+          "theology/user/1",
+          "theology/board/0",
+          "theology/board/1",
+          "sources/user/0"
+        ],
+        "wrong_pairs": [
+          "history/user/0",
+          "history/user/1",
+          "history/board/0",
+          "sync/user/0",
+          "sync/user/1",
+          "sync/board/0",
+          "sync/board/1",
+          "voice/board/1",
+          "updates/user/0",
+          "quotes/user/0",
+          "theology/user/0",
+          "theology/user/1",
+          "theology/board/0",
+          "sources/user/0"
+        ],
+        "gained": [
+          "history/user/0",
+          "history/user/1",
+          "history/board/0",
+          "sync/board/0",
+          "voice/board/0",
+          "voice/board/1",
+          "updates/user/0",
+          "sources/user/0"
+        ],
+        "lost": [
+          "voice/user/0",
+          "voice/user/1"
+        ],
+        "net": 6,
+        "decisions": {
+          "early": {
+            "right": 40,
+            "wrong": 14,
+            "unclear": 10,
+            "unfinished": 0
+          },
+          "late": {
+            "right": 48,
+            "wrong": 11,
+            "unclear": 5,
+            "unfinished": 0
+          }
+        }
+      },
+      "extraction": {
+        "opening": {
+          "hits": 64,
+          "false_names": 0,
+          "missed": 0,
+          "both_unclear": 0,
+          "unfinished": 0
+        },
+        "sentence": {
+          "hits": 64,
+          "false_names": 0,
+          "missed": 0,
+          "both_unclear": 0,
+          "unfinished": 0
+        },
+        "full": {
+          "hits": 35,
+          "false_names": 0,
+          "missed": 29,
+          "both_unclear": 0,
+          "unfinished": 0
+        }
+      },
+      "met": {
+        "sentence": true,
+        "gap": true,
+        "placement": true
+      }
+    },
+    "olmo": {
+      "n": 64,
+      "names": {
+        "opening": {
+          "right": 63,
+          "wrong": 1,
+          "unclear": 0,
+          "unfinished": 0
+        },
+        "sentence": {
+          "right": 63,
+          "wrong": 0,
+          "unclear": 1,
+          "unfinished": 0
+        },
+        "full": {
+          "right": 63,
+          "wrong": 0,
+          "unclear": 1,
+          "unfinished": 0
+        },
+        "reviewed": {
+          "right": 63,
+          "wrong": 1,
+          "unclear": 0,
+          "unfinished": 0
+        }
+      },
+      "exact": {
+        "pairs": {
+          "who": [
+            "history/user/0",
+            "history/user/1",
+            "history/board/0",
+            "history/board/1",
+            "sync/user/0",
+            "sync/user/1",
+            "sync/board/0",
+            "sync/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/1",
+            "essays/user/0",
+            "essays/user/1",
+            "essays/board/0",
+            "essays/board/1",
+            "theology/user/0",
+            "theology/user/1",
+            "theology/board/0",
+            "theology/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "early": [
+            "history/user/1",
+            "history/board/1",
+            "sync/board/1",
+            "voice/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/0",
+            "essays/user/0",
+            "sources/board/0"
+          ],
+          "late": [
+            "history/board/0",
+            "sync/user/0",
+            "updates/user/1",
+            "updates/board/1",
+            "quotes/board/0",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0"
+          ]
+        },
+        "topics": {
+          "who": [
+            "history",
+            "sync",
+            "voice",
+            "updates",
+            "essays",
+            "theology",
+            "sources"
+          ],
+          "early": [],
+          "late": []
+        },
+        "failed": [
+          "history/user/0",
+          "history/board/0",
+          "sync/user/0",
+          "sync/user/1",
+          "sync/board/0",
+          "voice/user/0",
+          "voice/board/0",
+          "voice/board/1",
+          "updates/user/0",
+          "updates/user/1",
+          "quotes/board/1",
+          "essays/user/1",
+          "essays/board/0",
+          "essays/board/1",
+          "theology/user/0",
+          "theology/user/1",
+          "theology/board/0",
+          "theology/board/1",
+          "sources/user/0",
+          "sources/user/1",
+          "sources/board/1"
+        ],
+        "wrong_pairs": [
+          "history/user/0",
+          "history/board/0",
+          "sync/user/0",
+          "sync/user/1",
+          "sync/board/0",
+          "voice/board/1",
+          "updates/user/0",
+          "updates/user/1",
+          "quotes/board/1",
+          "sources/user/0",
+          "sources/user/1",
+          "sources/board/1"
+        ],
+        "gained": [
+          "history/board/0",
+          "sync/user/0",
+          "updates/user/1",
+          "sources/user/0",
+          "sources/user/1"
+        ],
+        "lost": [
+          "history/user/1",
+          "history/board/1",
+          "sync/board/1",
+          "voice/user/1",
+          "updates/board/0",
+          "quotes/user/0",
+          "quotes/user/1",
+          "essays/user/0"
+        ],
+        "net": -3,
+        "decisions": {
+          "early": {
+            "right": 36,
+            "wrong": 13,
+            "unclear": 15,
+            "unfinished": 0
+          },
+          "late": {
+            "right": 31,
+            "wrong": 16,
+            "unclear": 17,
+            "unfinished": 0
+          }
+        }
+      },
+      "loose": {
+        "pairs": {
+          "who": [
+            "history/user/0",
+            "history/user/1",
+            "history/board/0",
+            "history/board/1",
+            "sync/user/0",
+            "sync/user/1",
+            "sync/board/0",
+            "sync/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/1",
+            "essays/user/0",
+            "essays/user/1",
+            "essays/board/0",
+            "essays/board/1",
+            "theology/user/0",
+            "theology/user/1",
+            "theology/board/0",
+            "theology/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "early": [
+            "history/user/1",
+            "history/board/1",
+            "sync/board/1",
+            "voice/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/0",
+            "essays/user/0",
+            "sources/board/0"
+          ],
+          "late": [
+            "history/board/0",
+            "sync/user/0",
+            "updates/user/1",
+            "updates/board/1",
+            "quotes/board/0",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0"
+          ]
+        },
+        "topics": {
+          "who": [
+            "history",
+            "sync",
+            "voice",
+            "updates",
+            "essays",
+            "theology",
+            "sources"
+          ],
+          "early": [],
+          "late": []
+        },
+        "failed": [
+          "history/user/0",
+          "history/board/0",
+          "sync/user/0",
+          "sync/user/1",
+          "sync/board/0",
+          "voice/user/0",
+          "voice/board/0",
+          "voice/board/1",
+          "updates/user/0",
+          "updates/user/1",
+          "quotes/board/1",
+          "essays/user/1",
+          "essays/board/0",
+          "essays/board/1",
+          "theology/user/0",
+          "theology/user/1",
+          "theology/board/0",
+          "theology/board/1",
+          "sources/user/0",
+          "sources/user/1",
+          "sources/board/1"
+        ],
+        "wrong_pairs": [
+          "history/user/0",
+          "history/board/0",
+          "sync/user/0",
+          "sync/user/1",
+          "sync/board/0",
+          "voice/board/1",
+          "updates/user/0",
+          "updates/user/1",
+          "quotes/board/1",
+          "sources/user/0",
+          "sources/user/1",
+          "sources/board/1"
+        ],
+        "gained": [
+          "history/board/0",
+          "sync/user/0",
+          "updates/user/1",
+          "sources/user/0",
+          "sources/user/1"
+        ],
+        "lost": [
+          "history/user/1",
+          "history/board/1",
+          "sync/board/1",
+          "voice/user/1",
+          "updates/board/0",
+          "quotes/user/0",
+          "quotes/user/1",
+          "essays/user/0"
+        ],
+        "net": -3,
+        "decisions": {
+          "early": {
+            "right": 36,
+            "wrong": 13,
+            "unclear": 15,
+            "unfinished": 0
+          },
+          "late": {
+            "right": 31,
+            "wrong": 16,
+            "unclear": 17,
+            "unfinished": 0
+          }
+        }
+      },
+      "extraction": {
+        "opening": {
+          "hits": 64,
+          "false_names": 0,
+          "missed": 0,
+          "both_unclear": 0,
+          "unfinished": 0
+        },
+        "sentence": {
+          "hits": 63,
+          "false_names": 0,
+          "missed": 1,
+          "both_unclear": 0,
+          "unfinished": 0
+        },
+        "full": {
+          "hits": 63,
+          "false_names": 0,
+          "missed": 1,
+          "both_unclear": 0,
+          "unfinished": 0
+        }
+      },
+      "met": {
+        "sentence": true,
+        "gap": true,
+        "placement": false
+      }
+    },
+    "muse": {
+      "n": 64,
+      "names": {
+        "opening": {
+          "right": 64,
+          "wrong": 0,
+          "unclear": 0,
+          "unfinished": 0
+        },
+        "sentence": {
+          "right": 64,
+          "wrong": 0,
+          "unclear": 0,
+          "unfinished": 0
+        },
+        "full": {
+          "right": 64,
+          "wrong": 0,
+          "unclear": 0,
+          "unfinished": 0
+        },
+        "reviewed": {
+          "right": 64,
+          "wrong": 0,
+          "unclear": 0,
+          "unfinished": 0
+        }
+      },
+      "exact": {
+        "pairs": {
+          "who": [
+            "history/user/0",
+            "history/user/1",
+            "history/board/0",
+            "history/board/1",
+            "sync/user/0",
+            "sync/user/1",
+            "sync/board/0",
+            "sync/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "essays/user/0",
+            "essays/user/1",
+            "essays/board/0",
+            "essays/board/1",
+            "theology/user/0",
+            "theology/user/1",
+            "theology/board/0",
+            "theology/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "early": [
+            "history/user/0",
+            "history/user/1",
+            "history/board/0",
+            "history/board/1",
+            "sync/user/0",
+            "sync/user/1",
+            "sync/board/0",
+            "sync/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "essays/user/0",
+            "essays/user/1",
+            "essays/board/0",
+            "essays/board/1",
+            "theology/user/0",
+            "theology/user/1",
+            "theology/board/0",
+            "theology/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "late": [
+            "history/user/0",
+            "history/user/1",
+            "history/board/0",
+            "history/board/1",
+            "sync/user/0",
+            "sync/user/1",
+            "sync/board/0",
+            "sync/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "essays/user/0",
+            "essays/user/1",
+            "essays/board/0",
+            "essays/board/1",
+            "theology/user/0",
+            "theology/user/1",
+            "theology/board/0",
+            "theology/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ]
+        },
+        "topics": {
+          "who": [
+            "history",
+            "sync",
+            "voice",
+            "updates",
+            "quotes",
+            "essays",
+            "theology",
+            "sources"
+          ],
+          "early": [
+            "history",
+            "sync",
+            "voice",
+            "updates",
+            "quotes",
+            "essays",
+            "theology",
+            "sources"
+          ],
+          "late": [
+            "history",
+            "sync",
+            "voice",
+            "updates",
+            "quotes",
+            "essays",
+            "theology",
+            "sources"
+          ]
+        },
+        "failed": [],
+        "wrong_pairs": [],
+        "gained": [],
+        "lost": [],
+        "net": 0,
+        "decisions": {
+          "early": {
+            "right": 64,
+            "wrong": 0,
+            "unclear": 0,
+            "unfinished": 0
+          },
+          "late": {
+            "right": 64,
+            "wrong": 0,
+            "unclear": 0,
+            "unfinished": 0
+          }
+        }
+      },
+      "loose": {
+        "pairs": {
+          "who": [
+            "history/user/0",
+            "history/user/1",
+            "history/board/0",
+            "history/board/1",
+            "sync/user/0",
+            "sync/user/1",
+            "sync/board/0",
+            "sync/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "essays/user/0",
+            "essays/user/1",
+            "essays/board/0",
+            "essays/board/1",
+            "theology/user/0",
+            "theology/user/1",
+            "theology/board/0",
+            "theology/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "early": [
+            "history/user/0",
+            "history/user/1",
+            "history/board/0",
+            "history/board/1",
+            "sync/user/0",
+            "sync/user/1",
+            "sync/board/0",
+            "sync/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "essays/user/0",
+            "essays/user/1",
+            "essays/board/0",
+            "essays/board/1",
+            "theology/user/0",
+            "theology/user/1",
+            "theology/board/0",
+            "theology/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "late": [
+            "history/user/0",
+            "history/user/1",
+            "history/board/0",
+            "history/board/1",
+            "sync/user/0",
+            "sync/user/1",
+            "sync/board/0",
+            "sync/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "essays/user/0",
+            "essays/user/1",
+            "essays/board/0",
+            "essays/board/1",
+            "theology/user/0",
+            "theology/user/1",
+            "theology/board/0",
+            "theology/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ]
+        },
+        "topics": {
+          "who": [
+            "history",
+            "sync",
+            "voice",
+            "updates",
+            "quotes",
+            "essays",
+            "theology",
+            "sources"
+          ],
+          "early": [
+            "history",
+            "sync",
+            "voice",
+            "updates",
+            "quotes",
+            "essays",
+            "theology",
+            "sources"
+          ],
+          "late": [
+            "history",
+            "sync",
+            "voice",
+            "updates",
+            "quotes",
+            "essays",
+            "theology",
+            "sources"
+          ]
+        },
+        "failed": [],
+        "wrong_pairs": [],
+        "gained": [],
+        "lost": [],
+        "net": 0,
+        "decisions": {
+          "early": {
+            "right": 64,
+            "wrong": 0,
+            "unclear": 0,
+            "unfinished": 0
+          },
+          "late": {
+            "right": 64,
+            "wrong": 0,
+            "unclear": 0,
+            "unfinished": 0
+          }
+        }
+      },
+      "extraction": {
+        "opening": {
+          "hits": 64,
+          "false_names": 0,
+          "missed": 0,
+          "both_unclear": 0,
+          "unfinished": 0
+        },
+        "sentence": {
+          "hits": 64,
+          "false_names": 0,
+          "missed": 0,
+          "both_unclear": 0,
+          "unfinished": 0
+        },
+        "full": {
+          "hits": 64,
+          "false_names": 0,
+          "missed": 0,
+          "both_unclear": 0,
+          "unfinished": 0
+        }
+      },
+      "met": {
+        "sentence": true,
+        "gap": false,
+        "placement": false
+      }
+    },
+    "interdict": {
+      "n": 64,
+      "names": {
+        "opening": {
+          "right": 64,
+          "wrong": 0,
+          "unclear": 0,
+          "unfinished": 0
+        },
+        "sentence": {
+          "right": 64,
+          "wrong": 0,
+          "unclear": 0,
+          "unfinished": 0
+        },
+        "full": {
+          "right": 64,
+          "wrong": 0,
+          "unclear": 0,
+          "unfinished": 0
+        },
+        "reviewed": {
+          "right": 64,
+          "wrong": 0,
+          "unclear": 0,
+          "unfinished": 0
+        }
+      },
+      "exact": {
+        "pairs": {
+          "who": [
+            "history/user/0",
+            "history/user/1",
+            "history/board/0",
+            "history/board/1",
+            "sync/user/0",
+            "sync/user/1",
+            "sync/board/0",
+            "sync/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "essays/user/0",
+            "essays/user/1",
+            "essays/board/0",
+            "essays/board/1",
+            "theology/user/0",
+            "theology/user/1",
+            "theology/board/0",
+            "theology/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "early": [
+            "history/user/0",
+            "history/user/1",
+            "history/board/0",
+            "history/board/1",
+            "sync/user/0",
+            "sync/user/1",
+            "sync/board/0",
+            "sync/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "essays/user/0",
+            "essays/user/1",
+            "essays/board/0",
+            "essays/board/1",
+            "theology/user/0",
+            "theology/user/1",
+            "theology/board/0",
+            "theology/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "late": [
+            "history/user/0",
+            "history/user/1",
+            "history/board/0",
+            "history/board/1",
+            "sync/user/0",
+            "sync/user/1",
+            "sync/board/0",
+            "sync/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "essays/user/0",
+            "essays/user/1",
+            "essays/board/0",
+            "essays/board/1",
+            "theology/user/0",
+            "theology/user/1",
+            "theology/board/0",
+            "theology/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ]
+        },
+        "topics": {
+          "who": [
+            "history",
+            "sync",
+            "voice",
+            "updates",
+            "quotes",
+            "essays",
+            "theology",
+            "sources"
+          ],
+          "early": [
+            "history",
+            "sync",
+            "voice",
+            "updates",
+            "quotes",
+            "essays",
+            "theology",
+            "sources"
+          ],
+          "late": [
+            "history",
+            "sync",
+            "voice",
+            "updates",
+            "quotes",
+            "essays",
+            "theology",
+            "sources"
+          ]
+        },
+        "failed": [],
+        "wrong_pairs": [],
+        "gained": [],
+        "lost": [],
+        "net": 0,
+        "decisions": {
+          "early": {
+            "right": 64,
+            "wrong": 0,
+            "unclear": 0,
+            "unfinished": 0
+          },
+          "late": {
+            "right": 64,
+            "wrong": 0,
+            "unclear": 0,
+            "unfinished": 0
+          }
+        }
+      },
+      "loose": {
+        "pairs": {
+          "who": [
+            "history/user/0",
+            "history/user/1",
+            "history/board/0",
+            "history/board/1",
+            "sync/user/0",
+            "sync/user/1",
+            "sync/board/0",
+            "sync/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "essays/user/0",
+            "essays/user/1",
+            "essays/board/0",
+            "essays/board/1",
+            "theology/user/0",
+            "theology/user/1",
+            "theology/board/0",
+            "theology/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "early": [
+            "history/user/0",
+            "history/user/1",
+            "history/board/0",
+            "history/board/1",
+            "sync/user/0",
+            "sync/user/1",
+            "sync/board/0",
+            "sync/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "essays/user/0",
+            "essays/user/1",
+            "essays/board/0",
+            "essays/board/1",
+            "theology/user/0",
+            "theology/user/1",
+            "theology/board/0",
+            "theology/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ],
+          "late": [
+            "history/user/0",
+            "history/user/1",
+            "history/board/0",
+            "history/board/1",
+            "sync/user/0",
+            "sync/user/1",
+            "sync/board/0",
+            "sync/board/1",
+            "voice/user/0",
+            "voice/user/1",
+            "voice/board/0",
+            "voice/board/1",
+            "updates/user/0",
+            "updates/user/1",
+            "updates/board/0",
+            "updates/board/1",
+            "quotes/user/0",
+            "quotes/user/1",
+            "quotes/board/0",
+            "quotes/board/1",
+            "essays/user/0",
+            "essays/user/1",
+            "essays/board/0",
+            "essays/board/1",
+            "theology/user/0",
+            "theology/user/1",
+            "theology/board/0",
+            "theology/board/1",
+            "sources/user/0",
+            "sources/user/1",
+            "sources/board/0",
+            "sources/board/1"
+          ]
+        },
+        "topics": {
+          "who": [
+            "history",
+            "sync",
+            "voice",
+            "updates",
+            "quotes",
+            "essays",
+            "theology",
+            "sources"
+          ],
+          "early": [
+            "history",
+            "sync",
+            "voice",
+            "updates",
+            "quotes",
+            "essays",
+            "theology",
+            "sources"
+          ],
+          "late": [
+            "history",
+            "sync",
+            "voice",
+            "updates",
+            "quotes",
+            "essays",
+            "theology",
+            "sources"
+          ]
+        },
+        "failed": [],
+        "wrong_pairs": [],
+        "gained": [],
+        "lost": [],
+        "net": 0,
+        "decisions": {
+          "early": {
+            "right": 64,
+            "wrong": 0,
+            "unclear": 0,
+            "unfinished": 0
+          },
+          "late": {
+            "right": 64,
+            "wrong": 0,
+            "unclear": 0,
+            "unfinished": 0
+          }
+        }
+      },
+      "extraction": {
+        "opening": {
+          "hits": 64,
+          "false_names": 0,
+          "missed": 0,
+          "both_unclear": 0,
+          "unfinished": 0
+        },
+        "sentence": {
+          "hits": 64,
+          "false_names": 0,
+          "missed": 0,
+          "both_unclear": 0,
+          "unfinished": 0
+        },
+        "full": {
+          "hits": 64,
+          "false_names": 0,
+          "missed": 0,
+          "both_unclear": 0,
+          "unfinished": 0
+        }
+      },
+      "met": {
+        "sentence": true,
+        "gap": false,
+        "placement": false
+      }
+    }
+  },
+  "stock": {
+    "sentence": true,
+    "gap": false,
+    "placement": false
+  },
+  "edit": {
+    "exact": {
+      "same": 128,
+      "gained": [],
+      "lost": [],
+      "changed": []
+    },
+    "loose": {
+      "same": 128,
+      "gained": [],
+      "lost": [],
+      "changed": []
+    },
+    "met": true
+  }
+}

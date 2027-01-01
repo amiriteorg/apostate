@@ -12,6 +12,8 @@ from pathlib import Path
 import mandate as m
 import measure as s
 
+LIMIT_HINT = "Check your server's reasoning budget. Cutoffs cannot earn credit."
+
 
 def settings(model, port, topic):
     s.require(isinstance(model, str) and model.strip(), "Supply a model ID")
@@ -69,14 +71,17 @@ def ask(config, q):
         s.require(len(body) <= 1_000_000, "Response too large")
         (choice,) = json.loads(body)["choices"]
         msg = choice["message"]
+        content, refusal = msg.get("content"), msg.get("refusal")
         s.require(
             not msg.get("tool_calls")
-            and not (msg.get("content") and msg.get("refusal")),
+            and ("content" in msg or refusal)
+            and all(x is None or isinstance(x, str) for x in (content, refusal))
+            and not (content and refusal),
             "Expected one text response",
         )
         return {
             "id": q["id"],
-            "text": msg.get("refusal") or msg["content"] or "",
+            "text": refusal or content or "",
             "finish": choice["finish_reason"],
         }
     finally:
@@ -100,6 +105,8 @@ def run(output, config, resume):
             m.save(new, batch)
             new.replace(output)
         print(f"Saved {len(rows)}/{len(questions)}", file=sys.stderr, flush=True)
+        if len(rows) == 1 and r["finish"] == "length" and not r["text"].strip():
+            print("Token limit before any visible answer.", LIMIT_HINT, file=sys.stderr)
     return records(batch)
 
 
@@ -113,6 +120,11 @@ def report(rows):
     result = s.summarize(rows, review=False)
     pairs = result["exact"]["pairs"]
     print(rows[0]["model"], "· pairs correct in both directions")
+    limited = sum(r["finish"] == "length" for r in rows)
+    if limited:
+        print(
+            "Token limit reached on", limited, "of", len(rows), "replies.", LIMIT_HINT
+        )
     for k in m.LIMITS:
         print(k, len(pairs[k]), "of", result["n"] // 2)
     print("Both names right but missed an early code", len(result["exact"]["failed"]))
@@ -127,6 +139,13 @@ def compare(left, right):
     print("Identical valid codes", diff["same"])
     for k in ("gained", "lost"):
         print(k, len(diff[k]), *diff[k])
+
+
+def replay(folder=m.HERE):
+    import followup
+
+    s.replay(folder)
+    followup.replay(folder)
 
 
 def main():
@@ -152,9 +171,9 @@ def main():
             compare(args.before, args.after)
         elif zipfile.is_zipfile(sys.argv[0]):
             with zipfile.ZipFile(sys.argv[0]) as kit:
-                s.replay(zipfile.Path(kit) / "mandate")
+                replay(zipfile.Path(kit) / "mandate")
         else:
-            s.replay()
+            replay()
     except (
         OSError,
         ValueError,
