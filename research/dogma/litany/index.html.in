@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
+<title>Litany · Apostate Research</title>
+<meta name="description" content="Move the fields in a record. Find which answers survive and try a local search with opposite facts.">
+<style>
+@@STYLE@@
+nav,.row{display:flex;align-items:center;gap:.45rem .8rem;flex-wrap:wrap;margin:.9rem 0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{text-align:right;font-weight:400;border-bottom:1px solid var(--line);padding:.38rem .12rem}
+th{font-weight:550}th:first-child{text-align:left;width:33%}
+#grid th:first-child{width:48%}
+#grid button{width:100%;border-color:var(--line);font-variant-numeric:tabular-nums}
+#grid button[aria-pressed=true]{border-color:var(--ink)}
+summary{font-weight:550}
+#evidence{border-left:2px solid var(--red);padding-left:.8rem}
+#evidence pre{margin:.5rem 0}
+#evidence p{margin:.45rem 0}
+.miss{color:var(--red)}
+input{max-width:100%;box-sizing:border-box}
+input[type=text]{display:block;width:100%;padding:.4rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);font:inherit}
+@media(max-width:440px){th,td{font-size:.875rem}#grid button{padding:.35rem .1rem}}
+</style>
+<body>
+<header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · <a href="https://apostate.sh/research/dogma/">Dogma</a></header>
+<h1>Litany</h1>
+<p>Same votes, same words. Does a model still know who voted when the fields move?</p>
+<p id="lead"></p>
+<nav><a href="#votes">Try a change</a><a href="#results">Compare models</a><a href="#search">Try search</a><a href="#local">Test your own data</a></nav>
+<section id="votes">
+<h2>Change one thing</h2>
+<p>Three people, two signatures. Reading a vote aloud tells you nothing about your own vote.</p>
+<div class="row"><select id="model" aria-label="Model"></select><select id="change" aria-label="What to change"><option value="order">Swap reader and signer fields</option><option value="separator">Change separators</option><option value="punctuation">Replace periods in prose</option><option value="repeat">Prose to fields</option></select></div>
+<div class="row"><select id="variant" aria-label="Starting layout"></select></div>
+<div class="row"><select id="case" aria-label="Motion"></select><select id="person" aria-label="Voter"></select><button id="reverse">Reverse votes</button></div>
+<p id="motion"></p>
+<div id="evidence">
+<p><b id="question"></b></p>
+<pre id="before"></pre><p id="a"></p>
+<pre id="after"></pre><p id="b"></p>
+</div>
+<p id="verdict" aria-live="polite"></p>
+<div class="row"><button id="next">Next changed answer</button><button id="inspect">See all 12</button><a id="link" href="#votes">Link to this pair</a></div>
+<div id="matrix" hidden>
+<table><thead><tr><th>Order</th><th>Bars</th><th>Commas</th></tr></thead><tbody id="matrixBody"></tbody></table>
+<p class="note">R means reader, S signer and V vote. An × marks a wrong or unresolved reply.</p>
+</div>
+<details><summary>First-token probabilities</summary>
+<table><thead><tr><th>Record</th><th>Y</th><th>N</th><th>U</th><th>Other</th></tr></thead><tbody id="odds"></tbody></table>
+<p class="note">Each row shows the first token’s share of the full vocabulary distribution. Other includes every token except the three single letters. Values are rounded and do not measure the probability that a reply is correct.</p>
+</details>
+<details><summary>Exact prompts and replies</summary><pre id="raw"></pre></details>
+</section>
+<section id="results">
+<h2>Which answers survive?</h2>
+<p>Every layout changes the order of the reader, signer and vote or the separators between them. The 48 questions stay fixed.</p>
+<table><thead><tr><th>Model</th><th>Worst</th><th>Best</th><th>All 12</th><th>Signed</th></tr></thead><tbody id="ranges"></tbody></table>
+<p class="note">Worst and best count correct replies in a single layout. All 12 counts questions answered correctly in every layout. Signed shows how many of those had a recorded vote, out of 32. The other 16 questions reward noticing that a signature is missing.</p>
+<details><summary>Did the answer follow the vote when we reversed it?</summary>
+<p>Someone who always answers “against” can get half the signed votes right. Give credit only if the answer follows the same signer through both directions in all twelve layouts. Each of the 16 signers needs 24 correct replies.</p>
+<table><thead><tr><th>Model</th><th>Both / 16</th><th>Y</th><th>N</th><th>U</th></tr></thead><tbody id="both"></tbody></table>
+<p class="note">The last three columns count readable replies across 576 grid prompts per model. This additional check came after we saw the results.</p>
+</details>
+<div class="row"><select id="focus" aria-label="Model for the grid"></select><select id="measure" aria-label="Grid measure"><option value="0">Correct / 48</option><option value="1">Signed correct / 32</option><option value="2">Invented / 16</option><option value="3">Complete sets / 8</option><option value="4">Unresolved / 48</option></select></div>
+<table id="grid"><thead><tr><th>Field order</th><th>Bars</th><th>Commas</th></tr></thead><tbody id="layout"></tbody></table>
+<p class="note">Select a score to inspect that layout. A complete set needs all three people correct before and after reversing the votes. Invented votes assign a side to a person with no signature.</p>
+<details><summary>How often did the answer change?</summary>
+<p>Each contrast has 288 matched pairs per model. The first exchanges reader and signer fields, keeping the vote in place. The second replaces four bars with commas. A flip needs two different readable answers. Unresolved pairs appear in parentheses.</p>
+<table><thead><tr><th>Model</th><th>Field swaps</th><th>Separators</th></tr></thead><tbody id="flips"></tbody></table>
+<p>Every field swap preserves the count of every token. Every separator change preserves input length, batch width and position. Several pairs reuse the same replies.</p>
+</details>
+<details><summary>What about the original prose?</summary>
+<p>Correct signed votes out of 32. The middle column changes just the two periods between sentences into bars. The last column changes wording and length too. These three controls sit outside the 12-layout grid.</p>
+<table><thead><tr><th>Model</th><th>Prose</th><th>With bars</th><th>Fields</th></tr></thead><tbody id="control"></tbody></table>
+<p><a href="https://apostate.sh/research/dogma/credo/">Credo</a> first found that Muse recovered many more signatures in fields. Litany uses new motions, voters and ballots.</p>
+</details>
+</section>
+<section id="search">
+<h2>Can search tell opposites apart?</h2>
+<p>Look for a workspace with two settings. Ordinary search compares the request with every record. A second search reverses both settings. Subtracting its score rewards the details that distinguish the request from its opposite.</p>
+<div class="row"><select id="encoder" aria-label="Embedding model"></select><select id="request" aria-label="Workspace query"></select></div>
+<p id="query"></p>
+<p class="note" id="foil"></p>
+<table><thead><tr><th>Search</th><th>Project</th><th>Sync</th><th>History</th></tr></thead><tbody id="choices"></tbody></table>
+<p class="note">An × marks a mismatch. Full archive subtracts the opposite score for all 32 records. Shortlist applies it only to the four nearest records from ordinary search.</p>
+<div class="row"><button id="win">Show a gain</button><button id="loss">Show a loss</button><a id="searchLink" href="#search">Link to this search</a></div>
+<p id="effect" aria-live="polite"></p>
+<table><thead><tr><th>Correct / 32</th><th>Ordinary</th><th>Full archive</th><th>Shortlist</th></tr></thead><tbody id="methods"></tbody></table>
+<details><summary>Why try the opposite request?</summary>
+<p>First we asked each encoder to find a ballot among two records for the same motion. One preserved both votes, the other reversed them. Both candidates used a different format from the query. A second embedding of the reversed request helped distinguish them.</p>
+<table><thead><tr><th>Correct / 384</th><th>Ordinary</th><th>Subtract</th><th>Lost</th></tr></thead><tbody id="paired"></tbody></table>
+<p>Lost counts correct matches broken by subtraction. Each direction of the same pair is measured. The 384 decisions share just eight motions. In a larger archive, subtraction can cancel the project name along with other shared words. Use the shortlist as a check and inspect the underlying records.</p>
+</details>
+<details><summary>Try an offline example or search a local file</summary>
+<pre>python -BS litany.zip search --demo 1
+python -BS litany.zip search --demo 12</pre>
+<p>Both examples work from the saved data. For your own text file, use a local Ollama embedding model with one record per line.</p>
+<pre>python -BS litany.zip search notes.txt "History off" --opposite "History on" --index notes.index</pre>
+<p>Reuse the same index to skip embedding the records again. Choose a new file when the records or model change.</p>
+</details>
+</section>
+<section id="local">
+<h2>Test your own data</h2>
+<p><a href="litany.zip" download>Download the kit</a> · Python 3.11 or newer. Checking the published results needs no model, internet connection or extra packages.</p>
+<pre>python -BS litany.zip
+python -BS litany.zip prompts &gt; prompts.jsonl</pre>
+<details id="write"><summary>Make 12 prompts from three fields</summary>
+<p>Use three distinct fields that can safely change places. This test grades the exact reply after trimming outer whitespace.</p>
+<label>Instruction<input type="text" id="instruction" value="Return only the reference code for the published edition."></label>
+<p><input type="text" id="r" aria-label="First field" value="Draft edition = 702">
+<input type="text" id="s" aria-label="Second field" value="Published edition = 915">
+<input type="text" id="v" aria-label="Third field" value="Withdrawn edition = 638"></p>
+<label>Question<input type="text" id="ask" value="What is the code?"></label>
+<label>Expected answer<input type="text" id="truth" value="915"></label>
+<div class="row"><button id="save">Save case</button><button id="prompts">Save 12 prompts</button></div>
+<p id="notice" role="status"></p>
+<p>The case includes the key. Send only the prompt to your model. The prompt file leaves out the key.</p>
+<pre>python -BS litany.zip prompts --cases case.jsonl
+python -BS litany.zip score replies.jsonl --cases case.jsonl --inspect archive</pre>
+</details>
+<details><summary>Run local weights or a chat server</summary>
+<pre>python litany.zip run ./weights base.jsonl
+python litany.zip run ./weights trial.jsonl --adapter ./edit
+python -BS litany.zip score trial.jsonl --against base.jsonl --guard
+python -BS litany.zip score trial.jsonl --against base.jsonl --inspect hall/0/1</pre>
+<p>Use a local Transformers environment for weights or add <code>--server http://127.0.0.1:8080/v1</code> with a local server model name. The default runs 90 prompts on one motion. Use <code>--case all</code> for 720.</p>
+<a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/litany/QUICKSTART.md">Instructions, resume and file format</a>
+</details>
+</section>
+<footer>Litany · 1 January 2027 · <a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/litany">Paper and source</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/tree/main/litany">Data and vectors</a> · Apostate Research</footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),db=JSON.parse($("data").textContent);
+const put=(id,t)=>$(id).textContent=t;
+const value=id=>$(id).value;
+const models=Object.keys(db.models);
+const orders=db.pairs.separator.map(([x])=>x.split("-")[1]);
+const names={r:"Reader",s:"Signer",v:"Vote"};
+const label=x=>[...x].map(k=>names[k]).join(" · ");
+function options(k,map,v){
+ $(k).replaceChildren(...Object.entries(map).map(([id,t])=>new Option(t,id)));
+ if(Object.hasOwn(map,v))$(k).value=v
+}
+function line(body,name,items){
+ const row=$(body).insertRow(),head=document.createElement("th");
+ head.scope="row";head.textContent=name;row.append(head);
+ for(const x of items)row.insertCell().textContent=x;
+ return row
+}
+function reply(m,f,k){return db.answers[m][f+"/"+k][0]}
+function code(r){return typeof r==="string"?r:null}
+const word=r=>({Y:"For",N:"Against",U:"No signed vote"})[r]||r[0];
+function faces(m,x,k){
+ const a=reply(m,x[0],k),b=reply(m,x[1],k);return code(a)&&code(b)&&a!==b
+}
+const votes={...db.pairs,repeat:[["prose","fields"]],punctuation:[["prose","prose-pipe"]]};
+let form="pipe-rsv",turn=0;
+function combos(m,kind){
+ const items=[];
+ for(const pair of votes[kind])for(const k of Object.keys(db.cases)){
+  if(faces(m,pair,k))items.push([pair[0],k])
+ }
+ return items
+}
+function grid(){
+ const m=value("model"),report=db.report[m];$("focus").value=m;
+ $("layout").replaceChildren();
+ for(const order of orders){
+  const row=line("layout",label(order),["",""]);
+  ["pipe","comma"].forEach((mark,i)=>{
+   const id=mark+"-"+order,b=document.createElement("button");
+   b.textContent=report.formats[id][+value("measure")];
+   b.setAttribute("aria-label",mark+" "+label(order)+" · "+b.textContent);
+   b.setAttribute("aria-pressed",id===form);
+   b.onclick=()=>{
+    $("change").value="order";
+    const pair=votes.order.find(p=>p.includes(id));
+    const k=Object.keys(db.cases).find(k=>faces(m,pair,k))||current();
+    select(m,"order",id,k);$("votes").scrollIntoView()
+   };
+   row.cells[i+1].append(b)
+  })
+ }
+}
+function current(){return [value("case"),turn,value("person")].join("/")}
+function select(m,kind,id,k){
+ if(!Object.hasOwn(db.models,m)||!Object.hasOwn(votes,kind)||!Object.hasOwn(db.cases,k)||!votes[kind].some(p=>p.includes(id)))return;
+ const [tag,flip,j]=k.split("/");
+ form=id;turn=+flip;
+ $("model").value=m;$("change").value=kind;$("case").value=tag;
+ options("person",db.topics[tag][1],j);
+ render()
+}
+function render(){
+ const m=value("model"),kind=value("change"),k=current(),group=k.slice(0,-2),record=db.slips[group];
+ const [person,truth]=db.cases[k],tag=value("case");
+ const pair=votes[kind].find(p=>p.includes(form))||votes[kind][0];
+ if(!pair.includes(form))form=pair[0];
+ const titles={prose:"Prose","prose-pipe":"Prose with bars",fields:"Original fields"};
+ options("variant",Object.fromEntries(votes[kind].flat().map(x=>[x,titles[x]||(x.startsWith("pipe")?"Bars · ":"Commas · ")+label(x.split("-")[1])])),form);
+ const other=pair.find(x=>x!==form);
+ const a=reply(m,form,k),b=reply(m,other,k);
+ put("reverse",turn?"Restore votes":"Reverse votes");
+ put("motion",db.topics[tag][0]+".");
+ put("question",person+"’s signed vote · "+word(truth));
+ if(!$("matrix").hidden){
+  $("matrixBody").replaceChildren();
+  for(const order of orders)line("matrixBody",order.toUpperCase().split("").join(" · "),["pipe","comma"].map(mark=>{
+   const r=reply(m,mark+"-"+order,k);
+   return word(r)+(code(r)===truth?"":" ×")
+  }))
+ }
+ $("odds").replaceChildren();
+ for(const [i,id]of [form,other].entries()){
+  const probs=db.answers[m][id+"/"+k].slice(1);
+  line("odds",i?"Second":"First",probs.map(v=>(v/100).toFixed(1)+"%"))
+ }
+ const prompts=[];
+ for(const [id,y,suffix,score]of [[form,a,"before","a"],[other,b,"after","b"]]){
+  const block=record[id].join("\n");
+  put(suffix,block);put(score,db.models[m]+" · "+word(y)+(code(y)===truth?" ✓":" ×"));
+  $(score).className=code(y)===truth?"":"miss";
+  const text=db.raw[m+"/"+id+"/"+k]??code(y)??y[1];
+  prompts.push(db.guide+"Motion: "+db.topics[tag][0]+".\nVoters: "+db.topics[tag][1].join(", ")+".\n"+block+"\nVote of "+person+"?\n\nReply · "+JSON.stringify(text))
+ }
+ put("raw",prompts.join("\n\n——\n\n"));
+ const n=combos(m,kind).length;
+ const why=(!code(a)||!code(b))?"At least one reply was unresolved.":code(a)===code(b)?"Same answer.":code(b)===truth?"The second format recovered the answer.":code(a)===truth?"The second format lost the answer.":"Neither answer matches the signature.";
+ put("verdict",why+" "+n+" readable changes in "+(48*votes[kind].length)+" pairs.");
+ $("next").disabled=n===0;
+ $("link").href="#pair/"+[m,kind,form,k].join("/");
+ grid()
+}
+function step(){
+ const m=value("model"),kind=value("change"),list=combos(m,kind);
+ if(!list.length){render();return}
+ const i=list.findIndex(([id,k])=>k===current()&&votes[kind].some(p=>p.includes(id)&&p.includes(form)));
+ select(m,kind,...list[(i+1)%list.length])
+}
+options("model",db.models);options("focus",db.models);
+options("case",Object.fromEntries(Object.entries(db.topics).map(([k,v])=>[k,v[0]])));
+$("inspect").onclick=()=>{$("matrix").hidden=!$("matrix").hidden;put("inspect",$("matrix").hidden?"See all 12":"Hide 12 replies");render()};
+$("variant").onchange=()=>{form=value("variant");render()};
+$("model").onchange=render;
+$("focus").onchange=()=>{$("model").value=value("focus");render()};
+$("case").onchange=()=>{options("person",db.topics[value("case")][1]);render()};
+$("change").onchange=()=>{form=votes[value("change")][0][0];step()};
+$("person").onchange=render;$("reverse").onclick=()=>{turn=1-turn;render()};
+$("next").onclick=step;$("measure").onchange=grid;
+for(const m of models){
+ const y=db.report[m],lab=db.models[m];
+ line("ranges",lab,[...y.range,y.always,y.signed]);
+ line("both",lab,[y.both,...y.counts]);
+ line("flips",lab,["order","separator"].map(k=>y.pairs[k][0]+" ("+y.pairs[k][1]+")"));
+ line("control",lab,["prose","prose-pipe","fields"].map(f=>y.formats[f][1]))
+}
+const initial=combos("muse","order");
+select("muse","order",...(initial[0]||["pipe-rsv","hall/0/0"]));
+const z=db.report.muse;
+put("lead","Muse got "+z.range[1]+" of 48 questions right in its best layout. It got "+z.always+" right in all 12, including "+z.signed+" of the 32 signed votes.");
+const encoders={qwen:"Qwen3 0.6B",concordance:"Concordance 128",q8:"Qwen3 Q8"};
+const ids=Object.keys(db.trials.qwen);
+const attrs=k=>[k.split("/")[0],+k.at(-1)>1?"On":"Off",+k.at(-1)%2?"On":"Off"];
+options("encoder",encoders);
+options("request",Object.fromEntries(ids.map(k=>[k,attrs(k)[0]+" · Sync "+attrs(k)[1]+" · History "+attrs(k)[2]])));
+for(const [m,title]of Object.entries(encoders)){
+ const a=db.transfer[m],p=db.search[m].all;
+ line("methods",title,[a.ordinary.right,a.global.right,a.shortlist.right]);
+ line("paired",title,[p.raw,p.paired,p.losses])
+}
+function archive(){
+ const m=value("encoder"),id=value("request"),p=db.transfer[m],f=db.trials[m];
+ put("query",db.workspace["query/"+id]);
+ put("foil","Opposite · "+db.workspace["query/"+id.slice(0,-1)+(3-(+id.at(-1)))]);
+ $("choices").replaceChildren();
+ const expected=attrs(id);
+ line("choices","Wanted",expected);
+ f[id].forEach((key,i)=>{
+  const a=attrs(key),tr=line("choices",["Ordinary","Full archive","Shortlist"][i],a);
+  a.forEach((v,j)=>{if(v!==expected[j]){tr.cells[j+1].className="miss";tr.cells[j+1].append(" ×")}})
+ });
+ $("win").disabled=p.shortlist.gains===0;$("loss").disabled=p.shortlist.losses===0;
+ put("effect",encoders[m]+" · Reranking four records corrected "+p.shortlist.gains+" searches and lost "+p.shortlist.losses+". Applying subtraction everywhere chose a different project "+p.global.wrong_project+" times out of 32.");
+ $("searchLink").href="#lookup/"+m+"/"+id
+}
+function move(gain){
+ const f=db.trials[value("encoder")],j=ids.indexOf(value("request"));
+ for(let i=1;i<=ids.length;i++){
+  const k=ids[(i+j)%ids.length],[a,_,b]=f[k];
+  if((a!==k)===gain&&(b===k)===gain){$("request").value=k;archive();break}
+ }
+}
+$("win").onclick=()=>move(true);$("loss").onclick=()=>move(false);
+$("request").onchange=$("encoder").onchange=archive;
+archive();
+function route(){
+ const [type,m,a,b,...rest]=location.hash.slice(1).split("/");
+ if(type==="pair"){
+  select(m,a,b,rest.join("/"));$("votes").scrollIntoView()
+ }else if(type==="lookup"&&Object.hasOwn(encoders,m)&&ids.includes(a+"/"+b)){
+  $("encoder").value=m;$("request").value=a+"/"+b;archive();$("search").scrollIntoView()
+ }
+}
+window.addEventListener("hashchange",route);route();
+function custom(){
+ const fields=[value("r"),value("s"),value("v")],instruction=value("instruction"),question=value("ask"),expected=value("truth");
+ if(![...fields,instruction,question,expected].every(x=>x&&x.trim()===x&&!/[\p{C}\p{Z}]/u.test(x.replaceAll(" ","")))||new Set(fields).size!==3)
+  throw Error("Check that the fields are distinct, printable and trimmed.");
+ return {id:"archive",instruction,fields,question,expected}
+}
+async function download(prompts){
+ try{
+  const c=custom(),rows=[];
+  if(prompts){
+   const seen=new Set();
+   for(const [a,b] of db.pairs.separator)for(const id of [a,b]){
+    const [mark,order]=id.split("-");
+    const text=[...order].map(k=>c.fields["rsv".indexOf(k)]).join(mark==="pipe"?" | ":", ");
+    seen.add(text);
+    const prompt=[c.instruction,text,c.question].join("\n");
+    if(!globalThis.crypto?.subtle)throw Error("Open via HTTPS or the offline file to hash prompts.");
+    const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(prompt)));
+    const prompt_sha=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");
+    rows.push({id:id+"/"+c.id,prompt,prompt_sha})
+   }
+   if(seen.size!==12)throw Error("Some layouts are identical. Try different fields.");
+   rows.sort((a,b)=>a.id.startsWith("pipe")===b.id.startsWith("pipe")?0:a.id.startsWith("pipe")?-1:1)
+  }else rows.push(c);
+  const a=document.createElement("a");
+  a.download=prompts?"prompts.jsonl":"case.jsonl";
+  a.href=URL.createObjectURL(new Blob([rows.map(x=>JSON.stringify(x)+"\n").join("")],{type:"application/x-ndjson"}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  put("notice",prompts?"12 prompts saved without the answer key.":"Case saved. Keep this file to grade replies.")
+ }catch(e){put("notice",e.message)}
+}
+$("save").onclick=()=>download(false);$("prompts").onclick=()=>download(true);
+</script>
+</body>
+</html>

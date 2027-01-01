@@ -15,6 +15,8 @@ models:
 - allenai/Olmo-3-7B-Instruct-DPO
 - allenai/Olmo-3-7B-Instruct
 - meta-models/Muse-Glimmer-1.5-30B
+- Qwen/Qwen3-Embedding-0.6B
+- Apostate-Research/Apostate-Embed-128
 - Qwen/Qwen3-8B
 - HuggingFaceTB/SmolLM2-1.7B-Instruct
 - Apostate-Research/Iconoclast-30B
@@ -23,12 +25,14 @@ models:
 - Apostate-Research/Apostate-Free-8B-LoRA
 datasets:
 - Apostate-Research/Dogma
-short_description: Change the topic. Do four local models change the votes?
+short_description: Do local models get the same answer when fields move?
 ---
 
 # Dogma
 
-[Download all 15 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
+[Download all 16 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
+
+[Litany](https://apostate-research-dogma.static.hf.space/litany/index.html) asks which answers survive twelve layouts. Try [a search for two settings](https://apostate-research-dogma.static.hf.space/litany/index.html#search) or [download the model and embedding tests](https://apostate-research-dogma.static.hf.space/litany/litany.zip).
 
 [Credo](https://apostate-research-dogma.static.hf.space/credo/index.html) asks whether changing a motion changes who voted for it. Inspect the records, compare models or [test a local edit](https://apostate-research-dogma.static.hf.space/credo/index.html#local).
 

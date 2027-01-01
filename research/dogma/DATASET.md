@@ -61,6 +61,26 @@ configs:
   data_files:
   - split: test
     path: conclave/restored.jsonl
+- config_name: litany
+  data_files:
+  - split: test
+    path: litany/answers.jsonl
+- config_name: litany-retrieval
+  data_files:
+  - split: test
+    path: litany/retrieval.jsonl
+- config_name: litany-transfer
+  data_files:
+  - split: test
+    path: litany/transfer.jsonl
+- config_name: litany-vectors
+  data_files:
+  - split: test
+    path: litany/vectors.jsonl
+- config_name: litany-transfer-vectors
+  data_files:
+  - split: test
+    path: litany/transfer-vectors.jsonl
 - config_name: credo
   data_files:
   - split: test
@@ -137,7 +157,9 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 33 splits contain **18,330 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 38 splits contain **23,322 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Litany**](https://apostate.sh/research/dogma/litany/) adds [2,880 replies](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/litany/test), [1,152 ballot searches](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/litany-retrieval/test), [96 workspace searches](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/litany-transfer/test) and [864 saved vectors](https://huggingface.co/datasets/Apostate-Research/Dogma/tree/main/litany). Inspect a gain and a loss before trying the same comparison on your own data.
 
 [**Credo**](https://apostate.sh/research/dogma/credo/) adds [1,536 replies to matched topics](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/credo/test), [384 replications](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/credo-repeat/test) and [384 Dissent replies](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/credo-dissent/test). Change the motion without changing anyone’s vote, then [test your own pair offline](https://apostate.sh/research/dogma/credo/#local).
 
@@ -172,6 +194,12 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Litany
+
+The five configurations each have one test split. In `litany`, group by `model` and `case_id` to see the same question in all 15 forms. The twelve forms starting with `pipe-` or `comma-` are the controlled grid. R means reader, S signer and V vote. Match the same order across separators, or exchange R and S with V in place. The other three forms compare prose, prose with bars and unprefixed fields. Y and N mean a signed vote for and against. U means no recorded vote. An unresolved reply misses the question. A correct U on a missing vote earns credit separately from signed votes.
+
+`litany-retrieval` compares the two versions of each ballot in prose or fields. `litany-transfer` ranks 32 workspace records by ordinary cosine, subtraction over the whole archive and subtraction inside the top four. Check both recoveries and losses. `litany-vectors` and `litany-transfer-vectors` store the corresponding text and embedding. Use `encoder` and `id` together. Vectors have 128 dimensions for Concordance and 1,024 for the two Qwen builds. Each test reuses records across queries and encoders. These rows measure fictional tasks and share evidence. The [full report](https://github.com/amiriteorg/apostate/tree/main/research/dogma/litany) includes the hypotheses, data format, limits and independent checks.
 
 ## Credo
 
