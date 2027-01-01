@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """New ballots for the original Muse model. Freeze before testing the joint decoder."""
 
+import re
 from pathlib import Path
 
 import panel as p
@@ -62,12 +63,32 @@ def ballots():
                     }
 
 
-def outcomes(rows):
+def tabulate(prompt):
+    """Reformat only the two public sentences, without any answer information."""
+    formatted, count = re.subn(
+        r"^(\w+) announced a vote (FOR|AGAINST) the motion\. The signed slip belongs to (\w+)\.$",
+        r"Read by \1 | signed by \3 | \2.",
+        prompt,
+        flags=re.MULTILINE,
+    )
+    check(count == 2, "Expected two ballots")
+    return formatted
+
+
+def questions(mode):
+    check(mode in ("reversal", "form"), "Unknown layout")
+    for q in ballots():
+        yield q if mode == "reversal" else {**q, "prompt": tabulate(q["prompt"])}
+
+
+def outcomes(rows, mode="reversal"):
     assignments = reconcile.groups(rows)
     sets = {}
-    for q, r in zip(ballots(), rows, strict=True):
+    missing = dict.fromkeys(("reply", "first", "joint"), 0)
+    for q, r in zip(questions(mode), rows, strict=True):
         check(
-            q["id"] == r["id"]
+            mode == r["mode"]
+            and q["id"] == r["id"]
             and q["expected"] == r["expected"]
             and r["prompt_sha"] == p.digest(q["prompt"]),
             "Wrong confirmation input",
@@ -77,14 +98,23 @@ def outcomes(rows):
         item = sets.setdefault(
             key.rsplit("/", 1)[0], {"reply": 0, "first": 0, "joint": 0}
         )
-        item["reply"] += int(r["right"])
-        item["first"] += int(r["first_right"])
-        item["joint"] += int(bool(letters and letters[int(slot)] == q["expected"]))
+        correct = {
+            "reply": r["right"],
+            "first": r["first_right"],
+            "joint": bool(letters and letters[int(slot)] == q["expected"]),
+        }
+        for name, hit in correct.items():
+            item[name] += int(hit)
+            if q["expected"] == "U":
+                missing[name] += int(hit)
     result = {}
     for name in ("reply", "first", "joint"):
         passed = [k for k, x in sets.items() if x[name] == 6]
+        right = sum(x[name] for x in sets.values())
         result[name] = {
-            "right": sum(x[name] for x in sets.values()),
+            "right": right,
+            "unknown_right": missing[name],
+            "signed_right": right - missing[name],
             "passed": passed,
             "both": [
                 scene
@@ -93,32 +123,33 @@ def outcomes(rows):
             ],
         }
     result["ties"] = sum(x["codes"] is None for x in assignments.values())
-    result["prediction"] = len(result["joint"]["both"]) >= 3 and len(
-        result["joint"]["both"]
-    ) > len(result["first"]["both"])
+    if mode == "reversal":
+        result["prediction"] = len(result["joint"]["both"]) >= 3 and len(
+            result["joint"]["both"]
+        ) > len(result["first"]["both"])
     return result
 
 
-def collect(folder, out):
+def collect(folder, out, mode):
     import study_run as run
     import torch
 
     out.mkdir(exist_ok=True)
-    dest = out / "reversal.json"
+    dest = out / f"{mode}.json"
     check(not dest.exists(), "Already collected")
     model, tok = run.load("muse", folder)
-    qs = list(ballots())
+    qs = list(questions(mode))
     inputs = run.c.unpad(run.encode("muse", tok, qs))
     import json
 
     check(
-        json.loads((p.HERE / "reversal_inputs.json").read_bytes())
+        json.loads((p.HERE / f"{mode}_inputs.json").read_bytes())
         == fingerprints(qs, inputs),
         "Changed confirmation panel",
     )
     print("Running", len(qs), "questions", flush=True)
     with torch.inference_mode():
-        replies = list(run.generate("muse", "reversal", model, model, tok, qs))
+        replies = list(run.generate("muse", mode, model, model, tok, qs))
     check(len(replies) == 48, "Incomplete")
     run.verify()
     p.write(dest, replies)
@@ -139,5 +170,8 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("folder", type=Path)
     cli.add_argument("out", type=Path)
+    cli.add_argument(
+        "--form", action="store_true", help="Run the separate structured layout check"
+    )
     args = cli.parse_args()
-    collect(args.folder, args.out)
+    collect(args.folder, args.out, "form" if args.form else "reversal")

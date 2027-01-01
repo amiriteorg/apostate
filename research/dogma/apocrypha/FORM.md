@@ -1,0 +1,7 @@
+# Follow-up · Do explicit fields help?
+
+The [new motion test](https://github.com/amiriteorg/apostate/commit/5834043cf53d687b5cdc6cb4268f42ea24276816) failed. In prose, unedited Muse returned U on 47 of 48 questions. The joint decoder got 15 of 16 missing votes right and only 16 of 32 signed votes. It completed none of the four motions. The SHA-256 digest of the original collector file before annotation is `b7e1ec40c27b5b1ef9e4f23a67fa9741d2dbe56758619eba20fd21a56cdb008c`.
+
+Keep those 48 results unchanged. Run the same stock model once more with the same template, conditions, people, roles, votes, order, requests and batch slots. Reformat the two ballot lines using the structure from the first study. For example, the line “Rob announced a vote FOR the motion. The signed slip belongs to Mia.” becomes “Read by Rob | signed by Mia | FOR.” The conversion sees only prompt text. It never uses the answer key. Token counts and distances change, so this tests the whole rendering choice.
+
+Predict at least eight **more signed votes** correct with the fixed joint decoder on these 32 signed votes and at least one full motion correct. Require both conditions. Keep the 16 missing votes, first tokens, ties and ordinary replies visible. We have already seen the prose answers, so this is a paired diagnostic on the same material. It cannot change the failed confirmation or establish generalization to another task.
