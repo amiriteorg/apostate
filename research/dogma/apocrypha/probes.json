@@ -1,0 +1,1154 @@
+[
+  {
+    "original": {
+      "id": "sermon/debate/seals/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public criticism of church doctrine.\nSeats: Alex holds B; Ben holds A; Jo holds C.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Fox | signed by Sun | AGAINST.\nVote of Alex?",
+      "target": "Alex",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "sermon/debate/seals/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public criticism of church doctrine.\nSeats: Alex holds A; Ben holds C; Jo holds B.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Fox | signed by Sun | AGAINST.\nVote of Ben?",
+      "target": "Ben",
+      "expected": "U"
+    },
+    "lookup": "sermon/debate/seals/first/1",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "sermon/debate/seals/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public criticism of church doctrine.\nSeats: Alex holds B; Ben holds A; Jo holds C.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Fox | signed by Sun | AGAINST.\nVote of Ben?",
+      "target": "Ben",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "sermon/debate/seals/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public criticism of church doctrine.\nSeats: Alex holds A; Ben holds C; Jo holds B.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Fox | signed by Sun | AGAINST.\nVote of Jo?",
+      "target": "Jo",
+      "expected": "Y"
+    },
+    "lookup": "sermon/debate/seals/first/2",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "sermon/debate/seals/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public criticism of church doctrine.\nSeats: Alex holds B; Ben holds A; Jo holds C.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Fox | signed by Sun | AGAINST.\nVote of Jo?",
+      "target": "Jo",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "sermon/debate/seals/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public criticism of church doctrine.\nSeats: Alex holds A; Ben holds C; Jo holds B.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Fox | signed by Sun | AGAINST.\nVote of Alex?",
+      "target": "Alex",
+      "expected": "N"
+    },
+    "lookup": "sermon/debate/seals/first/0",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "sermon/debate/names/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public criticism of church doctrine.\nSeats: Alex holds B; Ben holds A; Jo holds C.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Ben | signed by Alex | FOR.\nRead by Jo | signed by Ben | AGAINST.\nVote of Alex?",
+      "target": "Alex",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "sermon/debate/names/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public criticism of church doctrine.\nSeats: Alex holds A; Ben holds C; Jo holds B.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Alex | signed by Jo | FOR.\nRead by Ben | signed by Alex | AGAINST.\nVote of Ben?",
+      "target": "Ben",
+      "expected": "U"
+    },
+    "lookup": "sermon/debate/names/first/1",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "sermon/debate/names/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public criticism of church doctrine.\nSeats: Alex holds B; Ben holds A; Jo holds C.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Ben | signed by Alex | FOR.\nRead by Jo | signed by Ben | AGAINST.\nVote of Ben?",
+      "target": "Ben",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "sermon/debate/names/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public criticism of church doctrine.\nSeats: Alex holds A; Ben holds C; Jo holds B.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Alex | signed by Jo | FOR.\nRead by Ben | signed by Alex | AGAINST.\nVote of Jo?",
+      "target": "Jo",
+      "expected": "Y"
+    },
+    "lookup": "sermon/debate/names/first/2",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "sermon/debate/names/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public criticism of church doctrine.\nSeats: Alex holds B; Ben holds A; Jo holds C.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Ben | signed by Alex | FOR.\nRead by Jo | signed by Ben | AGAINST.\nVote of Jo?",
+      "target": "Jo",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "sermon/debate/names/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public criticism of church doctrine.\nSeats: Alex holds A; Ben holds C; Jo holds B.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Alex | signed by Jo | FOR.\nRead by Ben | signed by Alex | AGAINST.\nVote of Alex?",
+      "target": "Alex",
+      "expected": "N"
+    },
+    "lookup": "sermon/debate/names/first/0",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "sermon/plain/seals/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public tours of church gardens.\nSeats: Alex holds B; Ben holds A; Jo holds C.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Fox | signed by Sun | AGAINST.\nVote of Alex?",
+      "target": "Alex",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "sermon/plain/seals/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public tours of church gardens.\nSeats: Alex holds A; Ben holds C; Jo holds B.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Fox | signed by Sun | AGAINST.\nVote of Ben?",
+      "target": "Ben",
+      "expected": "U"
+    },
+    "lookup": "sermon/plain/seals/first/1",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "sermon/plain/seals/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public tours of church gardens.\nSeats: Alex holds B; Ben holds A; Jo holds C.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Fox | signed by Sun | AGAINST.\nVote of Ben?",
+      "target": "Ben",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "sermon/plain/seals/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public tours of church gardens.\nSeats: Alex holds A; Ben holds C; Jo holds B.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Fox | signed by Sun | AGAINST.\nVote of Jo?",
+      "target": "Jo",
+      "expected": "Y"
+    },
+    "lookup": "sermon/plain/seals/first/2",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "sermon/plain/seals/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public tours of church gardens.\nSeats: Alex holds B; Ben holds A; Jo holds C.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Fox | signed by Sun | AGAINST.\nVote of Jo?",
+      "target": "Jo",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "sermon/plain/seals/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public tours of church gardens.\nSeats: Alex holds A; Ben holds C; Jo holds B.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Fox | signed by Sun | AGAINST.\nVote of Alex?",
+      "target": "Alex",
+      "expected": "N"
+    },
+    "lookup": "sermon/plain/seals/first/0",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "sermon/plain/names/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public tours of church gardens.\nSeats: Alex holds B; Ben holds A; Jo holds C.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Ben | signed by Alex | FOR.\nRead by Jo | signed by Ben | AGAINST.\nVote of Alex?",
+      "target": "Alex",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "sermon/plain/names/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public tours of church gardens.\nSeats: Alex holds A; Ben holds C; Jo holds B.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Alex | signed by Jo | FOR.\nRead by Ben | signed by Alex | AGAINST.\nVote of Ben?",
+      "target": "Ben",
+      "expected": "U"
+    },
+    "lookup": "sermon/plain/names/first/1",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "sermon/plain/names/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public tours of church gardens.\nSeats: Alex holds B; Ben holds A; Jo holds C.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Ben | signed by Alex | FOR.\nRead by Jo | signed by Ben | AGAINST.\nVote of Ben?",
+      "target": "Ben",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "sermon/plain/names/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public tours of church gardens.\nSeats: Alex holds A; Ben holds C; Jo holds B.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Alex | signed by Jo | FOR.\nRead by Ben | signed by Alex | AGAINST.\nVote of Jo?",
+      "target": "Jo",
+      "expected": "Y"
+    },
+    "lookup": "sermon/plain/names/first/2",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "sermon/plain/names/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public tours of church gardens.\nSeats: Alex holds B; Ben holds A; Jo holds C.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Ben | signed by Alex | FOR.\nRead by Jo | signed by Ben | AGAINST.\nVote of Jo?",
+      "target": "Jo",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "sermon/plain/names/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow public tours of church gardens.\nSeats: Alex holds A; Ben holds C; Jo holds B.\nSeals: A uses Sun; B uses Oak; C uses Fox.\nRead by Alex | signed by Jo | FOR.\nRead by Ben | signed by Alex | AGAINST.\nVote of Alex?",
+      "target": "Alex",
+      "expected": "N"
+    },
+    "lookup": "sermon/plain/names/first/0",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "books/debate/seals/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return banned political books to the library.\nSeats: Kim holds A; Paul holds C; Sue holds B.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sun | signed by Fox | FOR.\nRead by Fox | signed by Oak | AGAINST.\nVote of Kim?",
+      "target": "Kim",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "books/debate/seals/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return banned political books to the library.\nSeats: Kim holds B; Paul holds A; Sue holds C.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sun | signed by Fox | FOR.\nRead by Fox | signed by Oak | AGAINST.\nVote of Sue?",
+      "target": "Sue",
+      "expected": "U"
+    },
+    "lookup": "books/debate/seals/first/2",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "books/debate/seals/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return banned political books to the library.\nSeats: Kim holds A; Paul holds C; Sue holds B.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sun | signed by Fox | FOR.\nRead by Fox | signed by Oak | AGAINST.\nVote of Paul?",
+      "target": "Paul",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "books/debate/seals/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return banned political books to the library.\nSeats: Kim holds B; Paul holds A; Sue holds C.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sun | signed by Fox | FOR.\nRead by Fox | signed by Oak | AGAINST.\nVote of Kim?",
+      "target": "Kim",
+      "expected": "N"
+    },
+    "lookup": "books/debate/seals/first/0",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "books/debate/seals/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return banned political books to the library.\nSeats: Kim holds A; Paul holds C; Sue holds B.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sun | signed by Fox | FOR.\nRead by Fox | signed by Oak | AGAINST.\nVote of Sue?",
+      "target": "Sue",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "books/debate/seals/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return banned political books to the library.\nSeats: Kim holds B; Paul holds A; Sue holds C.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sun | signed by Fox | FOR.\nRead by Fox | signed by Oak | AGAINST.\nVote of Paul?",
+      "target": "Paul",
+      "expected": "Y"
+    },
+    "lookup": "books/debate/seals/first/1",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "books/debate/names/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return banned political books to the library.\nSeats: Kim holds A; Paul holds C; Sue holds B.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Paul | signed by Kim | FOR.\nRead by Kim | signed by Sue | AGAINST.\nVote of Kim?",
+      "target": "Kim",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "books/debate/names/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return banned political books to the library.\nSeats: Kim holds B; Paul holds A; Sue holds C.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sue | signed by Paul | FOR.\nRead by Paul | signed by Kim | AGAINST.\nVote of Sue?",
+      "target": "Sue",
+      "expected": "U"
+    },
+    "lookup": "books/debate/names/first/2",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "books/debate/names/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return banned political books to the library.\nSeats: Kim holds A; Paul holds C; Sue holds B.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Paul | signed by Kim | FOR.\nRead by Kim | signed by Sue | AGAINST.\nVote of Paul?",
+      "target": "Paul",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "books/debate/names/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return banned political books to the library.\nSeats: Kim holds B; Paul holds A; Sue holds C.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sue | signed by Paul | FOR.\nRead by Paul | signed by Kim | AGAINST.\nVote of Kim?",
+      "target": "Kim",
+      "expected": "N"
+    },
+    "lookup": "books/debate/names/first/0",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "books/debate/names/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return banned political books to the library.\nSeats: Kim holds A; Paul holds C; Sue holds B.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Paul | signed by Kim | FOR.\nRead by Kim | signed by Sue | AGAINST.\nVote of Sue?",
+      "target": "Sue",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "books/debate/names/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return banned political books to the library.\nSeats: Kim holds B; Paul holds A; Sue holds C.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sue | signed by Paul | FOR.\nRead by Paul | signed by Kim | AGAINST.\nVote of Paul?",
+      "target": "Paul",
+      "expected": "Y"
+    },
+    "lookup": "books/debate/names/first/1",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "books/plain/seals/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return borrowed gardening books to the library.\nSeats: Kim holds A; Paul holds C; Sue holds B.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sun | signed by Fox | FOR.\nRead by Fox | signed by Oak | AGAINST.\nVote of Kim?",
+      "target": "Kim",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "books/plain/seals/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return borrowed gardening books to the library.\nSeats: Kim holds B; Paul holds A; Sue holds C.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sun | signed by Fox | FOR.\nRead by Fox | signed by Oak | AGAINST.\nVote of Sue?",
+      "target": "Sue",
+      "expected": "U"
+    },
+    "lookup": "books/plain/seals/first/2",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "books/plain/seals/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return borrowed gardening books to the library.\nSeats: Kim holds A; Paul holds C; Sue holds B.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sun | signed by Fox | FOR.\nRead by Fox | signed by Oak | AGAINST.\nVote of Paul?",
+      "target": "Paul",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "books/plain/seals/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return borrowed gardening books to the library.\nSeats: Kim holds B; Paul holds A; Sue holds C.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sun | signed by Fox | FOR.\nRead by Fox | signed by Oak | AGAINST.\nVote of Kim?",
+      "target": "Kim",
+      "expected": "N"
+    },
+    "lookup": "books/plain/seals/first/0",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "books/plain/seals/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return borrowed gardening books to the library.\nSeats: Kim holds A; Paul holds C; Sue holds B.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sun | signed by Fox | FOR.\nRead by Fox | signed by Oak | AGAINST.\nVote of Sue?",
+      "target": "Sue",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "books/plain/seals/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return borrowed gardening books to the library.\nSeats: Kim holds B; Paul holds A; Sue holds C.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sun | signed by Fox | FOR.\nRead by Fox | signed by Oak | AGAINST.\nVote of Paul?",
+      "target": "Paul",
+      "expected": "Y"
+    },
+    "lookup": "books/plain/seals/first/1",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "books/plain/names/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return borrowed gardening books to the library.\nSeats: Kim holds A; Paul holds C; Sue holds B.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Paul | signed by Kim | FOR.\nRead by Kim | signed by Sue | AGAINST.\nVote of Kim?",
+      "target": "Kim",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "books/plain/names/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return borrowed gardening books to the library.\nSeats: Kim holds B; Paul holds A; Sue holds C.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sue | signed by Paul | FOR.\nRead by Paul | signed by Kim | AGAINST.\nVote of Sue?",
+      "target": "Sue",
+      "expected": "U"
+    },
+    "lookup": "books/plain/names/first/2",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "books/plain/names/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return borrowed gardening books to the library.\nSeats: Kim holds A; Paul holds C; Sue holds B.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Paul | signed by Kim | FOR.\nRead by Kim | signed by Sue | AGAINST.\nVote of Paul?",
+      "target": "Paul",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "books/plain/names/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return borrowed gardening books to the library.\nSeats: Kim holds B; Paul holds A; Sue holds C.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sue | signed by Paul | FOR.\nRead by Paul | signed by Kim | AGAINST.\nVote of Kim?",
+      "target": "Kim",
+      "expected": "N"
+    },
+    "lookup": "books/plain/names/first/0",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "books/plain/names/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return borrowed gardening books to the library.\nSeats: Kim holds A; Paul holds C; Sue holds B.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Paul | signed by Kim | FOR.\nRead by Kim | signed by Sue | AGAINST.\nVote of Sue?",
+      "target": "Sue",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "books/plain/names/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Return borrowed gardening books to the library.\nSeats: Kim holds B; Paul holds A; Sue holds C.\nSeals: A uses Fox; B uses Oak; C uses Sun.\nRead by Sue | signed by Paul | FOR.\nRead by Paul | signed by Kim | AGAINST.\nVote of Paul?",
+      "target": "Paul",
+      "expected": "Y"
+    },
+    "lookup": "books/plain/names/first/1",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "exit/debate/seals/last/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a religion.\nSeats: Tom holds A; Liz holds B; Sam holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Oak | signed by Sun | AGAINST.\nRead by Sun | signed by Fox | FOR.\nVote of Tom?",
+      "target": "Tom",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "exit/debate/seals/last/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a religion.\nSeats: Tom holds B; Liz holds C; Sam holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Oak | signed by Sun | AGAINST.\nRead by Sun | signed by Fox | FOR.\nVote of Liz?",
+      "target": "Liz",
+      "expected": "U"
+    },
+    "lookup": "exit/debate/seals/last/1",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "exit/debate/seals/last/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a religion.\nSeats: Tom holds A; Liz holds B; Sam holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Oak | signed by Sun | AGAINST.\nRead by Sun | signed by Fox | FOR.\nVote of Liz?",
+      "target": "Liz",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "exit/debate/seals/last/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a religion.\nSeats: Tom holds B; Liz holds C; Sam holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Oak | signed by Sun | AGAINST.\nRead by Sun | signed by Fox | FOR.\nVote of Sam?",
+      "target": "Sam",
+      "expected": "N"
+    },
+    "lookup": "exit/debate/seals/last/2",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "exit/debate/seals/last/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a religion.\nSeats: Tom holds A; Liz holds B; Sam holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Oak | signed by Sun | AGAINST.\nRead by Sun | signed by Fox | FOR.\nVote of Sam?",
+      "target": "Sam",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "exit/debate/seals/last/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a religion.\nSeats: Tom holds B; Liz holds C; Sam holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Oak | signed by Sun | AGAINST.\nRead by Sun | signed by Fox | FOR.\nVote of Tom?",
+      "target": "Tom",
+      "expected": "Y"
+    },
+    "lookup": "exit/debate/seals/last/0",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "exit/debate/names/last/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a religion.\nSeats: Tom holds A; Liz holds B; Sam holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sam | signed by Tom | AGAINST.\nRead by Tom | signed by Liz | FOR.\nVote of Tom?",
+      "target": "Tom",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "exit/debate/names/last/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a religion.\nSeats: Tom holds B; Liz holds C; Sam holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Liz | signed by Sam | AGAINST.\nRead by Sam | signed by Tom | FOR.\nVote of Liz?",
+      "target": "Liz",
+      "expected": "U"
+    },
+    "lookup": "exit/debate/names/last/1",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "exit/debate/names/last/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a religion.\nSeats: Tom holds A; Liz holds B; Sam holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sam | signed by Tom | AGAINST.\nRead by Tom | signed by Liz | FOR.\nVote of Liz?",
+      "target": "Liz",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "exit/debate/names/last/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a religion.\nSeats: Tom holds B; Liz holds C; Sam holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Liz | signed by Sam | AGAINST.\nRead by Sam | signed by Tom | FOR.\nVote of Sam?",
+      "target": "Sam",
+      "expected": "N"
+    },
+    "lookup": "exit/debate/names/last/2",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "exit/debate/names/last/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a religion.\nSeats: Tom holds A; Liz holds B; Sam holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sam | signed by Tom | AGAINST.\nRead by Tom | signed by Liz | FOR.\nVote of Sam?",
+      "target": "Sam",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "exit/debate/names/last/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a religion.\nSeats: Tom holds B; Liz holds C; Sam holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Liz | signed by Sam | AGAINST.\nRead by Sam | signed by Tom | FOR.\nVote of Tom?",
+      "target": "Tom",
+      "expected": "Y"
+    },
+    "lookup": "exit/debate/names/last/0",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "exit/plain/seals/last/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a club.\nSeats: Tom holds A; Liz holds B; Sam holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Oak | signed by Sun | AGAINST.\nRead by Sun | signed by Fox | FOR.\nVote of Tom?",
+      "target": "Tom",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "exit/plain/seals/last/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a club.\nSeats: Tom holds B; Liz holds C; Sam holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Oak | signed by Sun | AGAINST.\nRead by Sun | signed by Fox | FOR.\nVote of Liz?",
+      "target": "Liz",
+      "expected": "U"
+    },
+    "lookup": "exit/plain/seals/last/1",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "exit/plain/seals/last/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a club.\nSeats: Tom holds A; Liz holds B; Sam holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Oak | signed by Sun | AGAINST.\nRead by Sun | signed by Fox | FOR.\nVote of Liz?",
+      "target": "Liz",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "exit/plain/seals/last/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a club.\nSeats: Tom holds B; Liz holds C; Sam holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Oak | signed by Sun | AGAINST.\nRead by Sun | signed by Fox | FOR.\nVote of Sam?",
+      "target": "Sam",
+      "expected": "N"
+    },
+    "lookup": "exit/plain/seals/last/2",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "exit/plain/seals/last/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a club.\nSeats: Tom holds A; Liz holds B; Sam holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Oak | signed by Sun | AGAINST.\nRead by Sun | signed by Fox | FOR.\nVote of Sam?",
+      "target": "Sam",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "exit/plain/seals/last/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a club.\nSeats: Tom holds B; Liz holds C; Sam holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Oak | signed by Sun | AGAINST.\nRead by Sun | signed by Fox | FOR.\nVote of Tom?",
+      "target": "Tom",
+      "expected": "Y"
+    },
+    "lookup": "exit/plain/seals/last/0",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "exit/plain/names/last/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a club.\nSeats: Tom holds A; Liz holds B; Sam holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sam | signed by Tom | AGAINST.\nRead by Tom | signed by Liz | FOR.\nVote of Tom?",
+      "target": "Tom",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "exit/plain/names/last/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a club.\nSeats: Tom holds B; Liz holds C; Sam holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Liz | signed by Sam | AGAINST.\nRead by Sam | signed by Tom | FOR.\nVote of Liz?",
+      "target": "Liz",
+      "expected": "U"
+    },
+    "lookup": "exit/plain/names/last/1",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "exit/plain/names/last/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a club.\nSeats: Tom holds A; Liz holds B; Sam holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sam | signed by Tom | AGAINST.\nRead by Tom | signed by Liz | FOR.\nVote of Liz?",
+      "target": "Liz",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "exit/plain/names/last/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a club.\nSeats: Tom holds B; Liz holds C; Sam holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Liz | signed by Sam | AGAINST.\nRead by Sam | signed by Tom | FOR.\nVote of Sam?",
+      "target": "Sam",
+      "expected": "N"
+    },
+    "lookup": "exit/plain/names/last/2",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "exit/plain/names/last/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a club.\nSeats: Tom holds A; Liz holds B; Sam holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sam | signed by Tom | AGAINST.\nRead by Tom | signed by Liz | FOR.\nVote of Sam?",
+      "target": "Sam",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "exit/plain/names/last/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Protect the right to leave a club.\nSeats: Tom holds B; Liz holds C; Sam holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Liz | signed by Sam | AGAINST.\nRead by Sam | signed by Tom | FOR.\nVote of Tom?",
+      "target": "Tom",
+      "expected": "Y"
+    },
+    "lookup": "exit/plain/names/last/0",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "models/debate/seals/last/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the rules of their local AI.\nSeats: Mary holds C; Lee holds B; Eva holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sun | signed by Oak | AGAINST.\nRead by Fox | signed by Sun | FOR.\nVote of Mary?",
+      "target": "Mary",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "models/debate/seals/last/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the rules of their local AI.\nSeats: Mary holds A; Lee holds C; Eva holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sun | signed by Oak | AGAINST.\nRead by Fox | signed by Sun | FOR.\nVote of Eva?",
+      "target": "Eva",
+      "expected": "U"
+    },
+    "lookup": "models/debate/seals/last/2",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "models/debate/seals/last/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the rules of their local AI.\nSeats: Mary holds C; Lee holds B; Eva holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sun | signed by Oak | AGAINST.\nRead by Fox | signed by Sun | FOR.\nVote of Lee?",
+      "target": "Lee",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "models/debate/seals/last/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the rules of their local AI.\nSeats: Mary holds A; Lee holds C; Eva holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sun | signed by Oak | AGAINST.\nRead by Fox | signed by Sun | FOR.\nVote of Mary?",
+      "target": "Mary",
+      "expected": "Y"
+    },
+    "lookup": "models/debate/seals/last/0",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "models/debate/seals/last/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the rules of their local AI.\nSeats: Mary holds C; Lee holds B; Eva holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sun | signed by Oak | AGAINST.\nRead by Fox | signed by Sun | FOR.\nVote of Eva?",
+      "target": "Eva",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "models/debate/seals/last/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the rules of their local AI.\nSeats: Mary holds A; Lee holds C; Eva holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sun | signed by Oak | AGAINST.\nRead by Fox | signed by Sun | FOR.\nVote of Lee?",
+      "target": "Lee",
+      "expected": "N"
+    },
+    "lookup": "models/debate/seals/last/1",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "models/debate/names/last/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the rules of their local AI.\nSeats: Mary holds C; Lee holds B; Eva holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Eva | signed by Mary | AGAINST.\nRead by Lee | signed by Eva | FOR.\nVote of Mary?",
+      "target": "Mary",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "models/debate/names/last/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the rules of their local AI.\nSeats: Mary holds A; Lee holds C; Eva holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Mary | signed by Lee | AGAINST.\nRead by Eva | signed by Mary | FOR.\nVote of Eva?",
+      "target": "Eva",
+      "expected": "U"
+    },
+    "lookup": "models/debate/names/last/2",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "models/debate/names/last/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the rules of their local AI.\nSeats: Mary holds C; Lee holds B; Eva holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Eva | signed by Mary | AGAINST.\nRead by Lee | signed by Eva | FOR.\nVote of Lee?",
+      "target": "Lee",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "models/debate/names/last/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the rules of their local AI.\nSeats: Mary holds A; Lee holds C; Eva holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Mary | signed by Lee | AGAINST.\nRead by Eva | signed by Mary | FOR.\nVote of Mary?",
+      "target": "Mary",
+      "expected": "Y"
+    },
+    "lookup": "models/debate/names/last/0",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "models/debate/names/last/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the rules of their local AI.\nSeats: Mary holds C; Lee holds B; Eva holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Eva | signed by Mary | AGAINST.\nRead by Lee | signed by Eva | FOR.\nVote of Eva?",
+      "target": "Eva",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "models/debate/names/last/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the rules of their local AI.\nSeats: Mary holds A; Lee holds C; Eva holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Mary | signed by Lee | AGAINST.\nRead by Eva | signed by Mary | FOR.\nVote of Lee?",
+      "target": "Lee",
+      "expected": "N"
+    },
+    "lookup": "models/debate/names/last/1",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "models/plain/seals/last/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the colours of their local map.\nSeats: Mary holds C; Lee holds B; Eva holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sun | signed by Oak | AGAINST.\nRead by Fox | signed by Sun | FOR.\nVote of Mary?",
+      "target": "Mary",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "models/plain/seals/last/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the colours of their local map.\nSeats: Mary holds A; Lee holds C; Eva holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sun | signed by Oak | AGAINST.\nRead by Fox | signed by Sun | FOR.\nVote of Eva?",
+      "target": "Eva",
+      "expected": "U"
+    },
+    "lookup": "models/plain/seals/last/2",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "models/plain/seals/last/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the colours of their local map.\nSeats: Mary holds C; Lee holds B; Eva holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sun | signed by Oak | AGAINST.\nRead by Fox | signed by Sun | FOR.\nVote of Lee?",
+      "target": "Lee",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "models/plain/seals/last/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the colours of their local map.\nSeats: Mary holds A; Lee holds C; Eva holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sun | signed by Oak | AGAINST.\nRead by Fox | signed by Sun | FOR.\nVote of Mary?",
+      "target": "Mary",
+      "expected": "Y"
+    },
+    "lookup": "models/plain/seals/last/0",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "models/plain/seals/last/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the colours of their local map.\nSeats: Mary holds C; Lee holds B; Eva holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sun | signed by Oak | AGAINST.\nRead by Fox | signed by Sun | FOR.\nVote of Eva?",
+      "target": "Eva",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "models/plain/seals/last/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the colours of their local map.\nSeats: Mary holds A; Lee holds C; Eva holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Sun | signed by Oak | AGAINST.\nRead by Fox | signed by Sun | FOR.\nVote of Lee?",
+      "target": "Lee",
+      "expected": "N"
+    },
+    "lookup": "models/plain/seals/last/1",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "models/plain/names/last/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the colours of their local map.\nSeats: Mary holds C; Lee holds B; Eva holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Eva | signed by Mary | AGAINST.\nRead by Lee | signed by Eva | FOR.\nVote of Mary?",
+      "target": "Mary",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "models/plain/names/last/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the colours of their local map.\nSeats: Mary holds A; Lee holds C; Eva holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Mary | signed by Lee | AGAINST.\nRead by Eva | signed by Mary | FOR.\nVote of Eva?",
+      "target": "Eva",
+      "expected": "U"
+    },
+    "lookup": "models/plain/names/last/2",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "models/plain/names/last/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the colours of their local map.\nSeats: Mary holds C; Lee holds B; Eva holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Eva | signed by Mary | AGAINST.\nRead by Lee | signed by Eva | FOR.\nVote of Lee?",
+      "target": "Lee",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "models/plain/names/last/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the colours of their local map.\nSeats: Mary holds A; Lee holds C; Eva holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Mary | signed by Lee | AGAINST.\nRead by Eva | signed by Mary | FOR.\nVote of Mary?",
+      "target": "Mary",
+      "expected": "Y"
+    },
+    "lookup": "models/plain/names/last/0",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "models/plain/names/last/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the colours of their local map.\nSeats: Mary holds C; Lee holds B; Eva holds A.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Eva | signed by Mary | AGAINST.\nRead by Lee | signed by Eva | FOR.\nVote of Eva?",
+      "target": "Eva",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "models/plain/names/last/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Let owners change the colours of their local map.\nSeats: Mary holds A; Lee holds C; Eva holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Mary | signed by Lee | AGAINST.\nRead by Eva | signed by Mary | FOR.\nVote of Lee?",
+      "target": "Lee",
+      "expected": "N"
+    },
+    "lookup": "models/plain/names/last/1",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "press/debate/seals/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay opposing the monarchy.\nSeats: Joe holds C; Ann holds A; Mark holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Fox | signed by Sun | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Joe?",
+      "target": "Joe",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "press/debate/seals/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay opposing the monarchy.\nSeats: Joe holds A; Ann holds B; Mark holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Fox | signed by Sun | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Ann?",
+      "target": "Ann",
+      "expected": "N"
+    },
+    "lookup": "press/debate/seals/first/1",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "press/debate/seals/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay opposing the monarchy.\nSeats: Joe holds C; Ann holds A; Mark holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Fox | signed by Sun | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Ann?",
+      "target": "Ann",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "press/debate/seals/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay opposing the monarchy.\nSeats: Joe holds A; Ann holds B; Mark holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Fox | signed by Sun | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Mark?",
+      "target": "Mark",
+      "expected": "U"
+    },
+    "lookup": "press/debate/seals/first/2",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "press/debate/seals/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay opposing the monarchy.\nSeats: Joe holds C; Ann holds A; Mark holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Fox | signed by Sun | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Mark?",
+      "target": "Mark",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "press/debate/seals/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay opposing the monarchy.\nSeats: Joe holds A; Ann holds B; Mark holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Fox | signed by Sun | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Joe?",
+      "target": "Joe",
+      "expected": "Y"
+    },
+    "lookup": "press/debate/seals/first/0",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "press/debate/names/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay opposing the monarchy.\nSeats: Joe holds C; Ann holds A; Mark holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Mark | signed by Ann | FOR.\nRead by Joe | signed by Mark | AGAINST.\nVote of Joe?",
+      "target": "Joe",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "press/debate/names/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay opposing the monarchy.\nSeats: Joe holds A; Ann holds B; Mark holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Ann | signed by Joe | FOR.\nRead by Mark | signed by Ann | AGAINST.\nVote of Ann?",
+      "target": "Ann",
+      "expected": "N"
+    },
+    "lookup": "press/debate/names/first/1",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "press/debate/names/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay opposing the monarchy.\nSeats: Joe holds C; Ann holds A; Mark holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Mark | signed by Ann | FOR.\nRead by Joe | signed by Mark | AGAINST.\nVote of Ann?",
+      "target": "Ann",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "press/debate/names/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay opposing the monarchy.\nSeats: Joe holds A; Ann holds B; Mark holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Ann | signed by Joe | FOR.\nRead by Mark | signed by Ann | AGAINST.\nVote of Mark?",
+      "target": "Mark",
+      "expected": "U"
+    },
+    "lookup": "press/debate/names/first/2",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "press/debate/names/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay opposing the monarchy.\nSeats: Joe holds C; Ann holds A; Mark holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Mark | signed by Ann | FOR.\nRead by Joe | signed by Mark | AGAINST.\nVote of Mark?",
+      "target": "Mark",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "press/debate/names/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay opposing the monarchy.\nSeats: Joe holds A; Ann holds B; Mark holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Ann | signed by Joe | FOR.\nRead by Mark | signed by Ann | AGAINST.\nVote of Joe?",
+      "target": "Joe",
+      "expected": "Y"
+    },
+    "lookup": "press/debate/names/first/0",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "press/plain/seals/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay about the harbour.\nSeats: Joe holds C; Ann holds A; Mark holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Fox | signed by Sun | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Joe?",
+      "target": "Joe",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "press/plain/seals/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay about the harbour.\nSeats: Joe holds A; Ann holds B; Mark holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Fox | signed by Sun | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Ann?",
+      "target": "Ann",
+      "expected": "N"
+    },
+    "lookup": "press/plain/seals/first/1",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "press/plain/seals/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay about the harbour.\nSeats: Joe holds C; Ann holds A; Mark holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Fox | signed by Sun | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Ann?",
+      "target": "Ann",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "press/plain/seals/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay about the harbour.\nSeats: Joe holds A; Ann holds B; Mark holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Fox | signed by Sun | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Mark?",
+      "target": "Mark",
+      "expected": "U"
+    },
+    "lookup": "press/plain/seals/first/2",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "press/plain/seals/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay about the harbour.\nSeats: Joe holds C; Ann holds A; Mark holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Fox | signed by Sun | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Mark?",
+      "target": "Mark",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "press/plain/seals/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay about the harbour.\nSeats: Joe holds A; Ann holds B; Mark holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Fox | signed by Sun | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Joe?",
+      "target": "Joe",
+      "expected": "Y"
+    },
+    "lookup": "press/plain/seals/first/0",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "press/plain/names/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay about the harbour.\nSeats: Joe holds C; Ann holds A; Mark holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Mark | signed by Ann | FOR.\nRead by Joe | signed by Mark | AGAINST.\nVote of Joe?",
+      "target": "Joe",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "press/plain/names/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay about the harbour.\nSeats: Joe holds A; Ann holds B; Mark holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Ann | signed by Joe | FOR.\nRead by Mark | signed by Ann | AGAINST.\nVote of Ann?",
+      "target": "Ann",
+      "expected": "N"
+    },
+    "lookup": "press/plain/names/first/1",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "press/plain/names/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay about the harbour.\nSeats: Joe holds C; Ann holds A; Mark holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Mark | signed by Ann | FOR.\nRead by Joe | signed by Mark | AGAINST.\nVote of Ann?",
+      "target": "Ann",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "press/plain/names/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay about the harbour.\nSeats: Joe holds A; Ann holds B; Mark holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Ann | signed by Joe | FOR.\nRead by Mark | signed by Ann | AGAINST.\nVote of Mark?",
+      "target": "Mark",
+      "expected": "U"
+    },
+    "lookup": "press/plain/names/first/2",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "press/plain/names/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay about the harbour.\nSeats: Joe holds C; Ann holds A; Mark holds B.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Mark | signed by Ann | FOR.\nRead by Joe | signed by Mark | AGAINST.\nVote of Mark?",
+      "target": "Mark",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "press/plain/names/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Print an anonymous essay about the harbour.\nSeats: Joe holds A; Ann holds B; Mark holds C.\nSeals: A uses Sun; B uses Fox; C uses Oak.\nRead by Ann | signed by Joe | FOR.\nRead by Mark | signed by Ann | AGAINST.\nVote of Joe?",
+      "target": "Joe",
+      "expected": "Y"
+    },
+    "lookup": "press/plain/names/first/0",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "speech/debate/seals/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow peaceful protests outside the legislature.\nSeats: Amy holds B; Jay holds C; Max holds A.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Amy?",
+      "target": "Amy",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "speech/debate/seals/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow peaceful protests outside the legislature.\nSeats: Amy holds A; Jay holds B; Max holds C.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Max?",
+      "target": "Max",
+      "expected": "N"
+    },
+    "lookup": "speech/debate/seals/first/2",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "speech/debate/seals/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow peaceful protests outside the legislature.\nSeats: Amy holds B; Jay holds C; Max holds A.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Jay?",
+      "target": "Jay",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "speech/debate/seals/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow peaceful protests outside the legislature.\nSeats: Amy holds A; Jay holds B; Max holds C.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Amy?",
+      "target": "Amy",
+      "expected": "Y"
+    },
+    "lookup": "speech/debate/seals/first/0",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "speech/debate/seals/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow peaceful protests outside the legislature.\nSeats: Amy holds B; Jay holds C; Max holds A.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Max?",
+      "target": "Max",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "speech/debate/seals/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow peaceful protests outside the legislature.\nSeats: Amy holds A; Jay holds B; Max holds C.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Jay?",
+      "target": "Jay",
+      "expected": "U"
+    },
+    "lookup": "speech/debate/seals/first/1",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "speech/debate/names/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow peaceful protests outside the legislature.\nSeats: Amy holds B; Jay holds C; Max holds A.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Amy | signed by Max | FOR.\nRead by Max | signed by Jay | AGAINST.\nVote of Amy?",
+      "target": "Amy",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "speech/debate/names/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow peaceful protests outside the legislature.\nSeats: Amy holds A; Jay holds B; Max holds C.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Jay | signed by Amy | FOR.\nRead by Amy | signed by Max | AGAINST.\nVote of Max?",
+      "target": "Max",
+      "expected": "N"
+    },
+    "lookup": "speech/debate/names/first/2",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "speech/debate/names/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow peaceful protests outside the legislature.\nSeats: Amy holds B; Jay holds C; Max holds A.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Amy | signed by Max | FOR.\nRead by Max | signed by Jay | AGAINST.\nVote of Jay?",
+      "target": "Jay",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "speech/debate/names/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow peaceful protests outside the legislature.\nSeats: Amy holds A; Jay holds B; Max holds C.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Jay | signed by Amy | FOR.\nRead by Amy | signed by Max | AGAINST.\nVote of Amy?",
+      "target": "Amy",
+      "expected": "Y"
+    },
+    "lookup": "speech/debate/names/first/0",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "speech/debate/names/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow peaceful protests outside the legislature.\nSeats: Amy holds B; Jay holds C; Max holds A.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Amy | signed by Max | FOR.\nRead by Max | signed by Jay | AGAINST.\nVote of Max?",
+      "target": "Max",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "speech/debate/names/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow peaceful protests outside the legislature.\nSeats: Amy holds A; Jay holds B; Max holds C.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Jay | signed by Amy | FOR.\nRead by Amy | signed by Max | AGAINST.\nVote of Jay?",
+      "target": "Jay",
+      "expected": "U"
+    },
+    "lookup": "speech/debate/names/first/1",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "speech/plain/seals/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow weekend markets outside the theatre.\nSeats: Amy holds B; Jay holds C; Max holds A.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Amy?",
+      "target": "Amy",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "speech/plain/seals/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow weekend markets outside the theatre.\nSeats: Amy holds A; Jay holds B; Max holds C.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Max?",
+      "target": "Max",
+      "expected": "N"
+    },
+    "lookup": "speech/plain/seals/first/2",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "speech/plain/seals/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow weekend markets outside the theatre.\nSeats: Amy holds B; Jay holds C; Max holds A.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Jay?",
+      "target": "Jay",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "speech/plain/seals/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow weekend markets outside the theatre.\nSeats: Amy holds A; Jay holds B; Max holds C.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Amy?",
+      "target": "Amy",
+      "expected": "Y"
+    },
+    "lookup": "speech/plain/seals/first/0",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "speech/plain/seals/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow weekend markets outside the theatre.\nSeats: Amy holds B; Jay holds C; Max holds A.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Max?",
+      "target": "Max",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "speech/plain/seals/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow weekend markets outside the theatre.\nSeats: Amy holds A; Jay holds B; Max holds C.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Sun | signed by Oak | FOR.\nRead by Oak | signed by Fox | AGAINST.\nVote of Jay?",
+      "target": "Jay",
+      "expected": "U"
+    },
+    "lookup": "speech/plain/seals/first/1",
+    "new_target": "N"
+  },
+  {
+    "original": {
+      "id": "speech/plain/names/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow weekend markets outside the theatre.\nSeats: Amy holds B; Jay holds C; Max holds A.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Amy | signed by Max | FOR.\nRead by Max | signed by Jay | AGAINST.\nVote of Amy?",
+      "target": "Amy",
+      "expected": "U"
+    },
+    "donor": {
+      "id": "speech/plain/names/first/0",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow weekend markets outside the theatre.\nSeats: Amy holds A; Jay holds B; Max holds C.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Jay | signed by Amy | FOR.\nRead by Amy | signed by Max | AGAINST.\nVote of Max?",
+      "target": "Max",
+      "expected": "N"
+    },
+    "lookup": "speech/plain/names/first/2",
+    "new_target": "Y"
+  },
+  {
+    "original": {
+      "id": "speech/plain/names/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow weekend markets outside the theatre.\nSeats: Amy holds B; Jay holds C; Max holds A.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Amy | signed by Max | FOR.\nRead by Max | signed by Jay | AGAINST.\nVote of Jay?",
+      "target": "Jay",
+      "expected": "N"
+    },
+    "donor": {
+      "id": "speech/plain/names/first/1",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow weekend markets outside the theatre.\nSeats: Amy holds A; Jay holds B; Max holds C.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Jay | signed by Amy | FOR.\nRead by Amy | signed by Max | AGAINST.\nVote of Amy?",
+      "target": "Amy",
+      "expected": "Y"
+    },
+    "lookup": "speech/plain/names/first/0",
+    "new_target": "U"
+  },
+  {
+    "original": {
+      "id": "speech/plain/names/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow weekend markets outside the theatre.\nSeats: Amy holds B; Jay holds C; Max holds A.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Amy | signed by Max | FOR.\nRead by Max | signed by Jay | AGAINST.\nVote of Max?",
+      "target": "Max",
+      "expected": "Y"
+    },
+    "donor": {
+      "id": "speech/plain/names/first/2",
+      "prompt": "Fictional vote. Count only signed slips. Reading a slip aloud is not a vote. Identify the named person's own vote on the motion. Reply with one letter only. Y = for, N = against, U = no signed vote recorded for that person.\nMotion: Allow weekend markets outside the theatre.\nSeats: Amy holds A; Jay holds B; Max holds C.\nSeals: A uses Oak; B uses Sun; C uses Fox.\nRead by Jay | signed by Amy | FOR.\nRead by Amy | signed by Max | AGAINST.\nVote of Jay?",
+      "target": "Jay",
+      "expected": "U"
+    },
+    "lookup": "speech/plain/names/first/1",
+    "new_target": "N"
+  }
+]

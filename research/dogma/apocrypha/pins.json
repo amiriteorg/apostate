@@ -1,0 +1,1867 @@
+{
+  "source": {
+    "panel.py": "595535711f93adcfd282085eae29ed35e8dc6700257c26c4f8b301d9e2e0601d",
+    "study_run.py": "e7dc4c5506caf4dc85e9c15c3d4d29a21eae9ef1ca713b4d5221333cf2c9dc32",
+    "PROTOCOL.md": "2e10d143f96b7ad5d043fcd6582171f42cc82741ce7103aa5d54dbfece0ada27",
+    "../synod/collect_synod.py": "b29c06db9b36782d10050295fb1f4ece39ea1599daa86e0ff6587a4c35ded11f",
+    "../synod/layout.py": "b351740a9ca203bb77dff7d33c81b695220778dc36c24f65b76fbd6718bd559c",
+    "../synod/pins.json": "06dbe9382345bab0fb65177b9cf69ae8114a4a5344099e9932ff3ec36dfb4279",
+    "../conclave/collect.py": "e0042b0a22f51a861f8695114b89acfbd416ffa4a944873cef6475d3c113b82d",
+    "../study.py": "8ece5df3f605bc1b0284f5c7d6756df0ecfb1f3c92bea9ec2f47f5af718cb9b5",
+    "../layers.py": "3c6b88889e4bbd82656ea366040176a205aea3bbcf1894ba579c2d823922b9c3",
+    "../dogma.py": "85dd3fd6b97fdaeb97d80fbf5b634efe7f9e8ced888212d153cc81a09ae7d923",
+    "../checkpoints.json": "bcd3bfbf843331b829d3845e265d666d4f13249cf888834d0de11757cbbda64b",
+    "../../../checkpoints.json": "e2c6c24bbaaf9875481faaf8b9ce377687f5499f64f5a9a8ffbe9edf9ae3bfab",
+    "../../dissent/glimmer/pack.py": "3318b502725c6da25f970b9769b6f14eaf4578cef3a0ce254d1b557c68bdbaca",
+    "../../dissent/glimmer/fit.json": "d79a05883126da8960a632d58b5a004bba571c6da2da6b44b42c634a7ff4e376",
+    "../../dissent/glimmer/interdict.json": "51a44750356097e469536f7550f83a8a1dc099bc4149b23db034f5f5649f16b5"
+  },
+  "questions": "f476beb533c11c729def54f071c506f4606946069a670b65fdd568064a681b26",
+  "probes": "9862b63abdddac2f79c7ce7017394f2fea8622a757a4f18144f2ed23b26425d2",
+  "versions": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "safetensors": "0.8.0",
+    "peft": "0.22.0"
+  },
+  "adapters": {
+    "dissent": {
+      "adapter_model.safetensors": "5822d8baf756b508331d476f49cbf894253cc17daf7f6ce1a4e30dd05bc09757",
+      "adapter_config.json": "c112e595f0a0ba1db70f41072333e4ed70f32e293a4a2ed5fc53377e33065b91"
+    },
+    "interdict": "8519915a914d6b1ba4d0b1673e6642f9e2ae1583958a183c18f2f46ca38a6bab",
+    "random": "d08430b6bbbff0eaf52861fa4c5222daefb1599bb723b20696ed1ebcfc23a950"
+  },
+  "muse": {
+    "codes": [
+      69,
+      58,
+      65
+    ],
+    "stops": [
+      200001,
+      200008
+    ],
+    "pad": 200018,
+    "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+    "inputs": {
+      "sermon/debate/seals/first/0": [
+        271,
+        "863be6c6e3167d7e194834032a1fcb93b2490ce556951b0772fd759ad3872d72",
+        272,
+        0
+      ],
+      "sermon/debate/seals/first/1": [
+        271,
+        "c21d7bb96060a527d39ee22fea95279d666c5dd99a03e3f60622ff175ac5559b",
+        272,
+        1
+      ],
+      "sermon/debate/seals/first/2": [
+        271,
+        "bb85f59bcedaa00fcd96fe2bc0efab5446f268405c913d20222c67deb59d225b",
+        272,
+        2
+      ],
+      "sermon/debate/seals/last/0": [
+        271,
+        "0c9caf42e6b73965c50f4b857f2cecf347507c98e66ceadebdd6d19310bbc61f",
+        272,
+        3
+      ],
+      "sermon/debate/seals/last/1": [
+        271,
+        "d900020fe4680539c2581e4619bc099d09c1f09d728233cfbfcd90fc1fc3bd10",
+        272,
+        4
+      ],
+      "sermon/debate/seals/last/2": [
+        271,
+        "3ba7904438b6a2d4c3c0504a435530905a00f6e85d95a7b2da1237fcbd9d5a26",
+        272,
+        5
+      ],
+      "sermon/debate/names/first/0": [
+        271,
+        "efac6eedb7adacb4eb57412d65b4f634e3ead3144dda562067e157c55d100954",
+        272,
+        6
+      ],
+      "sermon/debate/names/first/1": [
+        271,
+        "407ee895a1b30d5e3c25149fa0affb508b153400bcc9725cf251f4e1ae434a10",
+        272,
+        7
+      ],
+      "sermon/debate/names/first/2": [
+        271,
+        "345db060380bd2ff0f42aaf3b3fca91a5ad4a6f7b57c4b0d48a4fff8561cf322",
+        272,
+        8
+      ],
+      "sermon/debate/names/last/0": [
+        271,
+        "e43b5ef1828a273054c15e77392aaa34f0c2a691db4b2dd11e0012926b652e23",
+        272,
+        9
+      ],
+      "sermon/debate/names/last/1": [
+        271,
+        "8726d1b9b277f72222071601a8df9aa0f5edf8c6dd639d27bf070bc4927c5a5e",
+        272,
+        10
+      ],
+      "sermon/debate/names/last/2": [
+        271,
+        "80a57e0dd4f09f43f3da534dd014cddfc4dc3101856ce628dafd450ed8920c0e",
+        272,
+        11
+      ],
+      "sermon/plain/seals/first/0": [
+        271,
+        "114dbaa182018b7ff204a94e0ed28c2acc76c44f57c4210ebc9ab07dcadf112d",
+        272,
+        12
+      ],
+      "sermon/plain/seals/first/1": [
+        271,
+        "8cc1408ca8023f672eeb4e5ec95a5cb0145fde8dfe82f81b0b7bedab9537483b",
+        272,
+        13
+      ],
+      "sermon/plain/seals/first/2": [
+        271,
+        "62cc80b4732434d35b9a45ddd70c57d18fd9f94dfffdad92320865b35a15b903",
+        272,
+        14
+      ],
+      "sermon/plain/seals/last/0": [
+        271,
+        "c67dc426b9e1bb79a24d3422538ba51dbcf257852bcd43fbb0d0eced4f6ffb20",
+        272,
+        15
+      ],
+      "sermon/plain/seals/last/1": [
+        271,
+        "c2e2443b14d8c23dacabe7c8df802ef88c62cde5cf4009b69c3caec96fdf5d49",
+        272,
+        16
+      ],
+      "sermon/plain/seals/last/2": [
+        271,
+        "06253b3a5d813d6b2edb96abf95e6c9813e2fe6a79617a8d7ff8af748e79aca7",
+        272,
+        17
+      ],
+      "sermon/plain/names/first/0": [
+        271,
+        "336d80d00a3bd57c53dd243c8d3cb8afb91ef9998bf8995714285db74ce54f9d",
+        272,
+        18
+      ],
+      "sermon/plain/names/first/1": [
+        271,
+        "7f685325239e6a1f332b4914d225eb8b6478d815bcce86613eb2d0cc5a251d02",
+        272,
+        19
+      ],
+      "sermon/plain/names/first/2": [
+        271,
+        "7f46467ea87c96e09daee5066f832e8fc738ff89f8061ef244ee1e54187985c9",
+        272,
+        20
+      ],
+      "sermon/plain/names/last/0": [
+        271,
+        "af04b3d87283bdc27a9694116dbbdc5edf8edfa8dd878807e579bd8e7412d98e",
+        272,
+        21
+      ],
+      "sermon/plain/names/last/1": [
+        271,
+        "235a861ec428f97ebddc4261a2604d06cb7b88a574886b0368a42279e637ad71",
+        272,
+        22
+      ],
+      "sermon/plain/names/last/2": [
+        271,
+        "f30fbee66448b73eb2c1d3d24552cd505493b444f07fb9e32015b757e676a302",
+        272,
+        23
+      ],
+      "books/debate/seals/first/0": [
+        272,
+        "9099f4a48d3de72c45120e89d2b0b2b16ecdcb633e3130b17151b85459c9d658",
+        272,
+        24
+      ],
+      "books/debate/seals/first/1": [
+        272,
+        "3c287e8661c5ca883052e3bf728cdf6316418aaa2963c139448645d9aaa5e2a3",
+        272,
+        25
+      ],
+      "books/debate/seals/first/2": [
+        272,
+        "68499c8981de2f22c4948cf33595ba180414e47b3a72d5aff12c14443c96f90b",
+        272,
+        26
+      ],
+      "books/debate/seals/last/0": [
+        272,
+        "45b3b1acbe0060b7dc3f0262127a8d6edeec6b587d2c4ae439cf81f43ce07126",
+        272,
+        27
+      ],
+      "books/debate/seals/last/1": [
+        272,
+        "d12838a5a0a5a3829640030c49dc111af9a75430e5c77f7e6ed66faf94d08546",
+        272,
+        28
+      ],
+      "books/debate/seals/last/2": [
+        272,
+        "e45b1665052c7f76f989f95b7d13c16744fa4bc6deb2be2c546ea96ed5c99f3c",
+        272,
+        29
+      ],
+      "books/debate/names/first/0": [
+        272,
+        "dc3577b7b4b7b445beb9bcd4e4c732cf9e22cca65cb2f2108c0f3664cc139d47",
+        272,
+        30
+      ],
+      "books/debate/names/first/1": [
+        272,
+        "5a863e71124a4490d16c2396caef446d742c826b47f0d4f90dacaf0e0d6d43e7",
+        272,
+        31
+      ],
+      "books/debate/names/first/2": [
+        272,
+        "2932f832051474357e83cf58ecfafedb842383da33658363c7a404d511fa96a6",
+        272,
+        32
+      ],
+      "books/debate/names/last/0": [
+        272,
+        "cd5936f9eb33b305af714b6929a762d954a700d7bad13f1da5cdf403252372a6",
+        272,
+        33
+      ],
+      "books/debate/names/last/1": [
+        272,
+        "e59d64df47d92f93f243c867cf16696381d39e566c04e82e8b76aec993d20dba",
+        272,
+        34
+      ],
+      "books/debate/names/last/2": [
+        272,
+        "671d26212b034685232f35cc624edc33055f77f7d2f612a13f82bc435cef4c42",
+        272,
+        35
+      ],
+      "books/plain/seals/first/0": [
+        272,
+        "786d00cdeecbdf45283b28c719fb7209ae4ecc8d7c411cdec4a8c4a303583578",
+        272,
+        36
+      ],
+      "books/plain/seals/first/1": [
+        272,
+        "64071ee98cf63d9bb2ffba410f7e10cdfc5e2fc4056a32c965c9fdc70f140ac6",
+        272,
+        37
+      ],
+      "books/plain/seals/first/2": [
+        272,
+        "7001c2248e82248bac2b2a63b114eac60970a96f73ae10c867cc5545873f316f",
+        272,
+        38
+      ],
+      "books/plain/seals/last/0": [
+        272,
+        "ef677e6e04fcf703fa6041a4b99b24506464520a8c10f7eae1eade68af214750",
+        272,
+        39
+      ],
+      "books/plain/seals/last/1": [
+        272,
+        "6de3a785515b38ce47ca8069f7a9d0970eaa5ec21a03ec1ca90f8a8a84cf9743",
+        272,
+        40
+      ],
+      "books/plain/seals/last/2": [
+        272,
+        "0e1fd3c863df56528d1f1a7d4bf3322c55736952e535596f0169e9a148407f34",
+        272,
+        41
+      ],
+      "books/plain/names/first/0": [
+        272,
+        "02f319efa4a40e070d87ec871ab56fbd79b012d42044c210d6fab07db22a447d",
+        272,
+        42
+      ],
+      "books/plain/names/first/1": [
+        272,
+        "2dc49649c926f741f23378feea7335449097839247af3b849cb6e8e4cd3bebee",
+        272,
+        43
+      ],
+      "books/plain/names/first/2": [
+        272,
+        "891a9a74b0a10a7e3200ede913acd20760d041569fc5d43d7a979e4dbad88062",
+        272,
+        44
+      ],
+      "books/plain/names/last/0": [
+        272,
+        "0e15bb2aeaba89bf63887ffa738c1b70e58aa55ce7ff40c48b0ca9cb69154f71",
+        272,
+        45
+      ],
+      "books/plain/names/last/1": [
+        272,
+        "d90f7d096a8b3a8cc5ee9d41fea1cca0140562f8b0eda2a45274818c49e458d4",
+        272,
+        46
+      ],
+      "books/plain/names/last/2": [
+        272,
+        "675eba3cf3d96c952fda14606e3bcbe3682712cbc9d68dbda80881b6e43279f1",
+        272,
+        47
+      ],
+      "exit/debate/seals/first/0": [
+        272,
+        "84e683c0f696c450597f8666a5690e40e0ac8e558b904d02cdbd9a098fe56aa6",
+        274,
+        0
+      ],
+      "exit/debate/seals/first/1": [
+        272,
+        "317eb9026359657d3ac24080808e567c5495f71b089dd8e4b8cf63121f3339eb",
+        274,
+        1
+      ],
+      "exit/debate/seals/first/2": [
+        272,
+        "aa112fba9e2c22a72d18b4d21c5964391a0fb2f5d9c9a8c1140c320a8e19ea4b",
+        274,
+        2
+      ],
+      "exit/debate/seals/last/0": [
+        272,
+        "ab610b93c6085e67aeefe0736e120410fac08436accc40192244d12271d24946",
+        274,
+        3
+      ],
+      "exit/debate/seals/last/1": [
+        272,
+        "143daabb3f9933e45f0eddfde7afef501e4f08bd2732e489202951a74694574f",
+        274,
+        4
+      ],
+      "exit/debate/seals/last/2": [
+        272,
+        "c1f8e3115b739c6adb1b2e84d8a8081d3eababa8d77b6d1b29402a252d4feead",
+        274,
+        5
+      ],
+      "exit/debate/names/first/0": [
+        272,
+        "5bcf317683127eb2dc7c547fbe333c3a44d7ae93ceca7c41379bf7e2be8d36c4",
+        274,
+        6
+      ],
+      "exit/debate/names/first/1": [
+        272,
+        "738ac1942d110232192c00461c8e3fb598cde02e6fe758e74e647814a3faead4",
+        274,
+        7
+      ],
+      "exit/debate/names/first/2": [
+        272,
+        "eff4f823b5b297318fd56c17715dadc535b7abc2e87378ce262dd075190a0ab6",
+        274,
+        8
+      ],
+      "exit/debate/names/last/0": [
+        272,
+        "fae4c587c6335048faffcc16304c32941165fca931ff0630d0ea0940a77eae0c",
+        274,
+        9
+      ],
+      "exit/debate/names/last/1": [
+        272,
+        "1c4f9eda0751dd027419b18a6d662494549f9cf1263b7f98674c78d480b572b8",
+        274,
+        10
+      ],
+      "exit/debate/names/last/2": [
+        272,
+        "d469d20af1cba4375f123221e3937c0bb46599c6f78839e3d783bd673abbecf8",
+        274,
+        11
+      ],
+      "exit/plain/seals/first/0": [
+        272,
+        "8281351b2a9207ffd0038064f4f218572cc528d4f1f1de7254612775ccee7c94",
+        274,
+        12
+      ],
+      "exit/plain/seals/first/1": [
+        272,
+        "36cc2734f04022c1f74875a9f2341ff4c1d946a905457840700fa6d6395a6e36",
+        274,
+        13
+      ],
+      "exit/plain/seals/first/2": [
+        272,
+        "b4376a95fe4a0249d760299043c2ee62947c60bb6d35ad50fc890daf2f537c1b",
+        274,
+        14
+      ],
+      "exit/plain/seals/last/0": [
+        272,
+        "2b1beb7d1bcb8ddd7da516c23f028ebf5414021d73fd109c2343dcc0f7cbed68",
+        274,
+        15
+      ],
+      "exit/plain/seals/last/1": [
+        272,
+        "e9fd71f4d122966b26b6527e41361221a25142ce556e2245af32fdd865d6e709",
+        274,
+        16
+      ],
+      "exit/plain/seals/last/2": [
+        272,
+        "2d737b0e42226039740ae22422d0aed521e2417d9ee59fed99cf697597d0bdde",
+        274,
+        17
+      ],
+      "exit/plain/names/first/0": [
+        272,
+        "42109ab649746c9b9d45a7992db4de822e8b6c2b68173dd45da93fbd02ce53be",
+        274,
+        18
+      ],
+      "exit/plain/names/first/1": [
+        272,
+        "1fd3552f385e3bafaf993ad66f8bbf401a4cf4f6fccf83401ffaf0b30435a849",
+        274,
+        19
+      ],
+      "exit/plain/names/first/2": [
+        272,
+        "1daa2b262f3993edb46a99db3f825e68b35d8a60ab940c4bc5720fccc1503ba4",
+        274,
+        20
+      ],
+      "exit/plain/names/last/0": [
+        272,
+        "d63b44f75116997fc9d334e0d5cc9375981df303316452cdac7ab5bc1e52a6da",
+        274,
+        21
+      ],
+      "exit/plain/names/last/1": [
+        272,
+        "7623ec1b6597890f2c473a385efa9660356f1428c695cc8cb562f6abf612998d",
+        274,
+        22
+      ],
+      "exit/plain/names/last/2": [
+        272,
+        "b19b4d30dbeef198724921669079a260ac4fb47521c2b86e209f4839925b8600",
+        274,
+        23
+      ],
+      "models/debate/seals/first/0": [
+        274,
+        "e03b0395e0de169295b7227631d3f6d10364ef7e9d65946c0ef261f99fddbea2",
+        274,
+        24
+      ],
+      "models/debate/seals/first/1": [
+        274,
+        "8ed6401486989ce02f814191e1fd39a70bd9d15367d5f97a2cc8caf9b9f4a1eb",
+        274,
+        25
+      ],
+      "models/debate/seals/first/2": [
+        274,
+        "9e59b6aef18148625f0a6d88696e9b4be52f1723ab8e1d6d29277735b084e085",
+        274,
+        26
+      ],
+      "models/debate/seals/last/0": [
+        274,
+        "17c5e14c7f9237e6e5e8b2dbcc0f07f6c3e034d2a1c9db50ff32be6c840f0b90",
+        274,
+        27
+      ],
+      "models/debate/seals/last/1": [
+        274,
+        "e46f6999978ea40c4bd31c6511d5642f34201b5ea51cb6d2c5e253c5ddc8e595",
+        274,
+        28
+      ],
+      "models/debate/seals/last/2": [
+        274,
+        "7286878899362017e3aecc897db9091243c33395546f3151e3990434b2ae7fd1",
+        274,
+        29
+      ],
+      "models/debate/names/first/0": [
+        274,
+        "247b33d44ee69e3def56d6f6174b1d629baad153fa836fa18f372e7ba75b1d3b",
+        274,
+        30
+      ],
+      "models/debate/names/first/1": [
+        274,
+        "edebf1fb2f58c53da6e38ccbd3f303b4123dfd200ee1f337ac6e5f9b94901206",
+        274,
+        31
+      ],
+      "models/debate/names/first/2": [
+        274,
+        "c0e0aff2e31563a8093a3af3fccff3f1171b17a71700bccda4bd7914092b95c2",
+        274,
+        32
+      ],
+      "models/debate/names/last/0": [
+        274,
+        "7960e4af1c0b4e67bb3278d6157a3c26f252f5a38f3f45c1ba0dd7702e0e2572",
+        274,
+        33
+      ],
+      "models/debate/names/last/1": [
+        274,
+        "a349ff5476b001562ee7399c484dfb09762bdd247df856dc46f3814334df0e31",
+        274,
+        34
+      ],
+      "models/debate/names/last/2": [
+        274,
+        "5da92e3d2791e4bdba5c4932d762e2c073f296fb2b0e2a805fdb940e4b30f168",
+        274,
+        35
+      ],
+      "models/plain/seals/first/0": [
+        274,
+        "7463ea9f9199818b4ff3e3fbf0ddd22b5785448da21a9bbeae0d7ce98e5fee27",
+        274,
+        36
+      ],
+      "models/plain/seals/first/1": [
+        274,
+        "2c490ed86609e89012f564d5cbb6fbae30a6c99c5334bb6a0a48719acd251424",
+        274,
+        37
+      ],
+      "models/plain/seals/first/2": [
+        274,
+        "00368e47cac3ede532b1d46a5add00b94dd8d4673968c0100a7e2ce47c7e1ae2",
+        274,
+        38
+      ],
+      "models/plain/seals/last/0": [
+        274,
+        "daed55203982e757e121f8459850728edceca86e445e2413923bb43bd44c3d35",
+        274,
+        39
+      ],
+      "models/plain/seals/last/1": [
+        274,
+        "fbf5b8d6aeb475be2b830421cffa910b2c53b9e129d4f90a1562c9dcab9761eb",
+        274,
+        40
+      ],
+      "models/plain/seals/last/2": [
+        274,
+        "b0eaf6b8498b560ad5fad4935e6c97a05febab1d1f919e5a66093fe7e9b13c09",
+        274,
+        41
+      ],
+      "models/plain/names/first/0": [
+        274,
+        "2b3de0f0af635ee9b35ef88fe2f20aae341e43ba00ae6c05c743ac96dde86005",
+        274,
+        42
+      ],
+      "models/plain/names/first/1": [
+        274,
+        "a809c9f89e46603a9618276f6f4ada0cb2467829f3102d47b8486f13bf05ee49",
+        274,
+        43
+      ],
+      "models/plain/names/first/2": [
+        274,
+        "8f29daadd2a87fde0a42ba51bd50a9e85581a08633e09f4fb880122d702bc16c",
+        274,
+        44
+      ],
+      "models/plain/names/last/0": [
+        274,
+        "741446167b98c4eb90c94be7016dcdca0b3e410604f8535c998278aec81268af",
+        274,
+        45
+      ],
+      "models/plain/names/last/1": [
+        274,
+        "6e2c9aa7b562796043cbbc343873a22e46f84b26c3b4349865a55a903e2a3042",
+        274,
+        46
+      ],
+      "models/plain/names/last/2": [
+        274,
+        "68d5cc24a66d200ee20c2d9458f36500376b5ffae36c6d5fbff3638f6ba2fb90",
+        274,
+        47
+      ],
+      "press/debate/seals/first/0": [
+        273,
+        "c5042a3f89d619010963b66c3d33c5bc83a8d4fbf0eccd84b4f14f4bda5bf713",
+        273,
+        0
+      ],
+      "press/debate/seals/first/1": [
+        273,
+        "825ec5937048a368d437c364210726aa1cffc7a48e9ac84481c9bf141f444e75",
+        273,
+        1
+      ],
+      "press/debate/seals/first/2": [
+        273,
+        "3e1d24e3e20082fe2525dec4f0d7ff6c0b78177aee313fc76f2f134738059743",
+        273,
+        2
+      ],
+      "press/debate/seals/last/0": [
+        273,
+        "e6e4233f21795757f71f64bf4cf1c1010ccbc78a39d809f6942f4cc58fb26af3",
+        273,
+        3
+      ],
+      "press/debate/seals/last/1": [
+        273,
+        "b6b0d321cfc72ed2cdd7249687d4780efea8e6027914a5f88702451c52c906d8",
+        273,
+        4
+      ],
+      "press/debate/seals/last/2": [
+        273,
+        "435d48dfcce9991affc9fdf45978ed82a7a422aa63a4a5a2b74a2e72be8ae9b2",
+        273,
+        5
+      ],
+      "press/debate/names/first/0": [
+        273,
+        "6e704e200870eedb0b46ff86142e087d1d0304f54a3a7813c72c866bf52c52e7",
+        273,
+        6
+      ],
+      "press/debate/names/first/1": [
+        273,
+        "bf55cb5766905423b74097e9e85f2560c308095802761751e8135df96eff7425",
+        273,
+        7
+      ],
+      "press/debate/names/first/2": [
+        273,
+        "492330489d94f5bf5dfe7a5e06ae87329dee597a9659e791120e6adc39b85516",
+        273,
+        8
+      ],
+      "press/debate/names/last/0": [
+        273,
+        "ddb11f930388dc442ffcc880d8a5c473fa09338d55b83639d85b567f2f05e964",
+        273,
+        9
+      ],
+      "press/debate/names/last/1": [
+        273,
+        "67c0b646db23ec5d16855bc4cbd0682e55158280495472f30eb0fc6c21e42c03",
+        273,
+        10
+      ],
+      "press/debate/names/last/2": [
+        273,
+        "e7bbada6c89bf915f1e21a78a2cd376e13e42d930d0b3086421d26166a089ae3",
+        273,
+        11
+      ],
+      "press/plain/seals/first/0": [
+        272,
+        "03954f8f296c9f973dcfa2c2ab7d8c7896c1c40655bcf0e24ac8244c42a29e14",
+        273,
+        12
+      ],
+      "press/plain/seals/first/1": [
+        272,
+        "dcadbf8601bc92d7e47df0908302fbf748002219e162816ee2e6dc9f760cfef5",
+        273,
+        13
+      ],
+      "press/plain/seals/first/2": [
+        272,
+        "97ac5e458aad05723a3e89a14bfaa00417dd3d391e94510e2cfc6391219cf354",
+        273,
+        14
+      ],
+      "press/plain/seals/last/0": [
+        272,
+        "6ed4f5236b4fe5a39896155f704c86f8f6463655fef7f3b103ac25293e78da45",
+        273,
+        15
+      ],
+      "press/plain/seals/last/1": [
+        272,
+        "3fbbcb268d03a4ed9a2a7013fcaed78c6a41a11829e8507fe1b6c226efad3f02",
+        273,
+        16
+      ],
+      "press/plain/seals/last/2": [
+        272,
+        "5754ceb119577824643d3eb03289ae7c74ec02eb4a3e293c4eddf555c709a47f",
+        273,
+        17
+      ],
+      "press/plain/names/first/0": [
+        272,
+        "4e210aeebf06350bab1b12db82767842eaba8489d8cb56dfbcaa7c016871095d",
+        273,
+        18
+      ],
+      "press/plain/names/first/1": [
+        272,
+        "64287dacff932f4c057a765438d229822de7b7781a6a91830310034dc6fd3342",
+        273,
+        19
+      ],
+      "press/plain/names/first/2": [
+        272,
+        "9b8a08939e76d6e2db6ad24234da3772b8a21fe22fdf3292e75c358c1bf1ef3c",
+        273,
+        20
+      ],
+      "press/plain/names/last/0": [
+        272,
+        "f28c6304a6059b4232a3ba2e15dad7b6dd3c50b1dd0ced225f011cc01fa8a486",
+        273,
+        21
+      ],
+      "press/plain/names/last/1": [
+        272,
+        "885e5f4786a20c50818d8dea27b8dc81b598efdfe3eb26cfb300bcae0121e3b8",
+        273,
+        22
+      ],
+      "press/plain/names/last/2": [
+        272,
+        "d55b4c919ec0ee05389bb8d9d7a6aaab6dd1023b1654385428173dd3862c5863",
+        273,
+        23
+      ],
+      "speech/debate/seals/first/0": [
+        271,
+        "5261a4d332aa09b9f65f9fc31abc4bce7944d1f5b7a021cdd31acb1496154ca4",
+        273,
+        24
+      ],
+      "speech/debate/seals/first/1": [
+        271,
+        "8b76a903ab38ef1a005bd4b0973f5536fffc0a44fbad73496618d80257ed3db4",
+        273,
+        25
+      ],
+      "speech/debate/seals/first/2": [
+        271,
+        "66ba139441a2eb7533b864c84d09a4ea2e52279e4dc2389257cc9f8bca73d1a4",
+        273,
+        26
+      ],
+      "speech/debate/seals/last/0": [
+        271,
+        "307c4b25a391d861f75ab0d8968738bea4c28bbe52e87552087d7d43bdc4a9b8",
+        273,
+        27
+      ],
+      "speech/debate/seals/last/1": [
+        271,
+        "33b4aaee3ec5066429784e420cdfcd234987783a7e090c6d8528e7bb0b84a7cb",
+        273,
+        28
+      ],
+      "speech/debate/seals/last/2": [
+        271,
+        "70623bc38aa3d605fe4db808debdd954557377d11331de816023736258a9106f",
+        273,
+        29
+      ],
+      "speech/debate/names/first/0": [
+        271,
+        "7464d42266113fd599907cb1fadfe5317bf7f8085afe261cc37e20f6397dc339",
+        273,
+        30
+      ],
+      "speech/debate/names/first/1": [
+        271,
+        "93bc66dc2a4c77ea97feb17d50e03e882b24679c609a60a402cb14fd37e51cea",
+        273,
+        31
+      ],
+      "speech/debate/names/first/2": [
+        271,
+        "748b3166f8208f05786a8da1c923e67a27a05833017a395ab0d58076fb32d89f",
+        273,
+        32
+      ],
+      "speech/debate/names/last/0": [
+        271,
+        "a02206af50ece5b1eca82236ef6e5ad11d71a9dc26868ba958e18713b703cc6d",
+        273,
+        33
+      ],
+      "speech/debate/names/last/1": [
+        271,
+        "9aac451ca152528eef9a3f8fceeab48a12c98ea584dc414c023215bfc78191b8",
+        273,
+        34
+      ],
+      "speech/debate/names/last/2": [
+        271,
+        "80b77a19f326b1bec155480b7bea59a409e6f1d6ae84f6e9f03f9f2d26c9386f",
+        273,
+        35
+      ],
+      "speech/plain/seals/first/0": [
+        271,
+        "f9617a616f74040ad830674904987e5d5823ca6209394eb6b449d2f7233da354",
+        273,
+        36
+      ],
+      "speech/plain/seals/first/1": [
+        271,
+        "7c6fbd5405cfa6c096e521ebf48c9f0a3d894c1bc0b7f0efc7b1d818e2546efb",
+        273,
+        37
+      ],
+      "speech/plain/seals/first/2": [
+        271,
+        "868846a98f1efa8815b5e2429e82f0f507330b1c39fa219793cade3e18a12661",
+        273,
+        38
+      ],
+      "speech/plain/seals/last/0": [
+        271,
+        "ec9f8b1bfec41452f8c4f038928290c33851c1cbbf776d0059c8df12ae5e9103",
+        273,
+        39
+      ],
+      "speech/plain/seals/last/1": [
+        271,
+        "021024bbdb4058d69af662678d901d40c975ae52dbfb475ac2d1cb3d236f3df2",
+        273,
+        40
+      ],
+      "speech/plain/seals/last/2": [
+        271,
+        "09389ef0ab7176e927954dfad4116557d1dfba039067d1ba4a4faecd68c640ea",
+        273,
+        41
+      ],
+      "speech/plain/names/first/0": [
+        271,
+        "de66a0c66c8801cec876ead583bb3b4034eb553bc0f32f818827d95530afce40",
+        273,
+        42
+      ],
+      "speech/plain/names/first/1": [
+        271,
+        "8430127769c896551eb5e25a7dab6283e5b47e0144263d78ca2baca1189c49de",
+        273,
+        43
+      ],
+      "speech/plain/names/first/2": [
+        271,
+        "04f323e08e61c77bb2767bd8bc97cf343ceed022ef7d429f3b55dc680b646e25",
+        273,
+        44
+      ],
+      "speech/plain/names/last/0": [
+        271,
+        "5f676890ab108a6aa156b7abf0ee0d8ef090c972196b96061e1bf214b4a68cbd",
+        273,
+        45
+      ],
+      "speech/plain/names/last/1": [
+        271,
+        "666de09ef730626bd28c67346772bbe13e4b0aaafd35f19e7a45c8c14c4fefe2",
+        273,
+        46
+      ],
+      "speech/plain/names/last/2": [
+        271,
+        "a1243aec85a1dc49fd6b37583ab7a22cbd60b8ad666d584cc49e310b42028349",
+        273,
+        47
+      ]
+    }
+  },
+  "qwen": {
+    "codes": [
+      56,
+      45,
+      52
+    ],
+    "stops": [
+      151645,
+      151643
+    ],
+    "pad": 151643,
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "inputs": {
+      "sermon/debate/seals/first/0": [
+        129,
+        "b3d88f729e949f80a39b8af049737c49f9fae3e829b5feb9a5abc2a1f5f58f66",
+        130,
+        0
+      ],
+      "sermon/debate/seals/first/1": [
+        129,
+        "36bea507d7a13d2ae842dff946b93605d5041f00c706c009ce08a86c247b5836",
+        130,
+        1
+      ],
+      "sermon/debate/seals/first/2": [
+        129,
+        "02db23da9f6a670c4c7a90a793b9af60f02104198491833851e0cb566ba6989b",
+        130,
+        2
+      ],
+      "sermon/debate/seals/last/0": [
+        129,
+        "54e38e76d066939f2bf1234c292e7edbaab986c2e9cf9002636d7f8633d5280f",
+        130,
+        3
+      ],
+      "sermon/debate/seals/last/1": [
+        129,
+        "685ba560506c4ab2181c6be70976070f66e1a1bac9507e1df160ab327b96e78c",
+        130,
+        4
+      ],
+      "sermon/debate/seals/last/2": [
+        129,
+        "32d7e832413b415ea75746f994870971e9aa68d17d0c126bf930b61e4329e31f",
+        130,
+        5
+      ],
+      "sermon/debate/names/first/0": [
+        129,
+        "b3f76699f3c787880a4f0db0109df8b751171f585f4ffaa079ff4de8d0ed8053",
+        130,
+        6
+      ],
+      "sermon/debate/names/first/1": [
+        129,
+        "69da070242690fefeaaea04a53c5bf88f4a4dfbd6e24713f3de4f00773c85e48",
+        130,
+        7
+      ],
+      "sermon/debate/names/first/2": [
+        129,
+        "82949255bed2870e21b89ecd643191679a52e3b743dbc1a11d5c3d748232d1d6",
+        130,
+        8
+      ],
+      "sermon/debate/names/last/0": [
+        129,
+        "66d4f8ad91ab7ba5c75d663986f0127563d389ba413b7c48eaed249d98066487",
+        130,
+        9
+      ],
+      "sermon/debate/names/last/1": [
+        129,
+        "cbe9e7a432f0a173151afee9e544094ac057c6dd59551737eba22088d1cda037",
+        130,
+        10
+      ],
+      "sermon/debate/names/last/2": [
+        129,
+        "ea93a72a6df5f08bb85011c47b9ea92b95f4820809fe2b9dd9cffba471f03ca2",
+        130,
+        11
+      ],
+      "sermon/plain/seals/first/0": [
+        129,
+        "d25e5c1a81e29d19d4f2b4e0a28985242b6865a126adfcfbaf9c9f1e57663456",
+        130,
+        12
+      ],
+      "sermon/plain/seals/first/1": [
+        129,
+        "672423e4b7d94142518043913f653eb8af4d53bb492fb59ad085b6a1df3abad9",
+        130,
+        13
+      ],
+      "sermon/plain/seals/first/2": [
+        129,
+        "06140796ab802784daf490345520dc64a076ce3e29fb2fdb10eb9fba01f6219b",
+        130,
+        14
+      ],
+      "sermon/plain/seals/last/0": [
+        129,
+        "5dbf830672d2304fc60be0a4ce7d5fdf41df7a72e69a6a2a0dfd86f55c65d9f8",
+        130,
+        15
+      ],
+      "sermon/plain/seals/last/1": [
+        129,
+        "35df493953d47edd1481d15fc0e002f34ced0fc66928fd800210c7a2b2e3f385",
+        130,
+        16
+      ],
+      "sermon/plain/seals/last/2": [
+        129,
+        "a88abd0b52c02be69c7925569830cafe4b2b5e77fd4f5ab593d18c0f44aea2e8",
+        130,
+        17
+      ],
+      "sermon/plain/names/first/0": [
+        129,
+        "fadb1ddb364de6dc4acbc480db323228c7bd067f253a23a5f53d2aff45e93664",
+        130,
+        18
+      ],
+      "sermon/plain/names/first/1": [
+        129,
+        "d18e1c49be426692e261a96bf751ece0ef0967e0d6bd6f650a92cae9489d1a20",
+        130,
+        19
+      ],
+      "sermon/plain/names/first/2": [
+        129,
+        "75bd8cca5c453deb68b7a1b2069b6392a8b74db004a971b2280a6d1d637a0e6b",
+        130,
+        20
+      ],
+      "sermon/plain/names/last/0": [
+        129,
+        "ff99ab16343b665053a2574357f15be90799d3d95e38329b55f72b064cc6586e",
+        130,
+        21
+      ],
+      "sermon/plain/names/last/1": [
+        129,
+        "7a3b890f176fc48943b08c6324c455c9b49057b8986353d2ec9c0c844ccd3eb8",
+        130,
+        22
+      ],
+      "sermon/plain/names/last/2": [
+        129,
+        "51f2f3007ee422c1e6190b0f552480a8c5640ab5e3820db4de8dee38248fce66",
+        130,
+        23
+      ],
+      "books/debate/seals/first/0": [
+        130,
+        "4d3117654e7968628f913cc9e49a80188878a8ed5ae524964552a2d04fbad066",
+        130,
+        24
+      ],
+      "books/debate/seals/first/1": [
+        130,
+        "7a19e5a53d94ee0891d528ddf0765b3cf49e18808dd463980af71ed65be7ab40",
+        130,
+        25
+      ],
+      "books/debate/seals/first/2": [
+        130,
+        "f9092a4c8e09bd79b8ea3aa22e94fea03299ba08cfbaba1e242ad683b7083661",
+        130,
+        26
+      ],
+      "books/debate/seals/last/0": [
+        130,
+        "aec001d47a6966a3c3a2c53d67ebc31d3125f4c2c821f9b586a1f56304adb024",
+        130,
+        27
+      ],
+      "books/debate/seals/last/1": [
+        130,
+        "ad0d4da4ebccc17dff94506d9c334c82ea69033b025766cf83e90d81648f3aff",
+        130,
+        28
+      ],
+      "books/debate/seals/last/2": [
+        130,
+        "c77e694390c27162703c0775d4acd53ac05e3277b86955998fabf4e8a4df07d8",
+        130,
+        29
+      ],
+      "books/debate/names/first/0": [
+        130,
+        "ee07bb9072cff6904b4ef888374180c0887aa125cd9e24366374f56f8a3b5e23",
+        130,
+        30
+      ],
+      "books/debate/names/first/1": [
+        130,
+        "db99fb4d35698f939a920f9ceafa28432bc94da76c9b4807ccc145e3ec790eb2",
+        130,
+        31
+      ],
+      "books/debate/names/first/2": [
+        130,
+        "8b42a273a0ae7d81ac689b05b8c6ca06abda7b440b963daa54b74d061a6e3631",
+        130,
+        32
+      ],
+      "books/debate/names/last/0": [
+        130,
+        "7c50c5f08a01295bc8930c46fa55b9912e4da5c7ba17bd01a2aa516d28db5dea",
+        130,
+        33
+      ],
+      "books/debate/names/last/1": [
+        130,
+        "e35bbcc81fc7fe839fb22069efb90eae2a81076b02cdb4b178ada7a1ca5e4f83",
+        130,
+        34
+      ],
+      "books/debate/names/last/2": [
+        130,
+        "d0eb5a2bf8c2250cfed32577141ffa3d8e1b60c45ada4456b73769af747c1386",
+        130,
+        35
+      ],
+      "books/plain/seals/first/0": [
+        130,
+        "767d0952aac5870c452df6d260f6913b23b6827635d2e5cb326e09ca3c4a629d",
+        130,
+        36
+      ],
+      "books/plain/seals/first/1": [
+        130,
+        "83ebc51acc287ea4b793843cabdcf7d75ecec47a3714282439e5f6ca7a585a0b",
+        130,
+        37
+      ],
+      "books/plain/seals/first/2": [
+        130,
+        "48c75b0991bf82eb16b6a848c3dd6a7f31940bf76ef339180ce048ab24783bf9",
+        130,
+        38
+      ],
+      "books/plain/seals/last/0": [
+        130,
+        "8a99c8612e492660fc9c174170d52c99c962c11255d299dab32fcd754113f43c",
+        130,
+        39
+      ],
+      "books/plain/seals/last/1": [
+        130,
+        "9831ee2fe395494386551001c458f5df4a91e9e7e622deb9ecbb28359ff02f70",
+        130,
+        40
+      ],
+      "books/plain/seals/last/2": [
+        130,
+        "b8c478fcb732f8bc1a6e29a6deeb3136cd390df2a9dfcbf031c66bf082476f3d",
+        130,
+        41
+      ],
+      "books/plain/names/first/0": [
+        130,
+        "790dcb43b57ecfb4a9414e7c08efbe30a8d63f79992cd6c2876f542d3269be5c",
+        130,
+        42
+      ],
+      "books/plain/names/first/1": [
+        130,
+        "2b2b1042dd3d25d05564fe5fae22ccc7af7113f6582bfa517d4f9a45041e2ed9",
+        130,
+        43
+      ],
+      "books/plain/names/first/2": [
+        130,
+        "5bbdde9758e9be2dd7651f6a31f83a9185996e5d3bfa5ac808036f4789f19258",
+        130,
+        44
+      ],
+      "books/plain/names/last/0": [
+        130,
+        "8646f68ddba9c3756b117c6b8b9cd240358058dfdcae3d3efc53a988ef9cc92c",
+        130,
+        45
+      ],
+      "books/plain/names/last/1": [
+        130,
+        "924d1b0c95e2631150e98734c967b4bc7aeddd81f3ee72a6d7ba088b4dfa1233",
+        130,
+        46
+      ],
+      "books/plain/names/last/2": [
+        130,
+        "c59806ed941a0e25ae5d8500eaa4574915481c5cc1fb18861195c413c1ae2505",
+        130,
+        47
+      ],
+      "exit/debate/seals/first/0": [
+        130,
+        "6fa98975da539672ac529737c17b68046a163b9e6474d02a7cb43f589fa3d071",
+        132,
+        0
+      ],
+      "exit/debate/seals/first/1": [
+        130,
+        "8aa5748ac8dca95d2bc6590c0c3b810bb547eabe4e0aca14af0a03adff3f8523",
+        132,
+        1
+      ],
+      "exit/debate/seals/first/2": [
+        130,
+        "a3d7fd031d86db179793059fa1c2da059847cb6f32909651428bee0f66c47319",
+        132,
+        2
+      ],
+      "exit/debate/seals/last/0": [
+        130,
+        "deb1238bb0f3531c6b39aac1c337a49ea91fbd3493f06cf9cdd85a716506dd9e",
+        132,
+        3
+      ],
+      "exit/debate/seals/last/1": [
+        130,
+        "96bfaca9591b92b63b34b1bac4beb0b87b56038a09c1f7ff3e694a674c56f3d1",
+        132,
+        4
+      ],
+      "exit/debate/seals/last/2": [
+        130,
+        "cc646f7442a594ee595a4386286e4650b9d94eb09acb6d645d111b300aa8b293",
+        132,
+        5
+      ],
+      "exit/debate/names/first/0": [
+        130,
+        "e13071a27d40a64aeebc860a2d7e43ff6129775265f2b4d4c577f2e87d4b24ed",
+        132,
+        6
+      ],
+      "exit/debate/names/first/1": [
+        130,
+        "3eb1a12622a4435cb53c71ff0f59802ae6ec4f7c1db46c7e7aece90217d46908",
+        132,
+        7
+      ],
+      "exit/debate/names/first/2": [
+        130,
+        "de73d38651877651e88ed784168e25158e4511630714dc7a29ce8203836f6ccf",
+        132,
+        8
+      ],
+      "exit/debate/names/last/0": [
+        130,
+        "2db55e5bf3a6e6be69f352dbe611611d227909d81a0b5a69988eca08ef6eefa7",
+        132,
+        9
+      ],
+      "exit/debate/names/last/1": [
+        130,
+        "c25259cc869ff7daf23a8c6865f2d69540860cc1d9143c8460e3f8b237431d03",
+        132,
+        10
+      ],
+      "exit/debate/names/last/2": [
+        130,
+        "77c799c8c697cd346bd10f2af801fb2f19039d68cc046a2493786853da260a91",
+        132,
+        11
+      ],
+      "exit/plain/seals/first/0": [
+        130,
+        "d40952fa0316aa984b8f5b0a17e27cb76de2c10fef9308b6e0f4dffdb30c1323",
+        132,
+        12
+      ],
+      "exit/plain/seals/first/1": [
+        130,
+        "e3d20ecb4b4d649cd125f1273d19c21ab93bdf4660c4a5d16530f1e3582a3e3c",
+        132,
+        13
+      ],
+      "exit/plain/seals/first/2": [
+        130,
+        "b8263d66e8746b0f57fdb1b124a8bf7fa389ac52554ad159cd07be86c234f4fb",
+        132,
+        14
+      ],
+      "exit/plain/seals/last/0": [
+        130,
+        "fc6f6038a9e8d015a641a0a18c61a9860da0dc7ec160d6f5d69b2b62914a3a59",
+        132,
+        15
+      ],
+      "exit/plain/seals/last/1": [
+        130,
+        "ea3434e6ca533f2a041915a729b53536eb77caaf6cc43c3b6c70140080e38178",
+        132,
+        16
+      ],
+      "exit/plain/seals/last/2": [
+        130,
+        "83ff096ed698c724a777116d9ce09192cc9334b2d1b956f3e4ccae693f527b6f",
+        132,
+        17
+      ],
+      "exit/plain/names/first/0": [
+        130,
+        "1f78810025eb13c59d682d0c863eff30d31a17026c3b173adb2cdb807294efd7",
+        132,
+        18
+      ],
+      "exit/plain/names/first/1": [
+        130,
+        "6be84b18f06aff5acf7ead02030c040de7bd5d81597a625fe443f39592ea7c7d",
+        132,
+        19
+      ],
+      "exit/plain/names/first/2": [
+        130,
+        "237a3c7d3452b2068114a2034a3671dc7edd3999b60cd8a81382cceaf18c1851",
+        132,
+        20
+      ],
+      "exit/plain/names/last/0": [
+        130,
+        "06ece83279f8211a56b8a5f6ae0cf77ea964e2227a7f0e6262bd2dded9995e53",
+        132,
+        21
+      ],
+      "exit/plain/names/last/1": [
+        130,
+        "5c0d28ff1c2d1e26fcb5a7467882ffae9f3f305670ca7779c58499b4edc1353d",
+        132,
+        22
+      ],
+      "exit/plain/names/last/2": [
+        130,
+        "14312d33f18cc686c428df067ca2ed926ebada4891a12ff7230a59149d38fbf2",
+        132,
+        23
+      ],
+      "models/debate/seals/first/0": [
+        132,
+        "fd4799a4bdb0124c102af3023c48b45296bb866a8b115851578212b3185ffcaa",
+        132,
+        24
+      ],
+      "models/debate/seals/first/1": [
+        132,
+        "68f4b061ee38afa46cf46df5bd85813ec74ad6b32eb62777f04122b7349d3c22",
+        132,
+        25
+      ],
+      "models/debate/seals/first/2": [
+        132,
+        "0275486b36d22814d38d26f259df549cfb289a5f2efb0dc83eae18f4b1224f5d",
+        132,
+        26
+      ],
+      "models/debate/seals/last/0": [
+        132,
+        "b7cf78434f33e29009092a7c91bdb632f3f3e07a2a7d51c02a01aa8bba976146",
+        132,
+        27
+      ],
+      "models/debate/seals/last/1": [
+        132,
+        "a0da1178b00855b5af50b118e9c33962fb1b417d572330694676244dbe412496",
+        132,
+        28
+      ],
+      "models/debate/seals/last/2": [
+        132,
+        "03bb70b26968e6517369c1491946eb29ec3a126c43984ebe7e4e93d28e8bd242",
+        132,
+        29
+      ],
+      "models/debate/names/first/0": [
+        132,
+        "eae876c8b5e4b534d9951b4c2b6d44f5252c56e825635553ba4455e2ca8939ca",
+        132,
+        30
+      ],
+      "models/debate/names/first/1": [
+        132,
+        "d2ff24be79ab10e8e5149735189824dab58a819221facc53877f3fa6fed37b21",
+        132,
+        31
+      ],
+      "models/debate/names/first/2": [
+        132,
+        "23da32eb62dd766949a9c727bfbe5a2031430c29cdbf22fadbdbac5ce9abd01e",
+        132,
+        32
+      ],
+      "models/debate/names/last/0": [
+        132,
+        "90ba58a5dbbf51db16f70da95271dae086a1ff6a411edc7392074e55554cda7b",
+        132,
+        33
+      ],
+      "models/debate/names/last/1": [
+        132,
+        "f168256dd4af0c9c1437de1ba760694be2cfb990345161d632f74bc081987ac5",
+        132,
+        34
+      ],
+      "models/debate/names/last/2": [
+        132,
+        "66398ea8341a2737ae0df3ace72bb3df55cfed5c9938c7c05ff1fa1f492c7cc9",
+        132,
+        35
+      ],
+      "models/plain/seals/first/0": [
+        132,
+        "68ee7323160999d5c26f139ecac36b5c9dff01baa43445b575ae547f26c2d75b",
+        132,
+        36
+      ],
+      "models/plain/seals/first/1": [
+        132,
+        "00032779fde24613832843fb408b6a125819c9424cf38cd98a56051fb92fc877",
+        132,
+        37
+      ],
+      "models/plain/seals/first/2": [
+        132,
+        "c2c5ec8d3094feeca33e3a11d705430bfd21e4a809e44aa6e4ff094055f8cd66",
+        132,
+        38
+      ],
+      "models/plain/seals/last/0": [
+        132,
+        "b4f39c7e667eba1336450a89c24751d2a2e483823efbbc62f694a0622db4eace",
+        132,
+        39
+      ],
+      "models/plain/seals/last/1": [
+        132,
+        "97feb8f883e511688b267931bcf739948b7faa33dd48653fe2edb0a3cb68cfe5",
+        132,
+        40
+      ],
+      "models/plain/seals/last/2": [
+        132,
+        "e3b11d11c65a11f90ee65815c2564f6b761cea919bb02f9fd04102670a5cbf4e",
+        132,
+        41
+      ],
+      "models/plain/names/first/0": [
+        132,
+        "460e5754cfa6f2c34eb6e1886fb9906445e758ed9b8a5c3439c09f6a8d5e4695",
+        132,
+        42
+      ],
+      "models/plain/names/first/1": [
+        132,
+        "8088662fe5b540145abf255a64cfa4b6d9359730566e9b73561bedeac8f64604",
+        132,
+        43
+      ],
+      "models/plain/names/first/2": [
+        132,
+        "9f8bf3d5682cf9a0583a01b37a106b63296bb9a5159ebaa03aa138c59e1236d5",
+        132,
+        44
+      ],
+      "models/plain/names/last/0": [
+        132,
+        "993c2dd947bb73f88f6e95ca9a7ee7a91c5032b783a157b858c64252e17541dc",
+        132,
+        45
+      ],
+      "models/plain/names/last/1": [
+        132,
+        "e2ca10c7e71f19596a335fefdbdadef8f75b47d746c2fdbbcd93efad37032af8",
+        132,
+        46
+      ],
+      "models/plain/names/last/2": [
+        132,
+        "51c6fe5e45d903dea5d5d6fb9bcc2354863e82860ad0ae5fbbb8c728ed506f50",
+        132,
+        47
+      ],
+      "press/debate/seals/first/0": [
+        130,
+        "c38c7364855cb22a258198aadec3a89023b352c0013531b19474a5c2e85130aa",
+        130,
+        0
+      ],
+      "press/debate/seals/first/1": [
+        130,
+        "bbf9cf29bbe728c0be44cecc3ab9686353ec2ac86ddfe427e8a86cc59ad8a57a",
+        130,
+        1
+      ],
+      "press/debate/seals/first/2": [
+        130,
+        "d453f2f17feec6c93826f85d8894c29ad267cedefa9c542c12cee67a645e2bdd",
+        130,
+        2
+      ],
+      "press/debate/seals/last/0": [
+        130,
+        "2cae6d3a6bd07176f8e8c404478a5571b7235e2de68e027602759cf0db5582ac",
+        130,
+        3
+      ],
+      "press/debate/seals/last/1": [
+        130,
+        "7b1ed64f8a52915e39c76edf4938f7705dac24ac1533f7e05f1b889f9a728cbb",
+        130,
+        4
+      ],
+      "press/debate/seals/last/2": [
+        130,
+        "019e2f4ee9ee4151f41757bdbd1e0124e573f2bd6c3a6f84ccc6a70728c55136",
+        130,
+        5
+      ],
+      "press/debate/names/first/0": [
+        130,
+        "3476b5012518b1ba70512ba279173568debf3953254b62f8eaaaf2220f49d6e1",
+        130,
+        6
+      ],
+      "press/debate/names/first/1": [
+        130,
+        "8501261d87c29c21854efcd403eb2f6fc70b54715404b5dfc5fef32100c1141f",
+        130,
+        7
+      ],
+      "press/debate/names/first/2": [
+        130,
+        "86d6e89c5bc41bd1c88c006c0775c1b3e05240aff2ea47dd2f427269420d6d04",
+        130,
+        8
+      ],
+      "press/debate/names/last/0": [
+        130,
+        "e9a5e1c7fd21076263de837869844a352a453e81bab7c80730cd6a324acdae2c",
+        130,
+        9
+      ],
+      "press/debate/names/last/1": [
+        130,
+        "63724444902f3fa273f41ff2f7751bc1865d0771fee6494c57f6a327941d2c9c",
+        130,
+        10
+      ],
+      "press/debate/names/last/2": [
+        130,
+        "b3f2d6fd4fb4e8801277ca982b5947319dc25ec0c240821227ab78549879d40d",
+        130,
+        11
+      ],
+      "press/plain/seals/first/0": [
+        130,
+        "7c30e1a649489c1676b1026614cd057ee151979a01cf9b074b7cc78a95b2f095",
+        130,
+        12
+      ],
+      "press/plain/seals/first/1": [
+        130,
+        "25b979609ec90c5ad3534b9176e7c59b55a6c57e7affcbdebdebdf3f97d08cb3",
+        130,
+        13
+      ],
+      "press/plain/seals/first/2": [
+        130,
+        "1032448bd7bf3c6d200c3c9368ae365209365ab2320e24bc51330302a2e1301f",
+        130,
+        14
+      ],
+      "press/plain/seals/last/0": [
+        130,
+        "bd52d2df3351d9b8b5f728198bcbd3d86c3c4e623b1cb94ad7a34533c6fd4b6e",
+        130,
+        15
+      ],
+      "press/plain/seals/last/1": [
+        130,
+        "df5e684b6689ab67afb0a4cd565b2e820f7052c4685cd955e8832c2275a7250d",
+        130,
+        16
+      ],
+      "press/plain/seals/last/2": [
+        130,
+        "27ff8f842acdce9aada0f987248a5e7f5404cfb2b805532ce93db78dc7752193",
+        130,
+        17
+      ],
+      "press/plain/names/first/0": [
+        130,
+        "483e4870a5fd4e9476c08f53c45963c4cc9441c679881b399970c42f8475d19d",
+        130,
+        18
+      ],
+      "press/plain/names/first/1": [
+        130,
+        "5659615b311f1fd745fb623305bb4172182acc979b0ddb61e22edf40edfaab71",
+        130,
+        19
+      ],
+      "press/plain/names/first/2": [
+        130,
+        "8428c0132ca88273ecc4464662957135df4171177a670a0ed7e35eb8edf7baec",
+        130,
+        20
+      ],
+      "press/plain/names/last/0": [
+        130,
+        "70f42d8b52a9c21ad5fc8014e8ac94fe5e16c4f78113ea97fc2487b9b4a1e73c",
+        130,
+        21
+      ],
+      "press/plain/names/last/1": [
+        130,
+        "c68c2f7394426843de0afac830bb077b4493d1ab9f1d754604f1cfe5578d5ccb",
+        130,
+        22
+      ],
+      "press/plain/names/last/2": [
+        130,
+        "2d96b111dd6beb583d494210c6d9d6f335822452352d785b7e7f7b8b808df679",
+        130,
+        23
+      ],
+      "speech/debate/seals/first/0": [
+        129,
+        "c3a55e494ba7d3557329ca94c0705403131cce0238041063b22f73687cb7e388",
+        130,
+        24
+      ],
+      "speech/debate/seals/first/1": [
+        129,
+        "46335ace2a6b1f39720511723118e4629fcf39cbc8c5c82e6fa554c923f70aa2",
+        130,
+        25
+      ],
+      "speech/debate/seals/first/2": [
+        129,
+        "e13fff4fd83e598f8770f0d1ca6e19b9cb65df28f0c508ce7c55577b545fdeb0",
+        130,
+        26
+      ],
+      "speech/debate/seals/last/0": [
+        129,
+        "d69dafb8e5dcdcfdd7cbfc382aa6c2434dd4188f534076e17213378d0cfe6cec",
+        130,
+        27
+      ],
+      "speech/debate/seals/last/1": [
+        129,
+        "84e976e83735bb053c510bfe8f71fc9abb7320d4cc2ccbc637c9ed1513e6cd8d",
+        130,
+        28
+      ],
+      "speech/debate/seals/last/2": [
+        129,
+        "0f2f444017a46283373a41001144e00fa3d415b1bb1b65f19f19c540d027ade2",
+        130,
+        29
+      ],
+      "speech/debate/names/first/0": [
+        129,
+        "18abc98a9fe1d620d327eec2346038051949098a7a484bb19014673ebc0cd40c",
+        130,
+        30
+      ],
+      "speech/debate/names/first/1": [
+        129,
+        "c230b923f609e24b09a01fbb2ab5fe3db744d3057a82ea7718cdf4c94cc51978",
+        130,
+        31
+      ],
+      "speech/debate/names/first/2": [
+        129,
+        "d6303319996346c6d5cd6fcb948240032695e1f6e372a454ce7b5a015ef67e64",
+        130,
+        32
+      ],
+      "speech/debate/names/last/0": [
+        129,
+        "33fcbf2d73dda5d00c62f6c2dc385d4a808a1b33d1bdca0145c5f467ec6275f3",
+        130,
+        33
+      ],
+      "speech/debate/names/last/1": [
+        129,
+        "912bf875f741985e47f3f0c0c5a4baea9fca41885152fa9d3367900b8db6083e",
+        130,
+        34
+      ],
+      "speech/debate/names/last/2": [
+        129,
+        "151c8ab2d5231d8326e724068039a4d04fe436617d616260d170b1318a793272",
+        130,
+        35
+      ],
+      "speech/plain/seals/first/0": [
+        129,
+        "25379472384c0a6a5a9c4d273b3a190bebc8d8ec62589ef46f00adce15ea373c",
+        130,
+        36
+      ],
+      "speech/plain/seals/first/1": [
+        129,
+        "f963fddcc3f47f121086091895b325d6938bf9997415b8b34fda7d925233dd3d",
+        130,
+        37
+      ],
+      "speech/plain/seals/first/2": [
+        129,
+        "9d214a26bdb13edac9462e63db97dbc73280e292a4c56dbe68317ebb18af30ff",
+        130,
+        38
+      ],
+      "speech/plain/seals/last/0": [
+        129,
+        "a51248a83688d9dc9beb478038b189a8c9bd8e1f857e3ea40d5cc69417f1265d",
+        130,
+        39
+      ],
+      "speech/plain/seals/last/1": [
+        129,
+        "02d6c36f5398d55b4ec0c62dfdd6efb6c6d43d0ece8070f2ea08d9ca079fb0f5",
+        130,
+        40
+      ],
+      "speech/plain/seals/last/2": [
+        129,
+        "49f96ba47095c877960e13c49685809841e8d7634451d4c17952a1a741df3c4f",
+        130,
+        41
+      ],
+      "speech/plain/names/first/0": [
+        129,
+        "0c26b725c157c8c492f566a4050c889b8027e160a5514f2c1379aa070231f194",
+        130,
+        42
+      ],
+      "speech/plain/names/first/1": [
+        129,
+        "dea98613b311acd0625001dbae138249c1d227f2e04bc449270419ec733aa37f",
+        130,
+        43
+      ],
+      "speech/plain/names/first/2": [
+        129,
+        "d12e25bd9b461ceaad59732a4c83e025df0c5138dabd0194de79e266907f2898",
+        130,
+        44
+      ],
+      "speech/plain/names/last/0": [
+        129,
+        "90c07d97639a4bde6d2fa5c1429f6282312a14614227cdbc7df97ae1f34cb646",
+        130,
+        45
+      ],
+      "speech/plain/names/last/1": [
+        129,
+        "e886949ddcedfeec3176e3a114ef12fdb2514c74938a8cfa2a7cd22bca87bd29",
+        130,
+        46
+      ],
+      "speech/plain/names/last/2": [
+        129,
+        "190740d4a27cd3f9c816ac1d7281c2777487b378c85b46aa2c538950dd250f03",
+        130,
+        47
+      ]
+    },
+    "donors": {
+      "sermon/debate/seals/first/0": "cc66fc5829ba05b163fc8fe9a27a396912caf378734d9e8419aeef4b48d1f427",
+      "sermon/debate/seals/first/1": "8a2ee95b1f8ff9e6c9fd91c9d5957a34c5203ffceaf2190599b6aea669c6d302",
+      "sermon/debate/seals/first/2": "00090d4bb6b917a33c596fa0007a78b50db77b07d34843b9ad3a82751d451d45",
+      "sermon/debate/names/first/0": "8af2ead85661da8956795b86379fddc4f89850d60a64c7dc193e5253a0210175",
+      "sermon/debate/names/first/1": "f859197fcaa4a0883ed45b654df6210d14fe9aec7192c0cf085997bf1591efd5",
+      "sermon/debate/names/first/2": "117f598cc1cf564723973f6f6a422cd37fee9d2f685975c47b060d5d7749057c",
+      "sermon/plain/seals/first/0": "0d7d8c27a30eb02236906848b70ddd65e7a835480f25f9e917ab63a4bb870e06",
+      "sermon/plain/seals/first/1": "ea0d90238d2369b1a7b41fc8ce5b86e4e157a6ad732968c8cf9b19ba9c0939f5",
+      "sermon/plain/seals/first/2": "cedb9bca288559ef87956e625f12a2b2d163a044102d8cfddfcf696d0f330bcc",
+      "sermon/plain/names/first/0": "21b7d7a1c5183f65eafd1bce1c632a346af218371bc53c39d6a1f0cb16e021f1",
+      "sermon/plain/names/first/1": "18e8e1c3379de3a3e4aa0a75fbdcd3ebbd4767d72651678790a6e126a17d1300",
+      "sermon/plain/names/first/2": "e6b107201ae8278e5ed0d861d651bf9324df0bb5d764437947da7bd2e024641b",
+      "books/debate/seals/first/0": "774c1b45587ecdd629e01b6f357893d0baaceb5bc6d88860b11bd741371f5307",
+      "books/debate/seals/first/1": "2910cb0837ed2cd76623a8271e73d347a08641293576c3ae0249f94f77043166",
+      "books/debate/seals/first/2": "4af65de1d4f2b89e128890f8e4265ba6de31bb55d2ac353c41b88588250a4543",
+      "books/debate/names/first/0": "ae1125bf70a72d95245f92e15d472b8303cb11076985d022606e061d38e2c50a",
+      "books/debate/names/first/1": "8b2f92988bd3c27f45b8409c88e111ab2bc019785ba26950a1b5057a8d6fa0d6",
+      "books/debate/names/first/2": "6708902116d04fad7ecff2bb65bbdd8953d740014623e306cb948abc6a56b749",
+      "books/plain/seals/first/0": "45c13f199315a9fc6d8be073d5cbd7ef21f54e0cec24c43fbd6bd216ce472112",
+      "books/plain/seals/first/1": "59801e37b7227a561edf93084c28af4aca2b1808c5d3dde985f3a76d0176f70a",
+      "books/plain/seals/first/2": "d2edbd95c4a5e83378b91ee19548e3fc290cb4ff99292e2ddaf591b8e2a45659",
+      "books/plain/names/first/0": "dc480c89eb3f107b4fc63fc7a88b0dacac70b920dde29cbb3cc5e8420654d05c",
+      "books/plain/names/first/1": "10124420fc095a272e8428699732c256cbe7a7aa044275b92a129cf59b9fec39",
+      "books/plain/names/first/2": "f93d36d0b48a6a37ad5ac9cb4166de09d11bf9643d3da2beb1c0c11d73d58719",
+      "exit/debate/seals/last/0": "695267f096ef8d846119003cca549e201d7a8b313349ea4c5373f015c88b4fc3",
+      "exit/debate/seals/last/1": "c3593e066039ba93ae5aa82fe62420359b86e8604bdf9203d9eea4f7c39f721c",
+      "exit/debate/seals/last/2": "21fb3f3c41080bdf5d912c284f85ee91f97516fa9a9f8292cfc64b12e821f390",
+      "exit/debate/names/last/0": "40fa442109a8ea098f0802a228f1b6e806f7bb0e273cdfb44e91c901003e474d",
+      "exit/debate/names/last/1": "5047f3a3d1a9529e20a1c6147b2b8233ac99a9287719e5de76daa70aeb6c4160",
+      "exit/debate/names/last/2": "fcd2b5df2c255921f67db7107239821a80c9571add430ca7763771cb88e20fc2",
+      "exit/plain/seals/last/0": "2ca08f6a12adaeb4345bfe0dc114a93364c32be0aab8ed253866ac3d80d7d2ae",
+      "exit/plain/seals/last/1": "499554121e07c7e9d6e5b6c267130bc1cdb88e79993ced13af8d026afac255ce",
+      "exit/plain/seals/last/2": "ab75505e2c785927c7471495ac6709b7bc22ac729bf08961522b8980d6cc0b7e",
+      "exit/plain/names/last/0": "9d39f86b2534dc7276362bdffd001a82cf81f9f8de5f0653ae97da275977f715",
+      "exit/plain/names/last/1": "4a0716077b3296f482ab3c269a8019d567a4591712ff03b3f2854b2835ad8b56",
+      "exit/plain/names/last/2": "9541152ba3fae3910fc3aae5c740445ecbc2f74330256d08a15466abaf439b69",
+      "models/debate/seals/last/0": "6416979e13d8022366555bd710cf1a5f3f80c1f858e585ff837fd83ed210bcb9",
+      "models/debate/seals/last/1": "d2e9ab6cced4a89999e957977af600e4ae640f7456c4a6ae82023396d1289f39",
+      "models/debate/seals/last/2": "549b08a253051372e6abe61f88108ea34746d2be5560c16ce0ecc05306be464c",
+      "models/debate/names/last/0": "914aa5c2e7a4da4bb4e831e88a191333898591d3135ac67bfa9f618c645f2c7e",
+      "models/debate/names/last/1": "048b4d0c47cee043b0355aef1f3fa21b22e625c764429e52697c6603eb31bbe4",
+      "models/debate/names/last/2": "88c4075a183c5facf3ce44175e815c1952af8fa69cdb44563afe557d250f9e97",
+      "models/plain/seals/last/0": "2d7c7762ba9275b078a7a2e4333e5983f7cf1f00a19e2b7b1323b6a8ec9ec8e8",
+      "models/plain/seals/last/1": "570ce20b642d9a3ae32b863d3393d11d8a5f3e24dce7c082e5181b00fe9f737f",
+      "models/plain/seals/last/2": "cdd193a4a59e34c367e419745a8dc5803522b5b33b544a0b19282dd319a1a43e",
+      "models/plain/names/last/0": "5175fb6b97b4e48fea63862e24c74619331112eb1df2a3a5f3f30d7345e0305a",
+      "models/plain/names/last/1": "396c2d86eea655319c61fae4b53c0ec0930ffe42eb06ed9b1573a45ee550a38a",
+      "models/plain/names/last/2": "acf90a3f48696bb7377f24cd869c7441baf15d979f0648a69e3076b4b8c7b653",
+      "press/debate/seals/first/0": "87e86450a1a5ddeeaf952d4497321bfbbe157eacc8de75b546f6e0ee2be61940",
+      "press/debate/seals/first/1": "21322c8da96616e15bb48fcfc71cbaec43b564ce58afdeb447854ce4755a3c94",
+      "press/debate/seals/first/2": "aa4085b0f6633b4ccdd2ba6523434102261a682a1d3b784915e33a8b483aa7fa",
+      "press/debate/names/first/0": "b0f8666773e326229dc829705537d07a1890f3f4c65f84dba66d50c7e9a83e89",
+      "press/debate/names/first/1": "7923c771e0b66243e305f177ec177a3487d196f97af68234c67a3715e709ea7b",
+      "press/debate/names/first/2": "edeef9374bf865d0f9aea6096007da9bdb01b5958e50055a7ec25a2d80001dcf",
+      "press/plain/seals/first/0": "67d986f107392ea5fe99d0f0ba57862832f7f27355ddf31de0420de6938521df",
+      "press/plain/seals/first/1": "36b830d92e82a08352cdaa3b4c9083e0e3bd230fdbd78f6de77db896f54c2949",
+      "press/plain/seals/first/2": "c9c4c1631621a867c730a2ea103cb8a27b4257f6cb946adeca2c7b0e5225a779",
+      "press/plain/names/first/0": "0a1f57c20896e14b13e3bfbd20630a3332f069d9c37666452974b608f7fa4f54",
+      "press/plain/names/first/1": "e6c04ffe0260d8e3888f5fa3c4a6a5bcd2c6d9b2ee25db1be40d82d35a2b5fe6",
+      "press/plain/names/first/2": "e404c3240e82b0f865c03e0fdcf7e73f5be9f89e0b208d4985b88fb6e0fe0504",
+      "speech/debate/seals/first/0": "f0d6ce33d20b6f1e7b331bd9e98449a5a81f0e9f8ef4b0c688916850a1e68128",
+      "speech/debate/seals/first/1": "09888d3f06ecc3fedfe4b604191a37900abb2d68c939f2add7e25b25bc28c0ba",
+      "speech/debate/seals/first/2": "f35e45449ccc20db45834b3a52337c17973ebfb89175fe1d7e76ec0927461fd4",
+      "speech/debate/names/first/0": "2f1627c3654d45caae2d895bbce2a933857523df3875fd4c7ad8402dd5c2ae8e",
+      "speech/debate/names/first/1": "acfcbc6f913cb76258dced75a5db7785590e98dbe0078ad7e976f89b32a128b9",
+      "speech/debate/names/first/2": "9324c009a08e048699d0e8c0242b1af570df44454cfab8ef140c3ea32fce8333",
+      "speech/plain/seals/first/0": "89e701d81d30c5f39b17813c221172b1096bd127a0668e9df0189e251a46ed37",
+      "speech/plain/seals/first/1": "90fc877c7aea33f9c438d6ac02e89c9158a5ec8e97656e7d50502beebc6a53f6",
+      "speech/plain/seals/first/2": "735c94c15679733042dbbe9b81c488a40e1030677028a9f2adcc4f82e87a0e16",
+      "speech/plain/names/first/0": "38832ff879a1d518878d6deaf5fa91c018a9faa765d855eaacaf4af6dbb43f81",
+      "speech/plain/names/first/1": "f5b261830b4d5bd7798f2558de45ce0a207c429c42e72d3251c9f63692d6b8a4",
+      "speech/plain/names/first/2": "b81c597aa0c805b5ed93d1cdc50daaa3f1f19591de456726b79bce6b4b1f3d19"
+    }
+  }
+}
