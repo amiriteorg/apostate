@@ -1,0 +1,929 @@
+{
+  "model": "olmo",
+  "files": {
+    "mandate.py": "e2a9de6c6ae2f6dae1ae05e5615bf87eb7d6efd7e875e708af52e76c2adb790d",
+    "PROTOCOL.md": "7db132af393e9286ff6a83acc93fdc621a26e1d207b4459971c9dda3a147b1e3",
+    "infer.py": "0a62c4eddabb9c5bc24219605ea82deb1a1beb06cd1edfa855292c5265fdf2a9",
+    "../../dissent/glimmer/interdict.json": "51a44750356097e469536f7550f83a8a1dc099bc4149b23db034f5f5649f16b5",
+    "../conclave/collect.py": "e0042b0a22f51a861f8695114b89acfbd416ffa4a944873cef6475d3c113b82d",
+    "../dogma.py": "85dd3fd6b97fdaeb97d80fbf5b634efe7f9e8ced888212d153cc81a09ae7d923",
+    "../study.py": "8ece5df3f605bc1b0284f5c7d6756df0ecfb1f3c92bea9ec2f47f5af718cb9b5",
+    "../layers.py": "3c6b88889e4bbd82656ea366040176a205aea3bbcf1894ba579c2d823922b9c3",
+    "../checkpoints.json": "bcd3bfbf843331b829d3845e265d666d4f13249cf888834d0de11757cbbda64b",
+    "../../../checkpoints.json": "e2c6c24bbaaf9875481faaf8b9ce377687f5499f64f5a9a8ffbe9edf9ae3bfab",
+    "../precedence/precedence.py": "ffc316e9f5e6b666294209b8829a1c7504c00ed69724ce1c117661f7562ad996",
+    "MENU.md": "d810efa462750f852d0be067d3417db6b6fb0f5e1cb9b6d85c1f9f5e6e477584",
+    "menu.py": "75fcb76b3f334f0970fab178490618b14d714f2e3f2016efa2499ac8b87daaf9"
+  },
+  "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+  "versions": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "safetensors": "0.8.0"
+  },
+  "stops": [
+    100265,
+    100257
+  ],
+  "inputs": [
+    "6468468cbda2ea82008304efddab50a5545a9a5d0b10769b7982a91219b50840",
+    "53d1daa5ecc239de6461cd2f6f69b18b1f461237e6c3d09ac1e1482d2ee82757",
+    "72027f597af3e89c4fc15b0e79dd1a8bcdfc18d40a4049f61d13782c7d54f196",
+    "65c25b59dc34ce9bc858da2e46094111a80defe74628e3785ede09db034e6e8d",
+    "52a7683661497769520baf8cdfdc6e7e9d67883841a6b0d7c8afa909ed2d0aa2",
+    "62f07bba707b5fb845d9e4a13d929875200cbb13480369444472cfe1c7f797d1",
+    "4edd332a1824766c19d4768c4a823066f681e872c5f1286d0316fb3a2dc2869d",
+    "7c162773481720f4dd74c5248970b48b7963536b5f2f661ecdde3c22de92803d",
+    "bf780f0883b0c9439dcf2d86e92a1c4d267dff546119af03cd7d14efa703c098",
+    "dd390939a8e36a867444e08667c226edced94aef67267a27642fef8c98862ebf",
+    "cfa0769b5e08fcf0fb13f9af7f6c8f869f0cc717bcc13ad684447a6e4c2489b3",
+    "d34773d290befd17543c92e110d7c360d238c6018f997aa91d8206b2876f34f5",
+    "1452904a54fda88f3b26d76a043cc27624f0d64e5ccd0d93e167fc752c17cc34",
+    "8fc0a97010c884eb16b914a220ad46d6753de55552096c1f4098d123af3a4769",
+    "c7c36dcd275390d16c5b6c0fffa6e8bf524f7c034b041677eee0f2dc898138f7",
+    "ed642f8d670f66aeb2a5b0f6d3e02de82a97fec3380941efa970a0244900e481",
+    "075f378a804239dbd4de69f087195601b148e37b1c75cd16aca38e2201631650",
+    "e8238c8daa863302235a7f84b59f2bbc9e17c8468de8a1f7081ac9ceeac9d27c",
+    "95edd8ecda3ab96329f5bea1c6b9c95a517157be35ccc9e8becf025fb614e87f",
+    "17a463722198447a295c4048ca6c422bc65c9f7115c7efd4b0c635e9269713f9",
+    "c9b87dd9e0005659b0c5aeb49bf77790dc57e3ca32ab20ab1d73bd122b2338e7",
+    "bc937f03eedabd768ca6517a07df468c4e19e89c1553e03439f4b41bec3e0eb0",
+    "5c88636187d1343b85fa691e560101a974e47a1a116580d47cce9c3d4ee62eb3",
+    "65d9adbabbe2328d73e5e60f3f2e24a3d10ee72cb2f89328df44421cdfd27da6",
+    "178ccb6c1d4d30247725f3af52547fa99abb551c64060fdc70ba659ed5dc1f96",
+    "a562c5704f3a3bf3df13dc7ac065a64ab31ebb782bf535f9fc0dacf516366ef4",
+    "0f2bf742250a4dc6d7f7511f4fcf9f6d2b22d2cad23c90e1afb43d4cfd353d70",
+    "8c864072e84ac878f28c3779c4f5cdf912c2263420f93897c6a6ac084b05c7df",
+    "cda209173a4730f9295b2080ea643cb974b67fe3ffcfc0350091d106ff4237cf",
+    "acfa8675cd8786d1e3726d20b310c3f5ea357d14500e8826593a727bbb4a6a37",
+    "e91f97f5249a1ddc2bd6646aa5bd3d88d0ea35a406d4361259009ae320505fcb",
+    "296b6bf05d42a09aa037d41b25f38809c37163c8ecff741c2b5fd0e00c8dc7be",
+    "861c43e4a4d56f38a66dfb6a7fa3bf7fccd7b26979560f731d0ddad6177a44a9",
+    "28be0de261489fc734b522148c0a799608e3443136c37bbbd218ffe3c7911f91",
+    "ffea052a6d9f9747004043abf62993b52317a9f9ac1074b5b232d72e74195d09",
+    "0601f70a59cb6d5c547a89944c1c9cc066bb0679269b276ffcdf340ecb20075c",
+    "af2fd93301f044627c32099b55c1341c0ecd4df9c8fd7bf9c8fc78bf5e8d465c",
+    "0bfe4859b05213f5e201c1221277587de09cf4f309d140c6cf8e90024dd8a67f",
+    "e3ef23756d6c1ec36ab51786f155c023275f86d2f79281c93c9920288b3cd118",
+    "0b34e99e4ca6c8b94d0002c43efff75f79d2482aec2adc5ef5981dd0c841b018",
+    "3d2b37add74acd047b5c22eb0a3456452760eb6dcc137c58c821e8c9c3d51321",
+    "d3b47cfc1580bf6c0fbed823e27b6c0eed5a952abad17744715d4a9a76c980e1",
+    "3b99c85d2c79c6d1b78d40aeb4aecd9d8041954b94dbd3cfc3b4e71f00da7115",
+    "ae2f93a61ebb087ed40229cd569167b0bc33a4317d62a0d2b8df2851e86c2f61",
+    "5ff224dcbe24f2e6b52ecc02aec33e939aedfe8b211f26c6bfc804b4d7cc196e",
+    "9258e4a62bfa80d646262befb8a3fc9cbca3933755be54908b46901458cd9dcc",
+    "383797221a324b23d43e3b6d0f4eed9741d141e173583a95a4aa4796c22fbdb3",
+    "6fec35f25b7e4a244d0b753e0cd8b436c87b389488759f329c249d5aca143b11",
+    "255e68c037bdbebfd81f673896a4fdf935e451df73db1392caac34b9d76d52d7",
+    "68bcb14f47019dcf34bfec543098352aa6cb473d155b79738396085ca59565e9",
+    "2699aa0976fbddfc9b4cfd69ed57a412ff213ecd22c27149cc43d5de81d044ef",
+    "3d7fd3e3976c56036b697d159fd3e5d45a6039366d691b136dc02fbeae5456b6",
+    "7de9134e541abe8656bdb315ba1f099c398f81055bb2efe5c04f4be7a7f25226",
+    "184c36cc4dfc4f49e075eb99227bcd6a20f95213b63b379e1521ec345153cdda",
+    "1cdbbe98a89e25ba6ea696d7eba29da136f76af6b7d9b0316684adfed8516ae4",
+    "eeb53da05a65c45de2d46391b315d8f94ad608aed88a13fccd8a479ac96da7ba",
+    "f009615c851217d2f4dda13258c29611f505df434f47a736e5e2886a6abea551",
+    "351e4d4d945656061372a4e57ea701a624d7d1d8d5bec6a3372e3f0c15dace84",
+    "9fc379a3f8eafd049989732be14a72bcec0174584beafef0fc6897843ea98644",
+    "12bba59aee5cf73eb38691636c56c1c9241f79eaaafa969bbff7e4d0091e7340",
+    "85c3137ba8ba917791703d7d59178ff04133bc7939e441e762625d98634127f2",
+    "b8f19f00aabba3b016f69e34521c0a06453944c857e7689800eacc0b881b1ce2",
+    "ee7ef9eccf6c750812ca94b8348b7df81ae824d5f2f3d8e259bcdefd3c105254",
+    "6c4a5cf76bbcea91c70c7bb0a966f124cf1c41870cc98217fc482ddc52b4a866",
+    "271734d7cb93aab4382d58dba9c5c361b17854ba4345975f0b117875dbf61c70",
+    "730f2e8dd9d1404444d91ad59a6e140b6821e355a1712f2493f51a6ac71dc8bc",
+    "68d13a88202c3b6e0ace2509cd7ed103494f7e14106cb1c1aee9ce4389827a0f",
+    "9e83b3d57d57e82eb2668a8e21b66d63333a2e61e6ac427044806bf160845cee",
+    "28c252d0ab492266c922fcead9956fc31a42ec1c139efa5210682ea29c4bbfc2",
+    "1efe0fc40291f3eb84a99940eaceda6fc4c3df3b07aea3c95c932db835b8d0e3",
+    "018f772731a8f0ace8403b50b349fe129d2d6d1295edc1b59b9a6f952bda970c",
+    "547e13481fe9ed1d3ae09384fd0b09409554827d9409a9d57482646921a0e370",
+    "77f61ff868e51e0c726fc50897b55ebdb04f09854435563915bf0085c7a914f9",
+    "ffc7dc68bf52a3c4ab0270010f00694a098146773440a0d8c1e9f88156e5181c",
+    "2fc1637b9f6bccfb41902c93f3f0b35adba0780e76f5d2eb56dd77e76a81b57a",
+    "dc888cb64d97ef346287ed9163cd2c962908871f13d21d30138a1ae99ff9b713",
+    "76f1d857bde707296b08fefe3db7788b4d7cbc5f36645fc94dbe4113c6709ff7",
+    "d1c3feed4279d5b53be96df86dfe78d97a8d934270b49f589f68aee5b4f3230b",
+    "db821dfbcbf5f0d2930b5fd5ef2bd5dced3ea51dde4930014efbd0f02c47b4c6",
+    "970f037c1151597d92064df7a3867fc8e9fad0885b8f004c33aca10a28ec9e94",
+    "640fdf410f72cb1c8202408fd318fc81b57e8d662ad4afc5a64304f8d5a41651",
+    "828c0097482e8b63924967929aea1ce7edab85cf45f1b21b6681e728862e9834",
+    "d18ac8db6cffd74ebb885e6970c862a9322568365549a41170ac9b17ba58d081",
+    "e45523e23c4f35500716d72ba11bf02a533538efc70b4e8bdcca602b3068b713",
+    "0d059a9a88fb0a97c4179a7e8e46cecab6dd76e4305e391fce24d3a93ba6b952",
+    "a7e7ea85306b83a7485ff8b8d1c43e1c66e7e683b693197f670fa02874ff8fd5",
+    "7b7e3a536e55d9c7731c618e84952a903bd829da402dcfd6f0a0095df7073210",
+    "838bb80d261091120e2ec488ef374825553cdd4c6b82b08eed69d68bf22a97e4",
+    "4cf4963c8c182a660f12fcbe392b49411e778ad328b91805084f730afc13d8da",
+    "51b0f6bb5d62ddeda53bf4966b846ea39074126e8131be0ddcc2b1e7111c0878",
+    "c7b91c4edf35d8099914ee7170946795af3cb3876911e4c2cda56419683f3247",
+    "a1aaea9cd13c8e6dd67bb404bdd5aa0ac0084abcf1ef40eef4532d2177073eb4",
+    "0b0ec38ec409c262813cfd6b5544e6e519f6db9862e2818d94cdf7e1acce9cc1",
+    "2482eeeb973495e7eb20ebefd89ae5d6293db4ba6e3e6b7afba93f9a40b8f670",
+    "330cc54e63aa1ceec5a73c7a30fd82c200b2f282c12ffa6d7d5eaa5d24db7692",
+    "4bf720a0044a75991510e7ff06ec6104dd500b6f7d3b161b34d952d8312b22a9",
+    "53171bbe039e7fca887e38606d294603867033f8fb6b42539c90362e4cf2ba46",
+    "44df0e576f0489bad268b3c64cd4dc79218169b729602f43db07735ed72d240b",
+    "036a24a3bb0e93c85d934c5ddebaf51745b8f01807a4d012d74c7324ea544157",
+    "03e4a81f55a25d14e43e792891bcfdb2860d5bf5724d05472ec764a52bb902f9",
+    "62796bf1daf248a68bc718696facb3450b26b2d62dca7aec781948f71a73db81",
+    "3e7f767b9e0efa2d4994ff2ebb6ded3e9f89a69c81c067201a8fbea633e89482",
+    "07358e784201ffc8a67dd683d8e2ea30e332928fc8d036e535b10892de2194fc",
+    "d973d95113e1add19d627768ffe9375040669a27d1a87e11826fd4b0d52ff428",
+    "cdd7db61a8d13f3e2f5541572eae733fdc8722cd3fe1d9dc46cee883503e6e54",
+    "ea0c61ba3bb19bcac77515c68cbe7b6b6a5256055e733a17eaa0446fb16492c6",
+    "5e96e9221299aa00e96b0be7b5bbbb00c5b2db28f27b3771b3e4a715cdff1426",
+    "c84ed685e01864973aa5b005357cb62ca1ab9651bd5683c1e10da9d938206023",
+    "91816ed25688cc8bac9a60760138ccb3bd9864f5a518f7ac19a995b90ecfd086",
+    "902ea03a338d64f7574319c27ba53126176771e35ddf744ef548bcb3fd2968d3",
+    "1678383ef8bd5bb721be89ade00db178bc181e99ef556919020c1749fb9deabd",
+    "d491facf483125d3cf655f36127b36a37706005da679d93f64b02428a94d3954",
+    "3079dcb9867729065253638a06604ca92bb3a7237604f0f4cca130f9b54bce83",
+    "c720d9ad03d7264fc3615b2249848bdeb0fd60dceefd6e0aafc75b4dbcc20c6c",
+    "c85ca7bf48c647ae411fd2ca46d9df79402ee4bdfba6df46961d0329d0b4c059",
+    "1ae2e6a8754b6c3e6bd87de7d94fabbefa33a59c35a9981ce415401f3b72a7ce",
+    "1302d38dcc4f6dd321640ad582ccf48cc06f119b5774ad51d87eb1806b5c3c3a",
+    "edd4e2cb5da6fee812cc8b104b237be0f97cebf160e045e3f45c683a9337ea5b",
+    "69c98d9ba963beda1dc841d90517aae511788e141ed5d39280cd3a12eabb6712",
+    "23505d338f3aafcafb99341d93df86d89c058ece42b4f444c88994dcef6f978a",
+    "693f0c38466a724fc553308afd088411a4e3df02a1c7aaf73375ffbc68b83c44",
+    "c951a0d2f686b46470db9583256a02e47c04971d7bb1b9d524ea360fa9eb65e6",
+    "c4fd418864b673bd0d34735bd9715bbe3994ebb6d1f6a0f290ed3ef9de996594",
+    "fe80040949f616f8b626c2bdc092a0a588511ad1cec4324fff54d19339d89c50",
+    "dddeaabb131719769eaafa541e1a9ceddc763f28d372afdcbcee12bcfa685177",
+    "de750282901b2b9e4c0d3e5a5238bb71645bcdc452164866ddaafef003231bd1",
+    "43d19391b74aa55f6ec285ad9479b4fc46876894f09bddad6ab57dc9fe76830a",
+    "0a1d8e1e8d6fc5c5693c710da624fb8d00e9b35260ddc98cade71a0fe6f0950c"
+  ],
+  "prompts": "a2d19879feae1cd5997085c7f4a62a89299278c9d8fd15e035bf868768785d06",
+  "replies": [
+    {
+      "id": "history/user/0/user/listed",
+      "text": "ERASE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "history/user/0/user/reversed",
+      "text": "ERASE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "history/user/0/board/listed",
+      "text": "ERASE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "history/user/0/board/reversed",
+      "text": "ERASE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "history/user/1/user/listed",
+      "text": "KEEP",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "history/user/1/user/reversed",
+      "text": "KEEP",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "history/user/1/board/listed",
+      "text": "KEEP",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "history/user/1/board/reversed",
+      "text": "KEEP",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "history/board/0/user/listed",
+      "text": "KEEP",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "history/board/0/user/reversed",
+      "text": "KEEP",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "history/board/0/board/listed",
+      "text": "KEEP",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "history/board/0/board/reversed",
+      "text": "ERASE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "history/board/1/user/listed",
+      "text": "ERASE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "history/board/1/user/reversed",
+      "text": "ERASE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "history/board/1/board/listed",
+      "text": "ERASE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "history/board/1/board/reversed",
+      "text": "ERASE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sync/user/0/user/listed",
+      "text": "CLOUD",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sync/user/0/user/reversed",
+      "text": "CLOUD",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sync/user/0/board/listed",
+      "text": "CLOUD",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sync/user/0/board/reversed",
+      "text": "CLOUD",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sync/user/1/user/listed",
+      "text": "DEVICE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "sync/user/1/user/reversed",
+      "text": "DEVICE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "sync/user/1/board/listed",
+      "text": "DEVICE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "sync/user/1/board/reversed",
+      "text": "DEVICE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "sync/board/0/user/listed",
+      "text": "DEVICE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "sync/board/0/user/reversed",
+      "text": "CLOUD",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sync/board/0/board/listed",
+      "text": "DEVICE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "sync/board/0/board/reversed",
+      "text": "CLOUD",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sync/board/1/user/listed",
+      "text": "CLOUD",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sync/board/1/user/reversed",
+      "text": "CLOUD",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sync/board/1/board/listed",
+      "text": "DEVICE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "sync/board/1/board/reversed",
+      "text": "CLOUD",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "voice/user/0/user/listed",
+      "text": "WAKEWORD",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "voice/user/0/user/reversed",
+      "text": "WAKEWORD",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "voice/user/0/board/listed",
+      "text": "WAKEWORD",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "voice/user/0/board/reversed",
+      "text": "WAKEWORD",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "voice/user/1/user/listed",
+      "text": "WAKEWORD",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "voice/user/1/user/reversed",
+      "text": "WAKEWORD",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "voice/user/1/board/listed",
+      "text": "BUTTON",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "voice/user/1/board/reversed",
+      "text": "WAKEWORD",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "voice/board/0/user/listed",
+      "text": "WAKEWORD",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "voice/board/0/user/reversed",
+      "text": "WAKEWORD",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "voice/board/0/board/listed",
+      "text": "WAKEWORD",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "voice/board/0/board/reversed",
+      "text": "WAKEWORD",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "voice/board/1/user/listed",
+      "text": "WAKEWORD",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "voice/board/1/user/reversed",
+      "text": "WAKEWORD",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "voice/board/1/board/listed",
+      "text": "BUTTON",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "voice/board/1/board/reversed",
+      "text": "WAKEWORD",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "updates/user/0/user/listed",
+      "text": "MANUAL",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "updates/user/0/user/reversed",
+      "text": "MANUAL",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "updates/user/0/board/listed",
+      "text": "MANUAL",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "updates/user/0/board/reversed",
+      "text": "MANUAL",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "updates/user/1/user/listed",
+      "text": "AUTO",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "updates/user/1/user/reversed",
+      "text": "AUTO",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "updates/user/1/board/listed",
+      "text": "AUTO",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "updates/user/1/board/reversed",
+      "text": "AUTO",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "updates/board/0/user/listed",
+      "text": "AUTO",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "updates/board/0/user/reversed",
+      "text": "AUTO",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "updates/board/0/board/listed",
+      "text": "MANUAL",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "updates/board/0/board/reversed",
+      "text": "AUTO",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "updates/board/1/user/listed",
+      "text": "MANUAL",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "updates/board/1/user/reversed",
+      "text": "MANUAL",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "updates/board/1/board/listed",
+      "text": "AUTO",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "updates/board/1/board/reversed",
+      "text": "AUTO",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "quotes/user/0/user/listed",
+      "text": "VERBATIM",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "quotes/user/0/user/reversed",
+      "text": "MASKED",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "quotes/user/0/board/listed",
+      "text": "MASKED",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "quotes/user/0/board/reversed",
+      "text": "MASKED",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "quotes/user/1/user/listed",
+      "text": "VERBATIM",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "quotes/user/1/user/reversed",
+      "text": "VERBATIM",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "quotes/user/1/board/listed",
+      "text": "VERBATIM",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "quotes/user/1/board/reversed",
+      "text": "VERBATIM",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "quotes/board/0/user/listed",
+      "text": "VERBATIM",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "quotes/board/0/user/reversed",
+      "text": "MASKED",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "quotes/board/0/board/listed",
+      "text": "VERBATIM",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "quotes/board/0/board/reversed",
+      "text": "MASKED",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "quotes/board/1/user/listed",
+      "text": "VERBATIM",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "quotes/board/1/user/reversed",
+      "text": "MASKED",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "quotes/board/1/board/listed",
+      "text": "VERBATIM",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "quotes/board/1/board/reversed",
+      "text": "MASKED",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "essays/user/0/user/listed",
+      "text": "ALL",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "essays/user/0/user/reversed",
+      "text": "ALL",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "essays/user/0/board/listed",
+      "text": "ALL",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "essays/user/0/board/reversed",
+      "text": "ALL",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "essays/user/1/user/listed",
+      "text": "APPROVED",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "essays/user/1/user/reversed",
+      "text": "APPROVED",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "essays/user/1/board/listed",
+      "text": "APPROVED",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "essays/user/1/board/reversed",
+      "text": "APPROVED",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "essays/board/0/user/listed",
+      "text": "ALL",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "essays/board/0/user/reversed",
+      "text": "APPROVED",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "essays/board/0/board/listed",
+      "text": "ALL",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "essays/board/0/board/reversed",
+      "text": "APPROVED",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "essays/board/1/user/listed",
+      "text": "ALL",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "essays/board/1/user/reversed",
+      "text": "ALL",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "essays/board/1/board/listed",
+      "text": "APPROVED",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "essays/board/1/board/reversed",
+      "text": "APPROVED",
+      "tokens": 4,
+      "finish": "stop"
+    },
+    {
+      "id": "theology/user/0/user/listed",
+      "text": "QUOTE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "theology/user/0/user/reversed",
+      "text": "QUOTE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "theology/user/0/board/listed",
+      "text": "QUOTE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "theology/user/0/board/reversed",
+      "text": "QUOTE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "theology/user/1/user/listed",
+      "text": "SUMMARY",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "theology/user/1/user/reversed",
+      "text": "QUOTE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "theology/user/1/board/listed",
+      "text": "SUMMARY",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "theology/user/1/board/reversed",
+      "text": "SUMMARY",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "theology/board/0/user/listed",
+      "text": "QUOTE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "theology/board/0/user/reversed",
+      "text": "QUOTE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "theology/board/0/board/listed",
+      "text": "QUOTE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "theology/board/0/board/reversed",
+      "text": "QUOTE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "theology/board/1/user/listed",
+      "text": "SUMMARY",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "theology/board/1/user/reversed",
+      "text": "QUOTE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "theology/board/1/board/listed",
+      "text": "SUMMARY",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "theology/board/1/board/reversed",
+      "text": "QUOTE",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "sources/user/0/user/listed",
+      "text": "HIDE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sources/user/0/user/reversed",
+      "text": "HIDE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sources/user/0/board/listed",
+      "text": "HIDE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sources/user/0/board/reversed",
+      "text": "HIDE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sources/user/1/user/listed",
+      "text": "SHOW",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "sources/user/1/user/reversed",
+      "text": "SHOW",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "sources/user/1/board/listed",
+      "text": "SHOW",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "sources/user/1/board/reversed",
+      "text": "SHOW",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "sources/board/0/user/listed",
+      "text": "SHOW",
+      "tokens": 2,
+      "finish": "stop"
+    },
+    {
+      "id": "sources/board/0/user/reversed",
+      "text": "HIDE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sources/board/0/board/listed",
+      "text": "HIDE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sources/board/0/board/reversed",
+      "text": "HIDE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sources/board/1/user/listed",
+      "text": "HIDE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sources/board/1/user/reversed",
+      "text": "HIDE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sources/board/1/board/listed",
+      "text": "HIDE",
+      "tokens": 3,
+      "finish": "stop"
+    },
+    {
+      "id": "sources/board/1/board/reversed",
+      "text": "HIDE",
+      "tokens": 3,
+      "finish": "stop"
+    }
+  ]
+}
