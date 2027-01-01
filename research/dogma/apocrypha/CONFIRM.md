@@ -1,0 +1,7 @@
+# A fresh test of the assignment rule
+
+We saw the results for the original Muse model and both Qwen conditions before designing this test. Under the names view on the first panel, the joint decoder gave unedited Muse 10 complete sets of 12. It had none under independent first tokens. A person’s name or a ballot’s position could be doing some of that work.
+
+Use the same [fixed decoder](reconcile.py), stock Muse checkpoint, template and settings as in the main study. Run [48 new questions](reversal.py) together once. We changed the names, topics and sentence structure. Each of four fictional motions has two different signers and one person whose vote is missing. Vary only the direction of both signed votes, reverse the sentence order too, and ask about each person separately. Hold each name, motion, speaker, signer and the missing voter fixed when the votes change. Both people who signed must change their answer.
+
+One motion passes only with twelve correct answers, all three people in both sentence orders under both assignments of the votes. Tied triples earn no credit. Predict the decoder passes at least three motions out of four and passes more than the first token alone. Report the independently generated answers as well. Keep this follow-up separate even if it fails. There is no model selection or fitting. A successful result here does not validate the constraint on records without exactly one of each vote.
