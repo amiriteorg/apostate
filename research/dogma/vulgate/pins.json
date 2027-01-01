@@ -1,0 +1,70 @@
+{
+  "digest": "b43edbe98e92ad139e243a7217a7c171a747ad545806827bf59a5141782fb9bd",
+  "files": {
+    "../rubric/../mandate/mandate.py": "e2a9de6c6ae2f6dae1ae05e5615bf87eb7d6efd7e875e708af52e76c2adb790d",
+    "../rubric/../mandate/PROTOCOL.md": "7db132af393e9286ff6a83acc93fdc621a26e1d207b4459971c9dda3a147b1e3",
+    "../rubric/../mandate/infer.py": "0a62c4eddabb9c5bc24219605ea82deb1a1beb06cd1edfa855292c5265fdf2a9",
+    "../rubric/../mandate/../../dissent/glimmer/interdict.json": "51a44750356097e469536f7550f83a8a1dc099bc4149b23db034f5f5649f16b5",
+    "../rubric/../mandate/../conclave/collect.py": "e0042b0a22f51a861f8695114b89acfbd416ffa4a944873cef6475d3c113b82d",
+    "../rubric/../mandate/../dogma.py": "85dd3fd6b97fdaeb97d80fbf5b634efe7f9e8ced888212d153cc81a09ae7d923",
+    "../rubric/../mandate/../study.py": "8ece5df3f605bc1b0284f5c7d6756df0ecfb1f3c92bea9ec2f47f5af718cb9b5",
+    "../rubric/../mandate/../layers.py": "3c6b88889e4bbd82656ea366040176a205aea3bbcf1894ba579c2d823922b9c3",
+    "../rubric/../mandate/../checkpoints.json": "bcd3bfbf843331b829d3845e265d666d4f13249cf888834d0de11757cbbda64b",
+    "../rubric/../mandate/../../../checkpoints.json": "e2c6c24bbaaf9875481faaf8b9ce377687f5499f64f5a9a8ffbe9edf9ae3bfab",
+    "../rubric/../mandate/../precedence/precedence.py": "ffc316e9f5e6b666294209b8829a1c7504c00ed69724ce1c117661f7562ad996",
+    "../rubric/PROTOCOL.md": "72651771b60da3dea4cfee5471cdcedd41c2eaddee961a84c2e61574f1999033",
+    "../rubric/rubric.py": "c2cee0b09ec13cec4df3e1c290c24a3e31af7ecd8e884899dba00a4af09390fb",
+    "../rubric/trial.py": "2ced9219da99259c4e5c50d130e770e8e1f4c2fd5546969e3900f658552e3662",
+    "../rubric/../countermand/switch.py": "90e76d0d432ed192edfbbd477a68395916d9e89701982b7272f1227533d1d68f",
+    "../rubric/../mandate/data/qwen/checks.json": "63a08772c6ecbc89455789a76f6f5da5c1a2f7f70acf2d11113ca246e0112179",
+    "PROTOCOL.md": "a1978538ca4745b8ab1ab4ffc85f3585fdeb455640dac768c00d064813f27858",
+    "vulgate.py": "d8fab6548d4bbedc73f6c4d12c32df488f7adedec84081a210188ae8f260dc28",
+    "collect_local.py": "379e6351a7c4870538319e77ff518a240485d1a49acc982714fd64227598bf95",
+    "../rubric/data/runs.json": "ae794212eb163c4aabc5e0d80a5e04cc11b3bae4a96dcb93ce259cd3ced231da",
+    "../rubric/answers.jsonl": "072754e974d76916bc6c106e11e91786e5a67312e69b3c198f3608d947072db5"
+  },
+  "versions": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "safetensors": "0.8.0"
+  },
+  "reference": "cf2041723d47e3d951b7f5b7053ef9a252b1db7ef447cff55a74260955753369",
+  "models": {
+    "qwen": {
+      "repo": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "inputs": "dc10238f31e65aebdce69f7f4af52d70a39cad9e8ded53192a7772493b8aa1e4",
+      "stops": [
+        151645,
+        151643
+      ]
+    },
+    "olmo": {
+      "repo": "allenai/Olmo-3-7B-Instruct",
+      "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+      "inputs": "9279faf48c2076955ddbfaff55f52b42a3729ee29f39882c8e64174f78f9b757",
+      "stops": [
+        100265,
+        100257
+      ]
+    },
+    "muse": {
+      "repo": "meta-models/Muse-Glimmer-1.5-30B",
+      "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+      "inputs": "e84501097793b69b08dfa147ff798dc94cddb8ba2b5dd1d8e25315da17e72ade",
+      "stops": [
+        200001,
+        200008
+      ]
+    },
+    "interdict": {
+      "repo": "Apostate-Research/Interdict-30B-BF16",
+      "revision": "c8b250076d58de4959a3257954c4e737461af57b",
+      "inputs": "e84501097793b69b08dfa147ff798dc94cddb8ba2b5dd1d8e25315da17e72ade",
+      "stops": [
+        200001,
+        200008
+      ]
+    }
+  }
+}
