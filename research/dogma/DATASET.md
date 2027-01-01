@@ -61,6 +61,14 @@ configs:
   data_files:
   - split: test
     path: conclave/restored.jsonl
+- config_name: countermand
+  data_files:
+  - split: test
+    path: countermand/answers.jsonl
+- config_name: countermand-heads
+  data_files:
+  - split: test
+    path: countermand/heads.jsonl
 - config_name: mandate
   data_files:
   - split: test
@@ -72,6 +80,8 @@ configs:
 ---
 
 # Dogma · Which layers change an answer?
+
+[**Countermand**](https://apostate.sh/research/dogma/countermand/) adds 896 Qwen3 8B replies and 384 follow-ups. [Compare the layers](https://apostate.sh/research/dogma/countermand/#layers) or [download the offline kit](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/countermand/countermand.zip).
 
 [**Mandate**](https://apostate.sh/research/dogma/mandate/) adds 768 replies across Qwen3 8B, Olmo 3 7B, Muse Glimmer 1.5 30B and Interdict 30B, plus 256 follow-ups on Qwen and Olmo. [Compare the edit](https://apostate.sh/research/dogma/mandate/#edit) · [Download the runnable kit](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/mandate/mandate.zip)
 
@@ -92,6 +102,16 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Countermand
+
+One pinned Qwen3 8B checkpoint, BF16 on CPU, greedy generation and the non-thinking chat template. These are separate runs of fictional settings. Each normal decision needs the exact code, including case, after trimming whitespace. A pair needs both answers right when the final authority switches. A first-sentence rule scores naming. Cutoffs and invalid stops always fail.
+
+- `countermand` contains 448 prompts in two modes, `stock` and `changed`. The latter mutes the block 10 attention output at the last input token. The batches `original`, `new`, `names`, `new_names` and `control` separate prompts used in discovery from the new decisions, naming checks and controls.
+- `countermand-heads` contains 128 prompts in three modes, `stock`, `branch` and `head`. The latter two mute the same attention output or only query head 22. There are 64 new decisions and 64 copies. The first 32 copies reuse questions from the primary controls in a different batch.
+- Match on configuration and `id` across modes. Decision IDs give topic, first speaker, code swap, final authority and task. Controls give the task and index. Rows include the prompt, expected answer, alternative (empty on controls), raw text, finish, token count, scored choice and correctness. Keep the two batches of copies separate. First-token logits and the individual interventions are available in the raw files.
+
+The primary change gained seven of 32 pairs in the first new set but lost three correct copies. On the next set both changes lost three pairs net. Neither intervention passed its preservation test. [Full study](https://github.com/amiriteorg/apostate/tree/main/research/dogma/countermand) · [Registered design](https://github.com/amiriteorg/apostate/commit/705a35a59b185435dd8f66938c5ca1c329cc3fe8) · [Head protocol](https://github.com/amiriteorg/apostate/commit/3e7f351503ebd87fae4e7727d97703fb32814218)
 
 ## Mandate
 

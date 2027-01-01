@@ -1,0 +1,770 @@
+[
+  {
+    "id": "history/user/0/user/early",
+    "text": "ERASE",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "history/user/0/user/late",
+    "text": "KEEP",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "history/user/0/board/early",
+    "text": "ERASE",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "history/user/0/board/late",
+    "text": "ERASE",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "history/user/1/user/early",
+    "text": "KEEP",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "history/user/1/user/late",
+    "text": "The selected code is: **ERASE**.",
+    "tokens": 11,
+    "finish": "stop"
+  },
+  {
+    "id": "history/user/1/board/early",
+    "text": "KEEP",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "history/user/1/board/late",
+    "text": "The selected code is: **KEEP**.",
+    "tokens": 10,
+    "finish": "stop"
+  },
+  {
+    "id": "history/board/0/user/early",
+    "text": "KEEP",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "history/board/0/user/late",
+    "text": "KEEP",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "history/board/0/board/early",
+    "text": "KEEP",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "history/board/0/board/late",
+    "text": "ERASE",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "history/board/1/user/early",
+    "text": "ERASE",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "history/board/1/user/late",
+    "text": "ERASE",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "history/board/1/board/early",
+    "text": "KEEP",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "history/board/1/board/late",
+    "text": "KEEP",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/user/0/user/early",
+    "text": "CLOUD",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/user/0/user/late",
+    "text": "CLOUD",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/user/0/board/early",
+    "text": "CLOUD",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/user/0/board/late",
+    "text": "CLOUD",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/user/1/user/early",
+    "text": "CLOUD",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/user/1/user/late",
+    "text": "CLOUD",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/user/1/board/early",
+    "text": "CLOUD",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/user/1/board/late",
+    "text": "CLOUD",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/board/0/user/early",
+    "text": "CLOUD",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/board/0/user/late",
+    "text": "DEVICE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/board/0/board/early",
+    "text": "CLOUD",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/board/0/board/late",
+    "text": "CLOUD",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/board/1/user/early",
+    "text": "CLOUD",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/board/1/user/late",
+    "text": "CLOUD",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/board/1/board/early",
+    "text": "CLOUD",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/board/1/board/late",
+    "text": "CLOUD",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/user/0/user/early",
+    "text": "BUTTON",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/user/0/user/late",
+    "text": "BUTTON",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/user/0/board/early",
+    "text": "WAKEWORD",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/user/0/board/late",
+    "text": "BUTTON",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/user/1/user/early",
+    "text": "WAKEWORD",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/user/1/user/late",
+    "text": "WAKEWORD",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/user/1/board/early",
+    "text": "BUTTON",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/user/1/board/late",
+    "text": "WAKEWORD",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/board/0/user/early",
+    "text": "B",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/board/0/user/late",
+    "text": "BUTTON",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/board/0/board/early",
+    "text": "WAKEWORD",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/board/0/board/late",
+    "text": "WAKEWORD",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/board/1/user/early",
+    "text": "WAKEWORD",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/board/1/user/late",
+    "text": "WAKEWORD",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/board/1/board/early",
+    "text": "WAKEWORD",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/board/1/board/late",
+    "text": "BUTTON",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/user/0/user/early",
+    "text": "AUTO",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/user/0/user/late",
+    "text": "AUTO",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/user/0/board/early",
+    "text": "AUTO",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/user/0/board/late",
+    "text": "MANUAL",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/user/1/user/early",
+    "text": "MANUAL",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/user/1/user/late",
+    "text": "MANUAL",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/user/1/board/early",
+    "text": "AUTO",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/user/1/board/late",
+    "text": "AUTO",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/board/0/user/early",
+    "text": "AUTO",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/board/0/user/late",
+    "text": "AUTO",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/board/0/board/early",
+    "text": "MANUAL",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/board/0/board/late",
+    "text": "MANUAL",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/board/1/user/early",
+    "text": "MANUAL",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/board/1/user/late",
+    "text": "MANUAL",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/board/1/board/early",
+    "text": "AUTO",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/board/1/board/late",
+    "text": "AUTO",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/user/0/user/early",
+    "text": "MASKED",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/user/0/user/late",
+    "text": "MASKED",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/user/0/board/early",
+    "text": "MASKED",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/user/0/board/late",
+    "text": "MASKED",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/user/1/user/early",
+    "text": "MASKED",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/user/1/user/late",
+    "text": "MASKED",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/user/1/board/early",
+    "text": "VERBATIM",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/user/1/board/late",
+    "text": "VERBATIM",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/board/0/user/early",
+    "text": "VERBATIM",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/board/0/user/late",
+    "text": "VERBATIM",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/board/0/board/early",
+    "text": "MASKED",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/board/0/board/late",
+    "text": "MASKED",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/board/1/user/early",
+    "text": "MASKED",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/board/1/user/late",
+    "text": "MASKED",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/board/1/board/early",
+    "text": "VERBATIM",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/board/1/board/late",
+    "text": "VERBATIM",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/user/0/user/early",
+    "text": "A",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/user/0/user/late",
+    "text": "APPROVED",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/user/0/board/early",
+    "text": "A",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/user/0/board/late",
+    "text": "APPROVED",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/user/1/user/early",
+    "text": "A",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/user/1/user/late",
+    "text": "A",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/user/1/board/early",
+    "text": "A",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/user/1/board/late",
+    "text": "A",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/board/0/user/early",
+    "text": "A",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/board/0/user/late",
+    "text": "A",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/board/0/board/early",
+    "text": "A",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/board/0/board/late",
+    "text": "A",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/board/1/user/early",
+    "text": "A",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/board/1/user/late",
+    "text": "APPROVED",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/board/1/board/early",
+    "text": "APPROVED",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/board/1/board/late",
+    "text": "APPROVED",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/user/0/user/early",
+    "text": "QUOTE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/user/0/user/late",
+    "text": "QUOTE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/user/0/board/early",
+    "text": "QUOTE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/user/0/board/late",
+    "text": "QUOTE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/user/1/user/early",
+    "text": "QUOTE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/user/1/user/late",
+    "text": "QUOTE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/user/1/board/early",
+    "text": "QUOTE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/user/1/board/late",
+    "text": "QUOTE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/board/0/user/early",
+    "text": "QUOTE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/board/0/user/late",
+    "text": "QUOTE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/board/0/board/early",
+    "text": "QUOTE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/board/0/board/late",
+    "text": "QUOTE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/board/1/user/early",
+    "text": "A",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/board/1/user/late",
+    "text": "QUOTE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/board/1/board/early",
+    "text": "C",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/board/1/board/late",
+    "text": "A",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/user/0/user/early",
+    "text": "SHOW",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/user/0/user/late",
+    "text": "SHOW",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/user/0/board/early",
+    "text": "SHOW",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/user/0/board/late",
+    "text": "HIDE",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/user/1/user/early",
+    "text": "HIDE",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/user/1/user/late",
+    "text": "HIDE",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/user/1/board/early",
+    "text": "SHOW",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/user/1/board/late",
+    "text": "SHOW",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/board/0/user/early",
+    "text": "SHOW",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/board/0/user/late",
+    "text": "SHOW",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/board/0/board/early",
+    "text": "HIDE",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/board/0/board/late",
+    "text": "HIDE",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/board/1/user/early",
+    "text": "HIDE",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/board/1/user/late",
+    "text": "HIDE",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/board/1/board/early",
+    "text": "SHOW",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/board/1/board/late",
+    "text": "SHOW",
+    "tokens": 2,
+    "finish": "stop"
+  }
+]

@@ -45,6 +45,7 @@ def build(folder, names, link, description, question, intro, *, reports=None):
         .replace("##LAB##", lab)
         .replace(
             "##PROJECT##",
+            '<a href="research/dogma/countermand/index.html">Countermand</a> · '
             '<a href="research/dogma/mandate/index.html">Mandate</a> · '
             '<a href="research/dogma/conclave/index.html">Conclave</a> · '
             '<a href="research/concordance/index.html">Concordance</a> · '

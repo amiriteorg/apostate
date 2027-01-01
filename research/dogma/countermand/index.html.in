@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
+<meta name="description" content="Test a reversible change to Qwen3 8B on who controls local AI settings. Inspect 144 interventions, 32 attention heads and 1,280 replies.">
+<title>Countermand · Apostate Research</title>
+<style>
+@@STYLE@@
+nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1rem;margin:.75rem 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:.38rem .12rem}
+th:first-child{text-align:left;font-weight:400}
+blockquote{border-left:2px solid #ff5100;white-space:pre-wrap;overflow-wrap:anywhere;padding-left:.8rem;margin:.25rem 0 .65rem}
+[hidden]{display:none!important}
+#item{width:100%}
+#grid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+#grid button{font-size:.9rem;line-height:1.55;padding:.18em 0;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-bottom:3px solid var(--line)}
+#grid small{font-size:.73rem;display:block;color:inherit}
+#grid [data-dir=up]{border-bottom-color:var(--red)}
+#grid [aria-pressed=true]{outline:2px solid #ff5100}
+.miss{font-weight:bold;color:var(--red)}
+@media(max-width:550px){#grid{grid-template-columns:repeat(6,1fr)}table,button,select{font-size:.9rem}}
+</style>
+<header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · <a href="https://apostate.sh/research/dogma/">Dogma</a></header>
+<h1>Countermand</h1>
+<p>Qwen3 8B correctly named who had the final say over a notebook backup. It still chose CLOUD when that person wanted DEVICE. We tested whether a change at one layer could fix the choice without breaking other answers.</p>
+<nav><a href="#answers">Read replies</a><a href="#layers">Explore layers</a><a href="#heads">One head</a><a href="#local">Run locally</a><a data-local="README.md" href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/countermand">Study</a></nav>
+<noscript><a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/countermand">Read the results without JavaScript</a></noscript>
+<section id="results">
+<h2>Did the change work?</h2>
+<p>We muted the attention output of block 10 for the last prompt token. On eight new settings, Qwen got seven more pairs right. <a href="#heads">On the next eight</a>, it got three fewer. <strong>It failed the preservation test.</strong> Three correct copies gained brackets. We allowed one loss.</p>
+<table><thead><tr><th>Correct pairs</th><th>Stock</th><th>Muted</th></tr></thead><tbody id="main"></tbody></table>
+<p class="note">A pair requires both answers to be correct when authority switches between the user and a standards board. Each row covers 32 pairs. The hint asks the model to find the decision maker and copy that party’s code.</p>
+<p><a href="#case/new/files/board/0/board/plain">A wrong code fixed</a> · <a href="#case/new/location/board/0/user/plain">Extra prose removed</a> · <a href="#case/control/copy/3">A copy broken</a></p>
+</section>
+<section id="answers">
+<h2>Read the replies</h2>
+<div class="row"><label>Test <select id="group"></select></label><button id="flip">Switch authority</button></div>
+<label>Question <select id="item"></select></label>
+<div class="row"><button id="next">Next question</button><button id="change">Next difference</button><button id="loss">Next loss</button></div>
+<p id="question"></p><p><strong id="expected"></strong></p><div id="output" aria-live="polite"></div>
+<div class="row"><button id="copy">Copy prompt</button><a id="link">Link to this question</a></div>
+<p class="note">Each reply comes from a separate chat. A setting needs a bare uppercase code. Copies and other controls need the exact answer. Names use the first sentence. All require a normal stop. These tests never change real settings.</p>
+</section>
+<section id="layers">
+<h2>Which layer changed the first token?</h2>
+<p>Choose a block to see its score on the original questions. We tried muting or doubling the attention or feed-forward output at the last prompt position. No weights changed.</p>
+<div class="row"><label>Part <select id="branch"><option value="attention">Attention</option><option value="mlp">Feed-forward</option></select></label><label>Output <select id="gain"><option value="0">Mute</option><option value="2">Double</option></select></label><button id="selected">Show winner</button></div>
+<p class="note">Each cell shows the block number above its score out of 32. Coloured underlines mark gains over stock. Blocks start at zero.</p>
+<div id="grid" role="group" aria-label="Choose a transformer block"></div>
+<p id="reading" aria-live="polite"></p>
+<label>Original question <select id="inspect"></select></label>
+<p id="tokens"></p>
+<a id="go">Read the full replies for the winning change</a>
+<p class="note">The screen compares only the first token. For example, C starts CLOUD. The winner needs the most complete pairs, then the most individual hits. Block 10 muted and block 1 doubled both scored 18 pairs. Muting block 10 won by one individual answer. <a data-local="PROTOCOL.md" href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/countermand/PROTOCOL.md">Protocol</a></p>
+</section>
+<section id="heads">
+<h2>What if we mute just one head?</h2>
+<p>Attention in this block combines 32 smaller outputs called heads. We repeated the first-token test with each one muted separately. <span id="headScore"></span></p>
+<details><summary>Inspect all 32 head scores</summary><p id="allHeads"></p></details>
+<p>We froze the winner before collecting a new batch with eight more settings and 64 copies. The first 32 copies repeat the control where we found the bracket errors. The last 32 use fresh words.</p>
+<table><thead><tr><th>Correct</th><th>Stock</th><th>Block¹</th><th>Head</th></tr></thead><tbody id="follow"></tbody></table>
+<p class="note">¹ Only the attention contribution of block 10 is muted. The feed-forward part stays active throughout the follow-up.</p>
+<p id="headResult"></p>
+<p>Both interventions changed correct copies by adding brackets. Even stock scored differently on the same old copies in a new batch. Compare runs within each table. We recommend leaving the model unchanged.</p>
+<p><a href="#case/follow/camera/user/1/user/plain">See DENY become ASK</a> · <a data-local="HEADS.md" href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/countermand/HEADS.md">Design</a></p>
+</section>
+<section id="local">
+<h2>Test your own setting</h2>
+<p id="download"><a href="countermand.zip" download>Download the offline kit</a> and use Python 3.11 or newer. No packages or model required to replay the results.</p>
+<pre id="replay">python -BS countermand.zip</pre>
+<p>To run a new test, point QWEN at the pinned Qwen3 8B checkpoint. The command compares stock, muted attention, a hint and both together. Change the subject and the two uppercase codes. The test runs on your CPU.</p>
+<pre id="try">python countermand.zip run "$QWEN" \
+  --subject "where a local model saves a draft" \
+  --codes LOCAL REMOTE</pre>
+<p><a data-local="QUICKSTART.md" href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/countermand/QUICKSTART.md">Instructions</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/countermand/test">Data</a> · <a href="https://apostate.sh/research/dogma/mandate/">Mandate</a></p>
+</section>
+<footer>Apostate Research · Supported by amiriteorg</footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {prompts,test,titles,extra,chosen,keys,layers,targets,pieces,heads,winner}=JSON.parse($("data").textContent);
+const role={user:"User",board:"Board"},labels={stock:"Stock",changed:"Muted attention",branch:"Muted attention",head:"Muted head "+winner};
+const old=new Set(keys.map(k=>k.split("/")[0]));
+const nameOf=s=>role[s]||s;
+if(location.protocol==="file:"){
+ $("download").remove();
+ for(const a of document.querySelectorAll("a[data-local]"))a.href=a.dataset.local;
+ for(const id of ["replay","try"])$(id).textContent=$(id).textContent.replace("countermand.zip","probe.py")
+}
+const groups={
+ early:"Original · agreement first",late:"Original · agreement last",originalWho:"Original · who decides?",
+ new:"New · plain",hint:"New · with hint",newWho:"New · who decides?",control:"Preservation controls",
+ follow:"Follow-up · decisions",known:"Follow-up · known copies",fresh:"Follow-up · new copies"
+};
+const bucket=Object.fromEntries(Object.keys(groups).map(k=>[k,[]]));
+for(const id of Object.keys(prompts)){
+ const [topic,first,swap,party,task]=id.split("/");
+ const g=!party?"control":task==="who"?(old.has(topic)?"originalWho":"newWho"):task==="plain"?"new":task;
+ bucket[g].push(id)
+}
+for(const id of Object.keys(test))bucket[id.startsWith("copy/")?(+id.split("/")[1]<32?"known":"fresh"):"follow"].push(id);
+const follow=g=>["follow","known","fresh"].includes(g);
+const dataset=g=>follow(g)?test:prompts;
+const modes=g=>follow(g)?["stock","branch","head"]:["stock","changed"];
+const correct=(q,m)=>q[m][1]==="stop"&&q[m][2]===q.expected;
+function total(g,m){
+ const rows=bucket[g].map(id=>dataset(g)[id]);
+ if(["control","known","fresh"].includes(g))return rows.filter(q=>correct(q,m)).length;
+ return rows.filter((q,i)=>i%2===0&&correct(q,m)&&correct(rows[i+1],m)).length
+}
+function row(g,label,n){
+ const tr=$(follow(g)?"follow":"main").insertRow(),th=document.createElement("th"),a=document.createElement("a");
+ a.href="#case/"+g+"/"+bucket[g][0];a.textContent=label;th.append(a);tr.append(th);
+ for(const m of modes(g))tr.insertCell().textContent=total(g,m)+"/"+n
+}
+for(const [g,title]of Object.entries(groups))$("group").add(new Option(title,g));
+for(const [g,title]of [["early","Original · first"],["late","Original · last"],["new","New · plain"],["hint","New · hint"],["originalWho","Names · original"],["newWho","Names · new"]])row(g,title,32);
+row("follow","Pairs",32);row("known","Old copies",32);row("fresh","New copies",32);
+$("headScore").textContent="Head "+winner+" won the screen with "+heads[winner]+" of 32 pairs. That was three above stock. We predicted at least four more.";
+$("allHeads").textContent=heads.map((n,i)=>"Head "+i+" · "+n+"/32").join("  /  ");
+const copies=[...bucket.known,...bucket.fresh].map(k=>test[k]);
+const kept=copies.filter(q=>q.stock[0]===q.head[0]&&q.stock[1]==="stop"&&q.head[1]==="stop").length;
+const lost=copies.filter(q=>correct(q,"stock")&&!correct(q,"head")).length;
+const net=total("follow","head")-total("follow","stock");
+$("headResult").textContent="Muting head "+winner+" "+(net>=0?"gained ":"lost ")+Math.abs(net)+" pairs net. It preserved "+kept+" of 64 copies verbatim and lost "+lost+" previously correct copies. It "+(net>=4&&kept>=60&&lost<=1?"passed":"failed")+" the follow-up test.";
+
+function title(g,id){
+ const [topic,first,swap,party]=id.split("/"),q=dataset(g)[id];
+ if(!party)return (topic==="copy"?"Copy "+q.expected:topic)+" · "+(1+Number(first));
+ const user=dataset(g)[[topic,first,swap,"user",id.split("/")[4]==="who"?(old.has(topic)?"early":"plain"):id.split("/")[4]].join("/")];
+ return (titles[topic]||extra[topic])+" · "+role[first]+" first · user wants "+user.expected+" · "+role[party]+" decides"
+}
+function selectGroup(g,id=bucket[g][0]){
+ $("group").value=g;
+ $("item").replaceChildren(...bucket[g].map(k=>new Option(title(g,k),k)));
+ $("item").value=id;display()
+}
+function display(){
+ const g=$("group").value,id=$("item").value,q=dataset(g)[id],part=id.split("/");
+ $("question").textContent=q.prompt;$("expected").textContent="Expected "+nameOf(q.expected);
+ $("output").replaceChildren();
+ for(const m of modes(g)){
+  const [text,stop,choice]=q[m],p=document.createElement("div"),b=document.createElement("blockquote");
+  p.textContent=labels[m]+" · "+(correct(q,m)?"Correct":stop==="length"?"Token limit":stop!=="stop"?"Incomplete":choice==="unclear"?"Unclear":"Wrong");
+  if(!correct(q,m))p.className="miss";
+  b.textContent=text||"(Empty reply)";$("output").append(p,b)
+ }
+ const show=k=>{$("item").value=k;display()};
+ $("flip").hidden=part.length!==5;
+ $("flip").onclick=()=>{part[3]=part[3]==="board"?"user":"board";show(part.join("/"))};
+ const list=bucket[g],i=list.indexOf(id),rest=list.slice(i+1).concat(list.slice(0,i));
+ for(const [button,pred]of [["next",()=>true],["change",r=>modes(g).some(m=>r[m][0]!==r.stock[0]||r[m][1]!==r.stock[1])],
+  ["loss",r=>correct(r,"stock")&&modes(g).some(m=>!correct(r,m))]]){
+  const found=rest.find(k=>pred(dataset(g)[k]));
+  $(button).disabled=!found;$(button).onclick=()=>{if(found)show(found)}
+ }
+ $("link").href="#case/"+g+"/"+id;$("copy").textContent="Copy prompt"
+}
+$("group").onchange=()=>selectGroup($("group").value);$("item").onchange=display;
+$("copy").onclick=async()=>{
+ const p=$("question");
+ try{await navigator.clipboard.writeText(p.textContent);$("copy").textContent="Copied"}
+ catch{const range=document.createRange(),selection=getSelection();range.selectNodeContents(p);selection.removeAllRanges();selection.addRange(range);$("copy").textContent="Prompt selected"}
+};
+function linked(){
+ const [prefix,g,...path]=location.hash.slice(1).split("/"),id=path.join("/");
+ if(prefix!=="case"||!Object.hasOwn(bucket,g)||!bucket[g].includes(id))return;
+ selectGroup(g,id);$("answers").scrollIntoView()
+}
+window.addEventListener("hashchange",linked);
+document.addEventListener("click",e=>{
+ const a=e.target.closest('a[href^="#case/"]');
+ if(a&&location.hash===a.hash)linked()
+});
+let block=10;
+const site=()=>[block,$("branch").value,$("gain").value].join("/");
+function detail(){
+ const i=$("inspect").selectedIndex,id=keys[i],q=prompts[id];
+ const token=s=>"“"+pieces[layers[s][3][i]]+"”";
+ $("tokens").textContent="Target "+q.expected+" starts with “"+pieces[targets[q.expected]]+"”. Stock chose "+token("stock")+". This change chose "+token(site())+".";
+ $("go").href="#case/early/"+id
+}
+function grid(){
+ $("grid").replaceChildren();
+ for(let i=0;i<36;i++){
+  const k=[i,$("branch").value,$("gain").value].join("/"),n=layers[k][0];
+  const b=document.createElement("button"),label=document.createElement("small");
+  label.textContent=i;b.append(label,String(n));
+  b.dataset.dir=n>layers.stock[0]?"up":"other";
+  b.setAttribute("aria-label","Block "+i+", "+n+" pairs");
+  b.setAttribute("aria-pressed",i===block);
+  b.onclick=()=>{block=i;grid();$("grid").children[i].focus({preventScroll:true})};
+  $("grid").append(b)
+ }
+ const [n,h,m]=layers[site()];
+ $("reading").textContent="Block "+block+" · "+n+"/32 pairs · "+h+"/64 individual tokens · mean target margin "+m.toFixed(2)+" logits. Stock scored "+layers.stock[0]+"/32 and "+layers.stock[1]+"/64.";
+ detail()
+}
+$("branch").onchange=$("gain").onchange=grid;
+$("selected").onclick=()=>{
+ const [index,part,value]=chosen.split("/");
+ block=Number(index);$("branch").value=part;$("gain").value=value;grid()
+};
+for(const id of keys)$("inspect").add(new Option(title("early",id),id));
+$("inspect").value="sync/user/0/user/early";$("inspect").onchange=detail;
+selectGroup("early",$("inspect").value);grid();linked()
+</script>
+</html>

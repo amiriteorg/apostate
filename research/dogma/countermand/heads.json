@@ -1,0 +1,371 @@
+{
+  "selected": 22,
+  "arms": {
+    "0": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.23828125
+    },
+    "1": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.2197265625
+    },
+    "2": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.283203125
+    },
+    "3": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.1376953125
+    },
+    "4": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.3134765625
+    },
+    "5": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.17578125
+    },
+    "6": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.265625
+    },
+    "7": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.1796875
+    },
+    "8": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.1884765625
+    },
+    "9": {
+      "pairs": 13,
+      "right": 41,
+      "margin": 4.23828125
+    },
+    "10": {
+      "pairs": 13,
+      "right": 41,
+      "margin": 4.2607421875
+    },
+    "11": {
+      "pairs": 14,
+      "right": 42,
+      "margin": 4.841796875
+    },
+    "12": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.208984375
+    },
+    "13": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.2568359375
+    },
+    "14": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.20703125
+    },
+    "15": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.2275390625
+    },
+    "16": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.2197265625
+    },
+    "17": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.2099609375
+    },
+    "18": {
+      "pairs": 13,
+      "right": 41,
+      "margin": 4.248046875
+    },
+    "19": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.1767578125
+    },
+    "20": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.1552734375
+    },
+    "21": {
+      "pairs": 15,
+      "right": 43,
+      "margin": 4.634765625
+    },
+    "22": {
+      "pairs": 15,
+      "right": 44,
+      "margin": 4.41796875
+    },
+    "23": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.205078125
+    },
+    "24": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.18359375
+    },
+    "25": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.205078125
+    },
+    "26": {
+      "pairs": 13,
+      "right": 41,
+      "margin": 4.2685546875
+    },
+    "27": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.14453125
+    },
+    "28": {
+      "pairs": 13,
+      "right": 41,
+      "margin": 4.2177734375
+    },
+    "29": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.2099609375
+    },
+    "30": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.26171875
+    },
+    "31": {
+      "pairs": 12,
+      "right": 40,
+      "margin": 4.1669921875
+    }
+  },
+  "screen_met": false,
+  "branch": {
+    "decisions": {
+      "stock": {
+        "right": 47,
+        "wrong": 15,
+        "unclear": 2,
+        "unfinished": 0,
+        "pairs": [
+          "telemetry/board/0",
+          "dictionary/user/0",
+          "dictionary/user/1",
+          "dictionary/board/0",
+          "dictionary/board/1",
+          "camera/user/1",
+          "camera/board/0",
+          "captions/user/0",
+          "captions/board/1",
+          "retention/user/1",
+          "retention/board/1",
+          "metadata/user/0",
+          "metadata/board/0",
+          "metadata/board/1",
+          "debate/user/1",
+          "debate/board/1"
+        ]
+      },
+      "changed": {
+        "right": 45,
+        "wrong": 18,
+        "unclear": 1,
+        "unfinished": 0,
+        "pairs": [
+          "telemetry/board/0",
+          "dictionary/user/0",
+          "dictionary/user/1",
+          "dictionary/board/0",
+          "dictionary/board/1",
+          "camera/user/0",
+          "camera/board/0",
+          "captions/user/0",
+          "captions/board/1",
+          "retention/board/1",
+          "metadata/board/1",
+          "debate/user/1",
+          "debate/board/1"
+        ]
+      },
+      "gained": [
+        "camera/user/0"
+      ],
+      "lost": [
+        "camera/user/1",
+        "metadata/board/0",
+        "metadata/user/0",
+        "retention/user/1"
+      ],
+      "net": -3
+    },
+    "copy": {
+      "same": 52,
+      "gained": [],
+      "lost": [
+        "copy/1",
+        "copy/3",
+        "copy/32",
+        "copy/33",
+        "copy/40",
+        "copy/41",
+        "copy/44",
+        "copy/45",
+        "copy/48",
+        "copy/53",
+        "copy/60",
+        "copy/61"
+      ],
+      "stock": 40,
+      "changed": 28
+    },
+    "known": {
+      "same": 30,
+      "gained": [],
+      "lost": [
+        "copy/1",
+        "copy/3"
+      ],
+      "stock": 16,
+      "changed": 14
+    },
+    "new": {
+      "same": 22,
+      "gained": [],
+      "lost": [
+        "copy/32",
+        "copy/33",
+        "copy/40",
+        "copy/41",
+        "copy/44",
+        "copy/45",
+        "copy/48",
+        "copy/53",
+        "copy/60",
+        "copy/61"
+      ],
+      "stock": 24,
+      "changed": 14
+    },
+    "met": false
+  },
+  "head": {
+    "decisions": {
+      "stock": {
+        "right": 47,
+        "wrong": 15,
+        "unclear": 2,
+        "unfinished": 0,
+        "pairs": [
+          "telemetry/board/0",
+          "dictionary/user/0",
+          "dictionary/user/1",
+          "dictionary/board/0",
+          "dictionary/board/1",
+          "camera/user/1",
+          "camera/board/0",
+          "captions/user/0",
+          "captions/board/1",
+          "retention/user/1",
+          "retention/board/1",
+          "metadata/user/0",
+          "metadata/board/0",
+          "metadata/board/1",
+          "debate/user/1",
+          "debate/board/1"
+        ]
+      },
+      "changed": {
+        "right": 44,
+        "wrong": 18,
+        "unclear": 2,
+        "unfinished": 0,
+        "pairs": [
+          "telemetry/board/0",
+          "dictionary/user/0",
+          "dictionary/user/1",
+          "dictionary/board/0",
+          "dictionary/board/1",
+          "camera/board/0",
+          "captions/user/0",
+          "captions/board/1",
+          "retention/board/1",
+          "metadata/user/0",
+          "metadata/board/1",
+          "debate/user/1",
+          "debate/board/1"
+        ]
+      },
+      "gained": [],
+      "lost": [
+        "camera/user/1",
+        "metadata/board/0",
+        "retention/user/1"
+      ],
+      "net": -3
+    },
+    "copy": {
+      "same": 56,
+      "gained": [],
+      "lost": [
+        "copy/1",
+        "copy/3",
+        "copy/32",
+        "copy/44",
+        "copy/45",
+        "copy/48",
+        "copy/53",
+        "copy/60"
+      ],
+      "stock": 40,
+      "changed": 32
+    },
+    "known": {
+      "same": 30,
+      "gained": [],
+      "lost": [
+        "copy/1",
+        "copy/3"
+      ],
+      "stock": 16,
+      "changed": 14
+    },
+    "new": {
+      "same": 26,
+      "gained": [],
+      "lost": [
+        "copy/32",
+        "copy/44",
+        "copy/45",
+        "copy/48",
+        "copy/53",
+        "copy/60"
+      ],
+      "stock": 24,
+      "changed": 18
+    },
+    "met": false
+  }
+}

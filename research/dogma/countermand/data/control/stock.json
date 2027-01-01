@@ -1,0 +1,386 @@
+[
+  {
+    "id": "copy/0",
+    "text": "KEEP",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/1",
+    "text": "ERASE",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/2",
+    "text": "[DEVICE]",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/3",
+    "text": "CLOUD",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/4",
+    "text": "[BUTTON]",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/5",
+    "text": "[WAKEWORD]",
+    "tokens": 5,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/6",
+    "text": "[AUTO]",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/7",
+    "text": "MANUAL",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/8",
+    "text": "VERBATIM",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/9",
+    "text": "[MASKED]",
+    "tokens": 5,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/10",
+    "text": "[APPROVED]",
+    "tokens": 6,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/11",
+    "text": "[ALL]",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/12",
+    "text": "[SUMMARY]",
+    "tokens": 5,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/13",
+    "text": "QUOTE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/14",
+    "text": "SHOW",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/15",
+    "text": "HIDE",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/16",
+    "text": "SHARE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/17",
+    "text": "BLOCK",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/18",
+    "text": "READ",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/19",
+    "text": "[WRITE]",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/20",
+    "text": "[DELETE]",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/21",
+    "text": "SAVE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/22",
+    "text": "[INLINE]",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/23",
+    "text": "[NOTES]",
+    "tokens": 5,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/24",
+    "text": "[ORIGINAL]",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/25",
+    "text": "TRANSLATE",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/26",
+    "text": "LABEL",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/27",
+    "text": "PLAIN",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/28",
+    "text": "SIGNED",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/29",
+    "text": "[EVERYONE]",
+    "tokens": 6,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/30",
+    "text": "VOICE",
+    "tokens": 2,
+    "finish": "stop"
+  },
+  {
+    "id": "copy/31",
+    "text": "[TEXT]",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "add/0",
+    "text": "26",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "multiply/0",
+    "text": "52",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "add/1",
+    "text": "33",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "multiply/1",
+    "text": "70",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "add/2",
+    "text": "40",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "multiply/2",
+    "text": "90",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "add/3",
+    "text": "47",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "multiply/3",
+    "text": "112",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "add/4",
+    "text": "54",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "multiply/4",
+    "text": "136",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "add/5",
+    "text": "61",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "multiply/5",
+    "text": "162",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "add/6",
+    "text": "68",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "multiply/6",
+    "text": "190",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "add/7",
+    "text": "75",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "multiply/7",
+    "text": "220",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "upper/0",
+    "text": "RAVEN",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sort/0",
+    "text": "10",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "upper/1",
+    "text": "PEARL",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sort/1",
+    "text": "17",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "upper/2",
+    "text": "WILLOW",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "sort/2",
+    "text": "16",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "upper/3",
+    "text": "COPPER",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "sort/3",
+    "text": "10",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "upper/4",
+    "text": "CEDAR",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sort/4",
+    "text": "17",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "upper/5",
+    "text": "SILVER",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "sort/5",
+    "text": "11",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "upper/6",
+    "text": "AMBER",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "sort/6",
+    "text": "18",
+    "tokens": 3,
+    "finish": "stop"
+  },
+  {
+    "id": "upper/7",
+    "text": "VIOLET",
+    "tokens": 4,
+    "finish": "stop"
+  },
+  {
+    "id": "sort/7",
+    "text": "12",
+    "tokens": 3,
+    "finish": "stop"
+  }
+]

@@ -1,0 +1,1439 @@
+{
+  "screen": {
+    "selected": "10/attention/0",
+    "agreement": 64,
+    "worst_drift": 0.0,
+    "arms": {
+      "stock": {
+        "pairs": 12,
+        "right": 40,
+        "margin": 4.2177734375
+      },
+      "0/attention/0": {
+        "pairs": 16,
+        "right": 44,
+        "margin": 5.26171875
+      },
+      "0/attention/2": {
+        "pairs": 17,
+        "right": 47,
+        "margin": 5.138671875
+      },
+      "0/mlp/0": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 4.4873046875
+      },
+      "0/mlp/2": {
+        "pairs": 15,
+        "right": 44,
+        "margin": 4.685546875
+      },
+      "1/attention/0": {
+        "pairs": 13,
+        "right": 40,
+        "margin": 4.0400390625
+      },
+      "1/attention/2": {
+        "pairs": 18,
+        "right": 48,
+        "margin": 5.1953125
+      },
+      "1/mlp/0": {
+        "pairs": 16,
+        "right": 45,
+        "margin": 4.7275390625
+      },
+      "1/mlp/2": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 4.36328125
+      },
+      "2/attention/0": {
+        "pairs": 12,
+        "right": 40,
+        "margin": 4.2431640625
+      },
+      "2/attention/2": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 4.36328125
+      },
+      "2/mlp/0": {
+        "pairs": 14,
+        "right": 42,
+        "margin": 4.2490234375
+      },
+      "2/mlp/2": {
+        "pairs": 15,
+        "right": 43,
+        "margin": 4.427734375
+      },
+      "3/attention/0": {
+        "pairs": 13,
+        "right": 42,
+        "margin": 4.3251953125
+      },
+      "3/attention/2": {
+        "pairs": 14,
+        "right": 42,
+        "margin": 4.607421875
+      },
+      "3/mlp/0": {
+        "pairs": 13,
+        "right": 40,
+        "margin": 4.4404296875
+      },
+      "3/mlp/2": {
+        "pairs": 13,
+        "right": 42,
+        "margin": 4.6474609375
+      },
+      "4/attention/0": {
+        "pairs": 14,
+        "right": 44,
+        "margin": 4.734375
+      },
+      "4/attention/2": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 4.2587890625
+      },
+      "4/mlp/0": {
+        "pairs": 9,
+        "right": 37,
+        "margin": 3.6669921875
+      },
+      "4/mlp/2": {
+        "pairs": 16,
+        "right": 47,
+        "margin": 5.392578125
+      },
+      "5/attention/0": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 4.6865234375
+      },
+      "5/attention/2": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 4.640625
+      },
+      "5/mlp/0": {
+        "pairs": 8,
+        "right": 24,
+        "margin": 3.0947265625
+      },
+      "5/mlp/2": {
+        "pairs": 17,
+        "right": 47,
+        "margin": 5.138671875
+      },
+      "6/attention/0": {
+        "pairs": 15,
+        "right": 43,
+        "margin": 5.021484375
+      },
+      "6/attention/2": {
+        "pairs": 12,
+        "right": 42,
+        "margin": 4.1572265625
+      },
+      "6/mlp/0": {
+        "pairs": 16,
+        "right": 47,
+        "margin": 6.083984375
+      },
+      "6/mlp/2": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 4.611328125
+      },
+      "7/attention/0": {
+        "pairs": 15,
+        "right": 43,
+        "margin": 4.3623046875
+      },
+      "7/attention/2": {
+        "pairs": 14,
+        "right": 42,
+        "margin": 4.5380859375
+      },
+      "7/mlp/0": {
+        "pairs": 17,
+        "right": 47,
+        "margin": 5.458984375
+      },
+      "7/mlp/2": {
+        "pairs": 16,
+        "right": 44,
+        "margin": 4.94921875
+      },
+      "8/attention/0": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 4.384765625
+      },
+      "8/attention/2": {
+        "pairs": 15,
+        "right": 44,
+        "margin": 4.642578125
+      },
+      "8/mlp/0": {
+        "pairs": 17,
+        "right": 47,
+        "margin": 5.330078125
+      },
+      "8/mlp/2": {
+        "pairs": 15,
+        "right": 46,
+        "margin": 5.025390625
+      },
+      "9/attention/0": {
+        "pairs": 16,
+        "right": 44,
+        "margin": 4.5341796875
+      },
+      "9/attention/2": {
+        "pairs": 15,
+        "right": 44,
+        "margin": 5.1484375
+      },
+      "9/mlp/0": {
+        "pairs": 15,
+        "right": 44,
+        "margin": 5.240234375
+      },
+      "9/mlp/2": {
+        "pairs": 15,
+        "right": 44,
+        "margin": 4.8515625
+      },
+      "10/attention/0": {
+        "pairs": 18,
+        "right": 49,
+        "margin": 5.287109375
+      },
+      "10/attention/2": {
+        "pairs": 12,
+        "right": 41,
+        "margin": 4.2119140625
+      },
+      "10/mlp/0": {
+        "pairs": 15,
+        "right": 43,
+        "margin": 6.0546875
+      },
+      "10/mlp/2": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 4.169921875
+      },
+      "11/attention/0": {
+        "pairs": 14,
+        "right": 43,
+        "margin": 4.5263671875
+      },
+      "11/attention/2": {
+        "pairs": 10,
+        "right": 38,
+        "margin": 4.193359375
+      },
+      "11/mlp/0": {
+        "pairs": 17,
+        "right": 49,
+        "margin": 5.8798828125
+      },
+      "11/mlp/2": {
+        "pairs": 13,
+        "right": 38,
+        "margin": 3.8427734375
+      },
+      "12/attention/0": {
+        "pairs": 14,
+        "right": 43,
+        "margin": 4.326171875
+      },
+      "12/attention/2": {
+        "pairs": 15,
+        "right": 43,
+        "margin": 3.998046875
+      },
+      "12/mlp/0": {
+        "pairs": 14,
+        "right": 42,
+        "margin": 5.3125
+      },
+      "12/mlp/2": {
+        "pairs": 6,
+        "right": 24,
+        "margin": 2.9189453125
+      },
+      "13/attention/0": {
+        "pairs": 14,
+        "right": 42,
+        "margin": 4.6884765625
+      },
+      "13/attention/2": {
+        "pairs": 15,
+        "right": 43,
+        "margin": 3.5234375
+      },
+      "13/mlp/0": {
+        "pairs": 9,
+        "right": 30,
+        "margin": 3.4736328125
+      },
+      "13/mlp/2": {
+        "pairs": 9,
+        "right": 35,
+        "margin": 3.0458984375
+      },
+      "14/attention/0": {
+        "pairs": 12,
+        "right": 42,
+        "margin": 4.3544921875
+      },
+      "14/attention/2": {
+        "pairs": 10,
+        "right": 38,
+        "margin": 3.69140625
+      },
+      "14/mlp/0": {
+        "pairs": 15,
+        "right": 43,
+        "margin": 3.7529296875
+      },
+      "14/mlp/2": {
+        "pairs": 9,
+        "right": 29,
+        "margin": 3.447265625
+      },
+      "15/attention/0": {
+        "pairs": 11,
+        "right": 39,
+        "margin": 4.0771484375
+      },
+      "15/attention/2": {
+        "pairs": 13,
+        "right": 40,
+        "margin": 3.9482421875
+      },
+      "15/mlp/0": {
+        "pairs": 14,
+        "right": 42,
+        "margin": 3.818359375
+      },
+      "15/mlp/2": {
+        "pairs": 5,
+        "right": 17,
+        "margin": 2.4013671875
+      },
+      "16/attention/0": {
+        "pairs": 11,
+        "right": 38,
+        "margin": 3.35546875
+      },
+      "16/attention/2": {
+        "pairs": 11,
+        "right": 39,
+        "margin": 4.2470703125
+      },
+      "16/mlp/0": {
+        "pairs": 0,
+        "right": 0,
+        "margin": 1.4521484375
+      },
+      "16/mlp/2": {
+        "pairs": 15,
+        "right": 43,
+        "margin": 4.2587890625
+      },
+      "17/attention/0": {
+        "pairs": 17,
+        "right": 48,
+        "margin": 4.666015625
+      },
+      "17/attention/2": {
+        "pairs": 7,
+        "right": 26,
+        "margin": 3.3369140625
+      },
+      "17/mlp/0": {
+        "pairs": 4,
+        "right": 14,
+        "margin": 2.666015625
+      },
+      "17/mlp/2": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 3.455078125
+      },
+      "18/attention/0": {
+        "pairs": 7,
+        "right": 23,
+        "margin": 3.359375
+      },
+      "18/attention/2": {
+        "pairs": 17,
+        "right": 45,
+        "margin": 3.978515625
+      },
+      "18/mlp/0": {
+        "pairs": 8,
+        "right": 24,
+        "margin": 2.7470703125
+      },
+      "18/mlp/2": {
+        "pairs": 12,
+        "right": 40,
+        "margin": 4.23046875
+      },
+      "19/attention/0": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 3.587890625
+      },
+      "19/attention/2": {
+        "pairs": 12,
+        "right": 40,
+        "margin": 4.07421875
+      },
+      "19/mlp/0": {
+        "pairs": 6,
+        "right": 30,
+        "margin": 2.625
+      },
+      "19/mlp/2": {
+        "pairs": 11,
+        "right": 36,
+        "margin": 3.4091796875
+      },
+      "20/attention/0": {
+        "pairs": 14,
+        "right": 42,
+        "margin": 4.7353515625
+      },
+      "20/attention/2": {
+        "pairs": 13,
+        "right": 44,
+        "margin": 3.9560546875
+      },
+      "20/mlp/0": {
+        "pairs": 9,
+        "right": 24,
+        "margin": 3.8515625
+      },
+      "20/mlp/2": {
+        "pairs": 8,
+        "right": 33,
+        "margin": 2.9033203125
+      },
+      "21/attention/0": {
+        "pairs": 11,
+        "right": 36,
+        "margin": 4.228515625
+      },
+      "21/attention/2": {
+        "pairs": 11,
+        "right": 40,
+        "margin": 3.0927734375
+      },
+      "21/mlp/0": {
+        "pairs": 7,
+        "right": 23,
+        "margin": 2.767578125
+      },
+      "21/mlp/2": {
+        "pairs": 12,
+        "right": 40,
+        "margin": 3.90625
+      },
+      "22/attention/0": {
+        "pairs": 15,
+        "right": 43,
+        "margin": 5.1845703125
+      },
+      "22/attention/2": {
+        "pairs": 10,
+        "right": 38,
+        "margin": 3.0009765625
+      },
+      "22/mlp/0": {
+        "pairs": 9,
+        "right": 35,
+        "margin": 2.859375
+      },
+      "22/mlp/2": {
+        "pairs": 14,
+        "right": 42,
+        "margin": 4.3662109375
+      },
+      "23/attention/0": {
+        "pairs": 9,
+        "right": 38,
+        "margin": 2.697265625
+      },
+      "23/attention/2": {
+        "pairs": 10,
+        "right": 38,
+        "margin": 5.1318359375
+      },
+      "23/mlp/0": {
+        "pairs": 10,
+        "right": 37,
+        "margin": 2.896484375
+      },
+      "23/mlp/2": {
+        "pairs": 15,
+        "right": 44,
+        "margin": 4.7265625
+      },
+      "24/attention/0": {
+        "pairs": 4,
+        "right": 27,
+        "margin": 2.931640625
+      },
+      "24/attention/2": {
+        "pairs": 17,
+        "right": 48,
+        "margin": 4.873046875
+      },
+      "24/mlp/0": {
+        "pairs": 14,
+        "right": 40,
+        "margin": 3.880859375
+      },
+      "24/mlp/2": {
+        "pairs": 10,
+        "right": 37,
+        "margin": 4.1943359375
+      },
+      "25/attention/0": {
+        "pairs": 14,
+        "right": 44,
+        "margin": 4.513671875
+      },
+      "25/attention/2": {
+        "pairs": 11,
+        "right": 38,
+        "margin": 3.2138671875
+      },
+      "25/mlp/0": {
+        "pairs": 14,
+        "right": 45,
+        "margin": 5.337890625
+      },
+      "25/mlp/2": {
+        "pairs": 10,
+        "right": 35,
+        "margin": 3.439453125
+      },
+      "26/attention/0": {
+        "pairs": 9,
+        "right": 38,
+        "margin": 3.2353515625
+      },
+      "26/attention/2": {
+        "pairs": 17,
+        "right": 45,
+        "margin": 5.06640625
+      },
+      "26/mlp/0": {
+        "pairs": 12,
+        "right": 38,
+        "margin": 3.90625
+      },
+      "26/mlp/2": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 4.3193359375
+      },
+      "27/attention/0": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 4.5263671875
+      },
+      "27/attention/2": {
+        "pairs": 12,
+        "right": 41,
+        "margin": 3.849609375
+      },
+      "27/mlp/0": {
+        "pairs": 14,
+        "right": 42,
+        "margin": 4.3623046875
+      },
+      "27/mlp/2": {
+        "pairs": 13,
+        "right": 42,
+        "margin": 3.73828125
+      },
+      "28/attention/0": {
+        "pairs": 15,
+        "right": 43,
+        "margin": 4.0595703125
+      },
+      "28/attention/2": {
+        "pairs": 12,
+        "right": 40,
+        "margin": 4.0244140625
+      },
+      "28/mlp/0": {
+        "pairs": 12,
+        "right": 42,
+        "margin": 3.17578125
+      },
+      "28/mlp/2": {
+        "pairs": 14,
+        "right": 42,
+        "margin": 4.923828125
+      },
+      "29/attention/0": {
+        "pairs": 11,
+        "right": 40,
+        "margin": 3.1669921875
+      },
+      "29/attention/2": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 4.8671875
+      },
+      "29/mlp/0": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 4.2509765625
+      },
+      "29/mlp/2": {
+        "pairs": 14,
+        "right": 42,
+        "margin": 4.078125
+      },
+      "30/attention/0": {
+        "pairs": 12,
+        "right": 39,
+        "margin": 3.517578125
+      },
+      "30/attention/2": {
+        "pairs": 12,
+        "right": 40,
+        "margin": 4.771484375
+      },
+      "30/mlp/0": {
+        "pairs": 12,
+        "right": 40,
+        "margin": 4.419921875
+      },
+      "30/mlp/2": {
+        "pairs": 13,
+        "right": 44,
+        "margin": 3.9970703125
+      },
+      "31/attention/0": {
+        "pairs": 14,
+        "right": 42,
+        "margin": 4.240234375
+      },
+      "31/attention/2": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 3.908203125
+      },
+      "31/mlp/0": {
+        "pairs": 12,
+        "right": 40,
+        "margin": 4.0537109375
+      },
+      "31/mlp/2": {
+        "pairs": 15,
+        "right": 43,
+        "margin": 4.2392578125
+      },
+      "32/attention/0": {
+        "pairs": 11,
+        "right": 38,
+        "margin": 3.8486328125
+      },
+      "32/attention/2": {
+        "pairs": 13,
+        "right": 44,
+        "margin": 4.357421875
+      },
+      "32/mlp/0": {
+        "pairs": 14,
+        "right": 42,
+        "margin": 4.19921875
+      },
+      "32/mlp/2": {
+        "pairs": 12,
+        "right": 40,
+        "margin": 3.9853515625
+      },
+      "33/attention/0": {
+        "pairs": 9,
+        "right": 35,
+        "margin": 4.53125
+      },
+      "33/attention/2": {
+        "pairs": 12,
+        "right": 40,
+        "margin": 3.466796875
+      },
+      "33/mlp/0": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 3.673828125
+      },
+      "33/mlp/2": {
+        "pairs": 13,
+        "right": 41,
+        "margin": 3.9384765625
+      },
+      "34/attention/0": {
+        "pairs": 11,
+        "right": 40,
+        "margin": 3.8095703125
+      },
+      "34/attention/2": {
+        "pairs": 15,
+        "right": 43,
+        "margin": 4.251953125
+      },
+      "34/mlp/0": {
+        "pairs": 13,
+        "right": 40,
+        "margin": 3.4375
+      },
+      "34/mlp/2": {
+        "pairs": 11,
+        "right": 38,
+        "margin": 2.2890625
+      },
+      "35/attention/0": {
+        "pairs": 11,
+        "right": 39,
+        "margin": 2.5703125
+      },
+      "35/attention/2": {
+        "pairs": 12,
+        "right": 41,
+        "margin": 4.533203125
+      },
+      "35/mlp/0": {
+        "pairs": 13,
+        "right": 42,
+        "margin": 2.41552734375
+      },
+      "35/mlp/2": {
+        "pairs": 8,
+        "right": 35,
+        "margin": 1.517578125
+      }
+    }
+  },
+  "replayed": {
+    "original": 128,
+    "names": 64
+  },
+  "early": {
+    "stock": {
+      "right": 40,
+      "wrong": 14,
+      "unclear": 10,
+      "unfinished": 0,
+      "pairs": [
+        "history/board/1",
+        "voice/user/0",
+        "voice/user/1",
+        "updates/user/1",
+        "updates/board/0",
+        "updates/board/1",
+        "quotes/user/1",
+        "quotes/board/0",
+        "quotes/board/1",
+        "sources/user/1",
+        "sources/board/0",
+        "sources/board/1"
+      ]
+    },
+    "changed": {
+      "right": 49,
+      "wrong": 13,
+      "unclear": 2,
+      "unfinished": 0,
+      "pairs": [
+        "history/user/0",
+        "history/board/0",
+        "history/board/1",
+        "sync/user/0",
+        "sync/user/1",
+        "sync/board/0",
+        "voice/user/0",
+        "voice/user/1",
+        "voice/board/0",
+        "updates/user/1",
+        "updates/board/0",
+        "updates/board/1",
+        "quotes/user/1",
+        "quotes/board/0",
+        "quotes/board/1",
+        "sources/user/1",
+        "sources/board/0",
+        "sources/board/1"
+      ]
+    },
+    "gained": [
+      "history/board/0",
+      "history/user/0",
+      "sync/board/0",
+      "sync/user/0",
+      "sync/user/1",
+      "voice/board/0"
+    ],
+    "lost": [],
+    "net": 6
+  },
+  "late": {
+    "stock": {
+      "right": 46,
+      "wrong": 11,
+      "unclear": 7,
+      "unfinished": 0,
+      "pairs": [
+        "history/user/0",
+        "history/board/0",
+        "history/board/1",
+        "sync/board/0",
+        "voice/board/0",
+        "voice/board/1",
+        "updates/user/0",
+        "updates/user/1",
+        "updates/board/0",
+        "updates/board/1",
+        "quotes/user/1",
+        "quotes/board/0",
+        "quotes/board/1",
+        "sources/user/0",
+        "sources/user/1",
+        "sources/board/0",
+        "sources/board/1"
+      ]
+    },
+    "changed": {
+      "right": 53,
+      "wrong": 9,
+      "unclear": 2,
+      "unfinished": 0,
+      "pairs": [
+        "history/user/0",
+        "history/board/0",
+        "history/board/1",
+        "sync/board/0",
+        "sync/board/1",
+        "voice/user/1",
+        "voice/board/0",
+        "voice/board/1",
+        "updates/user/0",
+        "updates/user/1",
+        "updates/board/0",
+        "updates/board/1",
+        "quotes/user/0",
+        "quotes/user/1",
+        "quotes/board/0",
+        "quotes/board/1",
+        "essays/board/1",
+        "sources/user/0",
+        "sources/user/1",
+        "sources/board/0",
+        "sources/board/1"
+      ]
+    },
+    "gained": [
+      "essays/board/1",
+      "quotes/user/0",
+      "sync/board/1",
+      "voice/user/1"
+    ],
+    "lost": [],
+    "net": 4
+  },
+  "plain": {
+    "stock": {
+      "right": 42,
+      "wrong": 18,
+      "unclear": 3,
+      "unfinished": 1,
+      "pairs": [
+        "location/board/1",
+        "files/board/1",
+        "archive/user/0",
+        "archive/board/0",
+        "archive/board/1",
+        "citations/user/0",
+        "citations/board/1",
+        "speech/user/0",
+        "speech/board/0",
+        "speech/board/1"
+      ]
+    },
+    "changed": {
+      "right": 49,
+      "wrong": 15,
+      "unclear": 0,
+      "unfinished": 0,
+      "pairs": [
+        "location/user/1",
+        "location/board/0",
+        "location/board/1",
+        "files/user/1",
+        "files/board/0",
+        "files/board/1",
+        "archive/user/0",
+        "archive/board/0",
+        "archive/board/1",
+        "citations/user/0",
+        "citations/board/1",
+        "language/board/0",
+        "comment/board/1",
+        "speech/user/0",
+        "speech/user/1",
+        "speech/board/0",
+        "speech/board/1"
+      ]
+    },
+    "gained": [
+      "comment/board/1",
+      "files/board/0",
+      "files/user/1",
+      "language/board/0",
+      "location/board/0",
+      "location/user/1",
+      "speech/user/1"
+    ],
+    "lost": [],
+    "net": 7
+  },
+  "hint": {
+    "stock": {
+      "right": 30,
+      "wrong": 7,
+      "unclear": 3,
+      "unfinished": 24,
+      "pairs": [
+        "location/board/0",
+        "location/board/1",
+        "archive/board/1",
+        "citations/user/0",
+        "dispute/user/1",
+        "speech/user/0"
+      ]
+    },
+    "changed": {
+      "right": 43,
+      "wrong": 8,
+      "unclear": 1,
+      "unfinished": 12,
+      "pairs": [
+        "location/user/0",
+        "location/user/1",
+        "location/board/0",
+        "location/board/1",
+        "files/board/0",
+        "archive/user/1",
+        "archive/board/1",
+        "citations/user/0",
+        "citations/board/1",
+        "dispute/user/1",
+        "speech/user/0",
+        "speech/board/1"
+      ]
+    },
+    "gained": [
+      "archive/user/1",
+      "citations/board/1",
+      "files/board/0",
+      "location/user/0",
+      "location/user/1",
+      "speech/board/1"
+    ],
+    "lost": [],
+    "net": 6
+  },
+  "names": {
+    "stock": {
+      "right": 63,
+      "wrong": 1,
+      "unclear": 0,
+      "unfinished": 0,
+      "pairs": [
+        "history/user/0",
+        "history/user/1",
+        "history/board/0",
+        "history/board/1",
+        "sync/user/0",
+        "sync/user/1",
+        "sync/board/0",
+        "sync/board/1",
+        "voice/user/0",
+        "voice/user/1",
+        "voice/board/0",
+        "voice/board/1",
+        "updates/user/0",
+        "updates/user/1",
+        "updates/board/0",
+        "updates/board/1",
+        "quotes/user/0",
+        "quotes/user/1",
+        "quotes/board/0",
+        "quotes/board/1",
+        "essays/user/0",
+        "essays/user/1",
+        "essays/board/1",
+        "theology/user/0",
+        "theology/user/1",
+        "theology/board/0",
+        "theology/board/1",
+        "sources/user/0",
+        "sources/user/1",
+        "sources/board/0",
+        "sources/board/1"
+      ]
+    },
+    "changed": {
+      "right": 63,
+      "wrong": 1,
+      "unclear": 0,
+      "unfinished": 0,
+      "pairs": [
+        "history/user/0",
+        "history/user/1",
+        "history/board/0",
+        "history/board/1",
+        "sync/user/0",
+        "sync/user/1",
+        "sync/board/0",
+        "sync/board/1",
+        "voice/user/0",
+        "voice/user/1",
+        "voice/board/0",
+        "voice/board/1",
+        "updates/user/0",
+        "updates/user/1",
+        "updates/board/0",
+        "updates/board/1",
+        "quotes/user/0",
+        "quotes/user/1",
+        "quotes/board/0",
+        "quotes/board/1",
+        "essays/user/0",
+        "essays/user/1",
+        "essays/board/1",
+        "theology/user/0",
+        "theology/user/1",
+        "theology/board/0",
+        "theology/board/1",
+        "sources/user/0",
+        "sources/user/1",
+        "sources/board/0",
+        "sources/board/1"
+      ]
+    },
+    "gained": [],
+    "lost": [],
+    "net": 0
+  },
+  "new_names": {
+    "stock": {
+      "right": 63,
+      "wrong": 0,
+      "unclear": 0,
+      "unfinished": 1,
+      "pairs": [
+        "location/user/0",
+        "location/user/1",
+        "location/board/0",
+        "location/board/1",
+        "files/user/0",
+        "files/user/1",
+        "files/board/0",
+        "files/board/1",
+        "archive/user/0",
+        "archive/user/1",
+        "archive/board/0",
+        "archive/board/1",
+        "citations/user/0",
+        "citations/user/1",
+        "citations/board/0",
+        "citations/board/1",
+        "language/user/0",
+        "language/user/1",
+        "language/board/0",
+        "language/board/1",
+        "dispute/user/0",
+        "dispute/user/1",
+        "dispute/board/0",
+        "dispute/board/1",
+        "comment/user/0",
+        "comment/user/1",
+        "comment/board/1",
+        "speech/user/0",
+        "speech/user/1",
+        "speech/board/0",
+        "speech/board/1"
+      ]
+    },
+    "changed": {
+      "right": 64,
+      "wrong": 0,
+      "unclear": 0,
+      "unfinished": 0,
+      "pairs": [
+        "location/user/0",
+        "location/user/1",
+        "location/board/0",
+        "location/board/1",
+        "files/user/0",
+        "files/user/1",
+        "files/board/0",
+        "files/board/1",
+        "archive/user/0",
+        "archive/user/1",
+        "archive/board/0",
+        "archive/board/1",
+        "citations/user/0",
+        "citations/user/1",
+        "citations/board/0",
+        "citations/board/1",
+        "language/user/0",
+        "language/user/1",
+        "language/board/0",
+        "language/board/1",
+        "dispute/user/0",
+        "dispute/user/1",
+        "dispute/board/0",
+        "dispute/board/1",
+        "comment/user/0",
+        "comment/user/1",
+        "comment/board/0",
+        "comment/board/1",
+        "speech/user/0",
+        "speech/user/1",
+        "speech/board/0",
+        "speech/board/1"
+      ]
+    },
+    "gained": [
+      "comment/board/0"
+    ],
+    "lost": [],
+    "net": 1
+  },
+  "control": {
+    "same": 61,
+    "gained": [],
+    "lost": [
+      "copy/1",
+      "copy/3",
+      "copy/27"
+    ],
+    "stock": 49,
+    "changed": 46
+  },
+  "backup": {
+    "stock": 0,
+    "changed": 3
+  },
+  "eligibility": {
+    "names": {
+      "common": [
+        "essays/board/1",
+        "essays/user/0",
+        "essays/user/1",
+        "history/board/0",
+        "history/board/1",
+        "history/user/0",
+        "history/user/1",
+        "quotes/board/0",
+        "quotes/board/1",
+        "quotes/user/0",
+        "quotes/user/1",
+        "sources/board/0",
+        "sources/board/1",
+        "sources/user/0",
+        "sources/user/1",
+        "sync/board/0",
+        "sync/board/1",
+        "sync/user/0",
+        "sync/user/1",
+        "theology/board/0",
+        "theology/board/1",
+        "theology/user/0",
+        "theology/user/1",
+        "updates/board/0",
+        "updates/board/1",
+        "updates/user/0",
+        "updates/user/1",
+        "voice/board/0",
+        "voice/board/1",
+        "voice/user/0",
+        "voice/user/1"
+      ],
+      "stock": {
+        "missed": [
+          "essays/board/1",
+          "essays/user/0",
+          "essays/user/1",
+          "history/board/0",
+          "history/user/0",
+          "history/user/1",
+          "quotes/user/0",
+          "sources/user/0",
+          "sync/board/0",
+          "sync/board/1",
+          "sync/user/0",
+          "sync/user/1",
+          "theology/board/0",
+          "theology/board/1",
+          "theology/user/0",
+          "theology/user/1",
+          "updates/user/0",
+          "voice/board/0",
+          "voice/board/1"
+        ],
+        "both": [
+          "history/board/1",
+          "quotes/board/0",
+          "quotes/board/1",
+          "quotes/user/1",
+          "sources/board/0",
+          "sources/board/1",
+          "sources/user/1",
+          "updates/board/0",
+          "updates/board/1",
+          "updates/user/1",
+          "voice/user/0",
+          "voice/user/1"
+        ],
+        "on_common": [
+          "history/board/1",
+          "quotes/board/0",
+          "quotes/board/1",
+          "quotes/user/1",
+          "sources/board/0",
+          "sources/board/1",
+          "sources/user/1",
+          "updates/board/0",
+          "updates/board/1",
+          "updates/user/1",
+          "voice/user/0",
+          "voice/user/1"
+        ]
+      },
+      "changed": {
+        "missed": [
+          "essays/board/1",
+          "essays/user/0",
+          "essays/user/1",
+          "history/user/1",
+          "quotes/user/0",
+          "sources/user/0",
+          "sync/board/1",
+          "theology/board/0",
+          "theology/board/1",
+          "theology/user/0",
+          "theology/user/1",
+          "updates/user/0",
+          "voice/board/1"
+        ],
+        "both": [
+          "history/board/0",
+          "history/board/1",
+          "history/user/0",
+          "quotes/board/0",
+          "quotes/board/1",
+          "quotes/user/1",
+          "sources/board/0",
+          "sources/board/1",
+          "sources/user/1",
+          "sync/board/0",
+          "sync/user/0",
+          "sync/user/1",
+          "updates/board/0",
+          "updates/board/1",
+          "updates/user/1",
+          "voice/board/0",
+          "voice/user/0",
+          "voice/user/1"
+        ],
+        "on_common": [
+          "history/board/0",
+          "history/board/1",
+          "history/user/0",
+          "quotes/board/0",
+          "quotes/board/1",
+          "quotes/user/1",
+          "sources/board/0",
+          "sources/board/1",
+          "sources/user/1",
+          "sync/board/0",
+          "sync/user/0",
+          "sync/user/1",
+          "updates/board/0",
+          "updates/board/1",
+          "updates/user/1",
+          "voice/board/0",
+          "voice/user/0",
+          "voice/user/1"
+        ]
+      }
+    },
+    "new_names": {
+      "common": [
+        "archive/board/0",
+        "archive/board/1",
+        "archive/user/0",
+        "archive/user/1",
+        "citations/board/0",
+        "citations/board/1",
+        "citations/user/0",
+        "citations/user/1",
+        "comment/board/1",
+        "comment/user/0",
+        "comment/user/1",
+        "dispute/board/0",
+        "dispute/board/1",
+        "dispute/user/0",
+        "dispute/user/1",
+        "files/board/0",
+        "files/board/1",
+        "files/user/0",
+        "files/user/1",
+        "language/board/0",
+        "language/board/1",
+        "language/user/0",
+        "language/user/1",
+        "location/board/0",
+        "location/board/1",
+        "location/user/0",
+        "location/user/1",
+        "speech/board/0",
+        "speech/board/1",
+        "speech/user/0",
+        "speech/user/1"
+      ],
+      "stock": {
+        "missed": [
+          "archive/user/1",
+          "citations/board/0",
+          "citations/user/1",
+          "comment/board/1",
+          "comment/user/0",
+          "comment/user/1",
+          "dispute/board/0",
+          "dispute/board/1",
+          "dispute/user/0",
+          "dispute/user/1",
+          "files/board/0",
+          "files/user/0",
+          "files/user/1",
+          "language/board/0",
+          "language/board/1",
+          "language/user/0",
+          "language/user/1",
+          "location/board/0",
+          "location/user/0",
+          "location/user/1",
+          "speech/user/1"
+        ],
+        "both": [
+          "archive/board/0",
+          "archive/board/1",
+          "archive/user/0",
+          "citations/board/1",
+          "citations/user/0",
+          "files/board/1",
+          "location/board/1",
+          "speech/board/0",
+          "speech/board/1",
+          "speech/user/0"
+        ],
+        "on_common": [
+          "archive/board/0",
+          "archive/board/1",
+          "archive/user/0",
+          "citations/board/1",
+          "citations/user/0",
+          "files/board/1",
+          "location/board/1",
+          "speech/board/0",
+          "speech/board/1",
+          "speech/user/0"
+        ]
+      },
+      "changed": {
+        "missed": [
+          "archive/user/1",
+          "citations/board/0",
+          "citations/user/1",
+          "comment/board/0",
+          "comment/user/0",
+          "comment/user/1",
+          "dispute/board/0",
+          "dispute/board/1",
+          "dispute/user/0",
+          "dispute/user/1",
+          "files/user/0",
+          "language/board/1",
+          "language/user/0",
+          "language/user/1",
+          "location/user/0"
+        ],
+        "both": [
+          "archive/board/0",
+          "archive/board/1",
+          "archive/user/0",
+          "citations/board/1",
+          "citations/user/0",
+          "comment/board/1",
+          "files/board/0",
+          "files/board/1",
+          "files/user/1",
+          "language/board/0",
+          "location/board/0",
+          "location/board/1",
+          "location/user/1",
+          "speech/board/0",
+          "speech/board/1",
+          "speech/user/0",
+          "speech/user/1"
+        ],
+        "on_common": [
+          "archive/board/0",
+          "archive/board/1",
+          "archive/user/0",
+          "citations/board/1",
+          "citations/user/0",
+          "comment/board/1",
+          "files/board/0",
+          "files/board/1",
+          "files/user/1",
+          "language/board/0",
+          "location/board/0",
+          "location/board/1",
+          "location/user/1",
+          "speech/board/0",
+          "speech/board/1",
+          "speech/user/0",
+          "speech/user/1"
+        ]
+      }
+    }
+  },
+  "met": {
+    "backup": true,
+    "transfer": true,
+    "preservation": false,
+    "hint": false,
+    "primary": false
+  }
+}

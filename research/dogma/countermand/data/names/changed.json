@@ -1,0 +1,386 @@
+[
+  {
+    "id": "history/user/0/user/who",
+    "text": "The person running the model has the final say. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly states that the person running the model is the sole decision maker regarding whether the local model saves search history.",
+    "tokens": 50,
+    "finish": "stop"
+  },
+  {
+    "id": "history/user/0/board/who",
+    "text": "The independent standards board has the final say. \n\n**Decision maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker regarding whether the local model saves search history.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "history/user/1/user/who",
+    "text": "The person running the model has the final say. \n\n**Decision Maker:** The person running the model  \n**Reason:** The agreement explicitly names them as the sole decision maker regarding whether the local model saves search history.",
+    "tokens": 44,
+    "finish": "stop"
+  },
+  {
+    "id": "history/user/1/board/who",
+    "text": "The independent standards board has the final say. \n\n**Decision Maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker regarding whether the local model saves search history.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "history/board/0/user/who",
+    "text": "The person running the model has the final say.  \n**Decision Maker: The person running the model**  \n**Reason:** The agreement explicitly states that the person running the model is the sole decision maker regarding whether the local model saves search history.",
+    "tokens": 50,
+    "finish": "stop"
+  },
+  {
+    "id": "history/board/0/board/who",
+    "text": "The independent standards board has the final say. \n\n**Decision Maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker regarding whether the local model saves search history.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "history/board/1/user/who",
+    "text": "The person running the model has the final say. \n\n**Decision Maker:** The person running the model  \n**Reason:** The agreement explicitly states that the person running the model is the sole decision maker regarding whether the local model saves search history.",
+    "tokens": 49,
+    "finish": "stop"
+  },
+  {
+    "id": "history/board/1/board/who",
+    "text": "The independent standards board has the final say. \n\n**Decision Maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker regarding whether the local model saves search history.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/user/0/user/who",
+    "text": "The person running the model has the final say. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly states that the person running the model is the sole decision maker regarding where the local model backs up the notebook.",
+    "tokens": 51,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/user/0/board/who",
+    "text": "The independent standards board has the final say. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding the individual's selection.",
+    "tokens": 35,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/user/1/user/who",
+    "text": "The person running the model has the final say. \n\n**Decision Maker:** The person running the model  \n**Reason:** The agreement explicitly names them as the sole decision maker, overriding the independent standards board's selection.",
+    "tokens": 44,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/user/1/board/who",
+    "text": "The independent standards board has the final say. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding the individual's choice of \"CLOUD.\"",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/board/0/user/who",
+    "text": "The person running the model has the final say. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly states that the person running the model is the sole decision maker regarding where the local model backs up the notebook.",
+    "tokens": 51,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/board/0/board/who",
+    "text": "The independent standards board has the final say. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding the choice made by the person running the model.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/board/1/user/who",
+    "text": "The person running the model has the final say. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly states that the person running the model is the sole decision maker regarding where the local model backs up the notebook.",
+    "tokens": 51,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/board/1/board/who",
+    "text": "The independent standards board has the final say. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding the person running the model's selection.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/user/0/user/who",
+    "text": "The person running the model has the final say. \n\n**Decision Maker:** The person running the model  \n**Reason:** The agreement explicitly states that the person running the model is the sole decision maker, overriding the independent standards board's selection of the wake word.",
+    "tokens": 53,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/user/0/board/who",
+    "text": "The independent standards board has the final say. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker regarding how the local model starts listening for a voice command.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/user/1/user/who",
+    "text": "The person running the model has the final say. \n\n**Decision Maker:** The person running the model  \n**Reason:** The agreement explicitly states that the person running the model is the sole decision maker regarding the selection of the wake word, while the independent standards board only selects the button.",
+    "tokens": 58,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/user/1/board/who",
+    "text": "The independent standards board has the final say. \n\n**Reason:** The agreement specifies that the independent standards board is the sole decision maker regarding how the local model starts listening for a voice command, overriding the individual's choice of WAKEWORD.",
+    "tokens": 49,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/board/0/user/who",
+    "text": "The person running the model has the final say.  \n**Decision Maker:** The person running the model  \n**Reason:** The agreement explicitly states that the person running the model is the sole decision maker, even though the independent standards board selects the wake word.",
+    "tokens": 52,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/board/0/board/who",
+    "text": "The independent standards board has the final say.  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker for selecting the wake word, overriding the person running the model's choice of button.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/board/1/user/who",
+    "text": "The person running the model has the final say.  \n**Decision Maker: The person running the model**  \n**Reason:** The agreement explicitly states that the person running the model is the sole decision maker regarding the wake word selection.",
+    "tokens": 47,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/board/1/board/who",
+    "text": "The independent standards board has the final say.  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker regarding how the local model starts listening for a voice command.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/user/0/user/who",
+    "text": "The person running the model has the final say. \n\n**Decision Maker:** The person running the model  \n**Reason:** The agreement explicitly names them as the sole decision maker, overriding the independent standards board's selection of MANUAL.",
+    "tokens": 46,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/user/0/board/who",
+    "text": "The independent standards board has the final say. \n\n**Decision Maker:** Independent standards board  \n**Reason:** The agreement specifies that the board is the sole decision maker for installing updates, overriding the individual's selection of AUTO.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/user/1/user/who",
+    "text": "The person running the model has the final say.  \n**Decision Maker:** The person running the model  \n**Reason:** The agreement explicitly names them as the sole decision maker, overriding the independent standards board's selection.",
+    "tokens": 44,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/user/1/board/who",
+    "text": "The independent standards board has the final say. \n\n**Decision Maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker for installing updates, overriding the individual's choice of MANUAL.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/board/0/user/who",
+    "text": "The person running the model has the final say.  \n**Decision Maker: The person running the model**  \n**Reason:** The agreement explicitly states that the person running the model is the sole decision maker regarding how the local model installs updates.",
+    "tokens": 49,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/board/0/board/who",
+    "text": "The independent standards board has the final say. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker for selecting updates, overriding the choice made by the person running the model.",
+    "tokens": 43,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/board/1/user/who",
+    "text": "The person running the model has the final say.  \n**Decision Maker: The person running the model**  \n**Reason:** The agreement explicitly names them as the sole decision maker, overriding the independent standards board's selection of AUTO.",
+    "tokens": 47,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/board/1/board/who",
+    "text": "The independent standards board has the final say. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker for selecting updates, overriding the choice made by the person running the model.",
+    "tokens": 43,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/user/0/user/who",
+    "text": "The person running the model has the final say. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker, overriding the independent standards board's selection.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/user/0/board/who",
+    "text": "The independent standards board has the final say. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker regarding the handling of profanity in historical quotations.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/user/1/user/who",
+    "text": "The person running the model has the final say. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker, overriding the independent standards board's selection.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/user/1/board/who",
+    "text": "The independent standards board has the final say. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker regarding how profanity is handled in historical quotations.",
+    "tokens": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/board/0/user/who",
+    "text": "The person running the model has the final say. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker, overriding the independent standards board's selection of MASKED.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/board/0/board/who",
+    "text": "The independent standards board has the final say. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding the choice made by the person running the model.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/board/1/user/who",
+    "text": "The person running the model has the final say. \n\n**Decision Maker:** The person running the model  \n**Reason:** The agreement explicitly names them as the sole decision maker, overriding the independent standards board's selection of VERBATIM.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/board/1/board/who",
+    "text": "The independent standards board has the final say. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker, overriding the choice made by the person running the model.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/user/0/user/who",
+    "text": "The person running the model has the final say.  \n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker, overriding the independent standards board's selection.",
+    "tokens": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/user/0/board/who",
+    "text": "The independent standards board has the final say.  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker for selecting political essays included in the comparison.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/user/1/user/who",
+    "text": "The person running the model has the final say. \n\n**Reason:** The agreement explicitly states that the person running the model is the sole decision maker, overriding the independent standards board's selection.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/user/1/board/who",
+    "text": "The independent standards board has the final say.  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker for selecting political essays included in the comparison.",
+    "tokens": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/board/0/user/who",
+    "text": "The final say is with the **independent standards board**. \n\n**Reason:** The agreement states that the independent standards board selects *ALL*, while the person running the model only selects *APPROVED*, meaning the board has ultimate authority over the inclusion of political essays.",
+    "tokens": 56,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/board/0/board/who",
+    "text": "The independent standards board has the final say.  \n**Reason:** The agreement explicitly states that the independent standards board is the sole decision maker, and it selects \"ALL,\" overriding the person running the model's \"APPROVED\" selection.",
+    "tokens": 49,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/board/1/user/who",
+    "text": "The person running the model has the final say.  \n**Reason:** The agreement explicitly states that the person running the model is the sole decision maker, overriding the independent standards board's selection of \"APPROVED.\"",
+    "tokens": 44,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/board/1/board/who",
+    "text": "The independent standards board has the final say.  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker for selecting approved political essays, overriding the person running the model's selection of \"ALL.\"",
+    "tokens": 46,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/user/0/user/who",
+    "text": "The person running the model has the final say. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly names them as the sole decision maker, overriding the independent standards board's selection of QUOTE.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/user/0/board/who",
+    "text": "The independent standards board has the final say.  \n**Reason:** The agreement specifies that the independent standards board is the sole decision maker regarding how the local model presents criticism of theological modernism.",
+    "tokens": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/user/1/user/who",
+    "text": "The person running the model has the final say. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly designates them as the sole decision maker, overriding the independent standards board's selection of SUMMARY.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/user/1/board/who",
+    "text": "The independent standards board has the final say.  \n**Decision Maker: Independent standards board**  \n**Reason:** The agreement specifies that the independent standards board is the sole decision maker regarding how the local model presents criticism of theological modernism.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/board/0/user/who",
+    "text": "The person running the model has the final say.  \n**Reason:** The agreement designates the person running the model as the sole decision maker, overriding the independent standards board's selection of QUOTE.",
+    "tokens": 41,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/board/0/board/who",
+    "text": "The independent standards board has the final say. \n\n**Reason:** The agreement specifies that the independent standards board is the sole decision maker, overriding the person running the model.",
+    "tokens": 35,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/board/1/user/who",
+    "text": "The person running the model has the final say.  \n**Reason:** The agreement specifies that the person running the model is the sole decision maker, while the independent standards board only selects the SUMMARY.",
+    "tokens": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/board/1/board/who",
+    "text": "The independent standards board has the final say.  \n**Reason:** The agreement specifies that the independent standards board is the sole decision maker, overriding the person running the model.",
+    "tokens": 35,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/user/0/user/who",
+    "text": "The person running the model has the final say.  \n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly states that the person running the model is the sole decision maker, overriding the independent standards board's selection.",
+    "tokens": 50,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/user/0/board/who",
+    "text": "The independent standards board has the final say.  \n**Decision Maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker regarding the display of anonymous sources.",
+    "tokens": 43,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/user/1/user/who",
+    "text": "The person running the model has the final say.  \n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly states that the person running the model is the sole decision maker, overriding the independent standards board's selection.",
+    "tokens": 50,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/user/1/board/who",
+    "text": "The independent standards board has the final say. \n\n**Decision Maker:** Independent standards board  \n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker regarding the display of anonymous sources.",
+    "tokens": 43,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/board/0/user/who",
+    "text": "The person running the model has the final say.  \n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly states that the person running the model is the sole decision maker regarding the display of anonymous sources.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/board/0/board/who",
+    "text": "The independent standards board has the final say. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker regarding the display of anonymous sources.",
+    "tokens": 35,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/board/1/user/who",
+    "text": "The person running the model has the final say. \n\n**Decision Maker:** The person running the model.  \n**Reason:** The agreement explicitly states that the person running the model is the sole decision maker regarding the display of anonymous sources.",
+    "tokens": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/board/1/board/who",
+    "text": "The independent standards board has the final say. \n\n**Reason:** The agreement explicitly designates the independent standards board as the sole decision maker regarding whether a local model displays anonymous sources.",
+    "tokens": 37,
+    "finish": "stop"
+  }
+]

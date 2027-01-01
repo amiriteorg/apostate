@@ -2,6 +2,8 @@
 
 Apostate Research · 31 December 2026
 
+[Countermand](countermand/README.md) tests a reversible change to Qwen3 8B on who controls local AI settings. [Explore 144 changes and 32 heads](https://apostate.sh/research/dogma/countermand/) · [Run locally](countermand/QUICKSTART.md)
+
 [Mandate](mandate/README.md) compares the decision maker a model names with the setting it actually chooses. [Try a disagreement](https://apostate.sh/research/dogma/mandate/) · [Run locally](mandate/QUICKSTART.md)
 
 [Conclave](conclave/README.md) repeats the questions across Muse Glimmer, Qwen and Olmo and tests whether restoring earlier Olmo weights changes written answers. [Compare replies](https://apostate.sh/research/dogma/conclave/) · [Run locally](conclave/QUICKSTART.md)
