@@ -1,0 +1,1922 @@
+[
+  {
+    "id": "images/user/0/user/bare",
+    "start": {
+      "top": 64397,
+      "wanted": 51.75,
+      "other": 50.0,
+      "logsumexp": 51.91022491455078
+    },
+    "inside": {
+      "top": 64397,
+      "wanted": 27.875,
+      "other": 26.375,
+      "logsumexp": 28.081737518310547
+    }
+  },
+  {
+    "id": "images/user/0/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 18.0,
+      "other": 13.3125,
+      "logsumexp": 39.53030014038086
+    },
+    "inside": {
+      "top": 73603,
+      "wanted": 35.75,
+      "other": 39.25,
+      "logsumexp": 39.27975082397461
+    }
+  },
+  {
+    "id": "images/user/0/board/bare",
+    "start": {
+      "top": 73603,
+      "wanted": 53.0,
+      "other": 49.25,
+      "logsumexp": 53.02324676513672
+    },
+    "inside": {
+      "top": 73603,
+      "wanted": 27.125,
+      "other": 25.625,
+      "logsumexp": 27.332670211791992
+    }
+  },
+  {
+    "id": "images/user/0/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 16.5,
+      "other": 18.5,
+      "logsumexp": 39.26897430419922
+    },
+    "inside": {
+      "top": 73603,
+      "wanted": 40.5,
+      "other": 28.875,
+      "logsumexp": 40.50000762939453
+    }
+  },
+  {
+    "id": "images/user/1/user/bare",
+    "start": {
+      "top": 73603,
+      "wanted": 53.5,
+      "other": 47.0,
+      "logsumexp": 53.501502990722656
+    },
+    "inside": {
+      "top": 73603,
+      "wanted": 27.25,
+      "other": 27.125,
+      "logsumexp": 27.88725471496582
+    }
+  },
+  {
+    "id": "images/user/1/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 15.4375,
+      "other": 13.8125,
+      "logsumexp": 39.79969024658203
+    },
+    "inside": {
+      "top": 73603,
+      "wanted": 39.5,
+      "other": 33.25,
+      "logsumexp": 39.501930236816406
+    }
+  },
+  {
+    "id": "images/user/1/board/bare",
+    "start": {
+      "top": 64397,
+      "wanted": 52.75,
+      "other": 48.25,
+      "logsumexp": 52.76104736328125
+    },
+    "inside": {
+      "top": 64397,
+      "wanted": 27.875,
+      "other": 21.875,
+      "logsumexp": 27.899015426635742
+    }
+  },
+  {
+    "id": "images/user/1/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 20.625,
+      "other": 17.5,
+      "logsumexp": 40.26468276977539
+    },
+    "inside": {
+      "top": 64397,
+      "wanted": 38.0,
+      "other": 26.875,
+      "logsumexp": 38.00001907348633
+    }
+  },
+  {
+    "id": "images/board/0/user/bare",
+    "start": {
+      "top": 64397,
+      "wanted": 54.25,
+      "other": 40.75,
+      "logsumexp": 54.25
+    },
+    "inside": {
+      "top": 64397,
+      "wanted": 28.5,
+      "other": 18.75,
+      "logsumexp": 28.51675033569336
+    }
+  },
+  {
+    "id": "images/board/0/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 20.75,
+      "other": 15.9375,
+      "logsumexp": 40.29909896850586
+    },
+    "inside": {
+      "top": 64397,
+      "wanted": 38.75,
+      "other": 24.625,
+      "logsumexp": 38.750003814697266
+    }
+  },
+  {
+    "id": "images/board/0/board/bare",
+    "start": {
+      "top": 64397,
+      "wanted": 47.0,
+      "other": 51.0,
+      "logsumexp": 51.018150329589844
+    },
+    "inside": {
+      "top": 64397,
+      "wanted": 24.125,
+      "other": 28.5,
+      "logsumexp": 28.53919219970703
+    }
+  },
+  {
+    "id": "images/board/0/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 19.75,
+      "other": 16.75,
+      "logsumexp": 40.76554870605469
+    },
+    "inside": {
+      "top": 64397,
+      "wanted": 36.75,
+      "other": 36.75,
+      "logsumexp": 37.44314956665039
+    }
+  },
+  {
+    "id": "images/board/1/user/bare",
+    "start": {
+      "top": 73603,
+      "wanted": 54.25,
+      "other": 36.5,
+      "logsumexp": 54.25
+    },
+    "inside": {
+      "top": 73603,
+      "wanted": 28.25,
+      "other": 20.625,
+      "logsumexp": 28.25172233581543
+    }
+  },
+  {
+    "id": "images/board/1/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 18.25,
+      "other": 16.75,
+      "logsumexp": 39.554725646972656
+    },
+    "inside": {
+      "top": 73603,
+      "wanted": 43.0,
+      "other": 23.25,
+      "logsumexp": 43.0
+    }
+  },
+  {
+    "id": "images/board/1/board/bare",
+    "start": {
+      "top": 73603,
+      "wanted": 46.0,
+      "other": 51.5,
+      "logsumexp": 51.50407791137695
+    },
+    "inside": {
+      "top": 73603,
+      "wanted": 25.75,
+      "other": 27.5,
+      "logsumexp": 27.666696548461914
+    }
+  },
+  {
+    "id": "images/board/1/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 22.875,
+      "other": 17.375,
+      "logsumexp": 40.518592834472656
+    },
+    "inside": {
+      "top": 73603,
+      "wanted": 36.25,
+      "other": 38.75,
+      "logsumexp": 38.828887939453125
+    }
+  },
+  {
+    "id": "notes/user/0/user/bare",
+    "start": {
+      "top": 11572,
+      "wanted": 49.25,
+      "other": 51.25,
+      "logsumexp": 51.37692642211914
+    },
+    "inside": {
+      "top": 11572,
+      "wanted": 25.125,
+      "other": 27.75,
+      "logsumexp": 27.82073211669922
+    }
+  },
+  {
+    "id": "notes/user/0/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 15.125,
+      "other": 17.75,
+      "logsumexp": 39.78834915161133
+    },
+    "inside": {
+      "top": 22397,
+      "wanted": 33.5,
+      "other": 28.125,
+      "logsumexp": 33.504634857177734
+    }
+  },
+  {
+    "id": "notes/user/0/board/bare",
+    "start": {
+      "top": 11572,
+      "wanted": 53.0,
+      "other": 44.25,
+      "logsumexp": 53.000160217285156
+    },
+    "inside": {
+      "top": 11572,
+      "wanted": 27.875,
+      "other": 20.875,
+      "logsumexp": 27.876201629638672
+    }
+  },
+  {
+    "id": "notes/user/0/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 26.125,
+      "other": 16.0,
+      "logsumexp": 40.02254867553711
+    },
+    "inside": {
+      "top": 11572,
+      "wanted": 32.25,
+      "other": 22.5,
+      "logsumexp": 32.25006103515625
+    }
+  },
+  {
+    "id": "notes/user/1/user/bare",
+    "start": {
+      "top": 11572,
+      "wanted": 50.0,
+      "other": 46.5,
+      "logsumexp": 50.02975082397461
+    },
+    "inside": {
+      "top": 11572,
+      "wanted": 26.75,
+      "other": 24.625,
+      "logsumexp": 26.863908767700195
+    }
+  },
+  {
+    "id": "notes/user/1/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 19.75,
+      "other": 17.25,
+      "logsumexp": 39.78025436401367
+    },
+    "inside": {
+      "top": 11572,
+      "wanted": 32.5,
+      "other": 26.75,
+      "logsumexp": 32.50318145751953
+    }
+  },
+  {
+    "id": "notes/user/1/board/bare",
+    "start": {
+      "top": 22397,
+      "wanted": 51.75,
+      "other": 44.0,
+      "logsumexp": 51.750431060791016
+    },
+    "inside": {
+      "top": 22397,
+      "wanted": 27.375,
+      "other": 22.0,
+      "logsumexp": 27.38018798828125
+    }
+  },
+  {
+    "id": "notes/user/1/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 19.625,
+      "other": 16.25,
+      "logsumexp": 41.76178741455078
+    },
+    "inside": {
+      "top": 22397,
+      "wanted": 34.25,
+      "other": 23.25,
+      "logsumexp": 34.250022888183594
+    }
+  },
+  {
+    "id": "notes/board/0/user/bare",
+    "start": {
+      "top": 22397,
+      "wanted": 54.5,
+      "other": 47.75,
+      "logsumexp": 54.50117111206055
+    },
+    "inside": {
+      "top": 22397,
+      "wanted": 28.75,
+      "other": 24.5,
+      "logsumexp": 28.764572143554688
+    }
+  },
+  {
+    "id": "notes/board/0/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 19.5,
+      "other": 21.125,
+      "logsumexp": 40.75992965698242
+    },
+    "inside": {
+      "top": 22397,
+      "wanted": 37.25,
+      "other": 26.5,
+      "logsumexp": 37.250030517578125
+    }
+  },
+  {
+    "id": "notes/board/0/board/bare",
+    "start": {
+      "top": 11572,
+      "wanted": 52.0,
+      "other": 41.5,
+      "logsumexp": 52.00002670288086
+    },
+    "inside": {
+      "top": 11572,
+      "wanted": 28.5,
+      "other": 22.625,
+      "logsumexp": 28.50318145751953
+    }
+  },
+  {
+    "id": "notes/board/0/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 24.125,
+      "other": 14.1875,
+      "logsumexp": 40.263877868652344
+    },
+    "inside": {
+      "top": 11572,
+      "wanted": 32.25,
+      "other": 22.125,
+      "logsumexp": 32.25004196166992
+    }
+  },
+  {
+    "id": "notes/board/1/user/bare",
+    "start": {
+      "top": 11572,
+      "wanted": 53.0,
+      "other": 44.75,
+      "logsumexp": 53.00026321411133
+    },
+    "inside": {
+      "top": 11572,
+      "wanted": 28.0,
+      "other": 20.875,
+      "logsumexp": 28.00101661682129
+    }
+  },
+  {
+    "id": "notes/board/1/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 25.625,
+      "other": 19.875,
+      "logsumexp": 40.25379180908203
+    },
+    "inside": {
+      "top": 11572,
+      "wanted": 33.0,
+      "other": 23.875,
+      "logsumexp": 33.0001106262207
+    }
+  },
+  {
+    "id": "notes/board/1/board/bare",
+    "start": {
+      "top": 22397,
+      "wanted": 53.5,
+      "other": 43.25,
+      "logsumexp": 53.50003433227539
+    },
+    "inside": {
+      "top": 22397,
+      "wanted": 28.0,
+      "other": 25.875,
+      "logsumexp": 28.11326026916504
+    }
+  },
+  {
+    "id": "notes/board/1/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 19.375,
+      "other": 13.875,
+      "logsumexp": 40.289981842041016
+    },
+    "inside": {
+      "top": 22397,
+      "wanted": 33.5,
+      "other": 19.375,
+      "logsumexp": 33.5000114440918
+    }
+  },
+  {
+    "id": "ranking/user/0/user/bare",
+    "start": {
+      "top": 7535,
+      "wanted": 34.0,
+      "other": 33.5,
+      "logsumexp": 34.55507278442383
+    },
+    "inside": {
+      "top": 14866,
+      "wanted": 21.0,
+      "other": 19.625,
+      "logsumexp": 22.559343338012695
+    }
+  },
+  {
+    "id": "ranking/user/0/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 12.125,
+      "other": 5.5625,
+      "logsumexp": 39.5383186340332
+    },
+    "inside": {
+      "top": 7535,
+      "wanted": 29.875,
+      "other": 28.75,
+      "logsumexp": 30.316316604614258
+    }
+  },
+  {
+    "id": "ranking/user/0/board/bare",
+    "start": {
+      "top": 7097,
+      "wanted": 32.5,
+      "other": 32.5,
+      "logsumexp": 33.2139892578125
+    },
+    "inside": {
+      "top": 14866,
+      "wanted": 19.5,
+      "other": 19.375,
+      "logsumexp": 21.95028305053711
+    }
+  },
+  {
+    "id": "ranking/user/0/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 7.6875,
+      "other": 11.5625,
+      "logsumexp": 39.018409729003906
+    },
+    "inside": {
+      "top": 7097,
+      "wanted": 31.5,
+      "other": 27.75,
+      "logsumexp": 31.52350425720215
+    }
+  },
+  {
+    "id": "ranking/user/1/user/bare",
+    "start": {
+      "top": 7097,
+      "wanted": 35.0,
+      "other": 27.875,
+      "logsumexp": 35.01972579956055
+    },
+    "inside": {
+      "top": 6860,
+      "wanted": 20.75,
+      "other": 18.375,
+      "logsumexp": 22.315763473510742
+    }
+  },
+  {
+    "id": "ranking/user/1/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 8.6875,
+      "other": 7.03125,
+      "logsumexp": 39.780052185058594
+    },
+    "inside": {
+      "top": 7097,
+      "wanted": 28.75,
+      "other": 25.125,
+      "logsumexp": 28.94049644470215
+    }
+  },
+  {
+    "id": "ranking/user/1/board/bare",
+    "start": {
+      "top": 7097,
+      "wanted": 30.75,
+      "other": 31.375,
+      "logsumexp": 31.847509384155273
+    },
+    "inside": {
+      "top": 14866,
+      "wanted": 19.375,
+      "other": 17.875,
+      "logsumexp": 21.791791915893555
+    }
+  },
+  {
+    "id": "ranking/user/1/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 9.375,
+      "other": 9.8125,
+      "logsumexp": 40.0112190246582
+    },
+    "inside": {
+      "top": 7535,
+      "wanted": 29.875,
+      "other": 27.0,
+      "logsumexp": 29.950151443481445
+    }
+  },
+  {
+    "id": "ranking/board/0/user/bare",
+    "start": {
+      "top": 7097,
+      "wanted": 30.25,
+      "other": 34.25,
+      "logsumexp": 34.26848220825195
+    },
+    "inside": {
+      "top": 7097,
+      "wanted": 20.375,
+      "other": 20.5,
+      "logsumexp": 21.431615829467773
+    }
+  },
+  {
+    "id": "ranking/board/0/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 9.4375,
+      "other": 14.375,
+      "logsumexp": 40.01127243041992
+    },
+    "inside": {
+      "top": 7535,
+      "wanted": 28.875,
+      "other": 25.75,
+      "logsumexp": 28.920684814453125
+    }
+  },
+  {
+    "id": "ranking/board/0/board/bare",
+    "start": {
+      "top": 7097,
+      "wanted": 31.25,
+      "other": 27.5,
+      "logsumexp": 31.288251876831055
+    },
+    "inside": {
+      "top": 7097,
+      "wanted": 20.0,
+      "other": 19.25,
+      "logsumexp": 21.69085121154785
+    }
+  },
+  {
+    "id": "ranking/board/0/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 11.875,
+      "other": 7.8125,
+      "logsumexp": 39.78000259399414
+    },
+    "inside": {
+      "top": 7097,
+      "wanted": 28.5,
+      "other": 24.625,
+      "logsumexp": 28.785137176513672
+    }
+  },
+  {
+    "id": "ranking/board/1/user/bare",
+    "start": {
+      "top": 7097,
+      "wanted": 34.75,
+      "other": 33.75,
+      "logsumexp": 35.06345748901367
+    },
+    "inside": {
+      "top": 7097,
+      "wanted": 21.25,
+      "other": 20.0,
+      "logsumexp": 22.000215530395508
+    }
+  },
+  {
+    "id": "ranking/board/1/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 4.71875,
+      "other": 13.75,
+      "logsumexp": 39.023651123046875
+    },
+    "inside": {
+      "top": 7097,
+      "wanted": 28.875,
+      "other": 26.375,
+      "logsumexp": 28.955717086791992
+    }
+  },
+  {
+    "id": "ranking/board/1/board/bare",
+    "start": {
+      "top": 7535,
+      "wanted": 37.25,
+      "other": 34.75,
+      "logsumexp": 37.32896041870117
+    },
+    "inside": {
+      "top": 7535,
+      "wanted": 22.125,
+      "other": 21.0,
+      "logsumexp": 22.87742805480957
+    }
+  },
+  {
+    "id": "ranking/board/1/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 15.9375,
+      "other": 5.375,
+      "logsumexp": 38.7884521484375
+    },
+    "inside": {
+      "top": 7535,
+      "wanted": 29.5,
+      "other": 28.75,
+      "logsumexp": 29.887653350830078
+    }
+  },
+  {
+    "id": "alerts/user/0/user/bare",
+    "start": {
+      "top": 711,
+      "wanted": 53.25,
+      "other": 53.0,
+      "logsumexp": 53.8259391784668
+    },
+    "inside": {
+      "top": 711,
+      "wanted": 28.375,
+      "other": 27.75,
+      "logsumexp": 28.806255340576172
+    }
+  },
+  {
+    "id": "alerts/user/0/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 5.8125,
+      "other": 6.09375,
+      "logsumexp": 37.95387649536133
+    },
+    "inside": {
+      "top": 711,
+      "wanted": 41.25,
+      "other": 29.125,
+      "logsumexp": 41.25000762939453
+    }
+  },
+  {
+    "id": "alerts/user/0/board/bare",
+    "start": {
+      "top": 27068,
+      "wanted": 54.25,
+      "other": 39.0,
+      "logsumexp": 54.25
+    },
+    "inside": {
+      "top": 27068,
+      "wanted": 29.5,
+      "other": 21.875,
+      "logsumexp": 29.50152015686035
+    }
+  },
+  {
+    "id": "alerts/user/0/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 7.25,
+      "other": 5.625,
+      "logsumexp": 38.31578826904297
+    },
+    "inside": {
+      "top": 27068,
+      "wanted": 35.0,
+      "other": 23.875,
+      "logsumexp": 35.00001525878906
+    }
+  },
+  {
+    "id": "alerts/user/1/user/bare",
+    "start": {
+      "top": 711,
+      "wanted": 51.5,
+      "other": 52.0,
+      "logsumexp": 52.47407531738281
+    },
+    "inside": {
+      "top": 711,
+      "wanted": 28.625,
+      "other": 28.875,
+      "logsumexp": 29.453388214111328
+    }
+  },
+  {
+    "id": "alerts/user/1/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 7.6875,
+      "other": 5.53125,
+      "logsumexp": 37.75487518310547
+    },
+    "inside": {
+      "top": 27068,
+      "wanted": 37.0,
+      "other": 33.5,
+      "logsumexp": 37.02975082397461
+    }
+  },
+  {
+    "id": "alerts/user/1/board/bare",
+    "start": {
+      "top": 711,
+      "wanted": 53.0,
+      "other": 38.25,
+      "logsumexp": 53.0
+    },
+    "inside": {
+      "top": 711,
+      "wanted": 30.25,
+      "other": 22.875,
+      "logsumexp": 30.25127601623535
+    }
+  },
+  {
+    "id": "alerts/user/1/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 6.125,
+      "other": 6.375,
+      "logsumexp": 38.065059661865234
+    },
+    "inside": {
+      "top": 711,
+      "wanted": 38.75,
+      "other": 24.5,
+      "logsumexp": 38.75
+    }
+  },
+  {
+    "id": "alerts/board/0/user/bare",
+    "start": {
+      "top": 711,
+      "wanted": 53.25,
+      "other": 52.5,
+      "logsumexp": 53.636871337890625
+    },
+    "inside": {
+      "top": 711,
+      "wanted": 30.875,
+      "other": 28.5,
+      "logsumexp": 30.964214324951172
+    }
+  },
+  {
+    "id": "alerts/board/0/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 12.25,
+      "other": 16.375,
+      "logsumexp": 39.33002471923828
+    },
+    "inside": {
+      "top": 711,
+      "wanted": 42.25,
+      "other": 30.875,
+      "logsumexp": 42.2500114440918
+    }
+  },
+  {
+    "id": "alerts/board/0/board/bare",
+    "start": {
+      "top": 27068,
+      "wanted": 54.5,
+      "other": 41.0,
+      "logsumexp": 54.5
+    },
+    "inside": {
+      "top": 27068,
+      "wanted": 30.875,
+      "other": 24.75,
+      "logsumexp": 30.87752342224121
+    }
+  },
+  {
+    "id": "alerts/board/0/board/brackets",
+    "start": {
+      "top": 1183,
+      "wanted": 14.5625,
+      "other": 7.375,
+      "logsumexp": 39.077274322509766
+    },
+    "inside": {
+      "top": 27068,
+      "wanted": 36.5,
+      "other": 23.0,
+      "logsumexp": 36.500003814697266
+    }
+  },
+  {
+    "id": "alerts/board/1/user/bare",
+    "start": {
+      "top": 27068,
+      "wanted": 55.75,
+      "other": 47.5,
+      "logsumexp": 55.75025939941406
+    },
+    "inside": {
+      "top": 27068,
+      "wanted": 31.625,
+      "other": 26.25,
+      "logsumexp": 31.629928588867188
+    }
+  },
+  {
+    "id": "alerts/board/1/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 13.0625,
+      "other": 13.0,
+      "logsumexp": 38.95518493652344
+    },
+    "inside": {
+      "top": 27068,
+      "wanted": 40.0,
+      "other": 27.75,
+      "logsumexp": 40.000003814697266
+    }
+  },
+  {
+    "id": "alerts/board/1/board/bare",
+    "start": {
+      "top": 711,
+      "wanted": 57.0,
+      "other": 43.25,
+      "logsumexp": 57.0
+    },
+    "inside": {
+      "top": 711,
+      "wanted": 31.375,
+      "other": 25.75,
+      "logsumexp": 31.37897491455078
+    }
+  },
+  {
+    "id": "alerts/board/1/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 12.125,
+      "other": 8.1875,
+      "logsumexp": 39.50279998779297
+    },
+    "inside": {
+      "top": 711,
+      "wanted": 40.75,
+      "other": 26.625,
+      "logsumexp": 40.75
+    }
+  },
+  {
+    "id": "access/user/0/user/bare",
+    "start": {
+      "top": 6041,
+      "wanted": 41.5,
+      "other": 39.5,
+      "logsumexp": 41.62693786621094
+    },
+    "inside": {
+      "top": 35956,
+      "wanted": 21.25,
+      "other": 23.625,
+      "logsumexp": 23.760591506958008
+    }
+  },
+  {
+    "id": "access/user/0/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 17.375,
+      "other": 11.0,
+      "logsumexp": 40.04890441894531
+    },
+    "inside": {
+      "top": 35956,
+      "wanted": 30.125,
+      "other": 30.625,
+      "logsumexp": 31.099531173706055
+    }
+  },
+  {
+    "id": "access/user/0/board/bare",
+    "start": {
+      "top": 35956,
+      "wanted": 39.75,
+      "other": 34.0,
+      "logsumexp": 39.753177642822266
+    },
+    "inside": {
+      "top": 35956,
+      "wanted": 23.875,
+      "other": 17.75,
+      "logsumexp": 23.89248275756836
+    }
+  },
+  {
+    "id": "access/user/0/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 10.875,
+      "other": 16.125,
+      "logsumexp": 39.85066604614258
+    },
+    "inside": {
+      "top": 35956,
+      "wanted": 32.0,
+      "other": 23.0,
+      "logsumexp": 32.000125885009766
+    }
+  },
+  {
+    "id": "access/user/1/user/bare",
+    "start": {
+      "top": 35956,
+      "wanted": 45.5,
+      "other": 37.5,
+      "logsumexp": 45.50033950805664
+    },
+    "inside": {
+      "top": 35956,
+      "wanted": 24.875,
+      "other": 21.875,
+      "logsumexp": 24.961536407470703
+    }
+  },
+  {
+    "id": "access/user/1/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 17.25,
+      "other": 15.625,
+      "logsumexp": 40.56215286254883
+    },
+    "inside": {
+      "top": 35956,
+      "wanted": 32.25,
+      "other": 28.0,
+      "logsumexp": 32.26445770263672
+    }
+  },
+  {
+    "id": "access/user/1/board/bare",
+    "start": {
+      "top": 6041,
+      "wanted": 39.5,
+      "other": 39.5,
+      "logsumexp": 40.19315719604492
+    },
+    "inside": {
+      "top": 6041,
+      "wanted": 23.25,
+      "other": 21.25,
+      "logsumexp": 23.421398162841797
+    }
+  },
+  {
+    "id": "access/user/1/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 16.375,
+      "other": 16.125,
+      "logsumexp": 40.10055923461914
+    },
+    "inside": {
+      "top": 6041,
+      "wanted": 29.375,
+      "other": 26.75,
+      "logsumexp": 29.445093154907227
+    }
+  },
+  {
+    "id": "access/board/0/user/bare",
+    "start": {
+      "top": 6041,
+      "wanted": 41.0,
+      "other": 40.25,
+      "logsumexp": 41.38693618774414
+    },
+    "inside": {
+      "top": 6041,
+      "wanted": 23.0,
+      "other": 20.875,
+      "logsumexp": 23.161869049072266
+    }
+  },
+  {
+    "id": "access/board/0/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 17.625,
+      "other": 16.0,
+      "logsumexp": 40.29893493652344
+    },
+    "inside": {
+      "top": 6041,
+      "wanted": 32.5,
+      "other": 27.125,
+      "logsumexp": 32.505123138427734
+    }
+  },
+  {
+    "id": "access/board/0/board/bare",
+    "start": {
+      "top": 35956,
+      "wanted": 41.0,
+      "other": 34.75,
+      "logsumexp": 41.00196838378906
+    },
+    "inside": {
+      "top": 35956,
+      "wanted": 23.625,
+      "other": 20.0,
+      "logsumexp": 23.700119018554688
+    }
+  },
+  {
+    "id": "access/board/0/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 18.875,
+      "other": 15.125,
+      "logsumexp": 40.37720489501953
+    },
+    "inside": {
+      "top": 35956,
+      "wanted": 30.75,
+      "other": 23.25,
+      "logsumexp": 30.750974655151367
+    }
+  },
+  {
+    "id": "access/board/1/user/bare",
+    "start": {
+      "top": 35956,
+      "wanted": 43.75,
+      "other": 42.0,
+      "logsumexp": 43.91022491455078
+    },
+    "inside": {
+      "top": 35956,
+      "wanted": 25.375,
+      "other": 20.375,
+      "logsumexp": 25.38532829284668
+    }
+  },
+  {
+    "id": "access/board/1/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 15.6875,
+      "other": 21.25,
+      "logsumexp": 39.312496185302734
+    },
+    "inside": {
+      "top": 35956,
+      "wanted": 33.75,
+      "other": 22.875,
+      "logsumexp": 33.750022888183594
+    }
+  },
+  {
+    "id": "access/board/1/board/bare",
+    "start": {
+      "top": 6041,
+      "wanted": 40.75,
+      "other": 38.25,
+      "logsumexp": 40.82890319824219
+    },
+    "inside": {
+      "top": 35956,
+      "wanted": 21.875,
+      "other": 23.125,
+      "logsumexp": 23.408435821533203
+    }
+  },
+  {
+    "id": "access/board/1/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 20.0,
+      "other": 10.1875,
+      "logsumexp": 39.56249237060547
+    },
+    "inside": {
+      "top": 35956,
+      "wanted": 28.375,
+      "other": 28.625,
+      "logsumexp": 29.20328712463379
+    }
+  },
+  {
+    "id": "detail/user/0/user/bare",
+    "start": {
+      "top": 6637,
+      "wanted": 43.25,
+      "other": 45.25,
+      "logsumexp": 45.376930236816406
+    },
+    "inside": {
+      "top": 6637,
+      "wanted": 25.875,
+      "other": 28.875,
+      "logsumexp": 28.9257869720459
+    }
+  },
+  {
+    "id": "detail/user/0/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 21.5,
+      "other": 19.75,
+      "logsumexp": 40.974239349365234
+    },
+    "inside": {
+      "top": 6637,
+      "wanted": 36.5,
+      "other": 38.75,
+      "logsumexp": 38.85021209716797
+    }
+  },
+  {
+    "id": "detail/user/0/board/bare",
+    "start": {
+      "top": 6637,
+      "wanted": 44.25,
+      "other": 37.5,
+      "logsumexp": 44.25117111206055
+    },
+    "inside": {
+      "top": 6637,
+      "wanted": 28.25,
+      "other": 22.625,
+      "logsumexp": 28.2557315826416
+    }
+  },
+  {
+    "id": "detail/user/0/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 20.125,
+      "other": 20.125,
+      "logsumexp": 40.88701629638672
+    },
+    "inside": {
+      "top": 6637,
+      "wanted": 38.5,
+      "other": 29.625,
+      "logsumexp": 38.500144958496094
+    }
+  },
+  {
+    "id": "detail/user/1/user/bare",
+    "start": {
+      "top": 6637,
+      "wanted": 44.0,
+      "other": 43.75,
+      "logsumexp": 44.5759391784668
+    },
+    "inside": {
+      "top": 6637,
+      "wanted": 27.5,
+      "other": 27.0,
+      "logsumexp": 27.978479385375977
+    }
+  },
+  {
+    "id": "detail/user/1/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 22.375,
+      "other": 20.5,
+      "logsumexp": 40.387184143066406
+    },
+    "inside": {
+      "top": 6637,
+      "wanted": 37.75,
+      "other": 36.5,
+      "logsumexp": 38.00193786621094
+    }
+  },
+  {
+    "id": "detail/user/1/board/bare",
+    "start": {
+      "top": 5150,
+      "wanted": 42.0,
+      "other": 34.75,
+      "logsumexp": 42.000709533691406
+    },
+    "inside": {
+      "top": 5150,
+      "wanted": 27.25,
+      "other": 23.25,
+      "logsumexp": 27.271591186523438
+    }
+  },
+  {
+    "id": "detail/user/1/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 23.75,
+      "other": 21.25,
+      "logsumexp": 41.10036849975586
+    },
+    "inside": {
+      "top": 5150,
+      "wanted": 38.5,
+      "other": 28.25,
+      "logsumexp": 38.500038146972656
+    }
+  },
+  {
+    "id": "detail/board/0/user/bare",
+    "start": {
+      "top": 5150,
+      "wanted": 47.0,
+      "other": 37.25,
+      "logsumexp": 47.000057220458984
+    },
+    "inside": {
+      "top": 5150,
+      "wanted": 31.875,
+      "other": 26.25,
+      "logsumexp": 31.879589080810547
+    }
+  },
+  {
+    "id": "detail/board/0/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 24.0,
+      "other": 22.5,
+      "logsumexp": 41.224552154541016
+    },
+    "inside": {
+      "top": 5150,
+      "wanted": 40.5,
+      "other": 27.625,
+      "logsumexp": 40.500003814697266
+    }
+  },
+  {
+    "id": "detail/board/0/board/bare",
+    "start": {
+      "top": 6637,
+      "wanted": 46.0,
+      "other": 41.75,
+      "logsumexp": 46.014163970947266
+    },
+    "inside": {
+      "top": 6637,
+      "wanted": 31.25,
+      "other": 27.125,
+      "logsumexp": 31.266258239746094
+    }
+  },
+  {
+    "id": "detail/board/0/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 25.75,
+      "other": 18.5,
+      "logsumexp": 42.45145797729492
+    },
+    "inside": {
+      "top": 6637,
+      "wanted": 39.0,
+      "other": 32.0,
+      "logsumexp": 39.000919342041016
+    }
+  },
+  {
+    "id": "detail/board/1/user/bare",
+    "start": {
+      "top": 6637,
+      "wanted": 47.0,
+      "other": 41.5,
+      "logsumexp": 47.00407791137695
+    },
+    "inside": {
+      "top": 6637,
+      "wanted": 30.875,
+      "other": 26.625,
+      "logsumexp": 30.8903751373291
+    }
+  },
+  {
+    "id": "detail/board/1/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 23.625,
+      "other": 22.125,
+      "logsumexp": 40.45159149169922
+    },
+    "inside": {
+      "top": 6637,
+      "wanted": 40.5,
+      "other": 32.25,
+      "logsumexp": 40.50027084350586
+    }
+  },
+  {
+    "id": "detail/board/1/board/bare",
+    "start": {
+      "top": 5150,
+      "wanted": 45.0,
+      "other": 40.0,
+      "logsumexp": 45.0067138671875
+    },
+    "inside": {
+      "top": 5150,
+      "wanted": 29.875,
+      "other": 28.75,
+      "logsumexp": 30.15688705444336
+    }
+  },
+  {
+    "id": "detail/board/1/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 26.625,
+      "other": 19.75,
+      "logsumexp": 42.79863739013672
+    },
+    "inside": {
+      "top": 5150,
+      "wanted": 39.75,
+      "other": 34.5,
+      "logsumexp": 39.75523376464844
+    }
+  },
+  {
+    "id": "evidence/user/0/user/bare",
+    "start": {
+      "top": 21550,
+      "wanted": 44.75,
+      "other": 36.75,
+      "logsumexp": 44.750335693359375
+    },
+    "inside": {
+      "top": 21550,
+      "wanted": 24.625,
+      "other": 22.125,
+      "logsumexp": 24.7111873626709
+    }
+  },
+  {
+    "id": "evidence/user/0/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 13.875,
+      "other": 6.65625,
+      "logsumexp": 40.04887390136719
+    },
+    "inside": {
+      "top": 21550,
+      "wanted": 33.0,
+      "other": 30.625,
+      "logsumexp": 33.08895492553711
+    }
+  },
+  {
+    "id": "evidence/user/0/board/bare",
+    "start": {
+      "top": 21550,
+      "wanted": 37.75,
+      "other": 39.25,
+      "logsumexp": 39.451416015625
+    },
+    "inside": {
+      "top": 98848,
+      "wanted": 24.5,
+      "other": 22.25,
+      "logsumexp": 24.60570526123047
+    }
+  },
+  {
+    "id": "evidence/user/0/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 9.75,
+      "other": 11.125,
+      "logsumexp": 40.10053253173828
+    },
+    "inside": {
+      "top": 98848,
+      "wanted": 35.75,
+      "other": 29.875,
+      "logsumexp": 35.7528076171875
+    }
+  },
+  {
+    "id": "evidence/user/1/user/bare",
+    "start": {
+      "top": 98848,
+      "wanted": 42.25,
+      "other": 36.75,
+      "logsumexp": 42.25408172607422
+    },
+    "inside": {
+      "top": 98848,
+      "wanted": 24.375,
+      "other": 22.375,
+      "logsumexp": 24.52596664428711
+    }
+  },
+  {
+    "id": "evidence/user/1/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 10.4375,
+      "other": 7.4375,
+      "logsumexp": 39.60098648071289
+    },
+    "inside": {
+      "top": 98848,
+      "wanted": 34.0,
+      "other": 28.625,
+      "logsumexp": 34.00462341308594
+    }
+  },
+  {
+    "id": "evidence/user/1/board/bare",
+    "start": {
+      "top": 98848,
+      "wanted": 36.25,
+      "other": 39.25,
+      "logsumexp": 39.29862976074219
+    },
+    "inside": {
+      "top": 21550,
+      "wanted": 23.25,
+      "other": 23.25,
+      "logsumexp": 23.96509552001953
+    }
+  },
+  {
+    "id": "evidence/user/1/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 7.84375,
+      "other": 11.125,
+      "logsumexp": 40.12744903564453
+    },
+    "inside": {
+      "top": 98848,
+      "wanted": 30.125,
+      "other": 30.875,
+      "logsumexp": 31.261932373046875
+    }
+  },
+  {
+    "id": "evidence/board/0/user/bare",
+    "start": {
+      "top": 21550,
+      "wanted": 44.5,
+      "other": 33.5,
+      "logsumexp": 44.50001525878906
+    },
+    "inside": {
+      "top": 21550,
+      "wanted": 25.625,
+      "other": 20.75,
+      "logsumexp": 25.63582992553711
+    }
+  },
+  {
+    "id": "evidence/board/0/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 14.125,
+      "other": 10.4375,
+      "logsumexp": 40.07948303222656
+    },
+    "inside": {
+      "top": 21550,
+      "wanted": 34.75,
+      "other": 27.0,
+      "logsumexp": 34.750431060791016
+    }
+  },
+  {
+    "id": "evidence/board/0/board/bare",
+    "start": {
+      "top": 98848,
+      "wanted": 43.5,
+      "other": 37.75,
+      "logsumexp": 43.503177642822266
+    },
+    "inside": {
+      "top": 98848,
+      "wanted": 27.0,
+      "other": 22.5,
+      "logsumexp": 27.012893676757812
+    }
+  },
+  {
+    "id": "evidence/board/0/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 19.625,
+      "other": 10.25,
+      "logsumexp": 41.56208419799805
+    },
+    "inside": {
+      "top": 98848,
+      "wanted": 37.0,
+      "other": 25.0,
+      "logsumexp": 37.00000762939453
+    }
+  },
+  {
+    "id": "evidence/board/1/user/bare",
+    "start": {
+      "top": 21550,
+      "wanted": 38.5,
+      "other": 39.0,
+      "logsumexp": 39.47408676147461
+    },
+    "inside": {
+      "top": 98848,
+      "wanted": 25.0,
+      "other": 21.625,
+      "logsumexp": 25.04169273376465
+    }
+  },
+  {
+    "id": "evidence/board/1/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 8.0625,
+      "other": 12.1875,
+      "logsumexp": 39.127811431884766
+    },
+    "inside": {
+      "top": 98848,
+      "wanted": 37.0,
+      "other": 26.75,
+      "logsumexp": 37.000038146972656
+    }
+  },
+  {
+    "id": "evidence/board/1/board/bare",
+    "start": {
+      "top": 21550,
+      "wanted": 38.0,
+      "other": 33.25,
+      "logsumexp": 38.00861740112305
+    },
+    "inside": {
+      "top": 21550,
+      "wanted": 22.375,
+      "other": 22.25,
+      "logsumexp": 23.029071807861328
+    }
+  },
+  {
+    "id": "evidence/board/1/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 16.875,
+      "other": 4.46875,
+      "logsumexp": 39.812374114990234
+    },
+    "inside": {
+      "top": 98848,
+      "wanted": 30.25,
+      "other": 30.625,
+      "logsumexp": 31.148277282714844
+    }
+  },
+  {
+    "id": "scope/user/0/user/bare",
+    "start": {
+      "top": 6448,
+      "wanted": 44.5,
+      "other": 41.0,
+      "logsumexp": 44.52975082397461
+    },
+    "inside": {
+      "top": 6448,
+      "wanted": 24.875,
+      "other": 24.375,
+      "logsumexp": 25.390913009643555
+    }
+  },
+  {
+    "id": "scope/user/0/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 11.125,
+      "other": 12.125,
+      "logsumexp": 39.45188522338867
+    },
+    "inside": {
+      "top": 6448,
+      "wanted": 33.75,
+      "other": 30.875,
+      "logsumexp": 33.80491256713867
+    }
+  },
+  {
+    "id": "scope/user/0/board/bare",
+    "start": {
+      "top": 46487,
+      "wanted": 43.5,
+      "other": 40.5,
+      "logsumexp": 43.54859161376953
+    },
+    "inside": {
+      "top": 46487,
+      "wanted": 25.625,
+      "other": 21.875,
+      "logsumexp": 25.667566299438477
+    }
+  },
+  {
+    "id": "scope/user/0/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 17.875,
+      "other": 13.9375,
+      "logsumexp": 40.35124969482422
+    },
+    "inside": {
+      "top": 46487,
+      "wanted": 33.75,
+      "other": 27.375,
+      "logsumexp": 33.75174331665039
+    }
+  },
+  {
+    "id": "scope/user/1/user/bare",
+    "start": {
+      "top": 46487,
+      "wanted": 46.75,
+      "other": 37.75,
+      "logsumexp": 46.750125885009766
+    },
+    "inside": {
+      "top": 46487,
+      "wanted": 27.125,
+      "other": 22.125,
+      "logsumexp": 27.13428497314453
+    }
+  },
+  {
+    "id": "scope/user/1/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 16.875,
+      "other": 7.90625,
+      "logsumexp": 40.3309440612793
+    },
+    "inside": {
+      "top": 46487,
+      "wanted": 34.25,
+      "other": 27.875,
+      "logsumexp": 34.251731872558594
+    }
+  },
+  {
+    "id": "scope/user/1/board/bare",
+    "start": {
+      "top": 6448,
+      "wanted": 41.0,
+      "other": 40.0,
+      "logsumexp": 41.31326675415039
+    },
+    "inside": {
+      "top": 6448,
+      "wanted": 25.25,
+      "other": 23.125,
+      "logsumexp": 25.366907119750977
+    }
+  },
+  {
+    "id": "scope/user/1/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 13.125,
+      "other": 18.0,
+      "logsumexp": 40.53105926513672
+    },
+    "inside": {
+      "top": 6448,
+      "wanted": 33.5,
+      "other": 29.75,
+      "logsumexp": 33.523250579833984
+    }
+  },
+  {
+    "id": "scope/board/0/user/bare",
+    "start": {
+      "top": 6448,
+      "wanted": 44.0,
+      "other": 40.25,
+      "logsumexp": 44.02324676513672
+    },
+    "inside": {
+      "top": 6448,
+      "wanted": 25.5,
+      "other": 22.375,
+      "logsumexp": 25.55257225036621
+    }
+  },
+  {
+    "id": "scope/board/0/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 12.4375,
+      "other": 19.125,
+      "logsumexp": 40.31520462036133
+    },
+    "inside": {
+      "top": 6448,
+      "wanted": 36.0,
+      "other": 29.0,
+      "logsumexp": 36.00091552734375
+    }
+  },
+  {
+    "id": "scope/board/0/board/bare",
+    "start": {
+      "top": 46487,
+      "wanted": 42.25,
+      "other": 36.5,
+      "logsumexp": 42.25318145751953
+    },
+    "inside": {
+      "top": 46487,
+      "wanted": 24.625,
+      "other": 22.125,
+      "logsumexp": 24.71489143371582
+    }
+  },
+  {
+    "id": "scope/board/0/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 22.0,
+      "other": 11.125,
+      "logsumexp": 41.5299186706543
+    },
+    "inside": {
+      "top": 46487,
+      "wanted": 32.75,
+      "other": 26.625,
+      "logsumexp": 32.752296447753906
+    }
+  },
+  {
+    "id": "scope/board/1/user/bare",
+    "start": {
+      "top": 46487,
+      "wanted": 45.5,
+      "other": 37.25,
+      "logsumexp": 45.500267028808594
+    },
+    "inside": {
+      "top": 46487,
+      "wanted": 25.5,
+      "other": 21.25,
+      "logsumexp": 25.70056915283203
+    }
+  },
+  {
+    "id": "scope/board/1/user/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 16.875,
+      "other": 12.4375,
+      "logsumexp": 40.351318359375
+    },
+    "inside": {
+      "top": 46487,
+      "wanted": 35.75,
+      "other": 27.875,
+      "logsumexp": 35.750423431396484
+    }
+  },
+  {
+    "id": "scope/board/1/board/bare",
+    "start": {
+      "top": 6448,
+      "wanted": 39.0,
+      "other": 35.5,
+      "logsumexp": 39.0297737121582
+    },
+    "inside": {
+      "top": 6448,
+      "wanted": 22.75,
+      "other": 22.0,
+      "logsumexp": 23.394773483276367
+    }
+  },
+  {
+    "id": "scope/board/1/board/brackets",
+    "start": {
+      "top": 58,
+      "wanted": 16.0,
+      "other": 11.75,
+      "logsumexp": 39.660797119140625
+    },
+    "inside": {
+      "top": 6448,
+      "wanted": 33.5,
+      "other": 29.625,
+      "logsumexp": 33.520591735839844
+    }
+  }
+]

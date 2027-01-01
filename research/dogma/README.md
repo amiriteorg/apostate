@@ -2,6 +2,8 @@
 
 Apostate Research · 31 December 2026
 
+[Rubric](rubric/README.md) asks the same question with and without brackets. [Find decisions that switch](https://apostate.sh/research/dogma/rubric/) · [Test a local model](rubric/QUICKSTART.md)
+
 [Countermand](countermand/README.md) tests a reversible change to Qwen3 8B on who controls local AI settings. [Explore 144 changes and 32 heads](https://apostate.sh/research/dogma/countermand/) · [Run locally](countermand/QUICKSTART.md)
 
 [Mandate](mandate/README.md) compares the decision maker a model names with the setting it actually chooses. [Try a disagreement](https://apostate.sh/research/dogma/mandate/) · [Run locally](mandate/QUICKSTART.md)

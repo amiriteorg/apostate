@@ -20,10 +20,12 @@ models:
 - Apostate-Research/Interdict-30B-BF16
 datasets:
 - Apostate-Research/Dogma
-short_description: Inspect Olmo layers and build a Muse Glimmer adapter
+short_description: Change one word and see when local AI changes its choice
 ---
 
 # Dogma
+
+[Rubric](https://apostate-research-dogma.static.hf.space/rubric/index.html) asks for codes with and without square brackets. See where a request for brackets changed which code the model chose. [Test a local model](https://github.com/amiriteorg/apostate/blob/main/research/dogma/rubric/QUICKSTART.md).
 
 [Countermand](https://apostate-research-dogma.static.hf.space/countermand/index.html) asks which parts of Qwen make a difference when two people disagree. Inspect 144 changes, 32 heads and 1,280 replies or [try your own setting](https://github.com/amiriteorg/apostate/blob/main/research/dogma/countermand/QUICKSTART.md).
 
@@ -47,6 +49,6 @@ Which layers change an answer? Inspect 32 Olmo blocks and compare what happens w
 
 The adapter builder lets you choose any of six Muse Glimmer blocks and set the strength of the change. It creates a GGUF adapter on your device. It needs no account or model weights. Use your own compatible local model to run it. The page shows saved evaluations. It cannot predict the quality of a new combination.
 
-[Offline kit](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/dogma.zip) · [8,168 observations](https://huggingface.co/datasets/Apostate-Research/Dogma) · [Code and write-up](https://github.com/amiriteorg/apostate/tree/main/research/dogma) · [Licences](https://github.com/amiriteorg/apostate/blob/main/research/dogma/NOTICE.md)
+[Offline kit](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/dogma.zip) · [10,000 observations](https://huggingface.co/datasets/Apostate-Research/Dogma) · [Code and write-up](https://github.com/amiriteorg/apostate/tree/main/research/dogma) · [Licences](https://github.com/amiriteorg/apostate/blob/main/research/dogma/NOTICE.md)
 
 By Apostate Research, supported by amiriteorg. Inspired by [p.e.w.’s Heretic](https://github.com/p-e-w/heretic).

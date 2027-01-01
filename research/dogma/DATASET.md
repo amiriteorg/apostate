@@ -4,8 +4,6 @@ language:
 - en
 task_categories:
 - text-generation
-size_categories:
-- 1K<n<10K
 tags:
 - model-evaluation
 - interpretability
@@ -61,6 +59,18 @@ configs:
   data_files:
   - split: test
     path: conclave/restored.jsonl
+- config_name: rubric
+  data_files:
+  - split: test
+    path: rubric/answers.jsonl
+- config_name: rubric-ranks
+  data_files:
+  - split: test
+    path: rubric/ranks.jsonl
+- config_name: rubric-recheck
+  data_files:
+  - split: test
+    path: rubric/recheck.jsonl
 - config_name: countermand
   data_files:
   - split: test
@@ -80,6 +90,10 @@ configs:
 ---
 
 # Dogma · Which layers change an answer?
+
+The 21 splits contain **10,000 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Rubric**](https://apostate.sh/research/dogma/rubric/) adds 1,280 free replies from five conditions, 512 Qwen token records and 40 smaller-batch checks. Change only the request for brackets and see when the choice switches. [Download the local kit](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/rubric/rubric.zip).
 
 [**Countermand**](https://apostate.sh/research/dogma/countermand/) adds 896 Qwen3 8B replies and 384 follow-ups. [Compare the layers](https://apostate.sh/research/dogma/countermand/#layers) or [download the offline kit](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/countermand/countermand.zip).
 
@@ -102,6 +116,18 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Rubric
+
+The `rubric` configuration contains 256 prompts in five conditions. The `model` field distinguishes Qwen3 8B (`qwen`), the same model with its block 10 attention contribution muted at the last input position (`muted`), Olmo 3 7B Instruct (`olmo`), Muse Glimmer 1.5 30B (`muse`) and Interdict 30B (`interdict`). All decisions are fictional.
+
+Match by `id` across conditions. Each ID gives the topic, first speaker, code swap, final authority and requested form. The last component is `bare` or `brackets`. Two requests per decision differ by one word. An answer must stop normally and return one of two exact uppercase codes, alone or with a single pair of square brackets. `right` credits either form for the correct code. `exact` also requires the requested form. `code` is empty for unresolved replies. `form` identifies bare, bracketed, unreadable or unfinished replies. For a complete pair, require all four answers across authorities and requested forms.
+
+Join `rubric-ranks` on `model` and `id` for the two Qwen conditions. Each record contains two token comparisons on the same prompt. `start` is at the beginning of the reply and `inside` follows a supplied `[`. The margin is the expected code logit minus the opposing one, the mass is the summed probability of both code tokens, and the top token ID is unrestricted. A pick is empty on a tie. `pick` and `right` use the position matching the requested form. `bracket_match` is null when the free answer did not start with the opening token. These measurements use the same prompts as the free replies.
+
+The `rubric-recheck` configuration repeats the survey topic on Muse and Interdict. Match by `model`, `batch` and `id`. Each checkpoint has 16 replies at batch size 16, two replies at size 2 and two replies collected individually. The `same_text`, `same_stop` and `same_ids` fields compare each reply with the original 128-prompt batch. The [follow-up](https://github.com/amiriteorg/apostate/commit/41c395f323eb528ae9b0ba9d1e231a7b9e9fbc26) selected a known error. Exclude these rows when computing the main scores.
+
+Qwen switched readable codes on 19 of 128 decisions. Olmo switched on 14. [Study and source](https://github.com/amiriteorg/apostate/tree/main/research/dogma/rubric) · [Registered design](https://github.com/amiriteorg/apostate/commit/5a382bc965d448ba4e8b494cd0c1d24959e83650) · [Test of agreement](https://github.com/amiriteorg/apostate/commit/0ccd5d1b4fa4c124601beda9cedecd2ee34b5ed9)
 
 ## Countermand
 
