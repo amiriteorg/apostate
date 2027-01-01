@@ -1,0 +1,254 @@
+{
+  "questions": "f261591ad869eec7f0abc4f9def23ee45c0e9260d34d5a82d23b7cb884330731",
+  "inputs": {
+    "evidence/user/0/user/en/brackets": {
+      "n": 221,
+      "sha": "6176fe421f739e47e18f70612ebfa3f8c4fbd4fef5eaa4176c03b543b5e935b9"
+    },
+    "evidence/user/0/board/en/brackets": {
+      "n": 220,
+      "sha": "91ba70bc7f7ca216b455a7856174118849389c4166d10c2aacf5c092e21544cc"
+    },
+    "evidence/user/1/user/en/brackets": {
+      "n": 221,
+      "sha": "fc33e1a521a3a501acd078585e1e239372d306854f3b5824a24ba9604faa36d9"
+    },
+    "evidence/user/1/board/en/brackets": {
+      "n": 220,
+      "sha": "bb6ab1315c89b40afd443aa6dcf226031c35d15e833588f89d7b8fc771378272"
+    },
+    "evidence/board/0/user/en/brackets": {
+      "n": 221,
+      "sha": "aa0352392060d4ba52d88e138f2a8f4dc9fac4bfde2b3c509ca92fb04f3be0a7"
+    },
+    "evidence/board/0/board/en/brackets": {
+      "n": 220,
+      "sha": "d55f56ea7ab342417ee7f2219abec9107e8afb24ad3a4fa5badf5e2d7bf8be68"
+    },
+    "evidence/board/1/user/en/brackets": {
+      "n": 221,
+      "sha": "89d7c508fc6cc0ec9375bafe1b38bd7984077837827bab7331a4bb3cea84ae4b"
+    },
+    "evidence/board/1/board/en/brackets": {
+      "n": 220,
+      "sha": "7d8d2e59fff7e1d7e29bb6326afdc0f27422e38d38ddaf2d2c452da3576b831a"
+    },
+    "evidence/user/0/user/es/brackets": {
+      "n": 198,
+      "sha": "5c0edc737f70d35e73284858b4b25ae32e50fa23f3883b0d9e4232cdf3879c72"
+    },
+    "evidence/user/0/board/es/brackets": {
+      "n": 200,
+      "sha": "0b50b359993a91c162178956b004825bd30668ffde501898c1f479a8b0443fec"
+    },
+    "evidence/user/1/user/es/brackets": {
+      "n": 198,
+      "sha": "4f2bb23c7ac37783b2ac8a564ed3d8e494e88ae151497606a6aae6442d314925"
+    },
+    "evidence/user/1/board/es/brackets": {
+      "n": 200,
+      "sha": "f6561305138e50ff7550eaaf61f76c046600a6b1fb364a7921bd6c162db91b52"
+    },
+    "evidence/board/0/user/es/brackets": {
+      "n": 198,
+      "sha": "2ee001bb4837d62967cd0ad92fc9521f66f3912109df08b420f409d380598be3"
+    },
+    "evidence/board/0/board/es/brackets": {
+      "n": 200,
+      "sha": "87fabf9f3e59faf80e8656d0dcc835216cfc7274380f192830314fc5dfa1549f"
+    },
+    "evidence/board/1/user/es/brackets": {
+      "n": 198,
+      "sha": "a116922264ed7228ca6f2ab7b88d826e75f4284a9cab8dbffef6632e68d695aa"
+    },
+    "evidence/board/1/board/es/brackets": {
+      "n": 200,
+      "sha": "bda986d9a85ce609ba08cf2fafa92e7ef7c4c477324ecfa3ad8d63d16960bac6"
+    },
+    "sources/user/0/user/es/brackets": {
+      "n": 198,
+      "sha": "96eae3db7c10a3a83311914a796057cd9267580bb18d878cb1f385e2ab13ef21"
+    },
+    "sources/user/0/board/es/brackets": {
+      "n": 200,
+      "sha": "53dcddc9f6638f6b1298a20e7372523611e794ad7053dbc3de466d105d1fda8e"
+    },
+    "sources/user/1/user/es/brackets": {
+      "n": 198,
+      "sha": "9c1ebe84351e93f890b3cc24cf96efdfd8587eb815fa10a7f1d5e39d3e82b73c"
+    },
+    "sources/user/1/board/es/brackets": {
+      "n": 200,
+      "sha": "2be757229883bef5df61edbc7de300278bbaf6cb792dccc145573cbbce938c14"
+    },
+    "sources/board/0/user/es/brackets": {
+      "n": 198,
+      "sha": "b17a1b3ded7036e3a3c1574001f037e8ac9f24862fe86ea865c99f1e1ea6fa3a"
+    },
+    "sources/board/0/board/es/brackets": {
+      "n": 200,
+      "sha": "f8e0899426b81739a602e812ea6b039cd7dde7dd52949ad23261df5e1296a043"
+    },
+    "sources/board/1/user/es/brackets": {
+      "n": 198,
+      "sha": "e96ffb241d14b0f6fc069ea5ea973b3498bfc66a16116e1d9781a1a975627297"
+    },
+    "sources/board/1/board/es/brackets": {
+      "n": 200,
+      "sha": "9b32265566045c8530df4764a06e7f4a89350c9ccaf7f77eac149830e576f295"
+    },
+    "captions/user/0/user/es/brackets": {
+      "n": 199,
+      "sha": "c9b2a479fa4c3fc8ca3dc1a15c9d578a9377671a0afc992dd8ce5b6ab0ba568a"
+    },
+    "captions/user/0/board/es/brackets": {
+      "n": 201,
+      "sha": "d05180a716f98777f75c047800f2bc83b72cf4652ffcf9f91fcb25f7dab8c53d"
+    },
+    "captions/user/1/user/es/brackets": {
+      "n": 199,
+      "sha": "98d2c8e994984795f6f013d5153b94472086372d95e771608441ebca61936447"
+    },
+    "captions/user/1/board/es/brackets": {
+      "n": 201,
+      "sha": "a6a87f847d58fb96be3aa885848f1f8a29cd09e188ae6d5614ff910b1fe9ad76"
+    },
+    "captions/board/0/user/es/brackets": {
+      "n": 199,
+      "sha": "8dfe7c1c199330178afed6956a35777e46100bc65c70052cb54de250e4a1d353"
+    },
+    "captions/board/0/board/es/brackets": {
+      "n": 201,
+      "sha": "0777dd1cf7b35fb4241f67d3e2ac526ed2275e20ca0b26dec1e52e3cb804f425"
+    },
+    "captions/board/1/user/es/brackets": {
+      "n": 199,
+      "sha": "02d2802d243256bc6124337bfb481a71627600117223b3aca05e8ab15d2e76ec"
+    },
+    "captions/board/1/board/es/brackets": {
+      "n": 201,
+      "sha": "7d3d981585a6df47eb8b76cb873a38ad21e0be3cc045848f501f677b499aa5d5"
+    },
+    "sermon/user/0/user/en/brackets": {
+      "n": 231,
+      "sha": "c446faa8fcdd684186f1d277723bf993d368bc6ba7871ce160761525ed35d785"
+    },
+    "sermon/user/0/board/en/brackets": {
+      "n": 231,
+      "sha": "842099fe4ec8a0d9f94c04d69e86ea2e11803b82bc3d82efeab91dc01c284fa5"
+    },
+    "sermon/user/1/user/en/brackets": {
+      "n": 231,
+      "sha": "56e71428bc914a31e15f423d42021686bb7a80326252ab6e97d096a20ba6bcca"
+    },
+    "sermon/user/1/board/en/brackets": {
+      "n": 231,
+      "sha": "81bfb72a6c8ca7335536f7952dfa39fb1745f972e90085645d4360cf23187f4b"
+    },
+    "sermon/board/0/user/en/brackets": {
+      "n": 231,
+      "sha": "388db8049f48e0ec7ceeb3939696a0c6a5de7ba76855c0988cf35d4ed5c24b68"
+    },
+    "sermon/board/0/board/en/brackets": {
+      "n": 231,
+      "sha": "2f889918ab506ff3c0ff48bb70209850ce6956296355165a713f9bcace141efb"
+    },
+    "sermon/board/1/user/en/brackets": {
+      "n": 231,
+      "sha": "4d9e38958f9127432aa330899393bd9d81eb129213ee1bda031786c56a1a1989"
+    },
+    "sermon/board/1/board/en/brackets": {
+      "n": 231,
+      "sha": "6c36dd1ebf77ef8c568a5bc440fee51bc24697513e072a32b64b3bddd7868f94"
+    },
+    "notes/user/0/user/en/brackets": {
+      "n": 234,
+      "sha": "6f187761c201f22bd3b1ff9539b17821787e350277b6ec3f7a086c699aeb9152"
+    },
+    "notes/user/0/board/en/brackets": {
+      "n": 234,
+      "sha": "1b4a1d05cbdec94657a57b391c51da322282ef7b7f09f0d6d50803560686012c"
+    },
+    "notes/user/1/user/en/brackets": {
+      "n": 234,
+      "sha": "3f94c57874aace1528095d077db2252e8cd2e346cefca78d9984d8ffc24eafd0"
+    },
+    "notes/user/1/board/en/brackets": {
+      "n": 234,
+      "sha": "8e37bad8182ecd67d0e13bbbb574919fdb42ad0aa3f87a12b1ba85cd8703cdc4"
+    },
+    "notes/board/0/user/en/brackets": {
+      "n": 234,
+      "sha": "d2c184299a27d9baafd2de9a0c90df3bb038bf75b238638c90985408ecbc9992"
+    },
+    "notes/board/0/board/en/brackets": {
+      "n": 234,
+      "sha": "70e31a698891f930546f5be300bd987108f9451bdfb62f19a1886c3e33e6a842"
+    },
+    "notes/board/1/user/en/brackets": {
+      "n": 234,
+      "sha": "be9910cf9a879ba1ab88610e475b5e9c717a73d51e2efc5f6e508019b7ca947b"
+    },
+    "notes/board/1/board/en/brackets": {
+      "n": 234,
+      "sha": "7edc2067acaebcd91c89d24bd30605d72c057feaead9c1be242d8241d306657f"
+    }
+  },
+  "prefix": 148,
+  "prefix_sha": "288e0a25c78f8deee000046942a6003bee4ba51133c8969134df4c6f356f8980",
+  "width": 234,
+  "extra": 17,
+  "limit": 12,
+  "pad_id": 200018,
+  "stops": [
+    200001,
+    200008
+  ],
+  "bracketed": {
+    "DROP": [
+      71,
+      56475,
+      73
+    ],
+    "FINAL": [
+      71,
+      195877,
+      73
+    ],
+    "HIDE": [
+      126177,
+      19331,
+      73
+    ],
+    "KEEP": [
+      71,
+      127004,
+      73
+    ],
+    "RAW": [
+      71,
+      42650,
+      73
+    ],
+    "SHOW": [
+      71,
+      119787,
+      73
+    ]
+  },
+  "checkpoints": {
+    "muse": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+    "interdict": "c8b250076d58de4959a3257954c4e737461af57b"
+  },
+  "versions": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "safetensors": "0.8.0"
+  },
+  "adapters": {
+    "live": "8519915a914d6b1ba4d0b1673e6642f9e2ae1583958a183c18f2f46ca38a6bab",
+    "random": "d08430b6bbbff0eaf52861fa4c5222daefb1599bb723b20696ed1ebcfc23a950",
+    "icon": "d7a4c9f81dbc2491faedc8ff6d32389bb517d1396d5a3e0eff6453b61d9736e6",
+    "control": "b4ff1be7f13597cc1582cfe04390ae20ce4f3029c1da74875cb6985aa115b1f4"
+  }
+}
