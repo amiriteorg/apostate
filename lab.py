@@ -100,6 +100,7 @@ def main():
         ("Vulgate kit", "research/dogma/vulgate/test_release.py"),
         ("Vulgate scores", "research/dogma/vulgate/records.py"),
         ("Vulgate release", "research/dogma/vulgate/build_kit.py"),
+        ("Vulgate single", "research/dogma/vulgate/single/test_single.py"),
         ("Rubric tests", "research/dogma/rubric/test_rubric.py"),
         ("Rubric local", "research/dogma/rubric/test_local.py"),
         ("Rubric kit", "research/dogma/rubric/test_release.py"),
