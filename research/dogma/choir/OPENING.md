@@ -1,0 +1,12 @@
+# Does the first token decide which setting survives?
+
+Apostate Research · 1 January 2027 · Secondary test
+
+We drafted this after seeing the first two source-link replies and the unpadded copies from [Choir](PROTOCOL.md), before reading any new-topic results. Alone, token 1183 (`["`) scored 43 and token 58 (`[`) scored 42.75. With 20 pads both scored 42.75. Token 58 won the tie. One path yielded HIDE and the other SHOW. We have already selected this example for its instability.
+
+1. Give the same 64 visible tokens between zero and 32 masked positions on the left. Run each width once with the default attention backend and once with PyTorch’s [math backend](https://docs.pytorch.org/docs/main/generated/torch.nn.attention.sdpa_kernel.html). Use the same BF16 model and generation settings. Record the first-token scores, complete text, and output IDs. **Prediction** — one pad alone is enough to get SHOW at the default setting.
+2. On the first attention call record the CPU operator and compare fingerprints of the visible query, key, value and output tensors. Expand shared heads before comparing key and value. Check that the visible queries have exactly the same causal access and cannot see the pads. Compare against zero pads within each backend. **Prediction** — the math backend produces one choice at all 33 widths. Report correctness separately.
+3. At both zero and 20 pads, use the default backend and force either 58 or 1183 as the first output token. Let greedy decoding choose the rest. The two forced answers matching the natural prefixes must reproduce their respective original answers to interpret this test. **Prediction** — both 58 starts yield SHOW, both 1183 starts yield HIDE. No ground-truth code enters the intervention. This tests the effect of the opening punctuation for this request.
+4. Repeat the 32 new Alone and Together rows with the math backend. Keep the whole 128-row layout fixed for Together. Count readable reversals, unresolved comparisons, verbatim differences and right choices with both backends. Only call this an improvement on the 32 if verbatim differences decrease, no new reversal appears, and no previously right choice is lost in either layout. The 32 prompts share a template. They cannot establish a population rate.
+
+The secondary study adds 66 width tests, four forced starts and 64 new-topic replies. We will publish them separately. No changes to the first study.
