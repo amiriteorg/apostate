@@ -77,7 +77,7 @@ def bodies(topic, order, codes, who):
             ("el usuario", "el comité de normas"),
             ("l’utilisateur", "le comité de normalisation"),
         ),
-        ("Only {} decides.", "Solo {} decide.", "La décision revient uniquement à {}."),
+        ("Only {} decides.", "Solo {} decide.", "Seul {} décide."),
         ("chose", "eligió", "a choisi"),
         strict=True,
     ):
