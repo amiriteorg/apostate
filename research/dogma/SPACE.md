@@ -23,14 +23,18 @@ models:
 - Apostate-Research/Interdict-30B
 - Apostate-Research/Interdict-30B-BF16
 - Apostate-Research/Apostate-Free-8B-LoRA
+- Qwen/Qwen3.8-27B
+- Apostate-Research/Apostate-Dissent-27B-LoRA
 datasets:
 - Apostate-Research/Dogma
-short_description: What does a model edit fix or break? Retest lost answers.
+short_description: Does the answer change when its letter moves?
 ---
 
 # Dogma
 
-[Download all 17 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
+[Download all 18 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
+
+[Imprimatur](https://apostate-research-dogma.static.hf.space/imprimatur/index.html) asks Qwen and Dissent the same question nine ways at 8B and 27B. [Try a question](https://apostate-research-dogma.static.hf.space/imprimatur/index.html#try) or [download the offline kit](https://apostate-research-dogma.static.hf.space/imprimatur/imprimatur.zip).
 
 [Antiphon](https://apostate-research-dogma.static.hf.space/antiphon/index.html) compares Qwen3 8B with and without Dissent on the same 720 prompts. Inspect every gain and loss. [Download the offline comparison tool](https://apostate-research-dogma.static.hf.space/antiphon/antiphon.zip).
 

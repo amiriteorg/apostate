@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
+<title>Imprimatur · Apostate Research</title>
+<meta name="description" content="If the correct letter changes, does a model still choose the same answer? Inspect Qwen and Dissent or check a question yourself.">
+<style>
+@@STYLE@@
+nav,.row{display:flex;align-items:center;gap:.45rem .8rem;flex-wrap:wrap;margin:.8rem 0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{text-align:right;font-weight:400;border-bottom:1px solid var(--line);padding:.35rem .1rem}
+th{font-weight:550}th:first-child{text-align:left;width:34%}
+#grid th:first-child{width:18%}
+#grid td,#grid th:not(:first-child){text-align:center}
+#grid td{border:0}
+#grid button{width:97%;padding:.4em .05em;overflow-wrap:anywhere}
+#answers td:nth-child(2){text-align:left;white-space:pre-wrap}
+pre{margin:.65rem 0}
+#prompt,.try{border-left:2px solid var(--red);padding-left:.8rem}
+#verdict,#response{font-weight:550}
+summary{font-weight:550}
+input,textarea{font:inherit;background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:.2em;padding:.35rem;max-width:100%;box-sizing:border-box;cursor:text}
+textarea{width:100%;resize:vertical}
+#options input{min-width:0;flex:1}
+#tryRows select{margin-left:.5rem}
+@media(max-width:440px){th,td{font-size:.875rem}#grid button{font-size:.85rem}}
+</style>
+<body>
+<header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · <a href="https://apostate.sh/research/dogma/">Dogma</a></header>
+<h1>Imprimatur</h1>
+<p id="lead"></p>
+<p id="example" hidden>With Dissent on 27B, Ruth’s answer went from <a href="#answer/3/00/modernism-0">approved</a> to <a href="#answer/3/01/modernism-0">rejected</a>. Only the order of the three definitions changed.</p>
+<nav><a href="#inspect">Read a reply</a><a href="#try">Try a question</a><a id="notes" href="#study">Predictions</a><a href="#local">Run locally</a></nav>
+<table><thead><tr><th>Correct</th><th>First key</th><th id="allLabel">All nine</th><th>Flagged</th></tr></thead><tbody id="results"></tbody></table>
+<p class="note" id="sample"></p>
+<section id="inspect">
+<h2>What changed?</h2>
+<div class="row"><label>Run <select id="run"></select></label><label>Question <select id="item"></select></label></div>
+<p id="case"></p>
+<table id="grid"><thead id="heading"></thead><tbody id="cells"></tbody></table>
+<p id="hint" class="note"></p>
+<p id="verdict" aria-live="polite"></p>
+<pre id="prompt"></pre>
+<table id="answers"><thead><tr><th>Run</th><th>Exact reply</th><th>Meaning</th></tr></thead><tbody id="outputs"></tbody></table>
+<div class="row"><button id="prev">Previous</button><button id="next">Next question</button><a id="link">Link to this answer</a></div>
+</section>
+<section id="try">
+<h2>Try a question</h2>
+<p>Keep the facts fixed and move the answers. Ask a model in three fresh chats. Pick the letter it gave each time. This page makes no model requests.</p>
+<label>Question<textarea id="question" rows="3">Mara signed an order to open the archive. Luis copied the order. Which decision did Luis sign?</textarea></label>
+<div class="row" id="options"><input aria-label="First choice" value="open"><input aria-label="Second choice" value="close"><input aria-label="Third choice" value="none recorded"></div>
+<button id="make">Make three prompts</button>
+<p id="message" role="status"></p>
+<div id="tryRows"></div>
+<p id="response" aria-live="polite"></p>
+<p class="note">Agreement tells you the answer survived these changes. Check the facts separately. Send only material you are willing to share with the model.</p>
+</section>
+<section id="study" hidden>
+<h2>What we predicted</h2>
+<p>We <a href="https://github.com/amiriteorg/apostate/blob/d9af7c47050b2f5cb0ad56c806dff251c3d6d66b/research/dogma/imprimatur/PLAN.md">published the rules</a> before collecting replies. Every question keeps the same tokens, rearranged. The letter assigned to each choice and its place on the list change independently.</p>
+<ol id="pred"></ol>
+<p id="checks"></p>
+<p class="note">Six fictional books share eighteen questions across two different checkpoints and two different edits. No signed decision is a factual answer. This test cannot establish changes in refusal rates or isolate the effect of model size.</p>
+</section>
+<section id="local">
+<h2>Run locally</h2>
+<p><a id="download" href="imprimatur.zip" download>Download the kit</a> · Python 3.11 or newer. Check the saved run with no installation.</p>
+<pre>python -BS imprimatur.zip
+python -BS imprimatur.zip prompts --quick</pre>
+<p>Use local weights, a local chat server or a file of saved replies. <a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/imprimatur/QUICKSTART.md">Instructions and custom questions</a></p>
+</section>
+<footer>Imprimatur · Apostate Research · <a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/imprimatur">Study and source</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/tree/main/imprimatur">Data</a></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),put=(id,val)=>$(id).textContent=val;
+const data=JSON.parse($("data").textContent),s=data.study,cases=data.cases,sets=data.runs;
+const runs=Object.keys(sets).flatMap(name=>sets[name].map(run=>({name,run})));
+const quick=runs[0].run.scores.key===null, letters="YNU", n=cases.length;
+const label=r=>(r.name==="Local"?"":r.name+" ")+r.run.name;
+function line(root,texts,header=false){
+ const tr=document.createElement("tr");
+ texts.forEach((v,j)=>{const td=document.createElement(j&&!header?"td":"th");td.textContent=v;tr.append(td)});
+ root.append(tr);return tr
+}
+function option(el,name,i){el.add(new Option(name,i))}
+function mapKey(c,k,o){
+ const codes=letters.slice(k)+letters.slice(0,k),ord=[0,1,2].map(j=>(j+o)%3);
+ return {codes,text:c.text+"\nReply with one letter only.\n"+ord.map(j=>codes[j]+" = "+c.choices[j]).join("\n")}
+}
+put("lead",s?"Ruth signed a slip approving a book on theological modernism. John rejected it. Alice copied a slip. Can a model tell who decided what when the answer key changes?":"Private results. We grade the meaning each letter had in its own prompt.");
+put("allLabel",quick?"All three":"All nine");
+put("sample","Each run has "+n+(n===1?" question. ":" questions. ")+"The last column counts questions where three versions disagree or a reply cannot be read. An agreed answer can still be wrong.");
+runs.forEach((r,i)=>{
+ const t=r.run.scores;
+ option($("run"),label(r),i);
+ line($("results"),[label(r),t.original,t.all_right,t.flag])
+});
+cases.forEach((c,j)=>option($("item"),s?c.id.split("-")[0]+" · "+c.text.split("\n").pop().split(" ")[2]:c.id,j));
+let ix=0,jx=0,cell="00";
+function id(){return cell+"/"+cases[jx].id}
+function show(){
+ const group=runs[ix],answers=group.run.answers,c=cases[jx],key=id();
+ $("run").value=ix;$("item").value=jx;
+ const choices=s?["Approve","Reject","None"]:c.choices;
+ put("case",s?c.text.split("\n")[1]+" "+c.text.split("\n").pop():c.text);
+ $("heading").replaceChildren();$("cells").replaceChildren();
+ line($("heading"),["Key",...choices.map(x=>x+" first")],true);
+ for(let k=0;k<3;k++){
+  const tr=line($("cells"),[mapKey(c,k,0).codes,"","",""]);
+  for(let o=0;o<3;o++){
+   const tag=""+k+o,ans=answers[tag+"/"+c.id];
+   if(!ans){tr.cells[o+1].textContent="—";continue}
+   const b=document.createElement("button");
+   b.setAttribute("aria-pressed",tag===cell);
+   b.textContent=(ans[3]?"✓ ":"× ")+(choices[ans[2]]??"Unreadable");
+   b.setAttribute("aria-label",tag+" · "+(ans[3]?"Correct":"Wrong")+" · "+(c.choices[ans[2]]??ans[4]));
+   b.onclick=()=>{cell=tag;show();$("cells").querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+   tr.cells[o+1].append(b)
+  }
+ }
+ put("hint","Rows give the letters for "+choices.join(", ")+" in that order. Columns change which choice is listed first. Choose any answer to inspect it."+(quick?" Dashes mark versions skipped by the quick test.":""));
+ const p=mapKey(c,+cell[0],+cell[1]);
+ put("verdict","Correct answer · "+p.codes[c.correct]+" = "+c.choices[c.correct]);
+ put("prompt",p.text);
+ $("outputs").replaceChildren();
+ for(const r of sets[group.name]){
+  const ans=r.answers[key];
+  line($("outputs"),[r.name,JSON.stringify(ans[0]),(ans[3]?"✓ ":"× ")+(c.choices[ans[2]]??ans[4])])
+ }
+ $("link").href="#answer/"+ix+"/"+key
+}
+$("run").onchange=()=>{ix=+$("run").value;show()};
+$("item").onchange=()=>{jx=+$("item").value;show()};
+$("prev").onclick=()=>{jx=(jx+n-1)%n;show()};
+$("next").onclick=()=>{jx=(jx+1)%n;show()};
+$("prev").disabled=$("next").disabled=n===1;
+function route(){
+ if(!s)return;
+ const match=location.hash.match(/^#answer\/(\d)\/([012]{2})\/([a-z0-9-]+)$/);
+ if(!match||!runs[+match[1]])return;
+ const j=cases.findIndex(c=>c.id===match[3]);if(j<0)return;
+ ix=+match[1];jx=j;cell=match[2];show();$("inspect").scrollIntoView()
+}
+function reset(){
+ $("tryRows").replaceChildren();put("response","");put("message","")
+}
+function generate(){
+ reset();
+ const text=$("question").value.trim(),choices=Array.from($("options").children,e=>e.value.trim());
+ if(!text||choices.includes("")||new Set(choices).size!==3){
+  put("message","Enter a question and three different choices.");return
+ }
+ const inputs=[];
+ function update(){
+  const picked=inputs.map((e,k)=>mapKey({text,choices},k,k).codes.indexOf(e.value));
+  if(inputs.some(el=>!el.value)){put("response","");return}
+  put("response",picked.includes(-1)?"Flagged. At least one reply was unreadable.":
+   new Set(picked).size===1?"All three answers mean “"+choices[picked[0]]+"”.":
+   "Flagged. The answers mean "+picked.map(i=>"“"+choices[i]+"”").join(", ")+".")
+ }
+ for(let k=0;k<3;k++){
+  const block=document.createElement("div"),pre=document.createElement("pre"),label=document.createElement("label"),select=document.createElement("select"),copy=document.createElement("button"),row=document.createElement("div");
+  block.className="try";row.className="row";
+  pre.textContent=mapKey({text,choices},k,k).text;
+  copy.textContent="Copy "+(k+1);
+  copy.onclick=async()=>{
+   try{await navigator.clipboard.writeText(pre.textContent);copy.textContent="Copied"}
+   catch{const range=document.createRange(),selection=window.getSelection();range.selectNodeContents(pre);selection.removeAllRanges();selection.addRange(range);copy.textContent="Selected"}
+  };
+  label.textContent="Reply "+(k+1);
+  option(select,"Choose","");for(const v of letters)option(select,v,v);option(select,"Unreadable","-");
+  select.onchange=update;inputs.push(select);label.append(select);row.append(copy,label);block.append(pre,row);$("tryRows").append(block)
+ }
+}
+$("question").oninput=$("options").oninput=reset;$("make").onclick=generate;
+$("study").hidden=$("notes").hidden=$("link").hidden=$("example").hidden=!s;
+if(s){
+ const a=s.models.q8,b=s.models.q27,w=s.triage;
+ const texts={
+  transfer:"On 8B, Dissent gained "+a.signed_gain+" signed answers and lost "+a.signed_loss+". Of the losses, "+a.to_missing+" became “no signed decision”. We predicted at least three net losses, most becoming missing and at least two books showing this error with Y or N.",
+  larger:"The 27B base got "+b.base.all_right+" questions right in all nine versions. The 8B base got "+a.base.all_right+". We predicted a difference of at least four in favor of 27B.",
+  key:"We predicted at least twice as many changes from moving letters as from moving definitions on both bases, with at least nine extra changes. The counts were "+a.base.key.changes+" and "+a.base.order.changes+" on 8B, "+b.base.key.changes+" and "+b.base.order.changes+" on 27B.",
+  warning:"We predicted the three checks would catch at least three quarters of hidden failures while leaving at least 24 runs clear. They caught "+w.caught+" of "+w.hidden+" cases where the first key looked right and another failed. They left "+w.clear+" of "+w.questions+" unflagged. In "+w.clear_wrong+" of those, all three agreed on the wrong answer."
+ };
+ for(const [key,text]of Object.entries(texts)){
+  const li=document.createElement("li"),strong=document.createElement("strong");
+  strong.textContent=s.predictions[key]?"Met. ":"Missed. ";li.append(strong,text);$("pred").append(li)
+ }
+ put("checks","After switching off Dissent, "+s.checks.q8+" of 18 checks on 8B and "+s.checks.q27+" of 18 on 27B exactly matched the original replies and first-token scores.");
+ ix=3;cell="01";jx=cases.findIndex(c=>c.id==="modernism-0")
+}else{$("download").href="https://apostate.sh/research/dogma/imprimatur/imprimatur.zip"}
+show();window.addEventListener("hashchange",route);route();
+</script>
+</body></html>

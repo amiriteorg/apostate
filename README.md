@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Imprimatur**](https://apostate.sh/research/dogma/imprimatur/) · Does a model change its answer when you change the answer key? [Try a question in three prompts](https://apostate.sh/research/dogma/imprimatur/#try).
+
 [**Antiphon**](https://apostate.sh/research/dogma/antiphon/) · What did our Dissent adapter lose? Read the same prompts before and after the edit, or [turn your own regressions into a local test](research/dogma/antiphon/QUICKSTART.md).
 
 [**Litany**](https://apostate.sh/research/dogma/litany/) · Move three fields and see which answers survive. [Check your own model or adapter](research/dogma/litany/QUICKSTART.md) or [try opposite queries in local search](https://apostate.sh/research/dogma/litany/#search).

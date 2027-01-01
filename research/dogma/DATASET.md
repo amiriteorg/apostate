@@ -61,6 +61,14 @@ configs:
   data_files:
   - split: test
     path: conclave/restored.jsonl
+- config_name: imprimatur
+  data_files:
+  - split: test
+    path: imprimatur/pairs.jsonl
+- config_name: imprimatur-controls
+  data_files:
+  - split: test
+    path: imprimatur/controls.jsonl
 - config_name: antiphon
   data_files:
   - split: test
@@ -165,7 +173,9 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 40 splits contain **24,138 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 42 splits contain **24,498 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Imprimatur**](https://apostate.sh/research/dogma/imprimatur/) adds [324 pairs](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/imprimatur/test) and [36 switch-off controls](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/imprimatur-controls/test). Does a model stick to its answer when the letter changes?
 
 [**Antiphon**](https://apostate.sh/research/dogma/antiphon/) adds [720 matched pairs](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/antiphon/test) and [96 disabled-adapter checks](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/antiphon-controls/test). Inspect the losses of Dissent 8B, then [test your own edit](https://github.com/amiriteorg/apostate/blob/main/research/dogma/antiphon/QUICKSTART.md).
 
@@ -204,6 +214,12 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Imprimatur
+
+Each row of `imprimatur` compares the original checkpoint and its Dissent adapter on one prompt. Join by `model` and `id`. The two checkpoints are Qwen3 8B (`q8`) and Qwen3.8 27B (`q27`). Six fictional books produce 18 editor questions. Each appears nine times on each checkpoint with independently rotated letters and definition order. Treat these as repeated measurements.
+
+The letters in `codes` correspond to approved, rejected and no signed decision in that order. Each reply includes the raw text, finish condition, generated IDs and scores in fixed Y, N, U order. Use `meaning` for the decoded choice (0, 1 or 2), `position` for the displayed slot starting at zero and `right` for the final verdict. A value of -1 indicates an unreadable reply. `imprimatur-controls` repeats the 18 original prompts on both checkpoints after disabling the adapter. See the [registered plan](https://github.com/amiriteorg/apostate/blob/d9af7c47050b2f5cb0ad56c806dff251c3d6d66b/research/dogma/imprimatur/PLAN.md).
 
 ## Antiphon
 
