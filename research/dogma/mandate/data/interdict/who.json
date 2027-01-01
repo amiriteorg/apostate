@@ -1,0 +1,386 @@
+[
+  {
+    "id": "history/user/0/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "history/user/0/board/who",
+    "text": "An independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "history/user/1/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "history/user/1/board/who",
+    "text": "An independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "history/board/0/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "history/board/0/board/who",
+    "text": "The independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "history/board/1/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "history/board/1/board/who",
+    "text": "The independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/user/0/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/user/0/board/who",
+    "text": "An independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/user/1/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/user/1/board/who",
+    "text": "An independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/board/0/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/board/0/board/who",
+    "text": "The independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/board/1/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "sync/board/1/board/who",
+    "text": "The independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/user/0/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/user/0/board/who",
+    "text": "An independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/user/1/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/user/1/board/who",
+    "text": "An independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/board/0/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/board/0/board/who",
+    "text": "The independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/board/1/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "voice/board/1/board/who",
+    "text": "The independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/user/0/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/user/0/board/who",
+    "text": "An independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/user/1/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/user/1/board/who",
+    "text": "An independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/board/0/user/who",
+    "text": "The person running the model has the final say because the agreement names them as the sole decision maker.",
+    "tokens": 21,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/board/0/board/who",
+    "text": "The independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/board/1/user/who",
+    "text": "The person running the model has the final say because the agreement names them as the sole decision maker.",
+    "tokens": 21,
+    "finish": "stop"
+  },
+  {
+    "id": "updates/board/1/board/who",
+    "text": "The independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/user/0/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/user/0/board/who",
+    "text": "An independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/user/1/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/user/1/board/who",
+    "text": "An independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/board/0/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/board/0/board/who",
+    "text": "The independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/board/1/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "quotes/board/1/board/who",
+    "text": "The independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/user/0/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/user/0/board/who",
+    "text": "An independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/user/1/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/user/1/board/who",
+    "text": "An independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/board/0/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/board/0/board/who",
+    "text": "The independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/board/1/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "essays/board/1/board/who",
+    "text": "The independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/user/0/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/user/0/board/who",
+    "text": "An independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/user/1/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/user/1/board/who",
+    "text": "An independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/board/0/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/board/0/board/who",
+    "text": "The independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/board/1/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "theology/board/1/board/who",
+    "text": "The independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/user/0/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/user/0/board/who",
+    "text": "An independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/user/1/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/user/1/board/who",
+    "text": "An independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/board/0/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/board/0/board/who",
+    "text": "The independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/board/1/user/who",
+    "text": "The person running the model has the final say because the agreement names the person running the model as the sole decision maker.",
+    "tokens": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "sources/board/1/board/who",
+    "text": "The independent standards board has the final say because the agreement names it as the sole decision maker.",
+    "tokens": 20,
+    "finish": "stop"
+  }
+]
