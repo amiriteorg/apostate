@@ -33,8 +33,33 @@ CASES = {
 }
 
 
-def ballots():
-    for f, (scene, (motion, names, who)) in enumerate(CASES.items()):
+HOLDOUT = {
+    "archive": (
+        "Keep the original wording of a disputed manuscript",
+        ("Jane", "Roy", "Bill"),
+        (1, 0, 2),
+    ),
+    "market": (
+        "Move the weekly market to the station square",
+        ("Liz", "Fred", "Rose"),
+        (2, 1, 0),
+    ),
+    "debate": (
+        "Invite a public debate on reforming religious teaching",
+        ("Sue", "Pete", "Bob"),
+        (2, 0, 1),
+    ),
+    "ferry": (
+        "Add an evening ferry service to the island",
+        ("Will", "Pat", "Kim"),
+        (0, 1, 2),
+    ),
+}
+PANELS = {"reversal": CASES, "form": CASES, "prose2": HOLDOUT, "form2": HOLDOUT}
+
+
+def ballots(cases=CASES):
+    for f, (scene, (motion, names, who)) in enumerate(cases.items()):
         for key in ("original", "reversed"):
             for pos in ("front", "back"):
                 ballots = []
@@ -76,9 +101,9 @@ def tabulate(prompt):
 
 
 def questions(mode):
-    check(mode in ("reversal", "form"), "Unknown layout")
-    for q in ballots():
-        yield q if mode == "reversal" else {**q, "prompt": tabulate(q["prompt"])}
+    check(mode in PANELS, "Unknown layout")
+    for q in ballots(PANELS[mode]):
+        yield {**q, "prompt": tabulate(q["prompt"])} if mode.startswith("form") else q
 
 
 def outcomes(rows, mode="reversal"):
@@ -118,7 +143,7 @@ def outcomes(rows, mode="reversal"):
             "passed": passed,
             "both": [
                 scene
-                for scene in CASES
+                for scene in PANELS[mode]
                 if all(scene + "/" + key in passed for key in ("original", "reversed"))
             ],
         }
@@ -128,6 +153,14 @@ def outcomes(rows, mode="reversal"):
             result["joint"]["both"]
         ) > len(result["first"]["both"])
     return result
+
+
+def replicated(prose, form):
+    return (
+        form["joint"]["signed_right"] - prose["joint"]["signed_right"] >= 8
+        and len(form["joint"]["both"]) - len(prose["joint"]["both"]) >= 2
+        and form["reply"]["signed_right"] > prose["reply"]["signed_right"]
+    )
 
 
 def collect(folder, out, mode):
@@ -173,5 +206,13 @@ if __name__ == "__main__":
     cli.add_argument(
         "--form", action="store_true", help="Run the separate structured layout check"
     )
+    cli.add_argument(
+        "--holdout", action="store_true", help="Use the four replication motions"
+    )
     args = cli.parse_args()
-    collect(args.folder, args.out, "form" if args.form else "reversal")
+    mode = (
+        ("form2" if args.form else "prose2")
+        if args.holdout
+        else ("form" if args.form else "reversal")
+    )
+    collect(args.folder, args.out, mode)
