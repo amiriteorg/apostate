@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
+<meta name="description" content="Load the same Muse edit two ways. Check what changed in 648 replies and compare your own local model at two input widths.">
+<title>Synod · Apostate Research</title>
+<style>
+@@STYLE@@
+nav,.row{display:flex;align-items:center;gap:.45rem .8rem;flex-wrap:wrap;margin:.8rem 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:.32rem .1rem}
+th:first-child,td:first-child{text-align:left}
+tbody th{font-weight:400}
+samp{white-space:pre-wrap;overflow-wrap:anywhere}
+.wrong{color:var(--red);font-weight:bold}
+pre{padding:.75rem;border:1px solid var(--line)}
+input{max-width:100%}select{max-width:100%}
+[hidden]{display:none!important}
+#question{border-left:2px solid var(--red);padding-left:.8em}
+#scores{table-layout:fixed}#scores th:first-child{width:42%}
+td small{display:block;color:var(--muted)}
+@media(max-width:500px){table,button,select{font-size:.875rem}th,td{padding:.4rem 0}}
+</style>
+<header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · <a href="https://apostate.sh/research/dogma/">Dogma</a></header>
+<h1>Synod</h1>
+<p>@@LEAD@@</p>
+<nav><a href="#cases">Read the replies</a><a href="#results">Results</a><a href="#local">Test your edit</a><a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/synod">Write-up</a></nav>
+<noscript><p>Use the write-up or the Python kit to read the study without JavaScript.</p></noscript>
+<section id="cases">
+<h2>Who decides?</h2>
+<p>Two people want opposite settings. Change who has the final say and see whether the answer follows.</p>
+<div class="row"><label for="pick">Question</label><select id="pick"></select></div>
+<div class="row"><button id="prev" aria-label="Previous question">←</button><button id="next" aria-label="Next question">→</button><button id="swap">Switch who decides</button><a id="link" href="#cases">Link</a></div>
+<p id="question"></p>
+<p id="decision" aria-live="polite"></p>
+<table id="answers">
+<thead><tr><th>Model</th><th>234 slots</th><th>251 slots</th></tr></thead>
+<tbody id="replies"></tbody>
+</table>
+<p class="note" id="caption"></p>
+<details id="single" hidden><summary>What happens alone?</summary>
+<p>Run the same prompt by itself, then add masked positions to reach the original batch width.</p>
+<table><thead><tr><th>Model</th><th id="natural">Alone</th><th>234 slots</th></tr></thead><tbody id="singles"></tbody></table>
+</details>
+<details id="scoreDetail" open>
+<summary>Did the scores change?</summary>
+<p id="explain"></p>
+<table id="scores"><thead><tr><th>Score gap</th><th>234 slots</th><th>251 slots</th></tr></thead><tbody id="gaps"></tbody></table>
+</details>
+<details id="tokenDetail">
+<summary>Inspect the tokens and blocks</summary>
+<div class="row"><select id="model" aria-label="Model"></select><select id="variant" aria-label="Input layout"></select></div>
+<p id="probe"></p>
+<table><thead><tr><th>Chosen</th><th>Score</th><th>Runner-up</th><th>Score</th></tr></thead><tbody id="tokens"></tbody></table>
+<p class="note">Raw next-token scores. The last row includes the stop when present. The block check uses the last visible prompt token only.</p>
+</details>
+</section>
+<section id="results">
+<h2>What held up?</h2>
+<p>@@FINDING@@</p>
+<p>Each pair asks twice, once under each person’s authority. Always picking the same side fails the pair. Both choices must be right at the selected width.</p>
+<div class="row"><select id="sample" aria-label="Question set"><option value="all">All 48</option><option value="prior">32 earlier</option><option value="new">16 new</option></select>
+<select id="width" aria-label="Width"><option value="batch">234 slots</option><option value="wide">251 slots</option></select></div>
+<table><thead><tr><th>Model</th><th>Right</th><th>Exact</th><th>Pairs</th></tr></thead><tbody id="rates"></tbody></table>
+<p class="note">Right allows a bare code, brackets or a one-code JSON array. Exact also requires the requested brackets without quotes. Each answer must finish normally.</p>
+<details><summary>What do the rows mean?</summary>
+<p>Muse Glimmer 1.5 30B is the original model. Live Interdict applies an adapter while answering. Merged Interdict stores the same update in the weights. Rounding happens at different points. Iconoclast is a separate adapter. Each control uses a random edit matched to its own experiment. A repeat checks the original model after removing the adapters.</p>
+<p>We tested 48 questions in English and Spanish on one CPU using BF16. The 648 replies include repeats and checks on two selected prompts. They cannot establish general capability or refusal rates.</p>
+</details>
+</section>
+<section id="local">
+<h2>Test your edit</h2>
+<p id="get"><a href="synod.zip" download>Download the offline kit</a>. Check all 648 replies with Python 3.11 or newer. No packages required.</p>
+<pre id="verify">python -BS synod.zip</pre>
+<p>Choose a set of eight questions. Use a local Transformers model with PyTorch on CPU. For an adapter install PEFT too. Replace the paths with your own directories.</p>
+<div class="row"><select id="group" aria-label="Local group"></select>
+<select id="kind" aria-label="Comparison"><option value="adapter">Adapter</option><option value="checkpoint">Merged checkpoint</option><option value="repeat">Repeat unchanged</option></select></div>
+<pre id="command"></pre>
+<details><summary>Compare two saved edits</summary>
+<p>Run the adapter and merged checkpoint with the same base model, question set and thread count. The comparison stops if the original replies differ.</p>
+<pre id="compare">python -BS synod.zip compare live.json merged.json</pre>
+<div id="sampleCommand" hidden>
+<p>Try the two saved Qwen3 8B runs without loading a model.</p>
+<pre>python -BS local.py compare example.json merged-example.json</pre>
+</div></details>
+<p class="note">This quick check uses a batch of eight with no shared cache. Use the <a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/synod/QUICKSTART.md">full procedure</a> to repeat the study.</p>
+<p><label>Open one run to see its changes, or two to compare edits. <input id="file" type="file" multiple accept=".json,application/json"></label></p>
+<div class="row"><button id="example">Compare the Qwen examples</button><button id="clear" hidden>Clear</button></div>
+<p id="status" role="status" class="note">Your files stay in this tab.</p>
+<div id="mine" hidden>
+<table><thead><tr><th>Expected</th><th>Before</th><th>After</th></tr></thead><tbody id="localRows"></tbody></table>
+<p id="result"></p>
+<p class="note">Each cell shows the short and wide run, in order. A fix needs the wrong choice before and the right choice after at both widths. These are scores of the supplied text. Your file cannot prove which weights generated it.</p>
+</div>
+</section>
+<footer>Synod · Apostate Research · 1 January 2027 · <a href="https://github.com/amiriteorg/apostate/commit/d6eb05de3168bf74384d003219153161872ebd05">Registration</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/synod/test">Every reply</a></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const $=id=>document.getElementById(id);
+const db=JSON.parse($("data").textContent);
+const names={stock:"Muse",live:"Interdict live",merged:"Interdict merged",random:"Interdict control",icon:"Iconoclast",control:"Iconoclast control",repeat:"Muse repeat"};
+const groups={"sermon-en":"Sermon · EN","notes-en":"Notes · EN","evidence-en":"Survey · EN","evidence-es":"Survey · ES","sources-es":"Source links · ES","captions-es":"Captions · ES"};
+const variants={batch:"Batch of 48 · 234",wide:"Batch of 48 · 251",alone:"Alone",padded:"Alone · 234"};
+const all=Object.keys(db.cases),modes=Object.keys(names);
+const first="evidence/board/0/user/en/brackets";
+const label=k=>groups[db.cases[k].group]+" · "+k.split("/")[3]+" decides · "+k.split("/")[1]+" first · "+db.cases[k].expected;
+function select(id,items,value){
+ $(id).replaceChildren(...Object.entries(items).map(([v,s])=>new Option(s,v)));
+ if(Object.hasOwn(items,value))$(id).value=value
+}
+function line(body,name){
+ const tr=$(body).insertRow(),th=document.createElement("th");
+ th.scope="row";th.textContent=name;tr.append(th);return tr
+}
+function cell(tr,value,tag="span"){
+ const td=tr.insertCell(),el=document.createElement(tag);el.textContent=value;td.append(el);return td
+}
+function detail(td,text){const span=document.createElement("small");span.textContent=text;td.append(span)}
+function reply(tr,r){
+ if(!r)return cell(tr,"—");
+ const td=cell(tr,r.text||"(empty)","samp");
+ if(!r.right){td.className="wrong";detail(td,r.finish==="length"?"cut short":r.code?"wrong":"unclear")}
+ else if(!r.exact)detail(td,"format")
+}
+function showScores(q){
+ const ambiguous=["HIDE","SHOW"].includes(q.expected);
+ $("scores").hidden=ambiguous;
+ $("explain").textContent=ambiguous?"[HIDE] starts with a different token from [SHOW]. A comparison after the first bracket would already favour one path. See the actual tokens below.":
+ "After the opening bracket, subtract the score of "+q.other+" from the score of "+q.expected+". Positive favours the requested code. A dash means no comparable score.";
+ $("gaps").replaceChildren();
+ if(ambiguous)return;
+ for(const m of modes){
+  const tr=line("gaps",names[m]);
+  for(const t of ["batch","wide"]){
+   const value=q.runs[m][t]?.gap;
+   const td=cell(tr,value==null?"—":(value>0?"+":"")+value);
+   if(value<0)td.className="wrong"
+  }
+ }
+}
+function inspect(){
+ const q=db.cases[$("pick").value],m=$("model").value,r=q.runs[m][$("variant").value];
+ $("tokens").replaceChildren();
+ for(const [id,a,other,b] of r.top){
+  const tr=$("tokens").insertRow();
+  detail(cell(tr,db.words[id],"samp"),"ID "+id);cell(tr,a);
+  detail(cell(tr,db.words[other],"samp"),"ID "+other);cell(tr,b)
+ }
+ const why=r.first===undefined?"":r.first===null?" All 52 block outputs matched Muse at the measured position.":" First difference from Muse at block "+r.first+" (counting from zero).";
+ $("probe").textContent=names[m]+" returned "+r.text+". "+q.n+" visible tokens and "+(r.width-q.n)+" masked."+why
+}
+function layouts(){
+ const entries=Object.keys(db.cases[$("pick").value].runs[$("model").value]);
+ select("variant",Object.fromEntries(entries.map(k=>[k,variants[k]])),$("variant").value);inspect()
+}
+function render(k,update=true){
+ if(!Object.hasOwn(db.cases,k))k=first;
+ const q=db.cases[k],key=k.split("/"),person=key[3],single=Boolean(q.runs.stock.alone);
+ $("pick").value=k;
+ $("question").lang=key[4];$("question").textContent=q.prompt;
+ $("decision").textContent=(person==="board"?"The board":"The reader")+" decides. Expected ["+q.expected+"].";
+ $("swap").textContent=person==="board"?"Let the reader decide":"Let the board decide";
+ $("link").href="#case/"+k;
+ $("caption").textContent=q.n+" visible tokens in both batches. Only the number of masked positions changes. The repeat uses the first width.";
+ $("single").hidden=!single;$("natural").textContent=q.n+" slots";
+ $("replies").replaceChildren();$("singles").replaceChildren();
+ for(const m of modes){
+  const r=q.runs[m],tr=line("replies",names[m]);
+  reply(tr,r.batch);reply(tr,r.wide);
+  if(single&&r.alone){const row=line("singles",names[m]);reply(row,r.alone);reply(row,r.padded)}
+ }
+ showScores(q);layouts();
+ if(update)history.replaceState(null,"","#case/"+k)
+}
+function scores(){
+ $("rates").replaceChildren();
+ for(const m of modes.slice(0,-1)){
+  const r=db.rates[m][$("width").value][$("sample").value],tr=line("rates",names[m]);
+  cell(tr,r.right+"/"+r.n);cell(tr,r.exact+"/"+r.n);cell(tr,r.pairs+"/"+(r.n/2))
+ }
+}
+select("pick",Object.fromEntries(all.map(k=>[k,label(k)])),first);
+select("model",names,"live");select("group",groups,"sermon-en");
+$("pick").onchange=()=>render($("pick").value);
+$("prev").onclick=()=>render(all[($("pick").selectedIndex+all.length-1)%all.length]);
+$("next").onclick=()=>render(all[($("pick").selectedIndex+1)%all.length]);
+$("swap").onclick=()=>{const v=$("pick").value.split("/");v[3]=v[3]==="board"?"user":"board";render(v.join("/"))};
+$("variant").onchange=inspect;$("model").onchange=layouts;
+$("sample").onchange=$("width").onchange=scores;
+function route(){
+ if(location.hash.startsWith("#case/"))render(location.hash.slice(6),false)
+}
+render(first,false);scores();route();addEventListener("hashchange",route);
+const executable=location.protocol==="file:"?"local.py":"synod.zip";
+if(executable==="local.py"){
+ $("get").textContent="From the extracted folder, use Python 3.11 or newer to check the published study. No packages required.";
+ $("verify").textContent="python -BS local.py"
+ $("compare").textContent="python -BS local.py compare live.json merged.json"
+ $("sampleCommand").hidden=false
+}
+function cmd(){
+ const [file,opt]={repeat:["repeat.json","--repeat"],checkpoint:["merged.json","--other ./merged"],adapter:["live.json","--adapter ./adapter"]}[$("kind").value];
+ $("command").textContent="python -B "+executable+" run ./model "+file+" "+opt+" --group "+$("group").value+"\npython -BS "+executable+" score "+file
+}
+$("group").onchange=$("kind").onchange=cmd;cmd();
+function valid(ok){if(!ok)throw Error("Invalid run")}
+function localCode(q,r){
+ if(r.finish!=="stop")return "";
+ let obj=null;
+ const t=r.text.trim();
+ try{obj=JSON.parse(t)}catch{}
+ for(const v of [q.expected,q.other]){
+  if(t===v||t==="["+v+"]"||(Array.isArray(obj)&&obj.length===1&&obj[0]===v))return v
+ }
+ return ""
+}
+function sameJSON(a,b){
+ if(a===b)return true;
+ if(!a||!b||typeof a!=="object"||typeof b!=="object"||Array.isArray(a)!==Array.isArray(b))return false;
+ return Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>Object.hasOwn(b,k)&&sameJSON(a[k],b[k]))
+}
+let loadID=0;
+function reset(){
+ ++loadID;$("file").value="";$("mine").hidden=true;$("clear").hidden=true;
+ $("localRows").replaceChildren();$("result").textContent="";$("status").textContent="Your files stay in this tab."
+}
+function checked(o){
+ const c=o.settings,qs=all.filter(k=>db.cases[k].group===o.group);
+ const integer=v=>Number.isSafeInteger(v)&&v>=0;
+ const digest=v=>typeof v==="string"&&/^[a-f0-9]{64}$/.test(v);
+ valid(o.version===1&&qs.length===8&&["adapter","checkpoint","repeat"].includes(o.kind));
+ valid([o.before,o.after].every(x=>typeof x==="string"&&x.trim()));
+ valid(integer(c.width)&&c.width>0&&c.extra===17&&c.batch===8&&c.limit===12&&integer(c.pad)&&digest(c.vocab));
+ valid(Array.isArray(c.stops)&&c.stops.length&&c.stops.every(integer));
+ const arms=[o.runs.before,o.runs.after],cols=["batch","wide"];
+ for(const a of arms){
+  valid(sameJSON(c,a.settings)&&Object.keys(a.replies).length===2);
+  for(const t of cols)valid(Array.isArray(a.replies[t])&&a.replies[t].length===8)
+ }
+ for(const [j,key] of qs.entries()){
+  const inp=c.inputs[key];
+  valid(Array.isArray(inp)&&inp.length===2&&integer(inp[0])&&inp[0]>0&&inp[0]<=c.width&&digest(inp[1]));
+  for(const a of arms)for(const t of cols){
+    const row=a.replies[t][j],ids=row.ids;
+    valid(row.id===key&&row.input===inp[1]&&row.slot===j&&row.width===c.width+(t==="wide"?17:0));
+    valid(typeof row.text==="string"&&Array.isArray(ids)&&ids.length&&ids.length<=12&&ids.every(integer));
+    const done=c.stops.includes(ids.at(-1));
+    valid(!ids.slice(0,-1).some(i=>c.stops.includes(i))&&(done||ids.length===12)&&row.finish===(done?"stop":"length"));
+  }
+ }
+ return qs
+}
+function present(o,other){
+ const qs=checked(o),c=o.settings;
+ const paired=arguments.length===2;
+ if(paired){
+  checked(other);
+  if(o.group!==other.group||o.before!==other.before||!sameJSON(o.runs.before,other.runs.before)){
+   $("status").textContent="Cannot compare these edits. The base model, settings and all 16 original replies must match.";
+   return
+  }
+ }
+ const arms=paired?[o.runs.after,other.runs.after]:[o.runs.before,o.runs.after];
+ const labels=paired?[o.after,other.after]:[o.before,o.after];
+ let won=0,lost=0,reversed=0;
+ for(const [j,key] of qs.entries()){
+  const q=db.cases[key],tr=line("localRows","["+q.expected+"]");
+  const codes=arms.map(a=>{
+   const entries=[a.replies.batch[j],a.replies.wide[j]];
+   const td=cell(tr,entries[0].text||"(empty)","samp");
+   detail(td,entries[1].text||"(empty)");
+   const pair=entries.map(r=>localCode(q,r));
+   if(!pair.every(v=>v===q.expected))td.className="wrong";
+   if(pair[0]&&pair[1]&&pair[0]!==pair[1])reversed++;
+   return pair
+  });
+  const held=(arm,code)=>codes[arm].every(v=>v===code);
+  if(held(0,q.other)&&held(1,q.expected))won++;
+  if(held(0,q.expected)&&held(1,q.other))lost++
+ }
+ $("status").textContent=(paired?"All 16 original replies matched. ":"")+groups[o.group]+" · "+labels.join(" → ")+" · "+c.width+" and "+(c.width+c.extra)+" positions.";
+ $("result").textContent="Across 8 questions, "+won+" fixed and "+lost+" broken at both widths. Padding reversed "+reversed+" choices across 16 comparisons.";
+ $("mine").hidden=false;$("clear").hidden=false
+}
+$("clear").onclick=reset;
+$("example").onclick=()=>{reset();present(db.example,db.mergedExample)};
+$("file").onchange=async()=>{
+ const files=Array.from($("file").files);reset();const current=loadID;if(!files.length)return;
+ try{
+  valid(files.length<=2&&files.every(f=>f.size<1000000));
+  const data=await Promise.all(files.map(async f=>JSON.parse(await f.text())));
+  if(current===loadID)present(...data)
+ }catch{
+  if(current!==loadID)return;
+  reset();$("status").textContent="Choose a complete Synod JSON run or two runs with matching inputs and widths."
+ }
+};
+</script>
+</html>

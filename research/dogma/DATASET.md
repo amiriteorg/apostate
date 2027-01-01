@@ -61,6 +61,10 @@ configs:
   data_files:
   - split: test
     path: conclave/restored.jsonl
+- config_name: synod
+  data_files:
+  - split: test
+    path: synod/answers.jsonl
 - config_name: choir
   data_files:
   - split: test
@@ -105,7 +109,9 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 25 splits contain **11,682 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 26 splits contain **12,330 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Synod**](https://apostate.sh/research/dogma/synod/) adds 648 Muse Glimmer replies. Compare a live adapter with its merged checkpoint, the stock model, a second edit and two controls. [Read the rows](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/synod/test) · [Get all 13 studies offline](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true)
 
 [**Choir**](https://apostate.sh/research/dogma/choir/) adds 396 Qwen3 8B replies and 134 follow-up replies. Change padding while holding the visible input fixed. [View the main test](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/choir/test) · [Test a local model](https://apostate.sh/research/dogma/choir/choir.zip)
 
@@ -134,6 +140,14 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Synod
+
+The `synod` configuration has one test split. Join on `id` and `layout` to compare conditions. The 48 questions repeat across two widths. `batch` has 234 positions and `wide` has 251. Each row has the same 148-token cached prefix. For two selected questions, `alone` uses the natural width and `padded` adds masked positions up to 234. Match `input` across layouts to check the unpadded token IDs.
+
+In `mode`, stock is the original Muse Glimmer 1.5 30B. Compare `live` and `merged` for Interdict. Its random control is `random`. The separate Iconoclast edit is `icon` with its own `control`. The 48 `repeat` rows check stock after removing the adapters. They are repeated measurements of the same prompts.
+
+`ids` includes the stop if present. Each element of `steps` records the highest scoring token and runner-up. When both codes have a single token after the same generated opening bracket, `pair` at step two holds their raw scores in expected, rival order and `margin` is the difference. It is null elsewhere. `right` scores the choice and `exact` also requires brackets without quotes. See the [registered protocol](https://github.com/amiriteorg/apostate/commit/d6eb05de3168bf74384d003219153161872ebd05) and [code](https://github.com/amiriteorg/apostate/tree/main/research/dogma/synod).
 
 ## Choir
 

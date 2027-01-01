@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Synod**](https://apostate.sh/research/dogma/synod/) · Does merging an adapter change the choices your model makes? Compare 648 Muse replies, or [test your own edit](research/dogma/synod/QUICKSTART.md).
+
 [**Choir**](https://apostate.sh/research/dogma/choir/) · Qwen changed a user’s choice about captions when we added masked positions. [Inspect the reply](https://apostate.sh/research/dogma/choir/#case/captions/user/1/user/es/brackets) or [test your own model](research/dogma/choir/QUICKSTART.md).
 
 [**Vulgate**](https://apostate.sh/research/dogma/vulgate/) · Qwen followed the board’s choice in English and the user’s in Spanish. [Read the eight replies](https://apostate.sh/research/dogma/vulgate/#case/qwen/evidence/board/0/board) or [compare a local model](https://apostate.sh/research/dogma/vulgate/#local). [Check the effect of batching](research/dogma/vulgate/single/README.md).

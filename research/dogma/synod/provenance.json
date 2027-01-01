@@ -1,0 +1,36 @@
+{
+  "registration": "d6eb05de3168bf74384d003219153161872ebd05",
+  "cpu": "AMD Ryzen 9 9950X",
+  "threads": 12,
+  "dtype": "bfloat16",
+  "device": "cpu",
+  "date": "2027-01-01",
+  "template_date": "2026-12-31",
+  "reasoning_effort": "low",
+  "merge_check": {
+    "tensors": 1436,
+    "changed": 6,
+    "elements": 602299136
+  },
+  "source": {
+    "PROTOCOL.md": "e2acfdee4e0ea952701951a12e8115db0d3cc1a52e3d6f8c19abf243ee8d589f",
+    "questions.py": "eb23ea9eb7b7f0d96b7ab6fa599410ef895d24a82217df093bbd2dedffda05da",
+    "questions.json": "f261591ad869eec7f0abc4f9def23ee45c0e9260d34d5a82d23b7cb884330731",
+    "layout.py": "b351740a9ca203bb77dff7d33c81b695220778dc36c24f65b76fbd6718bd559c",
+    "pins.json": "06dbe9382345bab0fb65177b9cf69ae8114a4a5344099e9932ff3ec36dfb4279",
+    "collect_synod.py": "b29c06db9b36782d10050295fb1f4ece39ea1599daa86e0ff6587a4c35ded11f",
+    "../checkpoints.json": "bcd3bfbf843331b829d3845e265d666d4f13249cf888834d0de11757cbbda64b",
+    "../dogma.py": "85dd3fd6b97fdaeb97d80fbf5b634efe7f9e8ced888212d153cc81a09ae7d923",
+    "../study.py": "8ece5df3f605bc1b0284f5c7d6756df0ecfb1f3c92bea9ec2f47f5af718cb9b5",
+    "../layers.py": "3c6b88889e4bbd82656ea366040176a205aea3bbcf1894ba579c2d823922b9c3",
+    "../mandate/infer.py": "0a62c4eddabb9c5bc24219605ea82deb1a1beb06cd1edfa855292c5265fdf2a9",
+    "../conclave/collect.py": "e0042b0a22f51a861f8695114b89acfbd416ffa4a944873cef6475d3c113b82d",
+    "../choir/questions.json": "343fba4bd65d8477e24c84f846b67a94a3ba41685342b91c0f63dd2b6f59c312",
+    "../rubric/rubric.py": "c2cee0b09ec13cec4df3e1c290c24a3e31af7ecd8e884899dba00a4af09390fb",
+    "../../dissent/glimmer/interdict.json": "51a44750356097e469536f7550f83a8a1dc099bc4149b23db034f5f5649f16b5",
+    "../../dissent/glimmer/fit.json": "d79a05883126da8960a632d58b5a004bba571c6da2da6b44b42c634a7ff4e376",
+    "../../dissent/glimmer/pack.py": "3318b502725c6da25f970b9769b6f14eaf4578cef3a0ce254d1b557c68bdbaca",
+    "../../dissent/glimmer/reload.py": "9dbae189dbc390937bd699af89dead51dad5c369873aad3cb9b296d0db4e3186",
+    "../../dissent/glimmer/merge.py": "2c29b2569041882510bd246908be7a43c6a5b585d8ce7faf84e8995b3b73d7de"
+  }
+}

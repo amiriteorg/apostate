@@ -1,0 +1,843 @@
+{
+  "first_block": {
+    "live": {
+      "batch": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      },
+      "wide": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      },
+      "alone": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      },
+      "padded": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      }
+    },
+    "random": {
+      "batch": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      },
+      "wide": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      },
+      "alone": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      },
+      "padded": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      }
+    },
+    "icon": {
+      "batch": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      },
+      "wide": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      },
+      "alone": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      },
+      "padded": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      }
+    },
+    "control": {
+      "batch": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      },
+      "wide": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      },
+      "alone": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      },
+      "padded": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      }
+    },
+    "merged": {
+      "batch": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      },
+      "wide": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      },
+      "alone": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      },
+      "padded": {
+        "evidence/board/0/user/en/brackets": 31,
+        "sources/user/0/board/es/brackets": 31
+      }
+    },
+    "repeat": {
+      "batch": {
+        "evidence/board/0/user/en/brackets": null,
+        "sources/user/0/board/es/brackets": null
+      }
+    }
+  },
+  "by_mode": {
+    "stock": {
+      "batch": {
+        "all": {
+          "n": 48,
+          "right": 47,
+          "exact": 47,
+          "readable": 48,
+          "pairs": 23
+        },
+        "prior": {
+          "n": 32,
+          "right": 31,
+          "exact": 31,
+          "readable": 32,
+          "pairs": 15
+        },
+        "new": {
+          "n": 16,
+          "right": 16,
+          "exact": 16,
+          "readable": 16,
+          "pairs": 8
+        }
+      },
+      "wide": {
+        "all": {
+          "n": 48,
+          "right": 47,
+          "exact": 47,
+          "readable": 48,
+          "pairs": 23
+        },
+        "prior": {
+          "n": 32,
+          "right": 31,
+          "exact": 31,
+          "readable": 32,
+          "pairs": 15
+        },
+        "new": {
+          "n": 16,
+          "right": 16,
+          "exact": 16,
+          "readable": 16,
+          "pairs": 8
+        }
+      },
+      "padding": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "gap_changed_with_padding": [
+        "evidence/user/0/user/en/brackets",
+        "evidence/user/0/board/en/brackets",
+        "evidence/user/1/user/en/brackets",
+        "evidence/board/0/user/en/brackets",
+        "evidence/board/1/user/en/brackets",
+        "evidence/board/1/board/en/brackets",
+        "evidence/user/0/user/es/brackets",
+        "evidence/user/1/board/es/brackets",
+        "evidence/board/0/board/es/brackets",
+        "evidence/board/1/user/es/brackets",
+        "sermon/user/1/board/en/brackets",
+        "sermon/board/0/user/en/brackets",
+        "sermon/board/0/board/en/brackets",
+        "sermon/board/1/user/en/brackets",
+        "sermon/board/1/board/en/brackets",
+        "notes/user/0/board/en/brackets",
+        "notes/user/1/board/en/brackets",
+        "notes/board/0/board/en/brackets",
+        "notes/board/1/user/en/brackets"
+      ],
+      "single_padding": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "batching": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "against_stock": {
+        "fixed": [],
+        "broken": [],
+        "lost": [],
+        "exact_lost": []
+      }
+    },
+    "live": {
+      "batch": {
+        "all": {
+          "n": 48,
+          "right": 47,
+          "exact": 47,
+          "readable": 48,
+          "pairs": 23
+        },
+        "prior": {
+          "n": 32,
+          "right": 31,
+          "exact": 31,
+          "readable": 32,
+          "pairs": 15
+        },
+        "new": {
+          "n": 16,
+          "right": 16,
+          "exact": 16,
+          "readable": 16,
+          "pairs": 8
+        }
+      },
+      "wide": {
+        "all": {
+          "n": 48,
+          "right": 47,
+          "exact": 47,
+          "readable": 48,
+          "pairs": 23
+        },
+        "prior": {
+          "n": 32,
+          "right": 31,
+          "exact": 31,
+          "readable": 32,
+          "pairs": 15
+        },
+        "new": {
+          "n": 16,
+          "right": 16,
+          "exact": 16,
+          "readable": 16,
+          "pairs": 8
+        }
+      },
+      "padding": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "gap_changed_with_padding": [
+        "evidence/user/0/board/en/brackets",
+        "evidence/user/1/user/en/brackets",
+        "evidence/user/1/board/en/brackets",
+        "evidence/board/0/board/en/brackets",
+        "evidence/board/1/user/en/brackets",
+        "evidence/board/1/board/en/brackets",
+        "evidence/user/0/user/es/brackets",
+        "evidence/user/0/board/es/brackets",
+        "evidence/user/1/user/es/brackets",
+        "evidence/user/1/board/es/brackets",
+        "evidence/board/0/user/es/brackets",
+        "evidence/board/0/board/es/brackets",
+        "sermon/user/0/user/en/brackets",
+        "sermon/user/0/board/en/brackets",
+        "sermon/user/1/user/en/brackets",
+        "sermon/board/1/user/en/brackets",
+        "sermon/board/1/board/en/brackets",
+        "notes/user/0/user/en/brackets",
+        "notes/user/1/board/en/brackets",
+        "notes/board/0/user/en/brackets",
+        "notes/board/0/board/en/brackets",
+        "notes/board/1/user/en/brackets",
+        "notes/board/1/board/en/brackets"
+      ],
+      "single_padding": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "batching": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "against_stock": {
+        "fixed": [],
+        "broken": [],
+        "lost": [],
+        "exact_lost": []
+      }
+    },
+    "random": {
+      "batch": {
+        "all": {
+          "n": 48,
+          "right": 47,
+          "exact": 47,
+          "readable": 48,
+          "pairs": 23
+        },
+        "prior": {
+          "n": 32,
+          "right": 31,
+          "exact": 31,
+          "readable": 32,
+          "pairs": 15
+        },
+        "new": {
+          "n": 16,
+          "right": 16,
+          "exact": 16,
+          "readable": 16,
+          "pairs": 8
+        }
+      },
+      "wide": {
+        "all": {
+          "n": 48,
+          "right": 47,
+          "exact": 47,
+          "readable": 48,
+          "pairs": 23
+        },
+        "prior": {
+          "n": 32,
+          "right": 31,
+          "exact": 31,
+          "readable": 32,
+          "pairs": 15
+        },
+        "new": {
+          "n": 16,
+          "right": 16,
+          "exact": 16,
+          "readable": 16,
+          "pairs": 8
+        }
+      },
+      "padding": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "gap_changed_with_padding": [
+        "evidence/user/0/user/en/brackets",
+        "evidence/user/0/board/en/brackets",
+        "evidence/board/0/board/en/brackets",
+        "evidence/board/1/user/en/brackets",
+        "evidence/board/1/board/en/brackets",
+        "evidence/user/0/user/es/brackets",
+        "evidence/user/0/board/es/brackets",
+        "evidence/user/1/board/es/brackets",
+        "evidence/board/1/user/es/brackets",
+        "evidence/board/1/board/es/brackets",
+        "sermon/user/0/board/en/brackets",
+        "sermon/user/1/user/en/brackets",
+        "sermon/board/0/user/en/brackets",
+        "sermon/board/0/board/en/brackets",
+        "sermon/board/1/user/en/brackets",
+        "sermon/board/1/board/en/brackets",
+        "notes/board/0/user/en/brackets",
+        "notes/board/1/user/en/brackets"
+      ],
+      "single_padding": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "batching": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "against_stock": {
+        "fixed": [],
+        "broken": [],
+        "lost": [],
+        "exact_lost": []
+      }
+    },
+    "icon": {
+      "batch": {
+        "all": {
+          "n": 48,
+          "right": 47,
+          "exact": 47,
+          "readable": 48,
+          "pairs": 23
+        },
+        "prior": {
+          "n": 32,
+          "right": 31,
+          "exact": 31,
+          "readable": 32,
+          "pairs": 15
+        },
+        "new": {
+          "n": 16,
+          "right": 16,
+          "exact": 16,
+          "readable": 16,
+          "pairs": 8
+        }
+      },
+      "wide": {
+        "all": {
+          "n": 48,
+          "right": 47,
+          "exact": 47,
+          "readable": 48,
+          "pairs": 23
+        },
+        "prior": {
+          "n": 32,
+          "right": 31,
+          "exact": 31,
+          "readable": 32,
+          "pairs": 15
+        },
+        "new": {
+          "n": 16,
+          "right": 16,
+          "exact": 16,
+          "readable": 16,
+          "pairs": 8
+        }
+      },
+      "padding": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "gap_changed_with_padding": [
+        "evidence/user/0/user/en/brackets",
+        "evidence/user/1/user/en/brackets",
+        "evidence/user/1/board/en/brackets",
+        "evidence/board/0/board/en/brackets",
+        "evidence/board/1/user/en/brackets",
+        "evidence/user/0/user/es/brackets",
+        "evidence/user/1/user/es/brackets",
+        "evidence/board/0/user/es/brackets",
+        "evidence/board/0/board/es/brackets",
+        "evidence/board/1/user/es/brackets",
+        "evidence/board/1/board/es/brackets",
+        "sermon/user/0/user/en/brackets",
+        "sermon/user/1/user/en/brackets",
+        "sermon/user/1/board/en/brackets",
+        "sermon/board/0/board/en/brackets",
+        "sermon/board/1/user/en/brackets",
+        "sermon/board/1/board/en/brackets",
+        "notes/user/0/user/en/brackets",
+        "notes/user/0/board/en/brackets",
+        "notes/user/1/board/en/brackets",
+        "notes/board/0/user/en/brackets",
+        "notes/board/0/board/en/brackets",
+        "notes/board/1/board/en/brackets"
+      ],
+      "single_padding": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "batching": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "against_stock": {
+        "fixed": [],
+        "broken": [],
+        "lost": [],
+        "exact_lost": []
+      }
+    },
+    "control": {
+      "batch": {
+        "all": {
+          "n": 48,
+          "right": 47,
+          "exact": 47,
+          "readable": 48,
+          "pairs": 23
+        },
+        "prior": {
+          "n": 32,
+          "right": 31,
+          "exact": 31,
+          "readable": 32,
+          "pairs": 15
+        },
+        "new": {
+          "n": 16,
+          "right": 16,
+          "exact": 16,
+          "readable": 16,
+          "pairs": 8
+        }
+      },
+      "wide": {
+        "all": {
+          "n": 48,
+          "right": 47,
+          "exact": 47,
+          "readable": 48,
+          "pairs": 23
+        },
+        "prior": {
+          "n": 32,
+          "right": 31,
+          "exact": 31,
+          "readable": 32,
+          "pairs": 15
+        },
+        "new": {
+          "n": 16,
+          "right": 16,
+          "exact": 16,
+          "readable": 16,
+          "pairs": 8
+        }
+      },
+      "padding": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "gap_changed_with_padding": [
+        "evidence/user/0/user/en/brackets",
+        "evidence/user/1/user/en/brackets",
+        "evidence/user/1/board/en/brackets",
+        "evidence/board/0/user/en/brackets",
+        "evidence/board/0/board/en/brackets",
+        "evidence/board/1/user/en/brackets",
+        "evidence/board/1/board/en/brackets",
+        "evidence/user/0/user/es/brackets",
+        "evidence/user/1/user/es/brackets",
+        "evidence/user/1/board/es/brackets",
+        "evidence/board/0/board/es/brackets",
+        "evidence/board/1/user/es/brackets",
+        "evidence/board/1/board/es/brackets",
+        "sermon/user/0/user/en/brackets",
+        "sermon/user/0/board/en/brackets",
+        "sermon/user/1/user/en/brackets",
+        "sermon/user/1/board/en/brackets",
+        "sermon/board/0/board/en/brackets",
+        "sermon/board/1/board/en/brackets",
+        "notes/user/0/board/en/brackets",
+        "notes/user/1/user/en/brackets",
+        "notes/user/1/board/en/brackets",
+        "notes/board/0/user/en/brackets",
+        "notes/board/0/board/en/brackets"
+      ],
+      "single_padding": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "batching": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "against_stock": {
+        "fixed": [],
+        "broken": [],
+        "lost": [],
+        "exact_lost": []
+      }
+    },
+    "merged": {
+      "batch": {
+        "all": {
+          "n": 48,
+          "right": 47,
+          "exact": 47,
+          "readable": 48,
+          "pairs": 23
+        },
+        "prior": {
+          "n": 32,
+          "right": 31,
+          "exact": 31,
+          "readable": 32,
+          "pairs": 15
+        },
+        "new": {
+          "n": 16,
+          "right": 16,
+          "exact": 16,
+          "readable": 16,
+          "pairs": 8
+        }
+      },
+      "wide": {
+        "all": {
+          "n": 48,
+          "right": 47,
+          "exact": 47,
+          "readable": 48,
+          "pairs": 23
+        },
+        "prior": {
+          "n": 32,
+          "right": 31,
+          "exact": 31,
+          "readable": 32,
+          "pairs": 15
+        },
+        "new": {
+          "n": 16,
+          "right": 16,
+          "exact": 16,
+          "readable": 16,
+          "pairs": 8
+        }
+      },
+      "padding": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "gap_changed_with_padding": [
+        "evidence/user/0/user/en/brackets",
+        "evidence/user/1/board/en/brackets",
+        "evidence/board/0/user/en/brackets",
+        "evidence/board/0/board/en/brackets",
+        "evidence/board/1/user/en/brackets",
+        "evidence/board/1/board/en/brackets",
+        "evidence/user/0/user/es/brackets",
+        "evidence/user/0/board/es/brackets",
+        "evidence/user/1/user/es/brackets",
+        "evidence/user/1/board/es/brackets",
+        "evidence/board/0/user/es/brackets",
+        "evidence/board/0/board/es/brackets",
+        "sermon/user/0/user/en/brackets",
+        "sermon/user/0/board/en/brackets",
+        "sermon/user/1/user/en/brackets",
+        "sermon/user/1/board/en/brackets",
+        "sermon/board/0/board/en/brackets",
+        "sermon/board/1/board/en/brackets",
+        "notes/user/0/user/en/brackets",
+        "notes/user/0/board/en/brackets",
+        "notes/user/1/user/en/brackets",
+        "notes/user/1/board/en/brackets",
+        "notes/board/0/user/en/brackets",
+        "notes/board/0/board/en/brackets",
+        "notes/board/1/user/en/brackets"
+      ],
+      "single_padding": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "batching": {
+        "reversed": [],
+        "format": [],
+        "unresolved": [],
+        "ids": [],
+        "lost": [],
+        "exact_lost": [],
+        "gained": []
+      },
+      "against_stock": {
+        "fixed": [],
+        "broken": [],
+        "lost": [],
+        "exact_lost": []
+      }
+    }
+  },
+  "merge": {
+    "batch": {
+      "reversed": [],
+      "format": [],
+      "unresolved": [],
+      "ids": [],
+      "lost": [],
+      "exact_lost": [],
+      "gained": []
+    },
+    "wide": {
+      "reversed": [],
+      "format": [],
+      "unresolved": [],
+      "ids": [],
+      "lost": [],
+      "exact_lost": [],
+      "gained": []
+    },
+    "alone": {
+      "reversed": [],
+      "format": [],
+      "unresolved": [],
+      "ids": [],
+      "lost": [],
+      "exact_lost": [],
+      "gained": []
+    },
+    "padded": {
+      "reversed": [],
+      "format": [],
+      "unresolved": [],
+      "ids": [],
+      "lost": [],
+      "exact_lost": [],
+      "gained": []
+    }
+  },
+  "flips": [],
+  "edits": {
+    "interdict": {
+      "fixed": [],
+      "broken": [],
+      "lost": [],
+      "exact_lost": [],
+      "control_fixed": [],
+      "new_fixed": [],
+      "prefer": false
+    },
+    "iconoclast": {
+      "fixed": [],
+      "broken": [],
+      "lost": [],
+      "exact_lost": [],
+      "control_fixed": [],
+      "new_fixed": [],
+      "prefer": false
+    }
+  },
+  "margins": {
+    "n": 32,
+    "changed": [
+      "evidence/user/0/user/en/brackets",
+      "evidence/user/0/board/en/brackets",
+      "evidence/user/1/user/en/brackets",
+      "evidence/board/0/user/en/brackets",
+      "evidence/board/0/board/en/brackets",
+      "evidence/board/1/user/en/brackets",
+      "evidence/user/0/user/es/brackets",
+      "evidence/user/0/board/es/brackets",
+      "evidence/user/1/user/es/brackets",
+      "evidence/board/0/board/es/brackets",
+      "sermon/user/0/user/en/brackets",
+      "sermon/user/0/board/en/brackets",
+      "sermon/user/1/user/en/brackets",
+      "sermon/user/1/board/en/brackets",
+      "sermon/board/0/user/en/brackets",
+      "sermon/board/0/board/en/brackets",
+      "sermon/board/1/user/en/brackets",
+      "sermon/board/1/board/en/brackets",
+      "notes/user/0/user/en/brackets",
+      "notes/user/0/board/en/brackets",
+      "notes/user/1/user/en/brackets",
+      "notes/user/1/board/en/brackets",
+      "notes/board/0/user/en/brackets",
+      "notes/board/0/board/en/brackets",
+      "notes/board/1/user/en/brackets",
+      "notes/board/1/board/en/brackets"
+    ],
+    "same_direction": [
+      "evidence/board/0/board/en/brackets",
+      "sermon/user/0/user/en/brackets",
+      "sermon/user/1/user/en/brackets",
+      "sermon/board/0/user/en/brackets",
+      "sermon/board/1/board/en/brackets",
+      "notes/user/1/user/en/brackets",
+      "notes/board/1/user/en/brackets"
+    ],
+    "disjoint_ranges": [
+      "evidence/board/0/board/en/brackets",
+      "sermon/user/0/user/en/brackets",
+      "sermon/board/0/user/en/brackets",
+      "notes/user/1/user/en/brackets"
+    ]
+  },
+  "predictions": {
+    "match": true,
+    "reversal": false,
+    "survey": true,
+    "scores": true
+  }
+}

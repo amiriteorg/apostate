@@ -2,6 +2,10 @@
 
 Apostate Research · 1 January 2027
 
+[All 13 studies offline](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. Rebuild it from the repository root with `python -BS research/dogma/library.py library.zip`.
+
+[Synod](synod/README.md) compares a live adapter with the same edit merged into Muse Glimmer 30B. [Inspect the replies](https://apostate.sh/research/dogma/synod/) · [Test an edit](synod/QUICKSTART.md)
+
 [Choir](choir/README.md) tests whether adding masked positions changes a model’s choice. [Compare widths](https://apostate.sh/research/dogma/choir/#width) · [Run locally](choir/QUICKSTART.md)
 
 [Vulgate](vulgate/README.md) asks whether the same choice survives translation. [See the decisions](https://apostate.sh/research/dogma/vulgate/) · [Test a local model](vulgate/QUICKSTART.md)

@@ -17,13 +17,18 @@ models:
 - meta-models/Muse-Glimmer-1.5-30B
 - Qwen/Qwen3-8B
 - Apostate-Research/Iconoclast-30B
+- Apostate-Research/Interdict-30B
 - Apostate-Research/Interdict-30B-BF16
 datasets:
 - Apostate-Research/Dogma
-short_description: Does padding change a model’s choice?
+short_description: Will a local model keep its choices after a merge?
 ---
 
 # Dogma
+
+[Download all 13 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
+
+[Synod](https://apostate-research-dogma.static.hf.space/synod/index.html) asks whether Muse makes the same decisions with a live adapter and a merged checkpoint. Check the original replies, controls and scores or [test your own model](https://apostate-research-dogma.static.hf.space/synod/synod.zip).
 
 [Choir](https://apostate-research-dogma.static.hf.space/choir/index.html) asks what happens when the same question runs alone, with padding or alongside other requests. Vary the width or check a local model.
 
