@@ -137,7 +137,8 @@ def study(report):
 <p>We predicted at least six more winner replies when the winner’s fact came last, both with “lost to” (primary) and with “beat”. For specificity, we predicted that picking the earlier finisher twice would happen on at least six more questions for the winner than for the third-place runner.</p>
 {"".join(verdicts)}
 <p>{96 - len(report["input_mismatches"])}/96 input checks and {32 - len(report["replay_mismatches"])}/32 reverse replays matched. The files differ in quantization recipe. Both use the same underlying model.</p>
-<p><a href="{PLAN}">Registered plan</a> · <a href="{NOTES}">Study notes</a> · <a href="{DATA}">Raw data</a> · <a href="position.html">Earlier test</a></p></section>"""
+<p><a href="{PLAN}">Registered plan</a> · <a href="{NOTES}">Study notes</a> · <a href="{DATA}">Raw data</a> · <a href="position.html">Earlier test</a></p>
+<p>Next · <a href="ranking.html">Can asking for one finish order fix the mistake?</a></p></section>"""
 
 
 def examples(rows, arms):

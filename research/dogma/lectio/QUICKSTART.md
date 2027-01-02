@@ -2,6 +2,19 @@
 
 [Download lectio.zip](https://apostate.sh/research/dogma/lectio/lectio.zip). Checking the study and scoring replies require only Python 3.11 or newer. No model weights are in the kit.
 
+## Does a cached prompt get the same reply?
+
+With one idle local `llama-server` slot (`-np 1`), run the first command for the race 12 question. The second reads your own UTF-8 prompt and prints all eight replies as JSON.
+
+```sh
+python -BS lectio.zip cache
+python -BS lectio.zip cache question.txt --json
+```
+
+The default server is on port 8080. Change it with `--url http://127.0.0.1:8081`. The test uses llama.cpp’s native API and your model’s chat template. It renders once, then sends the same token IDs eight times at temperature zero with a 24-token limit. The [pinned Muse experiment](#one-list-or-three-questions) also fixes the template settings, answer prefix and weights.
+
+Each pair starts fresh. Pairs one and four allow reuse on the repeat. Pairs two and three start fresh both times. A change means the text, stop reason or generated token count differed within a pair. Check how often the fresh repeats changed before attributing a difference to reuse. If a reply reached the limit, the test only saw the beginning of that answer. Lectio stops if the server truncates the input or its token counts contradict the requested cache setting.
+
 ## What did a model edit keep?
 
 [Inspect the first test](https://apostate.sh/research/dogma/lectio/retention.html) or [the replication](https://apostate.sh/research/dogma/lectio/replication.html). Both reports work offline in the extracted ZIP. The same test works on any two local models.
@@ -71,6 +84,50 @@ python -BS kit/retention_recheck.py repeats
 Compare `repeats/retention-recheck.json` with the copy in the kit. A reply can differ without changing its grade. The replay lists both kinds of mismatch.
 
 For [sample 112](REPLICATE.md), add `--seed 112` to **each** of the four commands above and use fresh output directories. Compare files starting with `replication`. The question sample changes while the generation seed stays at 101. [Replication results](REPEATED.md)
+
+## One list or three questions?
+
+**[Inspect the recorded comparison](https://apostate.sh/research/dogma/lectio/ranking.html).** Each model gets 24 descriptions of 12 races. For each description, ask separately who finished first, second and fourth. Ask for the full order in one more request. Compare the same places both ways.
+
+**Without a model**, export both runs. Open `races.html` to see the individual answers behind each gain and loss.
+
+```sh
+python -BS lectio.zip example ora --ranking > ora.jsonl
+python -BS lectio.zip example gsq --ranking > gsq.jsonl
+python -BS lectio.zip score gsq.jsonl --ranking --against ora.jsonl --html races.html --json > scores.json
+```
+
+**Try a local model.** Replace my-model with the name on your chat server. Seed 119 gives you 12 fresh races. Drop `--seed 119` for the published sample. Each run takes 96 requests. Add `--resume` after an interruption.
+
+```sh
+python -BS lectio.zip run my-model mine.jsonl --ranking --seed 119 --html mine.html
+python -BS lectio.zip score mine.jsonl --ranking --check
+```
+
+For another inference engine, export `python -BS lectio.zip prompts --ranking --seed 119` and return one reply per ID. The list must contain all five original bibs once each, separated by whitespace. A malformed or truncated list misses all three places. The scorer never sorts or repairs an answer.
+
+**Read the decision.** Each run compares its own lists against its own single answers. The first-place question checks what the change might break. Only second and fourth count toward the gain. Use `--against` to show another run on the same sample alongside the trial.
+
+With `--check`, the trial exits 3 if any correct answer was lost. It exits 0 only for at least 12 net target gains, improvement in eight or more races, at least 12 direct first-place hits, at least 12 exact lists and no losses. Otherwise it exits 4 for insufficient evidence. Invalid input exits 1. The separate [order check](ORDER_GUARD.md) in `guard` cannot affect this decision. These are single-run checks. Run `python -BS lectio.zip` without arguments to verify the published replays and see whether the registered decision was withheld.
+
+**Reproduce the registered run.** With the [pinned runtime and both Muse files](#reproduce-the-three-gguf-runs), extract the kit. The collector adds 16 reverse replays per build. Compare the three `ranking` files in `study` with the kit.
+
+```sh
+mkdir study
+python -BS kit/collect_pairs.py ora ora.gguf study/ora --ranking
+python -BS kit/collect_pairs.py gsq gsq.gguf study/gsq --ranking
+python -BS kit/ranking.py study
+```
+
+**Check prompt reuse separately.** The [diagnostic](RANKING_CACHE.md) runs 32 requests per build on the four list prompts in the reverse controls. Its results never replace the original replies. The collector records how many tokens the server actually reused.
+
+```sh
+python -BS kit/ranking_cache.py run ora ora.gguf study/cache-ora.jsonl
+python -BS kit/ranking_cache.py run gsq gsq.gguf study/cache-gsq.jsonl
+python -BS kit/ranking_cache.py assemble study
+```
+
+[Predictions](RANKING.md) · [Results and limits](RANKING_RESULTS.md)
 
 ## Does wording change which runner the model picks?
 

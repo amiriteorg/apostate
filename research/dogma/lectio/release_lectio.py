@@ -17,6 +17,9 @@ import forms_study
 import pairs_study
 import position
 import position_reader
+import ranking
+import ranking_cache
+import ranking_reader
 import retention
 import retention_reader
 import retention_recheck
@@ -58,9 +61,13 @@ def build():
     bare = bare_study.verify(scenarios, report_pairs)
     races, order = position.verify()
     questions, last = wording.verify()
+    places, ranked = ranking.verify()
     records = ex.lines(read("results.jsonl"))
     src = {k: cli.asset(k) for k in cli.FILES}
     out = {
+        "ranking.html": ranking_reader.page(
+            places, ranking.ARMS, ranking.SEED, ranked, ranking_cache.verify(places)
+        ),
         "wording.html": wording_reader.page(
             questions, wording.ARMS, wording.SEED, last
         ),

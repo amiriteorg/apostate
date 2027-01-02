@@ -61,6 +61,15 @@ class Kit(unittest.TestCase):
                 timeout=30,
             )
 
+    def test_cache_cli_stays_local(self):
+        self.assertIn("UTF-8", self.invoke("cache", "--help"))
+        for url in (
+            "http://example.org",
+            "https://127.0.0.1",
+            "http://localhost@elsewhere.invalid",
+        ):
+            self.assertIn("local HTTP", self.invoke("cache", "--url", url, status=1))
+
     def test_retention_cli(self):
         prompts = list(
             map(json.loads, self.invoke("prompts", "--retention").splitlines())
@@ -202,6 +211,88 @@ class Kit(unittest.TestCase):
             self.invoke(*args, "--seed", 117, status=1)
             self.invoke(*args, "--check", status=1)
             self.invoke("example", "gemma", "--wording", status=1)
+
+    def test_ranking_prompt_processing(self):
+        rows = list(map(json.loads, self.files["ranking.jsonl"].splitlines()))
+        checks = json.loads(self.files["ranking-checks.json"])
+        lines = iter(self.files["ranking-prefill.txt"].decode().splitlines())
+        for arm in ("ora", "gsq"):
+            self.assertEqual(next(lines), arm)
+            reverse = checks["reverse"][arm]
+            observed = [r[arm] for r in rows] + reverse
+            reused = []
+            last = -1
+            for i, reply in enumerate(observed):
+                match = re.search(
+                    r"task (\d+) \| prompt eval time = .*?ms / +(\d+) tokens",
+                    next(lines),
+                )
+                self.assertIsNotNone(match)
+                task, processed = map(int, match.groups())
+                self.assertGreater(task, last)
+                last = task
+                if processed != reply["input"]:
+                    reused.append((i, reply["input"] - processed))
+            self.assertEqual(reused, [(len(rows), 211)])
+            self.assertEqual(rows[-1]["id"], reverse[0]["id"])
+            self.assertNotEqual(rows[-1][arm]["text"], reverse[0]["text"])
+        self.assertIsNone(next(lines, None))
+
+    def test_ranking_cli(self):
+        requests = list(
+            map(json.loads, self.invoke("prompts", "--ranking").splitlines())
+        )
+        self.assertEqual(len(requests), 96)
+        for q in requests:
+            self.assertEqual(set(q), {"id", "prompt", "limit", "prompt_sha"})
+            self.assertEqual(
+                q["prompt_sha"], hashlib.sha256(q["prompt"].encode()).hexdigest()
+            )
+        with tempfile.TemporaryDirectory() as root:
+            a, b, page = (Path(root) / k for k in ("ora", "gsq", "report.html"))
+            a.write_text(self.invoke("example", "ora", "--ranking"))
+            b.write_text(self.invoke("example", "gsq", "--ranking"))
+            actual = json.loads(
+                self.invoke(
+                    "score", b, "--ranking", "--against", a, "--json", "--html", page
+                )
+            )
+            stored = json.loads(self.files["ranking-scores.json"])
+            self.assertNotIn("checks", actual)
+            for name in ("scores", "guard"):
+                self.assertEqual(
+                    actual[name],
+                    {"reference": stored[name]["ora"], "trial": stored[name]["gsq"]},
+                )
+            self.assertEqual(actual["seed"], 118)
+            self.assertNotIn("Registered decision", page.read_text())
+            self.assertEqual(page.read_text().count('class="case"'), 24)
+            self.invoke("score", b, "--ranking", "--seed", 119, status=1)
+            self.invoke("example", "gemma", "--ranking", status=1)
+
+    def test_ranking_exit_codes(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "answers.jsonl"
+            rows = list(map(json.loads, self.files["ranking.jsonl"].splitlines()))
+            replies = list(
+                map(json.loads, self.invoke("example", "ora", "--ranking").splitlines())
+            )
+            for status in (0, 3, 4):
+                for q, r in zip(rows, replies, strict=True):
+                    r.update(text=q["expected"], finish="stop")
+                    if status != 4 and q["ask"] in ("second", "fourth"):
+                        r["text"] = "0"
+                    if status == 3 and q["ask"] == "list" and q["case"] == "race-1-top":
+                        r["text"] = ""
+                path.write_text("".join(json.dumps(r) + "\n" for r in replies))
+                stats = json.loads(
+                    self.invoke(
+                        "score", path, "--ranking", "--check", "--json", status=status
+                    )
+                )
+                self.assertEqual(
+                    len(stats["guard"]["trial"]["accepted"]), 23 if status == 3 else 24
+                )
 
     def test_retention_exit_codes(self):
         rows = list(map(json.loads, self.files["retention.jsonl"].splitlines()))

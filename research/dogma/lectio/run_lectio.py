@@ -12,6 +12,7 @@ from pathlib import Path
 import forms as formats
 import lectio as l
 import position
+import ranking
 import retention
 import score_lectio as score
 import verify_lectio
@@ -100,6 +101,20 @@ FILES = (
     "wording.jsonl",
     "wording-checks.json",
     "wording-scores.json",
+    "RANKING.md",
+    "RANKING_RESULTS.md",
+    "RANKING_CACHE.md",
+    "ranking_cache.py",
+    "ranking-cache.json",
+    "ranking-prefill.txt",
+    "ranking-interrupted.json",
+    "ORDER_GUARD.md",
+    "order_guard.py",
+    "ranking.py",
+    "ranking_reader.py",
+    "ranking.jsonl",
+    "ranking-checks.json",
+    "ranking-scores.json",
     "bare.py",
     "bare_study.py",
     "bare.jsonl",
@@ -165,6 +180,7 @@ def verify():
             "replication.html",
             "position.html",
             "wording.html",
+            "ranking.html",
         },
         "Incomplete kit",
     )
@@ -182,6 +198,7 @@ def verify():
     import element_study
     import forms_study
     import pairs_study
+    import ranking_cache
     import retention_recheck
     import retention_study
 
@@ -189,6 +206,7 @@ def verify():
     _, budget = budget_study.verify()
     _, repeat = budget_study.verify(replication=True)
     tasks, pair_report = pairs_study.verify()
+    places, ranked = ranking.verify()
     studies = {}
     for seed, name in retention.STUDIES.items():
         rows, stats = retention_study.verify(seed)
@@ -204,6 +222,8 @@ def verify():
         "retention": studies,
         "position": position.verify()[1],
         "wording": wording.verify()[1],
+        "ranking": ranked,
+        "ranking_cache": ranking_cache.verify(places)["result"],
         "bare": bare_study.verify(tasks, pair_report)[1],
     }
 
@@ -291,6 +311,8 @@ def requests(seed, budget=False, *, suite=None):
         return position.panel(seed)
     if suite == "wording":
         return wording.panel(seed)
+    if suite == "ranking":
+        return ranking.panel(seed)
     if suite == "forms":
         return formats.panel(seed)
     if budget or suite == "budget":
@@ -319,6 +341,12 @@ def example(arm, seed, *, budget=False, suite=None):
             "Use ora at seed 114 with --position",
         )
         source = "position.jsonl"
+    elif suite == "ranking":
+        check(
+            arm in ranking.ARMS and seed == ranking.SEED,
+            "Use ora or gsq at seed 118 with --ranking",
+        )
+        source = "ranking.jsonl"
     elif suite == "wording":
         check(
             arm in wording.ARMS and seed == wording.SEED,
@@ -421,6 +449,8 @@ def evaluate(seed, replies, against=None, *, budget=False, suite=None):
         from position import measure
     elif suite == "wording":
         from wording import measure
+    elif suite == "ranking":
+        from ranking import measure
     elif suite in ("pairs", "bare"):
         from pairs_study import measure
     elif suite == "forms":
@@ -501,6 +531,16 @@ def summary(seed, stats, arms):
 def main():
     cli = argparse.ArgumentParser(prog="lectio", description=__doc__)
     sub = cli.add_subparsers(dest="action")
+    probe = sub.add_parser(
+        "cache", help="compare eight replies on one local llama.cpp slot"
+    )
+    probe.add_argument(
+        "file", type=Path, nargs="?", help="UTF-8 prompt file. Defaults to race 12."
+    )
+    probe.add_argument("--url", default=trial.URL)
+    probe.add_argument(
+        "--json", action="store_true", help="include all eight raw replies"
+    )
     out = sub.add_parser("prompts", help="export prompts without solutions")
     demo = sub.add_parser("example", help="export one published run")
     demo.add_argument(
@@ -518,6 +558,7 @@ def main():
             *retention.STUDIES,
             position.SEED,
             wording.SEED,
+            ranking.SEED,
         ),
     )
     ask = sub.add_parser("run", help="use a local chat server")
@@ -537,6 +578,7 @@ def main():
             ("pairs", "ask two questions per scenario in plain text and JSON"),
             ("position", "move one fact in 12 races without changing the answer"),
             ("wording", "reverse the final comparison in 12 races"),
+            ("ranking", "compare three separate replies with one finish order"),
             (
                 "retention",
                 "check whether an edit keeps correct answers and complete pairs",
@@ -557,15 +599,19 @@ def main():
         parser.add_argument(
             "--json",
             action="store_true",
-            help="with --retention, --position or --wording, print scores and case IDs as JSON",
+            help="print scores and case IDs for retention, position, wording or ranking",
         )
         parser.add_argument(
             "--check",
             action="store_true",
-            help="with --retention --against, exit 3 for regression or 4 for insufficient evidence",
+            help="check the trial with --ranking or --retention --against. Exit 3 for regression or 4 for insufficient evidence",
         )
     a = cli.parse_args()
     try:
+        if a.action == "cache":
+            import ranking_cache
+
+            return ranking_cache.local_probe(trial.local(a.url), a.file, a.json)
         if a.action:
             default = {
                 None: ex.SEED,
@@ -575,6 +621,7 @@ def main():
                 "retention": retention.SEED,
                 "position": position.SEED,
                 "wording": wording.SEED,
+                "ranking": ranking.SEED,
                 "bare": pairs.SEED,
                 "elements": None,
             }[a.suite]
@@ -593,13 +640,13 @@ def main():
         elif a.action in ("score", "run"):
             if a.json:
                 check(
-                    a.suite in ("retention", "position", "wording"),
-                    "Use --json with --retention, --position or --wording",
+                    a.suite in ("retention", "position", "wording", "ranking"),
+                    "Use --json with --retention, --position, --wording or --ranking",
                 )
             if a.check:
                 check(
-                    a.suite == "retention" and a.against,
-                    "Use --check with --retention and --against",
+                    a.suite == "ranking" or (a.suite == "retention" and a.against),
+                    "Use --check with --retention and --against, or with --ranking",
                 )
             if a.html:
                 check(not a.html.exists(), "Choose a new report file")
@@ -635,6 +682,8 @@ def main():
                     import position_reader as reader
                 elif a.suite == "wording":
                     import wording_reader as reader
+                elif a.suite == "ranking":
+                    import ranking_reader as reader
                 else:
                     import budget_reader as reader
                 if a.json:
@@ -658,9 +707,12 @@ def main():
                 with a.html.open("xb") as f:
                     f.write(page)
             if a.check:
-                cli.exit(
-                    {"pass": 0, "regression": 3, "insufficient": 4}[stats["decision"]]
+                status = (
+                    ranking.decision(stats["scores"]["trial"])
+                    if a.suite == "ranking"
+                    else stats["decision"]
                 )
+                cli.exit({"pass": 0, "regression": 3, "insufficient": 4}[status])
         else:
             report = verify()
             print("Lectio · Qwen3.8 27B and Dissent · 240 answers")
@@ -734,6 +786,10 @@ def main():
             import wording_reader
 
             wording_reader.summary(wording.SEED, report["wording"], wording.ARMS)
+            import ranking_reader
+
+            ranking_reader.summary(ranking.SEED, report["ranking"], ranking.ARMS)
+            print(ranking_reader.cache_summary(report["ranking_cache"]))
     except (
         OSError,
         ValueError,

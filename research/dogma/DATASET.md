@@ -125,6 +125,10 @@ configs:
   data_files:
   - split: test
     path: lectio/wording.jsonl
+- config_name: lectio-ranking
+  data_files:
+  - split: test
+    path: lectio/ranking.jsonl
 - config_name: examen
   data_files:
   - split: test
@@ -261,7 +265,11 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 64 splits contain **26,278 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 65 splits contain **26,374 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**One list or three questions?**](https://apostate.sh/research/dogma/lectio/ranking.html) · [Sample 118](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-ranking/test) has 96 prompts with replies from both `ora` and `gsq`. Group by `case` for the four requests on each description. The `ask` field identifies first, second, fourth or the entire list. Group by `pair` for both descriptions of a race. The 12 races are the units for counting improvements. The `order` and `expected` fields are scoring keys. Send only `prompt` for inference.
+
+The lists improved total scores on both builds but lost some correct answers. Both builds changed one list on replay. We withheld the registered decision. The [32 controls](https://huggingface.co/datasets/Apostate-Research/Dogma/blob/main/lectio/ranking-checks.json), [server log excerpts](https://huggingface.co/datasets/Apostate-Research/Dogma/blob/main/lectio/ranking-prefill.txt) and [64 cache test replies](https://huggingface.co/datasets/Apostate-Research/Dogma/blob/main/lectio/ranking-cache.json) are separate from the scored data.
 
 [**Does wording change which runner the model picks?**](https://apostate.sh/research/dogma/lectio/wording.html) · [Sample 116](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-wording/test) has 96 prompts with replies from both `ora` and `gsq`. Group by `case` for the four versions of a question or `pair` for the eight requests per race. The `order` array is the finish order. The `last` comparison names first and second place (`top`) or third and fourth (`middle`). The `wording` field changes only the final comparison from “A beat B” to “B lost to A”. The [32 controls](https://huggingface.co/datasets/Apostate-Research/Dogma/blob/main/lectio/wording-checks.json) are separate.
 

@@ -35,7 +35,7 @@ short_description: Does asking for JSON change the answer?
 
 [Did the JSON regression repeat?](https://apostate-research-dogma.static.hf.space/lectio/replication.html) · We repeated the Iconoclast test on 72 new questions. Inspect losses on questions Muse first answered correctly in both formats.
 
-[Does the model follow the winner or the first number?](https://apostate-research-dogma.static.hf.space/lectio/wording.html) · Reverse the wording of one race result on two Muse builds. [Earlier fact-order test](https://apostate-research-dogma.static.hf.space/lectio/position.html)
+[One list or three questions?](https://apostate-research-dogma.static.hf.space/lectio/ranking.html) · Compare the same three finishing places on both Muse builds. [Why did a replay change?](https://apostate-research-dogma.static.hf.space/lectio/ranking.html#cache) · [Earlier wording test](https://apostate-research-dogma.static.hf.space/lectio/wording.html)
 
 [What did the edit keep?](https://apostate-research-dogma.static.hf.space/lectio/retention.html) · Follow the same 144 requests on Muse Glimmer 30B with Iconoclast off, on and off again. [Test your own edit](https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/QUICKSTART.md).
 

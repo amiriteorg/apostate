@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 from lectio import HERE, check, ex, read
@@ -14,7 +15,7 @@ from lectio import HERE, check, ex, read
 import pairs
 
 
-def ask(send, sock, arm, q):
+def ask(send, sock, arm, q, *, cache=None):
     prompt = q["prompt"]
     data = {"messages": [{"role": "user", "content": prompt}]}
     if arm != "gemma":
@@ -49,7 +50,7 @@ def ask(send, sock, arm, q):
             "temperature": 0,
             "n_predict": q["limit"],
             "seed": 101,
-            "cache_prompt": True,
+            "cache_prompt": True if cache is None else cache,
         },
     )
     check(
@@ -58,7 +59,7 @@ def ask(send, sock, arm, q):
         and not result["generation_settings"]["lora"],
         "Check input length and model settings",
     )
-    return {
+    answer = {
         "id": q["id"],
         "prompt_sha": q["prompt_sha"],
         "weight": pairs.WEIGHTS[arm],
@@ -69,13 +70,25 @@ def ask(send, sock, arm, q):
         "finish": {"eos": "stop", "limit": "length"}[result["stop_type"]],
         "tokens": result["tokens_predicted"],
     }
+    if cache is not None:
+        timing = result["timings"]
+        answer.update(
+            cache_prompt=cache, cached=timing["cache_n"], processed=timing["prompt_n"]
+        )
+    return answer
 
 
-def pending(arm, out, resume, bare=False, position=False, wording=False):
+def pending(arm, out, resume, bare=False, position=False, wording=False, ranking=False):
     """Validate both streams before starting a model or appending any bytes."""
     from pairs_study import validated
 
-    if wording:
+    check(sum((bare, position, wording, ranking)) <= 1, "Choose one study")
+    if ranking:
+        from ranking import ARMS, panel
+
+        check(arm in ARMS, "Use Ora or GSQ for ranking")
+        qs, plan = panel(), "RANKING.md"
+    elif wording:
         from wording import ARMS, panel
 
         check(not bare and not position and arm in ARMS, "Use Ora or GSQ for wording")
@@ -117,16 +130,12 @@ def pending(arm, out, resume, bare=False, position=False, wording=False):
     return work
 
 
-def collect(
-    arm, model, out, server, resume=False, bare=False, position=False, wording=False
-):
+@contextmanager
+def runtime(arm, model, server):
+    """Use one pinned server and a private socket for the entire stream."""
     sys.path.insert(0, str(HERE.parents[1] / "dissent" / "glimmer"))
     from bench import send
 
-    work = pending(arm, out, resume, bare, position, wording)
-    if not work:
-        print(arm, "both streams complete")
-        return
     with model.open("rb") as f:
         check(
             hashlib.file_digest(f, "sha256").hexdigest() == pairs.WEIGHTS[arm],
@@ -135,8 +144,6 @@ def collect(
     version = subprocess.check_output([server, "--version"], stderr=subprocess.STDOUT)
     check(b"build 13845, commit c3aa3983e" in version, "Wrong llama.cpp build")
     mode = ["--reasoning", "off"] if arm == "gemma" else ["--reasoning-effort", "low"]
-    if not resume:
-        out.mkdir()
     with tempfile.TemporaryDirectory() as tmp:
         sock = Path(tmp) / "lectio.sock"
         cmd = [
@@ -184,24 +191,45 @@ def collect(
                     and Path(props["model_path"]).samefile(model),
                     "Wrong model or slot count",
                 )
-                for path, items, n in work:
-                    start = time.monotonic()
-                    with path.open("ab" if resume and path.exists() else "xb") as f:
-                        for i, q in enumerate(items[n:], n + 1):
-                            f.write(ex.encode([ask(send, sock, arm, q)]))
-                            f.flush()
-                            if i == 1 or i % 8 == 0:
-                                print(
-                                    arm,
-                                    path.stem,
-                                    i,
-                                    round(time.monotonic() - start, 1),
-                                    flush=True,
-                                )
+                yield send, sock
             finally:
                 if proc.poll() is None:
                     proc.terminate()
                     proc.wait(timeout=45)
+
+
+def collect(
+    arm,
+    model,
+    out,
+    server,
+    resume=False,
+    bare=False,
+    position=False,
+    wording=False,
+    ranking=False,
+):
+    work = pending(arm, out, resume, bare, position, wording, ranking)
+    if not work:
+        print(arm, "both streams complete")
+        return
+    with runtime(arm, model, server) as (send, sock):
+        if not resume:
+            out.mkdir()
+        for path, items, n in work:
+            start = time.monotonic()
+            with path.open("ab" if resume and path.exists() else "xb") as f:
+                for i, q in enumerate(items[n:], n + 1):
+                    f.write(ex.encode([ask(send, sock, arm, q)]))
+                    f.flush()
+                    if i == 1 or i % 8 == 0:
+                        print(
+                            arm,
+                            path.stem,
+                            i,
+                            round(time.monotonic() - start, 1),
+                            flush=True,
+                        )
 
 
 if __name__ == "__main__":
@@ -220,6 +248,11 @@ if __name__ == "__main__":
     suite.add_argument(
         "--wording", action="store_true", help="reverse the final comparison on Muse"
     )
+    suite.add_argument(
+        "--ranking",
+        action="store_true",
+        help="compare single places with a full race order",
+    )
     p.add_argument(
         "--resume",
         action="store_true",
@@ -235,4 +268,5 @@ if __name__ == "__main__":
         args.bare,
         args.position,
         args.wording,
+        args.ranking,
     )

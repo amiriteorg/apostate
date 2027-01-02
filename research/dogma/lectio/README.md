@@ -1,5 +1,9 @@
 # Lectio
 
+**[Does a cached prompt get the same reply?](QUICKSTART.md#does-a-cached-prompt-get-the-same-reply)** Try `python -BS lectio.zip cache` against one local llama.cpp slot. Eight requests compare fresh and cached repeats of the same input.
+
+**[One finish order or three separate answers?](https://apostate.sh/research/dogma/lectio/ranking.html)** Check whether a shorter workflow keeps correct answers. [Plan](RANKING.md) · [Results](RANKING_RESULTS.md) · [Check a proposed order](ORDER_GUARD.md) · [Run locally](QUICKSTART.md#one-list-or-three-questions)
+
 **[Does wording change which runner the model picks?](https://apostate.sh/research/dogma/lectio/wording.html)** Reverse the final comparison in 12 races and inspect both Muse builds. [Plan](WORDING.md) · [Results](WORDING_RESULTS.md) · [Run locally](QUICKSTART.md#does-wording-change-which-runner-the-model-picks)
 
 **[Does fact order change the answer?](https://apostate.sh/research/dogma/lectio/position.html)** Move one sentence in a race description. Ask for the same finishing place twice. [Predictions](POSITION.md) · [Test a local model](QUICKSTART.md#does-fact-order-change-the-answer)

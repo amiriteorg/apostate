@@ -265,6 +265,8 @@ def check_run(browser, folder, width):
     n += check_position(p, folder)
     p.locator('a[href="wording.html"]').click()
     n += check_wording(p, folder)
+    p.locator('a[href="ranking.html"]').click()
+    n += check_ranking(p, folder)
     p.close()
     check(not errors, str(errors))
     print(
@@ -654,6 +656,87 @@ def check_wording(p, folder):
             == ["#" + q["pair"] for q in hits],
             "Wrong overlap links",
         )
+    return len(rows)
+
+
+def check_ranking(p, folder):
+    rows = list(map(json.loads, (folder / "ranking.jsonl").read_bytes().splitlines()))
+    p.locator('nav a[href="#race-1-top"]').click()
+    p.locator("#race-1-top[open]").wait_for()
+    p.evaluate("document.querySelectorAll('details').forEach(t => t.open=true)")
+    check(
+        p.evaluate("document.documentElement.scrollWidth <= innerWidth"),
+        "Ranking layout",
+    )
+    check(
+        p.evaluate(
+            """[...document.querySelectorAll('main a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))"""
+        ),
+        "Broken ranking link",
+    )
+    check(
+        p.locator(".case .prompt").all_text_contents() == [q["prompt"] for q in rows],
+        "Wrong ranking prompt",
+    )
+    arms = ("ora", "gsq")
+    check(
+        p.locator(".case .reply").all_text_contents()
+        == [q[a]["text"] for q in rows for a in arms],
+        "Wrong ranking reply",
+    )
+    cache = json.loads((folder / "ranking-cache.json").read_bytes())["streams"]
+    reverse = json.loads((folder / "ranking-checks.json").read_bytes())["reverse"]
+    check(
+        p.locator(".repeat").all_text_contents()
+        == [
+            f"First   {rows[-1][arm]['text']}\nRepeat  {reverse[arm][0]['text']}"
+            for arm in arms
+        ],
+        "Wrong original or replay",
+    )
+    check(
+        p.locator(".cache tbody tr").evaluate_all(
+            "(rows) => rows.map(row => Array.from(row.cells, c => c.textContent))"
+        )
+        == [
+            [
+                r["id"].removesuffix("/list").split("race-")[1].replace("-", " · "),
+                str(r["cached"]),
+                str(r["processed"]),
+                r["text"],
+            ]
+            for arm in arms
+            for r in cache[arm]
+        ],
+        "Wrong diagnostic prompt, token counts or reply",
+    )
+    totals = []
+    for arm in arms:
+        orders = {}
+        for q in rows:
+            if q["ask"] == "list" and q[arm]["finish"] == "stop":
+                items = q[arm]["text"].split()
+                if sorted(items) == sorted(q["order"]):
+                    orders[q["case"]] = items
+        for place, i in (("first", 0), ("second", 1), ("fourth", 3)):
+            group = [q for q in rows if q["ask"] == place]
+            direct = {q["case"] for q in group if correct(q, arm)}
+            ranked = {
+                q["case"]
+                for q in group
+                if q["case"] in orders and orders[q["case"]][i] == q["expected"]
+            }
+            totals += [
+                str(len(s))
+                for s in (
+                    direct,
+                    ranked,
+                    direct & ranked,
+                    direct - ranked,
+                    ranked - direct,
+                )
+            ]
+    check(p.locator(".places tbody td").all_text_contents() == totals, "Ranking totals")
     return len(rows)
 
 
