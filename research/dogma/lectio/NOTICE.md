@@ -2,6 +2,10 @@
 
 Apostate Research. Supported by [amiriteorg](https://github.com/amiriteorg).
 
+Sample 107 uses the [Royal Society of Chemistry periodic table](https://periodic-table.rsc.org/) to check element symbols and atomic numbers. Apostate Research wrote the questions and generated the other tasks.
+
+The smaller-model study uses [HuggingFaceTB/SmolLM2-1.7B-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct/tree/31b70e2e869a7173562077fd711b654946d38674). Element weights are whole-number roundings of the central values in [CIAAW's 2024 abridged table](https://ciaaw.org/abridged-atomic-weights.htm). They serve as possible wrong answers. The weights and tokenizer of the model are separate downloads.
+
 [p.e.w.’s Heretic](https://github.com/p-e-w/heretic) inspired this independent project. People who choose a model edit should be able to check for themselves what changed and which apparent improvements depend on a particular prompt.
 
 We used the [Qwen3.8 27B checkpoint](https://huggingface.co/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0) and our [Dissent 27B adapter](https://huggingface.co/Apostate-Research/Apostate-Dissent-27B-LoRA/tree/d0c2eb83711847eb6eff4e4a17b02131fe03b3ed) under their own terms. This kit contains no weights. The original model developers have no affiliation with this study.

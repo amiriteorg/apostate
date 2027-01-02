@@ -8,6 +8,11 @@ import zipfile
 import budget_reader
 import budget_study
 import check_muse
+import element_reader
+import element_study
+import forms
+import forms_reader
+import forms_study
 import run_lectio as cli
 import show_lectio
 import verify_lectio
@@ -34,13 +39,19 @@ def build():
     pilot, details = check_muse.verify()
     budget, results = budget_study.verify()
     repeat = budget_study.verify(replication=True)
+    tasks, report_forms = forms_study.verify()
+    atoms, report_elements = element_study.verify()
     records = ex.lines(read("results.jsonl"))
     src = {k: cli.asset(k) for k in cli.FILES}
     out = {
+        "elements.html": element_reader.page(atoms, ["reply"], None, report_elements),
         "index.html": show_lectio.page(records, ARMS, report),
         "muse.html": show_lectio.page(pilot, ("muse", "iconoclast"), muse=details),
         "budget.html": budget_reader.page(
             budget, budget_study.PAIR, 101, results, repeat
+        ),
+        "forms.html": forms_reader.page(
+            tasks, forms_study.PAIR, forms.SEED, report_forms
         ),
     }
     out["manifest.json"] = hashes({**src, **out})

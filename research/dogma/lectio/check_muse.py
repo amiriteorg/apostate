@@ -32,6 +32,40 @@ def check_receipt(receipt):
     )
 
 
+def load_streams(folder, questions):
+    """Attach the three ordered collector streams to the fresh questions."""
+    receipt = {"build": m.RUNTIME, "model": m.ORA, "adapter": m.EDIT, "probes": {}}
+    for arm in m.ARMS:
+        receipt["probes"][arm] = json.loads((folder / f"{arm}.json").read_bytes())
+        raw = ex.lines((folder / f"raw-{arm}.jsonl").read_bytes())
+        for q, a in zip(questions, raw, strict=True):
+            check(
+                a.pop("id") == q["id"] and a.pop("limit") == q["limit"],
+                "Wrong raw order or budget",
+            )
+            q[arm] = a
+    return receipt
+
+
+def check_row(q, row):
+    check(
+        set(row) == set(q) | set(m.ARMS) and all(q[k] == row[k] for k in q),
+        "Changed case " + q["id"],
+    )
+    for arm in m.ARMS:
+        a = row[arm]
+        check(
+            set(a) == {"input_sha", "text", "finish", "tokens"}
+            and re.fullmatch("[0-9a-f]{64}", a["input_sha"])
+            and a["input_sha"] == row["muse"]["input_sha"]
+            and type(a["tokens"]) is int
+            and 1 <= a["tokens"] <= q["limit"]
+            and (a["finish"] == "stop" or a["tokens"] == q["limit"]),
+            "Check input or token count for " + q["id"],
+        )
+        ex.digit(a)  # Validate text and finish reason even on the replay.
+
+
 def muse_report(raw, receipt):
     """Keep the exploratory sample separate from the registered predictions."""
     check_receipt(receipt)

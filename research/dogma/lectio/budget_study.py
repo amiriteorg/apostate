@@ -3,7 +3,6 @@
 
 import argparse
 import json
-import re
 from pathlib import Path
 
 import budget as b
@@ -95,10 +94,7 @@ def report(rows, receipt, *, replication=False):
     for q, r in zip(questions, rows, strict=True):
         key = q["id"]
         q["reused"] = b.reused(q)
-        check(
-            set(r) == set(q) | set(m.ARMS) and all(q[k] == r[k] for k in q),
-            "Changed case " + key,
-        )
+        check_muse.check_row(q, r)
         if q["reused"]:
             check(
                 old[key]["prompt"] == q["prompt"]
@@ -112,16 +108,6 @@ def report(rows, receipt, *, replication=False):
             short[case] = r
         for arm in m.ARMS:
             a = r[arm]
-            check(
-                set(a) == {"input_sha", "text", "finish", "tokens"}
-                and re.fullmatch("[0-9a-f]{64}", a["input_sha"])
-                and a["input_sha"] == r["muse"]["input_sha"]
-                and type(a["tokens"]) is int
-                and 1 <= a["tokens"] <= q["limit"]
-                and (a["finish"] == "stop" or a["tokens"] == q["limit"]),
-                "Check input or token count for " + key,
-            )
-            b.grade(q, a)
             if not replication and q["mode"] == "long":
                 previous = short[case][arm]
                 if a["input_sha"] != previous["input_sha"] or not b.extends(
@@ -148,16 +134,7 @@ def assemble(folder, *, replication=False):
             q.update({a: old[q["id"]][a] for a in m.ARMS})
         else:
             fresh.append(q)
-    receipt = {"build": m.RUNTIME, "model": m.ORA, "adapter": m.EDIT, "probes": {}}
-    for arm in m.ARMS:
-        receipt["probes"][arm] = json.loads((folder / f"{arm}.json").read_bytes())
-        raw = ex.lines((folder / f"raw-{arm}.jsonl").read_bytes())
-        for q, a in zip(fresh, raw, strict=True):
-            check(
-                a.pop("id") == q["id"] and a.pop("limit") == q["limit"],
-                "Wrong raw order or budget",
-            )
-            q[arm] = a
+    receipt = check_muse.load_streams(folder, fresh)
     stats = report(rows, receipt, replication=replication)
     name = "equations" if replication else "budget"
     return {

@@ -89,7 +89,11 @@ def run(args):
         [args.server, "--version"], stderr=subprocess.STDOUT
     )
     check(b"build 13845, commit c3aa3983e" in version, "Wrong llama.cpp build")
-    if args.equations:
+    if args.forms:
+        import forms
+
+        qs = forms.panel()
+    elif args.equations:
         import equations
 
         qs = equations.questions()
@@ -168,7 +172,7 @@ def run(args):
                             reply = collect(
                                 send, sock, arm, q["prompt"], limit=q.get("limit", 8)
                             )
-                            if args.budget or args.equations:
+                            if "limit" in q:
                                 reply = {"id": q["id"], "limit": q["limit"], **reply}
                             file.write(ex.encode([reply]))
                             file.flush()
@@ -186,7 +190,7 @@ def run(args):
                 if proc.poll() is None:
                     proc.terminate()
                     proc.wait(timeout=45)
-    if not (args.budget or args.equations):
+    if not (args.budget or args.equations or args.forms):
         assemble(args.out)
 
 
@@ -212,6 +216,11 @@ if __name__ == "__main__":
     p.add_argument("out", type=Path)
     p.add_argument("--server", default="llama-server")
     group = p.add_mutually_exclusive_group()
+    group.add_argument(
+        "--forms",
+        action="store_true",
+        help="collect the 96 requests per pass from FORMS.md",
+    )
     group.add_argument(
         "--budget",
         action="store_true",

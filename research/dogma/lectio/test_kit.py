@@ -274,6 +274,70 @@ class Kit(unittest.TestCase):
             f"On {len(losses)}, only Muse repeated".encode(), self.files["budget.html"]
         )
 
+    def test_forms_cli(self):
+        requests = list(map(json.loads, self.invoke("prompts", "--forms").splitlines()))
+        self.assertEqual(len(requests), 96)
+        self.assertTrue(all(q["limit"] == 24 and "expected" not in q for q in requests))
+        with tempfile.TemporaryDirectory() as root:
+            dest = Path(root)
+            for arm in ("muse", "iconoclast"):
+                replies = self.invoke("example", arm, "--forms")
+                (dest / arm).write_text(replies, encoding="utf-8")
+                for q, r in zip(
+                    requests, map(json.loads, replies.splitlines()), strict=True
+                ):
+                    for field in ("prompt_sha", "id", "limit"):
+                        self.assertEqual(q[field], r[field])
+            page = dest / "forms.html"
+            args = ("score", dest / "iconoclast", "--forms", "--against", dest / "muse")
+            text = self.invoke(*args, "--html", page)
+            self.assertIn("Reference → Trial", text)
+            html = page.read_text(encoding="utf-8")
+            self.assertEqual(html.count('class="case"'), 48)
+            self.assertNotIn("predicted", html)
+            self.assertIn("Plain → JSON", html)
+            self.invoke(*args, "--html", page, status=1)
+            self.invoke(*args, "--seed", 108, status=1)
+            self.invoke("example", "iconoclast", "--forms", "--seed", 101, status=1)
+            self.invoke("example", "dissent", "--forms", status=1)
+            self.invoke("prompts", "--forms", "--budget", status=2)
+
+    def test_forms_evidence(self):
+        import forms_study as study
+
+        rows, stats = study.verify()
+        self.assertEqual(stats["replay_mismatches"], [])
+        self.assertIsNotNone(stats["predictions"])
+        receipt = json.loads(self.files["forms-checks.json"])
+        self.assertEqual(len(rows), 96)
+        for r in rows:
+            self.assertEqual(r["muse"], r["off"])
+        rows[0]["off"]["text"] += "!"
+        bad = study.report(rows, receipt)
+        self.assertIsNone(bad["predictions"])
+        self.assertEqual(bad["replay_mismatches"], [rows[0]["id"]])
+        rows[0]["iconoclast"]["input_sha"] = "0" * 64
+        with self.assertRaises(ValueError):
+            study.report(rows, receipt)
+
+    def test_smol_examples(self):
+        with tempfile.TemporaryDirectory() as root:
+            p = Path(root)
+            for flag, size in (("--forms", 96), ("--elements", 132)):
+                example = self.invoke("example", "smol", flag)
+                self.assertEqual(len(example.splitlines()), size)
+                path = p / flag[2:]
+                path.write_text(example, encoding="utf-8")
+                html = path.with_suffix(".html")
+                self.invoke("score", path, flag, "--against", path, "--html", html)
+                page = html.read_text(encoding="utf-8")
+                self.assertNotIn("predicted", page)
+                self.assertIn("Reference", page)
+                self.assertEqual(page.count('class="case"'), size // 2)
+            self.invoke("prompts", "--elements", "--seed", 108, status=1)
+            self.invoke("example", "muse", "--elements", status=1)
+            self.invoke("example", "smol", "--budget", status=1)
+
     def test_budget_cli(self):
         requests = list(
             map(json.loads, self.invoke("prompts", "--budget").splitlines())

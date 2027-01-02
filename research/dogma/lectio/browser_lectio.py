@@ -247,7 +247,13 @@ def check_run(browser, folder, width):
     p.locator('a[href="index.html"]').click()
     check(p.locator("#study").count() == 1, "Back to Qwen")
     p.locator('a[href="budget.html"]').click()
-    n = check_limits(p, folder)
+    n = check_cases(
+        p, folder, ("budget", "equations"), ("balance-4A", "fresh-balance-10B")
+    )
+    p.locator('a[href="forms.html"]').click()
+    n += check_cases(p, folder, ("forms",), ("race-1A", "settings-6B"))
+    p.locator('a[href="elements.html"]').click()
+    n += check_elements(p, folder)
     p.close()
     check(not errors, str(errors))
     print(
@@ -258,10 +264,28 @@ def check_run(browser, folder, width):
     )
 
 
-def check_limits(p, folder):
-    p.locator('a[href="#room"]').click()
-    check(p.url.endswith("#room"), "Rooms link")
-    for anchor in ("balance-4A", "fresh-balance-10B"):
+def correct(q, arm):
+    """Independently count complete integers in the published table."""
+    if q[arm]["finish"] != "stop":
+        return False
+    try:
+        # Keep the list of pairs. Arrays decode to lists, objects to tuples.
+        got = json.loads(q[arm]["text"], object_pairs_hook=tuple)
+    except ValueError:
+        return False
+    if q["form"] == "json":
+        if not isinstance(got, tuple) or len(got) != 1 or got[0][0] != "answer":
+            return False
+        got = got[0][1]
+    return type(got) is int and str(got) == q["expected"]
+
+
+def check_cases(p, folder, datasets, anchors):
+    forms = "forms" in datasets
+    target = "#changes" if forms else "#room"
+    p.locator(f'a[href="{target}"]').click()
+    check(p.url.endswith(target), "Study link")
+    for anchor in anchors:
         p.evaluate("id => {location.hash=id}", anchor)
         p.locator("#" + anchor + "[open]").wait_for()
     found = p.evaluate("""() => {
@@ -275,18 +299,21 @@ def check_limits(p, folder):
         }))
     }""")
     check(
-        len(found) == 60
+        len(found) == (48 if forms else 60)
         and p.evaluate("document.documentElement.scrollWidth <= innerWidth"),
-        "Limits width or count",
+        "Report width or count",
     )
     groups = {}
-    for name in ("budget", "equations"):
+    for name in datasets:
         for row in map(
             json.loads, (folder / (name + ".jsonl")).read_bytes().splitlines()
         ):
             groups.setdefault(row["id"].split("/")[0], []).append(row)
     for view, rows in zip(found, groups.values(), strict=True):
         check(view["link"] == "#" + view["anchor"], "Case link")
+        if forms:
+            rows.sort(key=lambda q: q["form"] == "json")
+            check(view["anchor"] == rows[0]["case"], "Wrong question")
         for i, q in enumerate(rows):
             check(
                 q["prompt"] == view["stem"] + "\n" + view["instructions"][i],
@@ -301,7 +328,54 @@ def check_limits(p, folder):
                 view["controls"][i] == (q["off"]["text"] or "(empty)"),
                 "Switch-off reply",
             )
+    if forms:
+        counts = p.locator("table tbody").evaluate(
+            "t=>[...t.rows].map(r=>[...r.cells].slice(1).map(c=>Number(c.textContent)))"
+        )
+        tasks = ("race", "python", "recall", "settings")
+        for task, cells in zip(tasks, counts, strict=True):
+            expected = [
+                sum(
+                    correct(q, arm)
+                    for pair in groups.values()
+                    for q in pair
+                    if q["task"] == task and q["form"] == form
+                )
+                for arm in ("muse", "iconoclast")
+                for form in ("plain", "json")
+            ]
+            check(cells == expected, "Wrong table scores")
     return sum(map(len, groups.values()))
+
+
+def check_elements(p, folder):
+    p.locator('a[href="#Mg-number"]').first.click()
+    p.locator("#Mg-number[open]").wait_for()
+    check(p.locator('a[href="#prefix"]').count() == 1, "Missing intervention")
+    views = p.evaluate("""() => {
+        for(const d of document.querySelectorAll('details'))d.open=true;
+        return [...document.querySelectorAll('details.case')].map(d=>({
+            anchor:d.id,stem:d.querySelector(':scope > pre').textContent,
+            instructions:[...d.querySelectorAll('h4+p')].map(e=>e.textContent),
+            replies:[...d.querySelectorAll('div pre')].map(e=>e.textContent)
+        }))
+    }""")
+    check(
+        len(views) == 66
+        and p.evaluate("document.documentElement.scrollWidth <= innerWidth"),
+        "Element count or width",
+    )
+    rows = list(map(json.loads, (folder / "elements.jsonl").read_bytes().splitlines()))
+    for i, q in enumerate(rows):
+        v = views[i // 2]
+        check(v["anchor"] == q["case"] + "-" + q["task"], "Wrong symbol")
+        check(
+            v["stem"] + "\n" + v["instructions"][i % 2] == q["prompt"], "Element prompt"
+        )
+        check(v["replies"][i % 2] == q["reply"]["text"], "Element reply")
+    p.locator('a[href="#Ba-protons"]').click()
+    check(p.url.endswith("#Ba-protons"), "Last case")
+    return len(rows)
 
 
 def personal(browser):

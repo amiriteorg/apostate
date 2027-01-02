@@ -10,7 +10,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
-[**Lectio**](https://apostate.sh/research/dogma/lectio/) · Change a word on Qwen or [give Muse Glimmer 30B more tokens](https://apostate.sh/research/dogma/lectio/budget.html). Check the calculation and the final answer separately. [Test your own model](research/dogma/lectio/QUICKSTART.md).
+[**Lectio**](https://apostate.sh/research/dogma/lectio/) · [Does asking for JSON change the answer?](https://apostate.sh/research/dogma/lectio/forms.html) Check Muse and Iconoclast, then [change one field name on SmolLM2](https://apostate.sh/research/dogma/lectio/elements.html#fields). [Test your own model](research/dogma/lectio/QUICKSTART.md).
 
 [**Examen**](https://apostate.sh/research/dogma/examen/) · Change one digit. Can your model solve both versions? [Run 40 pairs locally](research/dogma/examen/QUICKSTART.md).
 

@@ -81,6 +81,26 @@ configs:
   data_files:
   - split: test
     path: lectio/equations.jsonl
+- config_name: lectio-forms
+  data_files:
+  - split: test
+    path: lectio/forms.jsonl
+- config_name: lectio-smol
+  data_files:
+  - split: test
+    path: lectio/smol-pilot.jsonl
+- config_name: lectio-elements
+  data_files:
+  - split: test
+    path: lectio/elements.jsonl
+- config_name: lectio-prefix
+  data_files:
+  - split: test
+    path: lectio/prefix.jsonl
+- config_name: lectio-fields
+  data_files:
+  - split: test
+    path: lectio/fields.jsonl
 - config_name: examen
   data_files:
   - split: test
@@ -217,7 +237,11 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 53 splits contain **25,312 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 58 splits contain **25,702 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**One fact, four ways to ask**](https://apostate.sh/research/dogma/lectio/elements.html) · Follow SmolLM2 from [a 96-request pilot](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-smol/test) to [33 fresh elements](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-elements/test). Check [the scores for each digit](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-prefix/test) in a separate experiment that controls the start of the reply.
+
+[**Does asking for JSON change the answer?**](https://apostate.sh/research/dogma/lectio/forms.html) Inspect [96 requests](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-forms/test). Each question appears twice, once for a plain integer and once for JSON. Read every reply from Muse Glimmer 30B with Iconoclast off, on and off again.
 
 [**Does a longer answer help?**](https://apostate.sh/research/dogma/lectio/budget.html) Inspect [120 requests on balances and room lookups](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-budget/test) and [40 requests on fresh balances](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-equations/test). Each record includes replies from Muse Glimmer 30B with Iconoclast off, on and off again.
 
@@ -268,6 +292,14 @@ Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpo
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
 
 ## Lectio
+
+`lectio-fields` repeats the 33 symbols in reverse with the plain instruction. All starts have six tokens. Token four names the field, either `answer`, `value` or `weight`. Each field stores the digit scores in the same order as `lectio-prefix`. [Plan and controls](https://github.com/amiriteorg/apostate/blob/9886adaa6208d15ec42233df7999524ebc535b63/research/dogma/lectio/FIELDS.md)
+
+`lectio-smol` contains SmolLM2's exploratory sample 108. The recall questions suggested a hypothesis about confusing atomic number with atomic weight. `lectio-elements` tests 33 different elements. Each symbol has two questions, each in two forms. Join on `case`, which holds the symbol. Each `reply` contains the text, stop status and generated token IDs. [Protocol](https://github.com/amiriteorg/apostate/blob/7fd5364b1bb43278809bd5109ab1b8c9a96c0abd/research/dogma/lectio/ELEMENTS.md) · [Reverse-order replays](lectio/smol-replay.json)
+
+`lectio-prefix` reuses those 33 atomic-number questions. Each symbol has four arrays. The first part of the name is the user request (`plain` or `json`). The second selects the assistant start (`empty` or `prefix`). Array zero gives the scores for tens digits 1–9. Array one gives the scores for units 0–9 after the chosen tens digit. Take the first maximum in each array. These are constrained choices. The [registered intervention](https://github.com/amiriteorg/apostate/blob/442195db581ed2e15814fc8cc423a3c19a5f2f36/research/dogma/lectio/PREFIX.md) tests the two decisions separately from formatting.
+
+`lectio-forms` contains 48 questions in 24 related pairs across race order, Python loops, atomic numbers and local settings. Join the two formats on `case`. Within each task the A and B questions have different correct answers. `expected` stores the integer as text. Each model gets 24 tokens. `muse`, `iconoclast` and `off` contain the original reply, completion status, token count and prompt hash after templating. Compare integers only where both replies follow the requested format. See the [registered rules](https://github.com/amiriteorg/apostate/blob/432c9c433e7ae9c222eeb07f0f2285c3602eaf5a/research/dogma/lectio/FORMS.md) and [results](https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/JSON.md).
 
 The `lectio` split contains three requests per transaction. Join on `seed` and `id`, then compare `reading` across `units`, `last` and `whole`. The first two change one word and keep the same output rule. The third asks for a full two-digit balance. `pair` links two starting amounts that differ by one digit. Keep the two sets of ten pairs separate.
 

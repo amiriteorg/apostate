@@ -6,9 +6,7 @@ from html import escape
 import budget as b
 import budget_study as study
 import equations
-import run_lectio as cli
-from lectio import read
-from show_lectio import KIT, NAMES
+from show_lectio import KIT, NAMES, case_block, document
 
 TITLE = {"balance": "Balances", "room": "Rooms"}
 LABEL = {"short": "Direct · 8", "long": "Direct · 64", "steps": "Steps · 64"}
@@ -97,6 +95,16 @@ def pair(i):
     return f"{i % 20 // 2 + 1}{'AB'[i % 2]}"
 
 
+def answer(q, reply):
+    status = b.grade(q, reply)
+    label = STATUS[status]
+    if equations.faithful(q, reply):
+        label += " · Verified equation"
+    if study.missing_line(q, reply):
+        label += " · Correct equation, missing final line"
+    return status, label
+
+
 def cases(rows, arms, prefix=""):
     items = {}
     for q in rows:
@@ -119,39 +127,16 @@ def cases(rows, arms, prefix=""):
         tag = " · ".join(changes)
         if tag:
             tag = f" · <strong>{tag}</strong>"
-        stem = first["prompt"].rsplit("\n", 1)[0]
         parts.append(
-            f'<details class="case" id="{anchor}"><summary>{label} · Answer {first["expected"]}{tag}</summary>'
-            f'<p><a href="#{anchor}">Link to this case</a></p><pre>{escape(stem)}</pre>'
-        )
-        for q in group:
-            instruction = q["prompt"].rsplit("\n", 1)[1]
-            parts.append(
-                f"<h4>{LABEL[q['mode']]} tokens</h4><p>{escape(instruction)}</p>"
+            case_block(
+                anchor,
+                f"{label} · Answer {first['expected']}{tag}",
+                group,
+                arms,
+                lambda q: LABEL[q["mode"]] + " tokens",
+                answer,
             )
-            for a in arms:
-                reply = q[a]
-                status = b.grade(q, reply)
-                count = f" · {reply['tokens']} tokens" if "tokens" in reply else ""
-                verified = (
-                    " · Verified equation" if equations.faithful(q, reply) else ""
-                )
-                if study.missing_line(q, reply):
-                    verified = " · Correct equation, missing final line"
-                parts.append(
-                    f'<div class="{status}"><b>{NAMES[a]}</b> · {STATUS[status]}{verified}{count}'
-                    f"<pre><span>{escape(reply['text']) or '(empty)'}</span></pre></div>"
-                )
-        if "off" in first:
-            parts.append("<details><summary>After switching off Iconoclast</summary>")
-            for q in group:
-                reply = q["off"]
-                parts.append(
-                    f"<p>{LABEL[q['mode']]} · {reply['finish']} · {reply['tokens']} tokens</p>"
-                    f"<pre><span>{escape(reply['text']) or '(empty)'}</span></pre>"
-                )
-            parts.append("</details>")
-        parts.append("</details>")
+        )
     return "".join(parts)
 
 
@@ -247,30 +232,16 @@ def page(rows, arms, seed, report=None, repeat=None):
                     "Muse Glimmer 30B and its Iconoclast edit wrote the same correct equation on all 40 balances when asked for a step. "
                     f'On {count}, only Muse repeated the total as requested. <a href="#fresh-balance-1A">Read both replies.</a>'
                 )
-        links = '<a href="index.html">Wording test</a> · <a href="muse.html">Muse pilot</a> · '
+        links = '<a href="forms.html">Plain or JSON?</a> · <a href="index.html">Wording test</a> · <a href="muse.html">Muse pilot</a> · '
         download = "lectio.zip"
     else:
         intro = " · ".join(
             f"{NAMES[a]} — {escape(str(rows[0][a].get('model') or a))}" for a in arms
         )
         links, download = "", KIT
-    shell = read("index.html.in").decode()
-    header = shell.split("<title>", 1)[0]
-    brand = shell.split("<header>", 1)[1].split("</header>", 1)[0]
-    footer = shell.split("<footer>", 1)[1].split("</footer>", 1)[0]
-    return f"""{header}<title>Lectio · Answer limits · Apostate Research</title>
-<style>
-{cli.asset("style.css").decode()}
-table{{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}}
-nav{{display:flex;flex-wrap:wrap;gap:.3em 1em}}
-td,th{{text-align:right;padding:.35rem .1rem;border-bottom:1px solid var(--line)}}
-th:first-child{{text-align:left}}tbody tr:first-child th{{padding-top:1rem}}
-li{{margin:.6em 0}}h4{{margin-bottom:0}}.case{{border-bottom:1px solid var(--line);padding-bottom:.65em}}
-.case div{{border-left:2px solid var(--red);padding-left:.7em}}.case .right{{border-color:var(--ink)}}
-.case pre{{margin:.35em 0 1em}}.case:target summary{{color:var(--red)}}
-@media(max-width:440px){{table{{font-size:.84rem}}}}
-</style><body><header>{brand}</header>
-<main><h1>Do more tokens help?</h1>
+    return document(
+        "Answer limits",
+        f"""<h1>Do more tokens help?</h1>
 <p>{intro}</p>
 <p>Ask for two digits. Raise the limit from 8 to 64 tokens. Then keep 64 and ask for one short step before the answer.</p>
 <nav><a href="#balance">Balances</a><a href="#room">Rooms</a><a href="#calculations">Equations</a><a href="#run">Run locally</a></nav>
@@ -287,12 +258,5 @@ li{{margin:.6em 0}}h4{{margin-bottom:0}}.case{{border-bottom:1px solid var(--lin
 <p>Sample {seed} · Each pair changes the starting balance or the visitor. Open a case to read all three requests and answers.</p>
 {cases(rows, arms)}
 {("<h2>Sample 106 · Fresh transactions</h2>" + cases(repeat[0], arms, "fresh-")) if repeat else ""}
-</section></main>
-<footer>{footer}</footer>
-<script>
-function locate(){{
-  const item=document.getElementById(location.hash.slice(1));
-  if(item && item.matches("details.case")){{item.open=true;item.scrollIntoView()}}
-}}
-addEventListener("hashchange",locate);locate()
-</script></body></html>""".encode()
+</section>""",
+    )

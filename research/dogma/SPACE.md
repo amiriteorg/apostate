@@ -28,14 +28,16 @@ models:
 - Apostate-Research/Apostate-Diptych-27B-LoRA
 datasets:
 - Apostate-Research/Dogma
-short_description: Does a model edit still help when you change one word?
+short_description: Does asking for JSON change the answer?
 ---
 
 # Dogma
 
+[One fact, four ways to ask](https://apostate-research-dogma.static.hf.space/lectio/elements.html) · On SmolLM2, check what happens when you change only the name of a JSON field. [Read the study](https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/JSON.md).
+
 [Download all 21 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
 
-[Lectio](https://apostate-research-dogma.static.hf.space/lectio/index.html) tests a one-word change on Qwen3.8 27B and Dissent. In [Do more tokens help?](https://apostate-research-dogma.static.hf.space/lectio/budget.html), check Muse Glimmer 30B with Iconoclast off and on. Compare 8 tokens, 64 tokens and a request for one short step. [Test your own model offline](https://apostate-research-dogma.static.hf.space/lectio/lectio.zip).
+[Lectio](https://apostate-research-dogma.static.hf.space/lectio/index.html) · [Does asking for JSON change the answer?](https://apostate-research-dogma.static.hf.space/lectio/forms.html) Inspect 48 questions on Muse Glimmer 30B and Iconoclast, [try a higher token limit](https://apostate-research-dogma.static.hf.space/lectio/budget.html) or [test your own model offline](https://apostate-research-dogma.static.hf.space/lectio/lectio.zip).
 
 [Examen](https://apostate-research-dogma.static.hf.space/examen/index.html) changes one digit in 40 pairs. Try a balance, a Python loop, a route or a setting. [Download the local runner](https://apostate-research-dogma.static.hf.space/examen/examen.zip) to compare your own models.
 

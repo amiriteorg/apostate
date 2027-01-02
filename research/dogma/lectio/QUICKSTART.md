@@ -2,6 +2,54 @@
 
 [Download lectio.zip](https://apostate.sh/research/dogma/lectio/lectio.zip). Checking the study and scoring replies require only Python 3.11 or newer. No model weights are in the kit.
 
+## Does asking for JSON change the answer?
+
+[Inspect the 48 questions](https://apostate.sh/research/dogma/lectio/forms.html) or open `forms.html` inside the extracted kit. Each question has two versions. One asks for an integer and the other asks for a JSON object with one field named `answer`. Each gets 24 tokens. The tasks cover race results, Python loops, atomic numbers and the owner's settings for a local model.
+
+To try it without a model, run these commands next to the ZIP and open `report.html`.
+
+```sh
+python -BS lectio.zip example muse --forms > muse.jsonl
+python -BS lectio.zip example iconoclast --forms > iconoclast.jsonl
+python -BS lectio.zip score iconoclast.jsonl --forms --against muse.jsonl --html report.html
+```
+
+For a live run use your model name on a local OpenAI-compatible chat server. The first command works on its own. Add the second to compare another model on exactly the same questions.
+
+```sh
+python -BS lectio.zip run my-base original.jsonl --forms --seed 108 --html original.html
+python -BS lectio.zip run my-edit changed.jsonl --forms --seed 108 --against original.jsonl --html changes.html
+```
+
+Each run sends 96 independent requests to `http://127.0.0.1:8080/v1`. Change the port with `--url`. Use the same template and settings for both models. Leave schema enforcement off to test whether the model follows the prompt. After an interruption add `--resume` to the same command. Keep the weights fixed while resuming.
+
+The default sample 107 reproduces the published questions. Changing the seed varies the examples within the same templates. Elements may repeat between samples. For other engines, export `python -BS lectio.zip prompts --forms --seed 108 > tasks.jsonl`. Keep each `id`, `prompt_sha` and `limit`, add `text` and `finish` (`stop` or `length`), then run `python -BS lectio.zip score answers.jsonl --forms --seed 108 --html results.html`.
+
+The table gives a point for the correct integer in the requested format. “Changed numbers” compares values only where both replies follow the instructions. Open “Excluded” cases to diagnose cutoffs and formatting problems. The generator and thresholds are in [FORMS.md](FORMS.md).
+
+## Check a fact four ways
+
+Open [the element study](https://apostate.sh/research/dogma/lectio/elements.html) or `elements.html` in the kit. The 33 symbols are fixed. Asking for an atomic number or a proton count gives the same answer key. Ask each question in plain text and JSON for 132 requests total.
+
+```sh
+python -BS lectio.zip example smol --elements > smol.jsonl
+python -BS lectio.zip score smol.jsonl --elements --html elements-report.html
+python -BS lectio.zip run my-model local.jsonl --elements --against smol.jsonl --html compare.html
+```
+
+Only the last command needs a model server. Use `--resume` to continue a run. Use `prompts --elements` for questions without solutions. To replay SmolLM2's earlier pilot use `example smol --forms`, then `score` with `--forms`. The output file records sample 108.
+
+The local runner tests complete replies. To reproduce the separate digit experiments, extract the ZIP to `kit`. Use a local copy of [the exact SmolLM2 snapshot](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct/tree/31b70e2e869a7173562077fd711b654946d38674) at `smol`. We used PyTorch 2.16.0+cpu and Transformers 5.27.1. The collectors check every pinned file and load offline.
+
+```sh
+python -B kit/collect_elements.py smol atom-run
+python -BS kit/element_study.py atom-run
+python -B kit/prefix.py smol prefix.jsonl
+python -B kit/field_names.py smol fields.jsonl
+```
+
+Compare `atom-run/elements.jsonl`, `atom-run/elements-scores.json`, `atom-run/smol-replay.json`, `prefix.jsonl` and `fields.jsonl` with the files in the kit. The last two experiments use the bundled natural replies and the previous intervention as references. Exact scores may vary across environments. [Read the controls](JSON.md).
+
 ## Test the answer limit
 
 Open [Do more tokens help?](https://apostate.sh/research/dogma/lectio/budget.html) or open `budget.html` in the extracted ZIP. Expand a case to see the requests and every recorded reply. The main score requires the correct two digits alone on the last line. The equation check tests each amount and sign separately.
@@ -104,7 +152,7 @@ python -BS kit/muse_lectio.py ora.gguf iconoclast.gguf pilot-run
 
 The script verifies both weight files and the runtime build. It starts a private Unix socket, asks all 60 questions with Iconoclast off, on and off again, then shuts down the process. Compare `pilot-run/muse.jsonl` and `pilot-run/muse-checks.json` with the files in the kit. The Qwen replay requirements apply only to the registered Qwen study.
 
-## Reproduce the two follow-ups
+## Reproduce the follow-ups
 
 Use the same weights and runtime. Extract the ZIP to `kit` and leave the bundled pilot records intact. Each collection needs a new directory.
 
@@ -113,6 +161,8 @@ python -BS kit/muse_lectio.py ora.gguf iconoclast.gguf limits-run --budget
 python -BS kit/budget_study.py limits-run
 python -BS kit/muse_lectio.py ora.gguf iconoclast.gguf equations-run --equations
 python -BS kit/budget_study.py equations-run --equations
+python -BS kit/muse_lectio.py ora.gguf iconoclast.gguf forms-run --forms
+python -BS kit/forms_study.py forms-run
 ```
 
-In the first directory, compare `budget.jsonl`, `budget-checks.json` and `budget-scores.json` with the kit. The first 20 rows reuse the bundled eight-token pilot. In the second directory compare the three `equations` files. The raw streams and switch probes remain separate. Both experiments use greedy decoding with generation seed 101. Sample 106 changes the transactions.
+Compare the three files for each study with the kit. The first directory contains `budget.jsonl`, `budget-checks.json` and `budget-scores.json`. Its first 20 rows reuse the bundled eight-token pilot. The next two directories use the prefixes `equations` and `forms`. The raw streams and switch probes remain separate. All three experiments use greedy decoding with generation seed 101. Sample 106 changes the transactions. Sample 107 supplies the four new tasks.

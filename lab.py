@@ -98,6 +98,7 @@ def main():
         ("Dogma offline library", "research/dogma/library.py"),
         ("Lectio tests", "research/dogma/lectio/test_lectio.py"),
         ("Lectio limits", "research/dogma/lectio/test_budget.py"),
+        ("Lectio JSON", "research/dogma/lectio/test_forms.py"),
         ("Lectio kit", "research/dogma/lectio/test_kit.py"),
         ("Lectio release", "research/dogma/lectio/release_lectio.py"),
         ("Examen tasks", "research/dogma/examen/test_exam.py"),

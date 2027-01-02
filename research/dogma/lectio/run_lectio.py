@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Lectio · vary one word, then request the complete answer."""
+"""Lectio · compare wording, answer limits and integer versus JSON replies."""
 
 import argparse
 import http.client
@@ -9,6 +9,7 @@ import sys
 import zipfile
 from pathlib import Path
 
+import forms as formats
 import lectio as l
 import score_lectio as score
 import verify_lectio
@@ -46,6 +47,30 @@ FILES = (
     "EQUATIONS.md",
     "BUDGET.md",
     "RESULTS.md",
+    "forms.py",
+    "forms_study.py",
+    "forms_reader.py",
+    "forms.jsonl",
+    "forms-checks.json",
+    "forms-scores.json",
+    "FORMS.md",
+    "JSON.md",
+    "elements.py",
+    "elements.jsonl",
+    "elements-scores.json",
+    "collect_elements.py",
+    "element_study.py",
+    "element_reader.py",
+    "ELEMENTS.md",
+    "PREFIX.md",
+    "prefix.py",
+    "prefix.jsonl",
+    "FIELDS.md",
+    "field_names.py",
+    "fields.jsonl",
+    "smol-pin.json",
+    "smol-pilot.jsonl",
+    "smol-replay.json",
     "score_lectio.py",
     "verify_lectio.py",
     "run_lectio.py",
@@ -77,7 +102,15 @@ def asset(name):
 def verify():
     receipt = json.loads(l.read("manifest.json"))
     check(
-        set(receipt) == {*FILES, "index.html", "muse.html", "budget.html"},
+        set(receipt)
+        == {
+            *FILES,
+            "index.html",
+            "muse.html",
+            "budget.html",
+            "forms.html",
+            "elements.html",
+        },
         "Incomplete kit",
     )
     if zipfile.is_zipfile(sys.argv[0]):
@@ -90,6 +123,8 @@ def verify():
         check(ex.sha(asset(f)) == h, "Changed " + f)
     import budget_study
     import check_muse
+    import element_study
+    import forms_study
 
     _, muse = check_muse.verify()
     _, stats = budget_study.verify()
@@ -99,6 +134,8 @@ def verify():
         "muse": muse,
         "budget": stats,
         "equations": repeat,
+        "forms": forms_study.verify()[1],
+        "elements": element_study.verify()[1],
     }
 
 
@@ -166,34 +203,63 @@ def questions(seed):
     return [q for g in groups.values() for q in g]
 
 
-def requests(seed, budget):
-    if budget:
+def requests(seed, budget=False, *, suite=None):
+    if suite == "elements":
+        from elements import inputs
+
+        check(seed is None, "The 33 elements are fixed. Omit --seed")
+        return inputs()
+    check(type(seed) is int, "Expected an integer seed")
+    if suite == "forms":
+        return formats.panel(seed)
+    if budget or suite == "budget":
         from budget import panel
 
         return panel(seed)
+    check(suite is None, "Unknown test")
     return questions(seed)
 
 
-def prompts(seed, *, budget=False):
-    return [{**identity(q), "prompt": q["prompt"]} for q in requests(seed, budget)]
+def prompts(seed, **options):
+    return [{**identity(q), "prompt": q["prompt"]} for q in requests(seed, **options)]
 
 
-def example(arm, seed, *, budget=False):
-    source = "results.jsonl" if arm in l.ARMS else "muse.jsonl"
-    check(seed in (l.SEEDS if arm in l.ARMS else (101,)), "Wrong sample for " + arm)
-    if budget:
-        check(arm not in l.ARMS, "Use muse, iconoclast or off with --budget")
-        source = "budget.jsonl"
+def example(arm, seed, *, budget=False, suite=None):
+    field = arm
+    if arm == "smol":
+        check(
+            (suite, seed) in (("forms", 108), ("elements", None)),
+            "Use smol with --forms at seed 108 or --elements",
+        )
+        source = "smol-pilot.jsonl" if suite == "forms" else "elements.jsonl"
+        field = "reply"
+    elif arm in l.ARMS:
+        check(
+            not budget and suite is None and seed in l.SEEDS, "Wrong sample for " + arm
+        )
+        source = "results.jsonl"
+    else:
+        check(
+            suite != "elements" and seed == (formats.SEED if suite == "forms" else 101),
+            "Wrong sample for " + arm,
+        )
+        source = (
+            "forms.jsonl"
+            if suite == "forms"
+            else "budget.jsonl"
+            if budget or suite == "budget"
+            else "muse.jsonl"
+        )
     return [
         {
             **identity(q),
             "seed": seed,
             "model": arm,
-            "text": q[arm]["text"],
-            "finish": q[arm]["finish"],
+            "text": q[field]["text"],
+            "finish": q[field]["finish"],
         }
         for q in ex.lines(l.read(source))
-        if budget or q["seed"] == seed
+        if source != "results.jsonl" or q["seed"] == seed
     ]
 
 
@@ -205,8 +271,8 @@ def validate(q, r):
     ex.digit(r)
 
 
-def evaluate(seed, replies, against=None, *, budget=False):
-    rows = requests(seed, budget)
+def evaluate(seed, replies, against=None, *, budget=False, suite=None):
+    rows = requests(seed, budget, suite=suite)
     sources = (
         {"reference": against, "trial": replies}
         if against is not None
@@ -230,13 +296,17 @@ def evaluate(seed, replies, against=None, *, budget=False):
                 "finish": r["finish"],
                 "model": r.get("model"),
             }
-            if not budget:
+            if not (budget or suite):
                 q[arm].update(score.grade(q, r))
-    if budget:
+    if suite == "elements":
+        from element_study import measure
+    elif suite == "forms":
+        from forms_study import measure
+    elif budget or suite == "budget":
         from budget_study import measure
-
-        return rows, measure(rows, list(sources))
-    return rows, score.measure(rows, list(sources))
+    else:
+        measure = score.measure
+    return rows, measure(rows, list(sources))
 
 
 def format_note(rows, arm):
@@ -250,7 +320,9 @@ def format_note(rows, arm):
 
 def run(args):
     addr = trial.local(args.url)
-    qs = requests(args.seed, getattr(args, "budget", False))
+    qs = requests(
+        args.seed, getattr(args, "budget", False), suite=getattr(args, "suite", None)
+    )
     meta = {"seed": args.seed, "model": args.model, "url": args.url}
     rows = []
     if args.resume:
@@ -308,8 +380,8 @@ def main():
     sub = cli.add_subparsers(dest="action")
     out = sub.add_parser("prompts", help="export prompts without solutions")
     demo = sub.add_parser("example", help="export one published run")
-    demo.add_argument("arm", choices=(*l.ARMS, "muse", "iconoclast", "off"))
-    demo.add_argument("--seed", type=int, choices=(*l.SEEDS, 101))
+    demo.add_argument("arm", choices=(*l.ARMS, "muse", "iconoclast", "off", "smol"))
+    demo.add_argument("--seed", type=int, choices=(*l.SEEDS, 101, formats.SEED, 108))
     ask = sub.add_parser("run", help="use a local chat server")
     ask.add_argument("model")
     ask.add_argument("out", type=Path)
@@ -320,26 +392,43 @@ def main():
     for parser in (ask, out, grade):
         parser.add_argument("--seed", type=int)
     for parser in (ask, out, grade, demo):
-        parser.add_argument(
-            "--budget",
-            action="store_true",
-            help="compare 8 and 64 tokens and a request for a short step on balances and rooms",
-        )
+        suite = parser.add_mutually_exclusive_group()
+        for name, help_text in (
+            ("budget", "compare answer limits on balances and rooms"),
+            ("forms", "compare plain integers and JSON on the same 48 questions"),
+            ("elements", "ask for atomic numbers and proton counts on 33 elements"),
+        ):
+            suite.add_argument(
+                "--" + name,
+                dest="suite",
+                action="store_const",
+                const=name,
+                help=help_text,
+            )
     for parser in (ask, grade):
         parser.add_argument("--against", type=Path)
         parser.add_argument("--html", type=Path)
     a = cli.parse_args()
     try:
-        if a.action in ("prompts", "run") and a.seed is None:
-            a.seed = 101 if a.budget else ex.SEED
+        if a.action:
+            default = {
+                None: ex.SEED,
+                "budget": 101,
+                "forms": formats.SEED,
+                "elements": None,
+            }[a.suite]
+            if a.seed is None and a.action != "score":
+                a.seed = default
+                if a.action == "example":
+                    if a.suite is None and a.arm not in l.ARMS:
+                        a.seed = 101
+                    elif a.arm == "smol" and a.suite == "forms":
+                        a.seed = 108
         if a.action == "prompts":
-            sys.stdout.buffer.write(ex.encode(prompts(a.seed, budget=a.budget)))
+            sys.stdout.buffer.write(ex.encode(prompts(a.seed, suite=a.suite)))
         elif a.action == "example":
             verify()
-            seed = (
-                a.seed if a.seed is not None else (ex.SEED if a.arm in l.ARMS else 101)
-            )
-            sys.stdout.buffer.write(ex.encode(example(a.arm, seed, budget=a.budget)))
+            sys.stdout.buffer.write(ex.encode(example(a.arm, a.seed, suite=a.suite)))
         elif a.action in ("score", "run"):
             if a.html:
                 check(not a.html.exists(), "Choose a new report file")
@@ -354,32 +443,35 @@ def main():
                     "Use separate files",
                 )
                 if prev is not None:
-                    evaluate(a.seed, prev, budget=a.budget)
+                    evaluate(a.seed, prev, suite=a.suite)
                 replies = run(a)
             else:
                 replies = ex.lines(a.file.read_bytes())
                 if a.seed is None:
-                    default = 101 if a.budget else ex.SEED
                     a.seed = replies[0].get("seed", default) if replies else default
-            rows, stats = evaluate(a.seed, replies, prev, budget=a.budget)
+            rows, stats = evaluate(a.seed, replies, prev, suite=a.suite)
             arms = ["reference", "trial"] if prev is not None else ["trial"]
-            if a.budget:
-                import budget_reader
-
-                budget_reader.summary(a.seed, stats, arms)
+            if a.suite:
+                if a.suite == "elements":
+                    import element_reader as reader
+                elif a.suite == "forms":
+                    import forms_reader as reader
+                else:
+                    import budget_reader as reader
+                reader.summary(a.seed, stats, arms)
             else:
+                import show_lectio as reader
+
                 summary(a.seed, stats, arms)
                 for arm in arms:
                     if note := format_note(rows, arm):
                         print(arm, "·", note)
 
             if a.html:
-                import show_lectio
-
                 page = (
-                    budget_reader.page(rows, arms, a.seed)
-                    if a.budget
-                    else show_lectio.page(rows, arms)
+                    reader.page(rows, arms, a.seed)
+                    if a.suite
+                    else reader.page(rows, arms)
                 )
                 with a.html.open("xb") as f:
                     f.write(page)
@@ -397,12 +489,14 @@ def main():
                 report["muse"]["matched"],
                 "of 60 replies matched after switching off Iconoclast",
             )
-        if a.action not in ("example", "prompts") and not getattr(a, "budget", False):
+        if not a.action or (a.action in ("score", "run") and not a.suite):
             print(
                 "Whole scores the last digit of a valid full answer. Exact requires the full total."
             )
         if a.action is None:
             import budget_reader
+            import element_reader
+            import forms_reader
             from budget_study import PAIR
 
             for name, seed in (("budget", 101), ("equations", 106)):
@@ -412,6 +506,22 @@ def main():
                     "predictions",
                     report[name]["predictions"] or "withheld",
                 )
+            forms_reader.summary(formats.SEED, report["forms"], PAIR)
+            print("Forms predictions", report["forms"]["predictions"] or "withheld")
+            element_reader.summary(
+                None, {"reply": report["elements"]["scores"]}, ["reply"]
+            )
+            print(
+                "Element predictions", report["elements"]["predictions"] or "withheld"
+            )
+            print(
+                "Prefix predictions",
+                report["elements"]["prefix"]["predictions"] or "withheld",
+            )
+            print(
+                "Field predictions",
+                report["elements"]["fields"]["predictions"] or "withheld",
+            )
     except (
         OSError,
         ValueError,

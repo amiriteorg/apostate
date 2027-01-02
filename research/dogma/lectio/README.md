@@ -1,5 +1,7 @@
 # Lectio
 
+**[Does asking for JSON change the answer?](https://apostate.sh/research/dogma/lectio/forms.html)** Check 48 questions in both formats on Muse Glimmer 30B and Iconoclast. On SmolLM2, [change a single token in the response](https://apostate.sh/research/dogma/lectio/elements.html#fields). [Read the study](JSON.md) · [Test a local model](QUICKSTART.md)
+
 **[Do more tokens help?](https://apostate.sh/research/dogma/lectio/budget.html)** Compare a direct answer at 8 and 64 tokens, then ask for one short step. [Read the findings](RESULTS.md) · [Run it locally](QUICKSTART.md) · [Download the kit](https://apostate.sh/research/dogma/lectio/lectio.zip)
 
 **Does a model edit still help when you change one word?** [Try Qwen and Dissent](https://apostate.sh/research/dogma/lectio/) · [Try Muse and Iconoclast](https://apostate.sh/research/dogma/lectio/muse.html) · [Download the offline kit](https://apostate.sh/research/dogma/lectio/lectio.zip)
