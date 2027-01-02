@@ -1,5 +1,7 @@
 # Lectio
 
+**[Do more tokens help?](https://apostate.sh/research/dogma/lectio/budget.html)** Compare a direct answer at 8 and 64 tokens, then ask for one short step. [Read the findings](RESULTS.md) · [Run it locally](QUICKSTART.md) · [Download the kit](https://apostate.sh/research/dogma/lectio/lectio.zip)
+
 **Does a model edit still help when you change one word?** [Try Qwen and Dissent](https://apostate.sh/research/dogma/lectio/) · [Try Muse and Iconoclast](https://apostate.sh/research/dogma/lectio/muse.html) · [Download the offline kit](https://apostate.sh/research/dogma/lectio/lectio.zip)
 
 Take one balance. Ask for the **units digit**, the **last digit**, then the **full balance**. Check what changed for the same transaction. Each model sees the three requests separately.
@@ -23,7 +25,7 @@ We tried the same tasks on 20 new transactions with [Iconoclast](https://hugging
 
 **The three extra final digits all came from wrong totals.** The original ran out of tokens on [48 coins](https://apostate.sh/research/dogma/lectio/muse.html#case/101/4A/whole), [60 coins](https://apostate.sh/research/dogma/lectio/muse.html#case/101/5A/whole) and [40 coins](https://apostate.sh/research/dogma/lectio/muse.html#case/101/7B/whole). Iconoclast returned `38`, `70` and `00`. Cutoffs fell from eight to five. Exact totals stayed at zero. On [41 coins](https://apostate.sh/research/dogma/lectio/muse.html#case/101/7A/last), a correct one-digit answer became wrong.
 
-These numbers describe a short, constrained response format. Eight tokens can run out while the model explains its calculation. We did not test a longer answer budget. For any evaluation like this, count cutoffs separately and check the whole answer before calling a change an improvement.
+These numbers describe a short, constrained response format. Eight tokens can run out while the model explains its calculation. The [follow-up](RESULTS.md) tests the same balances at 64 tokens, checks room lookups and repeats the calculation check on fresh transactions.
 
 ### How we checked it
 

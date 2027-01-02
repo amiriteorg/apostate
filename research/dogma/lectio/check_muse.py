@@ -12,8 +12,7 @@ import score_lectio as score
 from lectio import check, ex
 
 
-def muse_report(raw, receipt):
-    """Keep the exploratory sample separate from the registered predictions."""
+def check_receipt(receipt):
     check(
         (receipt["build"], receipt["model"], receipt["adapter"])
         == (m.RUNTIME, m.ORA, m.EDIT),
@@ -31,6 +30,11 @@ def muse_report(raw, receipt):
         probes["muse"] == probes["off"] != probes["iconoclast"],
         "Muse probe did not change and return",
     )
+
+
+def muse_report(raw, receipt):
+    """Keep the exploratory sample separate from the registered predictions."""
+    check_receipt(receipt)
     records = cli.questions(m.SEED)
     changes = []
     for q, r in zip(records, raw, strict=True):

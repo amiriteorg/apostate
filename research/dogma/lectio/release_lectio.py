@@ -5,6 +5,8 @@ import argparse
 import io
 import zipfile
 
+import budget_reader
+import budget_study
 import check_muse
 import run_lectio as cli
 import show_lectio
@@ -30,11 +32,16 @@ def hashes(files):
 def build():
     report = verify_lectio.verify()
     pilot, details = check_muse.verify()
+    budget, results = budget_study.verify()
+    repeat = budget_study.verify(replication=True)
     records = ex.lines(read("results.jsonl"))
     src = {k: cli.asset(k) for k in cli.FILES}
     out = {
         "index.html": show_lectio.page(records, ARMS, report),
         "muse.html": show_lectio.page(pilot, ("muse", "iconoclast"), muse=details),
+        "budget.html": budget_reader.page(
+            budget, budget_study.PAIR, 101, results, repeat
+        ),
     }
     out["manifest.json"] = hashes({**src, **out})
     out["lectio.zip"] = archive({**src, **out})

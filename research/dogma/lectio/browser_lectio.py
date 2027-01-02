@@ -246,11 +246,62 @@ def check_run(browser, folder, width):
             )
     p.locator('a[href="index.html"]').click()
     check(p.locator("#study").count() == 1, "Back to Qwen")
+    p.locator('a[href="budget.html"]').click()
+    n = check_limits(p, folder)
     p.close()
     check(not errors, str(errors))
     print(
-        width, len(covered) + len(seen), "prompts checked, no web traffic", flush=True
+        width,
+        len(covered) + len(seen) + n,
+        "requests checked, no web traffic",
+        flush=True,
     )
+
+
+def check_limits(p, folder):
+    p.locator('a[href="#room"]').click()
+    check(p.url.endswith("#room"), "Rooms link")
+    for anchor in ("balance-4A", "fresh-balance-10B"):
+        p.evaluate("id => {location.hash=id}", anchor)
+        p.locator("#" + anchor + "[open]").wait_for()
+    found = p.evaluate("""() => {
+        for(const d of document.querySelectorAll("details"))d.open=true;
+        return [...document.querySelectorAll(".case")].map(d=>({
+            anchor:d.id, link:d.querySelector("a").hash,
+            stem:d.querySelector(":scope > pre").textContent,
+            instructions:[...d.querySelectorAll("h4+p")].map(p=>p.textContent),
+            replies:[...d.querySelectorAll("div pre")].map(p=>p.textContent),
+            controls:[...d.querySelectorAll(":scope > details pre")].map(p=>p.textContent)
+        }))
+    }""")
+    check(
+        len(found) == 60
+        and p.evaluate("document.documentElement.scrollWidth <= innerWidth"),
+        "Limits width or count",
+    )
+    groups = {}
+    for name in ("budget", "equations"):
+        for row in map(
+            json.loads, (folder / (name + ".jsonl")).read_bytes().splitlines()
+        ):
+            groups.setdefault(row["id"].split("/")[0], []).append(row)
+    for view, rows in zip(found, groups.values(), strict=True):
+        check(view["link"] == "#" + view["anchor"], "Case link")
+        for i, q in enumerate(rows):
+            check(
+                q["prompt"] == view["stem"] + "\n" + view["instructions"][i],
+                "Question text",
+            )
+            for j, a in enumerate(("muse", "iconoclast")):
+                check(
+                    view["replies"][2 * i + j] == (q[a]["text"] or "(empty)"),
+                    "Recorded answer",
+                )
+            check(
+                view["controls"][i] == (q["off"]["text"] or "(empty)"),
+                "Switch-off reply",
+            )
+    return sum(map(len, groups.values()))
 
 
 def personal(browser):

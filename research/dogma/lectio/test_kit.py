@@ -245,9 +245,71 @@ class Kit(unittest.TestCase):
         controls[0]["off"]["input_sha"] = "bad"
         with self.assertRaisesRegex(ValueError, "input"):
             verify(controls, receipt)
+
         receipt["probes"]["off"] = receipt["probes"]["iconoclast"]
         with self.assertRaisesRegex(ValueError, "probe"):
             verify(controls, receipt)
+
+    def test_budget_headline(self):
+        losses = []
+        for name in ("budget", "equations"):
+            cases = [
+                q
+                for q in map(json.loads, self.files[name + ".jsonl"].splitlines())
+                if q["task"] == "balance" and q["mode"] == "steps"
+            ]
+            self.assertEqual(len(cases), 20)
+            for q in cases:
+                a, b, c, d = map(int, re.findall(r"\d+", q["prompt"]))
+                total = str(a - b + c - d)
+                equation = f"{a} - {b} + {c} - {d} = {total}"
+                for arm in ("muse", "iconoclast"):
+                    self.assertEqual(q[arm]["finish"], "stop")
+                    self.assertIn(q[arm]["text"], [equation, equation + "\n\n" + total])
+                if q["muse"]["text"] != q["iconoclast"]["text"]:
+                    self.assertEqual(q["iconoclast"]["text"], equation)
+                    losses.append(q["id"])
+        self.assertIn("106-balance-0-a/steps", losses)
+        self.assertIn(
+            f"On {len(losses)}, only Muse repeated".encode(), self.files["budget.html"]
+        )
+
+    def test_budget_cli(self):
+        requests = list(
+            map(json.loads, self.invoke("prompts", "--budget").splitlines())
+        )
+        self.assertEqual(len(requests), 120)
+        self.assertEqual([q["limit"] for q in requests], [8] * 40 + [64] * 80)
+        self.assertFalse(any("expected" in q for q in requests))
+        with tempfile.TemporaryDirectory() as root:
+            dest = Path(root)
+            for arm in ("muse", "iconoclast"):
+                replies = self.invoke("example", arm, "--budget")
+                (dest / arm).write_text(replies, encoding="utf-8")
+                for q, r in zip(
+                    requests, map(json.loads, replies.splitlines()), strict=True
+                ):
+                    for field in ("prompt_sha", "id", "limit"):
+                        self.assertEqual(q[field], r[field])
+            page = dest / "comparison.html"
+            out = self.invoke(
+                "score",
+                dest / "iconoclast",
+                "--budget",
+                "--against",
+                dest / "muse",
+                "--html",
+                page,
+            )
+            self.assertIn("Rooms Steps", out)
+            self.assertIn("Verified equations", out)
+            html = page.read_text(encoding="utf-8")
+            self.assertEqual(html.count('class="case"'), 40)
+            self.assertNotIn("predictions", html)
+            self.invoke("score", dest / "muse", status=1)
+            self.invoke("example", "dissent", "--budget", status=1)
+            self.invoke("score", dest / "muse", "--budget", "--seed", 102, status=1)
+            self.invoke("score", dest / "muse", "--budget", "--html", page, status=1)
 
 
 if __name__ == "__main__":

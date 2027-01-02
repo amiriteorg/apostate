@@ -2,6 +2,33 @@
 
 [Download lectio.zip](https://apostate.sh/research/dogma/lectio/lectio.zip). Checking the study and scoring replies require only Python 3.11 or newer. No model weights are in the kit.
 
+## Test the answer limit
+
+Open [Do more tokens help?](https://apostate.sh/research/dogma/lectio/budget.html) or open `budget.html` in the extracted ZIP. Expand a case to see the requests and every recorded reply. The main score requires the correct two digits alone on the last line. The equation check tests each amount and sign separately.
+
+With an OpenAI-compatible chat endpoint on this computer, run these commands next to the ZIP. Substitute the names served on port 8080. The first command works on its own.
+
+```sh
+python -BS lectio.zip run my-base base.jsonl --budget --seed 102 --html base.html
+python -BS lectio.zip run my-edit edit.jsonl --budget --seed 102 --against base.jsonl --html comparison.html
+```
+
+Each run sends 120 requests. The same 20 balances and 20 room lookups appear three times. Direct requests allow 8 tokens, then 64. Steps keeps 64 and changes the last instruction. Use the same template, model precision and reasoning settings for both runs. The client requests temperature zero. It records the limit sent to the server. Check your server settings for any separate reasoning budget or shorter cap.
+
+Change ports with `--url http://127.0.0.1:1234/v1`. To continue an interrupted run, repeat its command with `--resume`. Use a fresh output name for each report. A reused model name cannot identify a change of weights.
+
+To try the entire workflow offline without a server, use the saved Muse sample.
+
+```sh
+python -BS lectio.zip example muse --budget > original.jsonl
+python -BS lectio.zip example iconoclast --budget > edited.jsonl
+python -BS lectio.zip score edited.jsonl --budget --against original.jsonl --html budget-report.html
+```
+
+For another inference engine, export `python -BS lectio.zip prompts --budget --seed 102 > tasks.jsonl`. Keep each `id`, `prompt_sha` and `limit`. Send only the prompt to the model with the stated token limit. Record the reply as `text`, the finish reason as `finish` (`stop` or `length`) and the same integer `seed` on each line. Score the file with `--budget --seed 102`.
+
+The default budget sample is 101. Using seed 106 generates the same fresh Long and Steps balances as the equation study, plus the other conditions. A chat endpoint may render a different prompt from the published run. To match the exact runtime, use the collection instructions below.
+
 ## Inspect a comparison
 
 Extract the ZIP and open `index.html` in a browser. Switch between Units and Last to see the word change. Whole asks for the entire balance. Use Find to jump to a correction or a loss. Open **Which digits came up?** to see whether a model keeps giving the same answer. On Qwen, **First-digit scores** shows the raw scores at the first output position. Everything needed to read the answers is in the page.
@@ -76,3 +103,16 @@ python -BS kit/muse_lectio.py ora.gguf iconoclast.gguf pilot-run
 ```
 
 The script verifies both weight files and the runtime build. It starts a private Unix socket, asks all 60 questions with Iconoclast off, on and off again, then shuts down the process. Compare `pilot-run/muse.jsonl` and `pilot-run/muse-checks.json` with the files in the kit. The Qwen replay requirements apply only to the registered Qwen study.
+
+## Reproduce the two follow-ups
+
+Use the same weights and runtime. Extract the ZIP to `kit` and leave the bundled pilot records intact. Each collection needs a new directory.
+
+```sh
+python -BS kit/muse_lectio.py ora.gguf iconoclast.gguf limits-run --budget
+python -BS kit/budget_study.py limits-run
+python -BS kit/muse_lectio.py ora.gguf iconoclast.gguf equations-run --equations
+python -BS kit/budget_study.py equations-run --equations
+```
+
+In the first directory, compare `budget.jsonl`, `budget-checks.json` and `budget-scores.json` with the kit. The first 20 rows reuse the bundled eight-token pilot. In the second directory compare the three `equations` files. The raw streams and switch probes remain separate. Both experiments use greedy decoding with generation seed 101. Sample 106 changes the transactions.

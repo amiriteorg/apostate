@@ -73,6 +73,14 @@ configs:
   data_files:
   - split: test
     path: lectio/muse.jsonl
+- config_name: lectio-budget
+  data_files:
+  - split: test
+    path: lectio/budget.jsonl
+- config_name: lectio-equations
+  data_files:
+  - split: test
+    path: lectio/equations.jsonl
 - config_name: examen
   data_files:
   - split: test
@@ -209,7 +217,9 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 51 splits contain **25,152 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 53 splits contain **25,312 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Does a longer answer help?**](https://apostate.sh/research/dogma/lectio/budget.html) Inspect [120 requests on balances and room lookups](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-budget/test) and [40 requests on fresh balances](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-equations/test). Each record includes replies from Muse Glimmer 30B with Iconoclast off, on and off again.
 
 [**Lectio**](https://apostate.sh/research/dogma/lectio/) adds [120 prompts with paired replies](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio/test) and [40 replay checks](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-controls/test). The separate [Muse pilot](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-muse/test) adds 60 new prompts with Iconoclast off, on and off again. [Run the test locally](https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/QUICKSTART.md).
 
@@ -266,6 +276,10 @@ The `lectio` split contains three requests per transaction. Join on `seed` and `
 Of 240 answers, 100 carry `reused: true` and come from Examen. The other 140 are new. In `lectio-controls`, `batch` and `id` identify fresh replays of 40 earlier answers. Compare `matched` and `differences` with the [registered criteria](https://github.com/amiriteorg/apostate/blob/39ca3d0dd3d092b65dfa2605c85f2bed6abceb4a/research/dogma/lectio/PLAN.md). These checks contribute no extra trials to the scores.
 
 The [Muse comparison](https://apostate.sh/research/dogma/lectio/muse.html) is exploratory. In `lectio-muse`, `muse`, `iconoclast` and `off` contain the raw replies before, during and after applying the adapter. `input_sha` covers the complete rendered prompt including the final answer prefix. Use the same grading rules on each reply. Seed 101 uses different transactions from the Qwen study. Read the results separately.
+
+For [answer limits](https://github.com/amiriteorg/apostate/blob/ce825436b1132fc0518d7a01b7777695f671617c/research/dogma/lectio/BUDGET.md), group `lectio-budget` by the part of `id` before the slash. Compare `short` and `long` to change the limit from 8 to 64 tokens. Compare `long` and `steps` to change the last instruction at 64. The 20 rows marked `reused` come from the full balance requests in `lectio-muse`. They are the same observations. Score a normal stop with the two correct digits alone on the last line. Count cutoffs, wrong numbers and other formats separately.
+
+The [equation check](https://github.com/amiriteorg/apostate/blob/52f62d22ab514cde267cd7dab23a1b78c25919c0/research/dogma/lectio/EQUATIONS.md) uses `lectio-equations`, a second set of 20 balances with `long` and `steps` only. It also checks the entire expression. For `steps`, the equation must be followed by the answer on its own line. The first sample motivated this check and stays separate. In both sets, use `off` only to check reproducibility. [Scoring rules and findings](https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/RESULTS.md)
 
 ## Examen
 

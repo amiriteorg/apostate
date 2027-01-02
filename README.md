@@ -10,7 +10,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
-[**Lectio**](https://apostate.sh/research/dogma/lectio/) · Does a model edit still help when you change one word? Compare [Qwen and Dissent](research/dogma/lectio/README.md), try [Muse and Iconoclast](https://apostate.sh/research/dogma/lectio/muse.html) or [test your own model](research/dogma/lectio/QUICKSTART.md).
+[**Lectio**](https://apostate.sh/research/dogma/lectio/) · Change a word on Qwen or [give Muse Glimmer 30B more tokens](https://apostate.sh/research/dogma/lectio/budget.html). Check the calculation and the final answer separately. [Test your own model](research/dogma/lectio/QUICKSTART.md).
 
 [**Examen**](https://apostate.sh/research/dogma/examen/) · Change one digit. Can your model solve both versions? [Run 40 pairs locally](research/dogma/examen/QUICKSTART.md).
 

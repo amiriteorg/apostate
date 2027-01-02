@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Collect a separate, exploratory Muse / Iconoclast check with llama.cpp on CPU."""
+"""Collect a Muse and Iconoclast comparison with llama.cpp on CPU."""
 
 import argparse
 import hashlib
@@ -24,7 +24,7 @@ def options(arm):
     return [{"id": 0, "scale": float(arm == "iconoclast")}]
 
 
-def collect(send, sock, arm, prompt, probe=False):
+def collect(send, sock, arm, prompt, probe=False, *, limit=8):
     data = {
         "messages": [{"role": "user", "content": prompt}],
         "chat_template_kwargs": {
@@ -45,7 +45,7 @@ def collect(send, sock, arm, prompt, probe=False):
     body = {
         "prompt": prefix,
         "temperature": 0,
-        "n_predict": 1 if probe else 8,
+        "n_predict": 1 if probe else limit,
         "seed": SEED,
         # A fresh probe starts each condition. Then reuse only matching input tokens.
         "cache_prompt": not probe,
@@ -89,7 +89,16 @@ def run(args):
         [args.server, "--version"], stderr=subprocess.STDOUT
     )
     check(b"build 13845, commit c3aa3983e" in version, "Wrong llama.cpp build")
-    qs = cli.prompts(SEED)
+    if args.equations:
+        import equations
+
+        qs = equations.questions()
+    elif args.budget:
+        import budget
+
+        qs = [q for q in budget.panel(SEED) if not budget.reused(q)]
+    else:
+        qs = cli.prompts(SEED)
     args.out.mkdir()
     with tempfile.TemporaryDirectory() as root:
         sock = Path(root) / "lectio.sock"
@@ -156,7 +165,11 @@ def run(args):
                     with (args.out / f"raw-{arm}.jsonl").open("xb") as file:
                         t = time.monotonic()
                         for i, q in enumerate(qs, 1):
-                            reply = collect(send, sock, arm, q["prompt"])
+                            reply = collect(
+                                send, sock, arm, q["prompt"], limit=q.get("limit", 8)
+                            )
+                            if args.budget or args.equations:
+                                reply = {"id": q["id"], "limit": q["limit"], **reply}
                             file.write(ex.encode([reply]))
                             file.flush()
                             if i % 10 == 0:
@@ -173,7 +186,8 @@ def run(args):
                 if proc.poll() is None:
                     proc.terminate()
                     proc.wait(timeout=45)
-    assemble(args.out)
+    if not (args.budget or args.equations):
+        assemble(args.out)
 
 
 def assemble(folder):
@@ -197,4 +211,15 @@ if __name__ == "__main__":
     p.add_argument("adapter", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument("--server", default="llama-server")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument(
+        "--budget",
+        action="store_true",
+        help="collect the 100 new requests per pass from BUDGET.md",
+    )
+    group.add_argument(
+        "--equations",
+        action="store_true",
+        help="collect the 40 new requests per pass from EQUATIONS.md",
+    )
     run(p.parse_args())

@@ -94,14 +94,14 @@ def local(url):
     return address.hostname, address.port or 80
 
 
-def request(address, model, prompt):
+def request(address, model, prompt, *, limit=ex.LIMIT):
     c = http.client.HTTPConnection(*address, timeout=180)
     try:
         payload = {
             "model": model,
             "messages": [{"role": "user", "content": prompt}],
             "temperature": 0,
-            "max_tokens": ex.LIMIT,
+            "max_tokens": limit,
             "stream": False,
         }
         c.request(

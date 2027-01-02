@@ -139,12 +139,12 @@ def page(records, arms, report=None, *, muse=None):
             "Reader and scorer disagree",
         )
         lead, study = study_text(report)
-        link = '<a href="#study">Predictions</a><a href="muse.html">Muse 30B</a>'
+        link = '<a href="#study">Predictions</a><a href="muse.html">Muse 30B</a><a href="budget.html">Answer limits</a>'
         download = '<a href="lectio.zip" download>The offline kit</a>'
     elif muse is not None:
         check(samples["101"]["stats"] == muse["scores"], "Wrong Muse scores")
         lead = "Muse Glimmer 1.5 30B with Iconoclast off and on. Both runs scored zero exact balances. The edited model got three more final digits right."
-        link = '<a href="#pilot">Method</a><a href="index.html">Qwen 27B</a>'
+        link = '<a href="budget.html">Try 64 tokens</a><a href="#pilot">Method</a><a href="index.html">Qwen 27B</a>'
         study = f"""<section id="pilot">
 <h2>A separate test on Muse</h2>
 <p>Look at <a href="#case/101/4A/whole">48 coins</a>, <a href="#case/101/5A/whole">60 coins</a> and <a href="#case/101/7B/whole">40 coins</a>. Each time, the original ran out of tokens. With Iconoclast, the replies were 38, 70 and 00. All three earned credit for the final digit. All three totals were wrong.</p>
