@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
+<title>Examen · Apostate Research</title>
+<meta name="description" content="Change a single digit in a problem. See whether a local model gets both answers right and check an edit against its base.">
+<style>
+@@STYLE@@
+nav,.row{display:flex;align-items:center;gap:.45rem .7rem;flex-wrap:wrap;margin:.8rem 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;font-weight:400;border-bottom:1px solid var(--line);padding:.38rem .12rem}
+th{font-weight:550}th:first-child{text-align:left}
+#answers{table-layout:fixed}#answers th:first-child{width:29%}
+#answers td{white-space:pre-wrap}
+mark{font:inherit;font-weight:bold;color:var(--red);background:var(--paper);outline:1px solid var(--red);padding:.06em .15em}
+#prompt{border-left:2px solid var(--red);padding:.5rem .85rem;line-height:1.75}
+#solution,#case{font-weight:550}
+#answers .active{font-weight:bold}
+#answers .wrong{color:var(--red)}
+#answers .invalid{font-style:italic}
+#answers .key>*{border-bottom:1px solid var(--ink)}
+#prompt,#solution{margin:.5rem 0}label{max-width:100%}
+summary{font-weight:550}
+@media(max-width:440px){table{font-size:.875rem}#totals th{font-size:.81rem}#prompt{font-size:.88rem}}
+</style>
+<body>
+<header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · <a href="https://apostate.sh/research/dogma/">Dogma</a></header>
+<main>
+<h1>Examen</h1>
+<p>Change one digit in a problem. Can the model get both versions right?</p>
+<p id="lead">@@LEAD@@</p>
+<nav><a href="#inspect">Read a pair</a>@@NAV@@<a href="#local">Test your model</a></nav>
+<div class="row"><label>Scores for <select id="group"></select></label></div>
+<table id="totals"><thead><tr><th>Run</th><th id="count">Correct</th><th id="pairs">Both</th><th>Fixed</th><th>Lost</th></tr></thead><tbody>@@SUMMARY@@</tbody></table>
+<p class="note" id="caption">Both counts pairs with two correct answers. Fixed and lost count individual replies compared with the first run.</p>
+<label id="review" hidden>Review <select id="changes"></select></label>
+<details><summary>How scoring works</summary>
+<p>Each task has ten pairs. Each digit from 0 to 9 is correct once on side A and once on side B. A constant guess scores two of 20 and never gets a pair right. We count only complete replies with one digit after trimming spaces.</p>
+<p>On the balance task, change the starting amount. In Python, change the initial variable. In a route, change the starting point. For a setting, change the user with authority.</p>
+<p id="extra"></p>
+</details>
+<section id="inspect">
+<h2 id="case" tabindex="-1">Read a pair</h2>
+<p class="note">Switch versions to reveal the changed digit. Both replies are shown below.</p>
+<div class="row"><button id="a" type="button" aria-pressed="true">Version A</button><button id="b" type="button" aria-pressed="false">Version B</button><span id="progress"></span></div>
+<pre id="prompt"></pre>
+<p id="solution" aria-live="polite"></p>
+<table id="answers"><thead><tr><th>Run</th><th>A</th><th>B</th><th>Correct</th></tr></thead><tbody></tbody></table>
+<div class="row"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><a id="link">Link to this pair</a></div>
+<p class="note">An incorrect digit has a cross. Italics indicate an invalid reply.</p>
+<div id="whole" hidden></div>
+<details id="details"><summary>Recorded replies</summary><pre id="raw"></pre></details>
+</section>
+@@STUDY@@
+<section id="local">
+<h2>Test your model</h2>
+<p>@@DOWNLOAD@@ runs with Python 3.11 or newer. Point it at a local chat server. Replace <code>my-model</code> with the model name your server accepts.</p>
+<pre>python -BS examen.zip run my-model run.jsonl --html report.html</pre>
+<p>No server? Check the published study or generate new questions offline.</p>
+<pre>python -BS examen.zip
+python -BS examen.zip prompts --seed 101</pre>
+<p><a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/examen/QUICKSTART.md">Instructions</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/examen">Study and source</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/examen/test">Dataset</a></p>
+</section>
+</main>
+<footer>Apostate Research · Supported by <a href="https://github.com/amiriteorg">amiriteorg</a> · Inspired by <a href="https://github.com/p-e-w/heretic">p.e.w.’s Heretic</a></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {items,runs,tasks,scores,start}=JSON.parse($("data").textContent);
+const pairs=items.filter((_,i)=>!(i%2)).map((a,i)=>[a,items[2*i+1]]);
+const first=runs[0];
+let current,side=0,list=pairs;
+function row(table,cells){
+  const tr=document.createElement("tr");
+  cells.forEach((value,i)=>{
+    const el=document.createElement(i?"td":"th");
+    if(!i)el.scope="row";
+    el.textContent=value;
+    tr.append(el);
+  });
+  document.querySelector("#"+table+" tbody").append(tr);
+  return tr;
+}
+function select(key){
+  $("group").value=key;
+  list=key==="all"?pairs:pairs.filter(p=>p[0].task===key);
+  $("count").textContent="Right /"+list.length*2;
+  $("pairs").textContent="Both /"+list.length;
+  document.querySelector("#totals tbody").replaceChildren();
+  const menu=$("changes");
+  menu.replaceChildren(new Option("Jump to a changed grade",""));
+  const notes=[];
+  runs.forEach((name,i)=>{
+    const s=scores[name][key];
+    row("totals",[name,s.correct,s.both,i?s.gains.length:"–",i?s.losses.length:"–"]);
+    notes.push(name+" repeated the same digit on "+s.stuck+" of "+list.length+" pairs and gave "+s.invalid+" invalid replies.");
+    if(!i)return;
+    notes.push("It gained "+s.pair_gains.length+" complete pairs and lost "+s.pair_losses.length+".");
+    for(const [key,verb] of [["losses","lost"],["gains","fixed"]]){
+      if(!s[key].length)continue;
+      const group=document.createElement("optgroup");
+      group.label=name+" · "+verb;
+      for(const id of s[key]){
+        const [task,n,side]=id.split("-");
+        group.append(new Option(tasks[task]+" "+(Number(n)+1)+side.toUpperCase(),id));
+      }
+      menu.append(group);
+    }
+  });
+  $("review").hidden=menu.options.length===1;
+  $("extra").textContent=notes.join(" ");
+  $("caption").textContent="Both counts pairs with two correct answers."+(runs.length>1?" Fixed and lost count individual replies compared with "+first+".":"");
+}
+function render(pair,i){
+  current=pair;
+  side=i;
+  const item=pair[i];
+  $("case").textContent=tasks[item.task]+" · Pair "+(1+Number(item.pair.split("-")[1]));
+  $("progress").textContent=(list.indexOf(pair)+1)+" of "+list.length;
+  $("a").setAttribute("aria-pressed",String(i===0));
+  $("b").setAttribute("aria-pressed",String(i===1));
+  const k=item.prompt.split("").findIndex((c,j)=>c!==pair[1-i].prompt[j]);
+  const mark=document.createElement("mark");
+  mark.textContent=item.prompt[k];
+  $("prompt").replaceChildren(document.createTextNode(item.prompt.slice(0,k)),mark,document.createTextNode(item.prompt.slice(k+1)));
+  $("solution").textContent="Answer "+item.expected+". "+item.solution;
+  document.querySelector("#answers tbody").replaceChildren();
+  row("answers",["Expected",...pair.map(p=>p.expected),"–"]).className="key";
+  const logs=[];
+  runs.forEach(name=>{
+    const values=pair.map(p=>p.answers[name]);
+    const tr=row("answers",[name,...values.map(v=>v.value===null?"Invalid":v.value+(v.right?"":" ×")),values.filter(v=>v.right).length+" / 2"]);
+    values.forEach((v,j)=>{
+      const el=tr.cells[j+1];
+      if(!v.right)el.classList.add("wrong");
+      if(v.value===null)el.classList.add("invalid");
+    });
+    const answer=values[i];
+    const gap=answer.margin===undefined?"":" · gap "+answer.margin;
+    logs.push(name+" · "+JSON.stringify(answer.text)+" · "+answer.finish+gap);
+  });
+  document.querySelectorAll("#answers tr").forEach(tr=>[1,2].forEach(j=>tr.cells[j].classList.toggle("active",j===1+i)));
+  $("raw").textContent=logs.join("\n");
+  $("link").href="#pair/"+item.pair+"/"+item.side;
+  $("whole").hidden=!item.follow;
+  $("whole").textContent=item.follow?"Full balance check · Expected "+item.follow.expected+". Original model replied "+JSON.stringify(item.follow.reply)+".":"";
+}
+function locate(){
+  const [route,key,which]=location.hash.split("/");
+  const pair=route==="#pair"&&pairs.find(p=>p[0].pair===key);
+  if(pair){
+    select(pair[0].task);
+    render(pair,Number(which==="b"));
+    $("inspect").scrollIntoView();
+  }else if(!current){
+    select("all");
+    render(pairs.find(p=>p[0].pair===start)||pairs[0],0);
+  }
+}
+function move(step){render(list[(list.indexOf(current)+step+list.length)%list.length],side)}
+for(const [k,v] of Object.entries(tasks))$("group").add(new Option(v,k));
+$("group").onchange=()=>{select($("group").value);render(list[0],0)};
+$("changes").onchange=event=>{
+  const id=event.target.value;
+  if(!id)return;
+  render(list.find(p=>p[0].pair===id.slice(0,-2)),Number(id.endsWith("-b")));
+  event.target.selectedIndex=0;
+  $("case").focus();
+};
+$("prev").onclick=()=>move(-1);
+$("next").onclick=()=>move(1);
+$("a").onclick=()=>render(current,0);
+$("b").onclick=()=>render(current,1);
+window.addEventListener("hashchange",locate);
+locate();
+</script>
+</body></html>

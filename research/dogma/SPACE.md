@@ -28,12 +28,14 @@ models:
 - Apostate-Research/Apostate-Diptych-27B-LoRA
 datasets:
 - Apostate-Research/Dogma
-short_description: Which part of a model edit changed the answer?
+short_description: Can your model solve both versions when one digit changes?
 ---
 
 # Dogma
 
-[Download all 19 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
+[Download all 20 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
+
+[Examen](https://apostate-research-dogma.static.hf.space/examen/index.html) changes one digit in 40 pairs. Try a balance, a Python loop, a route or a setting. [Download the local runner](https://apostate-research-dogma.static.hf.space/examen/examen.zip) to compare your own models.
 
 [Diptych](https://apostate-research-dogma.static.hf.space/diptych/index.html) splits Dissent 27B into attention and feed-forward edits. Switch each one on and off to inspect 180 four-way comparisons, or [download the two adapters](https://huggingface.co/Apostate-Research/Apostate-Diptych-27B-LoRA).
 

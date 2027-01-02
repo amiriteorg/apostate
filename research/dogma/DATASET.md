@@ -61,6 +61,22 @@ configs:
   data_files:
   - split: test
     path: conclave/restored.jsonl
+- config_name: examen
+  data_files:
+  - split: test
+    path: examen/results.jsonl
+- config_name: examen-controls
+  data_files:
+  - split: test
+    path: examen/controls.jsonl
+- config_name: examen-balance
+  data_files:
+  - split: test
+    path: examen/balances.jsonl
+- config_name: examen-replication
+  data_files:
+  - split: test
+    path: examen/replication.jsonl
 - config_name: diptych
   data_files:
   - split: test
@@ -181,7 +197,9 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 44 splits contain **24,732 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 48 splits contain **24,932 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Examen**](https://apostate.sh/research/dogma/examen/) adds [80 questions](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/examen/test), [80 switch-off checks](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/examen-controls/test), [20 comparisons of answer format](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/examen-balance/test) and [20 new transactions](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/examen-replication/test). [Test your own model](https://github.com/amiriteorg/apostate/blob/main/research/dogma/examen/QUICKSTART.md).
 
 [**Diptych**](https://apostate.sh/research/dogma/diptych/) adds [180 four-way comparisons](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/diptych/test) and [54 controls](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/diptych-controls/test). Inspect the [attention and feed-forward adapters](https://huggingface.co/Apostate-Research/Apostate-Diptych-27B-LoRA) separately.
 
@@ -224,6 +242,16 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Examen
+
+The `examen` split contains four tasks with ten pairs each. Join the two sides by `pair`. Each pair changes one digit in the prompt and requires a different answer. A pair counts as solved when both replies are correct. To evaluate another model, use only `prompt` as input. Each row also contains the solution, key and four recorded replies with their grades. The [kit](https://huggingface.co/datasets/Apostate-Research/Dogma/resolve/main/examen/examen.zip) exports prompts alone and generates fresh sets.
+
+`base` is Qwen3.8 27B with the adapter off. `attention` and `mlp` are its two [Diptych](https://huggingface.co/Apostate-Research/Apostate-Diptych-27B-LoRA) conditions. `full` is Dissent 27B. `digits` contains raw first-token scores in order from 0 to 9. `margin` subtracts the strongest other digit from the correct one. Invalid or truncated answers count as wrong.
+
+Use `id` to join `examen-controls` to the original reply. Each row replays the prompt with the full adapter off. A separate [follow-up](https://github.com/amiriteorg/apostate/blob/288e0e63e7aea88d96d6194e75024efbebefd04f/research/dogma/examen/FOLLOWUP.md) reused the transactions after we saw the original results. Join `examen-balance` by `id`. The top-level question asks for the whole balance. `base` and `repeat` hold the original one-digit reply and its replay. `whole` holds the new reply. `exact` grades both digits and `units_right` grades just the last digit of a valid two-digit response.
+
+The [replication](https://github.com/amiriteorg/apostate/blob/f536cfad386aee2392eef4104fa3954db29d333b/research/dogma/examen/REPLICATION.md) uses 20 new transactions from seed 1702. The model answered `whole_prompt` before `prompt`, each in a fresh conversation. In `examen-replication`, `amount` is the full answer and `expected` its last digit. Compare `direct_right` with `units_right` for the last digit, or use `exact` for the whole amount. Keep these records separate from the first 20. Both sets share a template.
 
 ## Diptych
 

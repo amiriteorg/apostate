@@ -2,7 +2,9 @@
 
 Apostate Research · 1 January 2027
 
-[All 19 studies offline](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. Rebuild it from the repository root with `python -BS research/dogma/library.py library.zip`.
+[All 20 studies offline](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. Rebuild it from the repository root with `python -BS research/dogma/library.py library.zip`.
+
+[Examen](examen/README.md) changes one digit in 40 problems about balances, code, routes and user settings. [Test any local model](examen/QUICKSTART.md) or generate a fresh set.
 
 [Diptych](diptych/README.md) splits Dissent 27B into two independent edits and tests each on the same questions. [Run your own comparison](diptych/QUICKSTART.md).
 
