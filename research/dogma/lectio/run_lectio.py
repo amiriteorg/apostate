@@ -18,6 +18,7 @@ import verify_lectio
 from lectio import check, ex
 
 import pairs
+import wording
 
 # isort: split
 import trial
@@ -92,6 +93,13 @@ FILES = (
     "position.jsonl",
     "position-checks.json",
     "position-scores.json",
+    "WORDING.md",
+    "WORDING_RESULTS.md",
+    "wording.py",
+    "wording_reader.py",
+    "wording.jsonl",
+    "wording-checks.json",
+    "wording-scores.json",
     "bare.py",
     "bare_study.py",
     "bare.jsonl",
@@ -156,6 +164,7 @@ def verify():
             "retention.html",
             "replication.html",
             "position.html",
+            "wording.html",
         },
         "Incomplete kit",
     )
@@ -194,6 +203,7 @@ def verify():
         "pairs": pair_report,
         "retention": studies,
         "position": position.verify()[1],
+        "wording": wording.verify()[1],
         "bare": bare_study.verify(tasks, pair_report)[1],
     }
 
@@ -279,6 +289,8 @@ def requests(seed, budget=False, *, suite=None):
         return retention.panel(seed)
     if suite == "position":
         return position.panel(seed)
+    if suite == "wording":
+        return wording.panel(seed)
     if suite == "forms":
         return formats.panel(seed)
     if budget or suite == "budget":
@@ -307,6 +319,12 @@ def example(arm, seed, *, budget=False, suite=None):
             "Use ora at seed 114 with --position",
         )
         source = "position.jsonl"
+    elif suite == "wording":
+        check(
+            arm in wording.ARMS and seed == wording.SEED,
+            "Use ora or gsq at seed 116 with --wording",
+        )
+        source = "wording.jsonl"
     elif suite == "bare":
         import bare_study
 
@@ -401,6 +419,8 @@ def evaluate(seed, replies, against=None, *, budget=False, suite=None):
         from retention_study import measure
     elif suite == "position":
         from position import measure
+    elif suite == "wording":
+        from wording import measure
     elif suite in ("pairs", "bare"):
         from pairs_study import measure
     elif suite == "forms":
@@ -497,6 +517,7 @@ def main():
             pairs.SEED,
             *retention.STUDIES,
             position.SEED,
+            wording.SEED,
         ),
     )
     ask = sub.add_parser("run", help="use a local chat server")
@@ -515,6 +536,7 @@ def main():
             ("forms", "compare plain integers and JSON on the same 48 questions"),
             ("pairs", "ask two questions per scenario in plain text and JSON"),
             ("position", "move one fact in 12 races without changing the answer"),
+            ("wording", "reverse the final comparison in 12 races"),
             (
                 "retention",
                 "check whether an edit keeps correct answers and complete pairs",
@@ -535,7 +557,7 @@ def main():
         parser.add_argument(
             "--json",
             action="store_true",
-            help="with --retention or --position, print scores and case IDs as JSON",
+            help="with --retention, --position or --wording, print scores and case IDs as JSON",
         )
         parser.add_argument(
             "--check",
@@ -552,6 +574,7 @@ def main():
                 "pairs": pairs.SEED,
                 "retention": retention.SEED,
                 "position": position.SEED,
+                "wording": wording.SEED,
                 "bare": pairs.SEED,
                 "elements": None,
             }[a.suite]
@@ -570,8 +593,8 @@ def main():
         elif a.action in ("score", "run"):
             if a.json:
                 check(
-                    a.suite in ("retention", "position"),
-                    "Use --json with --retention or --position",
+                    a.suite in ("retention", "position", "wording"),
+                    "Use --json with --retention, --position or --wording",
                 )
             if a.check:
                 check(
@@ -610,6 +633,8 @@ def main():
                     import retention_reader as reader
                 elif a.suite == "position":
                     import position_reader as reader
+                elif a.suite == "wording":
+                    import wording_reader as reader
                 else:
                     import budget_reader as reader
                 if a.json:
@@ -706,6 +731,9 @@ def main():
             order = report["position"]
             position_reader.summary(position.SEED, order["scores"], ["ora"])
             print("Fact order predictions", order["predictions"] or "withheld")
+            import wording_reader
+
+            wording_reader.summary(wording.SEED, report["wording"], wording.ARMS)
     except (
         OSError,
         ValueError,

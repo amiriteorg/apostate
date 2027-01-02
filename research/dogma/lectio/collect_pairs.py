@@ -71,11 +71,16 @@ def ask(send, sock, arm, q):
     }
 
 
-def pending(arm, out, resume, bare=False, position=False):
+def pending(arm, out, resume, bare=False, position=False, wording=False):
     """Validate both streams before starting a model or appending any bytes."""
     from pairs_study import validated
 
-    if position:
+    if wording:
+        from wording import ARMS, panel
+
+        check(not bare and not position and arm in ARMS, "Use Ora or GSQ for wording")
+        qs, plan = panel(), "WORDING.md"
+    elif position:
         from position import panel
 
         check(not bare and arm == "ora", "Use Ora alone for the fact-order test")
@@ -112,11 +117,13 @@ def pending(arm, out, resume, bare=False, position=False):
     return work
 
 
-def collect(arm, model, out, server, resume=False, bare=False, position=False):
+def collect(
+    arm, model, out, server, resume=False, bare=False, position=False, wording=False
+):
     sys.path.insert(0, str(HERE.parents[1] / "dissent" / "glimmer"))
     from bench import send
 
-    work = pending(arm, out, resume, bare, position)
+    work = pending(arm, out, resume, bare, position, wording)
     if not work:
         print(arm, "both streams complete")
         return
@@ -210,6 +217,9 @@ if __name__ == "__main__":
     suite.add_argument(
         "--position", action="store_true", help="move one race fact on Muse Ora"
     )
+    suite.add_argument(
+        "--wording", action="store_true", help="reverse the final comparison on Muse"
+    )
     p.add_argument(
         "--resume",
         action="store_true",
@@ -224,4 +234,5 @@ if __name__ == "__main__":
         args.resume,
         args.bare,
         args.position,
+        args.wording,
     )

@@ -100,6 +100,7 @@ def main():
         ("Lectio limits", "research/dogma/lectio/test_budget.py"),
         ("Lectio JSON", "research/dogma/lectio/test_forms.py"),
         ("Lectio paired questions", "research/dogma/lectio/test_pairs.py"),
+        ("Lectio wording", "research/dogma/lectio/test_wording.py"),
         ("Lectio retention", "research/dogma/lectio/test_retention.py"),
         ("Lectio kit", "research/dogma/lectio/test_kit.py"),
         ("Lectio release", "research/dogma/lectio/release_lectio.py"),

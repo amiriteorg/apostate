@@ -1,5 +1,7 @@
 # Lectio
 
+**[Does wording change which runner the model picks?](https://apostate.sh/research/dogma/lectio/wording.html)** Reverse the final comparison in 12 races and inspect both Muse builds. [Plan](WORDING.md) · [Results](WORDING_RESULTS.md) · [Run locally](QUICKSTART.md#does-wording-change-which-runner-the-model-picks)
+
 **[Does fact order change the answer?](https://apostate.sh/research/dogma/lectio/position.html)** Move one sentence in a race description. Ask for the same finishing place twice. [Predictions](POSITION.md) · [Test a local model](QUICKSTART.md#does-fact-order-change-the-answer)
 
 **[Did the JSON regression repeat?](https://apostate.sh/research/dogma/lectio/replication.html)** We ran the same comparison on 72 new questions. Check which questions started right in both formats and where the edit lost an answer. [Plan](REPLICATE.md) · [Results](REPEATED.md) · [Try it locally](QUICKSTART.md)

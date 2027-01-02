@@ -121,6 +121,10 @@ configs:
   data_files:
   - split: test
     path: lectio/position.jsonl
+- config_name: lectio-wording
+  data_files:
+  - split: test
+    path: lectio/wording.jsonl
 - config_name: examen
   data_files:
   - split: test
@@ -257,7 +261,9 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 63 splits contain **26,182 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 64 splits contain **26,278 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Does wording change which runner the model picks?**](https://apostate.sh/research/dogma/lectio/wording.html) · [Sample 116](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-wording/test) has 96 prompts with replies from both `ora` and `gsq`. Group by `case` for the four versions of a question or `pair` for the eight requests per race. The `order` array is the finish order. The `last` comparison names first and second place (`top`) or third and fourth (`middle`). The `wording` field changes only the final comparison from “A beat B” to “B lost to A”. The [32 controls](https://huggingface.co/datasets/Apostate-Research/Dogma/blob/main/lectio/wording-checks.json) are separate.
 
 [**Does fact order change the answer?**](https://apostate.sh/research/dogma/lectio/position.html) · [Sample 114](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-position/test) has 48 unedited Muse replies. Group by `case` to compare the same question with the winner’s result second or last (`slot`). Group by `pair` for the two questions about each race. The `winner` is never the requested bib. Eight replays are stored separately in [position-checks.json](https://huggingface.co/datasets/Apostate-Research/Dogma/blob/main/lectio/position-checks.json).
 

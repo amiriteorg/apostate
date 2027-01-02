@@ -6,6 +6,8 @@ Samples 111 and 112 use the same Muse Ora build, Iconoclast adapter and llama.cp
 
 Sample 114 uses unedited Muse Ora on 12 new races. We publish the 48 measurements and eight order checks separately.
 
+Sample 116 uses the same unedited Ora and GSQ files as sample 109. Apostate Research generated 12 races and recorded 96 replies and 16 reverse checks per build.
+
 Sample 109 uses the same Ora build as sample 107, [ISTA-DASLab’s GSQ-RCO IQ3_S build](https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF/tree/910b6e20c9764098ef08b708df2e2be98a3c8394) of Muse Glimmer 1.5 30B and [Google’s Gemma 4 31B IT QAT Q4_0](https://huggingface.co/google/gemma-4-31B-it-qat-q4_0-gguf/tree/59dde24573e7e61570dba08b18a2e1fe246955ed). We ran them without adapters on [llama.cpp build 13845](https://github.com/ggml-org/llama.cpp/releases/tag/b13845). The model files are separate downloads subject to their own terms.
 
 Sample 107 uses the [Royal Society of Chemistry periodic table](https://periodic-table.rsc.org/) to check element symbols and atomic numbers. Apostate Research wrote the questions and generated the other tasks.

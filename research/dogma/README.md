@@ -4,7 +4,7 @@ Apostate Research · 2 January 2027
 
 [All 21 studies offline](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. Rebuild it from the repository root with `python -BS research/dogma/library.py library.zip`.
 
-[Lectio](lectio/README.md) checks [which answers survive a model edit](https://apostate.sh/research/dogma/lectio/retention.html) and [repeats the test on 72 new questions](https://apostate.sh/research/dogma/lectio/replication.html). [Test your own model](lectio/QUICKSTART.md).
+[Lectio](lectio/README.md) checks [which answers survive a model edit](https://apostate.sh/research/dogma/lectio/replication.html) and [how wording affects two Muse builds](https://apostate.sh/research/dogma/lectio/wording.html). [Test your own model](lectio/QUICKSTART.md).
 
 [Examen](examen/README.md) changes one digit in 40 problems about balances, code, routes and user settings. [Test any local model](examen/QUICKSTART.md) or generate a fresh set.
 

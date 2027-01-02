@@ -263,6 +263,8 @@ def check_run(browser, folder, width):
     n += check_retention(p, folder, "replication")
     p.locator('a[href="position.html"]').click()
     n += check_position(p, folder)
+    p.locator('a[href="wording.html"]').click()
+    n += check_wording(p, folder)
     p.close()
     check(not errors, str(errors))
     print(
@@ -585,6 +587,73 @@ def check_position(p, folder):
         ]
         totals.append(str(len(group) - len(valid)))
     check(p.locator("tbody td").all_text_contents() == totals, "Wrong position totals")
+    return len(rows)
+
+
+def check_wording(p, folder):
+    rows = list(map(json.loads, (folder / "wording.jsonl").read_bytes().splitlines()))
+    p.locator('nav a[href="#race-1"]').click()
+    p.locator("#race-1[open]").wait_for()
+    p.evaluate("document.querySelectorAll('details').forEach(t => t.open=true)")
+    check(
+        p.evaluate("document.documentElement.scrollWidth <= innerWidth"),
+        "Wording layout",
+    )
+    check(
+        p.evaluate(
+            """[...document.querySelectorAll('main a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))"""
+        ),
+        "Broken race link",
+    )
+    ordered = sorted(
+        rows,
+        key=lambda q: (
+            int(q["pair"].split("-")[1]),
+            q["case"],
+            q["last"] == "middle",
+            q["wording"],
+        ),
+    )
+    check(
+        p.locator(".case > pre").all_text_contents() == [q["prompt"] for q in ordered],
+        "Wrong wording",
+    )
+    arms = ("ora", "gsq")
+    check(
+        p.locator(".case div pre span").all_text_contents()
+        == [q[a]["text"] or "(empty)" for q in ordered for a in arms],
+        "Wrong wording reply",
+    )
+    totals = []
+    for arm in arms:
+        for end in ("top", "middle"):
+            for word in ("beat", "lost"):
+                group = [q for q in rows if q["last"] == end and q["wording"] == word]
+                valid = [
+                    q
+                    for q in group
+                    if q[arm]["finish"] == "stop"
+                    and q[arm]["text"].strip().lstrip("-").isdigit()
+                ]
+                wins = sum(q[arm]["text"].strip() == q["order"][0] for q in valid)
+                hits = {q["case"] for q in group if correct(q, arm)}
+                paired = sum(c.endswith("A") and c[:-1] + "B" in hits for c in hits)
+                totals.extend(
+                    map(str, (wins, len(hits), len(group) - len(valid), paired))
+                )
+    check(p.locator(".counts tbody td").all_text_contents() == totals, "Wording totals")
+    for label, marks in (
+        ("Both correct", (True, True)),
+        ("Ora only", (True, False)),
+        ("GSQ only", (False, True)),
+    ):
+        hits = [q for q in rows if tuple(correct(q, arm) for arm in arms) == marks]
+        links = p.locator("#overlap p").filter(has_text=label).locator("a")
+        check(
+            links.evaluate_all("aa => aa.map(a => a.hash)")
+            == ["#" + q["pair"] for q in hits],
+            "Wrong overlap links",
+        )
     return len(rows)
 
 

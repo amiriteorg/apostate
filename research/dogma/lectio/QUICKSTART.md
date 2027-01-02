@@ -72,6 +72,42 @@ Compare `repeats/retention-recheck.json` with the copy in the kit. A reply can d
 
 For [sample 112](REPLICATE.md), add `--seed 112` to **each** of the four commands above and use fresh output directories. Compare files starting with `replication`. The question sample changes while the generation seed stays at 101. [Replication results](REPEATED.md)
 
+## Does wording change which runner the model picks?
+
+[Open the comparison](https://apostate.sh/research/dogma/lectio/wording.html). “45 beat 25” and “25 lost to 45” describe the same finish. If a model always gives the first bib it reads in that sentence, its answer will switch from 45 to 25.
+
+**Without a model**, re-score the two recorded runs from the ZIP. Open `races.html` to see the questions and replies.
+
+```sh
+python -BS lectio.zip example ora --wording > ora.jsonl
+python -BS lectio.zip example gsq --wording > gsq.jsonl
+python -BS lectio.zip score gsq.jsonl --wording --against ora.jsonl --html races.html --json > scores.json
+```
+
+Open **Which prompts did each get right?** to see where two runs disagree despite equal accuracy. In the JSON, `cross.kept` lists prompts both answered correctly, `cross.lost` those only the reference got right and `cross.fixed` those only the trial got right. The file after `--against` is the reference.
+
+Each condition has 24 questions. A solved race needs both second and fourth place correct. Under **What stayed the same?**, each question counts once for each final comparison. “Earlier finisher twice” means the model gave the same runner under both wordings. “First bib mentioned twice” means it gave two different runners. Invalid replies count as misses and stay out of number changes.
+
+**Try a local model.** Replace my-model with the name on your chat server. The first command compares against Ora. The second runs new races. Each takes 96 requests. Add `--resume` to continue a partial run.
+
+```sh
+python -BS lectio.zip run my-model mine.jsonl --wording --against ora.jsonl --html mine.html
+python -BS lectio.zip run my-model new.jsonl --wording --seed 117 --json
+```
+
+For another inference engine, export `python -BS lectio.zip prompts --wording --seed 117` and return one answer per ID. The scorer accepts matching IDs in any order. Keep the same seed across both files.
+
+**Reproduce the registered run.** Use the [pinned runtime and both Muse files](#reproduce-the-three-gguf-runs) with the extracted kit. The collector adds 16 reverse replays per build. Compare the three `wording` files in `study` with the kit.
+
+```sh
+mkdir study
+python -BS kit/collect_pairs.py ora ora.gguf study/ora --wording
+python -BS kit/collect_pairs.py gsq gsq.gguf study/gsq --wording
+python -BS kit/wording.py study
+```
+
+[Predictions](WORDING.md) · [Results and limits](WORDING_RESULTS.md)
+
 ## Does fact order change the answer?
 
 [Inspect the races](https://apostate.sh/research/dogma/lectio/position.html). The same question appears twice. One fact moves from second to last. Re-score all 48 saved replies without loading a model.

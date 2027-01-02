@@ -24,10 +24,12 @@ import retention_study
 import run_lectio as cli
 import show_lectio
 import verify_lectio
+import wording_reader
 from lectio import ARMS, HERE, check, ex, read
 
 import pairs
 import pairs_reader
+import wording
 
 
 def archive(files):
@@ -55,9 +57,13 @@ def build():
     scenarios, report_pairs = pairs_study.verify()
     bare = bare_study.verify(scenarios, report_pairs)
     races, order = position.verify()
+    questions, last = wording.verify()
     records = ex.lines(read("results.jsonl"))
     src = {k: cli.asset(k) for k in cli.FILES}
     out = {
+        "wording.html": wording_reader.page(
+            questions, wording.ARMS, wording.SEED, last
+        ),
         "position.html": position_reader.page(races, ["ora"], position.SEED, order),
         "pairs.html": pairs_reader.page(
             scenarios, pairs.ARMS, pairs.SEED, report_pairs, bare

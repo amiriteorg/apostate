@@ -10,7 +10,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
-[**Lectio**](https://apostate.sh/research/dogma/lectio/) · [Which answers survive a model edit?](https://apostate.sh/research/dogma/lectio/replication.html) · [Can moving one sentence change the answer?](https://apostate.sh/research/dogma/lectio/position.html) · [Run locally](research/dogma/lectio/QUICKSTART.md).
+[**Lectio**](https://apostate.sh/research/dogma/lectio/) · [Which answers survive a model edit?](https://apostate.sh/research/dogma/lectio/replication.html) · [Does the model follow the winner or the first number?](https://apostate.sh/research/dogma/lectio/wording.html) · [Run locally](research/dogma/lectio/QUICKSTART.md).
 
 [**Examen**](https://apostate.sh/research/dogma/examen/) · Change one digit. Can your model solve both versions? [Run 40 pairs locally](research/dogma/examen/QUICKSTART.md).
 

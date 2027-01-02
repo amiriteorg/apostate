@@ -161,6 +161,48 @@ class Kit(unittest.TestCase):
             self.invoke(*args, "--against", path, "--check", status=1)
             self.invoke("example", "gsq", "--position", status=1)
 
+    def test_wording_cli(self):
+        requests = list(
+            map(json.loads, self.invoke("prompts", "--wording").splitlines())
+        )
+        self.assertEqual(len(requests), 96)
+        for q in requests:
+            self.assertEqual(set(q), {"id", "prompt", "prompt_sha", "limit"})
+            self.assertEqual(
+                hashlib.sha256(q["prompt"].encode()).hexdigest(), q["prompt_sha"]
+            )
+        study = json.loads(self.files["wording-scores.json"])
+        with tempfile.TemporaryDirectory() as root:
+            dest = Path(root)
+            for arm in ("ora", "gsq"):
+                replies = self.invoke("example", arm, "--wording")
+                (dest / arm).write_text(replies)
+            args = (
+                "score",
+                dest / "gsq",
+                "--wording",
+                "--against",
+                dest / "ora",
+                "--json",
+            )
+            page = dest / "compare.html"
+            score = json.loads(self.invoke(*args, "--html", page))
+            self.assertEqual(
+                score,
+                {
+                    "seed": 116,
+                    "scores": {
+                        "reference": study["scores"]["ora"],
+                        "trial": study["scores"]["gsq"],
+                    },
+                    "cross": study["cross"],
+                },
+            )
+            self.assertNotIn("Registered plan", page.read_text())
+            self.invoke(*args, "--seed", 117, status=1)
+            self.invoke(*args, "--check", status=1)
+            self.invoke("example", "gemma", "--wording", status=1)
+
     def test_retention_exit_codes(self):
         rows = list(map(json.loads, self.files["retention.jsonl"].splitlines()))
         with tempfile.TemporaryDirectory() as root:

@@ -162,31 +162,39 @@ def validated(q, a, arm):
     return reply
 
 
-def report(rows, receipt):
-    items = pairs.panel()
-    check(ex.sha(ex.encode(items)).encode() in read("PAIRS.md"), "Registration changed")
+def verify_streams(rows, receipt, items, arms, plan):
+    """Bind the two Muse runs and any additional builds to the same requests."""
+    check(ex.sha(ex.encode(items)).encode() in read(plan), "Registration changed")
     check(
         receipt["build"] == RUNTIME
-        and receipt["weights"] == pairs.WEIGHTS
-        and set(receipt["reverse"]) == set(pairs.ARMS),
+        and receipt["weights"] == {arm: pairs.WEIGHTS[arm] for arm in arms}
+        and set(receipt["reverse"]) == set(arms),
         "Wrong model or runtime",
     )
+    fields = ("input_sha", "tokens_sha", "input")
     inputs, mismatches = [], []
     for q, row in zip(items, rows, strict=True):
         check(
-            set(row) == set(q) | set(pairs.ARMS) and all(q[k] == row[k] for k in q),
+            set(row) == set(q) | set(arms) and all(q[k] == row[k] for k in q),
             "Changed question",
         )
-        for arm in pairs.ARMS:
+        for arm in arms:
             check_reply(q, row[arm])
-        if any(
-            row["ora"][k] != row["gsq"][k] for k in ("input_sha", "tokens_sha", "input")
-        ):
+        if any(row["ora"][k] != row["gsq"][k] for k in fields):
             inputs.append(q["id"])
-    for arm in pairs.ARMS:
+    for arm in arms:
         for q, a in zip(pairs.controls(rows), receipt["reverse"][arm], strict=True):
-            if validated(q, a, arm) != q[arm]:
+            repeat = validated(q, a, arm)
+            check(all(repeat[k] == q[arm][k] for k in fields), "Replay input changed")
+            if repeat != q[arm]:
                 mismatches.append([arm, q["id"]])
+    return inputs, mismatches
+
+
+def report(rows, receipt):
+    inputs, mismatches = verify_streams(
+        rows, receipt, pairs.panel(), pairs.ARMS, "PAIRS.md"
+    )
     stats = measure(rows, pairs.ARMS)
     return {
         "scores": stats,
@@ -203,25 +211,29 @@ def verify():
     return rows, stats
 
 
-def assemble(folder):
-    rows = pairs.panel()
+def export(folder, name, rows, arms, evaluate):
     reverse = {}
-    for arm in pairs.ARMS:
+    for arm in arms:
         stream = ex.lines((folder / arm / "primary.jsonl").read_bytes())
         for q, a in zip(rows, stream, strict=True):
             q[arm] = validated(q, a, arm)
         reverse[arm] = ex.lines((folder / arm / "reverse.jsonl").read_bytes())
-    checks = {"build": RUNTIME, "weights": pairs.WEIGHTS, "reverse": reverse}
-    stats = report(rows, checks)
+    weights = {arm: pairs.WEIGHTS[arm] for arm in arms}
+    checks = {"build": RUNTIME, "weights": weights, "reverse": reverse}
+    stats = evaluate(rows, checks)
     files = {
-        "pairs.jsonl": rows,
-        "pairs-checks.json": [checks],
-        "pairs-scores.json": [stats],
+        name + ".jsonl": rows,
+        name + "-checks.json": [checks],
+        name + "-scores.json": [stats],
     }
     check(not any((folder / k).exists() for k in files), "Export already exists")
-    for name, entries in files.items():
-        with (folder / name).open("xb") as file:
+    for filename, entries in files.items():
+        with (folder / filename).open("xb") as file:
             file.write(ex.encode(entries))
+
+
+def assemble(folder):
+    export(folder, "pairs", pairs.panel(), pairs.ARMS, report)
 
 
 if __name__ == "__main__":

@@ -72,7 +72,8 @@ def study(report):
         items.append(f"<li><b>{status}.</b> {prediction}</li>")
     return f"""<section><h2>Did the predictions hold?</h2><ol>{"".join(items)}</ol>
 <p>All eight controls from races 1 and 12 matched in reverse order. These checks add no new questions.</p>
-<p><a href="{PLAN}">Registered plan</a> · <a href="{DATA}">Raw data</a> · <a href="{NOTES}">Study notes</a> · <a href="replication.html">Iconoclast study</a></p></section>"""
+<p><a href="{PLAN}">Registered plan</a> · <a href="{DATA}">Raw data</a> · <a href="{NOTES}">Study notes</a> · <a href="replication.html">Iconoclast study</a></p>
+<p>Next · <a href="wording.html">What if the winner comes second in the sentence?</a></p></section>"""
 
 
 def examples(rows, arms):
