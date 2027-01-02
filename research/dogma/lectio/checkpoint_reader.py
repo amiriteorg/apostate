@@ -176,7 +176,7 @@ def page(rows, stats):
 <p>“Format” means the number was right but the reply broke the requested format. For example, Gemma wrapped the JSON for loop 1B in Markdown. The strict grader counts that as a miss.</p>
 <p>For changed answers we show the first different output token, counting from one, and how far the first choice led the second in log probability. A smaller gap means a closer choice.</p>
 {"".join(case(q, stats["cases"][q["id"]]) for q in rows)}
-<p><a href="{PLAN}">Predictions</a> · <a href="{DATA}">Raw data</a> · <a href="stability.html">Earlier edit test</a></p></section>
+<p><a href="{PLAN}">Predictions</a> · <a href="{DATA}">Raw data</a> · <a href="stability.html">Earlier edit test</a> · <a href="crosscheck.html">Test the edit at both limits</a></p></section>
 <section id="local"><h2>Try your own question</h2>
 <p><a href="lectio.zip" download>Download the kit</a>. Run the first command on a local single-slot llama.cpp server with <code>--ctx-checkpoints 32</code>. Restart the same server with <code>--ctx-checkpoints 0</code> for the second.</p>
 <pre>python -BS lectio.zip cache question.txt --allow-miss --json &gt; on.json

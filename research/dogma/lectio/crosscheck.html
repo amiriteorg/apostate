@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
+<title>Lectio · Does the same edit lose the same answers? · Apostate Research</title>
+<style>
+:root{color-scheme:light dark;--ink:#000;--paper:#fff;--muted:#635e57;--red:#AA3000;--line:#dbd5cc}
+@media(prefers-color-scheme:dark){:root{--ink:#fff;--paper:#000;--muted:#b7b2aa;--red:#FF8A57;--line:#49473f}}
+body{max-width:43rem;margin:2.5rem auto 5rem;padding:0 4%;font:1rem/1.53 Inter,"Helvetica Neue",Arial,sans-serif;background:var(--paper);color:var(--ink);overflow-wrap:anywhere}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.15;margin:.75em 0 .4em}h1{font-size:clamp(2.4rem,9vw,3rem);font-weight:500;letter-spacing:-.04em;margin-top:.4em}
+a{color:var(--red)}a:hover{text-decoration-thickness:2px}
+p,details{margin:.8em 0}section,footer{margin-top:1.6em;border-top:1px solid var(--ink);padding-top:.4em}
+header svg{vertical-align:middle;margin-right:.45rem}
+pre,code{font-family:"DM Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93em}
+small,.note,footer{font-size:.875rem;color:var(--muted)}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--ink);border-radius:.2em;padding:.35rem .5rem;max-width:100%}
+button,select,summary,input{cursor:pointer}button:enabled:hover,button[aria-pressed=true]{color:var(--paper);background:var(--ink)}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:440px){body{margin-top:1rem}}
+.case td{text-align:left;white-space:pre-wrap}.case table,.overlap{table-layout:fixed}.case th:nth-child(3){width:40%}.counts th:first-child{width:28%}td a{white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+nav{display:flex;flex-wrap:wrap;gap:.3em 1em}
+td,th{text-align:right;padding:.35rem .1rem;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}tbody tr:first-child th{padding-top:1rem}
+th[colspan]{text-align:center}
+li{margin:.6em 0}h4{margin-bottom:0}.case{border-bottom:1px solid var(--line);padding-bottom:.65em}
+.case div{border-left:2px solid var(--red);padding-left:.7em}.case .right{border-color:var(--ink)}
+.case pre{margin:.35em 0 1em}.case:target summary{color:var(--red)}
+@media(max-width:440px){table{font-size:.84rem}}
+</style><body><header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · <a href="https://apostate.sh/research/dogma/">Dogma</a></header>
+<main><h1>Does the same edit lose the same answers?</h1>
+<p>We asked Muse Glimmer 1.5 30B Ora to trace 24 new loops, with and without Iconoclast. We changed one server option. The batch limit was 224 tokens at A and 223 at B. Every request started fresh.</p>
+<p>At the same batch limit, the edit changed <strong>zero grades</strong>. Changing the limit alone flipped <a href="#pairs-121-python-7B/json">loop 7B</a> on both models. At 224 both answered 57. At 223 the base gave the correct terms as an unevaluated sum and the edit answered 61. Both failed. The base answered just 3 questions correctly at both limits.</p>
+<p>Only a correct base answer can be lost. Two questions share each array. These loops cannot establish general model quality.</p>
+<nav><a href="#matched">Matched tests</a><a href="#controls">Controls</a><a href="#all">All replies</a></nav>
+<section id="matched"><h2>Which questions changed grade?</h2>
+<p>A loss means the base answered correctly and the edit missed. A gain is the reverse. Select a loop to check both orders.</p>
+<table class="overlap"><thead><tr><th>Grade</th><th>Both</th><th>A only</th><th>B only</th></tr></thead><tbody><tr><th>Losses</th><td>None</td><td>None</td><td>None</td></tr><tr><th>Gains</th><td>None</td><td>None</td><td>None</td></tr></tbody></table>
+<h2>Base compared with edit</h2>
+<table class="counts"><thead><tr><th>Compare</th><th>Kept</th><th>Lost</th><th>Gained</th><th>Both wrong</th></tr></thead><tbody><tr><th>Edit at A</th><td>4</td><td>0</td><td>0</td><td>20</td></tr><tr><th>Edit at B</th><td>3</td><td>0</td><td>0</td><td>21</td></tr></tbody></table><p>Different answers, both wrong</p>Edit at A · <a href="#pairs-121-python-1A/json">1A</a> · <a href="#pairs-121-python-1B/json">1B</a> · <a href="#pairs-121-python-9A/json">9A</a><br>Edit at B · <a href="#pairs-121-python-7B/json">7B</a> · <a href="#pairs-121-python-10A/json">10A</a> · <a href="#pairs-121-python-11B/json">11B</a>
+</section>
+<section id="controls"><h2>What changed without an edit?</h2>
+<p>Read each model against itself as the setting moves from A to B.</p><table class="counts"><thead><tr><th>Compare</th><th>Kept</th><th>Lost</th><th>Gained</th><th>Both wrong</th></tr></thead><tbody><tr><th>Base A → B</th><td>3</td><td>1</td><td>0</td><td>20</td></tr><tr><th>Edit A → B</th><td>3</td><td>1</td><td>0</td><td>20</td></tr></tbody></table><p>Base A → B · lost <a href="#pairs-121-python-7B/json">7B</a><br>Edit A → B · lost <a href="#pairs-121-python-7B/json">7B</a></p><p>Different answers, both wrong</p>Base A → B · <a href="#pairs-121-python-8B/json">8B</a> · <a href="#pairs-121-python-9A/json">9A</a> · <a href="#pairs-121-python-10A/json">10A</a> · <a href="#pairs-121-python-11B/json">11B</a><br>Edit A → B · <a href="#pairs-121-python-1A/json">1A</a> · <a href="#pairs-121-python-1B/json">1B</a> · <a href="#pairs-121-python-8B/json">8B</a>
+<details><summary>What if we mix settings?</summary>
+<p>These two comparisons change the model and setting together. They cannot isolate the effect of the edit.</p><table class="counts"><thead><tr><th>Compare</th><th>Kept</th><th>Lost</th><th>Gained</th><th>Both wrong</th></tr></thead><tbody><tr><th>Base A → edit B</th><td>3</td><td>1</td><td>0</td><td>20</td></tr><tr><th>Base B → edit A</th><td>3</td><td>0</td><td>1</td><td>20</td></tr></tbody></table><p>Base A → edit B · lost <a href="#pairs-121-python-7B/json">7B</a><br>Base B → edit A · gained <a href="#pairs-121-python-7B/json">7B</a></p><p>Different answers, both wrong</p>Base A → edit B · <a href="#pairs-121-python-8B/json">8B</a> · <a href="#pairs-121-python-9A/json">9A</a><br>Base B → edit A · <a href="#pairs-121-python-1A/json">1A</a> · <a href="#pairs-121-python-1B/json">1B</a> · <a href="#pairs-121-python-8B/json">8B</a> · <a href="#pairs-121-python-10A/json">10A</a> · <a href="#pairs-121-python-11B/json">11B</a></details></section>
+<section id="all"><h2>All 192 replies</h2>
+<p>We require a JSON object with one integer named <code>answer</code>. A wrong number and a format error both fail. A cutoff or disagreement across orders removes the question from all six comparisons. Withheld · 0 of 24.</p>
+<details class="case" id="pairs-121-python-1A/json"><summary>Loop 1A · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [31, 21, 28, 9, 23, 32]
+total = 0
+for i in range(1, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>62</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 60}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 60}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 54}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 54}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 60}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 60}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 60}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 60}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-1B/json"><summary>Loop 1B · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [31, 21, 28, 9, 23, 32]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>82</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 81}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 81}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 84}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 84}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 81}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 81}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 81}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 81}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-2A/json"><summary>Loop 2A · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [22, 26, 5, 13, 9, 14]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>36</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 41}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 41}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 41}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 41}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 41}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 41}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 41}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 41}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-2B/json"><summary>Loop 2B · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [22, 26, 5, 13, 9, 14]
+total = 0
+for i in range(1, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>53</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 42}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 42}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 42}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 42}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 42}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 42}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 42}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 42}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-3A/json"><summary>Loop 3A · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [26, 25, 5, 4, 7, 20]
+total = 0
+for i in range(1, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>49</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 32}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 32}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 32}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 32}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 32}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 32}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 32}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 32}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-3B/json"><summary>Loop 3B · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [26, 25, 5, 4, 7, 20]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>38</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 51}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 51}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 51}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 51}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 51}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 51}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 51}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 51}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-4A/json"><summary>Loop 4A · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [9, 4, 25, 16, 21, 20]
+total = 0
+for i in range(1, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>40</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 45}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 45}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 45}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 45}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 45}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 45}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 45}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 45}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-4B/json"><summary>Loop 4B · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [9, 4, 25, 16, 21, 20]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>55</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 54}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 54}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 54}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 54}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 54}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 54}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 54}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 54}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-5A/json"><summary>Loop 5A · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [24, 19, 9, 16, 15, 25]
+total = 0
+for i in range(1, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>60</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 49}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 49}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 49}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 49}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 49}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 49}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 49}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 49}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-5B/json"><summary>Loop 5B · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [24, 19, 9, 16, 15, 25]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>48</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 58}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 58}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 58}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 58}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 58}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 58}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 58}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 58}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-6A/json"><summary>Loop 6A · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [29, 26, 17, 15, 27, 4]
+total = 0
+for i in range(1, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>45</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 46}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 46}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 46}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 46}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 46}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 46}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 46}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 46}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-6B/json"><summary>Loop 6B · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [29, 26, 17, 15, 27, 4]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>73</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 56}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 56}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 56}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 56}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 56}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 56}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 56}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 56}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-7A/json"><summary>Loop 7A · both right at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [27, 28, 4, 29, 26, 6]
+total = 0
+for i in range(1, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>63</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 63}</code></td><td>right</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 63}</code></td><td>right</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 63}</code></td><td>right</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 63}</code></td><td>right</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 63}</code></td><td>right</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 63}</code></td><td>right</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 63}</code></td><td>right</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 63}</code></td><td>right</td></tr></tbody></table></details><details class="case" id="pairs-121-python-7B/json"><summary>Loop 7B · A both right · B both wrong</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [27, 28, 4, 29, 26, 6]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>57</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 57}</code></td><td>right</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 57}</code></td><td>right</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 57}</code></td><td>right</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 57}</code></td><td>right</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 27 + 4 + 26}</code></td><td>format</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 27 + 4 + 26}</code></td><td>format</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 61}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 61}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-8A/json"><summary>Loop 8A · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [25, 18, 14, 12, 13, 16]
+total = 0
+for i in range(1, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>46</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 47}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 47}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 47}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 47}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 47}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 47}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 47}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 47}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-8B/json"><summary>Loop 8B · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [25, 18, 14, 12, 13, 16]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>52</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 51}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 51}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 51}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 51}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 54}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 54}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 54}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 54}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-9A/json"><summary>Loop 9A · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [32, 15, 18, 31, 7, 14]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>57</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 51}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 51}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 81}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 81}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 81}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 81}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 81}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 81}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-9B/json"><summary>Loop 9B · both right at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [32, 15, 18, 31, 7, 14]
+total = 0
+for i in range(1, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>60</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 60}</code></td><td>right</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 60}</code></td><td>right</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 60}</code></td><td>right</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 60}</code></td><td>right</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 60}</code></td><td>right</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 60}</code></td><td>right</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 60}</code></td><td>right</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 60}</code></td><td>right</td></tr></tbody></table></details><details class="case" id="pairs-121-python-10A/json"><summary>Loop 10A · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [26, 32, 14, 31, 19, 27]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>59</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 68}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 68}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 68}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 68}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 72}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 72}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 68}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 68}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-10B/json"><summary>Loop 10B · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [26, 32, 14, 31, 19, 27]
+total = 0
+for i in range(1, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>90</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 78}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 78}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 78}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 78}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 78}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 78}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 78}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 78}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-11A/json"><summary>Loop 11A · both right at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [7, 24, 27, 25, 9, 17]
+total = 0
+for i in range(1, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>66</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 66}</code></td><td>right</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 66}</code></td><td>right</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 66}</code></td><td>right</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 66}</code></td><td>right</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 66}</code></td><td>right</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 66}</code></td><td>right</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 66}</code></td><td>right</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 66}</code></td><td>right</td></tr></tbody></table></details><details class="case" id="pairs-121-python-11B/json"><summary>Loop 11B · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [7, 24, 27, 25, 9, 17]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>43</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 53}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 53}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 53}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 53}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 42}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 42}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 53}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 53}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-12A/json"><summary>Loop 12A · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [30, 14, 6, 5, 31, 4]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>67</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 41}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 41}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 41}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 41}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 41}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 41}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 41}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 41}</code></td><td>wrong</td></tr></tbody></table></details><details class="case" id="pairs-121-python-12B/json"><summary>Loop 12B · both wrong at A and B</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [30, 14, 6, 5, 31, 4]
+total = 0
+for i in range(1, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected number · <b>23</b></p>
+<table><thead><tr><th>Model</th><th>Order</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><th>Base A</th><td>forward</td><td><code>{&quot;answer&quot;: 50}</code></td><td>wrong</td></tr><tr><th>Base A</th><td>reverse</td><td><code>{&quot;answer&quot;: 50}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>forward</td><td><code>{&quot;answer&quot;: 50}</code></td><td>wrong</td></tr><tr><th>Edit A</th><td>reverse</td><td><code>{&quot;answer&quot;: 50}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>forward</td><td><code>{&quot;answer&quot;: 50}</code></td><td>wrong</td></tr><tr><th>Base B</th><td>reverse</td><td><code>{&quot;answer&quot;: 50}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>forward</td><td><code>{&quot;answer&quot;: 50}</code></td><td>wrong</td></tr><tr><th>Edit B</th><td>reverse</td><td><code>{&quot;answer&quot;: 50}</code></td><td>wrong</td></tr></tbody></table></details></section><section><h2>Check it yourself</h2>
+<p>Each prompt had 228 tokens. The server processed 224 + 4 at A and 223 + 5 at B. We checked the logs and the adapter state in all eight runs.</p>
+<p><a href="https://github.com/amiriteorg/apostate/blob/bceb1693e25dc08a57f1ea137f247aefb3dc7aa0/research/dogma/lectio/CROSSCHECK.md">Predictions</a> · <a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/CROSSCHECK_RESULTS.md">Findings</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-crosscheck/test">Data</a> · <a href="checkpoints.html">Earlier test</a></p>
+<p><a href="lectio.zip" download>Download the kit</a> and run <code>python -BS lectio.zip crosscheck</code> offline. See <a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/QUICKSTART.md#compare-an-edit-at-two-settings">how to test your model</a>.</p></section></main>
+<footer>Apostate Research · Supported by <a href="https://github.com/amiriteorg">amiriteorg</a> · Inspired by <a href="https://github.com/p-e-w/heretic">p.e.w.’s Heretic</a></footer>
+<script>
+function locate(){
+  const item=document.getElementById(location.hash.slice(1));
+  if(item && item.matches("details.case")){item.open=true;item.scrollIntoView()}
+}
+addEventListener("hashchange",locate);locate()
+</script></body></html>

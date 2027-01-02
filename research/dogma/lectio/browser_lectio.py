@@ -271,6 +271,8 @@ def check_run(browser, folder, width):
     n += check_stability(p, folder)
     p.locator('a[href="checkpoints.html"]').click()
     n += check_checkpoints(p, folder)
+    p.locator('a[href="crosscheck.html"]').click()
+    n += check_crosscheck(p, folder)
     p.close()
     check(not errors, str(errors))
     print(
@@ -281,20 +283,24 @@ def check_run(browser, folder, width):
     )
 
 
-def correct(q, arm):
-    """Independently count complete integers in the published table."""
+def integer(q, arm):
+    """Independently read complete integers in the published table."""
     if q[arm]["finish"] != "stop":
-        return False
+        return None
     try:
         # Keep the list of pairs. Arrays decode to lists, objects to tuples.
         got = json.loads(q[arm]["text"], object_pairs_hook=tuple)
     except ValueError:
-        return False
+        return None
     if q["form"] == "json":
         if not isinstance(got, tuple) or len(got) != 1 or got[0][0] != "answer":
-            return False
+            return None
         got = got[0][1]
-    return type(got) is int and str(got) == q["expected"]
+    return str(got) if type(got) is int else None
+
+
+def correct(q, arm):
+    return integer(q, arm) == q["expected"]
 
 
 def check_cases(p, folder, datasets, anchors):
@@ -894,6 +900,72 @@ def check_checkpoints(p, folder):
     ]
     check(cells("#split tbody tr") == batch, "Batch answers")
     return len(expected) + len(batch)
+
+
+def check_crosscheck(p, folder):
+    rows = list(
+        map(json.loads, (folder / "crosscheck.jsonl").read_bytes().splitlines())
+    )
+    prompts = {q["id"]: q["prompt"] for q in rows}
+    keys = ("base-a", "edit-a", "base-b", "edit-b")
+    p.evaluate("document.querySelectorAll('details').forEach(t => t.open=true)")
+    check(
+        p.evaluate("document.documentElement.scrollWidth <= innerWidth"),
+        "Crosscheck width",
+    )
+    check(
+        p.locator(".case .prompt").all_text_contents() == list(prompts.values()),
+        "Crosscheck prompts",
+    )
+
+    def cells(selector):
+        return p.locator(selector).evaluate_all(
+            "rows => rows.map(row => Array.from(row.cells, c => c.textContent))"
+        )
+
+    expected = []
+    totals = [[0] * 4 for _ in range(6)]
+    for key in prompts:
+        valid = []
+        stable = True
+        for cell in keys:
+            group = [r for r in rows if r["id"] == key and r["cell"] == cell]
+            check(
+                [r["direction"] for r in group] == ["forward", "reverse"],
+                "Crosscheck order",
+            )
+            sig = [(r["text"], r["finish"], r["tokens"]) for r in group]
+            stable &= sig[0] == sig[1] and sig[0][1] == "stop"
+            valid.append(correct({**group[0], "r": group[0], "form": "json"}, "r"))
+            for r in group:
+                value = integer({"r": r, "form": "json"}, "r")
+                expected.append(
+                    [
+                        cell.replace("-", " ").title(),
+                        r["direction"],
+                        r["text"],
+                        "cut"
+                        if r["finish"] == "length"
+                        else "format"
+                        if value is None
+                        else "right"
+                        if value == r["expected"]
+                        else "wrong",
+                    ]
+                )
+        if stable:
+            for t, (a, b) in zip(
+                totals, [(0, 1), (2, 3), (0, 2), (1, 3), (0, 3), (2, 1)], strict=True
+            ):
+                index = 2 * int(not valid[a]) + int(not valid[b])
+                t[index] += 1
+    check(cells(".case tbody tr") == expected, "Crosscheck replies")
+    check(
+        [list(map(int, r[1:])) for r in cells(".counts tbody tr")] == totals,
+        "Crosscheck effects",
+    )
+    check(len(expected) == 192, "Crosscheck count")
+    return len(expected)
 
 
 def personal(browser):

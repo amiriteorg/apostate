@@ -10,6 +10,8 @@ import budget_reader
 import budget_study
 import check_muse
 import checkpoint_reader
+import crosscheck_reader
+import crosscheck_study
 import element_reader
 import element_study
 import forms
@@ -69,6 +71,7 @@ def build():
     records = ex.lines(read("results.jsonl"))
     src = {k: cli.asset(k) for k in cli.FILES}
     out = {
+        "crosscheck.html": crosscheck_reader.page(*crosscheck_study.verify()),
         "checkpoints.html": checkpoint_reader.page(*checkpoints.verify()),
         "stability.html": stability_reader.page(*stability.verify()),
         "ranking.html": ranking_reader.page(

@@ -15,7 +15,7 @@ from lectio import HERE, check, ex, read
 import pairs
 
 
-def ask(send, sock, arm, q, *, cache=None, trace=False):
+def ask(send, sock, arm, q, *, cache=None, trace=False, lora=None):
     prompt = q["prompt"]
     data = {"messages": [{"role": "user", "content": prompt}]}
     if arm != "gemma":
@@ -52,12 +52,13 @@ def ask(send, sock, arm, q, *, cache=None, trace=False):
             "seed": 101,
             "cache_prompt": True if cache is None else cache,
             **({"n_probs": 2} if trace else {}),
+            **({"lora": lora} if lora is not None else {}),
         },
     )
     check(
         result["tokens_evaluated"] == len(ids)
         and not result["truncated"]
-        and not result["generation_settings"]["lora"],
+        and result["generation_settings"]["lora"] == (lora or []),
         "Check input length and model settings",
     )
     answer = {

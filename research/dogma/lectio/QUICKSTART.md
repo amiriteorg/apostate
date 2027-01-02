@@ -2,6 +2,44 @@
 
 [Download lectio.zip](https://apostate.sh/research/dogma/lectio/lectio.zip). Checking the study and scoring replies require only Python 3.11 or newer. No model weights are in the kit.
 
+## Compare an edit at two settings
+
+Run `python -BS lectio.zip crosscheck` to score our [recorded experiment](CROSSCHECK_RESULTS.md) offline. The same number of losses at two settings can hide different failed questions. Add `--json` to get the IDs or `--html results.html` to inspect the answers in a browser.
+
+To try your model, choose two server settings A and B. Change one thing, such as the batch limit. Keep the weights fixed when changing that setting. At each setting test both the original and the edited model. Use one local llama.cpp slot, turn off context checkpoints and keep the same chat template. For example, start with `llama-server -m base.gguf -np 1 --ctx-checkpoints 0 --batch-size 224`. Use a context large enough for each prompt and 24 output tokens.
+
+Run each line with the corresponding model and setting loaded on port 8080. You control the switches. The kit never loads weights or changes the server configuration.
+
+```sh
+python -BS lectio.zip crosscheck runs --run base-a
+python -BS lectio.zip crosscheck runs --run edit-a
+python -BS lectio.zip crosscheck runs --run base-b
+python -BS lectio.zip crosscheck runs --run edit-b
+python -BS lectio.zip crosscheck runs --html comparison.html
+```
+
+Each collection makes 48 requests, first in forward order and then in reverse. The final command runs offline. Each file must have both passes. Choose a new folder for the next experiment. Use `--url http://127.0.0.1:8081` for another local port. For new questions, add the same `--seed 122` to all five commands. Preview the questions without solutions using `python -BS lectio.zip crosscheck --prompts --seed 122`.
+
+The kit checks prompt hashes, rendered inputs, token sequences and reported reuse. It cannot verify the weights or launch flags of an external server. Record those separately. A short prompt may fit in both batches. Check the actual input groups in your server log. The published study uses a pinned Muse template with a fixed answer prefix.
+
+Read the matched comparisons first. The number the base gets right at both settings is the number of chances to see a loss at both. A cutoff or disagreement across orders excludes that question everywhere. The report lists each excluded case.
+
+### Reproduce the pinned comparison
+
+Extract the kit with `python -m zipfile -e lectio.zip kit`. Use the [pinned Ora and Iconoclast files](NOTICE.md) as `ora.gguf` and `iconoclast.gguf` on a Unix system with llama.cpp b13845 on your path. Start with a new directory. The full server logs can contain local paths. The assembler keeps only batch limits and prompt events.
+
+```sh
+mkdir study || exit 1
+for run in base-a-forward edit-a-forward base-b-forward edit-b-forward \
+           edit-b-reverse base-b-reverse edit-a-reverse base-a-reverse
+do
+  python -BS kit/crosscheck_study.py run "$run" ora.gguf iconoclast.gguf study 2> "study/$run.err" || exit 1
+done
+python -BS kit/crosscheck_study.py assemble study
+```
+
+See the [registered plan](CROSSCHECK.md) for the controls. Compare the resulting scores with `kit/crosscheck-scores.json`. Hardware can affect individual replies.
+
 ## Does a cached prompt get the same reply?
 
 With one idle local `llama-server` slot (`-np 1`), run the first command for the race 12 question. The second reads your own UTF-8 prompt and prints all eight replies as JSON.

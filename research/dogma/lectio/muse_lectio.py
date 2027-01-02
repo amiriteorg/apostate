@@ -97,7 +97,7 @@ def collect(send, sock, arm, prompt, probe=False, *, limit=8, fresh=False, track
 
 
 @contextmanager
-def runtime(args, threads):
+def runtime(args, threads, *, batch=None):
     # Reuse the repository's Unix socket client. Only collection needs this import.
     sys.path.insert(0, str(HERE.parents[1] / "dissent" / "glimmer"))
     from bench import send
@@ -146,6 +146,17 @@ def runtime(args, threads):
             args.adapter,
             "--lora-init-without-apply",
         ]
+        if batch is not None:
+            cmd.extend(
+                [
+                    "--ctx-checkpoints",
+                    "0",
+                    "--batch-size",
+                    str(batch),
+                    "--verbosity",
+                    "4",
+                ]
+            )
         with subprocess.Popen(cmd, stdout=sys.stderr) as proc:
             try:
                 for _ in range(180):

@@ -137,6 +137,10 @@ configs:
   data_files:
   - split: test
     path: lectio/checkpoints.jsonl
+- config_name: lectio-crosscheck
+  data_files:
+  - split: test
+    path: lectio/crosscheck.jsonl
 - config_name: examen
   data_files:
   - split: test
@@ -273,7 +277,9 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 67 splits contain **26,530 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 68 splits contain **26,722 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Does the same edit lose the same answers?**](https://apostate.sh/research/dogma/lectio/crosscheck.html) · [Lectio crosscheck](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-crosscheck/test) contains 192 replies to 24 new JSON loop questions on 12 arrays. Group by `id`, compare `direction` within each `cell`, then compare base and edit at the same `batch`. A is 224 tokens and B is 223. The `weight` field identifies the shared base file. The `arm` field tells you whether Iconoclast ran. Send only `prompt` for inference. The [adapter probes and logs](lectio/crosscheck-checks.json) are separate. [Study notes](lectio/CROSSCHECK_RESULTS.md)
 
 [**Can splitting a prompt change an answer?**](https://apostate.sh/research/dogma/lectio/checkpoints.html) · [Lectio checkpoints](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-checkpoints/test) has 144 replies to six selected questions on three builds. Group by `id`, `arm`, `checkpoints` and `direction`. Each pair starts fresh. The repeat requests reuse with `cache_prompt`. Check `cached` to see how many input tokens the server actually reused. The `chunks` field lists newly processed token counts in order. The `trace` field gives token IDs and the two highest log probabilities for each generation step. Send only `prompt` for inference. The [12 follow-up replies](lectio/checkpoints-split.json) and [six interrupted replies](lectio/checkpoints-interrupted.json) are separate. [Study notes](lectio/CHECKPOINTS_RESULTS.md)
 

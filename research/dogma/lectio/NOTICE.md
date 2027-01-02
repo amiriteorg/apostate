@@ -2,6 +2,8 @@
 
 Apostate Research. Supported by [amiriteorg](https://github.com/amiriteorg).
 
+The [two-limit study](CROSSCHECK.md) uses 24 new questions from our paired loop generator. We ran the same Muse Ora file with Iconoclast off and on under llama.cpp b13845. The 192 question replies exclude eight adapter probes and the [interrupted stream](crosscheck-interrupted.json). The kit contains the questions, outputs and selected prompt events. Download weights separately.
+
 The [checkpoint study](CHECKPOINTS.md) reuses six questions from the stability panel on the two Muse builds and Gemma 4 31B listed below. No adapters ran. We collected 144 replies, kept six interrupted replies separately and ran a [12-reply follow-up](SPLIT.md) on Ora. Server logs come from our local runs of llama.cpp b13845.
 
 The [stability study](STABILITY.md) reuses ten questions from samples 111 and 112 plus two list controls from sample 118. It records 144 additional replies and four adapter probes with the same Muse Ora and Iconoclast files.

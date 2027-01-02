@@ -9,6 +9,7 @@ import sys
 import zipfile
 from pathlib import Path
 
+import crosscheck
 import forms as formats
 import lectio as l
 import position
@@ -132,6 +133,15 @@ FILES = (
     "checkpoints-interrupted.json",
     "checkpoints-scores.json",
     "checkpoints-split.json",
+    "CROSSCHECK.md",
+    "CROSSCHECK_RESULTS.md",
+    "crosscheck.py",
+    "crosscheck_reader.py",
+    "crosscheck_study.py",
+    "crosscheck.jsonl",
+    "crosscheck-checks.json",
+    "crosscheck-interrupted.json",
+    "crosscheck-scores.json",
     "bare.py",
     "bare_study.py",
     "bare.jsonl",
@@ -200,6 +210,7 @@ def verify():
             "ranking.html",
             "stability.html",
             "checkpoints.html",
+            "crosscheck.html",
         },
         "Incomplete kit",
     )
@@ -214,6 +225,7 @@ def verify():
     import bare_study
     import budget_study
     import check_muse
+    import crosscheck_study
     import element_study
     import forms_study
     import pairs_study
@@ -248,6 +260,7 @@ def verify():
         "ranking_cache": ranking_cache.verify(places)["result"],
         "stability": stability.verify()[1],
         "checkpoints": checkpoints.verify()[1],
+        "crosscheck": crosscheck_study.verify()[1],
         "bare": bare_study.verify(tasks, pair_report)[1],
     }
 
@@ -581,6 +594,26 @@ def main():
         action="store_true",
         help="with two reports, exit 3 if fresh replies changed or 4 if inconclusive",
     )
+    cross = sub.add_parser(
+        "crosscheck", help="compare the same model edit at two serving settings"
+    )
+    cross.add_argument(
+        "folder", type=Path, nargs="?", help="local runs or omit to replay the study"
+    )
+    cross.add_argument(
+        "--run", choices=crosscheck.CELLS, help="collect one condition in both orders"
+    )
+    cross.add_argument("--url", help="local llama-server for --run")
+    cross.add_argument(
+        "--seed",
+        type=int,
+        help="new sample for local collection, scoring or prompt export",
+    )
+    cross.add_argument(
+        "--prompts", action="store_true", help="export questions without keys"
+    )
+    cross.add_argument("--json", action="store_true", help="include all changed IDs")
+    cross.add_argument("--html", type=Path, help="save a standalone report")
     diff = sub.add_parser(
         "cache-diff", help="show the study or compare two saved cache probes offline"
     )
@@ -662,6 +695,10 @@ def main():
         )
     a = cli.parse_args()
     try:
+        if a.action == "crosscheck":
+            import crosscheck_reader
+
+            return crosscheck_reader.run(a)
         if a.action == "checkpoints":
             import checkpoint_reader
 
@@ -873,6 +910,9 @@ def main():
             import checkpoint_reader
 
             checkpoint_reader.summary(report["checkpoints"])
+            import crosscheck_reader
+
+            crosscheck_reader.summary(report["crosscheck"])
     except (
         OSError,
         ValueError,

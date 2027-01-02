@@ -124,6 +124,43 @@ class Kit(unittest.TestCase):
             off.write_text(json.dumps(report))
             self.assertIn("inconclusive", self.invoke(*gate, status=4))
 
+    def test_crosscheck_cli(self):
+        import crosscheck as cx
+        from test_crosscheck import mock_server
+
+        self.assertEqual(
+            json.loads(self.invoke("crosscheck", "--json")),
+            json.loads(self.files["crosscheck-scores.json"]),
+        )
+        self.assertIn("Base correct at both", self.invoke("crosscheck"))
+        export = self.invoke("crosscheck", "--prompts", "--seed", 123)
+        self.assertEqual(
+            list(map(json.loads, export.splitlines())), cx.prompts(cx.panel(123))
+        )
+        with tempfile.TemporaryDirectory() as root:
+            folder = Path(root)
+            for cell in cx.CELLS:
+                cx.run_local(mock_server, folder, cell, 123)
+            out = folder / "personal.html"
+            args = ["crosscheck", folder, "--seed", 123]
+            result = json.loads(self.invoke(*args, "--json", "--html", out))
+            self.assertEqual(result["eligible"], 24)
+            self.assertEqual(out.read_text().count("&lt;img"), 192)
+            self.invoke(*args, "--html", out, status=1)
+            self.invoke("crosscheck", folder, status=1)
+            self.invoke("crosscheck", "--run", "base-a", status=1)
+            self.invoke(
+                "crosscheck",
+                folder,
+                "--run",
+                "edit-a",
+                "--url",
+                "https://example.com",
+                status=1,
+            )
+            self.invoke("crosscheck", "--seed", 123, status=1)
+            self.invoke("crosscheck", "--prompts", "--json", status=1)
+
     def test_retention_cli(self):
         prompts = list(
             map(json.loads, self.invoke("prompts", "--retention").splitlines())

@@ -27,10 +27,7 @@ def check_reuse(cached, processed, total, enabled):
     )
 
 
-def probe(send, prompt, *, allow_miss=False):
-    """Render once, send identical token IDs eight times. No reference answer."""
-    check(prompt.strip(), "Expected a nonempty prompt")
-    check(send("props")["total_slots"] == 1, "Use llama-server with -np 1")
+def render(send, prompt):
     rendered = send(
         "apply-template", {"messages": [{"role": "user", "content": prompt}]}
     )["prompt"]
@@ -42,60 +39,72 @@ def probe(send, prompt, *, allow_miss=False):
         isinstance(ids, list) and ids and all(type(i) is int for i in ids),
         "Expected token IDs",
     )
-    pairs = []
-    for mode in "BAAB":
-        answers = []
-        for enabled in (False, mode == "B"):
-            result = send(
-                "completion",
-                {
-                    "prompt": ids,
-                    "temperature": 0,
-                    "seed": 101,
-                    "n_predict": 24,
-                    "cache_prompt": enabled,
-                },
-            )
-            check(
-                result["tokens_evaluated"] == len(ids) and not result["truncated"],
-                "Prompt length changed",
-            )
-            timings = result["timings"]
-            cached = timings["cache_n"]
-            check_reuse(
-                cached,
-                timings["prompt_n"],
-                len(ids),
-                enabled and not (allow_miss and cached == 0),
-            )
-            reply = {
-                "text": result["content"],
-                "finish": {"eos": "stop", "limit": "length"}[result["stop_type"]],
-                "tokens": result["tokens_predicted"],
-            }
-            ex.digit(reply)
-            check(
-                type(reply["tokens"]) is int and 0 < reply["tokens"] <= 24,
-                "Wrong token count",
-            )
-            answers.append(reply)
-        pairs.append(
-            {
-                "cached": timings["cache_n"],
-                "changed": answers[0] != answers[1],
-                "replies": answers,
-            }
-        )
-    return {
+    return ids, {
         "input": len(ids),
         "prompt_sha": ex.sha(prompt.encode()),
         "input_sha": ex.sha(rendered.encode()),
         "tokens_sha": ex.sha(ex.encode([ids])),
-        "pairs": pairs,
     }
 
 
-def local_probe(address, path, as_json, *, allow_miss=False):
+def complete(send, ids, enabled, *, allow_miss=False):
+    result = send(
+        "completion",
+        {
+            "prompt": ids,
+            "temperature": 0,
+            "seed": 101,
+            "n_predict": 24,
+            "cache_prompt": enabled,
+        },
+    )
+    check(
+        result["tokens_evaluated"] == len(ids) and not result["truncated"],
+        "Prompt length changed",
+    )
+    timings = result["timings"]
+    cached = timings["cache_n"]
+    check_reuse(
+        cached,
+        timings["prompt_n"],
+        len(ids),
+        enabled and not (allow_miss and cached == 0),
+    )
+    reply = {
+        "text": result["content"],
+        "finish": {"eos": "stop", "limit": "length"}[result["stop_type"]],
+        "tokens": result["tokens_predicted"],
+    }
+    ex.digit(reply)
+    check(
+        type(reply["tokens"]) is int and 0 < reply["tokens"] <= 24,
+        "Wrong token count",
+    )
+    return reply, cached
+
+
+def probe(send, prompt, *, allow_miss=False):
+    """Render once, send identical token IDs eight times. No reference answer."""
+    check(prompt.strip(), "Expected a nonempty prompt")
+    check(send("props")["total_slots"] == 1, "Use llama-server with -np 1")
+    ids, identity = render(send, prompt)
+    pairs = []
+    for mode in "BAAB":
+        answers = []
+        for enabled in (False, mode == "B"):
+            reply, cached = complete(send, ids, enabled, allow_miss=allow_miss)
+            answers.append(reply)
+        pairs.append(
+            {
+                "cached": cached,
+                "changed": answers[0] != answers[1],
+                "replies": answers,
+            }
+        )
+    return {**identity, "pairs": pairs}
+
+
+def local_client(address):
     def send(route, data=None):
         conn = http.client.HTTPConnection(*address, timeout=180)
         try:
@@ -114,6 +123,11 @@ def local_probe(address, path, as_json, *, allow_miss=False):
         finally:
             conn.close()
 
+    return send
+
+
+def local_probe(address, path, as_json, *, allow_miss=False):
+    send = local_client(address)
     prompt = (
         path.read_text(encoding="utf-8")
         if path

@@ -1,5 +1,7 @@
 # Lectio
 
+**[Does the same edit lose the same answers?](https://apostate.sh/research/dogma/lectio/crosscheck.html)** Test the original and edited model at two batch limits. Run `python -BS lectio.zip crosscheck` offline. [Predictions](CROSSCHECK.md) · [Results](CROSSCHECK_RESULTS.md) · [Compare your models](QUICKSTART.md#compare-an-edit-at-two-settings)
+
 **[Can splitting a prompt change an answer?](https://apostate.sh/research/dogma/lectio/checkpoints.html)** Follow one Python loop from input tokens to model choices. Run `python -BS lectio.zip checkpoints` offline. [Predictions](CHECKPOINTS.md) · [Follow-up](SPLIT.md) · [Results](CHECKPOINTS_RESULTS.md) · [Test your server](QUICKSTART.md#can-a-fresh-answer-change)
 
 **[Did the edit change the answer?](https://apostate.sh/research/dogma/lectio/stability.html)** Replay ten previous grade changes with prompt reuse on and off. Run `python -BS lectio.zip cache-diff` offline. [Predictions](STABILITY.md) · [Results](STABILITY_RESULTS.md) · [Compare your own model](QUICKSTART.md#compare-two-cache-probes)
