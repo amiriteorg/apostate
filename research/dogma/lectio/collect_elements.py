@@ -11,7 +11,7 @@ import forms
 from lectio import check, ex, read
 
 
-def collect(folder, out):
+def load(folder):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -22,11 +22,6 @@ def collect(folder, out):
                 hashlib.file_digest(f, "sha256").hexdigest() == digest,
                 "Changed " + name,
             )
-    questions = elements.inputs()
-    plan = read("ELEMENTS.md")
-    check(ex.sha(ex.encode(questions)).encode() in plan, "Registration mismatch")
-    check(ex.sha(read("smol-pilot.jsonl")).encode() in plan, "Changed pilot")
-    out.mkdir()
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
     tok = AutoTokenizer.from_pretrained(
@@ -35,6 +30,18 @@ def collect(folder, out):
     model = AutoModelForCausalLM.from_pretrained(
         folder, local_files_only=True, trust_remote_code=False, dtype=torch.bfloat16
     ).eval()
+    return tok, model
+
+
+def collect(folder, out):
+    import torch
+
+    tok, model = load(folder)
+    questions = elements.inputs()
+    plan = read("ELEMENTS.md")
+    check(ex.sha(ex.encode(questions)).encode() in plan, "Registration mismatch")
+    check(ex.sha(read("smol-pilot.jsonl")).encode() in plan, "Changed pilot")
+    out.mkdir()
     runs = [
         ("elements", questions),
         ("reverse", list(reversed(questions))),
