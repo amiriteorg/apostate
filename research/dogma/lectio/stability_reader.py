@@ -110,6 +110,7 @@ def page(rows, stats):
 <p>These two extra questions describe the same race. The order and wording of two facts change. We checked the fifth bib separately because it changed in an earlier run even when both lists were wrong. The last two columns mix settings, with the base first and the edit second.</p>
 {"".join(controls)}
 <p><a href="ranking.html#cache">Earlier test</a> · <a href="{PLAN}">Predictions</a> · <a href="{NOTES}">Results and limits</a> · <a href="{DATA}">Data</a></p></section>
+<p>Next · <a href="checkpoints.html">Can splitting a fresh prompt change the answer?</a></p>
 <section id="answers"><h2>All 144 replies</h2>
 <p>We ran Muse first and Iconoclast second. In a new process we reversed the models and the questions. Each model saw each prompt four times fresh and twice with reuse. Zero reused tokens means the server processed the entire prompt.</p>
 {"".join(raw(q, records[q["id"]]) for q in rows)}</section>

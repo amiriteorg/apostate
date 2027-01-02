@@ -279,7 +279,7 @@ def assemble(folder):
     print(stats["predictions"])
 
 
-def probe_groups(record):
+def probe_groups(record, *, allow_miss=False):
     """Validate a saved probe. The first request of every pair was fresh."""
     n = record["input"]
     check(type(n) is int and n > 0, "Invalid input length")
@@ -292,7 +292,9 @@ def probe_groups(record):
     for pair, reuse in zip(record["pairs"], (True, False, False, True), strict=True):
         used = pair["cached"]
         check(
-            type(used) is int and 0 <= used < n and bool(used) is reuse,
+            type(used) is int
+            and 0 <= used < n
+            and (bool(used) is reuse or (reuse and allow_miss and used == 0)),
             "Wrong reuse schedule",
         )
         a, b = pair["replies"]
@@ -311,10 +313,8 @@ def probe_groups(record):
     return fresh, cached
 
 
-def compare_probes(before, after, expected):
-    expected = expected.strip()
-    check(expected, "Give a nonempty expected answer")
-    groups = [probe_groups(record) for record in (before, after)]
+def matched_probes(before, after, *, allow_miss=False):
+    groups = [probe_groups(record, allow_miss=allow_miss) for record in (before, after)]
     check(
         all(
             before[k] == after[k]
@@ -322,6 +322,13 @@ def compare_probes(before, after, expected):
         ),
         "Different prompts, chat templates or token sequences",
     )
+    return groups
+
+
+def compare_probes(before, after, expected):
+    expected = expected.strip()
+    check(expected, "Give a nonempty expected answer")
+    groups = matched_probes(before, after)
     check(
         [p["cached"] for p in before["pairs"]] == [p["cached"] for p in after["pairs"]],
         "Different amounts of prompt reuse",

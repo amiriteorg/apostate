@@ -233,6 +233,8 @@ class Ranking(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "Wrong prompt reuse"):
             ranking_cache.probe(ignored, "test")
+        observed = ranking_cache.probe(ignored, "test", allow_miss=True)
+        self.assertEqual([p["cached"] for p in observed["pairs"]], [0, 0, 0, 0])
 
     def test_regression_despite_many_fixes(self):
         rows = synthetic()

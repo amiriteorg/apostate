@@ -9,6 +9,7 @@ import bare_study
 import budget_reader
 import budget_study
 import check_muse
+import checkpoint_reader
 import element_reader
 import element_study
 import forms
@@ -32,6 +33,7 @@ import verify_lectio
 import wording_reader
 from lectio import ARMS, HERE, check, ex, read
 
+import checkpoints
 import pairs
 import pairs_reader
 import wording
@@ -67,6 +69,7 @@ def build():
     records = ex.lines(read("results.jsonl"))
     src = {k: cli.asset(k) for k in cli.FILES}
     out = {
+        "checkpoints.html": checkpoint_reader.page(*checkpoints.verify()),
         "stability.html": stability_reader.page(*stability.verify()),
         "ranking.html": ranking_reader.page(
             places, ranking.ARMS, ranking.SEED, ranked, ranking_cache.verify(places)

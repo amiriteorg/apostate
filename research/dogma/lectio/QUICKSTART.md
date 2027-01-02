@@ -15,6 +15,49 @@ The default server is on port 8080. Change it with `--url http://127.0.0.1:8081`
 
 Each pair starts fresh. Pairs one and four allow reuse on the repeat. Pairs two and three start fresh both times. A change means the text, stop reason or generated token count differed within a pair. Check how often the fresh repeats changed before attributing a difference to reuse. If a reply reached the limit, the test only saw the beginning of that answer. Lectio stops if the server truncates the input or its token counts contradict the requested cache setting.
 
+## Can a fresh answer change?
+
+Run `python -BS lectio.zip checkpoints` to replay the [recorded study](CHECKPOINTS_RESULTS.md) offline. Each number counts changed replies over comparisons that repeated in both orders. Add `--json` to see case IDs, grades and the first differing token position.
+
+To check your model, write a short question in `question.txt`. Start a local llama.cpp server with one slot and `--ctx-checkpoints 32`. Save eight replies.
+
+```sh
+python -BS lectio.zip cache question.txt --allow-miss --json > on.json
+```
+
+Restart the same server with `--ctx-checkpoints 0`. Keep the model, template, tokenizer, slot count and other settings fixed.
+
+```sh
+python -BS lectio.zip cache question.txt --allow-miss --json > off.json
+python -BS lectio.zip checkpoints on.json off.json
+```
+
+The last command checks the input hashes and compares both files offline. Record the server flags yourself. These files cannot verify which server ran. Look first at the six fresh answers from each file. A disagreement within a setting or a cutoff there makes that comparison inconclusive. The two other answers per file requested reuse. A zero in the reuse counts means the server processed the entire prompt again.
+
+The `--allow-miss` option lets you save that observation. The default probe and the model preservation check below still require both requested repeats to reuse tokens.
+
+For automated checks run `python -BS lectio.zip checkpoints on.json off.json --check-fresh`. It exits with 0 for matching fresh replies, 3 for a reproducible change or 4 for an inconclusive comparison. The exit code ignores the repeats that requested reuse. A change alone says nothing about which answer is correct.
+
+### Reproduce the server experiment
+
+Extract the kit to `kit`. Use the [pinned GGUF files](NOTICE.md) as `ora.gguf`, `gsq.gguf` and `gemma.gguf` and put llama.cpp b13845 on your path. These commands start private, single-slot CPU processes. The log files are required to check where each prompt split.
+
+```sh
+mkdir study
+for run in ora-32 ora-0 gsq-0 gsq-32 gemma-32 gemma-0
+do
+  model=${run%-*}
+  python -BS kit/checkpoints.py run "$model" "${run#*-}" "$model.gguf" "study/$run.jsonl" 2> "study/$run.err" || exit 1
+done
+for n in 228 224 223
+do
+  python -BS kit/checkpoints.py run ora 0 ora.gguf "study/split-$n.jsonl" --batch "$n" 2> "study/split-$n.err" || exit 1
+done
+python -BS kit/checkpoints.py assemble study
+```
+
+The first six runs form the [main comparison](CHECKPOINTS.md). The last three are a [follow-up](SPLIT.md). Start with an empty folder for a new run. Logs contain local paths and timing details. Only selected prompt events go into the public records. Compare answers, counts and scores across machines. Timestamps will differ.
+
 ## Compare two cache probes
 
 Run `python -BS lectio.zip cache-diff` offline to replay the [Muse study](STABILITY_RESULTS.md). Add `--json` for the scores and question IDs.

@@ -94,6 +94,36 @@ class Kit(unittest.TestCase):
             self.invoke("cache-diff", base, trial, status=1)
             self.invoke("cache-diff", base, trial, "--expect", " ", status=1)
 
+    def test_checkpoints_cli(self):
+        stored = json.loads(self.files["checkpoints-scores.json"])
+        self.assertEqual(json.loads(self.invoke("checkpoints", "--json")), stored)
+        self.assertIn("Fresh at 32 vs 0", self.invoke("checkpoints"))
+        with tempfile.TemporaryDirectory() as root:
+            from test_stability import probe
+
+            on, off = Path(root) / "on.json", Path(root) / "off.json"
+            on.write_text(json.dumps(probe("42", "62")))
+            report = probe("62")
+            for pair in report["pairs"]:
+                pair["cached"] = 0
+            off.write_text(json.dumps(report))
+            self.invoke("checkpoints", on, status=1)
+            self.invoke("cache-diff", on, off, "--expect", "42", status=1)
+            result = json.loads(self.invoke("checkpoints", on, off, "--json"))
+            self.assertEqual(result["fresh"], "changed")
+            self.assertEqual(result["off"]["reused"], [0, 0])
+            self.assertEqual(result["on"]["changes"], 2)
+            self.assertIn("0, 0", self.invoke("checkpoints", on, off))
+            self.invoke("checkpoints", "--check-fresh", status=1)
+            gate = ["checkpoints", on, off, "--check-fresh"]
+            self.assertEqual(json.loads(self.invoke(*gate, "--json", status=3)), result)
+            self.invoke("checkpoints", on, on, "--check-fresh")
+            pair = report["pairs"][1]
+            pair["replies"][1]["text"] = "51"
+            pair["changed"] = True
+            off.write_text(json.dumps(report))
+            self.assertIn("inconclusive", self.invoke(*gate, status=4))
+
     def test_retention_cli(self):
         prompts = list(
             map(json.loads, self.invoke("prompts", "--retention").splitlines())

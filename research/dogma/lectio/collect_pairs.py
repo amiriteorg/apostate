@@ -15,7 +15,7 @@ from lectio import HERE, check, ex, read
 import pairs
 
 
-def ask(send, sock, arm, q, *, cache=None):
+def ask(send, sock, arm, q, *, cache=None, trace=False):
     prompt = q["prompt"]
     data = {"messages": [{"role": "user", "content": prompt}]}
     if arm != "gemma":
@@ -51,6 +51,7 @@ def ask(send, sock, arm, q, *, cache=None):
             "n_predict": q["limit"],
             "seed": 101,
             "cache_prompt": True if cache is None else cache,
+            **({"n_probs": 2} if trace else {}),
         },
     )
     check(
@@ -75,6 +76,22 @@ def ask(send, sock, arm, q, *, cache=None):
         answer.update(
             cache_prompt=cache, cached=timing["cache_n"], processed=timing["prompt_n"]
         )
+    if trace:
+        answer["trace"] = [
+            {
+                "id": token["id"],
+                "text": token["token"],
+                "top": [
+                    {
+                        "id": option["id"],
+                        "text": option["token"],
+                        "logp": option["logprob"],
+                    }
+                    for option in token["top_logprobs"]
+                ],
+            }
+            for token in result["completion_probabilities"]
+        ]
     return answer
 
 
@@ -131,7 +148,7 @@ def pending(arm, out, resume, bare=False, position=False, wording=False, ranking
 
 
 @contextmanager
-def runtime(arm, model, server):
+def runtime(arm, model, server, *, checkpoints=None, batch=None):
     """Use one pinned server and a private socket for the entire stream."""
     sys.path.insert(0, str(HERE.parents[1] / "dissent" / "glimmer"))
     from bench import send
@@ -174,6 +191,10 @@ def runtime(arm, model, server):
             "on",
             *mode,
         ]
+        if checkpoints is not None:
+            cmd.extend(["--ctx-checkpoints", str(checkpoints), "--verbosity", "4"])
+        if batch is not None:
+            cmd.extend(["--batch-size", str(batch)])
         with subprocess.Popen(cmd, stdout=sys.stderr) as proc:
             try:
                 for _ in range(180):

@@ -27,7 +27,7 @@ def check_reuse(cached, processed, total, enabled):
     )
 
 
-def probe(send, prompt):
+def probe(send, prompt, *, allow_miss=False):
     """Render once, send identical token IDs eight times. No reference answer."""
     check(prompt.strip(), "Expected a nonempty prompt")
     check(send("props")["total_slots"] == 1, "Use llama-server with -np 1")
@@ -61,7 +61,13 @@ def probe(send, prompt):
                 "Prompt length changed",
             )
             timings = result["timings"]
-            check_reuse(timings["cache_n"], timings["prompt_n"], len(ids), enabled)
+            cached = timings["cache_n"]
+            check_reuse(
+                cached,
+                timings["prompt_n"],
+                len(ids),
+                enabled and not (allow_miss and cached == 0),
+            )
             reply = {
                 "text": result["content"],
                 "finish": {"eos": "stop", "limit": "length"}[result["stop_type"]],
@@ -89,7 +95,7 @@ def probe(send, prompt):
     }
 
 
-def local_probe(address, path, as_json):
+def local_probe(address, path, as_json, *, allow_miss=False):
     def send(route, data=None):
         conn = http.client.HTTPConnection(*address, timeout=180)
         try:
@@ -113,15 +119,17 @@ def local_probe(address, path, as_json):
         if path
         else next(q["prompt"] for q in ranking.panel() if q["id"] == TARGET)
     )
-    stats = probe(send, prompt)
+    stats = probe(send, prompt, allow_miss=allow_miss)
     if as_json:
         print(json.dumps(stats))
         return
     print(f"One prompt · {stats['input']} input tokens · 4 pairs")
     for enabled in (False, True):
-        sample = [p for p in stats["pairs"] if bool(p["cached"]) == enabled]
+        sample = [p for i, p in enumerate(stats["pairs"]) if (i in (0, 3)) == enabled]
         changed = sum(p["changed"] for p in sample)
-        mode = "With reuse" if enabled else "Without reuse"
+        mode = "Reuse requested" if enabled else "Without reuse"
+        if enabled and all(p["cached"] for p in sample):
+            mode = "With reuse"
         count = " and ".join(str(p["cached"]) for p in sample)
         print(f"{mode} · {changed}/2 changed · {count} tokens reused")
     cut = sum(r["finish"] == "length" for p in stats["pairs"] for r in p["replies"])

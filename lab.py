@@ -103,6 +103,7 @@ def main():
         ("Lectio wording", "research/dogma/lectio/test_wording.py"),
         ("Lectio ranking", "research/dogma/lectio/test_ranking.py"),
         ("Lectio stability", "research/dogma/lectio/test_stability.py"),
+        ("Lectio checkpoints", "research/dogma/lectio/test_checkpoints.py"),
         ("Lectio retention", "research/dogma/lectio/test_retention.py"),
         ("Lectio kit", "research/dogma/lectio/test_kit.py"),
         ("Lectio release", "research/dogma/lectio/release_lectio.py"),

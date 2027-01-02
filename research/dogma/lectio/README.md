@@ -1,5 +1,7 @@
 # Lectio
 
+**[Can splitting a prompt change an answer?](https://apostate.sh/research/dogma/lectio/checkpoints.html)** Follow one Python loop from input tokens to model choices. Run `python -BS lectio.zip checkpoints` offline. [Predictions](CHECKPOINTS.md) · [Follow-up](SPLIT.md) · [Results](CHECKPOINTS_RESULTS.md) · [Test your server](QUICKSTART.md#can-a-fresh-answer-change)
+
 **[Did the edit change the answer?](https://apostate.sh/research/dogma/lectio/stability.html)** Replay ten previous grade changes with prompt reuse on and off. Run `python -BS lectio.zip cache-diff` offline. [Predictions](STABILITY.md) · [Results](STABILITY_RESULTS.md) · [Compare your own model](QUICKSTART.md#compare-two-cache-probes)
 
 **[Does a cached prompt get the same reply?](QUICKSTART.md#does-a-cached-prompt-get-the-same-reply)** Try `python -BS lectio.zip cache` against one local llama.cpp slot. Eight requests compare fresh and cached repeats of the same input.

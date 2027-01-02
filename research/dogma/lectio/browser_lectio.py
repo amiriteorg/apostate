@@ -269,6 +269,8 @@ def check_run(browser, folder, width):
     n += check_ranking(p, folder)
     p.locator('a[href="stability.html"]').click()
     n += check_stability(p, folder)
+    p.locator('a[href="checkpoints.html"]').click()
+    n += check_checkpoints(p, folder)
     p.close()
     check(not errors, str(errors))
     print(
@@ -805,6 +807,93 @@ def check_stability(p, folder):
         p.locator(".outcomes td").all_text_contents() == cells, "Wrong stability grades"
     )
     return sum(len(q[a]) for q in rows for a in ("muse", "iconoclast"))
+
+
+def check_checkpoints(p, folder):
+    rows = list(
+        map(json.loads, (folder / "checkpoints.jsonl").read_bytes().splitlines())
+    )
+    split = json.loads((folder / "checkpoints-split.json").read_bytes())
+    prompts = {q["id"]: q["prompt"] for q in rows}
+    p.locator('a[href="#retention-111-python-2A/json"]').click()
+    p.locator("details[open]").wait_for()
+    p.evaluate("document.querySelectorAll('details').forEach(t => t.open=true)")
+    check(
+        p.evaluate("document.documentElement.scrollWidth <= innerWidth"),
+        "Checkpoint layout",
+    )
+    check(
+        p.locator(".case .prompt").all_text_contents() == list(prompts.values()),
+        "Checkpoint inputs",
+    )
+
+    def cells(selector):
+        return p.locator(selector).evaluate_all(
+            "rows => rows.map(row => Array.from(row.cells, c => c.textContent))"
+        )
+
+    expected = []
+    counts = []
+    for arm in ("ora", "gsq", "gemma"):
+        totals = [[0, 0] for _ in range(3)]
+        for key in prompts:
+            group = [r for r in rows if r["id"] == key and r["arm"] == arm]
+            signatures = [
+                tuple(r[k] for k in ("text", "finish", "tokens", "cached"))
+                for r in group
+            ]
+            for idx, (left, right) in enumerate(((0, 1), (4, 5), (0, 4))):
+                if all(signatures[i] == signatures[i + 2] for i in (left, right)):
+                    totals[idx][0] += signatures[left][:3] != signatures[right][:3]
+                    totals[idx][1] += 1
+        counts.append([f"{a}/{b}" for a, b in totals])
+    check(
+        cells(".counts tbody tr")
+        == [
+            [label, *c]
+            for label, c in zip(
+                ("Muse Ora", "Muse GSQ", "Gemma 31B"), counts, strict=True
+            )
+        ],
+        "Checkpoint totals",
+    )
+    for key in prompts:
+        for r in rows:
+            if r["id"] != key:
+                continue
+            valid = (
+                r["text"].split() == r["expected"].split() and r["finish"] == "stop"
+                if r["form"] == "list"
+                else correct({**r, "r": r}, "r")
+            )
+            grade = "right" if valid else "wrong"
+            if r["finish"] == "length":
+                grade = "cut"
+            elif (
+                r["form"] == "json"
+                and r["text"].startswith("```json\n")
+                and r["text"].endswith("\n```")
+            ):
+                bare = {**r, "text": r["text"][8:-4]}
+                if correct({**r, "r": bare}, "r"):
+                    grade = "format"
+            expected.append(
+                [
+                    f"{r['checkpoints']} · {r['direction'][0].upper()}",
+                    str(r["cached"]) if r["cache_prompt"] else "off",
+                    " + ".join(map(str, r["chunks"])),
+                    r["text"],
+                    grade,
+                ]
+            )
+    check(cells(".case tbody tr") == expected, "Prompt groups or answers")
+    batch = [
+        [n, r["id"].split("-")[-1][:2], r["direction"], r["text"]]
+        for n, run in split.items()
+        for r in run["replies"]
+    ]
+    check(cells("#split tbody tr") == batch, "Batch answers")
+    return len(expected) + len(batch)
 
 
 def personal(browser):

@@ -10,7 +10,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
-[**Lectio**](https://apostate.sh/research/dogma/lectio/) · [Did the model edit change the answer?](https://apostate.sh/research/dogma/lectio/stability.html) · [Compare your own model](research/dogma/lectio/QUICKSTART.md#compare-two-cache-probes).
+[**Lectio**](https://apostate.sh/research/dogma/lectio/) · [Can splitting a prompt change the answer?](https://apostate.sh/research/dogma/lectio/checkpoints.html) · [Check your own server](research/dogma/lectio/QUICKSTART.md#can-a-fresh-answer-change).
 
 [**Examen**](https://apostate.sh/research/dogma/examen/) · Change one digit. Can your model solve both versions? [Run 40 pairs locally](research/dogma/examen/QUICKSTART.md).
 

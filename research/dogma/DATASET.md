@@ -133,6 +133,10 @@ configs:
   data_files:
   - split: test
     path: lectio/stability.jsonl
+- config_name: lectio-checkpoints
+  data_files:
+  - split: test
+    path: lectio/checkpoints.jsonl
 - config_name: examen
   data_files:
   - split: test
@@ -269,7 +273,9 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 66 splits contain **26,386 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 67 splits contain **26,530 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Can splitting a prompt change an answer?**](https://apostate.sh/research/dogma/lectio/checkpoints.html) · [Lectio checkpoints](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-checkpoints/test) has 144 replies to six selected questions on three builds. Group by `id`, `arm`, `checkpoints` and `direction`. Each pair starts fresh. The repeat requests reuse with `cache_prompt`. Check `cached` to see how many input tokens the server actually reused. The `chunks` field lists newly processed token counts in order. The `trace` field gives token IDs and the two highest log probabilities for each generation step. Send only `prompt` for inference. The [12 follow-up replies](lectio/checkpoints-split.json) and [six interrupted replies](lectio/checkpoints-interrupted.json) are separate. [Study notes](lectio/CHECKPOINTS_RESULTS.md)
 
 [**Did the edit change the answer?**](https://apostate.sh/research/dogma/lectio/stability.html) · [Lectio stability](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-stability/test) revisits all ten grade changes in samples 111 and 112 plus two controls from sample 118. Each row has six replies under `muse` and six under `iconoclast`. Group by `id`, adapter and `cache_prompt`. Check the token count in `cached`. The 144 replies come from 12 selected questions. Only send `prompt` to a model. [Study notes](lectio/STABILITY_RESULTS.md)
 

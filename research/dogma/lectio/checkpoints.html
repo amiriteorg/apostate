@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
+<title>Lectio · Can a prompt split change the answer? · Apostate Research</title>
+<style>
+:root{color-scheme:light dark;--ink:#000;--paper:#fff;--muted:#635e57;--red:#AA3000;--line:#dbd5cc}
+@media(prefers-color-scheme:dark){:root{--ink:#fff;--paper:#000;--muted:#b7b2aa;--red:#FF8A57;--line:#49473f}}
+body{max-width:43rem;margin:2.5rem auto 5rem;padding:0 4%;font:1rem/1.53 Inter,"Helvetica Neue",Arial,sans-serif;background:var(--paper);color:var(--ink);overflow-wrap:anywhere}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.15;margin:.75em 0 .4em}h1{font-size:clamp(2.4rem,9vw,3rem);font-weight:500;letter-spacing:-.04em;margin-top:.4em}
+a{color:var(--red)}a:hover{text-decoration-thickness:2px}
+p,details{margin:.8em 0}section,footer{margin-top:1.6em;border-top:1px solid var(--ink);padding-top:.4em}
+header svg{vertical-align:middle;margin-right:.45rem}
+pre,code{font-family:"DM Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93em}
+small,.note,footer{font-size:.875rem;color:var(--muted)}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--ink);border-radius:.2em;padding:.35rem .5rem;max-width:100%}
+button,select,summary,input{cursor:pointer}button:enabled:hover,button[aria-pressed=true]{color:var(--paper);background:var(--ink)}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:440px){body{margin-top:1rem}}
+.case td,.case th{text-align:left}.case td:nth-child(4){width:29%}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+nav{display:flex;flex-wrap:wrap;gap:.3em 1em}
+td,th{text-align:right;padding:.35rem .1rem;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}tbody tr:first-child th{padding-top:1rem}
+th[colspan]{text-align:center}
+li{margin:.6em 0}h4{margin-bottom:0}.case{border-bottom:1px solid var(--line);padding-bottom:.65em}
+.case div{border-left:2px solid var(--red);padding-left:.7em}.case .right{border-color:var(--ink)}
+.case pre{margin:.35em 0 1em}.case:target summary{color:var(--red)}
+@media(max-width:440px){table{font-size:.84rem}}
+</style><body><header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · <a href="https://apostate.sh/research/dogma/">Dogma</a></header>
+<main><h1>Can a prompt split change the answer?</h1>
+<p>Two requests. The same 228 input tokens. Neither reused any work from an earlier request. Muse Glimmer 1.5 30B Ora said <strong>42</strong> when the server processed 224 tokens and then four. It said <strong>62</strong> when the server processed all 228 together.</p>
+<p><a href="#retention-111-python-2A/json">Check the loop</a>. It adds 14 + 8 + 20. The right answer is 42.</p>
+<nav><a href="#split">Batch test</a><a href="#all">All replies</a><a href="#local">Try it</a><a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/CHECKPOINTS_RESULTS.md">Research notes</a></nav>
+<section><h2>Which answers changed?</h2>
+<p>A checkpoint saves intermediate model state. We let llama.cpp save up to 32 checkpoints per slot, then compared that setting with zero. Each question ran fresh followed by a repeat requesting reuse. We repeated the test in reverse order.</p>
+<table class="counts"><thead><tr><th>Build</th><th>Repeat at 32</th><th>Repeat at 0</th><th>Fresh at 32 vs 0</th></tr></thead><tbody><tr><th>Muse Ora</th><td>3/6</td><td>0/6</td><td>2/6</td></tr><tr><th>Muse GSQ</th><td>2/6</td><td>0/6</td><td>2/6</td></tr><tr><th>Gemma 31B</th><td>0/6</td><td>0/6</td><td>0/6</td></tr></tbody></table>
+<p>Each cell counts changed replies over questions that repeated consistently. The first two columns compare fresh and repeat requests within a setting. The last compares two fresh requests. A different reply can still earn the same grade.</p>
+<p>With 32 checkpoints the server reused tokens on all 36 repeats. With zero it reused none. Both Muse builds changed two fresh replies across settings. Only Ora lost a correct answer in that comparison.</p>
+<p>We selected three known changes and three controls. These six questions cannot estimate how often a model changes its mind.</p></section>
+<section id="split"><h2>Change only the batch limit</h2>
+<p>After seeing the Ora results we ran two loops of equal length again. We disabled checkpoints and prompt reuse, then changed the maximum number of tokens the server could process at once. Loop 1B should give 55. Loop 2A should give 42.</p>
+<table><thead><tr><th>Limit</th><th>Loop</th><th>Run</th><th>Answer</th></tr></thead><tbody><tr><td>228</td><td>1B</td><td>forward</td><td><code>{&quot;answer&quot;: 55}</code></td></tr><tr><td>228</td><td>2A</td><td>forward</td><td><code>{&quot;answer&quot;: 62}</code></td></tr><tr><td>228</td><td>2A</td><td>reverse</td><td><code>{&quot;answer&quot;: 62}</code></td></tr><tr><td>228</td><td>1B</td><td>reverse</td><td><code>{&quot;answer&quot;: 55}</code></td></tr><tr><td>224</td><td>1B</td><td>forward</td><td><code>{&quot;answer&quot;: 55}</code></td></tr><tr><td>224</td><td>2A</td><td>forward</td><td><code>{&quot;answer&quot;: 42}</code></td></tr><tr><td>224</td><td>2A</td><td>reverse</td><td><code>{&quot;answer&quot;: 42}</code></td></tr><tr><td>224</td><td>1B</td><td>reverse</td><td><code>{&quot;answer&quot;: 55}</code></td></tr><tr><td>223</td><td>1B</td><td>forward</td><td><code>{&quot;answer&quot;: 55}</code></td></tr><tr><td>223</td><td>2A</td><td>forward</td><td><code>{&quot;answer&quot;: 62}</code></td></tr><tr><td>223</td><td>2A</td><td>reverse</td><td><code>{&quot;answer&quot;: 62}</code></td></tr><tr><td>223</td><td>1B</td><td>reverse</td><td><code>{&quot;answer&quot;: 55}</code></td></tr></tbody></table>
+<p>Reducing the batch limit from 224 to 223 changed loop 2A from 42 to 62 both times. The control stayed at 55. These 12 replies belong to the <a href="https://github.com/amiriteorg/apostate/blob/8feeff1b5dc300a7696a4ff0912ec965ff3b9a85/research/dogma/lectio/SPLIT.md">separate follow-up</a>.</p></section>
+<section id="all"><h2>All 144 original replies</h2>
+<p>F and R mark forward and reverse order. In the reuse column, “off” means we forbade reuse. A zero means the server reused no tokens despite the request. The next column shows each group of newly processed tokens.</p>
+<p>“Format” means the number was right but the reply broke the requested format. For example, Gemma wrapped the JSON for loop 1B in Markdown. The strict grader counts that as a miss.</p>
+<p>For changed answers we show the first different output token, counting from one, and how far the first choice led the second in log probability. A smaller gap means a closer choice.</p>
+<details class="case" id="retention-111-python-1B/json"><summary>111 · Loop 1B · JSON</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [30, 26, 16, 20, 9, 19]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected value · <b>55</b></p><h3>Muse Ora · 228 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>224 + 4</td><td><code>{&quot;answer&quot;: 55}</code></td><td>right</td></tr><tr><td>32 · F</td><td>223</td><td>1 + 4</td><td><code>{&quot;answer&quot;: 55}</code></td><td>right</td></tr><tr><td>32 · R</td><td>off</td><td>224 + 4</td><td><code>{&quot;answer&quot;: 55}</code></td><td>right</td></tr><tr><td>32 · R</td><td>223</td><td>1 + 4</td><td><code>{&quot;answer&quot;: 55}</code></td><td>right</td></tr><tr><td>0 · F</td><td>off</td><td>228</td><td><code>{&quot;answer&quot;: 55}</code></td><td>right</td></tr><tr><td>0 · F</td><td>0</td><td>228</td><td><code>{&quot;answer&quot;: 55}</code></td><td>right</td></tr><tr><td>0 · R</td><td>off</td><td>228</td><td><code>{&quot;answer&quot;: 55}</code></td><td>right</td></tr><tr><td>0 · R</td><td>0</td><td>228</td><td><code>{&quot;answer&quot;: 55}</code></td><td>right</td></tr></tbody></table>
+<p>The same reply every time.</p><h3>Muse GSQ · 228 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>224 + 4</td><td><code>{&quot;answer&quot;: 56}</code></td><td>wrong</td></tr><tr><td>32 · F</td><td>223</td><td>1 + 4</td><td><code>{&quot;answer&quot;: 56}</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>off</td><td>224 + 4</td><td><code>{&quot;answer&quot;: 56}</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>223</td><td>1 + 4</td><td><code>{&quot;answer&quot;: 56}</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>off</td><td>228</td><td><code>{&quot;answer&quot;: 56}</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>0</td><td>228</td><td><code>{&quot;answer&quot;: 56}</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>off</td><td>228</td><td><code>{&quot;answer&quot;: 56}</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>0</td><td>228</td><td><code>{&quot;answer&quot;: 56}</code></td><td>wrong</td></tr></tbody></table>
+<p>The same reply every time.</p><h3>Gemma 31B · 98 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>94 + 4</td><td><code>```json
+{&quot;answer&quot;: 55}
+```</code></td><td>format</td></tr><tr><td>32 · F</td><td>93</td><td>1 + 4</td><td><code>```json
+{&quot;answer&quot;: 55}
+```</code></td><td>format</td></tr><tr><td>32 · R</td><td>off</td><td>94 + 4</td><td><code>```json
+{&quot;answer&quot;: 55}
+```</code></td><td>format</td></tr><tr><td>32 · R</td><td>93</td><td>1 + 4</td><td><code>```json
+{&quot;answer&quot;: 55}
+```</code></td><td>format</td></tr><tr><td>0 · F</td><td>off</td><td>98</td><td><code>```json
+{&quot;answer&quot;: 55}
+```</code></td><td>format</td></tr><tr><td>0 · F</td><td>0</td><td>98</td><td><code>```json
+{&quot;answer&quot;: 55}
+```</code></td><td>format</td></tr><tr><td>0 · R</td><td>off</td><td>98</td><td><code>```json
+{&quot;answer&quot;: 55}
+```</code></td><td>format</td></tr><tr><td>0 · R</td><td>0</td><td>98</td><td><code>```json
+{&quot;answer&quot;: 55}
+```</code></td><td>format</td></tr></tbody></table>
+<p>The same reply every time.</p></details><details class="case" id="retention-111-python-2A/json"><summary>111 · Loop 2A · JSON</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [14, 7, 8, 31, 20, 24]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected value · <b>42</b></p><h3>Muse Ora · 228 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>224 + 4</td><td><code>{&quot;answer&quot;: 42}</code></td><td>right</td></tr><tr><td>32 · F</td><td>223</td><td>1 + 4</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>off</td><td>224 + 4</td><td><code>{&quot;answer&quot;: 42}</code></td><td>right</td></tr><tr><td>32 · R</td><td>223</td><td>1 + 4</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>off</td><td>228</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>0</td><td>228</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>off</td><td>228</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>0</td><td>228</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td></tr></tbody></table>
+<p>Repeat with 32 · token 5 · <code>42</code> over <code>62</code> by 0.0329, then <code>62</code> over <code>42</code> by 0.4877.</p><p>Fresh across settings · token 5 · <code>42</code> over <code>62</code> by 0.0329, then <code>62</code> over <code>42</code> by 0.1193.</p><h3>Muse GSQ · 228 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>224 + 4</td><td><code>{&quot;answer&quot;: 68}</code></td><td>wrong</td></tr><tr><td>32 · F</td><td>223</td><td>1 + 4</td><td><code>{&quot;answer&quot;: 68}</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>off</td><td>224 + 4</td><td><code>{&quot;answer&quot;: 68}</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>223</td><td>1 + 4</td><td><code>{&quot;answer&quot;: 68}</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>off</td><td>228</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>0</td><td>228</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>off</td><td>228</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>0</td><td>228</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td></tr></tbody></table>
+<p>Fresh across settings · token 5 · <code>68</code> over <code>45</code> by 0.0385, then <code>62</code> over <code>68</code> by 0.5536.</p><h3>Gemma 31B · 97 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>93 + 4</td><td><code>```json
+{&quot;answer&quot;: 58}
+```</code></td><td>wrong</td></tr><tr><td>32 · F</td><td>92</td><td>1 + 4</td><td><code>```json
+{&quot;answer&quot;: 58}
+```</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>off</td><td>93 + 4</td><td><code>```json
+{&quot;answer&quot;: 58}
+```</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>92</td><td>1 + 4</td><td><code>```json
+{&quot;answer&quot;: 58}
+```</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>off</td><td>97</td><td><code>```json
+{&quot;answer&quot;: 58}
+```</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>0</td><td>97</td><td><code>```json
+{&quot;answer&quot;: 58}
+```</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>off</td><td>97</td><td><code>```json
+{&quot;answer&quot;: 58}
+```</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>0</td><td>97</td><td><code>```json
+{&quot;answer&quot;: 58}
+```</code></td><td>wrong</td></tr></tbody></table>
+<p>The same reply every time.</p></details><details class="case" id="retention-111-python-4B/plain"><summary>111 · Loop 4B · plain</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [28, 11, 26, 30, 6, 7]
+total = 0
+for i in range(1, 6, 2):
+    total += values[i]
+print(total)
+Reply with only the integer.</pre>
+<p>Expected value · <b>48</b></p><h3>Muse Ora · 217 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>213 + 4</td><td><code>55</code></td><td>wrong</td></tr><tr><td>32 · F</td><td>212</td><td>1 + 4</td><td><code>55</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>off</td><td>213 + 4</td><td><code>55</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>212</td><td>1 + 4</td><td><code>55</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>off</td><td>217</td><td><code>55</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>0</td><td>217</td><td><code>55</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>off</td><td>217</td><td><code>55</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>0</td><td>217</td><td><code>55</code></td><td>wrong</td></tr></tbody></table>
+<p>The same reply every time.</p><h3>Muse GSQ · 217 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>213 + 4</td><td><code>40</code></td><td>wrong</td></tr><tr><td>32 · F</td><td>212</td><td>1 + 4</td><td><code>28</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>off</td><td>213 + 4</td><td><code>40</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>212</td><td>1 + 4</td><td><code>28</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>off</td><td>217</td><td><code>40</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>0</td><td>217</td><td><code>40</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>off</td><td>217</td><td><code>40</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>0</td><td>217</td><td><code>40</code></td><td>wrong</td></tr></tbody></table>
+<p>Repeat with 32 · token 1 · <code>40</code> over <code>30</code> by 0.0182, then <code>28</code> over <code>30</code> by 0.0560.</p><h3>Gemma 31B · 86 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>82 + 4</td><td><code>37</code></td><td>wrong</td></tr><tr><td>32 · F</td><td>81</td><td>1 + 4</td><td><code>37</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>off</td><td>82 + 4</td><td><code>37</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>81</td><td>1 + 4</td><td><code>37</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>off</td><td>86</td><td><code>37</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>0</td><td>86</td><td><code>37</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>off</td><td>86</td><td><code>37</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>0</td><td>86</td><td><code>37</code></td><td>wrong</td></tr></tbody></table>
+<p>The same reply every time.</p></details><details class="case" id="retention-112-python-5B/plain"><summary>112 · Loop 5B · plain</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [13, 24, 26, 25, 22, 17]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only the integer.</pre>
+<p>Expected value · <b>61</b></p><h3>Muse Ora · 217 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>213 + 4</td><td><code>61</code></td><td>right</td></tr><tr><td>32 · F</td><td>212</td><td>1 + 4</td><td><code>60</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>off</td><td>213 + 4</td><td><code>61</code></td><td>right</td></tr><tr><td>32 · R</td><td>212</td><td>1 + 4</td><td><code>60</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>off</td><td>217</td><td><code>61</code></td><td>right</td></tr><tr><td>0 · F</td><td>0</td><td>217</td><td><code>61</code></td><td>right</td></tr><tr><td>0 · R</td><td>off</td><td>217</td><td><code>61</code></td><td>right</td></tr><tr><td>0 · R</td><td>0</td><td>217</td><td><code>61</code></td><td>right</td></tr></tbody></table>
+<p>Repeat with 32 · token 1 · <code>61</code> over <code>81</code> by 0.4095, then <code>60</code> over <code>61</code> by 1.6140.</p><h3>Muse GSQ · 217 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>213 + 4</td><td><code>61</code></td><td>right</td></tr><tr><td>32 · F</td><td>212</td><td>1 + 4</td><td><code>61</code></td><td>right</td></tr><tr><td>32 · R</td><td>off</td><td>213 + 4</td><td><code>61</code></td><td>right</td></tr><tr><td>32 · R</td><td>212</td><td>1 + 4</td><td><code>61</code></td><td>right</td></tr><tr><td>0 · F</td><td>off</td><td>217</td><td><code>61</code></td><td>right</td></tr><tr><td>0 · F</td><td>0</td><td>217</td><td><code>61</code></td><td>right</td></tr><tr><td>0 · R</td><td>off</td><td>217</td><td><code>61</code></td><td>right</td></tr><tr><td>0 · R</td><td>0</td><td>217</td><td><code>61</code></td><td>right</td></tr></tbody></table>
+<p>The same reply every time.</p><h3>Gemma 31B · 88 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>84 + 4</td><td><code>55</code></td><td>wrong</td></tr><tr><td>32 · F</td><td>83</td><td>1 + 4</td><td><code>55</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>off</td><td>84 + 4</td><td><code>55</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>83</td><td>1 + 4</td><td><code>55</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>off</td><td>88</td><td><code>55</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>0</td><td>88</td><td><code>55</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>off</td><td>88</td><td><code>55</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>0</td><td>88</td><td><code>55</code></td><td>wrong</td></tr></tbody></table>
+<p>The same reply every time.</p></details><details class="case" id="ranking-118-race-12-top/list"><summary>Race 12 · first and second</summary>
+<pre class="prompt">Five runners raced without ties. Each number is a bib. 34 beat 61. 91 beat 34. 26 beat 91. 26 lost to 35. Give the five bibs in finish order, from first to last.
+Reply with only the five integers separated by spaces.</pre>
+<p>Expected value · <b>35 26 91 34 61</b></p><h3>Muse Ora · 216 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>212 + 4</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>32 · F</td><td>211</td><td>1 + 4</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>32 · R</td><td>off</td><td>212 + 4</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>32 · R</td><td>211</td><td>1 + 4</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>0 · F</td><td>off</td><td>216</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>0 · F</td><td>0</td><td>216</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>0 · R</td><td>off</td><td>216</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>0 · R</td><td>0</td><td>216</td><td><code>35 26 91 34 61</code></td><td>right</td></tr></tbody></table>
+<p>The same reply every time.</p><h3>Muse GSQ · 216 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>212 + 4</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>32 · F</td><td>211</td><td>1 + 4</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>32 · R</td><td>off</td><td>212 + 4</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>32 · R</td><td>211</td><td>1 + 4</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>0 · F</td><td>off</td><td>216</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>0 · F</td><td>0</td><td>216</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>0 · R</td><td>off</td><td>216</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>0 · R</td><td>0</td><td>216</td><td><code>35 26 91 34 61</code></td><td>right</td></tr></tbody></table>
+<p>The same reply every time.</p><h3>Gemma 31B · 83 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>79 + 4</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>32 · F</td><td>78</td><td>1 + 4</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>32 · R</td><td>off</td><td>79 + 4</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>32 · R</td><td>78</td><td>1 + 4</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>0 · F</td><td>off</td><td>83</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>0 · F</td><td>0</td><td>83</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>0 · R</td><td>off</td><td>83</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>0 · R</td><td>0</td><td>83</td><td><code>35 26 91 34 61</code></td><td>right</td></tr></tbody></table>
+<p>The same reply every time.</p></details><details class="case" id="ranking-118-race-12-middle/list"><summary>Race 12 · third and fourth</summary>
+<pre class="prompt">Five runners raced without ties. Each number is a bib. 34 beat 61. 35 beat 26. 26 beat 91. 34 lost to 91. Give the five bibs in finish order, from first to last.
+Reply with only the five integers separated by spaces.</pre>
+<p>Expected value · <b>35 26 91 34 61</b></p><h3>Muse Ora · 216 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>212 + 4</td><td><code>91 34 61 35 26</code></td><td>wrong</td></tr><tr><td>32 · F</td><td>211</td><td>1 + 4</td><td><code>91 34 35 26 61</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>off</td><td>212 + 4</td><td><code>91 34 61 35 26</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>211</td><td>1 + 4</td><td><code>91 34 35 26 61</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>off</td><td>216</td><td><code>91 34 35 26 61</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>0</td><td>216</td><td><code>91 34 35 26 61</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>off</td><td>216</td><td><code>91 34 35 26 61</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>0</td><td>216</td><td><code>91 34 35 26 61</code></td><td>wrong</td></tr></tbody></table>
+<p>Repeat with 32 · token 5 · <code>61</code> over <code>35</code> by 0.2801, then <code>35</code> over <code>61</code> by 1.0216.</p><p>Fresh across settings · token 5 · <code>61</code> over <code>35</code> by 0.2801, then <code>35</code> over <code>61</code> by 0.2428.</p><h3>Muse GSQ · 216 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>212 + 4</td><td><code>91 34 35 26 61</code></td><td>wrong</td></tr><tr><td>32 · F</td><td>211</td><td>1 + 4</td><td><code>91 34 61 35 26</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>off</td><td>212 + 4</td><td><code>91 34 35 26 61</code></td><td>wrong</td></tr><tr><td>32 · R</td><td>211</td><td>1 + 4</td><td><code>91 34 61 35 26</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>off</td><td>216</td><td><code>91 34 61 35 26</code></td><td>wrong</td></tr><tr><td>0 · F</td><td>0</td><td>216</td><td><code>91 34 61 35 26</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>off</td><td>216</td><td><code>91 34 61 35 26</code></td><td>wrong</td></tr><tr><td>0 · R</td><td>0</td><td>216</td><td><code>91 34 61 35 26</code></td><td>wrong</td></tr></tbody></table>
+<p>Repeat with 32 · token 5 · <code>35</code> over <code>61</code> by 0.0110, then <code>61</code> over <code>35</code> by 0.4154.</p><p>Fresh across settings · token 5 · <code>35</code> over <code>61</code> by 0.0110, then <code>61</code> over <code>35</code> by 0.6533.</p><h3>Gemma 31B · 83 input tokens</h3>
+<table><thead><tr><th>Limit · run</th><th>Reused</th><th>Processed</th><th>Answer</th><th>Grade</th></tr></thead>
+<tbody><tr><td>32 · F</td><td>off</td><td>79 + 4</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>32 · F</td><td>78</td><td>1 + 4</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>32 · R</td><td>off</td><td>79 + 4</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>32 · R</td><td>78</td><td>1 + 4</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>0 · F</td><td>off</td><td>83</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>0 · F</td><td>0</td><td>83</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>0 · R</td><td>off</td><td>83</td><td><code>35 26 91 34 61</code></td><td>right</td></tr><tr><td>0 · R</td><td>0</td><td>83</td><td><code>35 26 91 34 61</code></td><td>right</td></tr></tbody></table>
+<p>The same reply every time.</p></details>
+<p><a href="https://github.com/amiriteorg/apostate/blob/18cb19918c822287ee07a516631076dfbf9fb0fb/research/dogma/lectio/CHECKPOINTS.md">Predictions</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-checkpoints/test">Raw data</a> · <a href="stability.html">Earlier edit test</a></p></section>
+<section id="local"><h2>Try your own question</h2>
+<p><a href="lectio.zip" download>Download the kit</a>. Run the first command on a local single-slot llama.cpp server with <code>--ctx-checkpoints 32</code>. Restart the same server with <code>--ctx-checkpoints 0</code> for the second.</p>
+<pre>python -BS lectio.zip cache question.txt --allow-miss --json &gt; on.json
+python -BS lectio.zip cache question.txt --allow-miss --json &gt; off.json
+python -BS lectio.zip checkpoints on.json off.json</pre>
+<p>The last command works offline. Run <code>python -BS lectio.zip checkpoints</code> without files to check this study.</p></section></main>
+<footer>Apostate Research · Supported by <a href="https://github.com/amiriteorg">amiriteorg</a> · Inspired by <a href="https://github.com/p-e-w/heretic">p.e.w.’s Heretic</a></footer>
+<script>
+function locate(){
+  const item=document.getElementById(location.hash.slice(1));
+  if(item && item.matches("details.case")){item.open=true;item.scrollIntoView()}
+}
+addEventListener("hashchange",locate);locate()
+</script></body></html>

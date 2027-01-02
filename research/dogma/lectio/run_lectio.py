@@ -122,6 +122,16 @@ FILES = (
     "stability.jsonl",
     "stability-checks.json",
     "stability-scores.json",
+    "CHECKPOINTS.md",
+    "CHECKPOINTS_RESULTS.md",
+    "SPLIT.md",
+    "checkpoints.py",
+    "checkpoint_reader.py",
+    "checkpoints.jsonl",
+    "checkpoints-checks.json",
+    "checkpoints-interrupted.json",
+    "checkpoints-scores.json",
+    "checkpoints-split.json",
     "bare.py",
     "bare_study.py",
     "bare.jsonl",
@@ -189,6 +199,7 @@ def verify():
             "wording.html",
             "ranking.html",
             "stability.html",
+            "checkpoints.html",
         },
         "Incomplete kit",
     )
@@ -210,6 +221,8 @@ def verify():
     import retention_recheck
     import retention_study
     import stability
+
+    import checkpoints
 
     _, muse = check_muse.verify()
     _, budget = budget_study.verify()
@@ -234,6 +247,7 @@ def verify():
         "ranking": ranked,
         "ranking_cache": ranking_cache.verify(places)["result"],
         "stability": stability.verify()[1],
+        "checkpoints": checkpoints.verify()[1],
         "bare": bare_study.verify(tasks, pair_report)[1],
     }
 
@@ -549,7 +563,23 @@ def main():
     )
     probe.add_argument("--url", default=trial.URL)
     probe.add_argument(
+        "--allow-miss",
+        action="store_true",
+        help="keep a repeat even if the server reused zero tokens",
+    )
+    probe.add_argument(
         "--json", action="store_true", help="include all eight raw replies"
+    )
+    cp = sub.add_parser(
+        "checkpoints", help="replay the study or compare two cache reports offline"
+    )
+    cp.add_argument("on", type=Path, nargs="?")
+    cp.add_argument("off", type=Path, nargs="?")
+    cp.add_argument("--json", action="store_true")
+    cp.add_argument(
+        "--check-fresh",
+        action="store_true",
+        help="with two reports, exit 3 if fresh replies changed or 4 if inconclusive",
     )
     diff = sub.add_parser(
         "cache-diff", help="show the study or compare two saved cache probes offline"
@@ -632,6 +662,10 @@ def main():
         )
     a = cli.parse_args()
     try:
+        if a.action == "checkpoints":
+            import checkpoint_reader
+
+            return checkpoint_reader.run(a)
         if a.action == "cache-diff":
             import stability
 
@@ -652,7 +686,9 @@ def main():
         if a.action == "cache":
             import ranking_cache
 
-            return ranking_cache.local_probe(trial.local(a.url), a.file, a.json)
+            return ranking_cache.local_probe(
+                trial.local(a.url), a.file, a.json, allow_miss=a.allow_miss
+            )
         if a.action:
             default = {
                 None: ex.SEED,
@@ -834,6 +870,9 @@ def main():
             import stability_reader
 
             stability_reader.summary(report["stability"])
+            import checkpoint_reader
+
+            checkpoint_reader.summary(report["checkpoints"])
     except (
         OSError,
         ValueError,
