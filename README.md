@@ -10,6 +10,8 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
+[**Lectio**](https://apostate.sh/research/dogma/lectio/) · Does a model edit still help when you change one word? Compare [Qwen and Dissent](research/dogma/lectio/README.md), try [Muse and Iconoclast](https://apostate.sh/research/dogma/lectio/muse.html) or [test your own model](research/dogma/lectio/QUICKSTART.md).
+
 [**Examen**](https://apostate.sh/research/dogma/examen/) · Change one digit. Can your model solve both versions? [Run 40 pairs locally](research/dogma/examen/QUICKSTART.md).
 
 [**Diptych**](https://apostate.sh/research/dogma/diptych/) · Which part of a 27B edit changed the answer? Switch two [experimental adapters](https://huggingface.co/Apostate-Research/Apostate-Diptych-27B-LoRA) on and off.

@@ -1,0 +1,254 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Run the public archive in isolation and independently count its grades."""
+
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+import release_lectio as release
+
+HERE = Path(__file__).resolve().parent
+
+
+class Kit(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.bundle = HERE / "lectio.zip"
+        with zipfile.ZipFile(cls.bundle) as z:
+            cls.files = {k: z.read(k) for k in z.namelist()}
+        cls.rows = list(map(json.loads, cls.files["results.jsonl"].splitlines()))
+        cls.controls = list(map(json.loads, cls.files["controls.jsonl"].splitlines()))
+        cls.report = json.loads(cls.files["scores.json"])
+
+    def invoke(self, *args, archive=None, status=0):
+        with tempfile.TemporaryDirectory() as root:
+            proc = subprocess.run(
+                [sys.executable, "-IBS", str(archive or self.bundle), *map(str, args)],
+                cwd=root,
+                capture_output=True,
+                timeout=45,
+                check=False,
+            )
+        self.assertEqual(proc.returncode, status, proc.stderr[:500])
+        return (proc.stderr if status else proc.stdout).decode("utf-8")
+
+    def test_isolated(self):
+        actual = self.invoke()
+        self.assertIn("240 answers", actual)
+        self.assertIn(f"{self.report['matched']} of 40 controls matched", actual)
+        with tempfile.TemporaryDirectory() as root:
+            with zipfile.ZipFile(self.bundle) as z:
+                z.extractall(root)
+            output = subprocess.check_output(
+                [sys.executable, "-BS", "run_lectio.py"], cwd=root, timeout=45
+            )
+            self.assertEqual(output.decode(), actual)
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-BS",
+                    "-c",
+                    "from bench import send; import collect_lectio, muse_lectio",
+                ],
+                cwd=root,
+                check=True,
+                timeout=30,
+            )
+
+    def test_blind_export(self):
+        seen = set()
+        for seed in (1701, 1702, 101, 102):
+            prompts = list(
+                map(json.loads, self.invoke("prompts", "--seed", seed).splitlines())
+            )
+            self.assertEqual(len(prompts), 60)
+            self.assertEqual(len({p["id"] for p in prompts}), 60)
+            for p in prompts:
+                self.assertEqual(set(p), {"id", "prompt_sha", "prompt"})
+                self.assertEqual(
+                    hashlib.sha256(p["prompt"].encode()).hexdigest(), p["prompt_sha"]
+                )
+            transactions = {p["prompt"].splitlines()[0] for p in prompts}
+            self.assertEqual(len(transactions), 20)
+            self.assertFalse(seen & transactions)
+            seen.update(transactions)
+
+    def test_score_examples(self):
+        with tempfile.TemporaryDirectory() as root:
+            folder = Path(root)
+            for seed, sample in self.report["samples"].items():
+                for arm in ("base", "dissent"):
+                    data = self.invoke("example", arm, "--seed", seed)
+                    self.assertEqual(len(data.splitlines()), 60)
+                    (folder / arm).write_text(data, encoding="utf-8")
+                report = folder / (seed + ".html")
+                res = self.invoke(
+                    "score",
+                    folder / "dissent",
+                    "--against",
+                    folder / "base",
+                    "--html",
+                    report,
+                )
+                self.assertIn("Sample " + seed, res)
+                self.assertIn(
+                    f"Units gain minus last gain {sample['difference']:+d}", res
+                )
+                self.assertIn("Reference", report.read_text(encoding="utf-8"))
+                self.assertIn(
+                    "new report",
+                    self.invoke("score", folder / "base", "--html", report, status=1),
+                )
+            self.invoke("score", folder / "base", "--seed", 1701, status=1)
+            self.invoke("run", "local", folder / "base", status=1)
+            self.invoke(
+                "run",
+                "local",
+                folder / "new",
+                "--against",
+                folder / "base",
+                "--seed",
+                101,
+                status=1,
+            )
+            self.assertFalse((folder / "new").exists())
+
+    def test_independent_counts(self):
+        self.assertEqual(len(self.rows), 120)
+        self.assertEqual(
+            sum(r[a]["reused"] for r in self.rows for a in ("base", "dissent")), 100
+        )
+        for seed, sample in self.report["samples"].items():
+            for metric in ("units", "last", "whole", "exact"):
+                mode = "whole" if metric == "exact" else metric
+                rows = [
+                    r
+                    for r in self.rows
+                    if str(r["seed"]) == seed and r["reading"] == mode
+                ]
+                self.assertEqual(len(rows), 20)
+                for arm in ("base", "dissent"):
+                    marks = []
+                    invalid = 0
+                    for row in rows:
+                        a, b, c, d = map(int, re.findall(r"\d+", row["prompt"]))
+                        total = str(a - b + c - d)
+                        text = row[arm]["text"].strip()
+                        pattern = "[0-9]{2}" if mode == "whole" else "[0-9]"
+                        valid = row[arm]["finish"] == "stop" and bool(
+                            re.fullmatch(pattern, text)
+                        )
+                        invalid += not valid
+                        marks.append(
+                            valid
+                            and (
+                                text == total
+                                if metric == "exact"
+                                else text.endswith(total[-1])
+                            )
+                        )
+                    published = sample[metric][arm]
+                    self.assertEqual(sum(marks), published["correct"])
+                    self.assertEqual(invalid, published["invalid"])
+                    self.assertEqual(
+                        sum(all(marks[i : i + 2]) for i in range(0, 20, 2)),
+                        published["pairs"],
+                    )
+
+    def test_replays(self):
+        refs = json.loads(self.files["references.json"])
+        matched = 0
+        self.assertEqual(len(self.controls), 40)
+        for key in ("1701-dissent-units", "1702-base-units"):
+            actual = [c for c in self.controls if c["batch"] == key]
+            for control, old in zip(actual, refs[key], strict=True):
+                ok = all(control[k] == v for k, v in old.items())
+                self.assertEqual(ok, control["matched"])
+                matched += ok
+        self.assertEqual(matched, self.report["matched"])
+        self.assertEqual(matched == 40, self.report["predictions"] is not None)
+
+    def test_broken_receipts(self):
+        with tempfile.TemporaryDirectory() as root:
+            dst = Path(root) / "damaged.zip"
+            for name in (
+                "scores.json",
+                "results.jsonl",
+                "controls.jsonl",
+                "inputs.json",
+                "index.html",
+            ):
+                dst.write_bytes(
+                    release.archive({**self.files, name: self.files[name] + b" "})
+                )
+                self.assertIn("Changed " + name, self.invoke(archive=dst, status=1))
+            dst.write_bytes(release.archive({**self.files, "other": b""}))
+            self.assertIn("Unexpected ZIP member", self.invoke(archive=dst, status=1))
+            # Even a recomputed manifest cannot turn a changed score into evidence.
+            edited = {**self.files, "scores.json": b"{}\n"}
+            edited.pop("manifest.json")
+            edited["manifest.json"] = release.hashes(edited)
+            dst.write_bytes(release.archive(edited))
+            self.assertIn("Changed evidence", self.invoke(archive=dst, status=1))
+
+    def test_muse_assembly_preserves_inputs(self):
+        import muse_lectio as m
+
+        with tempfile.TemporaryDirectory() as root:
+            p = Path(root)
+            rows = m.ex.lines(self.files["muse.jsonl"])
+            probes = json.loads(self.files["muse-checks.json"])["probes"]
+            original = {}
+            for arm in m.ARMS:
+                original[f"raw-{arm}.jsonl"] = m.ex.encode([q[arm] for q in rows])
+                original[arm + ".json"] = m.ex.encode([probes[arm]])
+            for name, b in original.items():
+                (p / name).write_bytes(b)
+            m.assemble(p)
+            with self.assertRaises(FileExistsError):
+                m.assemble(p)
+            for name, b in original.items():
+                self.assertEqual((p / name).read_bytes(), b)
+            for name in ("muse.jsonl", "muse-checks.json"):
+                self.assertEqual((p / name).read_bytes(), self.files[name])
+
+    def test_muse_pilot(self):
+        controls = list(map(json.loads, self.files["muse.jsonl"].splitlines()))
+        receipt = json.loads(self.files["muse-checks.json"])
+        self.assertEqual(len(controls), 60)
+        expected = json.loads(self.files["muse-scores.json"])
+        self.assertEqual(
+            expected["matched"], sum(q["muse"] == q["off"] for q in controls)
+        )
+        with tempfile.TemporaryDirectory() as root:
+            dest = Path(root)
+            for arm in ("muse", "iconoclast", "off"):
+                result = self.invoke("example", arm)
+                rows = list(map(json.loads, result.splitlines()))
+                self.assertEqual(
+                    [r["text"] for r in rows], [q[arm]["text"] for q in controls]
+                )
+                (dest / arm).write_text(result, encoding="utf-8")
+            res = self.invoke("score", dest / "iconoclast", "--against", dest / "muse")
+            self.assertIn("Sample 101", res)
+            self.assertIn(
+                f"Units gain minus last gain {expected['scores']['difference']:+d}", res
+            )
+            self.invoke("example", "muse", "--seed", 1701, status=1)
+        verify = release.check_muse.muse_report
+        controls[0]["off"]["input_sha"] = "bad"
+        with self.assertRaisesRegex(ValueError, "input"):
+            verify(controls, receipt)
+        receipt["probes"]["off"] = receipt["probes"]["iconoclast"]
+        with self.assertRaisesRegex(ValueError, "probe"):
+            verify(controls, receipt)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
+<title>Lectio · Apostate Research</title>
+<meta name="description" content="Change units digit to last digit. Inspect what Qwen and Dissent do on the same transactions, or compare your own models offline.">
+<style>
+@@STYLE@@
+nav,.row{display:flex;align-items:center;gap:.45rem .7rem;flex-wrap:wrap;margin:.9em 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;font-weight:400;border-bottom:1px solid var(--line);padding:.38rem .12rem}
+th{font-weight:550}th:first-child{text-align:left}
+#answers .active{font-weight:bold}
+#answers .wrong{color:var(--red)}
+#answers tbody tr:first-child>*{border-bottom:1px solid var(--ink)}
+#prompt{border-left:2px solid var(--red);padding:.5rem .85rem;line-height:1.75}
+mark{font:inherit;font-weight:bold;color:var(--red);background:var(--paper);outline:1px solid var(--red);padding:.06em .15em}
+label{max-width:100%}summary{font-weight:550}
+@media(max-width:440px){table{font-size:.875rem}#prompt{font-size:.875rem}button,select{font-size:.91rem}}
+</style>
+<body>
+<header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · <a href="https://apostate.sh/research/dogma/">Dogma</a></header>
+<main>
+<h1>Lectio</h1>
+<p>Does a model edit still help when you change one word?</p>
+<p>@@LEAD@@</p>
+<nav><a href="#inspect">Try the wording</a>@@STUDYLINK@@<a href="#run">Test your model</a></nav>
+<div class="row"><label>Sample <select id="sample"></select></label><span id="size">20 transactions · 10 pairs</span></div>
+<table id="totals">@@TOTALS@@</table>
+<div id="invalid" aria-live="polite"></div>
+<p class="note">Units and Last ask for a single digit. Whole scores the last digit of a two-digit reply. Exact scores the entire balance. All counts are out of 20.<span id="net"></span></p>
+<p id="swing" aria-live="polite"></p>
+<details><summary>Pairs, corrections and losses</summary>
+<p>Each pair changes the starting amount. Both versions must be right. Fixed and lost count individual replies compared with the first run.</p>
+<div id="more"></div></details>
+<details><summary>Which digits came up?</summary>
+<p>Each final digit is correct twice in each column. Count how often the model gave it, even in a wrong answer. Invalid replies are excluded.</p>
+<label id="pick">Model <select id="model"></select></label>
+<table id="frequency"></table></details>
+<section id="inspect">
+<h2 id="case" tabindex="-1">Try the wording</h2>
+<div class="row"><label>Find <select id="jump"></select></label></div>
+<div class="row" id="tabs" aria-label="Wording">
+<button id="units" type="button">Units</button>
+<button id="last" type="button">Last</button>
+<button id="whole" type="button">Whole</button></div>
+<pre id="prompt" aria-live="polite"></pre>
+<p id="math"></p>
+<table id="answers"></table>
+<p class="note">× marks a wrong answer to the request. * marks a wrong total with the right last digit.</p>
+<div class="row"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><a id="link">Link to this case</a></div>
+<details><summary>Recorded replies</summary><pre id="raw"></pre></details>
+<details id="tokens" hidden><summary>First-digit scores</summary>
+<p id="target"></p>
+<p class="note">These are the model’s raw scores at its first output token. The gap is the correct digit’s score minus the strongest competing digit’s score. A positive gap favors the correct digit. Zero means a tie.</p>
+<table id="digits"></table></details>
+</section>
+@@STUDY@@
+<section id="run">
+<h2>Test your model</h2>
+<p>@@DOWNLOAD@@ runs in Python 3.11 or newer. Point it at a local chat server. Replace <code>my-model</code> with your model name.</p>
+<pre>python -BS lectio.zip run my-model replies.jsonl --seed 102 --html report.html</pre>
+<p>Open the report in a browser. Each run asks 60 questions. No server is needed to verify the published study or export a fresh set.</p>
+<pre>python -BS lectio.zip
+python -BS lectio.zip prompts --seed 102</pre>
+<p><a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/QUICKSTART.md">Instructions</a> · <a href="https://github.com/amiriteorg/apostate/tree/main/research/dogma/lectio">Study and source</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio/test">Dataset</a></p>
+</section>
+</main>
+<footer>Apostate Research · Supported by <a href="https://github.com/amiriteorg">amiriteorg</a> · Inspired by <a href="https://github.com/p-e-w/heretic">p.e.w.’s Heretic</a></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {samples,arms,names}=JSON.parse($("data").textContent);
+const modes=["units","last","whole"], metrics=[...modes,"exact"];
+const label={units:"Units",last:"Last",whole:"Whole",exact:"Exact"};
+const namesList=arms.map(a=>names[a]);
+const signed=n=>n>0?"+"+n:String(n);
+const code=i=>(1+Math.floor(i/2))+(i%2?"B":"A");
+let seed,items,pos,mode;
+function line(section,values,header=false){
+  const tr=document.createElement("tr");
+  values.forEach((v,i)=>{
+    const cell=document.createElement(header||!i?"th":"td");
+    if(header||!i)cell.scope=header?"col":"row";
+    cell.textContent=v;
+    tr.append(cell);
+  });
+  section.append(tr);
+  return tr;
+}
+function table(target,head){
+  const t=$(target);
+  t.replaceChildren();
+  line(t.createTHead(),head,true);
+  return t.createTBody();
+}
+function frequency(){
+  const body=table("frequency",["Digit",...modes.map(k=>label[k])]);
+  const counts=modes.map(k=>{
+    const values=Array(10).fill(0);
+    for(const item of items){
+      const r=item[k][$("model").value];
+      if(r.valid)values[Number(r.text.trim().slice(-1))]++;
+    }
+    return values;
+  });
+  for(let d=0;d<10;d++)line(body,[d,...counts.map(c=>c[d])]);
+}
+for(const a of arms)$("model").append(new Option(names[a],a));
+$("pick").hidden=arms.length===1;
+$("model").onchange=frequency;
+function select(key){
+  seed=key;
+  $("sample").value=key;
+  items=samples[key].items;
+  frequency();
+  const stats=samples[key].stats;
+  $("invalid").replaceChildren();
+  for(const text of samples[key].notes){
+    const note=document.createElement("p");
+    note.textContent=text;
+    $("invalid").append(note);
+  }
+  const compare=arms.length===2, extra=compare?["Net"]:[];
+  const body=table("totals",["Request",...namesList,...extra]);
+  $("more").replaceChildren();
+  $("net").textContent=compare?" Net is the second score minus the first.":"";
+  for(const k of metrics){
+    const s=stats[k];
+    line(body,[label[k],...arms.map(a=>s[a].correct),...(compare?[signed(s.net)]:[])]);
+    const note=document.createElement("p");
+    note.textContent=label[k]+" · "+arms.map(a=>names[a]+" "+s[a].pairs+"/10 pairs, "+s[a].invalid+" invalid").join(" · ")+(compare?" · "+s.gains.length+" fixed, "+s.losses.length+" lost":"");
+    $("more").append(note);
+  }
+  if(compare){
+    const n=stats.units.gains.length;
+    $("swing").textContent=n?
+      "On Units, "+namesList[1]+" fixed "+n+" of the errors made by "+namesList[0]+". On Last, "+stats.kept_gains.length+" of those same questions still favor "+namesList[1]+".":
+      namesList[1]+" got no additional questions right on Units.";
+    if(n){
+      const note=document.createElement("p");
+      note.textContent="On the same "+n+" questions with Last, both got "+stats.both_right.length+" right, both missed "+stats.both_wrong.length+" and only "+namesList[0]+" got "+stats.reversed.length+" right.";
+      $("more").append(note);
+    }
+  }else{
+    $("swing").textContent="Changing Units to Last fixed "+stats.last[arms[0]].fixed.length+" answers and lost "+stats.last[arms[0]].lost.length+".";
+  }
+  const menu=$("jump");
+  menu.replaceChildren();
+  const options=(title,indices,k)=>{
+    if(!indices.length)return;
+    const g=document.createElement("optgroup");
+    g.label=title;
+    for(const i of indices)g.append(new Option("Pair "+code(i),i+"/"+k));
+    menu.append(g);
+  };
+  const all=items.map((_,i)=>i);
+  options("All transactions",all,"keep");
+  if(compare){
+    for(const k of ["units","last","exact"]){
+      for(const field of ["gains","losses"]){
+        options(label[k]+" · "+field,all.filter(i=>stats[k][field].includes(items[i].id)),k==="exact"?"whole":k);
+      }
+    }
+  }
+  for(const a of arms)options(names[a]+" · grade changed",all.filter(i=>items[i].units[a].right!==items[i].last[a].right),"last");
+}
+function render(i,k){
+  pos=i;mode=k;
+  const item=items[i], q=item[mode];
+  $("case").textContent="Pair "+code(i);
+  $("jump").value=i+"/keep";
+  for(const m of modes)$(m).setAttribute("aria-pressed",String(m===mode));
+  const term={units:"units",last:"last",whole:"exact value"}[mode];
+  const [before,after]=q.prompt.split(term);
+  const mark=document.createElement("mark");
+  mark.textContent=term;
+  $("prompt").replaceChildren(document.createTextNode(before),mark,document.createTextNode(after));
+  $("math").textContent=item.math;
+  const body=table("answers",["Run","Units","Last","Whole"]);
+  line(body,["Key",...modes.map(m=>item[m].expected)]);
+  const raw=[];
+  for(const a of arms){
+    const tr=line(body,[names[a],...modes.map(m=>{
+      const v=item[m][a];
+      return v.finish==="length"?"Cut off":!v.valid?"Invalid":v.text.trim()+(v.exact?"":v.right?" *":" ×");
+    })]);
+    modes.forEach((m,j)=>{if(!item[m][a].exact)tr.cells[j+1].classList.add("wrong")});
+    const v=q[a];
+    raw.push(names[a]+" · "+JSON.stringify(v.text)+" · "+v.finish+(v.reused?" · Examen":""));
+  }
+  if(q.off)raw.push("After switch-off · "+JSON.stringify(q.off.text)+" · "+q.off.finish);
+  const col=modes.indexOf(mode)+1;
+  for(const tr of $("answers").rows)tr.cells[col].classList.add("active");
+  $("raw").textContent=raw.join("\n");
+  $("tokens").hidden=!arms.every(a=>q[a].digits);
+  if(!$("tokens").hidden){
+    const target=Number(q.expected[0]);
+    $("target").textContent=label[mode]+" · The first digit should be "+target+
+      (mode==="whole"?". This is the tens digit. The model generates the last digit later.":". This is the only digit requested.");
+    const digits=table("digits",["Digit",...namesList]);
+    for(let d=0;d<10;d++){
+      line(digits,[d===target?d+" · key":d,...arms.map(a=>q[a].digits[d])]);
+    }
+    line(digits,["Gap",...arms.map(a=>{
+      const scores=q[a].digits;
+      return signed(scores[target]-Math.max(...scores.filter((_,d)=>d!==target)));
+    })]);
+  }
+  $("link").href="#case/"+seed+"/"+code(i)+"/"+mode;
+}
+function locate(){
+  const [tag,s,n,k]=location.hash.split("/");
+  if(tag==="#case"&&Object.hasOwn(samples,s)&&modes.includes(k)){
+    const i=samples[s].items.findIndex((_,j)=>code(j)===n);
+    if(i>=0){select(s);render(i,k);$("inspect").scrollIntoView();return}
+  }
+  if(!items){select(Object.keys(samples)[0]);render(samples[seed].start,"units")}
+}
+for(const k of Object.keys(samples))$("sample").add(new Option(k,k));
+$("sample").disabled=Object.keys(samples).length===1;
+$("sample").onchange=()=>{select($("sample").value);render(samples[seed].start,mode)};
+$("jump").onchange=()=>{
+  const [i,k]=$("jump").value.split("/");
+  render(Number(i),k==="keep"?mode:k);
+};
+for(const m of modes)$(m).onclick=()=>render(pos,m);
+$("prev").onclick=()=>render((pos+19)%20,mode);
+$("next").onclick=()=>render((pos+1)%20,mode);
+window.addEventListener("hashchange",locate);
+locate();
+</script>
+</body></html>

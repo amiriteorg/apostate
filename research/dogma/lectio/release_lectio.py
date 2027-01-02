@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Build a deterministic offline kit without model weights."""
+
+import argparse
+import io
+import zipfile
+
+import check_muse
+import run_lectio as cli
+import show_lectio
+import verify_lectio
+from lectio import ARMS, HERE, check, ex, read
+
+
+def archive(files):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w") as z:
+        for name, value in sorted(files.items()):
+            info = zipfile.ZipInfo(name)
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            z.writestr(info, value)
+    return stream.getvalue()
+
+
+def hashes(files):
+    return ex.encode([{name: ex.sha(b) for name, b in sorted(files.items())}])
+
+
+def build():
+    report = verify_lectio.verify()
+    pilot, details = check_muse.verify()
+    records = ex.lines(read("results.jsonl"))
+    src = {k: cli.asset(k) for k in cli.FILES}
+    out = {
+        "index.html": show_lectio.page(records, ARMS, report),
+        "muse.html": show_lectio.page(pilot, ("muse", "iconoclast"), muse=details),
+    }
+    out["manifest.json"] = hashes({**src, **out})
+    out["lectio.zip"] = archive({**src, **out})
+    own = {
+        p.name: p.read_bytes()
+        for p in HERE.iterdir()
+        if p.suffix in (".py", ".md", ".in", ".jsonl", ".json")
+        and p.name != "checksums.json"
+    }
+    out["checksums.json"] = hashes({**own, **out})
+    return out
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+    for name, value in build().items():
+        if args.write:
+            (HERE / name).write_bytes(value)
+        else:
+            check((HERE / name).read_bytes() == value, "Rebuild " + name)
+    report = cli.verify()
+    print(
+        "Lectio regraded 240 answers across three requests and two models.",
+        report["matched"],
+        "of 40 replays matched.",
+    )

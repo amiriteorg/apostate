@@ -2,7 +2,9 @@
 
 Apostate Research · 1 January 2027
 
-[All 20 studies offline](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. Rebuild it from the repository root with `python -BS research/dogma/library.py library.zip`.
+[All 21 studies offline](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. Rebuild it from the repository root with `python -BS research/dogma/library.py library.zip`.
+
+[Lectio](lectio/README.md) asks for the units digit, the last digit and the full balance on the same transactions. Try the same test on [Muse Glimmer 30B](lectio/muse.html) or [test your own model](lectio/QUICKSTART.md).
 
 [Examen](examen/README.md) changes one digit in 40 problems about balances, code, routes and user settings. [Test any local model](examen/QUICKSTART.md) or generate a fresh set.
 

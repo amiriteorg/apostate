@@ -28,12 +28,14 @@ models:
 - Apostate-Research/Apostate-Diptych-27B-LoRA
 datasets:
 - Apostate-Research/Dogma
-short_description: Can your model solve both versions when one digit changes?
+short_description: Does a model edit still help when you change one word?
 ---
 
 # Dogma
 
-[Download all 20 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
+[Download all 21 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.
+
+[Lectio](https://apostate-research-dogma.static.hf.space/lectio/index.html) asks Qwen3.8 27B and Dissent for the units digit, the last digit and the full balance. Inspect the first-token scores, try the [Muse Glimmer 30B comparison](https://apostate-research-dogma.static.hf.space/lectio/muse.html) or [test your own model](https://apostate-research-dogma.static.hf.space/lectio/lectio.zip).
 
 [Examen](https://apostate-research-dogma.static.hf.space/examen/index.html) changes one digit in 40 pairs. Try a balance, a Python loop, a route or a setting. [Download the local runner](https://apostate-research-dogma.static.hf.space/examen/examen.zip) to compare your own models.
 

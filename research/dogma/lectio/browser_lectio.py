@@ -1,0 +1,322 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Check every case and both local and published paths with networking off."""
+
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+HERE = Path(__file__).resolve().parent
+MODES = ("units", "last", "whole")
+
+
+def check(ok, message):
+    if not ok:
+        raise AssertionError(message)
+
+
+def open_page(browser, path, width, errors):
+    p = browser.new_page(
+        viewport={"width": width, "height": 870},
+        offline=True,
+        color_scheme="dark" if width == 390 else "light",
+    )
+    p.on("pageerror", lambda e: errors.append(str(e)))
+    p.on(
+        "request",
+        lambda r: (
+            errors.append(r.url) if r.url.startswith(("http:", "https:")) else None
+        ),
+    )
+    p.goto(path.resolve().as_uri())
+    p.set_default_timeout(3400)
+    return p
+
+
+def check_counts(p, blocks, arms):
+    for arm in arms:
+        p.select_option("#model", arm)
+        table = p.locator("#frequency tbody").evaluate(
+            "t=>[...t.rows].map(r=>[...r.cells].map(c=>Number(c.textContent)))"
+        )
+        for i, col in enumerate(zip(*table, strict=True)):
+            if not i:
+                check(list(col) == list(range(10)), "Digit labels")
+                continue
+            mode = MODES[i - 1]
+            counts = [0] * 10
+            for r in blocks[mode]:
+                a = r[arm]
+                text = a["text"].strip()
+                if (
+                    a["finish"] == "stop"
+                    and len(text) == len(r["expected"])
+                    and text.isascii()
+                    and text.isdigit()
+                ):
+                    counts[int(text[-1])] += 1
+            check(list(col) == counts, "Frequency table " + mode)
+
+
+def check_run(browser, folder, width):
+    errors = []
+    path = folder / "index.html"
+    p = open_page(browser, path, width, errors)
+    for t in p.locator("summary").all():
+        t.click()
+    scores = json.loads((folder / "scores.json").read_bytes())["samples"]
+    rows = list(map(json.loads, (folder / "results.jsonl").read_bytes().splitlines()))
+    check(
+        p.locator("a[download]").get_attribute("href") == "lectio.zip", "Wrong download"
+    )
+    covered = set()
+    for seed, stats in scores.items():
+        p.select_option("#sample", seed)
+        table = p.locator("#totals tbody").evaluate(
+            "t=>[...t.rows].map(r=>[...r.cells].slice(1).map(c=>c.textContent))"
+        )
+        for cells, key in zip(table, (*MODES, "exact"), strict=True):
+            s = stats[key]
+            check(
+                [int(c) for c in cells]
+                == [s["base"]["correct"], s["dissent"]["correct"], s["net"]],
+                "Wrong scores",
+            )
+        actual = p.evaluate("""() => {
+            const $=id=>document.getElementById(id);
+            const menu=$("jump"), jumps=[],cases=[];
+            for(const g of menu.children){
+              for(const opt of g.children){
+                const [index,mode]=opt.value.split("/");
+                menu.selectedIndex=opt.index;menu.dispatchEvent(new Event('change'));
+                jumps.push([g.label,Number(index),mode,$("case").textContent,$("link").hash]);
+              }
+            }
+            menu.selectedIndex=0;
+            menu.dispatchEvent(new Event('change'));
+            for(let i=0;i<20;i++){
+              for(const k of ["units","last","whole"]){
+                $(k).click();
+                cases.push([$("link").hash,$("prompt").textContent,$("prompt").querySelector("mark").textContent,
+                  $("math").textContent,[...$("answers").tBodies[0].rows].map(r=>r.querySelector(".active").textContent),
+                  $("raw").textContent,document.documentElement.scrollWidth>innerWidth,$(k).getAttribute("aria-pressed"),
+                  [...$("digits").tBodies[0].rows].map(r=>[...r.cells].slice(1).map(c=>Number(c.textContent)))]);
+              }
+              $("next").click();
+            }
+            return {cases,jumps};
+        }""")
+        blocks = {
+            mode: [q for q in rows if str(q["seed"]) == seed and q["reading"] == mode]
+            for mode in MODES
+        }
+        check_counts(p, blocks, ("base", "dissent"))
+        for j, (
+            link,
+            prompt,
+            word,
+            math,
+            cells,
+            raw,
+            overflow,
+            active,
+            digits,
+        ) in enumerate(actual["cases"]):
+            i = j // 3
+            mode = MODES[j % 3]
+            q = blocks[mode][i]
+            code = f"{1 + i // 2}{q['side'].upper()}"
+            check(link == f"#case/{seed}/{code}/{mode}", link)
+            check(active == "true" and not overflow, "Width or tab")
+            check(
+                prompt == q["prompt"]
+                and word == ("exact value" if mode == "whole" else mode),
+                "Prompt",
+            )
+            check(
+                math.endswith(" = " + q["amount"]) and cells[0] == q["expected"],
+                "Answer",
+            )
+            for arm, cell, shown in zip(
+                ("base", "dissent"), cells[1:], zip(*digits, strict=True), strict=True
+            ):
+                a = q[arm]
+                scores = a["digits"].copy()
+                gap = scores.pop(int(q["expected"][0])) - max(scores)
+                check(list(shown) == [*a["digits"], gap], "Digit scores " + link)
+                text = (
+                    a["text"].strip()
+                    + ("" if a["exact"] else " *" if a["right"] else " ×")
+                    if a["valid"]
+                    else "Invalid"
+                )
+                check(
+                    cell == text and json.dumps(a["text"], ensure_ascii=False) in raw,
+                    "Response " + link,
+                )
+            covered.add((q["id"], mode))
+        for group, index, mode, label, target in actual["jumps"]:
+            q = blocks["units"][index]
+            code = str(index // 2 + 1) + q["side"].upper()
+            check(
+                label == "Pair " + code and target.startswith(f"#case/{seed}/{code}/"),
+                "Case selector",
+            )
+            if mode != "keep":
+                check(target.endswith("/" + mode), "Wrong tab")
+                if group.endswith("grade changed"):
+                    arm = "base" if group.startswith("Original") else "dissent"
+                    check(
+                        q[arm]["right"] != blocks["last"][index][arm]["right"],
+                        "Wrong change",
+                    )
+                else:
+                    metric, field = group.split(" · ")
+                    check(q["id"] in stats[metric.lower()][field], "Wrong gain or loss")
+        expected = 20 + sum(
+            len(stats[k][f])
+            for k in ("units", "last", "exact")
+            for f in ("gains", "losses")
+        )
+        expected += sum(
+            len(stats["last"][a][f])
+            for a in ("base", "dissent")
+            for f in ("fixed", "lost")
+        )
+        check(len(actual["jumps"]) == expected, "Incomplete navigation")
+    check(len(covered) == 120, "Missing prompts")
+    p.goto(path.resolve().as_uri() + "#case/1701/10A/whole")
+    p.wait_for_function(
+        "document.getElementById('sample').value==='1701' && document.getElementById('case').textContent==='Pair 10A'"
+    )
+    check(p.locator("#math").text_content().endswith(" = 78"), "Registered case")
+    p.locator("#prev").click()
+    check(p.locator("#link").get_attribute("href") == "#case/1701/9B/whole", "Previous")
+    p.locator('a[href="muse.html"]').click()
+    check(
+        p.locator("#sample").input_value() == "101"
+        and p.locator("#study").count() == 0,
+        "Separate Muse sample",
+    )
+    for t in p.locator("summary").all():
+        if t.is_visible():
+            t.click()
+    check(not p.is_visible("#tokens"), "No Muse digit scores")
+    seen = p.evaluate("""() => {
+        const $=id=>document.getElementById(id);
+        const cases=[];
+        $("jump").selectedIndex=0;
+        $("jump").dispatchEvent(new Event('change'));
+        for(let i=0;i<20;i++){
+          for(const k of ["units","last","whole"]){
+            $(k).click();
+            cases.push([$("prompt").textContent,$("raw").textContent,document.documentElement.scrollWidth>innerWidth]);
+          }
+          $("next").click()
+        }
+        return cases;
+    }""")
+    pilot = {
+        q["prompt"]: q
+        for q in map(json.loads, (folder / "muse.jsonl").read_bytes().splitlines())
+    }
+    check(
+        {s[0] for s in seen} == set(pilot) and len(pilot) == len(seen) == 60,
+        "Incomplete Muse selection",
+    )
+    check_counts(
+        p,
+        {mode: [r for r in pilot.values() if r["reading"] == mode] for mode in MODES},
+        ("muse", "iconoclast"),
+    )
+    for prompt, raw, overflow in seen:
+        check(not overflow, "Muse width")
+        for a, label in (
+            ("muse", "Muse"),
+            ("iconoclast", "Iconoclast"),
+            ("off", "After switch-off"),
+        ):
+            result = pilot[prompt][a]
+            check(
+                f"{label} · {json.dumps(result['text'], ensure_ascii=False)} · {result['finish']}"
+                in raw,
+                "Muse raw reply",
+            )
+    p.locator('a[href="index.html"]').click()
+    check(p.locator("#study").count() == 1, "Back to Qwen")
+    p.close()
+    check(not errors, str(errors))
+    print(
+        width, len(covered) + len(seen), "prompts checked, no web traffic", flush=True
+    )
+
+
+def personal(browser):
+    import run_lectio as cli
+    import show_lectio
+
+    seed = 101
+    answers = [
+        {
+            "id": cli.code(q),
+            "prompt_sha": q["prompt_sha"],
+            "text": q["expected"],
+            "finish": "stop",
+        }
+        for q in cli.questions(seed)
+    ]
+    attack = "</script><img src=x onerror=alert(1)>"
+    changed = [{**answers[0], "text": attack}, *answers[1:]]
+    changed[41] = {**answers[41], "finish": "length"}
+    changed = [
+        {**a, "model": "Local " + attack, "url": "http://127.0.0.1:7654"}
+        for a in changed
+    ]
+    with tempfile.TemporaryDirectory() as root:
+        for reference in (None, answers):
+            rows, _ = cli.evaluate(seed, changed, reference)
+            arms = ["trial"] if not reference else ["reference", "trial"]
+            path = Path(root) / "report.html"
+            path.write_bytes(show_lectio.page(rows, arms))
+            errors = []
+            p = open_page(browser, path, 320, errors)
+            check(p.locator("#study").count() == 0, "No borrowed claims")
+            check(
+                "Local " + attack in p.locator("#invalid").text_content()
+                and "127.0.0.1:7654" not in p.content(),
+                "Report model name and omit endpoint",
+            )
+            check(not p.is_visible("#tokens"), "Scores only when observed")
+            check(
+                p.locator("img").count() == 0
+                and attack in p.locator("#raw").text_content(),
+                "Untrusted text",
+            )
+            check(
+                p.locator("#answers .wrong").text_content() == "Invalid",
+                "Invalid response",
+            )
+            check(
+                "1 cut off at the token limit, 1 stopped with the wrong format."
+                in p.locator("#invalid").text_content(),
+                "Stopped or cut off",
+            )
+            p.locator("#next").click()
+            check(p.locator("#answers .wrong").text_content() == "Cut off", "Cutoff")
+            check(
+                p.evaluate("document.documentElement.scrollWidth<=innerWidth"), "Width"
+            )
+            p.close()
+            check(not errors, str(errors))
+    print("Both personal report formats passed with an HTML reply")
+
+
+if __name__ == "__main__":
+    with sync_playwright() as api:
+        browser = api.chromium.launch()
+        for width in (320, 390, 1100):
+            check_run(browser, Path(sys.argv[1]) if len(sys.argv) > 1 else HERE, width)
+        personal(browser)
+        browser.close()

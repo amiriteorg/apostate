@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Validate the separate local Muse study without changing Qwen's verdicts."""
+
+import json
+import math
+import re
+
+import lectio as l
+import muse_lectio as m
+import run_lectio as cli
+import score_lectio as score
+from lectio import check, ex
+
+
+def muse_report(raw, receipt):
+    """Keep the exploratory sample separate from the registered predictions."""
+    check(
+        (receipt["build"], receipt["model"], receipt["adapter"])
+        == (m.RUNTIME, m.ORA, m.EDIT),
+        "Wrong Muse runtime or weights",
+    )
+    probes = receipt["probes"]
+    for arm in m.ARMS:
+        p = probes[arm]
+        check(
+            len(p) == len({k for k, _ in p}) == 10
+            and all(type(k) is int and math.isfinite(v) for k, v in p),
+            "Incomplete switch probe",
+        )
+    check(
+        probes["muse"] == probes["off"] != probes["iconoclast"],
+        "Muse probe did not change and return",
+    )
+    records = cli.questions(m.SEED)
+    changes = []
+    for q, r in zip(records, raw, strict=True):
+        check(
+            r.keys() == q.keys() | set(m.ARMS) and all(r[k] == v for k, v in q.items()),
+            "Wrong Muse prompt",
+        )
+        for arm in m.ARMS:
+            answer = r[arm]
+            check(
+                re.fullmatch("[0-9a-f]{64}", answer["input_sha"])
+                and answer["input_sha"] == r["muse"]["input_sha"]
+                and 1 <= answer["tokens"] <= 8,
+                "Changed Muse input or budget",
+            )
+            q[arm] = {**answer, **score.grade(q, answer)}
+        if r["muse"] != r["off"]:
+            changes.append(cli.code(q))
+    return records, {
+        "matched": len(records) - len(changes),
+        "changed": changes,
+        "scores": score.measure(records, m.ARMS[:2]),
+        "replay": score.measure(records, ("muse", "off")),
+    }
+
+
+def verify():
+    rows, report = muse_report(
+        ex.lines(l.read("muse.jsonl")), json.loads(l.read("muse-checks.json"))
+    )
+    check(ex.encode([report]) == l.read("muse-scores.json"), "Changed Muse scores")
+    return rows, report

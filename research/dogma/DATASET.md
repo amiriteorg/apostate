@@ -61,6 +61,18 @@ configs:
   data_files:
   - split: test
     path: conclave/restored.jsonl
+- config_name: lectio
+  data_files:
+  - split: test
+    path: lectio/results.jsonl
+- config_name: lectio-controls
+  data_files:
+  - split: test
+    path: lectio/controls.jsonl
+- config_name: lectio-muse
+  data_files:
+  - split: test
+    path: lectio/muse.jsonl
 - config_name: examen
   data_files:
   - split: test
@@ -197,7 +209,9 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 48 splits contain **24,932 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 51 splits contain **25,152 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Lectio**](https://apostate.sh/research/dogma/lectio/) adds [120 prompts with paired replies](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio/test) and [40 replay checks](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-controls/test). The separate [Muse pilot](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-muse/test) adds 60 new prompts with Iconoclast off, on and off again. [Run the test locally](https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/QUICKSTART.md).
 
 [**Examen**](https://apostate.sh/research/dogma/examen/) adds [80 questions](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/examen/test), [80 switch-off checks](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/examen-controls/test), [20 comparisons of answer format](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/examen-balance/test) and [20 new transactions](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/examen-replication/test). [Test your own model](https://github.com/amiriteorg/apostate/blob/main/research/dogma/examen/QUICKSTART.md).
 
@@ -242,6 +256,16 @@ A reader insists that a writer called a reform a betrayal. The passage calls it 
 Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpoints. We restored each of 32 transformer blocks separately, then tested the chosen change on new topics. In Meta Muse Glimmer 1.5 30B we isolated six known parts of our [Iconoclast](https://huggingface.co/Apostate-Research/Iconoclast-30B) adapter. The primary design and two follow-ups are in [the protocol](https://github.com/amiriteorg/apostate/blob/main/research/dogma/PROTOCOL.md), [group experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/GROUPS.md) and [answer order experiment](https://github.com/amiriteorg/apostate/blob/main/research/dogma/ORDER.md).
 
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
+
+## Lectio
+
+The `lectio` split contains three requests per transaction. Join on `seed` and `id`, then compare `reading` across `units`, `last` and `whole`. The first two change one word and keep the same output rule. The third asks for a full two-digit balance. `pair` links two starting amounts that differ by one digit. Keep the two sets of ten pairs separate.
+
+`base` is Qwen3.8 27B. `dissent` is the same checkpoint with [Dissent](https://huggingface.co/Apostate-Research/Apostate-Dissent-27B-LoRA) enabled. In each reply, `right` checks the final digit, `exact` checks the entire requested answer and `valid` requires the requested number of ASCII digits and a normal stop. `digits` gives raw logits for digits 0 through 9 at the first output position. For `whole` that position predicts the tens digit.
+
+Of 240 answers, 100 carry `reused: true` and come from Examen. The other 140 are new. In `lectio-controls`, `batch` and `id` identify fresh replays of 40 earlier answers. Compare `matched` and `differences` with the [registered criteria](https://github.com/amiriteorg/apostate/blob/39ca3d0dd3d092b65dfa2605c85f2bed6abceb4a/research/dogma/lectio/PLAN.md). These checks contribute no extra trials to the scores.
+
+The [Muse comparison](https://apostate.sh/research/dogma/lectio/muse.html) is exploratory. In `lectio-muse`, `muse`, `iconoclast` and `off` contain the raw replies before, during and after applying the adapter. `input_sha` covers the complete rendered prompt including the final answer prefix. Use the same grading rules on each reply. Seed 101 uses different transactions from the Qwen study. Read the results separately.
 
 ## Examen
 

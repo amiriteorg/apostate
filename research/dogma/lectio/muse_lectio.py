@@ -1,0 +1,200 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Collect a separate, exploratory Muse / Iconoclast check with llama.cpp on CPU."""
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+import run_lectio as cli
+from lectio import HERE, check, ex
+
+SEED = 101
+ARMS = ("muse", "iconoclast", "off")
+ORA = "491b53f91011af31548a3857d96a7a54147b9c4d5191e0c2a1237671b41457ed"
+EDIT = "fb7b0e4f50c4b3c51b7b710aaf8684645cf02506d2cfa28a51d131a6cdbbd0ee"
+RUNTIME = "b13845-c3aa3983e"
+
+
+def options(arm):
+    return [{"id": 0, "scale": float(arm == "iconoclast")}]
+
+
+def collect(send, sock, arm, prompt, probe=False):
+    data = {
+        "messages": [{"role": "user", "content": prompt}],
+        "chat_template_kwargs": {
+            "current_date": "2026-12-31",
+            "reasoning_effort": "low",
+        },
+    }
+    text = send(sock, "apply-template", data)["prompt"]
+    check(
+        text.endswith("<|start|>assistant")
+        and "Current date: 2026-12-31" in text
+        and "Reasoning strength: 8." in text
+        and text.count(prompt) == 1,
+        "Changed Muse template",
+    )
+    # Use the same final answer prefix as Testimony in every condition.
+    prefix = text + " to=user<|message|>"
+    body = {
+        "prompt": prefix,
+        "temperature": 0,
+        "n_predict": 1 if probe else 8,
+        "seed": SEED,
+        # A fresh probe starts each condition. Then reuse only matching input tokens.
+        "cache_prompt": not probe,
+        "lora": options(arm),
+    }
+    if probe:
+        body["n_probs"] = 10
+    result = send(sock, "completion", body)
+    check(
+        result["generation_settings"]["lora"] == options(arm)
+        and not result["truncated"],
+        "Check adapter and context",
+    )
+    if probe:
+        scores = [
+            [r["id"], r["logprob"]]
+            for r in result["completion_probabilities"][0]["top_logprobs"]
+        ]
+        check(len(scores) == 10, "Missing probe values")
+        return scores
+    return {
+        "text": result["content"],
+        "finish": {"eos": "stop", "limit": "length"}[result["stop_type"]],
+        "tokens": result["tokens_predicted"],
+        "input_sha": ex.sha(prefix.encode()),
+    }
+
+
+def run(args):
+    # Reuse the repository's Unix socket client. Only collection needs this import.
+    sys.path.insert(0, str(HERE.parents[1] / "dissent" / "glimmer"))
+    from bench import send
+
+    for p, digest in ((args.model, ORA), (args.adapter, EDIT)):
+        with p.open("rb") as f:
+            check(
+                hashlib.file_digest(f, "sha256").hexdigest() == digest,
+                "Wrong " + p.name,
+            )
+    version = subprocess.check_output(
+        [args.server, "--version"], stderr=subprocess.STDOUT
+    )
+    check(b"build 13845, commit c3aa3983e" in version, "Wrong llama.cpp build")
+    qs = cli.prompts(SEED)
+    args.out.mkdir()
+    with tempfile.TemporaryDirectory() as root:
+        sock = Path(root) / "lectio.sock"
+        cmd = [
+            args.server,
+            "-m",
+            args.model,
+            "-a",
+            "lectio",
+            "--host",
+            sock,
+            "--offline",
+            "--no-webui",
+            "--no-mmproj",
+            "-ngl",
+            "0",
+            "-c",
+            "512",
+            "-np",
+            "1",
+            "-t",
+            "6",
+            "-tb",
+            "6",
+            "--reasoning-effort",
+            "low",
+            "--jinja",
+            "-cram",
+            "0",
+            "-fa",
+            "on",
+            "--lora",
+            args.adapter,
+            "--lora-init-without-apply",
+        ]
+        with subprocess.Popen(cmd, stdout=sys.stderr) as proc:
+            try:
+                for _ in range(180):
+                    check(proc.poll() is None, "llama.cpp exited")
+                    try:
+                        if send(sock, "health").get("status") == "ok":
+                            break
+                    except (OSError, ValueError):
+                        time.sleep(1)
+                else:
+                    raise ValueError("Server startup timeout")
+                props = send(sock, "props")
+                adapters = send(sock, "lora-adapters")
+                check(
+                    props["total_slots"] == 1
+                    and Path(props["model_path"]).samefile(args.model)
+                    and len(adapters) == 1
+                    and Path(adapters[0]["path"]).samefile(args.adapter),
+                    "Wrong configuration",
+                )
+                for arm in ARMS:
+                    send(sock, "lora-adapters", options(arm))
+                    probe = collect(
+                        send, sock, arm, "What colour is a ripe lemon?", True
+                    )
+                    (args.out / (arm + ".json")).write_bytes(ex.encode([probe]))
+                    print(arm, "probe received", flush=True)
+
+                    with (args.out / f"raw-{arm}.jsonl").open("xb") as file:
+                        t = time.monotonic()
+                        for i, q in enumerate(qs, 1):
+                            reply = collect(send, sock, arm, q["prompt"])
+                            file.write(ex.encode([reply]))
+                            file.flush()
+                            if i % 10 == 0:
+                                print(
+                                    arm,
+                                    i,
+                                    "of",
+                                    len(qs),
+                                    round(time.monotonic() - t, 1),
+                                    "seconds",
+                                    flush=True,
+                                )
+            finally:
+                if proc.poll() is None:
+                    proc.terminate()
+                    proc.wait(timeout=45)
+    assemble(args.out)
+
+
+def assemble(folder):
+    """Keep all three original streams beside the paired export."""
+    records = cli.questions(SEED)
+    probes = {}
+    for arm in ARMS:
+        probes[arm] = json.loads((folder / (arm + ".json")).read_bytes())
+        replies = ex.lines((folder / f"raw-{arm}.jsonl").read_bytes())
+        for q, r in zip(records, replies, strict=True):
+            q[arm] = r
+    receipt = {"build": RUNTIME, "model": ORA, "adapter": EDIT, "probes": probes}
+    for path, rows in (("muse.jsonl", records), ("muse-checks.json", [receipt])):
+        with (folder / path).open("xb") as file:
+            file.write(ex.encode(rows))
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("model", type=Path)
+    p.add_argument("adapter", type=Path)
+    p.add_argument("out", type=Path)
+    p.add_argument("--server", default="llama-server")
+    run(p.parse_args())

@@ -1,0 +1,11 @@
+# Lectio · Credits and use
+
+Apostate Research. Supported by [amiriteorg](https://github.com/amiriteorg).
+
+[p.e.w.’s Heretic](https://github.com/p-e-w/heretic) inspired this independent project. People who choose a model edit should be able to check for themselves what changed and which apparent improvements depend on a particular prompt.
+
+We used the [Qwen3.8 27B checkpoint](https://huggingface.co/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0) and our [Dissent 27B adapter](https://huggingface.co/Apostate-Research/Apostate-Dissent-27B-LoRA/tree/d0c2eb83711847eb6eff4e4a17b02131fe03b3ed) under their own terms. This kit contains no weights. The original model developers have no affiliation with this study.
+
+The separate pilot uses [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B), [Ora’s 2.5-bit build](https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF/tree/ef68f5eebebdc59b9495118b108a08707a2865d2) and our [Iconoclast adapter](https://huggingface.co/Apostate-Research/Iconoclast-30B). The kit includes our Glimmer socket client and packaging helper. The model and runtime have their own terms.
+
+The questions and 100 reused responses come from [Examen](https://github.com/amiriteorg/apostate/tree/41c8662ce4c42d8f4d148fc1f4cb1771e0114f22/research/dogma/examen) by Apostate Research. Lectio adds one-word variants, new measurements and annotations. Our original data are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Apostate Research, link to [Lectio](https://apostate.sh/research/dogma/lectio/) and identify changes. Our software and the shared Examen, Diptych, Imprimatur and Credo components use [AGPL-3.0-or-later](https://github.com/amiriteorg/apostate/blob/main/LICENSE). See COPYING in the ZIP.
