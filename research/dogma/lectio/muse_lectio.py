@@ -15,6 +15,7 @@ from lectio import HERE, check, ex
 
 SEED = 101
 ARMS = ("muse", "iconoclast", "off")
+RECHECK = ("iconoclast", "muse", "again")
 ORA = "491b53f91011af31548a3857d96a7a54147b9c4d5191e0c2a1237671b41457ed"
 EDIT = "fb7b0e4f50c4b3c51b7b710aaf8684645cf02506d2cfa28a51d131a6cdbbd0ee"
 RUNTIME = "b13845-c3aa3983e"
@@ -24,7 +25,7 @@ def options(arm):
     return [{"id": 0, "scale": float(arm == "iconoclast")}]
 
 
-def collect(send, sock, arm, prompt, probe=False, *, limit=8):
+def collect(send, sock, arm, prompt, probe=False, *, limit=8, fresh=False):
     data = {
         "messages": [{"role": "user", "content": prompt}],
         "chat_template_kwargs": {
@@ -48,7 +49,7 @@ def collect(send, sock, arm, prompt, probe=False, *, limit=8):
         "n_predict": 1 if probe else limit,
         "seed": SEED,
         # A fresh probe starts each condition. Then reuse only matching input tokens.
-        "cache_prompt": not probe,
+        "cache_prompt": not (probe or fresh),
         "lora": options(arm),
     }
     if probe:
@@ -66,11 +67,14 @@ def collect(send, sock, arm, prompt, probe=False, *, limit=8):
         ]
         check(len(scores) == 10, "Missing probe values")
         return scores
+    if fresh:
+        check(result["timings"]["cache_n"] == 0, "Reply reused prompt tokens")
     return {
         "text": result["content"],
         "finish": {"eos": "stop", "limit": "length"}[result["stop_type"]],
         "tokens": result["tokens_predicted"],
         "input_sha": ex.sha(prefix.encode()),
+        **({"cached": result["timings"]["cache_n"]} if fresh else {}),
     }
 
 
@@ -89,7 +93,20 @@ def run(args):
         [args.server, "--version"], stderr=subprocess.STDOUT
     )
     check(b"build 13845, commit c3aa3983e" in version, "Wrong llama.cpp build")
-    if args.forms:
+    if args.recheck:
+        import retention_recheck
+        import retention_study
+
+        rows, _ = retention_study.verify()
+        qs = retention_recheck.select(rows)
+        check(qs, "No grades changed")
+    elif args.retention:
+        import retention
+        from lectio import read
+
+        qs = retention.panel()
+        check(ex.sha(ex.encode(qs)).encode() in read("RETENTION.md"), "Changed sample")
+    elif args.forms:
         import forms
 
         qs = forms.panel()
@@ -103,6 +120,7 @@ def run(args):
         qs = [q for q in budget.panel(SEED) if not budget.reused(q)]
     else:
         qs = cli.prompts(SEED)
+    threads = "14" if args.retention or args.recheck else "6"
     args.out.mkdir()
     with tempfile.TemporaryDirectory() as root:
         sock = Path(root) / "lectio.sock"
@@ -124,9 +142,9 @@ def run(args):
             "-np",
             "1",
             "-t",
-            "6",
+            threads,
             "-tb",
-            "6",
+            threads,
             "--reasoning-effort",
             "low",
             "--jinja",
@@ -158,27 +176,33 @@ def run(args):
                     and Path(adapters[0]["path"]).samefile(args.adapter),
                     "Wrong configuration",
                 )
-                for arm in ARMS:
+                for name in RECHECK if args.recheck else ARMS:
+                    arm = "iconoclast" if name == "again" else name
                     send(sock, "lora-adapters", options(arm))
                     probe = collect(
                         send, sock, arm, "What colour is a ripe lemon?", True
                     )
-                    (args.out / (arm + ".json")).write_bytes(ex.encode([probe]))
-                    print(arm, "probe received", flush=True)
+                    (args.out / (name + ".json")).write_bytes(ex.encode([probe]))
+                    print(name, "probe received", flush=True)
 
-                    with (args.out / f"raw-{arm}.jsonl").open("xb") as file:
+                    with (args.out / f"raw-{name}.jsonl").open("xb") as file:
                         t = time.monotonic()
                         for i, q in enumerate(qs, 1):
                             reply = collect(
-                                send, sock, arm, q["prompt"], limit=q.get("limit", 8)
+                                send,
+                                sock,
+                                arm,
+                                q["prompt"],
+                                limit=q.get("limit", 8),
+                                fresh=args.recheck,
                             )
                             if "limit" in q:
                                 reply = {"id": q["id"], "limit": q["limit"], **reply}
                             file.write(ex.encode([reply]))
                             file.flush()
-                            if i % 10 == 0:
+                            if i % 10 == 0 or i == len(qs):
                                 print(
-                                    arm,
+                                    name,
                                     i,
                                     "of",
                                     len(qs),
@@ -190,7 +214,9 @@ def run(args):
                 if proc.poll() is None:
                     proc.terminate()
                     proc.wait(timeout=45)
-    if not (args.budget or args.equations or args.forms):
+    if not (
+        args.budget or args.equations or args.forms or args.retention or args.recheck
+    ):
         assemble(args.out)
 
 
@@ -216,6 +242,16 @@ if __name__ == "__main__":
     p.add_argument("out", type=Path)
     p.add_argument("--server", default="llama-server")
     group = p.add_mutually_exclusive_group()
+    group.add_argument(
+        "--recheck",
+        action="store_true",
+        help="repeat every pair with a changed grade in reverse order without prefix reuse",
+    )
+    group.add_argument(
+        "--retention",
+        action="store_true",
+        help="collect the 144 requests per pass from RETENTION.md",
+    )
     group.add_argument(
         "--forms",
         action="store_true",

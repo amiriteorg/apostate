@@ -1,5 +1,7 @@
 # Lectio
 
+**[What did the edit keep?](https://apostate.sh/research/dogma/lectio/retention.html)** Test which correct answers survive a model edit. Inspect 144 requests with Iconoclast off, on and off again. [Run the check locally](QUICKSTART.md) · [Study notes](PRESERVED.md)
+
 **[Can it answer both questions?](https://apostate.sh/research/dogma/lectio/pairs.html)** Ask for second and fourth place in one race. Compare two Muse Glimmer 30B builds and Gemma 4 31B across 24 scenarios. [Study notes](BOTH.md) · [Test your own model](QUICKSTART.md)
 
 **[Does asking for JSON change the answer?](https://apostate.sh/research/dogma/lectio/forms.html)** Check 48 questions in both formats on Muse Glimmer 30B and Iconoclast. On SmolLM2, [change a single token in the response](https://apostate.sh/research/dogma/lectio/elements.html#fields). [Read the study](JSON.md) · [Test a local model](QUICKSTART.md)

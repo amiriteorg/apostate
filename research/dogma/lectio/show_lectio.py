@@ -14,6 +14,7 @@ NAMES = {
     "dissent": "Dissent",
     "muse": "Muse",
     "iconoclast": "Iconoclast",
+    "off": "Off again",
     "reference": "Reference",
     "trial": "Trial",
     "reply": "SmolLM2",
@@ -143,7 +144,7 @@ def page(records, arms, report=None, *, muse=None):
             "Reader and scorer disagree",
         )
         lead, study = study_text(report)
-        link = '<a href="#study">Predictions</a><a href="muse.html">Muse 30B</a><a href="budget.html">Answer limits</a><a href="forms.html">Plain or JSON?</a><a href="pairs.html">Paired questions</a>'
+        link = '<a href="#study">Predictions</a><a href="muse.html">Muse 30B</a><a href="budget.html">Answer limits</a><a href="forms.html">Plain or JSON?</a><a href="pairs.html">Paired questions</a><a href="retention.html">What the edit kept</a>'
         download = '<a href="lectio.zip" download>The offline kit</a>'
     elif muse is not None:
         check(samples["101"]["stats"] == muse["scores"], "Wrong Muse scores")
@@ -213,14 +214,14 @@ def case_block(anchor, title, group, arms, label, grade):
     return "".join(parts) + "</details>"
 
 
-def document(title, body):
+def document(title, body, *, css=""):
     shell = l.read("index.html.in").decode()
     header = shell.split("<title>", 1)[0]
     brand = shell.split("<header>", 1)[1].split("</header>", 1)[0]
     footer = shell.split("<footer>", 1)[1].split("</footer>", 1)[0]
     return f"""{header}<title>Lectio · {title} · Apostate Research</title>
 <style>
-{cli.asset("style.css").decode()}
+{cli.asset("style.css").decode()}{css}
 table{{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}}
 nav{{display:flex;flex-wrap:wrap;gap:.3em 1em}}
 td,th{{text-align:right;padding:.35rem .1rem;border-bottom:1px solid var(--line)}}

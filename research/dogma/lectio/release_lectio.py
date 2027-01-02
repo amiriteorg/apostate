@@ -15,6 +15,10 @@ import forms
 import forms_reader
 import forms_study
 import pairs_study
+import retention
+import retention_reader
+import retention_recheck
+import retention_study
 import run_lectio as cli
 import show_lectio
 import verify_lectio
@@ -48,9 +52,17 @@ def build():
     atoms, report_elements = element_study.verify()
     scenarios, report_pairs = pairs_study.verify()
     bare = bare_study.verify(scenarios, report_pairs)
+    held, report_held = retention_study.verify()
     records = ex.lines(read("results.jsonl"))
     src = {k: cli.asset(k) for k in cli.FILES}
     out = {
+        "retention.html": retention_reader.page(
+            held,
+            ("muse", "iconoclast"),
+            retention.SEED,
+            report_held,
+            retention_recheck.verify(held),
+        ),
         "pairs.html": pairs_reader.page(
             scenarios, pairs.ARMS, pairs.SEED, report_pairs, bare
         ),

@@ -2,6 +2,60 @@
 
 [Download lectio.zip](https://apostate.sh/research/dogma/lectio/lectio.zip). Checking the study and scoring replies require only Python 3.11 or newer. No model weights are in the kit.
 
+## What did a model edit keep?
+
+[Inspect the Muse test](https://apostate.sh/research/dogma/lectio/retention.html) or open `retention.html` inside the extracted ZIP. The same test works on any two local models.
+
+**Try it without weights.** From an empty directory containing the ZIP, export the recorded replies and check what changed. Open `report.html` to see each gained and lost answer.
+
+```sh
+python -BS lectio.zip example muse --retention > base.jsonl
+python -BS lectio.zip example iconoclast --retention > edit.jsonl
+python -BS lectio.zip score edit.jsonl --retention --against base.jsonl --html report.html
+```
+
+**Test your own edit.** Use a new directory. Replace the model names with the ones served by your local OpenAI-compatible endpoint on port 8080. Keep the template and generation settings fixed. Each run takes 144 requests. The first command shows which groups have enough correct answers to support a pass. You can unload the original before testing the edit.
+
+```sh
+python -BS lectio.zip run my-base base.jsonl --retention --seed 112
+python -BS lectio.zip run my-edit edit.jsonl --retention --seed 112 --against base.jsonl --html report.html
+```
+
+If interrupted, repeat the affected command with `--resume`. Reuse the saved baseline for another edit by changing the model name and choosing new output files. To use a different inference engine, export `python -BS lectio.zip prompts --retention --seed 112 > prompts.jsonl`. Preserve `id`, `prompt_sha` and `limit`, record `text` and `finish` (`stop` or `length`), then score with the same seed. The default sample 111 is the registered one.
+
+**Automate the decision.** This command reads the two local files. It makes no model calls.
+
+```sh
+python -BS lectio.zip score edit.jsonl --retention --seed 112 --against base.jsonl --check
+```
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | All six task and format groups passed. |
+| 1 or 2 | Check the input, files, endpoint or command syntax. |
+| 3 | At least one group lost two correct answers or one complete pair. |
+| 4 | No regression triggered, but a baseline group had fewer than eight correct answers or three solved pairs. |
+
+Each group has 24 requests forming 12 pairs. Gains never cancel losses. Two different wrong numbers cost the same point. An invalid reply counts as wrong. Without `--check`, a successful run or score command exits normally regardless of the comparison. With it, any requested HTML report is written before the result code is returned.
+
+**Reproduce the registered study.** The original study also checked the adapter switch and the return to baseline. A two-file comparison alone cannot verify either control. Download the [Ora and Iconoclast files](#try-the-separate-muse-comparison) and the pinned runtime. Extract the kit to `kit`. Use a new output directory on Linux.
+
+```sh
+python -BS kit/muse_lectio.py ora.gguf iconoclast.gguf streams --retention
+python -BS kit/retention_study.py streams
+```
+
+Compare the three `retention` data files in `streams` with the kit. The collector uses 14 CPU threads, greedy decoding and the same 24-token limit on all 432 requests. The generic chat client uses the template provided by your server. [Protocol](RETENTION.md) · [Study notes](PRESERVED.md)
+
+For the [separate replay](RECHECK.md), keep the kit’s original records intact. In a fresh process, repeat just the affected pairs from sample 111 in reverse order. The collector requests zero prompt reuse, checks the runtime’s cached token count and switches the adapter on, off and on again.
+
+```sh
+python -BS kit/muse_lectio.py ora.gguf iconoclast.gguf repeats --recheck
+python -BS kit/retention_recheck.py repeats
+```
+
+Compare `repeats/retention-recheck.json` with the copy in the kit. A reply can differ without changing its grade. The replay lists both kinds of mismatch.
+
 ## Can your model answer both questions?
 
 Each scenario comes with two questions. The right answer changes. The test asks each question in plain text and JSON for 96 requests in total. [Open the published comparison](https://apostate.sh/research/dogma/lectio/pairs.html) or open `pairs.html` inside the extracted kit.

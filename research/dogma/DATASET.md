@@ -109,6 +109,10 @@ configs:
   data_files:
   - split: test
     path: lectio/bare.jsonl
+- config_name: lectio-retention
+  data_files:
+  - split: test
+    path: lectio/retention.jsonl
 - config_name: examen
   data_files:
   - split: test
@@ -245,7 +249,9 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 60 splits contain **25,846 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 61 splits contain **25,990 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**What did the edit keep?**](https://apostate.sh/research/dogma/lectio/retention.html) · Inspect [144 requests](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-retention/test) before and after enabling Iconoclast, then check whether the original replies returned.
 
 [**Can it answer both questions?**](https://apostate.sh/research/dogma/lectio/pairs.html) · Inspect [96 requests](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-pairs/test) on two Muse Glimmer 30B builds and Gemma 4 31B. Check the effect of switching the quantized file and asking for JSON on the same questions.
 
@@ -302,6 +308,8 @@ Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpo
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
 
 ## Lectio
+
+`lectio-retention` contains 36 new scenarios. Each has two questions with distinct answers, each asked in plain text and JSON. Every row includes the original (`muse`), the adapter run (`iconoclast`) and a replay with the adapter disabled (`off`). Group by `task` and `form` before counting losses. A solved `pair` requires both values of `case` to be correct in that format. The replay verifies the switch and does not add another observation to the comparison. [Fixed limits](https://github.com/amiriteorg/apostate/blob/1478c6e9642f86cac64008de6cbbfed9a99bb5c9/research/dogma/lectio/RETENTION.md) · [Study notes](https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/PRESERVED.md)
 
 `lectio-bare` adds [48 Gemma replies](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-bare/test) on the same JSON questions with an extra instruction to omit Markdown. Join `original_id` to `id` in `lectio-pairs`. The `original` field repeats an earlier reply. Only `gemma` is new. [Compare both prompts with removing one Markdown fence](https://apostate.sh/research/dogma/lectio/pairs.html#bare) · [Registered follow-up](https://github.com/amiriteorg/apostate/blob/e68fe661332b52bdf43c2144a517a4376e65943c/research/dogma/lectio/BARE.md)
 

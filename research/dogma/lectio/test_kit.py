@@ -61,6 +61,94 @@ class Kit(unittest.TestCase):
                 timeout=30,
             )
 
+    def test_retention_cli(self):
+        prompts = list(
+            map(json.loads, self.invoke("prompts", "--retention").splitlines())
+        )
+        rows = list(map(json.loads, self.files["retention.jsonl"].splitlines()))
+        self.assertEqual(len(prompts), 144)
+        for p, q in zip(prompts, rows, strict=True):
+            self.assertEqual(
+                p, {k: q[k] for k in ("id", "prompt_sha", "prompt", "limit")}
+            )
+        with tempfile.TemporaryDirectory() as root:
+            dest = Path(root)
+            for arm in ("muse", "iconoclast", "off"):
+                replies = self.invoke("example", arm, "--retention")
+                (dest / arm).write_text(replies)
+                for a, q in zip(
+                    map(json.loads, replies.splitlines()), rows, strict=True
+                ):
+                    self.assertEqual(a["id"], q["id"])
+                    self.assertEqual(
+                        (a["text"], a["finish"]), (q[arm]["text"], q[arm]["finish"])
+                    )
+            args = (
+                "score",
+                dest / "iconoclast",
+                "--retention",
+                "--against",
+                dest / "muse",
+            )
+            page = dest / "local.html"
+            out = self.invoke(*args, "--html", page)
+            report = json.loads(self.files["retention-scores.json"])
+            if not report["replay_mismatches"]:
+                self.assertIn("Retention result · " + report["decision"].title(), out)
+            local = page.read_text()
+            self.assertEqual(local.count('class="case"'), 36)
+            self.assertNotIn("Registered plan", local)
+            self.assertNotIn("Off again", local)
+            self.invoke(*args, "--seed", 112, status=1)
+            self.invoke("score", dest / "off", "--retention", "--check", status=1)
+            self.invoke(
+                "score",
+                dest / "off",
+                "--pairs",
+                "--against",
+                dest / "muse",
+                "--check",
+                status=1,
+            )
+            self.invoke("example", "ora", "--retention", status=1)
+
+    def test_retention_exit_codes(self):
+        rows = list(map(json.loads, self.files["retention.jsonl"].splitlines()))
+        with tempfile.TemporaryDirectory() as root:
+            dest = Path(root)
+            for name in ("perfect", "empty", "lost"):
+                with (dest / name).open("w") as f:
+                    for i, q in enumerate(rows):
+                        answer = int(q["expected"])
+                        content = json.dumps(
+                            answer if q["form"] == "plain" else {"answer": answer}
+                        )
+                        if name == "empty" or (name == "lost" and i == 0):
+                            content = ""
+                        record = {k: q[k] for k in ("id", "limit", "prompt_sha")}
+                        print(
+                            json.dumps({**record, "text": content, "finish": "stop"}),
+                            file=f,
+                        )
+            for old, new, code, word in (
+                ("lost", "perfect", 0, "Pass"),
+                ("perfect", "lost", 3, "Regression"),
+                ("empty", "perfect", 4, "Insufficient"),
+            ):
+                report = dest / f"{code}.html"
+                self.invoke(
+                    "score",
+                    dest / new,
+                    "--against",
+                    dest / old,
+                    "--retention",
+                    "--check",
+                    "--html",
+                    report,
+                    status=code,
+                )
+                self.assertIn(f"<b>{word}</b>", report.read_text())
+
     def test_pair_cli(self):
         examples = list(map(json.loads, self.files["pairs.jsonl"].splitlines()))
         prompts = list(map(json.loads, self.invoke("prompts", "--pairs").splitlines()))

@@ -257,6 +257,8 @@ def check_run(browser, folder, width):
     p.locator('a[href="forms.html"]').click()
     p.locator('a[href="pairs.html"]').click()
     n += check_pairs(p, folder)
+    p.locator('a[href="retention.html"]').click()
+    n += check_retention(p, folder)
     p.close()
     check(not errors, str(errors))
     print(
@@ -451,6 +453,74 @@ def check_pairs(p, folder):
                 "Pair scores",
             )
     return len(rows) + len(follow)
+
+
+def check_retention(p, folder):
+    rows = list(map(json.loads, (folder / "retention.jsonl").read_bytes().splitlines()))
+    scores = json.loads((folder / "retention-scores.json").read_bytes())
+    p.locator('nav a[href="#changes"]').click()
+    check(p.url.endswith("#changes"), "Find the comparison")
+    p.evaluate("location.hash='settings-12'")
+    p.locator("#settings-12[open]").wait_for()
+    view = p.evaluate("""() => {
+        for(const t of document.querySelectorAll("details")) t.open=true;
+        const all=(e,s)=>[...e.querySelectorAll(s)].map(a=>a.textContent);
+        return {
+            width:document.documentElement.scrollWidth,
+            links:[...document.querySelectorAll('main a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1))),
+            totals:[...document.querySelectorAll('.retention tbody tr')].map(e=>all(e,'td')),
+            pairs:[...document.querySelectorAll('.case')].map(e=>({
+                id:e.id, stems:all(e,':scope > pre'), ends:all(e,'h4+p'),
+                answers:all(e,'div pre span'), hits:all(e,'td strong')
+            }))
+        }
+    }""")
+    check(
+        view["width"] <= p.viewport_size["width"] and view["links"],
+        "Retention links or width",
+    )
+    check(len(rows) == 144 and len(view["pairs"]) == 36, "Missing retention cases")
+    arms = ("muse", "iconoclast", "off")
+    for i, block in enumerate(view["pairs"]):
+        group = sorted(
+            rows[4 * i : 4 * i + 4], key=lambda q: (q["case"], q["form"] == "json")
+        )
+        for j, q in enumerate(group):
+            check(q["pair"] == block["id"], "Wrong retention case")
+            check(
+                block["stems"][j // 2] + "\n" + block["ends"][j] == q["prompt"],
+                "Retention prompt",
+            )
+            for k, arm in enumerate(arms):
+                check(
+                    block["answers"][3 * j + k] == (q[arm]["text"] or "(empty)"),
+                    "Retention reply",
+                )
+        check(
+            len(block["hits"]) == sum(correct(q, a) for q in group for a in arms),
+            "Retention ticks",
+        )
+    expected = []
+    for task in ("race", "python", "settings"):
+        for fmt in ("plain", "json"):
+            group = [q for q in rows if q["task"] == task and q["form"] == fmt]
+            old, new = [[correct(q, a) for q in group] for a in arms[:2]]
+            pairs = [
+                sum(a and b for a, b in zip(h[::2], h[1::2], strict=True))
+                for h in (old, new)
+            ]
+            lost = sum(a and not b for a, b in zip(old, new, strict=True))
+            label = scores["groups"][task][fmt]["decision"] or "withheld"
+            expected.append(
+                [
+                    f"{sum(old)}→{sum(new)}",
+                    f"{pairs[0]}→{pairs[1]}",
+                    str(lost),
+                    label.title(),
+                ]
+            )
+    check(view["totals"] == expected, "Wrong retention totals")
+    return len(rows)
 
 
 def personal(browser):

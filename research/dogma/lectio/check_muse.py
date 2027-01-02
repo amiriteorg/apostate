@@ -12,14 +12,15 @@ import score_lectio as score
 from lectio import check, ex
 
 
-def check_receipt(receipt):
+def check_receipt(receipt, arms=m.ARMS):
     check(
         (receipt["build"], receipt["model"], receipt["adapter"])
         == (m.RUNTIME, m.ORA, m.EDIT),
         "Wrong Muse runtime or weights",
     )
     probes = receipt["probes"]
-    for arm in m.ARMS:
+    first, middle, last = arms
+    for arm in arms:
         p = probes[arm]
         check(
             len(p) == len({k for k, _ in p}) == 10
@@ -27,15 +28,15 @@ def check_receipt(receipt):
             "Incomplete switch probe",
         )
     check(
-        probes["muse"] == probes["off"] != probes["iconoclast"],
+        probes[first] == probes[last] != probes[middle],
         "Muse probe did not change and return",
     )
 
 
-def load_streams(folder, questions):
+def load_streams(folder, questions, arms=m.ARMS):
     """Attach the three ordered collector streams to the fresh questions."""
     receipt = {"build": m.RUNTIME, "model": m.ORA, "adapter": m.EDIT, "probes": {}}
-    for arm in m.ARMS:
+    for arm in arms:
         receipt["probes"][arm] = json.loads((folder / f"{arm}.json").read_bytes())
         raw = ex.lines((folder / f"raw-{arm}.jsonl").read_bytes())
         for q, a in zip(questions, raw, strict=True):
@@ -47,12 +48,12 @@ def load_streams(folder, questions):
     return receipt
 
 
-def check_row(q, row):
+def check_row(q, row, arms=m.ARMS):
     check(
-        set(row) == set(q) | set(m.ARMS) and all(q[k] == row[k] for k in q),
+        set(row) == set(q) | set(arms) and all(q[k] == row[k] for k in q),
         "Changed case " + q["id"],
     )
-    for arm in m.ARMS:
+    for arm in arms:
         a = row[arm]
         check(
             set(a) == {"input_sha", "text", "finish", "tokens"}

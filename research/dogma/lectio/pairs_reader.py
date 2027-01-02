@@ -137,6 +137,11 @@ def changed(stats, arms):
 def working(q):
     """Derive the key from the generated question without executing a program."""
     prompt = q["prompt"]
+    if q["task"] == "settings":
+        name = re.search(r"active in (Cedar|Maple)\?", prompt)[1]
+        entries = re.findall(rf"Owner sets {name} to (\d+)\.", prompt)
+        check(entries[-1] == q["expected"], "Check settings key")
+        return f"Owner limits for {name} in order · " + " → ".join(entries)
     if q["task"] == "race":
         after = dict(re.findall(r"(\d+) beat (\d+)\.", prompt))
         (first,) = after.keys() - set(after.values())
@@ -305,7 +310,7 @@ def page(rows, arms, seed, report=None, follow=None):
 {findings(report) if report else ""}
 {follow_up(follow[1]) if follow else ""}
 <section id="run"><h2>Try it locally</h2>
-<p><a href="{download}" download>Download the kit</a>{' · <a href="forms.html">Earlier format study</a>' if report else ""}. Run a local model on port 8080. Replace <code>my-model</code> with its name.</p>
+<p><a href="{download}" download>Download the kit</a>{' · <a href="forms.html">Earlier format study</a> · <a href="retention.html">What did the edit keep?</a>' if report else ""}. Run a local model on port 8080. Replace <code>my-model</code> with its name.</p>
 <pre>python -BS lectio.zip run my-model replies.jsonl {flag} --seed {seed} --html report.html</pre>
 {"<p>Use <code>--bare</code> in place of <code>--pairs</code> to add the sentence above to each JSON request. Choose new output files.</p>" if follow else ""}</section>
 <p>Sample {seed} · Each request allows 24 tokens. Open a pair to compare both questions and the exact replies. A check mark means correct. A dash means invalid.</p>

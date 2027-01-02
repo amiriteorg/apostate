@@ -11,6 +11,7 @@ from pathlib import Path
 
 import forms as formats
 import lectio as l
+import retention
 import score_lectio as score
 import verify_lectio
 from lectio import check, ex
@@ -67,6 +68,17 @@ FILES = (
     "PAIRS.md",
     "BOTH.md",
     "BARE.md",
+    "RETENTION.md",
+    "RECHECK.md",
+    "PRESERVED.md",
+    "retention.py",
+    "retention_study.py",
+    "retention_reader.py",
+    "retention_recheck.py",
+    "retention-recheck.json",
+    "retention.jsonl",
+    "retention-checks.json",
+    "retention-scores.json",
     "bare.py",
     "bare_study.py",
     "bare.jsonl",
@@ -128,6 +140,7 @@ def verify():
             "forms.html",
             "elements.html",
             "pairs.html",
+            "retention.html",
         },
         "Incomplete kit",
     )
@@ -145,11 +158,14 @@ def verify():
     import element_study
     import forms_study
     import pairs_study
+    import retention_recheck
+    import retention_study
 
     _, muse = check_muse.verify()
     _, stats = budget_study.verify()
     _, repeat = budget_study.verify(replication=True)
     tasks, pair_report = pairs_study.verify()
+    held, report_held = retention_study.verify()
     return {
         **verify_lectio.verify(),
         "muse": muse,
@@ -158,6 +174,8 @@ def verify():
         "forms": forms_study.verify()[1],
         "elements": element_study.verify()[1],
         "pairs": pair_report,
+        "retention": report_held,
+        "recheck": retention_recheck.verify(held),
         "bare": bare_study.verify(tasks, pair_report)[1],
     }
 
@@ -239,6 +257,8 @@ def requests(seed, budget=False, *, suite=None):
         return panel(seed)
     if suite == "pairs":
         return pairs.panel(seed)
+    if suite == "retention":
+        return retention.panel(seed)
     if suite == "forms":
         return formats.panel(seed)
     if budget or suite == "budget":
@@ -255,7 +275,13 @@ def prompts(seed, **options):
 
 def example(arm, seed, *, budget=False, suite=None):
     field = arm
-    if suite == "bare":
+    if suite == "retention":
+        check(
+            arm in ("muse", "iconoclast", "off") and seed == retention.SEED,
+            "Use muse, iconoclast or off at seed 111 with --retention",
+        )
+        source = "retention.jsonl"
+    elif suite == "bare":
         import bare_study
 
         check(
@@ -345,6 +371,8 @@ def evaluate(seed, replies, against=None, *, budget=False, suite=None):
                 q[arm].update(score.grade(q, r))
     if suite == "elements":
         from element_study import measure
+    elif suite == "retention":
+        from retention_study import measure
     elif suite in ("pairs", "bare"):
         from pairs_study import measure
     elif suite == "forms":
@@ -431,7 +459,9 @@ def main():
         "arm", choices=(*l.ARMS, "muse", "iconoclast", "off", "smol", *pairs.ARMS)
     )
     demo.add_argument(
-        "--seed", type=int, choices=(*l.SEEDS, 101, formats.SEED, 108, pairs.SEED)
+        "--seed",
+        type=int,
+        choices=(*l.SEEDS, 101, formats.SEED, 108, pairs.SEED, retention.SEED),
     )
     ask = sub.add_parser("run", help="use a local chat server")
     ask.add_argument("model")
@@ -448,6 +478,10 @@ def main():
             ("budget", "compare answer limits on balances and rooms"),
             ("forms", "compare plain integers and JSON on the same 48 questions"),
             ("pairs", "ask two questions per scenario in plain text and JSON"),
+            (
+                "retention",
+                "check whether an edit keeps correct answers and complete pairs",
+            ),
             ("bare", "repeat the paired test with an explicit request for raw JSON"),
             ("elements", "ask for atomic numbers and proton counts on 33 elements"),
         ):
@@ -461,6 +495,11 @@ def main():
     for parser in (ask, grade):
         parser.add_argument("--against", type=Path)
         parser.add_argument("--html", type=Path)
+        parser.add_argument(
+            "--check",
+            action="store_true",
+            help="with --retention --against, exit 3 for regression or 4 for insufficient evidence",
+        )
     a = cli.parse_args()
     try:
         if a.action:
@@ -469,6 +508,7 @@ def main():
                 "budget": 101,
                 "forms": formats.SEED,
                 "pairs": pairs.SEED,
+                "retention": retention.SEED,
                 "bare": pairs.SEED,
                 "elements": None,
             }[a.suite]
@@ -485,6 +525,11 @@ def main():
             verify()
             sys.stdout.buffer.write(ex.encode(example(a.arm, a.seed, suite=a.suite)))
         elif a.action in ("score", "run"):
+            if a.check:
+                check(
+                    a.suite == "retention" and a.against,
+                    "Use --check with --retention and --against",
+                )
             if a.html:
                 check(not a.html.exists(), "Choose a new report file")
             prev = ex.lines(a.against.read_bytes()) if a.against else None
@@ -513,6 +558,8 @@ def main():
                     import forms_reader as reader
                 elif a.suite in ("pairs", "bare"):
                     import pairs_reader as reader
+                elif a.suite == "retention":
+                    import retention_reader as reader
                 else:
                     import budget_reader as reader
                 reader.summary(a.seed, stats, arms)
@@ -532,6 +579,10 @@ def main():
                 )
                 with a.html.open("xb") as f:
                     f.write(page)
+            if a.check:
+                cli.exit(
+                    {"pass": 0, "regression": 3, "insufficient": 4}[stats["decision"]]
+                )
         else:
             report = verify()
             print("Lectio · Qwen3.8 27B and Dissent · 240 answers")
@@ -591,6 +642,12 @@ def main():
                     f"Gemma {name} · {c['valid']}/48 valid · {c['right']}/48 right · {c['solved']}/24 pairs solved"
                 )
             print("Bare JSON predictions", follow["predictions"] or "withheld")
+            import retention_reader
+
+            retention_reader.summary(
+                retention.SEED, report["retention"], ("muse", "iconoclast")
+            )
+            print(retention_reader.repeat_summary(report["recheck"]))
     except (
         OSError,
         ValueError,

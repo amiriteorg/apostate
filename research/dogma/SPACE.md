@@ -33,6 +33,8 @@ short_description: Does asking for JSON change the answer?
 
 # Dogma
 
+[What did the edit keep?](https://apostate-research-dogma.static.hf.space/lectio/retention.html) · Follow the same 144 requests on Muse Glimmer 30B with Iconoclast off, on and off again. [Test your own edit](https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/QUICKSTART.md).
+
 [Can it answer both questions?](https://apostate-research-dogma.static.hf.space/lectio/pairs.html) · Compare two Muse Glimmer 30B builds and Gemma 4 31B on the same races and loops. [Run locally](https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/QUICKSTART.md).
 
 [One fact, four ways to ask](https://apostate-research-dogma.static.hf.space/lectio/elements.html) · On SmolLM2, check what happens when you change only the name of a JSON field. [Read the study](https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/JSON.md).
