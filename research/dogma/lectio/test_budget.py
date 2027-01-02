@@ -6,10 +6,39 @@ import unittest
 from collections import Counter
 
 import budget as b
+import equations
 from lectio import ex, read
 
 
 class Design(unittest.TestCase):
+    def test_replication(self):
+        requests = equations.questions()
+        self.assertIn(ex.sha(ex.encode(requests)).encode(), read("EQUATIONS.md"))
+        facts = lambda qs: {q["prompt"].splitlines()[0] for q in qs}
+        self.assertEqual(len(facts(requests)), 20)
+        self.assertFalse(facts(requests) & facts(b.panel()))
+        for q in requests:
+            a, x, y, z = re.findall(r"\d+", q["prompt"])
+            total = q["expected"]
+            formula = f"{a} - {x} + {y} - {z} = {total}"
+            steps = q["mode"] == "steps"
+            reply = formula + ("\n\n" + total if steps else "")
+            self.assertTrue(equations.faithful(q, {"text": reply, "finish": "stop"}))
+            self.assertFalse(equations.faithful(q, {"text": reply, "finish": "length"}))
+            for bad in (
+                total,
+                "0" + reply,
+                "Answer " + reply,
+                reply + "\n00",
+                reply.replace("+", "-"),
+                reply + "0",
+            ):
+                self.assertFalse(equations.faithful(q, {"text": bad, "finish": "stop"}))
+            self.assertEqual(
+                b.grade(q, {"text": reply, "finish": "stop"}),
+                "right" if steps else "format",
+            )
+
     def test_freeze(self):
         plan = read("BUDGET.md")
         for data in (ex.encode(b.panel()), read("muse.jsonl")):
