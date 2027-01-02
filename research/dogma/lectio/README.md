@@ -1,5 +1,9 @@
 # Lectio
 
+**[Does fact order change the answer?](https://apostate.sh/research/dogma/lectio/position.html)** Move one sentence in a race description. Ask for the same finishing place twice. [Predictions](POSITION.md) · [Test a local model](QUICKSTART.md#does-fact-order-change-the-answer)
+
+**[Did the JSON regression repeat?](https://apostate.sh/research/dogma/lectio/replication.html)** We ran the same comparison on 72 new questions. Check which questions started right in both formats and where the edit lost an answer. [Plan](REPLICATE.md) · [Results](REPEATED.md) · [Try it locally](QUICKSTART.md)
+
 **[What did the edit keep?](https://apostate.sh/research/dogma/lectio/retention.html)** Test which correct answers survive a model edit. Inspect 144 requests with Iconoclast off, on and off again. [Run the check locally](QUICKSTART.md) · [Study notes](PRESERVED.md)
 
 **[Can it answer both questions?](https://apostate.sh/research/dogma/lectio/pairs.html)** Ask for second and fourth place in one race. Compare two Muse Glimmer 30B builds and Gemma 4 31B across 24 scenarios. [Study notes](BOTH.md) · [Test your own model](QUICKSTART.md)

@@ -2,6 +2,7 @@
 """Check the registered pairs and the local scorer without running a model."""
 
 import json
+import re
 import tempfile
 import unittest
 from copy import deepcopy
@@ -11,6 +12,9 @@ import bare
 import bare_study
 import collect_pairs
 import pairs_study as study
+import position
+import position_reader
+import retention
 import run_lectio as cli
 from lectio import ex, read
 from test_forms import solve
@@ -51,6 +55,158 @@ def evidence():
             for q in pairs.controls(rows)
         ]
     return rows, checks
+
+
+class Position(unittest.TestCase):
+    def test_move_only_one_fact(self):
+        rows = position.panel()
+        self.assertIn(ex.sha(ex.encode(rows)).encode(), read("POSITION.md"))
+        self.assertEqual(len(rows), 48)
+        self.assertEqual(pairs.controls(rows), (rows[:4] + rows[-4:])[::-1])
+        old = (
+            [
+                q
+                for f in ("forms", "smol-pilot", "pairs", "bare", "retention")
+                for q in ex.lines(read(f + ".jsonl"))
+            ]
+            + pairs.panel(110)
+            + retention.panel(112)
+            + retention.panel(113)
+        )
+
+        def stems(records):
+            return {q["prompt"].rsplit("\n", 1)[0] for q in records}
+
+        self.assertEqual(len(stems(rows)), 48)
+        self.assertFalse(stems(old) & stems(rows))
+        for i in range(0, 48, 4):
+            a, b, c, d = rows[i : i + 4]
+            self.assertEqual(a["slot"], d["slot"])
+            self.assertEqual(a["slot"], "last" if i % 8 else "second")
+            self.assertEqual(b["slot"], c["slot"])
+            self.assertNotEqual(a["expected"], c["expected"])
+            for pair in ((a, b), (c, d)):
+                last, second = sorted(pair, key=lambda x: x["slot"])
+                facts = re.findall(r"\d+ beat \d+\.", second["prompt"])
+                self.assertTrue(facts[1].startswith(second["winner"] + " beat"))
+                moved = [facts[0], facts[2], facts[3], facts[1]]
+                self.assertEqual(
+                    last["prompt"],
+                    second["prompt"].replace(" ".join(facts), " ".join(moved)),
+                )
+                for q in pair:
+                    self.assertEqual(str(solve("race", q["prompt"])), q["expected"])
+                    self.assertNotEqual(q["winner"], q["expected"])
+
+    def test_both_directions_ties_and_cutoffs(self):
+        rows = position.panel()
+        for q in rows:
+            q["ora"] = answer(q)
+        for q in rows:
+            if q["slot"] == "last" and int(q["pair"].split("-")[1]) <= 7:
+                q["ora"]["text"] = q["winner"]
+
+        def result():
+            return position.measure(rows, ["ora"])["ora"]
+
+        self.assertTrue(all(position.predictions(result()).values()))
+        # A tie in one race removes it from the directional count.
+        for q in rows[:4]:
+            q["ora"]["text"] = q["winner"]
+        self.assertFalse(position.predictions(result())["races"])
+        q = next(q for q in rows if q["case"] == "race-8A" and q["slot"] == "second")
+        q["ora"]["text"] = q["winner"]
+        self.assertEqual(result()["from_winner"], ["race-8A"])
+        self.assertEqual(result()["fixed"], ["race-8A"])
+        q["ora"]["finish"] = "length"
+        r = result()
+        self.assertEqual(r["from_winner"], [])
+        self.assertEqual(r["comparable"], 23)
+        self.assertEqual(r["slots"]["second"]["invalid"], 1)
+        self.assertIsNone(position.predictions(r)["numbers"])
+        with self.assertRaises(ValueError):
+            position.measure(rows[1:] + [rows[-1]], ["ora"])
+
+    def test_thresholds_use_net_winner_and_changed_integers(self):
+        rows = position.panel()
+        for q in rows:
+            q["ora"] = answer(q)
+        for i, q in enumerate(rows):
+            if q["slot"] == "last" and i < 24:
+                # Nine winner replies, including three already given with the fact second.
+                q["ora"]["text"] = q["winner"] if i < 18 else "0"
+            if q["slot"] == "second" and i < 6:
+                q["ora"]["text"] = q["winner"]
+
+        def predictions():
+            return position.predictions(position.measure(rows, ["ora"])["ora"])
+
+        self.assertEqual(
+            predictions(), {"winner": True, "races": False, "numbers": False}
+        )
+        for q in rows[24:30]:
+            if q["slot"] == "second":
+                q["ora"]["text"] = "0"
+        self.assertTrue(predictions()["numbers"])
+        q = next(q for q in rows[30:] if q["slot"] == "second")
+        q["ora"]["text"] = q["winner"]
+        self.assertFalse(predictions()["winner"])
+
+    def test_resume_and_replays(self):
+        rows = position.panel()
+        data = []
+        for q in rows:
+            q["ora"] = dict(
+                **answer(q),
+                tokens=3,
+                input=202,
+                input_sha=q["prompt_sha"],
+                tokens_sha="c" * 64,
+            )
+            data.append(
+                dict(**q["ora"], **cli.identity(q), weight=pairs.WEIGHTS["ora"])
+            )
+            del data[-1]["limit"]
+        reverse = (data[:4] + data[-4:])[::-1]
+        with tempfile.TemporaryDirectory() as root:
+            out = Path(root)
+            (out / "primary.jsonl").write_bytes(ex.encode(data[:23]))
+            work = collect_pairs.pending("ora", out, True, position=True)
+            self.assertEqual([start for _, _, start in work], [23, 0])
+            with self.assertRaises(ValueError):
+                collect_pairs.pending("gsq", out, True, position=True)
+            (out / "primary.jsonl").write_bytes(ex.encode(data))
+            (out / "reverse.jsonl").write_bytes(ex.encode(reverse))
+            position.assemble(out)
+            self.assertEqual(ex.lines((out / "position.jsonl").read_bytes()), rows)
+            with self.assertRaises(ValueError):
+                position.assemble(out)
+            receipt = json.loads((out / "position-checks.json").read_bytes())
+            receipt["reverse"][1]["text"] = "0"
+            self.assertIsNone(position.report(rows, receipt)["predictions"])
+            changed = deepcopy(receipt)
+            changed["reverse"][1]["tokens_sha"] = "f" * 64
+            with self.assertRaises(ValueError):
+                position.report(rows, changed)
+            receipt["reverse"][1]["weight"] = "wrong"
+            with self.assertRaises(ValueError):
+                position.report(rows, receipt)
+
+    def test_user_comparison(self):
+        questions = position.panel(115)
+        replies = [{**cli.identity(q), **answer(q)} for q in questions]
+        base = deepcopy(replies)
+        replies[0]["text"] = "<img src=x>"
+        rows, stats = cli.evaluate(115, replies[::-1], base, suite="position")
+        self.assertEqual(stats["trial"]["slots"]["second"]["invalid"], 1)
+        self.assertEqual(stats["reference"]["slots"]["last"]["right"], 24)
+        page = position_reader.page(rows, list(stats), 115).decode()
+        self.assertNotIn("<img", page)
+        self.assertIn("&lt;img src=x&gt;", page)
+        self.assertNotIn("Registered plan", page)
+        self.assertEqual(page.count('class="case"'), 12)
+        with self.assertRaises(ValueError):
+            cli.evaluate(114, replies, suite="position")
 
 
 class Pairs(unittest.TestCase):

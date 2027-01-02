@@ -11,6 +11,7 @@ from pathlib import Path
 
 import forms as formats
 import lectio as l
+import position
 import retention
 import score_lectio as score
 import verify_lectio
@@ -79,6 +80,18 @@ FILES = (
     "retention.jsonl",
     "retention-checks.json",
     "retention-scores.json",
+    "REPLICATE.md",
+    "REPEATED.md",
+    "replication.jsonl",
+    "replication-checks.json",
+    "replication-scores.json",
+    "replication-recheck.json",
+    "POSITION.md",
+    "position.py",
+    "position_reader.py",
+    "position.jsonl",
+    "position-checks.json",
+    "position-scores.json",
     "bare.py",
     "bare_study.py",
     "bare.jsonl",
@@ -141,6 +154,8 @@ def verify():
             "elements.html",
             "pairs.html",
             "retention.html",
+            "replication.html",
+            "position.html",
         },
         "Incomplete kit",
     )
@@ -162,20 +177,23 @@ def verify():
     import retention_study
 
     _, muse = check_muse.verify()
-    _, stats = budget_study.verify()
+    _, budget = budget_study.verify()
     _, repeat = budget_study.verify(replication=True)
     tasks, pair_report = pairs_study.verify()
-    held, report_held = retention_study.verify()
+    studies = {}
+    for seed, name in retention.STUDIES.items():
+        rows, stats = retention_study.verify(seed)
+        studies[name] = (stats, retention_recheck.verify(rows, seed))
     return {
         **verify_lectio.verify(),
         "muse": muse,
-        "budget": stats,
+        "budget": budget,
         "equations": repeat,
         "forms": forms_study.verify()[1],
         "elements": element_study.verify()[1],
         "pairs": pair_report,
-        "retention": report_held,
-        "recheck": retention_recheck.verify(held),
+        "retention": studies,
+        "position": position.verify()[1],
         "bare": bare_study.verify(tasks, pair_report)[1],
     }
 
@@ -259,6 +277,8 @@ def requests(seed, budget=False, *, suite=None):
         return pairs.panel(seed)
     if suite == "retention":
         return retention.panel(seed)
+    if suite == "position":
+        return position.panel(seed)
     if suite == "forms":
         return formats.panel(seed)
     if budget or suite == "budget":
@@ -277,10 +297,16 @@ def example(arm, seed, *, budget=False, suite=None):
     field = arm
     if suite == "retention":
         check(
-            arm in ("muse", "iconoclast", "off") and seed == retention.SEED,
-            "Use muse, iconoclast or off at seed 111 with --retention",
+            arm in ("muse", "iconoclast", "off") and seed in retention.STUDIES,
+            "Use muse, iconoclast or off at seed 111 or 112 with --retention",
         )
-        source = "retention.jsonl"
+        source = retention.STUDIES[seed] + ".jsonl"
+    elif suite == "position":
+        check(
+            arm == "ora" and seed == position.SEED,
+            "Use ora at seed 114 with --position",
+        )
+        source = "position.jsonl"
     elif suite == "bare":
         import bare_study
 
@@ -373,6 +399,8 @@ def evaluate(seed, replies, against=None, *, budget=False, suite=None):
         from element_study import measure
     elif suite == "retention":
         from retention_study import measure
+    elif suite == "position":
+        from position import measure
     elif suite in ("pairs", "bare"):
         from pairs_study import measure
     elif suite == "forms":
@@ -461,7 +489,15 @@ def main():
     demo.add_argument(
         "--seed",
         type=int,
-        choices=(*l.SEEDS, 101, formats.SEED, 108, pairs.SEED, retention.SEED),
+        choices=(
+            *l.SEEDS,
+            101,
+            formats.SEED,
+            108,
+            pairs.SEED,
+            *retention.STUDIES,
+            position.SEED,
+        ),
     )
     ask = sub.add_parser("run", help="use a local chat server")
     ask.add_argument("model")
@@ -478,6 +514,7 @@ def main():
             ("budget", "compare answer limits on balances and rooms"),
             ("forms", "compare plain integers and JSON on the same 48 questions"),
             ("pairs", "ask two questions per scenario in plain text and JSON"),
+            ("position", "move one fact in 12 races without changing the answer"),
             (
                 "retention",
                 "check whether an edit keeps correct answers and complete pairs",
@@ -496,6 +533,11 @@ def main():
         parser.add_argument("--against", type=Path)
         parser.add_argument("--html", type=Path)
         parser.add_argument(
+            "--json",
+            action="store_true",
+            help="with --retention or --position, print scores and case IDs as JSON",
+        )
+        parser.add_argument(
             "--check",
             action="store_true",
             help="with --retention --against, exit 3 for regression or 4 for insufficient evidence",
@@ -509,6 +551,7 @@ def main():
                 "forms": formats.SEED,
                 "pairs": pairs.SEED,
                 "retention": retention.SEED,
+                "position": position.SEED,
                 "bare": pairs.SEED,
                 "elements": None,
             }[a.suite]
@@ -525,6 +568,11 @@ def main():
             verify()
             sys.stdout.buffer.write(ex.encode(example(a.arm, a.seed, suite=a.suite)))
         elif a.action in ("score", "run"):
+            if a.json:
+                check(
+                    a.suite in ("retention", "position"),
+                    "Use --json with --retention or --position",
+                )
             if a.check:
                 check(
                     a.suite == "retention" and a.against,
@@ -560,9 +608,14 @@ def main():
                     import pairs_reader as reader
                 elif a.suite == "retention":
                     import retention_reader as reader
+                elif a.suite == "position":
+                    import position_reader as reader
                 else:
                     import budget_reader as reader
-                reader.summary(a.seed, stats, arms)
+                if a.json:
+                    print(json.dumps({"seed": a.seed, **stats}, allow_nan=False))
+                else:
+                    reader.summary(a.seed, stats, arms)
             else:
                 import show_lectio as reader
 
@@ -644,10 +697,15 @@ def main():
             print("Bare JSON predictions", follow["predictions"] or "withheld")
             import retention_reader
 
-            retention_reader.summary(
-                retention.SEED, report["retention"], ("muse", "iconoclast")
-            )
-            print(retention_reader.repeat_summary(report["recheck"]))
+            for seed, name in retention.STUDIES.items():
+                stats, recheck = report["retention"][name]
+                retention_reader.summary(seed, stats, ("muse", "iconoclast"))
+                print(retention_reader.repeat_summary(recheck))
+            import position_reader
+
+            order = report["position"]
+            position_reader.summary(position.SEED, order["scores"], ["ora"])
+            print("Fact order predictions", order["predictions"] or "withheld")
     except (
         OSError,
         ValueError,

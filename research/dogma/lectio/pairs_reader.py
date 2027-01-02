@@ -11,6 +11,8 @@ from forms_reader import LABEL, answer
 from lectio import check
 from show_lectio import KIT, NAMES, document
 
+import pairs
+
 PLAN = "https://github.com/amiriteorg/apostate/blob/f012ce1e628af58ea5eb0dff846271600f56c53c/research/dogma/lectio/PAIRS.md"
 DATA = (
     "https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-pairs/test"
@@ -143,11 +145,7 @@ def working(q):
         check(entries[-1] == q["expected"], "Check settings key")
         return f"Owner limits for {name} in order · " + " → ".join(entries)
     if q["task"] == "race":
-        after = dict(re.findall(r"(\d+) beat (\d+)\.", prompt))
-        (first,) = after.keys() - set(after.values())
-        order = [first]
-        for _ in range(4):
-            order.append(after[order[-1]])
+        order = pairs.finish_order(prompt)
         position = 1 if "second?" in prompt else 3
         check(order[position] == q["expected"], "Check race key")
         label = "Second" if position == 1 else "Fourth"

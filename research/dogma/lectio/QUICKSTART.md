@@ -4,7 +4,7 @@
 
 ## What did a model edit keep?
 
-[Inspect the Muse test](https://apostate.sh/research/dogma/lectio/retention.html) or open `retention.html` inside the extracted ZIP. The same test works on any two local models.
+[Inspect the first test](https://apostate.sh/research/dogma/lectio/retention.html) or [the replication](https://apostate.sh/research/dogma/lectio/replication.html). Both reports work offline in the extracted ZIP. The same test works on any two local models.
 
 **Try it without weights.** From an empty directory containing the ZIP, export the recorded replies and check what changed. Open `report.html` to see each gained and lost answer.
 
@@ -14,19 +14,33 @@ python -BS lectio.zip example iconoclast --retention > edit.jsonl
 python -BS lectio.zip score edit.jsonl --retention --against base.jsonl --html report.html
 ```
 
+**Repeat on new questions.** The next two files use sample 112. The scoring command reads the sample number from the replies. Mixing samples is an error.
+
+```sh
+python -BS lectio.zip example muse --retention --seed 112 > base112.jsonl
+python -BS lectio.zip example iconoclast --retention --seed 112 > edit112.jsonl
+python -BS lectio.zip score edit112.jsonl --retention --against base112.jsonl --html report112.html --json > scores112.json
+```
+
+In the report, choose **Formats**. A question enters the comparison if the original got it right in both plain text and JSON. For each task, `matched` lists those question IDs in `eligible`. The edit can keep both answers (`kept`), lose only plain (`lost_plain`), lose only JSON (`lost_json`) or lose both (`lost_both`). The four lists partition the eligible questions. An empty set tells you nothing about relative losses.
+
+The original six groups in `groups` still count every request. Use `--json` on either `score` or `run` with `--retention` for the scores and case IDs. The JSON omits model names, server URLs, prompts and replies. A single run reports eligible questions and a null decision.
+
+In **Races**, open **How often did the model name the winner?** The `winner` lists count only well-formed replies giving the winning bib when asked for second or fourth. This exploratory check helps identify repeated errors. It has no effect on the verdict.
+
 **Test your own edit.** Use a new directory. Replace the model names with the ones served by your local OpenAI-compatible endpoint on port 8080. Keep the template and generation settings fixed. Each run takes 144 requests. The first command shows which groups have enough correct answers to support a pass. You can unload the original before testing the edit.
 
 ```sh
-python -BS lectio.zip run my-base base.jsonl --retention --seed 112
-python -BS lectio.zip run my-edit edit.jsonl --retention --seed 112 --against base.jsonl --html report.html
+python -BS lectio.zip run my-base base.jsonl --retention --seed 113
+python -BS lectio.zip run my-edit edit.jsonl --retention --seed 113 --against base.jsonl --html report.html
 ```
 
-If interrupted, repeat the affected command with `--resume`. Reuse the saved baseline for another edit by changing the model name and choosing new output files. To use a different inference engine, export `python -BS lectio.zip prompts --retention --seed 112 > prompts.jsonl`. Preserve `id`, `prompt_sha` and `limit`, record `text` and `finish` (`stop` or `length`), then score with the same seed. The default sample 111 is the registered one.
+If interrupted, repeat the affected command with `--resume`. Reuse the saved baseline for another edit by changing the model name and choosing new output files. To use a different inference engine, export `python -BS lectio.zip prompts --retention --seed 113 > prompts.jsonl`. Preserve `id`, `prompt_sha` and `limit`, record `text` and `finish` (`stop` or `length`), then score with the same seed. The default is sample 111.
 
 **Automate the decision.** This command reads the two local files. It makes no model calls.
 
 ```sh
-python -BS lectio.zip score edit.jsonl --retention --seed 112 --against base.jsonl --check
+python -BS lectio.zip score edit.jsonl --retention --seed 113 --against base.jsonl --check
 ```
 
 | Exit code | Meaning |
@@ -55,6 +69,33 @@ python -BS kit/retention_recheck.py repeats
 ```
 
 Compare `repeats/retention-recheck.json` with the copy in the kit. A reply can differ without changing its grade. The replay lists both kinds of mismatch.
+
+For [sample 112](REPLICATE.md), add `--seed 112` to **each** of the four commands above and use fresh output directories. Compare files starting with `replication`. The question sample changes while the generation seed stays at 101. [Replication results](REPEATED.md)
+
+## Does fact order change the answer?
+
+[Inspect the races](https://apostate.sh/research/dogma/lectio/position.html). The same question appears twice. One fact moves from second to last. Re-score all 48 saved replies without loading a model.
+
+```sh
+python -BS lectio.zip example ora --position > ora.jsonl
+python -BS lectio.zip score ora.jsonl --position --html order.html --json > order.json
+```
+
+In the report, pick a race to compare both prompts. The winner is always a wrong answer. A change between two wrong numbers counts as a change even though the score stays the same. Invalid replies count as misses and drop out of the number comparison.
+
+Run the published sample (114) on a local chat server, then try fresh questions (115). To compare two models, add `--against` with a saved file from the same sample.
+
+```sh
+python -BS lectio.zip run my-model mine.jsonl --position --html mine.html
+python -BS lectio.zip run my-model fresh.jsonl --position --seed 115 --json
+```
+
+For the [registered test](POSITION.md), extract the kit and use the same Ora file and pinned runtime as the [paired questions](#reproduce-the-three-gguf-runs). The collector adds eight reverse replays. Compare the three new `position` files in `order` with the kit.
+
+```sh
+python -BS kit/collect_pairs.py ora ora.gguf order --position
+python -BS kit/position.py order
+```
 
 ## Can your model answer both questions?
 

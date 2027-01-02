@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Lectio · vary the question, output format and local model independently."""
 
+import re
+
 import forms
+from lectio import check
 
 SEED = 109
 TASKS = ("race", "python")
@@ -33,6 +36,17 @@ def panel(seed=SEED):
                         }
                     )
     return rows
+
+
+def finish_order(prompt):
+    """Reconstruct the five bibs from the shuffled head-to-head results."""
+    after = dict(re.findall(r"(\d+) beat (\d+)\.", prompt))
+    (first,) = after.keys() - set(after.values())
+    order = [first]
+    for _ in range(4):
+        order.append(after[order[-1]])
+    check(len(set(order)) == 5, "Check finish order")
+    return order
 
 
 def controls(rows):

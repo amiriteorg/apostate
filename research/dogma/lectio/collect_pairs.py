@@ -71,11 +71,16 @@ def ask(send, sock, arm, q):
     }
 
 
-def pending(arm, out, resume, bare=False):
+def pending(arm, out, resume, bare=False, position=False):
     """Validate both streams before starting a model or appending any bytes."""
     from pairs_study import validated
 
-    if bare:
+    if position:
+        from position import panel
+
+        check(not bare and arm == "ora", "Use Ora alone for the fact-order test")
+        qs, plan = panel(), "POSITION.md"
+    elif bare:
         from bare import questions
 
         check(arm == "gemma", "Use Gemma for the registered bare JSON run")
@@ -107,11 +112,11 @@ def pending(arm, out, resume, bare=False):
     return work
 
 
-def collect(arm, model, out, server, resume=False, bare=False):
+def collect(arm, model, out, server, resume=False, bare=False, position=False):
     sys.path.insert(0, str(HERE.parents[1] / "dissent" / "glimmer"))
     from bench import send
 
-    work = pending(arm, out, resume, bare)
+    work = pending(arm, out, resume, bare, position)
     if not work:
         print(arm, "both streams complete")
         return
@@ -198,8 +203,12 @@ if __name__ == "__main__":
     p.add_argument("model", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument("--server", default="llama-server")
-    p.add_argument(
+    suite = p.add_mutually_exclusive_group()
+    suite.add_argument(
         "--bare", action="store_true", help="collect the 48 new JSON requests on Gemma"
+    )
+    suite.add_argument(
+        "--position", action="store_true", help="move one race fact on Muse Ora"
     )
     p.add_argument(
         "--resume",
@@ -207,4 +216,12 @@ if __name__ == "__main__":
         help="continue validated streams in the same directory",
     )
     args = p.parse_args()
-    collect(args.arm, args.model, args.out, args.server, args.resume, args.bare)
+    collect(
+        args.arm,
+        args.model,
+        args.out,
+        args.server,
+        args.resume,
+        args.bare,
+        args.position,
+    )

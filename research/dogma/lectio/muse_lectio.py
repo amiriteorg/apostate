@@ -10,6 +10,7 @@ import tempfile
 import time
 from pathlib import Path
 
+import retention
 import run_lectio as cli
 from lectio import HERE, check, ex
 
@@ -97,15 +98,11 @@ def run(args):
         import retention_recheck
         import retention_study
 
-        rows, _ = retention_study.verify()
+        rows, _ = retention_study.verify(args.seed)
         qs = retention_recheck.select(rows)
         check(qs, "No grades changed")
     elif args.retention:
-        import retention
-        from lectio import read
-
-        qs = retention.panel()
-        check(ex.sha(ex.encode(qs)).encode() in read("RETENTION.md"), "Changed sample")
+        qs = retention.registered(args.seed)
     elif args.forms:
         import forms
 
@@ -241,6 +238,12 @@ if __name__ == "__main__":
     p.add_argument("adapter", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument("--server", default="llama-server")
+    p.add_argument(
+        "--seed",
+        type=int,
+        choices=tuple(retention.STUDIES),
+        help="question sample for --retention or --recheck (default 111). Generation seed stays 101",
+    )
     group = p.add_mutually_exclusive_group()
     group.add_argument(
         "--recheck",
@@ -250,7 +253,7 @@ if __name__ == "__main__":
     group.add_argument(
         "--retention",
         action="store_true",
-        help="collect the 144 requests per pass from RETENTION.md",
+        help="collect 144 requests per pass on the registered sample",
     )
     group.add_argument(
         "--forms",
@@ -267,4 +270,9 @@ if __name__ == "__main__":
         action="store_true",
         help="collect the 40 new requests per pass from EQUATIONS.md",
     )
-    run(p.parse_args())
+    args = p.parse_args()
+    if args.seed is not None and not (args.retention or args.recheck):
+        p.error("--seed requires --retention or --recheck")
+    if args.seed is None:
+        args.seed = retention.SEED
+    run(args)

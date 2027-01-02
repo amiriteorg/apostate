@@ -11,6 +11,8 @@ import retention
 from lectio import check, ex, read
 from muse_lectio import ARMS
 
+import pairs
+
 
 def cell(block, arms):
     """One task in one format. Strict grading applies even to a malformed edit."""
@@ -59,29 +61,73 @@ def cell(block, arms):
     }
 
 
+def matched(block, baseline, group):
+    """Compare losses only where the same question started right in both formats."""
+    stems = {}
+    right = {f: set() for f in forms.FORMS}
+    for q in block:
+        key, fmt = q["case"], q["form"]
+        stem, end = q["prompt"].rsplit("\n", 1)
+        identity = (stem, q["expected"])
+        check(
+            stems.setdefault(key, identity) == identity and end == forms.FORMS[fmt],
+            "Formats must ask the same question",
+        )
+        if forms.grade(q, q[baseline])[0] == "right":
+            right[fmt].add(key)
+    check(len(stems) == 24, "Mismatched question IDs across formats")
+    eligible = right["plain"] & right["json"]
+    out = {"eligible": sorted(eligible)}
+    if "lost" in group["plain"]:
+        plain = eligible.intersection(group["plain"]["lost"])
+        obj = eligible.intersection(group["json"]["lost"])
+        out.update(
+            kept=sorted(eligible - plain - obj),
+            lost_plain=sorted(plain - obj),
+            lost_json=sorted(obj - plain),
+            lost_both=sorted(plain & obj),
+        )
+    return out
+
+
+def winners(rows, arms):
+    """Exploratory only. A winner is never the requested second or fourth bib."""
+    labels = ("after",) if len(arms) == 1 else ("before", "after")
+    result = {f: {label: [] for label in labels} for f in forms.FORMS}
+    for q in rows:
+        if q["task"] == "race":
+            first = pairs.finish_order(q["prompt"])[0]
+            for label, arm in zip(labels, arms, strict=True):
+                if forms.grade(q, q[arm]) == ("wrong", first):
+                    result[q["form"]][label].append(q["case"])
+    return result
+
+
 def measure(rows, arms):
     check(len(arms) in (1, 2) and len(rows) == 144, "Incomplete retention test")
-    groups = {
-        t: {
-            f: cell([q for q in rows if q["task"] == t and q["form"] == f], arms)
-            for f in forms.FORMS
+    groups, matches = {}, {}
+    for task in retention.TASKS:
+        block = [q for q in rows if q["task"] == task]
+        groups[task] = {
+            f: cell([q for q in block if q["form"] == f], arms) for f in forms.FORMS
         }
-        for t in retention.TASKS
-    }
+        matches[task] = matched(block, arms[0], groups[task])
     decision = None
     if len(arms) == 2:
         decision = retention.overall(
             [v["decision"] for task in groups.values() for v in task.values()]
         )
-    return {"groups": groups, "decision": decision}
+    return {
+        "groups": groups,
+        "decision": decision,
+        "matched": matches,
+        "winner": winners(rows, arms),
+    }
 
 
-def report(rows, receipt):
+def report(rows, receipt, seed=retention.SEED):
     check_muse.check_receipt(receipt)
-    qs = retention.panel()
-    check(
-        ex.sha(ex.encode(qs)).encode() in read("RETENTION.md"), "Registration changed"
-    )
+    qs = retention.registered(seed)
     mismatches = []
     for q, row in zip(qs, rows, strict=True):
         check_muse.check_row(q, row)
@@ -93,30 +139,45 @@ def report(rows, receipt):
         for group in stats["groups"].values():
             for result in group.values():
                 result["decision"] = None
-    return {
-        **stats,
-        "replay_mismatches": mismatches,
-        "predictions": None if mismatches else retention.predictions(stats["groups"]),
-    }
+    stats["replay_mismatches"] = mismatches
+    stats["predictions"] = (
+        None if mismatches else retention.predictions(stats["groups"])
+    )
+    if seed == retention.REPLICATION:
+        stats["replication_predictions"] = (
+            None if mismatches else retention.replication_predictions(stats["groups"])
+        )
+    return stats
 
 
-def verify():
-    rows = ex.lines(read("retention.jsonl"))
-    stats = report(rows, json.loads(read("retention-checks.json")))
+def stored(stats, seed):
+    # Keep the original published scores byte-identical. Derive the new breakdown
+    # for sample 111 from its replies whenever the kit opens them.
+    if seed == retention.SEED:
+        return {k: v for k, v in stats.items() if k not in ("matched", "winner")}
+    return stats
+
+
+def verify(seed=retention.SEED):
+    name = retention.STUDIES[seed]
+    rows = ex.lines(read(name + ".jsonl"))
+    stats = report(rows, json.loads(read(name + "-checks.json")), seed)
     check(
-        ex.encode([stats]) == read("retention-scores.json"), "Changed retention scores"
+        ex.encode([stored(stats, seed)]) == read(name + "-scores.json"),
+        "Changed retention scores",
     )
     return rows, stats
 
 
-def assemble(folder):
-    rows = retention.panel()
+def assemble(folder, seed=retention.SEED):
+    rows = retention.registered(seed)
+    name = retention.STUDIES[seed]
     checks = check_muse.load_streams(folder, rows)
-    stats = report(rows, checks)
+    stats = report(rows, checks, seed)
     files = {
-        "retention.jsonl": rows,
-        "retention-checks.json": [checks],
-        "retention-scores.json": [stats],
+        name + ".jsonl": rows,
+        name + "-checks.json": [checks],
+        name + "-scores.json": [stored(stats, seed)],
     }
     check(not any((folder / k).exists() for k in files), "Export already exists")
     for name, records in files.items():
@@ -127,4 +188,8 @@ def assemble(folder):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
-    assemble(p.parse_args().folder)
+    p.add_argument(
+        "--seed", type=int, choices=tuple(retention.STUDIES), default=retention.SEED
+    )
+    args = p.parse_args()
+    assemble(args.folder, args.seed)

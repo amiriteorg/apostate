@@ -36,7 +36,7 @@ class Kit(unittest.TestCase):
                 check=False,
             )
         self.assertEqual(proc.returncode, status, proc.stderr[:500])
-        return (proc.stderr if status else proc.stdout).decode("utf-8")
+        return (proc.stderr if status in (1, 2) else proc.stdout).decode("utf-8")
 
     def test_isolated(self):
         actual = self.invoke()
@@ -112,6 +112,55 @@ class Kit(unittest.TestCase):
             )
             self.invoke("example", "ora", "--retention", status=1)
 
+    def test_replication_from_published_examples(self):
+        study = json.loads(self.files["replication-scores.json"])
+        requests = self.invoke("prompts", "--retention", "--seed", 112)
+        digest = hashlib.sha256(requests.encode()).hexdigest()
+        self.assertIn(digest.encode(), self.files["REPLICATE.md"])
+        with tempfile.TemporaryDirectory() as root:
+            dest = Path(root)
+            for arm in ("muse", "iconoclast", "off"):
+                replies = self.invoke("example", arm, "--retention", "--seed", 112)
+                (dest / arm).write_text(replies)
+                self.assertEqual(len(replies.splitlines()), 144)
+            args = ("score", dest / "iconoclast", "--retention", "--json")
+            trial = json.loads(self.invoke(*args))
+            self.assertEqual(trial["seed"], 112)
+            self.assertIsNone(trial["decision"])
+            for task in trial["matched"].values():
+                self.assertEqual(set(task), {"eligible"})
+            raw = self.invoke(*args, "--against", dest / "muse")
+            score = json.loads(raw)
+            self.assertEqual(score["matched"], study["matched"])
+            self.assertEqual(score["groups"], study["groups"])
+            self.assertEqual(score["decision"], study["decision"])
+            self.assertNotIn("predictions", score)
+            self.assertNotIn("text", raw)
+            first = self.invoke("example", "muse", "--retention")
+            (dest / "original").write_text(first)
+            self.invoke(*args, "--against", dest / "original", status=1)
+            self.invoke("score", dest / "original", "--pairs", "--json", status=1)
+
+    def test_position_cli(self):
+        prompts = list(
+            map(json.loads, self.invoke("prompts", "--position").splitlines())
+        )
+        self.assertEqual(len(prompts), 48)
+        self.assertEqual(set(prompts[0]), {"id", "prompt", "prompt_sha", "limit"})
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "answers"
+            out = Path(root) / "report.html"
+            path.write_text(self.invoke("example", "ora", "--position"))
+            args = ("score", path, "--position", "--json")
+            published = json.loads(self.files["position-scores.json"])
+            score = json.loads(self.invoke(*args, "--html", out))
+            self.assertEqual(score, {"seed": 114, "trial": published["scores"]["ora"]})
+            self.assertEqual(out.read_text().count('class="case"'), 12)
+            self.assertNotIn("Registered plan", out.read_text())
+            self.invoke(*args, "--seed", 115, status=1)
+            self.invoke(*args, "--against", path, "--check", status=1)
+            self.invoke("example", "gsq", "--position", status=1)
+
     def test_retention_exit_codes(self):
         rows = list(map(json.loads, self.files["retention.jsonl"].splitlines()))
         with tempfile.TemporaryDirectory() as root:
@@ -136,17 +185,19 @@ class Kit(unittest.TestCase):
                 ("empty", "perfect", 4, "Insufficient"),
             ):
                 report = dest / f"{code}.html"
-                self.invoke(
+                result = self.invoke(
                     "score",
                     dest / new,
                     "--against",
                     dest / old,
                     "--retention",
                     "--check",
+                    "--json",
                     "--html",
                     report,
                     status=code,
                 )
+                self.assertEqual(json.loads(result)["decision"], word.lower())
                 self.assertIn(f"<b>{word}</b>", report.read_text())
 
     def test_pair_cli(self):

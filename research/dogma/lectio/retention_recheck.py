@@ -7,6 +7,7 @@ from pathlib import Path
 
 import check_muse
 import forms
+import retention
 import retention_study
 from lectio import check, ex, read
 from muse_lectio import ARMS, RECHECK
@@ -61,19 +62,19 @@ def compare(original, records, receipt):
     }
 
 
-def verify(original):
-    data = json.loads(read("retention-recheck.json"))
+def verify(original, seed=retention.SEED):
+    data = json.loads(read(retention.STUDIES[seed] + "-recheck.json"))
     stats = compare(original, data["rows"], data["checks"])
     check(stats == data["scores"], "Changed recheck scores")
     return stats
 
 
-def assemble(folder):
-    original, _ = retention_study.verify()
+def assemble(folder, seed=retention.SEED):
+    original, _ = retention_study.verify(seed)
     records = select(original)
     receipt = check_muse.load_streams(folder, records, RECHECK)
     scores = compare(original, records, receipt)
-    with (folder / "retention-recheck.json").open("xb") as file:
+    with (folder / (retention.STUDIES[seed] + "-recheck.json")).open("xb") as file:
         file.write(ex.encode([{"rows": records, "checks": receipt, "scores": scores}]))
     print(scores)
 
@@ -81,4 +82,8 @@ def assemble(folder):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
-    assemble(p.parse_args().folder)
+    p.add_argument(
+        "--seed", type=int, choices=tuple(retention.STUDIES), default=retention.SEED
+    )
+    args = p.parse_args()
+    assemble(args.folder, args.seed)

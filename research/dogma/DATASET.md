@@ -113,6 +113,14 @@ configs:
   data_files:
   - split: test
     path: lectio/retention.jsonl
+- config_name: lectio-replication
+  data_files:
+  - split: test
+    path: lectio/replication.jsonl
+- config_name: lectio-position
+  data_files:
+  - split: test
+    path: lectio/position.jsonl
 - config_name: examen
   data_files:
   - split: test
@@ -249,7 +257,11 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 61 splits contain **25,990 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 63 splits contain **26,182 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Does fact order change the answer?**](https://apostate.sh/research/dogma/lectio/position.html) · [Sample 114](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-position/test) has 48 unedited Muse replies. Group by `case` to compare the same question with the winner’s result second or last (`slot`). Group by `pair` for the two questions about each race. The `winner` is never the requested bib. Eight replays are stored separately in [position-checks.json](https://huggingface.co/datasets/Apostate-Research/Dogma/blob/main/lectio/position-checks.json).
+
+[**Did the JSON regression repeat?**](https://apostate.sh/research/dogma/lectio/replication.html) · Inspect [the second sample](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-replication/test) and compare only the questions Muse originally answered correctly in both formats.
 
 [**What did the edit keep?**](https://apostate.sh/research/dogma/lectio/retention.html) · Inspect [144 requests](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-retention/test) before and after enabling Iconoclast, then check whether the original replies returned.
 
@@ -308,6 +320,8 @@ Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpo
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
 
 ## Lectio
+
+`lectio-replication` repeats the retention test on sample 112. Its 144 rows describe 72 questions on 36 new scenarios. Group by sample and `case` to compare plain and JSON on a single question. Short case names repeat across samples. Use `id` for a specific request. In each task, find questions that passed in both formats on Muse, then check whether Iconoclast kept both, lost only plain, lost only JSON or lost both. Keep the two samples separate. [Plan](https://github.com/amiriteorg/apostate/blob/117519b28397cfb6ad8b7f33f2712a4d9e06ddb0/research/dogma/lectio/REPLICATE.md) · [Results](https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/REPEATED.md)
 
 `lectio-retention` contains 36 new scenarios. Each has two questions with distinct answers, each asked in plain text and JSON. Every row includes the original (`muse`), the adapter run (`iconoclast`) and a replay with the adapter disabled (`off`). Group by `task` and `form` before counting losses. A solved `pair` requires both values of `case` to be correct in that format. The replay verifies the switch and does not add another observation to the comparison. [Fixed limits](https://github.com/amiriteorg/apostate/blob/1478c6e9642f86cac64008de6cbbfed9a99bb5c9/research/dogma/lectio/RETENTION.md) · [Study notes](https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/PRESERVED.md)
 

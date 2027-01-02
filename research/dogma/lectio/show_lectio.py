@@ -144,7 +144,7 @@ def page(records, arms, report=None, *, muse=None):
             "Reader and scorer disagree",
         )
         lead, study = study_text(report)
-        link = '<a href="#study">Predictions</a><a href="muse.html">Muse 30B</a><a href="budget.html">Answer limits</a><a href="forms.html">Plain or JSON?</a><a href="pairs.html">Paired questions</a><a href="retention.html">What the edit kept</a>'
+        link = '<a href="#study">Predictions</a><a href="muse.html">Muse 30B</a><a href="budget.html">Answer limits</a><a href="forms.html">Plain or JSON?</a><a href="pairs.html">Paired questions</a><a href="retention.html">What the edit kept</a><a href="replication.html">Replication</a><a href="position.html">Fact order</a>'
         download = '<a href="lectio.zip" download>The offline kit</a>'
     elif muse is not None:
         check(samples["101"]["stats"] == muse["scores"], "Wrong Muse scores")

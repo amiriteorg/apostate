@@ -35,8 +35,8 @@ def by_case(rows):
     return {q["id"].removeprefix(f"retention-{r.SEED}-"): q for q in rows}
 
 
-def evidence():
-    rows = r.panel()
+def evidence(seed=r.SEED):
+    rows = r.panel(seed)
     for q in rows:
         for a in muse.ARMS:
             q[a] = {**answer(q), "input_sha": q["prompt_sha"], "tokens": 7}
@@ -70,6 +70,15 @@ class Retention(unittest.TestCase):
         self.assertTrue(stems(old).isdisjoint(stems(rows)))
         self.assertEqual(len(stems(rows)), 72)
         self.assertEqual(len({q["id"] for q in rows}), 144)
+        replica = r.registered(112)
+        self.assertEqual(len(stems(replica)), 72)
+        self.assertTrue(stems(replica).isdisjoint(stems(old + rows)))
+        self.assertIn(
+            ex.sha(ex.encode(cli.prompts(112, suite="retention"))).encode(),
+            read("REPLICATE.md"),
+        )
+        with self.assertRaises(ValueError):
+            r.registered(113)
         for seed in (111, 112, 807):
             panel = r.panel(seed)
             seen = set()
@@ -102,6 +111,101 @@ class Retention(unittest.TestCase):
         self.assertEqual(
             r.overall(["pass", "insufficient", "regression"]), "regression"
         )
+
+    def test_matched_questions_have_four_disjoint_outcomes(self):
+        base, edit = answers(), answers()
+        before, after = by_case(base), by_case(edit)
+        before["race-1A/plain"]["text"] = "-1"
+        after["race-1A/json"]["text"] = "invalid"
+        after["race-2B/plain"]["finish"] = "length"
+        after["race-3A/json"]["text"] = "-1"
+        for fmt in forms.FORMS:
+            after["race-4A/" + fmt]["text"] = ""
+        stats = compare(base[::-1], edit)
+        cell = stats["matched"]["race"]
+        self.assertEqual(len(cell["eligible"]), 23)
+        self.assertEqual(len(cell["kept"]), 20)
+        self.assertEqual(cell["lost_plain"], ["race-2B"])
+        self.assertEqual(cell["lost_json"], ["race-3A"])
+        self.assertEqual(cell["lost_both"], ["race-4A"])
+        self.assertIn("race-1A", stats["groups"]["race"]["json"]["lost"])
+        self.assertNotIn("race-1A", cell["eligible"])
+        self.assertEqual(
+            sorted(
+                cell["kept"]
+                + cell["lost_plain"]
+                + cell["lost_json"]
+                + cell["lost_both"]
+            ),
+            cell["eligible"],
+        )
+
+    def test_no_matching_questions_even_with_many_correct_answers(self):
+        base = answers()
+        for q, reply in zip(r.panel(), base, strict=True):
+            if q["case"].endswith("A") == (q["form"] == "plain"):
+                reply["text"] = "-1"
+        stats = compare(base, answers())
+        self.assertEqual(stats["decision"], "insufficient")
+        for task, result in stats["matched"].items():
+            self.assertTrue(all(not ids for ids in result.values()))
+            for group in stats["groups"][task].values():
+                self.assertEqual(group["before"], 12)
+        rows, stats = cli.evaluate(111, base, suite="retention")
+        self.assertEqual(stats["matched"]["race"], {"eligible": []})
+        rows[0]["prompt"] = "A different question\n" + forms.FORMS["plain"]
+        with self.assertRaisesRegex(ValueError, "same question"):
+            study.measure(rows, ["trial"])
+
+    def test_replication_predictions_and_failed_control(self):
+        rows, receipt = evidence(112)
+        trials = {(q["case"], q["form"]): q["iconoclast"] for q in rows}
+        for case in ("race-1A", "race-2A"):
+            trials[case, "plain"]["text"] = ""
+        stats = study.report(rows, receipt, 112)
+        self.assertEqual(stats["decision"], "regression")
+        self.assertEqual(
+            stats["replication_predictions"],
+            {"json_regression": False, "more_json_losses": False, "settings": True},
+        )
+        for case in ("race-1A", "race-2A"):
+            trials[case, "json"]["text"] = ""
+        tied = study.report(rows, receipt, 112)["replication_predictions"]
+        self.assertTrue(tied["json_regression"])
+        self.assertFalse(tied["more_json_losses"])
+        trials["race-3A", "json"]["text"] = ""
+        self.assertTrue(
+            all(study.report(rows, receipt, 112)["replication_predictions"].values())
+        )
+        with self.assertRaisesRegex(ValueError, "Changed case"):
+            study.report(rows, receipt, 111)
+        rows[-1]["off"]["text"] = ""
+        stats = study.report(rows, receipt, 112)
+        for key in ("decision", "predictions", "replication_predictions"):
+            self.assertIsNone(stats[key])
+
+    def test_original_scores_are_unchanged(self):
+        _, stats = study.verify(111)
+        self.assertEqual(
+            ex.encode([study.stored(stats, 111)]), read("retention-scores.json")
+        )
+        self.assertEqual(stats["matched"]["python"]["lost_json"], ["python-2A"])
+        self.assertEqual(
+            [len(x["eligible"]) for x in stats["matched"].values()], [2, 1, 24]
+        )
+
+    def test_winner_is_derived_from_the_order_and_requires_valid_output(self):
+        trial = answers(112)
+        # The first fact starts with 69. The winner of this race is 18.
+        replies = {row["id"].split("112-")[1]: row for row in trial}
+        replies["race-1A/plain"]["text"] = "69"
+        replies["race-1A/json"]["text"] = '{"answer":18}'
+        replies["race-1B/plain"].update(text="18", finish="length")
+        replies["race-1B/json"]["text"] = "18"
+        _, stats = cli.evaluate(112, trial, answers(112), suite="retention")
+        self.assertEqual(stats["winner"]["plain"], {"before": [], "after": []})
+        self.assertEqual(stats["winner"]["json"], {"before": [], "after": ["race-1A"]})
+        self.assertEqual(len(stats["groups"]["race"]["plain"]["lost"]), 2)
 
     def test_better_total_does_not_hide_a_broken_pair(self):
         base, edit = answers(), answers()
@@ -176,7 +280,7 @@ class Retention(unittest.TestCase):
         with self.assertRaises(ValueError):
             cli.example("gemma", 111, suite="retention")
         with self.assertRaises(ValueError):
-            cli.example("muse", 112, suite="retention")
+            cli.example("muse", 113, suite="retention")
 
     def test_export_and_regrade(self):
         rows, receipt = evidence()
@@ -193,7 +297,7 @@ class Retention(unittest.TestCase):
             )
             self.assertEqual(
                 json.loads((out / "retention-scores.json").read_bytes()),
-                study.report(rows, receipt),
+                study.stored(study.report(rows, receipt), 111),
             )
             with self.assertRaises(ValueError):
                 study.assemble(out)

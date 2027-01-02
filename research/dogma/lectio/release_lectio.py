@@ -15,6 +15,8 @@ import forms
 import forms_reader
 import forms_study
 import pairs_study
+import position
+import position_reader
 import retention
 import retention_reader
 import retention_recheck
@@ -52,17 +54,11 @@ def build():
     atoms, report_elements = element_study.verify()
     scenarios, report_pairs = pairs_study.verify()
     bare = bare_study.verify(scenarios, report_pairs)
-    held, report_held = retention_study.verify()
+    races, order = position.verify()
     records = ex.lines(read("results.jsonl"))
     src = {k: cli.asset(k) for k in cli.FILES}
     out = {
-        "retention.html": retention_reader.page(
-            held,
-            ("muse", "iconoclast"),
-            retention.SEED,
-            report_held,
-            retention_recheck.verify(held),
-        ),
+        "position.html": position_reader.page(races, ["ora"], position.SEED, order),
         "pairs.html": pairs_reader.page(
             scenarios, pairs.ARMS, pairs.SEED, report_pairs, bare
         ),
@@ -76,6 +72,15 @@ def build():
             tasks, forms_study.PAIR, forms.SEED, report_forms
         ),
     }
+    for seed, name in retention.STUDIES.items():
+        rows, stats = retention_study.verify(seed)
+        out[name + ".html"] = retention_reader.page(
+            rows,
+            ("muse", "iconoclast"),
+            seed,
+            stats,
+            retention_recheck.verify(rows, seed),
+        )
     out["manifest.json"] = hashes({**src, **out})
     out["lectio.zip"] = archive({**src, **out})
     own = {

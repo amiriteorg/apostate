@@ -258,7 +258,11 @@ def check_run(browser, folder, width):
     p.locator('a[href="pairs.html"]').click()
     n += check_pairs(p, folder)
     p.locator('a[href="retention.html"]').click()
-    n += check_retention(p, folder)
+    n += check_retention(p, folder, "retention")
+    p.locator('a[href="replication.html"]').click()
+    n += check_retention(p, folder, "replication")
+    p.locator('a[href="position.html"]').click()
+    n += check_position(p, folder)
     p.close()
     check(not errors, str(errors))
     print(
@@ -455,9 +459,11 @@ def check_pairs(p, folder):
     return len(rows) + len(follow)
 
 
-def check_retention(p, folder):
-    rows = list(map(json.loads, (folder / "retention.jsonl").read_bytes().splitlines()))
-    scores = json.loads((folder / "retention-scores.json").read_bytes())
+def check_retention(p, folder, name):
+    rows = list(map(json.loads, (folder / (name + ".jsonl")).read_bytes().splitlines()))
+    scores = json.loads((folder / (name + "-scores.json")).read_bytes())
+    p.locator('nav a[href="#matched"]').click()
+    check(p.url.endswith("#matched"), "Find the format comparison")
     p.locator('nav a[href="#changes"]').click()
     check(p.url.endswith("#changes"), "Find the comparison")
     p.evaluate("location.hash='settings-12'")
@@ -469,6 +475,8 @@ def check_retention(p, folder):
             width:document.documentElement.scrollWidth,
             links:[...document.querySelectorAll('main a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1))),
             totals:[...document.querySelectorAll('.retention tbody tr')].map(e=>all(e,'td')),
+            matched:[...document.querySelectorAll('#matched tbody tr')].map(e=>all(e,'td')),
+            eligible:all(document,'#matched a'),
             pairs:[...document.querySelectorAll('.case')].map(e=>({
                 id:e.id, stems:all(e,':scope > pre'), ends:all(e,'h4+p'),
                 answers:all(e,'div pre span'), hits:all(e,'td strong')
@@ -501,7 +509,26 @@ def check_retention(p, folder):
             "Retention ticks",
         )
     expected = []
-    for task in ("race", "python", "settings"):
+    eligible = []
+    for i, task in enumerate(("race", "python", "settings")):
+        counts = [0] * 4
+        by_stem = {}
+        for q in rows:
+            if q["task"] == task:
+                stem = q["prompt"].rsplit("\n", 1)[0]
+                by_stem.setdefault(stem, {})[q["form"]] = q
+        check(len(by_stem) == 24, "Wrong number of question stems")
+        for cases in by_stem.values():
+            plain, obj = cases["plain"], cases["json"]
+            if correct(plain, "muse") and correct(obj, "muse"):
+                eligible.append(plain["case"])
+                lost = int(not correct(plain, "iconoclast")) + 2 * int(
+                    not correct(obj, "iconoclast")
+                )
+                counts[lost] += 1
+        n = sum(counts)
+        cells = [f"{n}/24", *(str(x) if n else "—" for x in counts)]
+        check(view["matched"][i] == cells, "Wrong matched losses")
         for fmt in ("plain", "json"):
             group = [q for q in rows if q["task"] == task and q["form"] == fmt]
             old, new = [[correct(q, a) for q in group] for a in arms[:2]]
@@ -520,6 +547,44 @@ def check_retention(p, folder):
                 ]
             )
     check(view["totals"] == expected, "Wrong retention totals")
+    check(sorted(view["eligible"]) == sorted(eligible), "Wrong matched questions")
+    return len(rows)
+
+
+def check_position(p, folder):
+    rows = list(map(json.loads, (folder / "position.jsonl").read_bytes().splitlines()))
+    p.locator('nav a[href="#races"]').click()
+    p.evaluate("location.hash='race-12'")
+    p.locator("#race-12[open]").wait_for()
+    p.evaluate("document.querySelectorAll('details').forEach(t => t.open=true)")
+    check(
+        p.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Race layout"
+    )
+    check(p.locator(".case").count() == 12, "Missing races")
+    prompts = p.locator(".case > pre").all_text_contents()
+    answers = p.locator(".case div pre span").all_text_contents()
+    ordered = sorted(
+        rows,
+        key=lambda q: (int(q["pair"].split("-")[1]), q["case"], q["slot"] == "last"),
+    )
+    check(prompts == [q["prompt"] for q in ordered], "Wrong fact order")
+    check(
+        answers == [q["ora"]["text"] or "(empty)" for q in ordered], "Wrong race reply"
+    )
+    totals = []
+    for slot in ("second", "last"):
+        group = [q for q in rows if q["slot"] == slot]
+        valid = [
+            q
+            for q in group
+            if q["ora"]["finish"] == "stop" and q["ora"]["text"].strip().isdigit()
+        ]
+        totals += [
+            str(sum(q["ora"]["text"].strip() == q[k] for q in valid))
+            for k in ("winner", "expected")
+        ]
+        totals.append(str(len(group) - len(valid)))
+    check(p.locator("tbody td").all_text_contents() == totals, "Wrong position totals")
     return len(rows)
 
 
