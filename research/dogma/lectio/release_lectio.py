@@ -26,6 +26,8 @@ import retention_recheck
 import retention_study
 import run_lectio as cli
 import show_lectio
+import stability
+import stability_reader
 import verify_lectio
 import wording_reader
 from lectio import ARMS, HERE, check, ex, read
@@ -65,6 +67,7 @@ def build():
     records = ex.lines(read("results.jsonl"))
     src = {k: cli.asset(k) for k in cli.FILES}
     out = {
+        "stability.html": stability_reader.page(*stability.verify()),
         "ranking.html": ranking_reader.page(
             places, ranking.ARMS, ranking.SEED, ranked, ranking_cache.verify(places)
         ),

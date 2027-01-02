@@ -129,6 +129,10 @@ configs:
   data_files:
   - split: test
     path: lectio/ranking.jsonl
+- config_name: lectio-stability
+  data_files:
+  - split: test
+    path: lectio/stability.jsonl
 - config_name: examen
   data_files:
   - split: test
@@ -265,7 +269,9 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 65 splits contain **26,374 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 66 splits contain **26,386 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Did the edit change the answer?**](https://apostate.sh/research/dogma/lectio/stability.html) · [Lectio stability](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-stability/test) revisits all ten grade changes in samples 111 and 112 plus two controls from sample 118. Each row has six replies under `muse` and six under `iconoclast`. Group by `id`, adapter and `cache_prompt`. Check the token count in `cached`. The 144 replies come from 12 selected questions. Only send `prompt` to a model. [Study notes](lectio/STABILITY_RESULTS.md)
 
 [**One list or three questions?**](https://apostate.sh/research/dogma/lectio/ranking.html) · [Sample 118](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-ranking/test) has 96 prompts with replies from both `ora` and `gsq`. Group by `case` for the four requests on each description. The `ask` field identifies first, second, fourth or the entire list. Group by `pair` for both descriptions of a race. The 12 races are the units for counting improvements. The `order` and `expected` fields are scoring keys. Send only `prompt` for inference.
 

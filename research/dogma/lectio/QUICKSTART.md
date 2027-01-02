@@ -15,6 +15,42 @@ The default server is on port 8080. Change it with `--url http://127.0.0.1:8081`
 
 Each pair starts fresh. Pairs one and four allow reuse on the repeat. Pairs two and three start fresh both times. A change means the text, stop reason or generated token count differed within a pair. Check how often the fresh repeats changed before attributing a difference to reuse. If a reply reached the limit, the test only saw the beginning of that answer. Lectio stops if the server truncates the input or its token counts contradict the requested cache setting.
 
+## Compare two cache probes
+
+Run `python -BS lectio.zip cache-diff` offline to replay the [Muse study](STABILITY_RESULTS.md). Add `--json` for the scores and question IDs.
+
+To try your own model, put one question with a short, exact answer in `question.txt`. Ask for a bare integer if the answer is 42. Run the first command on the base, switch to the edit on the same single-slot server, then run the second. Keep the template and tokenizer fixed.
+
+```sh
+python -BS lectio.zip cache question.txt --json > base.json
+python -BS lectio.zip cache question.txt --json > edit.json
+python -BS lectio.zip cache-diff base.json edit.json --expect 42 --check
+```
+
+Replace 42 with the expected text. The last command runs offline. It trims outer whitespace and requires a normal stop. Use the current kit for both probes. It checks hashes of the question, rendered prompt and token IDs, plus the number of tokens reused. The files include the raw replies. Record the model and adapter yourself. Matching input hashes cannot verify which weights ran.
+
+Each probe has six fresh and two cached answers. Read the matched comparisons first. The mixed comparisons show how a change of cache setting could affect your conclusion. With `--check` the exit codes are
+
+* **0** if every answer was correct.
+* **3** if the base was always right and the edit always wrong.
+* **4** for inconclusive evidence, including a wrong baseline, a cut reply or disagreement across repeats.
+* **1** for invalid or incompatible reports.
+
+Without `--check`, a valid comparison exits successfully. Add `--json` to save the decision and all four comparisons.
+
+### Reproduce the pinned study
+
+Use the [pinned runtime, weights and adapter](RETENTION.md) with the kit extracted to `kit`. Start in an empty study directory. Each pass starts its own llama.cpp process. The [registered study](STABILITY.md) uses four fresh and two cached replies per condition, the original task graders and four adapter probes.
+
+```sh
+mkdir study
+python -BS kit/stability.py run forward ora.gguf iconoclast.gguf study/forward.jsonl
+python -BS kit/stability.py run reverse ora.gguf iconoclast.gguf study/reverse.jsonl
+python -BS kit/stability.py assemble study
+```
+
+Compare `stability.jsonl`, `stability-checks.json` and `stability-scores.json` in the study directory with the copies in the kit. The assembly step also works offline on saved streams.
+
 ## What did a model edit keep?
 
 [Inspect the first test](https://apostate.sh/research/dogma/lectio/retention.html) or [the replication](https://apostate.sh/research/dogma/lectio/replication.html). Both reports work offline in the extracted ZIP. The same test works on any two local models.

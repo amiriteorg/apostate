@@ -267,6 +267,8 @@ def check_run(browser, folder, width):
     n += check_wording(p, folder)
     p.locator('a[href="ranking.html"]').click()
     n += check_ranking(p, folder)
+    p.locator('a[href="stability.html"]').click()
+    n += check_stability(p, folder)
     p.close()
     check(not errors, str(errors))
     print(
@@ -738,6 +740,71 @@ def check_ranking(p, folder):
             ]
     check(p.locator(".places tbody td").all_text_contents() == totals, "Ranking totals")
     return len(rows)
+
+
+def check_stability(p, folder):
+    def grade(q, reply):
+        if q["form"] == "list":
+            return (
+                reply["finish"] == "stop"
+                and reply["text"].split() == q["expected"].split()
+            )
+        return correct({**q, "reply": reply}, "reply")
+
+    rows = list(map(json.loads, (folder / "stability.jsonl").read_bytes().splitlines()))
+    p.locator(".outcomes a").first.click()
+    p.locator("details.case[open]").wait_for()
+    p.evaluate("document.querySelectorAll('details').forEach(t => t.open=true)")
+    check(
+        p.evaluate("document.documentElement.scrollWidth <= innerWidth"),
+        "Stability layout",
+    )
+    check(
+        p.locator("details.case").evaluate_all("aa => aa.map(a => a.id)")
+        == [q["id"] for q in rows],
+        "Stability cases",
+    )
+    check(
+        p.locator(".prompt").all_text_contents() == [q["prompt"] for q in rows],
+        "Stability inputs",
+    )
+    check(
+        p.locator(".case tbody tr").evaluate_all(
+            "(rows) => rows.map(row => Array.from(row.cells, c => c.textContent))"
+        )
+        == [
+            [
+                r["direction"],
+                str(r["cached"]),
+                r["text"],
+                "right" if grade(q, r) else "wrong",
+                f"{r['finish']} · {r['tokens']}",
+            ]
+            for q in rows
+            for arm in ("muse", "iconoclast")
+            for r in q[arm]
+        ],
+        "Wrong stability reply, reuse count or stop reason",
+    )
+    cells = []
+    for q in rows:
+        if q["form"] == "list":
+            continue
+        cells.append(q["previous"])
+        for enabled in (False, True):
+            sides = [
+                {grade(q, r) for r in q[a] if r["cache_prompt"] is enabled}
+                for a in ("muse", "iconoclast")
+            ]
+            if any(len(side) != 1 for side in sides):
+                cells.append("unstable")
+            else:
+                before, after = [side.pop() for side in sides]
+                cells.append((("miss", "gain"), ("loss", "kept"))[before][after])
+    check(
+        p.locator(".outcomes td").all_text_contents() == cells, "Wrong stability grades"
+    )
+    return sum(len(q[a]) for q in rows for a in ("muse", "iconoclast"))
 
 
 def personal(browser):

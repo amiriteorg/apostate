@@ -2,6 +2,8 @@
 
 Apostate Research. Supported by [amiriteorg](https://github.com/amiriteorg).
 
+The [stability study](STABILITY.md) reuses ten questions from samples 111 and 112 plus two list controls from sample 118. It records 144 additional replies and four adapter probes with the same Muse Ora and Iconoclast files.
+
 Samples 111 and 112 use the same Muse Ora build, Iconoclast adapter and llama.cpp version listed below. Apostate Research generated the races, loops and workspace logs. Each record contains two measurements and a switch-off control.
 
 Sample 114 uses unedited Muse Ora on 12 new races. We publish the 48 measurements and eight order checks separately.

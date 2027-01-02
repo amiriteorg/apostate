@@ -80,7 +80,13 @@ def probe(send, prompt):
                 "replies": answers,
             }
         )
-    return {"input": len(ids), "tokens_sha": ex.sha(ex.encode([ids])), "pairs": pairs}
+    return {
+        "input": len(ids),
+        "prompt_sha": ex.sha(prompt.encode()),
+        "input_sha": ex.sha(rendered.encode()),
+        "tokens_sha": ex.sha(ex.encode([ids])),
+        "pairs": pairs,
+    }
 
 
 def local_probe(address, path, as_json):

@@ -122,7 +122,8 @@ def study(stats):
     return f"""<section id="study"><h2>Registered decision</h2>
 <p>{result}</p>
 <p>{96 - len(stats["input_mismatches"])}/96 input checks and {32 - len(stats["replay_mismatches"])}/32 reverse replays matched. Replays are excluded from the scores. These are two quantizations of the same unedited Muse Glimmer 1.5 30B model.</p>
-<p><a href="{PLAN}">Registered plan</a> · <a href="{NOTES}">Results and limits</a> · <a href="{DATA}">Raw data</a> · <a href="wording.html">Previous test</a></p></section>"""
+<p><a href="{PLAN}">Registered plan</a> · <a href="{NOTES}">Results and limits</a> · <a href="{DATA}">Raw data</a> · <a href="wording.html">Previous test</a></p>
+<p>Next · <a href="stability.html">Did the model edit change the answer?</a></p></section>"""
 
 
 def cache_summary(result):

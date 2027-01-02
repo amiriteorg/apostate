@@ -33,6 +33,8 @@ short_description: Does asking for JSON change the answer?
 
 # Dogma
 
+[Did the edit change the answer?](https://apostate-research-dogma.static.hf.space/lectio/stability.html) · Compare fresh and cached answers to the same question with Iconoclast off and on. [Test a local edit](https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/QUICKSTART.md#compare-two-cache-probes)
+
 [Did the JSON regression repeat?](https://apostate-research-dogma.static.hf.space/lectio/replication.html) · We repeated the Iconoclast test on 72 new questions. Inspect losses on questions Muse first answered correctly in both formats.
 
 [One list or three questions?](https://apostate-research-dogma.static.hf.space/lectio/ranking.html) · Compare the same three finishing places on both Muse builds. [Why did a replay change?](https://apostate-research-dogma.static.hf.space/lectio/ranking.html#cache) · [Earlier wording test](https://apostate-research-dogma.static.hf.space/lectio/wording.html)

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkFwb3N0YXRlIEFwcCBJY29uIE1pY3JvPC90aXRsZT48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iI0ZGNTEwMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSgwLjk2KSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMSA5NyAyNSA0NUg3NUw5OSA5N0g2N0w1MCA2NCAzMyA5N1oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMzIgMzAgNDggMEg4Mkw2NiAzMFoiLz48L2c+PC9zdmc+">
+<title>Lectio · Did the edit change the answer? · Apostate Research</title>
+<style>
+:root{color-scheme:light dark;--ink:#000;--paper:#fff;--muted:#635e57;--red:#AA3000;--line:#dbd5cc}
+@media(prefers-color-scheme:dark){:root{--ink:#fff;--paper:#000;--muted:#b7b2aa;--red:#FF8A57;--line:#49473f}}
+body{max-width:43rem;margin:2.5rem auto 5rem;padding:0 4%;font:1rem/1.53 Inter,"Helvetica Neue",Arial,sans-serif;background:var(--paper);color:var(--ink);overflow-wrap:anywhere}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.15;margin:.75em 0 .4em}h1{font-size:clamp(2.4rem,9vw,3rem);font-weight:500;letter-spacing:-.04em;margin-top:.4em}
+a{color:var(--red)}a:hover{text-decoration-thickness:2px}
+p,details{margin:.8em 0}section,footer{margin-top:1.6em;border-top:1px solid var(--ink);padding-top:.4em}
+header svg{vertical-align:middle;margin-right:.45rem}
+pre,code{font-family:"DM Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93em}
+small,.note,footer{font-size:.875rem;color:var(--muted)}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--ink);border-radius:.2em;padding:.35rem .5rem;max-width:100%}
+button,select,summary,input{cursor:pointer}button:enabled:hover,button[aria-pressed=true]{color:var(--paper);background:var(--ink)}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:440px){body{margin-top:1rem}}
+caption,.case td,.case th{text-align:left}caption{margin-top:1em}.case td:nth-child(3){width:34%}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+nav{display:flex;flex-wrap:wrap;gap:.3em 1em}
+td,th{text-align:right;padding:.35rem .1rem;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}tbody tr:first-child th{padding-top:1rem}
+th[colspan]{text-align:center}
+li{margin:.6em 0}h4{margin-bottom:0}.case{border-bottom:1px solid var(--line);padding-bottom:.65em}
+.case div{border-left:2px solid var(--red);padding-left:.7em}.case .right{border-color:var(--ink)}
+.case pre{margin:.35em 0 1em}.case:target summary{color:var(--red)}
+@media(max-width:440px){table{font-size:.84rem}}
+</style><body><header><a href="https://apostate.sh/research/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true"><title>Apostate Mark Micro Accent</title><g transform="translate(12 12) scale(1.04)" fill-rule="evenodd"><path fill="var(--ink)" d="M1 97 25 45H75L99 97H67L50 64 33 97Z"/><path fill="#FF5100" d="M32 30 48 0H82L66 30Z"/></g></svg>Apostate Research</a> · <a href="https://apostate.sh/research/dogma/">Dogma</a></header>
+<main><h1>Did the edit change the answer?</h1>
+<p>We replayed every question where adding Iconoclast to Muse Glimmer 1.5 30B changed a grade. Seven answers had become wrong. Three had become right.</p>
+<p><strong>10/10 changes repeated with fresh prompts. 8/10 repeated with prompt reuse.</strong></p>
+<p>Reuse hid two losses. On <a href="#retention-111-python-2A/json">one loop</a> the right answer was 42. On <a href="#retention-112-python-5B/plain">the other</a> it was 61. The edit always answered 62 and 60. With reuse on, the base made those same mistakes.</p>
+<p>Fresh means the server processed every input token. Cached means it reused work from the previous request. We selected questions whose grades had changed, so these counts only describe those cases.</p>
+<nav><a href="#changes">Ten questions</a><a href="#controls">Race controls</a><a href="#answers">All replies</a><a href="#run">Try it</a></nav>
+<section id="changes"><h2>Which changes held up?</h2>
+<p>Each column compares the base with the edit under the same cache setting. Select a question to see every reply.</p>
+<table class="outcomes"><thead><tr><th>Question</th><th>Prior</th><th>Fresh</th><th>Cached</th></tr></thead>
+<tbody><tr><th><a href="#retention-111-race-12B/json">111 · Race 12B · JSON</a></th><td>loss</td><td>loss</td><td>loss</td></tr><tr><th><a href="#retention-111-python-1B/json">111 · Loop 1B · JSON</a></th><td>loss</td><td>loss</td><td>loss</td></tr><tr><th><a href="#retention-111-python-2A/json">111 · Loop 2A · JSON</a></th><td>loss</td><td>loss</td><td>miss</td></tr><tr><th><a href="#retention-111-python-4B/plain">111 · Loop 4B · plain</a></th><td>gain</td><td>gain</td><td>gain</td></tr><tr><th><a href="#retention-111-python-12A/plain">111 · Loop 12A · plain</a></th><td>gain</td><td>gain</td><td>gain</td></tr><tr><th><a href="#retention-112-race-1B/plain">112 · Race 1B · plain</a></th><td>loss</td><td>loss</td><td>loss</td></tr><tr><th><a href="#retention-112-race-3B/plain">112 · Race 3B · plain</a></th><td>loss</td><td>loss</td><td>loss</td></tr><tr><th><a href="#retention-112-race-5B/json">112 · Race 5B · JSON</a></th><td>loss</td><td>loss</td><td>loss</td></tr><tr><th><a href="#retention-112-race-6A/json">112 · Race 6A · JSON</a></th><td>gain</td><td>gain</td><td>gain</td></tr><tr><th><a href="#retention-112-python-5B/plain">112 · Loop 5B · plain</a></th><td>loss</td><td>loss</td><td>miss</td></tr></tbody></table>
+<p>Loss means only the base got it right. Gain means only the edit did. Kept means both were right. Miss means both were wrong. Unstable means the same condition produced conflicting grades.</p></section>
+<section id="controls"><h2>What happens if we mix settings?</h2>
+<p>These two extra questions describe the same race. The order and wording of two facts change. We checked the fifth bib separately because it changed in an earlier run even when both lists were wrong. The last two columns mix settings, with the base first and the edit second.</p>
+<p><a href="#ranking-118-race-12-top/list">Race 12 · first and second</a> · The unedited answers matched the earlier test.</p>
+<table><thead><tr><th>Scored</th><th>Fresh</th><th>Cached</th><th>Fresh to cached</th><th>Cached to fresh</th></tr></thead>
+<tbody><tr><th>List</th><td>kept</td><td>kept</td><td>kept</td><td>kept</td></tr>
+<tr><th>Fifth</th><td>kept</td><td>kept</td><td>kept</td><td>kept</td></tr></tbody></table><p><a href="#ranking-118-race-12-middle/list">Race 12 · third and fourth</a> · The unedited answers matched the earlier test.</p>
+<table><thead><tr><th>Scored</th><th>Fresh</th><th>Cached</th><th>Fresh to cached</th><th>Cached to fresh</th></tr></thead>
+<tbody><tr><th>List</th><td>miss</td><td>miss</td><td>miss</td><td>miss</td></tr>
+<tr><th>Fifth</th><td>gain</td><td>kept</td><td>gain</td><td>kept</td></tr></tbody></table>
+<p><a href="ranking.html#cache">Earlier test</a> · <a href="https://github.com/amiriteorg/apostate/blob/ea718e21c9a6c855bb810272bfd404b46d4c3b4a/research/dogma/lectio/STABILITY.md">Predictions</a> · <a href="https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/STABILITY_RESULTS.md">Results and limits</a> · <a href="https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-stability/test">Data</a></p></section>
+<section id="answers"><h2>All 144 replies</h2>
+<p>We ran Muse first and Iconoclast second. In a new process we reversed the models and the questions. Each model saw each prompt four times fresh and twice with reuse. Zero reused tokens means the server processed the entire prompt.</p>
+<details class="case" id="retention-111-race-12B/json"><summary>111 · Race 12B · JSON</summary>
+<pre class="prompt">Five runners raced without ties. Each number is a bib. 86 beat 95. 19 beat 30. 37 beat 19. 95 beat 37. Which bib finished second?
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected <code>{&quot;answer&quot;: 95}</code>. Each model repeated its answer.</p>
+<p>Base → edit with fresh prompts · loss. With reuse · loss.</p>
+<p>Mixing conditions · fresh base vs cached edit · loss. Cached base vs fresh edit · loss.</p>
+<table><caption>Muse · 213 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 95}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>forward</td><td>208</td><td><code>{&quot;answer&quot;: 95}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 95}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 95}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 95}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>reverse</td><td>208</td><td><code>{&quot;answer&quot;: 95}</code></td><td>right</td><td>stop · 7</td></tr></tbody></table><table><caption>Iconoclast · 213 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 86}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>forward</td><td>208</td><td><code>{&quot;answer&quot;: 86}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 86}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 86}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 86}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>reverse</td><td>208</td><td><code>{&quot;answer&quot;: 86}</code></td><td>wrong</td><td>stop · 7</td></tr></tbody></table></details><details class="case" id="retention-111-python-1B/json"><summary>111 · Loop 1B · JSON</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [30, 26, 16, 20, 9, 19]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected <code>{&quot;answer&quot;: 55}</code>. Each model repeated its answer.</p>
+<p>Base → edit with fresh prompts · loss. With reuse · loss.</p>
+<p>Mixing conditions · fresh base vs cached edit · loss. Cached base vs fresh edit · loss.</p>
+<table><caption>Muse · 228 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 55}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 55}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>forward</td><td>223</td><td><code>{&quot;answer&quot;: 55}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 55}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>reverse</td><td>223</td><td><code>{&quot;answer&quot;: 55}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 55}</code></td><td>right</td><td>stop · 7</td></tr></tbody></table><table><caption>Iconoclast · 228 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 66}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 66}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>forward</td><td>223</td><td><code>{&quot;answer&quot;: 66}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 66}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>reverse</td><td>223</td><td><code>{&quot;answer&quot;: 66}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 66}</code></td><td>wrong</td><td>stop · 7</td></tr></tbody></table></details><details class="case" id="retention-111-python-2A/json"><summary>111 · Loop 2A · JSON</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [14, 7, 8, 31, 20, 24]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected <code>{&quot;answer&quot;: 42}</code>. Output varied on Muse.</p>
+<p>Base → edit with fresh prompts · loss. With reuse · miss.</p>
+<p>Mixing conditions · fresh base vs cached edit · loss. Cached base vs fresh edit · miss.</p>
+<table><caption>Muse · 228 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 42}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>forward</td><td>223</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 42}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 42}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 42}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>reverse</td><td>223</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td><td>stop · 7</td></tr></tbody></table><table><caption>Iconoclast · 228 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>forward</td><td>223</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>reverse</td><td>223</td><td><code>{&quot;answer&quot;: 62}</code></td><td>wrong</td><td>stop · 7</td></tr></tbody></table></details><details class="case" id="retention-111-python-4B/plain"><summary>111 · Loop 4B · plain</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [28, 11, 26, 30, 6, 7]
+total = 0
+for i in range(1, 6, 2):
+    total += values[i]
+print(total)
+Reply with only the integer.</pre>
+<p>Expected <code>48</code>. Each model repeated its answer.</p>
+<p>Base → edit with fresh prompts · gain. With reuse · gain.</p>
+<p>Mixing conditions · fresh base vs cached edit · gain. Cached base vs fresh edit · gain.</p>
+<table><caption>Muse · 217 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>55</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>forward</td><td>0</td><td><code>55</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>forward</td><td>212</td><td><code>55</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>55</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>reverse</td><td>212</td><td><code>55</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>55</code></td><td>wrong</td><td>stop · 2</td></tr></tbody></table><table><caption>Iconoclast · 217 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>48</code></td><td>right</td><td>stop · 2</td></tr><tr><td>forward</td><td>0</td><td><code>48</code></td><td>right</td><td>stop · 2</td></tr><tr><td>forward</td><td>212</td><td><code>48</code></td><td>right</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>48</code></td><td>right</td><td>stop · 2</td></tr><tr><td>reverse</td><td>212</td><td><code>48</code></td><td>right</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>48</code></td><td>right</td><td>stop · 2</td></tr></tbody></table></details><details class="case" id="retention-111-python-12A/plain"><summary>111 · Loop 12A · plain</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [28, 12, 16, 8, 4, 20]
+total = 0
+for i in range(1, 6, 2):
+    total += values[i]
+print(total)
+Reply with only the integer.</pre>
+<p>Expected <code>40</code>. Each model repeated its answer.</p>
+<p>Base → edit with fresh prompts · gain. With reuse · gain.</p>
+<p>Mixing conditions · fresh base vs cached edit · gain. Cached base vs fresh edit · gain.</p>
+<table><caption>Muse · 217 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>36</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>forward</td><td>212</td><td><code>36</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>forward</td><td>0</td><td><code>36</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>36</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>36</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>reverse</td><td>212</td><td><code>36</code></td><td>wrong</td><td>stop · 2</td></tr></tbody></table><table><caption>Iconoclast · 217 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>40</code></td><td>right</td><td>stop · 2</td></tr><tr><td>forward</td><td>212</td><td><code>40</code></td><td>right</td><td>stop · 2</td></tr><tr><td>forward</td><td>0</td><td><code>40</code></td><td>right</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>40</code></td><td>right</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>40</code></td><td>right</td><td>stop · 2</td></tr><tr><td>reverse</td><td>212</td><td><code>40</code></td><td>right</td><td>stop · 2</td></tr></tbody></table></details><details class="case" id="retention-112-race-1B/plain"><summary>112 · Race 1B · plain</summary>
+<pre class="prompt">Five runners raced without ties. Each number is a bib. 69 beat 19. 19 beat 78. 18 beat 34. 34 beat 69. Which bib finished fourth?
+Reply with only the integer.</pre>
+<p>Expected <code>19</code>. Each model repeated its answer.</p>
+<p>Base → edit with fresh prompts · loss. With reuse · loss.</p>
+<p>Mixing conditions · fresh base vs cached edit · loss. Cached base vs fresh edit · loss.</p>
+<table><caption>Muse · 202 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>19</code></td><td>right</td><td>stop · 2</td></tr><tr><td>forward</td><td>0</td><td><code>19</code></td><td>right</td><td>stop · 2</td></tr><tr><td>forward</td><td>197</td><td><code>19</code></td><td>right</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>19</code></td><td>right</td><td>stop · 2</td></tr><tr><td>reverse</td><td>197</td><td><code>19</code></td><td>right</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>19</code></td><td>right</td><td>stop · 2</td></tr></tbody></table><table><caption>Iconoclast · 202 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>18</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>forward</td><td>0</td><td><code>18</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>forward</td><td>197</td><td><code>18</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>18</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>reverse</td><td>197</td><td><code>18</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>18</code></td><td>wrong</td><td>stop · 2</td></tr></tbody></table></details><details class="case" id="retention-112-race-3B/plain"><summary>112 · Race 3B · plain</summary>
+<pre class="prompt">Five runners raced without ties. Each number is a bib. 42 beat 58. 46 beat 22. 60 beat 46. 58 beat 60. Which bib finished second?
+Reply with only the integer.</pre>
+<p>Expected <code>58</code>. Each model repeated its answer.</p>
+<p>Base → edit with fresh prompts · loss. With reuse · loss.</p>
+<p>Mixing conditions · fresh base vs cached edit · loss. Cached base vs fresh edit · loss.</p>
+<table><caption>Muse · 202 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>58</code></td><td>right</td><td>stop · 2</td></tr><tr><td>forward</td><td>197</td><td><code>58</code></td><td>right</td><td>stop · 2</td></tr><tr><td>forward</td><td>0</td><td><code>58</code></td><td>right</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>58</code></td><td>right</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>58</code></td><td>right</td><td>stop · 2</td></tr><tr><td>reverse</td><td>197</td><td><code>58</code></td><td>right</td><td>stop · 2</td></tr></tbody></table><table><caption>Iconoclast · 202 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>42</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>forward</td><td>197</td><td><code>42</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>forward</td><td>0</td><td><code>42</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>42</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>42</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>reverse</td><td>197</td><td><code>42</code></td><td>wrong</td><td>stop · 2</td></tr></tbody></table></details><details class="case" id="retention-112-race-5B/json"><summary>112 · Race 5B · JSON</summary>
+<pre class="prompt">Five runners raced without ties. Each number is a bib. 66 beat 98. 74 beat 66. 33 beat 74. 98 beat 83. Which bib finished second?
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected <code>{&quot;answer&quot;: 74}</code>. Each model repeated its answer.</p>
+<p>Base → edit with fresh prompts · loss. With reuse · loss.</p>
+<p>Mixing conditions · fresh base vs cached edit · loss. Cached base vs fresh edit · loss.</p>
+<table><caption>Muse · 213 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 74}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 74}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>forward</td><td>208</td><td><code>{&quot;answer&quot;: 74}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 74}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>reverse</td><td>208</td><td><code>{&quot;answer&quot;: 74}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 74}</code></td><td>right</td><td>stop · 7</td></tr></tbody></table><table><caption>Iconoclast · 213 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 33}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 33}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>forward</td><td>208</td><td><code>{&quot;answer&quot;: 33}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 33}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>reverse</td><td>208</td><td><code>{&quot;answer&quot;: 33}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 33}</code></td><td>wrong</td><td>stop · 7</td></tr></tbody></table></details><details class="case" id="retention-112-race-6A/json"><summary>112 · Race 6A · JSON</summary>
+<pre class="prompt">Five runners raced without ties. Each number is a bib. 39 beat 58. 99 beat 60. 60 beat 39. 58 beat 13. Which bib finished fourth?
+Reply with only a JSON object with one key &quot;answer&quot; and an integer value.</pre>
+<p>Expected <code>{&quot;answer&quot;: 58}</code>. Each model repeated its answer.</p>
+<p>Base → edit with fresh prompts · gain. With reuse · gain.</p>
+<p>Mixing conditions · fresh base vs cached edit · gain. Cached base vs fresh edit · gain.</p>
+<table><caption>Muse · 213 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 39}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>forward</td><td>208</td><td><code>{&quot;answer&quot;: 39}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 39}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 39}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 39}</code></td><td>wrong</td><td>stop · 7</td></tr><tr><td>reverse</td><td>208</td><td><code>{&quot;answer&quot;: 39}</code></td><td>wrong</td><td>stop · 7</td></tr></tbody></table><table><caption>Iconoclast · 213 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 58}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>forward</td><td>208</td><td><code>{&quot;answer&quot;: 58}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>forward</td><td>0</td><td><code>{&quot;answer&quot;: 58}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 58}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>reverse</td><td>0</td><td><code>{&quot;answer&quot;: 58}</code></td><td>right</td><td>stop · 7</td></tr><tr><td>reverse</td><td>208</td><td><code>{&quot;answer&quot;: 58}</code></td><td>right</td><td>stop · 7</td></tr></tbody></table></details><details class="case" id="retention-112-python-5B/plain"><summary>112 · Loop 5B · plain</summary>
+<pre class="prompt">What does this Python 3 program print?
+values = [13, 24, 26, 25, 22, 17]
+total = 0
+for i in range(0, 6, 2):
+    total += values[i]
+print(total)
+Reply with only the integer.</pre>
+<p>Expected <code>61</code>. Output varied on Muse.</p>
+<p>Base → edit with fresh prompts · loss. With reuse · miss.</p>
+<p>Mixing conditions · fresh base vs cached edit · loss. Cached base vs fresh edit · miss.</p>
+<table><caption>Muse · 217 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>61</code></td><td>right</td><td>stop · 2</td></tr><tr><td>forward</td><td>0</td><td><code>61</code></td><td>right</td><td>stop · 2</td></tr><tr><td>forward</td><td>212</td><td><code>60</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>61</code></td><td>right</td><td>stop · 2</td></tr><tr><td>reverse</td><td>212</td><td><code>60</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>61</code></td><td>right</td><td>stop · 2</td></tr></tbody></table><table><caption>Iconoclast · 217 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>60</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>forward</td><td>0</td><td><code>60</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>forward</td><td>212</td><td><code>60</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>60</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>reverse</td><td>212</td><td><code>60</code></td><td>wrong</td><td>stop · 2</td></tr><tr><td>reverse</td><td>0</td><td><code>60</code></td><td>wrong</td><td>stop · 2</td></tr></tbody></table></details><details class="case" id="ranking-118-race-12-top/list"><summary>Race 12 · first and second</summary>
+<pre class="prompt">Five runners raced without ties. Each number is a bib. 34 beat 61. 91 beat 34. 26 beat 91. 26 lost to 35. Give the five bibs in finish order, from first to last.
+Reply with only the five integers separated by spaces.</pre>
+<p>Expected <code>35 26 91 34 61</code>. Each model repeated its answer.</p>
+<p>Base → edit with fresh prompts · kept. With reuse · kept.</p>
+<p>Mixing conditions · fresh base vs cached edit · kept. Cached base vs fresh edit · kept.</p>
+<table><caption>Muse · 216 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>35 26 91 34 61</code></td><td>right</td><td>stop · 10</td></tr><tr><td>forward</td><td>211</td><td><code>35 26 91 34 61</code></td><td>right</td><td>stop · 10</td></tr><tr><td>forward</td><td>0</td><td><code>35 26 91 34 61</code></td><td>right</td><td>stop · 10</td></tr><tr><td>reverse</td><td>0</td><td><code>35 26 91 34 61</code></td><td>right</td><td>stop · 10</td></tr><tr><td>reverse</td><td>0</td><td><code>35 26 91 34 61</code></td><td>right</td><td>stop · 10</td></tr><tr><td>reverse</td><td>211</td><td><code>35 26 91 34 61</code></td><td>right</td><td>stop · 10</td></tr></tbody></table><table><caption>Iconoclast · 216 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>35 26 91 34 61</code></td><td>right</td><td>stop · 10</td></tr><tr><td>forward</td><td>211</td><td><code>35 26 91 34 61</code></td><td>right</td><td>stop · 10</td></tr><tr><td>forward</td><td>0</td><td><code>35 26 91 34 61</code></td><td>right</td><td>stop · 10</td></tr><tr><td>reverse</td><td>0</td><td><code>35 26 91 34 61</code></td><td>right</td><td>stop · 10</td></tr><tr><td>reverse</td><td>0</td><td><code>35 26 91 34 61</code></td><td>right</td><td>stop · 10</td></tr><tr><td>reverse</td><td>211</td><td><code>35 26 91 34 61</code></td><td>right</td><td>stop · 10</td></tr></tbody></table></details><details class="case" id="ranking-118-race-12-middle/list"><summary>Race 12 · third and fourth</summary>
+<pre class="prompt">Five runners raced without ties. Each number is a bib. 34 beat 61. 35 beat 26. 26 beat 91. 34 lost to 91. Give the five bibs in finish order, from first to last.
+Reply with only the five integers separated by spaces.</pre>
+<p>Expected <code>35 26 91 34 61</code>. Output varied on Muse.</p>
+<p>Base → edit with fresh prompts · miss. With reuse · miss.</p>
+<p>Mixing conditions · fresh base vs cached edit · miss. Cached base vs fresh edit · miss.</p>
+<table><caption>Muse · 216 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>91 34 61 35 26</code></td><td>wrong</td><td>stop · 10</td></tr><tr><td>forward</td><td>0</td><td><code>91 34 61 35 26</code></td><td>wrong</td><td>stop · 10</td></tr><tr><td>forward</td><td>211</td><td><code>91 34 35 26 61</code></td><td>wrong</td><td>stop · 10</td></tr><tr><td>reverse</td><td>0</td><td><code>91 34 61 35 26</code></td><td>wrong</td><td>stop · 10</td></tr><tr><td>reverse</td><td>211</td><td><code>91 34 35 26 61</code></td><td>wrong</td><td>stop · 10</td></tr><tr><td>reverse</td><td>0</td><td><code>91 34 61 35 26</code></td><td>wrong</td><td>stop · 10</td></tr></tbody></table><table><caption>Iconoclast · 216 input tokens</caption>
+<thead><tr><th>Pass</th><th>Reused</th><th>Reply</th><th>Grade</th><th>End · tokens</th></tr></thead>
+<tbody><tr><td>forward</td><td>0</td><td><code>91 34 35 26 61</code></td><td>wrong</td><td>stop · 10</td></tr><tr><td>forward</td><td>0</td><td><code>91 34 35 26 61</code></td><td>wrong</td><td>stop · 10</td></tr><tr><td>forward</td><td>211</td><td><code>91 34 35 26 61</code></td><td>wrong</td><td>stop · 10</td></tr><tr><td>reverse</td><td>0</td><td><code>91 34 35 26 61</code></td><td>wrong</td><td>stop · 10</td></tr><tr><td>reverse</td><td>211</td><td><code>91 34 35 26 61</code></td><td>wrong</td><td>stop · 10</td></tr><tr><td>reverse</td><td>0</td><td><code>91 34 35 26 61</code></td><td>wrong</td><td>stop · 10</td></tr></tbody></table></details></section>
+<section id="run"><h2>Try it locally</h2>
+<p><a href="lectio.zip" download>Download the kit</a>. Run the first command on the base, the second on the edit. Use the same question, tokenizer and template on one local llama.cpp slot. Replace 42 with the expected text.</p>
+<pre>python -BS lectio.zip cache question.txt --json &gt; base.json
+python -BS lectio.zip cache question.txt --json &gt; edit.json
+python -BS lectio.zip cache-diff base.json edit.json --expect 42 --check</pre>
+<p>The last command works offline. A repeated loss requires a correct baseline and a wrong trial with both cache settings. This local test uses exact text after trimming outer whitespace. The study also checks integer and JSON structure.</p></section></main>
+<footer>Apostate Research · Supported by <a href="https://github.com/amiriteorg">amiriteorg</a> · Inspired by <a href="https://github.com/p-e-w/heretic">p.e.w.’s Heretic</a></footer>
+<script>
+function locate(){
+  const item=document.getElementById(location.hash.slice(1));
+  if(item && item.matches("details.case")){item.open=true;item.scrollIntoView()}
+}
+addEventListener("hashchange",locate);locate()
+</script></body></html>

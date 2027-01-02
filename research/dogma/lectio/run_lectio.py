@@ -115,6 +115,13 @@ FILES = (
     "ranking.jsonl",
     "ranking-checks.json",
     "ranking-scores.json",
+    "STABILITY.md",
+    "STABILITY_RESULTS.md",
+    "stability.py",
+    "stability_reader.py",
+    "stability.jsonl",
+    "stability-checks.json",
+    "stability-scores.json",
     "bare.py",
     "bare_study.py",
     "bare.jsonl",
@@ -181,6 +188,7 @@ def verify():
             "position.html",
             "wording.html",
             "ranking.html",
+            "stability.html",
         },
         "Incomplete kit",
     )
@@ -201,6 +209,7 @@ def verify():
     import ranking_cache
     import retention_recheck
     import retention_study
+    import stability
 
     _, muse = check_muse.verify()
     _, budget = budget_study.verify()
@@ -224,6 +233,7 @@ def verify():
         "wording": wording.verify()[1],
         "ranking": ranked,
         "ranking_cache": ranking_cache.verify(places)["result"],
+        "stability": stability.verify()[1],
         "bare": bare_study.verify(tasks, pair_report)[1],
     }
 
@@ -541,6 +551,20 @@ def main():
     probe.add_argument(
         "--json", action="store_true", help="include all eight raw replies"
     )
+    diff = sub.add_parser(
+        "cache-diff", help="show the study or compare two saved cache probes offline"
+    )
+    diff.add_argument("base", type=Path, nargs="?")
+    diff.add_argument("trial", type=Path, nargs="?")
+    diff.add_argument(
+        "--expect", help="exact answer for two files, ignoring outer whitespace"
+    )
+    diff.add_argument("--json", action="store_true")
+    diff.add_argument(
+        "--check",
+        action="store_true",
+        help="exit 3 for repeated loss or 4 if inconclusive",
+    )
     out = sub.add_parser("prompts", help="export prompts without solutions")
     demo = sub.add_parser("example", help="export one published run")
     demo.add_argument(
@@ -608,6 +632,23 @@ def main():
         )
     a = cli.parse_args()
     try:
+        if a.action == "cache-diff":
+            import stability
+
+            if a.base is None and a.expect is None and not a.check:
+                import stability_reader
+
+                rows, stats = stability.verify()
+                if a.json:
+                    print(json.dumps(stats))
+                else:
+                    stability_reader.compare(rows, stats)
+                return
+            check(
+                a.trial and a.expect,
+                "Provide two probe files and --expect, or no arguments to replay the study",
+            )
+            return stability.compare_files(a)
         if a.action == "cache":
             import ranking_cache
 
@@ -790,6 +831,9 @@ def main():
 
             ranking_reader.summary(ranking.SEED, report["ranking"], ranking.ARMS)
             print(ranking_reader.cache_summary(report["ranking_cache"]))
+            import stability_reader
+
+            stability_reader.summary(report["stability"])
     except (
         OSError,
         ValueError,

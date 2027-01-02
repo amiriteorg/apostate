@@ -1,5 +1,7 @@
 # Lectio
 
+**[Did the edit change the answer?](https://apostate.sh/research/dogma/lectio/stability.html)** Replay ten previous grade changes with prompt reuse on and off. Run `python -BS lectio.zip cache-diff` offline. [Predictions](STABILITY.md) · [Results](STABILITY_RESULTS.md) · [Compare your own model](QUICKSTART.md#compare-two-cache-probes)
+
 **[Does a cached prompt get the same reply?](QUICKSTART.md#does-a-cached-prompt-get-the-same-reply)** Try `python -BS lectio.zip cache` against one local llama.cpp slot. Eight requests compare fresh and cached repeats of the same input.
 
 **[One finish order or three separate answers?](https://apostate.sh/research/dogma/lectio/ranking.html)** Check whether a shorter workflow keeps correct answers. [Plan](RANKING.md) · [Results](RANKING_RESULTS.md) · [Check a proposed order](ORDER_GUARD.md) · [Run locally](QUICKSTART.md#one-list-or-three-questions)

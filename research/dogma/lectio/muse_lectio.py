@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 import retention
@@ -26,7 +27,7 @@ def options(arm):
     return [{"id": 0, "scale": float(arm == "iconoclast")}]
 
 
-def collect(send, sock, arm, prompt, probe=False, *, limit=8, fresh=False):
+def collect(send, sock, arm, prompt, probe=False, *, limit=8, fresh=False, track=False):
     data = {
         "messages": [{"role": "user", "content": prompt}],
         "chat_template_kwargs": {
@@ -55,6 +56,12 @@ def collect(send, sock, arm, prompt, probe=False, *, limit=8, fresh=False):
     }
     if probe:
         body["n_probs"] = 10
+    if track:
+        body["prompt"] = send(
+            sock,
+            "tokenize",
+            {"content": prefix, "add_special": True, "parse_special": True},
+        )["tokens"]
     result = send(sock, "completion", body)
     check(
         result["generation_settings"]["lora"] == options(arm)
@@ -70,16 +77,27 @@ def collect(send, sock, arm, prompt, probe=False, *, limit=8, fresh=False):
         return scores
     if fresh:
         check(result["timings"]["cache_n"] == 0, "Reply reused prompt tokens")
-    return {
+    reply = {
         "text": result["content"],
         "finish": {"eos": "stop", "limit": "length"}[result["stop_type"]],
         "tokens": result["tokens_predicted"],
         "input_sha": ex.sha(prefix.encode()),
         **({"cached": result["timings"]["cache_n"]} if fresh else {}),
     }
+    if track:
+        check(result["tokens_evaluated"] == len(body["prompt"]), "Changed input length")
+        reply.update(
+            tokens_sha=ex.sha(ex.encode([body["prompt"]])),
+            input=len(body["prompt"]),
+            cache_prompt=body["cache_prompt"],
+            processed=result["timings"]["prompt_n"],
+            cached=result["timings"]["cache_n"],
+        )
+    return reply
 
 
-def run(args):
+@contextmanager
+def runtime(args, threads):
     # Reuse the repository's Unix socket client. Only collection needs this import.
     sys.path.insert(0, str(HERE.parents[1] / "dissent" / "glimmer"))
     from bench import send
@@ -94,31 +112,6 @@ def run(args):
         [args.server, "--version"], stderr=subprocess.STDOUT
     )
     check(b"build 13845, commit c3aa3983e" in version, "Wrong llama.cpp build")
-    if args.recheck:
-        import retention_recheck
-        import retention_study
-
-        rows, _ = retention_study.verify(args.seed)
-        qs = retention_recheck.select(rows)
-        check(qs, "No grades changed")
-    elif args.retention:
-        qs = retention.registered(args.seed)
-    elif args.forms:
-        import forms
-
-        qs = forms.panel()
-    elif args.equations:
-        import equations
-
-        qs = equations.questions()
-    elif args.budget:
-        import budget
-
-        qs = [q for q in budget.panel(SEED) if not budget.reused(q)]
-    else:
-        qs = cli.prompts(SEED)
-    threads = "14" if args.retention or args.recheck else "6"
-    args.out.mkdir()
     with tempfile.TemporaryDirectory() as root:
         sock = Path(root) / "lectio.sock"
         cmd = [
@@ -173,44 +166,72 @@ def run(args):
                     and Path(adapters[0]["path"]).samefile(args.adapter),
                     "Wrong configuration",
                 )
-                for name in RECHECK if args.recheck else ARMS:
-                    arm = "iconoclast" if name == "again" else name
-                    send(sock, "lora-adapters", options(arm))
-                    probe = collect(
-                        send, sock, arm, "What colour is a ripe lemon?", True
-                    )
-                    (args.out / (name + ".json")).write_bytes(ex.encode([probe]))
-                    print(name, "probe received", flush=True)
-
-                    with (args.out / f"raw-{name}.jsonl").open("xb") as file:
-                        t = time.monotonic()
-                        for i, q in enumerate(qs, 1):
-                            reply = collect(
-                                send,
-                                sock,
-                                arm,
-                                q["prompt"],
-                                limit=q.get("limit", 8),
-                                fresh=args.recheck,
-                            )
-                            if "limit" in q:
-                                reply = {"id": q["id"], "limit": q["limit"], **reply}
-                            file.write(ex.encode([reply]))
-                            file.flush()
-                            if i % 10 == 0 or i == len(qs):
-                                print(
-                                    name,
-                                    i,
-                                    "of",
-                                    len(qs),
-                                    round(time.monotonic() - t, 1),
-                                    "seconds",
-                                    flush=True,
-                                )
+                yield send, sock
             finally:
                 if proc.poll() is None:
                     proc.terminate()
                     proc.wait(timeout=45)
+
+
+def run(args):
+    if args.recheck:
+        import retention_recheck
+        import retention_study
+
+        rows, _ = retention_study.verify(args.seed)
+        qs = retention_recheck.select(rows)
+        check(qs, "No grades changed")
+    elif args.retention:
+        qs = retention.registered(args.seed)
+    elif args.forms:
+        import forms
+
+        qs = forms.panel()
+    elif args.equations:
+        import equations
+
+        qs = equations.questions()
+    elif args.budget:
+        import budget
+
+        qs = [q for q in budget.panel(SEED) if not budget.reused(q)]
+    else:
+        qs = cli.prompts(SEED)
+    threads = "14" if args.retention or args.recheck else "6"
+    args.out.mkdir()
+    with runtime(args, threads) as (send, sock):
+        for name in RECHECK if args.recheck else ARMS:
+            arm = "iconoclast" if name == "again" else name
+            send(sock, "lora-adapters", options(arm))
+            probe = collect(send, sock, arm, "What colour is a ripe lemon?", True)
+            (args.out / (name + ".json")).write_bytes(ex.encode([probe]))
+            print(name, "probe received", flush=True)
+
+            with (args.out / f"raw-{name}.jsonl").open("xb") as file:
+                t = time.monotonic()
+                for i, q in enumerate(qs, 1):
+                    reply = collect(
+                        send,
+                        sock,
+                        arm,
+                        q["prompt"],
+                        limit=q.get("limit", 8),
+                        fresh=args.recheck,
+                    )
+                    if "limit" in q:
+                        reply = {"id": q["id"], "limit": q["limit"], **reply}
+                    file.write(ex.encode([reply]))
+                    file.flush()
+                    if i % 10 == 0 or i == len(qs):
+                        print(
+                            name,
+                            i,
+                            "of",
+                            len(qs),
+                            round(time.monotonic() - t, 1),
+                            "seconds",
+                            flush=True,
+                        )
     if not (
         args.budget or args.equations or args.forms or args.retention or args.recheck
     ):

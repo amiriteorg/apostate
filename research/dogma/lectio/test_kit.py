@@ -70,6 +70,30 @@ class Kit(unittest.TestCase):
         ):
             self.assertIn("local HTTP", self.invoke("cache", "--url", url, status=1))
 
+    def test_stability_cli(self):
+        stored = json.loads(self.files["stability-scores.json"])
+        self.assertEqual(json.loads(self.invoke("cache-diff", "--json")), stored)
+        self.assertIn("10 previous grade changes", self.invoke("cache-diff"))
+        self.invoke("cache-diff", "--check", status=1)
+        with tempfile.TemporaryDirectory() as root:
+            from test_stability import probe
+
+            base, trial = Path(root) / "base.json", Path(root) / "trial.json"
+            base.write_text(json.dumps(probe("42")))
+            args = ["cache-diff", base, trial, "--expect", "42"]
+            for record, code, name in (
+                (probe("42"), 0, "pass"),
+                (probe("62"), 3, "regression"),
+                (probe("42", "62"), 4, "inconclusive"),
+            ):
+                trial.write_text(json.dumps(record))
+                result = self.invoke(*args, "--check", "--json", status=code)
+                self.assertEqual(json.loads(result)["decision"], name)
+                self.assertIn(name, self.invoke(*args))
+            self.invoke("cache-diff", base, status=1)
+            self.invoke("cache-diff", base, trial, status=1)
+            self.invoke("cache-diff", base, trial, "--expect", " ", status=1)
+
     def test_retention_cli(self):
         prompts = list(
             map(json.loads, self.invoke("prompts", "--retention").splitlines())
