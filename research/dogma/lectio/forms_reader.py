@@ -199,7 +199,7 @@ def page(rows, arms, seed, report=None):
         f"""<h1>Does asking for JSON change the answer?</h1>
 <p>{intro}</p>
 <p>Only the last line of the prompt changes. One version asks for an integer. The other asks for a JSON object with one field called <code>answer</code>.</p>
-{'<p><a href="elements.html">Why might the format matter?</a> We tested the first six tokens on SmolLM2.</p>' if report else ""}
+{'<p><a href="pairs.html">Test two Muse builds and Gemma 4</a> on new races and loops, or <a href="elements.html">change one field name</a> on SmolLM2.</p>' if report else ""}
 <nav><a href="#changes">Changed numbers</a><a href="#answers">Replies</a><a href="#run">Run locally</a></nav>
 <h2>Correct out of 12 per task</h2>
 {table(stats, arms)}

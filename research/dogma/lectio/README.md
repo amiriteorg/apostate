@@ -1,5 +1,7 @@
 # Lectio
 
+**[Can it answer both questions?](https://apostate.sh/research/dogma/lectio/pairs.html)** Ask for second and fourth place in one race. Compare two Muse Glimmer 30B builds and Gemma 4 31B across 24 scenarios. [Study notes](BOTH.md) · [Test your own model](QUICKSTART.md)
+
 **[Does asking for JSON change the answer?](https://apostate.sh/research/dogma/lectio/forms.html)** Check 48 questions in both formats on Muse Glimmer 30B and Iconoclast. On SmolLM2, [change a single token in the response](https://apostate.sh/research/dogma/lectio/elements.html#fields). [Read the study](JSON.md) · [Test a local model](QUICKSTART.md)
 
 **[Do more tokens help?](https://apostate.sh/research/dogma/lectio/budget.html)** Compare a direct answer at 8 and 64 tokens, then ask for one short step. [Read the findings](RESULTS.md) · [Run it locally](QUICKSTART.md) · [Download the kit](https://apostate.sh/research/dogma/lectio/lectio.zip)

@@ -1,10 +1,10 @@
 # Dogma · Which layers change an answer?
 
-Apostate Research · 1 January 2027
+Apostate Research · 2 January 2027
 
 [All 21 studies offline](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. Rebuild it from the repository root with `python -BS research/dogma/library.py library.zip`.
 
-[Lectio](lectio/README.md) tests [plain integers and JSON](https://apostate.sh/research/dogma/lectio/forms.html) on Muse Glimmer 30B and Iconoclast. [Change one field name](https://apostate.sh/research/dogma/lectio/elements.html#fields) on SmolLM2. [Test your own model](lectio/QUICKSTART.md).
+[Lectio](lectio/README.md) tests [two questions per scenario](https://apostate.sh/research/dogma/lectio/pairs.html) on Muse Glimmer 30B and Gemma 4 31B. [Change one field name](https://apostate.sh/research/dogma/lectio/elements.html#fields) on SmolLM2. [Test your own model](lectio/QUICKSTART.md).
 
 [Examen](examen/README.md) changes one digit in 40 problems about balances, code, routes and user settings. [Test any local model](examen/QUICKSTART.md) or generate a fresh set.
 

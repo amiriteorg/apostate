@@ -5,6 +5,7 @@ import argparse
 import io
 import zipfile
 
+import bare_study
 import budget_reader
 import budget_study
 import check_muse
@@ -13,10 +14,14 @@ import element_study
 import forms
 import forms_reader
 import forms_study
+import pairs_study
 import run_lectio as cli
 import show_lectio
 import verify_lectio
 from lectio import ARMS, HERE, check, ex, read
+
+import pairs
+import pairs_reader
 
 
 def archive(files):
@@ -41,9 +46,14 @@ def build():
     repeat = budget_study.verify(replication=True)
     tasks, report_forms = forms_study.verify()
     atoms, report_elements = element_study.verify()
+    scenarios, report_pairs = pairs_study.verify()
+    bare = bare_study.verify(scenarios, report_pairs)
     records = ex.lines(read("results.jsonl"))
     src = {k: cli.asset(k) for k in cli.FILES}
     out = {
+        "pairs.html": pairs_reader.page(
+            scenarios, pairs.ARMS, pairs.SEED, report_pairs, bare
+        ),
         "elements.html": element_reader.page(atoms, ["reply"], None, report_elements),
         "index.html": show_lectio.page(records, ARMS, report),
         "muse.html": show_lectio.page(pilot, ("muse", "iconoclast"), muse=details),
@@ -79,5 +89,7 @@ if __name__ == "__main__":
     print(
         "Lectio regraded 240 answers across three requests and two models.",
         report["matched"],
-        "of 40 replays matched.",
+        "of 40 replays matched. Pairs regraded 288 replies with",
+        48 - len(report["pairs"]["replay_mismatches"]),
+        "of 48 controls matched.",
     )

@@ -10,7 +10,7 @@ We’re an independent lab sponsored by [amiriteorg](https://github.com/amiriteo
 
 ## Current work
 
-[**Lectio**](https://apostate.sh/research/dogma/lectio/) · [Does asking for JSON change the answer?](https://apostate.sh/research/dogma/lectio/forms.html) Check Muse and Iconoclast, then [change one field name on SmolLM2](https://apostate.sh/research/dogma/lectio/elements.html#fields). [Test your own model](research/dogma/lectio/QUICKSTART.md).
+[**Lectio**](https://apostate.sh/research/dogma/lectio/) · [Can it answer both questions?](https://apostate.sh/research/dogma/lectio/pairs.html) Compare two Muse Glimmer 30B builds and Gemma 4 31B on the same races and loops. [Test your own model](research/dogma/lectio/QUICKSTART.md).
 
 [**Examen**](https://apostate.sh/research/dogma/examen/) · Change one digit. Can your model solve both versions? [Run 40 pairs locally](research/dogma/examen/QUICKSTART.md).
 

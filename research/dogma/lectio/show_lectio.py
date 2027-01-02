@@ -17,6 +17,9 @@ NAMES = {
     "reference": "Reference",
     "trial": "Trial",
     "reply": "SmolLM2",
+    "ora": "Ora",
+    "gsq": "GSQ",
+    "gemma": "Gemma",
 }
 REG = "https://github.com/amiriteorg/apostate/blob/39ca3d0dd3d092b65dfa2605c85f2bed6abceb4a/research/dogma/lectio/PLAN.md"
 KIT = "https://apostate.sh/research/dogma/lectio/lectio.zip"
@@ -140,7 +143,7 @@ def page(records, arms, report=None, *, muse=None):
             "Reader and scorer disagree",
         )
         lead, study = study_text(report)
-        link = '<a href="#study">Predictions</a><a href="muse.html">Muse 30B</a><a href="budget.html">Answer limits</a><a href="forms.html">Plain or JSON?</a>'
+        link = '<a href="#study">Predictions</a><a href="muse.html">Muse 30B</a><a href="budget.html">Answer limits</a><a href="forms.html">Plain or JSON?</a><a href="pairs.html">Paired questions</a>'
         download = '<a href="lectio.zip" download>The offline kit</a>'
     elif muse is not None:
         check(samples["101"]["stats"] == muse["scores"], "Wrong Muse scores")

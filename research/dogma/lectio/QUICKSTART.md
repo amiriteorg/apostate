@@ -2,6 +2,59 @@
 
 [Download lectio.zip](https://apostate.sh/research/dogma/lectio/lectio.zip). Checking the study and scoring replies require only Python 3.11 or newer. No model weights are in the kit.
 
+## Can your model answer both questions?
+
+Each scenario comes with two questions. The right answer changes. The test asks each question in plain text and JSON for 96 requests in total. [Open the published comparison](https://apostate.sh/research/dogma/lectio/pairs.html) or open `pairs.html` inside the extracted kit.
+
+**Without a model**, compare two quantized files of Muse Glimmer 1.5 30B. Run these commands beside the ZIP in an empty working directory and open `report.html`.
+
+```sh
+python -BS lectio.zip example ora --pairs > ora.jsonl
+python -BS lectio.zip example gsq --pairs > gsq.jsonl
+python -BS lectio.zip score gsq.jsonl --pairs --against ora.jsonl --html report.html
+```
+
+Use `example gemma --pairs` for Gemma 4 31B. Its prompt template differs from Muse's.
+
+**With your own models**, use a local OpenAI-compatible chat endpoint on port 8080. Replace the model names. The first command works alone. Run the second when you have both models available. You can unload the first between commands.
+
+```sh
+python -BS lectio.zip run my-base base.jsonl --pairs --seed 110 --html base.html
+python -BS lectio.zip run my-edit edit.jsonl --pairs --seed 110 --against base.jsonl --html compare.html
+```
+
+Append `--resume` after an interruption. Keep the endpoint, model, weights and generation settings fixed. For another runner use `python -BS lectio.zip prompts --pairs --seed 110 > tasks.jsonl`. Keep `id`, `prompt_sha` and `limit` on each row. Record `text` and `finish` (`stop` or `length`). Grade with `python -BS lectio.zip score replies.jsonl --pairs --seed 110 --html report.html`.
+
+The default seed 109 reproduces the published questions. Seed 110 generates fresh examples from the same templates. Start with **Pairs**, which counts scenarios with both answers correct. **Same** shows when a model repeated a number even though the question changed. With two models, the report also compares changes from switching models with changes from switching formats. Only questions with all four replies in the requested shape enter that comparison.
+
+### When a model adds Markdown
+
+The [Gemma follow-up](https://apostate.sh/research/dogma/lectio/pairs.html#bare) adds one sentence to the JSON request. Use `--bare` in place of `--pairs` for the same scenarios and the more specific instruction. Save separate files for each test. The changed prompts have different IDs so a resume cannot mix the two runs.
+
+```sh
+python -BS lectio.zip example gemma --bare > bare.jsonl
+python -BS lectio.zip score bare.jsonl --bare --html bare.html
+python -BS lectio.zip run my-model fresh.jsonl --bare --seed 110 --html fresh.html
+```
+
+Only the last command needs a model. The saved Gemma example reuses 48 plain replies and includes 48 fresh JSON replies. A new local run sends all 96 requests. Compare scores from each report separately. Use `--against` only with the same test and seed.
+
+### Reproduce the three GGUF runs
+
+For the original experiment, extract the ZIP into `kit`. Put [llama.cpp build 13845](https://github.com/ggml-org/llama.cpp/releases/tag/b13845) on your path. Supply the three [weight files](NOTICE.md) separately, using their local paths below. The collector checks their SHA-256 digests before inference. It runs one model at a time on CPU through a private Unix socket. We used Linux with 14 threads on logical CPUs 0–13.
+
+```sh
+mkdir streams
+python -BS kit/collect_pairs.py ora ora.gguf streams/ora
+python -BS kit/collect_pairs.py gsq gsq.gguf streams/gsq
+python -BS kit/collect_pairs.py gemma gemma.gguf streams/gemma
+python -BS kit/pairs_study.py streams
+python -BS kit/collect_pairs.py gemma gemma.gguf streams/bare --bare
+python -BS kit/bare_study.py streams/bare
+```
+
+If interrupted, repeat only that collector command with `--resume`. The collector validates the saved model, prompt order and completed lines before it continues. Compare `pairs.jsonl`, `pairs-checks.json` and `pairs-scores.json` under `streams` with the copies in the kit. The last two commands collect the follow-up and compare it with the original Gemma replies in the kit. Look for the three `bare` files under `streams/bare`. The general chat client and pinned collector use different templates and inference options.
+
 ## Does asking for JSON change the answer?
 
 [Inspect the 48 questions](https://apostate.sh/research/dogma/lectio/forms.html) or open `forms.html` inside the extracted kit. Each question has two versions. One asks for an integer and the other asks for a JSON object with one field named `answer`. Each gets 24 tokens. The tasks cover race results, Python loops, atomic numbers and the owner's settings for a local model.

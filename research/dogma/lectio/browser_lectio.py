@@ -254,6 +254,9 @@ def check_run(browser, folder, width):
     n += check_cases(p, folder, ("forms",), ("race-1A", "settings-6B"))
     p.locator('a[href="elements.html"]').click()
     n += check_elements(p, folder)
+    p.locator('a[href="forms.html"]').click()
+    p.locator('a[href="pairs.html"]').click()
+    n += check_pairs(p, folder)
     p.close()
     check(not errors, str(errors))
     print(
@@ -376,6 +379,78 @@ def check_elements(p, folder):
     p.locator('a[href="#Ba-protons"]').click()
     check(p.url.endswith("#Ba-protons"), "Last case")
     return len(rows)
+
+
+def check_pairs(p, folder):
+    rows = list(map(json.loads, (folder / "pairs.jsonl").read_bytes().splitlines()))
+    follow = list(map(json.loads, (folder / "bare.jsonl").read_bytes().splitlines()))
+    arms = ("ora", "gsq", "gemma")
+    p.locator('nav a[href="#bare"]').click()
+    check(p.url.endswith("#bare"), "Follow-up link")
+    p.locator('nav a[href="#cross"]').click()
+    check(p.url.endswith("#cross"), "Pair comparison link")
+    for anchor in ("race-1", "python-12"):
+        p.evaluate("id => {location.hash=id}", anchor)
+        p.locator("#" + anchor + "[open]").wait_for()
+    view = p.evaluate("""() => {
+        for(const d of document.querySelectorAll("details"))d.open=true;
+        const all=(q,selector)=>[...q.querySelectorAll(selector)].map(e=>e.textContent);
+        return {
+          width: document.documentElement.scrollWidth,
+          links: [...document.querySelectorAll('main a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1))),
+          right: all(document,'main > table tbody td:nth-child(2)'),
+          solved: all(document,'main > table tbody td:nth-child(3)'),
+          cases: [...document.querySelectorAll('.case')].map(e=>({
+              id:e.id, stems:all(e,':scope > pre'), ends:all(e,'h4+p'),
+              replies:all(e,'div pre span'), checks:all(e,'td strong'),
+              more:all(e,'aside p'), newReplies:all(e,'aside pre span')
+          }))
+        }
+    }""")
+    check(
+        view["width"] <= p.viewport_size["width"] and view["links"],
+        "Pair width or links",
+    )
+    check(len(view["cases"]) == 24 and len(rows) == 96, "Missing pairs")
+    for i, block in enumerate(view["cases"]):
+        for side in range(2):
+            extra = follow[2 * i + side]
+            check(
+                block["stems"][side] + "\n" + block["more"][side] == extra["prompt"],
+                "Follow-up instruction",
+            )
+            check(
+                block["newReplies"][side] == (extra["gemma"]["text"] or "(empty)"),
+                "Follow-up reply",
+            )
+        group = sorted(
+            rows[i * 4 : i * 4 + 4], key=lambda q: (q["case"], q["form"] == "json")
+        )
+        for j, q in enumerate(group):
+            check(q["pair"] == block["id"], "Wrong pair")
+            check(
+                block["stems"][j // 2] + "\n" + block["ends"][j] == q["prompt"],
+                "Pair prompt",
+            )
+            for k, arm in enumerate(arms):
+                check(
+                    block["replies"][3 * j + k] == (q[arm]["text"] or "(empty)"),
+                    "Pair reply",
+                )
+        check(
+            len(block["checks"]) == sum(correct(q, a) for q in group for a in arms),
+            "Pair ticks",
+        )
+    for i, arm in enumerate(arms):
+        for j, fmt in enumerate(("plain", "json")):
+            hits = [correct(q, arm) for q in rows if q["form"] == fmt]
+            solved = sum(x and y for x, y in zip(hits[::2], hits[1::2], strict=True))
+            check(
+                view["right"][2 * i + j] == f"{sum(hits)}/48"
+                and view["solved"][2 * i + j] == f"{solved}/24",
+                "Pair scores",
+            )
+    return len(rows) + len(follow)
 
 
 def personal(browser):

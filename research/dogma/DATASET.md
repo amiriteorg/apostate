@@ -101,6 +101,14 @@ configs:
   data_files:
   - split: test
     path: lectio/fields.jsonl
+- config_name: lectio-pairs
+  data_files:
+  - split: test
+    path: lectio/pairs.jsonl
+- config_name: lectio-bare
+  data_files:
+  - split: test
+    path: lectio/bare.jsonl
 - config_name: examen
   data_files:
   - split: test
@@ -237,7 +245,9 @@ configs:
 
 # Dogma · Which layers change an answer?
 
-The 58 splits contain **25,702 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+The 60 splits contain **25,846 observations**. They include repeated prompts, token measurements and follow-up checks. Choose a study before counting answers or comparing models.
+
+[**Can it answer both questions?**](https://apostate.sh/research/dogma/lectio/pairs.html) · Inspect [96 requests](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-pairs/test) on two Muse Glimmer 30B builds and Gemma 4 31B. Check the effect of switching the quantized file and asking for JSON on the same questions.
 
 [**One fact, four ways to ask**](https://apostate.sh/research/dogma/lectio/elements.html) · Follow SmolLM2 from [a 96-request pilot](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-smol/test) to [33 fresh elements](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-elements/test). Check [the scores for each digit](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-prefix/test) in a separate experiment that controls the start of the reply.
 
@@ -292,6 +302,10 @@ Apostate Research compared the weights of three successive Ai2 Olmo 3 7B checkpo
 Restoring Olmo block 9 and leaving DPO unchanged gave exactly the same 35 correct decisions on 56 held-out prompts. Changing the order of the last two answer options moved nine DPO decisions. Only 29 answers were correct in both orders. Treat first-token changes as a reason to check generated replies.
 
 ## Lectio
+
+`lectio-bare` adds [48 Gemma replies](https://huggingface.co/datasets/Apostate-Research/Dogma/viewer/lectio-bare/test) on the same JSON questions with an extra instruction to omit Markdown. Join `original_id` to `id` in `lectio-pairs`. The `original` field repeats an earlier reply. Only `gemma` is new. [Compare both prompts with removing one Markdown fence](https://apostate.sh/research/dogma/lectio/pairs.html#bare) · [Registered follow-up](https://github.com/amiriteorg/apostate/blob/e68fe661332b52bdf43c2144a517a4376e65943c/research/dogma/lectio/BARE.md)
+
+`lectio-pairs` contains 24 scenarios. Join on `pair` for one race or Python loop, then `case` for question A or B and `form` for plain or JSON. Each row has an integer answer key stored as a string and three replies (`ora`, `gsq`, `gemma`). `input_sha` identifies the rendered prompt and `tokens_sha` the input token IDs. Count a pair only when both answers are correct in the requested format. The [48 separate replays](https://huggingface.co/datasets/Apostate-Research/Dogma/blob/main/lectio/pairs-checks.json) are controls. [Registered plan](https://github.com/amiriteorg/apostate/blob/f012ce1e628af58ea5eb0dff846271600f56c53c/research/dogma/lectio/PAIRS.md) · [Study notes](https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/BOTH.md)
 
 `lectio-fields` repeats the 33 symbols in reverse with the plain instruction. All starts have six tokens. Token four names the field, either `answer`, `value` or `weight`. Each field stores the digit scores in the same order as `lectio-prefix`. [Plan and controls](https://github.com/amiriteorg/apostate/blob/9886adaa6208d15ec42233df7999524ebc535b63/research/dogma/lectio/FIELDS.md)
 

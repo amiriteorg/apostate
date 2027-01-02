@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Lectio · compare wording, answer limits and integer versus JSON replies."""
+"""Lectio · compare wording, answer limits, formats and paired questions."""
 
 import argparse
 import http.client
@@ -14,6 +14,8 @@ import lectio as l
 import score_lectio as score
 import verify_lectio
 from lectio import check, ex
+
+import pairs
 
 # isort: split
 import trial
@@ -55,6 +57,21 @@ FILES = (
     "forms-scores.json",
     "FORMS.md",
     "JSON.md",
+    "pairs.py",
+    "pairs_study.py",
+    "pairs_reader.py",
+    "collect_pairs.py",
+    "pairs.jsonl",
+    "pairs-checks.json",
+    "pairs-scores.json",
+    "PAIRS.md",
+    "BOTH.md",
+    "BARE.md",
+    "bare.py",
+    "bare_study.py",
+    "bare.jsonl",
+    "bare-checks.json",
+    "bare-scores.json",
     "elements.py",
     "elements.jsonl",
     "elements-scores.json",
@@ -110,6 +127,7 @@ def verify():
             "budget.html",
             "forms.html",
             "elements.html",
+            "pairs.html",
         },
         "Incomplete kit",
     )
@@ -121,14 +139,17 @@ def verify():
             )
     for f, h in receipt.items():
         check(ex.sha(asset(f)) == h, "Changed " + f)
+    import bare_study
     import budget_study
     import check_muse
     import element_study
     import forms_study
+    import pairs_study
 
     _, muse = check_muse.verify()
     _, stats = budget_study.verify()
     _, repeat = budget_study.verify(replication=True)
+    tasks, pair_report = pairs_study.verify()
     return {
         **verify_lectio.verify(),
         "muse": muse,
@@ -136,6 +157,8 @@ def verify():
         "equations": repeat,
         "forms": forms_study.verify()[1],
         "elements": element_study.verify()[1],
+        "pairs": pair_report,
+        "bare": bare_study.verify(tasks, pair_report)[1],
     }
 
 
@@ -210,6 +233,12 @@ def requests(seed, budget=False, *, suite=None):
         check(seed is None, "The 33 elements are fixed. Omit --seed")
         return inputs()
     check(type(seed) is int, "Expected an integer seed")
+    if suite == "bare":
+        from bare import panel
+
+        return panel(seed)
+    if suite == "pairs":
+        return pairs.panel(seed)
     if suite == "forms":
         return formats.panel(seed)
     if budget or suite == "budget":
@@ -226,7 +255,21 @@ def prompts(seed, **options):
 
 def example(arm, seed, *, budget=False, suite=None):
     field = arm
-    if arm == "smol":
+    if suite == "bare":
+        import bare_study
+
+        check(
+            arm == "gemma" and seed == pairs.SEED, "Use gemma with --bare at seed 109"
+        )
+        records = bare_study.example()
+        source = None
+    elif suite == "pairs" or arm in pairs.ARMS:
+        check(
+            suite == "pairs" and arm in pairs.ARMS and seed == pairs.SEED,
+            "Use ora, gsq or gemma with --pairs at seed 109",
+        )
+        source = "pairs.jsonl"
+    elif arm == "smol":
         check(
             (suite, seed) in (("forms", 108), ("elements", None)),
             "Use smol with --forms at seed 108 or --elements",
@@ -250,6 +293,8 @@ def example(arm, seed, *, budget=False, suite=None):
             if budget or suite == "budget"
             else "muse.jsonl"
         )
+    if source is not None:
+        records = ex.lines(l.read(source))
     return [
         {
             **identity(q),
@@ -258,7 +303,7 @@ def example(arm, seed, *, budget=False, suite=None):
             "text": q[field]["text"],
             "finish": q[field]["finish"],
         }
-        for q in ex.lines(l.read(source))
+        for q in records
         if source != "results.jsonl" or q["seed"] == seed
     ]
 
@@ -300,6 +345,8 @@ def evaluate(seed, replies, against=None, *, budget=False, suite=None):
                 q[arm].update(score.grade(q, r))
     if suite == "elements":
         from element_study import measure
+    elif suite in ("pairs", "bare"):
+        from pairs_study import measure
     elif suite == "forms":
         from forms_study import measure
     elif budget or suite == "budget":
@@ -380,8 +427,12 @@ def main():
     sub = cli.add_subparsers(dest="action")
     out = sub.add_parser("prompts", help="export prompts without solutions")
     demo = sub.add_parser("example", help="export one published run")
-    demo.add_argument("arm", choices=(*l.ARMS, "muse", "iconoclast", "off", "smol"))
-    demo.add_argument("--seed", type=int, choices=(*l.SEEDS, 101, formats.SEED, 108))
+    demo.add_argument(
+        "arm", choices=(*l.ARMS, "muse", "iconoclast", "off", "smol", *pairs.ARMS)
+    )
+    demo.add_argument(
+        "--seed", type=int, choices=(*l.SEEDS, 101, formats.SEED, 108, pairs.SEED)
+    )
     ask = sub.add_parser("run", help="use a local chat server")
     ask.add_argument("model")
     ask.add_argument("out", type=Path)
@@ -396,6 +447,8 @@ def main():
         for name, help_text in (
             ("budget", "compare answer limits on balances and rooms"),
             ("forms", "compare plain integers and JSON on the same 48 questions"),
+            ("pairs", "ask two questions per scenario in plain text and JSON"),
+            ("bare", "repeat the paired test with an explicit request for raw JSON"),
             ("elements", "ask for atomic numbers and proton counts on 33 elements"),
         ):
             suite.add_argument(
@@ -415,6 +468,8 @@ def main():
                 None: ex.SEED,
                 "budget": 101,
                 "forms": formats.SEED,
+                "pairs": pairs.SEED,
+                "bare": pairs.SEED,
                 "elements": None,
             }[a.suite]
             if a.seed is None and a.action != "score":
@@ -456,6 +511,8 @@ def main():
                     import element_reader as reader
                 elif a.suite == "forms":
                     import forms_reader as reader
+                elif a.suite in ("pairs", "bare"):
+                    import pairs_reader as reader
                 else:
                     import budget_reader as reader
                 reader.summary(a.seed, stats, arms)
@@ -499,6 +556,8 @@ def main():
             import forms_reader
             from budget_study import PAIR
 
+            import pairs_reader
+
             for name, seed in (("budget", 101), ("equations", 106)):
                 budget_reader.summary(seed, report[name]["scores"], PAIR)
                 print(
@@ -522,6 +581,16 @@ def main():
                 "Field predictions",
                 report["elements"]["fields"]["predictions"] or "withheld",
             )
+            result = report["pairs"]
+            pairs_reader.summary(pairs.SEED, result["scores"], pairs.ARMS)
+            print("Pair predictions", result["predictions"] or "withheld")
+            follow = report["bare"]
+            for name in ("original", "unwrapped", "bare"):
+                c = follow[name]
+                print(
+                    f"Gemma {name} · {c['valid']}/48 valid · {c['right']}/48 right · {c['solved']}/24 pairs solved"
+                )
+            print("Bare JSON predictions", follow["predictions"] or "withheld")
     except (
         OSError,
         ValueError,

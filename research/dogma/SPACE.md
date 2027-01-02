@@ -33,6 +33,8 @@ short_description: Does asking for JSON change the answer?
 
 # Dogma
 
+[Can it answer both questions?](https://apostate-research-dogma.static.hf.space/lectio/pairs.html) · Compare two Muse Glimmer 30B builds and Gemma 4 31B on the same races and loops. [Run locally](https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/QUICKSTART.md).
+
 [One fact, four ways to ask](https://apostate-research-dogma.static.hf.space/lectio/elements.html) · On SmolLM2, check what happens when you change only the name of a JSON field. [Read the study](https://github.com/amiriteorg/apostate/blob/main/research/dogma/lectio/JSON.md).
 
 [Download all 21 studies](https://huggingface.co/spaces/Apostate-Research/Dogma/resolve/main/library.zip?download=true) · Extract the archive and open `Dogma/index.html`. The readers work offline. Run `python -BS check.py` inside that folder to check the files.

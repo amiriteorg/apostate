@@ -54,12 +54,72 @@ class Kit(unittest.TestCase):
                     sys.executable,
                     "-BS",
                     "-c",
-                    "from bench import send; import collect_lectio, muse_lectio",
+                    "from bench import send; import collect_lectio, muse_lectio, collect_pairs",
                 ],
                 cwd=root,
                 check=True,
                 timeout=30,
             )
+
+    def test_pair_cli(self):
+        examples = list(map(json.loads, self.files["pairs.jsonl"].splitlines()))
+        prompts = list(map(json.loads, self.invoke("prompts", "--pairs").splitlines()))
+        self.assertEqual(len(prompts), 96)
+        with tempfile.TemporaryDirectory() as root:
+            dest = Path(root)
+            for arm in ("ora", "gsq", "gemma"):
+                replies = self.invoke("example", arm, "--pairs")
+                (dest / arm).write_text(replies)
+                for q, p, a in zip(
+                    examples,
+                    prompts,
+                    map(json.loads, replies.splitlines()),
+                    strict=True,
+                ):
+                    self.assertEqual(
+                        p, {k: q[k] for k in ("id", "prompt", "limit", "prompt_sha")}
+                    )
+                    self.assertEqual(
+                        (a["text"], a["finish"]), (q[arm]["text"], q[arm]["finish"])
+                    )
+                    self.assertEqual(a["seed"], 109)
+            page = dest / "compare.html"
+            args = ("score", dest / "gsq", "--pairs", "--against", dest / "ora")
+            output = self.invoke(*args, "--html", page)
+            cross = json.loads(self.files["pairs-scores.json"])["scores"]["all"][
+                "cross"
+            ]
+            self.assertIn(f"format {cross['format']} · model {cross['model']}", output)
+            self.assertIn("Reference — ora · Trial — gsq", page.read_text())
+            self.assertNotIn("Registered plan", page.read_text())
+            self.assertIn("Sample 109", self.invoke("score", dest / "gemma", "--pairs"))
+            self.invoke(*args, "--html", page, status=1)
+            self.invoke(*args, "--seed", 110, status=1)
+            self.invoke("example", "muse", "--pairs", status=1)
+            self.invoke("example", "ora", "--forms", status=1)
+
+    def test_bare_example(self):
+        baseline = list(map(json.loads, self.files["pairs.jsonl"].splitlines()))
+        follow = list(map(json.loads, self.files["bare.jsonl"].splitlines()))
+        self.assertEqual(len(follow), 48)
+        order = iter(follow)
+        gemma = self.invoke("example", "gemma", "--bare")
+        for q, a in zip(baseline, map(json.loads, gemma.splitlines()), strict=True):
+            item = q if q["form"] == "plain" else next(order)
+            self.assertEqual(a["prompt_sha"], item["prompt_sha"])
+            self.assertEqual(a["text"], item["gemma"]["text"])
+            self.assertEqual(a["finish"], item["gemma"]["finish"])
+        with tempfile.TemporaryDirectory() as root:
+            dest = Path(root)
+            (dest / "answers").write_text(gemma)
+            self.invoke(
+                "score", dest / "answers", "--bare", "--html", dest / "compare.html"
+            )
+            page = (dest / "compare.html").read_text()
+            self.assertIn("--bare --seed 109", page)
+            self.assertNotIn("Registered plan", page)
+            self.invoke("score", dest / "answers", "--pairs", status=1)
+            self.invoke("example", "gsq", "--bare", status=1)
 
     def test_blind_export(self):
         seen = set()
